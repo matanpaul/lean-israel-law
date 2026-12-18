@@ -1,0 +1,95 @@
+{
+  "source": "R3085755L101:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
+  "quote": "תקופת השכירות תתחיל עם מסירת המושכר לשוכר.",
+  "effect": "בשכירות שחל עליה כלל ברירת המחדל, המועד המוצע הוא תחילת תקופת השכירות אם הוא מועד מסירת המושכר לשוכר.",
+  "limits": "מניחים שכירות ישירה של מיטלטלין לפי סעיפים 1 ו־2, בעסקה מ־1 בינואר 1972 ואילך לפי סעיף 34. קיום הוראת דין מיוחדת או כוונה אחרת המשתמעת מההסכם נבדק בנפרד לפי סעיף 2(ג). המסירה נקבעת לפי העמדת המושכר לרשות השוכר בסעיף 5(א). המועדים נמדדים באותן יחידות מאותה נקודת מוצא. כשאין מסירה, מועד מתוכנן בלבד אינו מספיק. אין הכרעה במועד תשלום דמי השכירות או בעילות אחרות.",
+  "facts": {
+    "coveredLease": "Bool",
+    "specialLaw": "Bool",
+    "contraryAgreement": "Bool",
+    "delivered": "Bool",
+    "deliveryTime": "Nat",
+    "proposedStart": "Nat"
+  },
+  "when": "coveredLease and not specialLaw and not contraryAgreement and delivered and proposedStart == deliveryTime",
+  "requires": "delivered and proposedStart >= deliveryTime",
+  "examples": [
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": false,
+        "contraryAgreement": false,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": false,
+        "contraryAgreement": false,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": false,
+        "contraryAgreement": false,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": false,
+        "contraryAgreement": false,
+        "delivered": false,
+        "deliveryTime": 12,
+        "proposedStart": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": true,
+        "contraryAgreement": false,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredLease": true,
+        "specialLaw": false,
+        "contraryAgreement": true,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredLease": false,
+        "specialLaw": false,
+        "contraryAgreement": false,
+        "delivered": true,
+        "deliveryTime": 12,
+        "proposedStart": 12
+      },
+      "supports": false
+    }
+  ]
+}
