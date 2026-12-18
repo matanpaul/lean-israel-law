@@ -1,0 +1,107 @@
+{
+  "source": "R3011349L86:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא שולם עיצום כספי במועד, ייווספו עליו לתקופת הפיגור ריבית שקלית ודמי פיגורים, עד לתשלומו",
+  "effect": "A financial sanction not paid by its due date (30 days from delivery of the payment demand, section 10) accrues shekel interest and arrears fees for the delay period until it is paid.",
+  "limits": "Models only the first clause of section 11: interest and fees accrue from a missed due date until payment. Section 11 says only 'on time' (במועד). The due date comes from section 10: payment within 30 days of delivery of the payment demand under section 7. Sections 5(b)(2) and 7(b)(1) also have the notice and the demand state 'the period for payment'. This rule assumes that period is section 10's 30 days and does not model any differently stated period. demandDelivered means a section 7 payment demand was delivered, including the demand deemed delivered under section 7(c) at the end of the first 30 days when no arguments were filed. The 30 days then run from that date. Demands for a continuing violation under section 15(d)(1), sanctions on service orderers under section 16(b) and the State as employer (section 50) are not separately checked. Day counting: the delivery day is day 0 and is not counted (Interpretation Law section 10(א), staged in sources/2934042.txt, not checked for later amendment). Day 30 is the last on-time day and day 31 the first late day. Under section 10(ג) of that law a last day that is a rest, recess or holiday day does not end the period, so if day 30 is such a day a payment on day 31 or later may still be on time. The day-31 examples assume day 30 is not such a day. This rule alone does not establish accrual in the other case, and any extension under other law is not modelled. daysDemandToPayment is used only when paidInFull is true. daysDemandToAssessment is the number of days from delivery to the date on which the question is asked, and it is used only when paidInFull is false. The unused count is an arbitrary placeholder. A sanction paid in full within 30 days is not late however much later it is assessed. paidInFull false also covers a part payment (the remainder is unpaid), whose amounts are not modelled. When demandDelivered is false neither count is used. The example with demandDelivered false and 45 days stands for a notice of intent (section 5) delivered 45 days earlier, with arguments filed and no decision yet. The clock runs from the demand and not from the notice, so that count is not the section 10 clock. Filing an appeal to the committee or the court without a stay does not stop the clock (section 22(a)). That case is the stayOrdered false examples. stayOrdered true means the committee or court ordered otherwise under section 22(a), read as an order delaying payment as in section 9(a). Any such order, whole or partial and made at any time, is treated as 'this rule alone does not establish accrual'. This is a modelling choice, not stated in the text. Whether interest that accrued before the order survives, or runs from the original due date if the appeal later fails, is left open. Not modelled and able to displace a true result: cancellation or reduction of the demand by the committee (section 20) or the court, refund with interest after payment (section 22(b)), the clause of section 13(b) that stops proceedings once an indictment is filed (and its refund), and updated amounts (section 9). Not checked: the rate, method, conditions and any grace period under the Interest and Linkage Adjudication Law, which section 11 applies with the necessary changes and section 2 uses for both terms, and which is not staged. The wording of sections 11 and 2 before the 5784 amendment, whether the amendment applies on a given date, and commencement (section 53) are also unchecked. The necessary condition restates the deadline and the stay exception and is not an independent legal test. A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "stayOrdered": "Bool",
+    "paidInFull": "Bool",
+    "daysDemandToPayment": "Nat",
+    "daysDemandToAssessment": "Nat"
+  },
+  "when": "demandDelivered and not stayOrdered and ((paidInFull and daysDemandToPayment > 30) or (not paidInFull and daysDemandToAssessment > 30))",
+  "requires": "demandDelivered and not stayOrdered and (daysDemandToPayment > 30 or daysDemandToAssessment > 30)",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": true,
+        "daysDemandToPayment": 45,
+        "daysDemandToAssessment": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": true,
+        "daysDemandToPayment": 31,
+        "daysDemandToAssessment": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": true,
+        "daysDemandToPayment": 30,
+        "daysDemandToAssessment": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": true,
+        "daysDemandToPayment": 10,
+        "daysDemandToAssessment": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": false,
+        "daysDemandToPayment": 0,
+        "daysDemandToAssessment": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": false,
+        "daysDemandToPayment": 0,
+        "daysDemandToAssessment": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": false,
+        "paidInFull": false,
+        "daysDemandToPayment": 0,
+        "daysDemandToAssessment": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "stayOrdered": true,
+        "paidInFull": false,
+        "daysDemandToPayment": 0,
+        "daysDemandToAssessment": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "stayOrdered": false,
+        "paidInFull": false,
+        "daysDemandToPayment": 0,
+        "daysDemandToAssessment": 45
+      },
+      "supports": false
+    }
+  ]
+}
