@@ -1,0 +1,55 @@
+{
+  "source": "R2970213L141:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
+  "quote": "המוכר דירה שהיתה תפוסה בידי אחר פחות משנה מיום גמר בנייתה או שהוא עצמו גר בה פחות מששה חדשים מיום גמר בנייתה, חזקה שבנה או רכש אותה על מנת למכרה, זולת אם הוכח היפוכו של דבר",
+  "effect": "It is presumed that the seller built or acquired the apartment in order to sell it.",
+  "limits": "Models §9. Months count whole months from completion of construction. The presumption arises when the apartment was occupied by another for less than 12 months from completion, or the seller lived in it for less than 6 months from completion. Read literally, either limb suffices. An apartment never occupied is treated as occupied by another for 0 months. The presumption falls if the contrary is proved; proof is a given input. When construction was 'completed' is a given input. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "monthsOccupiedByOther": "Nat",
+    "monthsSellerLived": "Nat",
+    "contraryProved": "Bool"
+  },
+  "when": "(monthsOccupiedByOther < 12 or monthsSellerLived < 6) and not contraryProved",
+  "requires": "not contraryProved",
+  "examples": [
+    {
+      "input": {
+        "monthsOccupiedByOther": 11,
+        "monthsSellerLived": 24,
+        "contraryProved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsOccupiedByOther": 12,
+        "monthsSellerLived": 5,
+        "contraryProved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsOccupiedByOther": 12,
+        "monthsSellerLived": 6,
+        "contraryProved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsOccupiedByOther": 0,
+        "monthsSellerLived": 0,
+        "contraryProved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsOccupiedByOther": 24,
+        "monthsSellerLived": 12,
+        "contraryProved": false
+      },
+      "supports": false
+    }
+  ]
+}
