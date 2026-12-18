@@ -2,12 +2,12 @@
   "source": "R3085755L174:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": ": (ג) לא תיקן המשכיר ליקוי או פגם, לפי דרישת השוכר, בתוך התקופה האמורה בסעיף קטן (ב), יחולו הוראות [[סעיף 9(א) ו-(ב)]], בשינויים המחויבים.",
   "effect": "The tenant may use the §9(a)-(b) remedies for the defect (repair it and reclaim reasonable costs after notice, or reduce the rent while it remains unrepaired).",
-  "limits": "Covers §25ח(c) with the §25ח(b) period. The landlord must repair within a reasonable time and at the latest 30 days (3 days for a defect that prevents reasonable living) from receiving the tenant's demand; only passing the outer limit is modeled, so an earlier lapse of a reasonable time is left open. Day 30 (or 3) after receipt is still within the period. Applies to residential leases under §25א unless excluded by §25טו(a). Defects caused by the tenant's unreasonable use (§25ח(a)) and minor defects are outside. §10 (unforeseeable defect whose repair is impossible or fundamentally different) is kept as a guard because its effect on §25ח is not stated. §25יד(2) forbids contracting out except in the tenant's favour; under §25טו(b) relatives may agree otherwise, which is a guard. The failure is to repair within the period, so a later repair by the landlord or the tenant does not undo it; the extent of rent reduction after repair is not modeled. §9(c) urgent self-repair without demand is not modeled; in a sublease under §25טו(c)(2) the duties fall on the owner-landlord, not the main tenant, so subleases are a guard. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one. The 30-day and 3-day limits are modeled as ordinary unadjusted periods only; when the last day is shifted the lapse is left unresolved (Interpretation Law §10(c)).",
+  "limits": "Covers §25ח(c) with the §25ח(b) period. The landlord must repair within a reasonable time and at the latest 30 days (3 days for a defect that prevents reasonable living) from receiving the tenant's demand; only passing the outer limit is modeled, so an earlier lapse of a reasonable time is left open. Day 30 (or 3) after receipt is still within the period. Applies to residential leases under §25א unless excluded by §25טו(a). defectExcludedFrom25chB means the defect is one §25ח(b) leaves out: caused by the tenant's unreasonable use (§25ח(a)(1)) or minor (קל ערך). §10 (unforeseeable defect whose repair is impossible or fundamentally different) is kept as a guard because its effect on §25ח is not stated. §25יד(2) forbids contracting out except in the tenant's favour; under §25טו(b) relatives may agree otherwise, which is a guard. The failure is to repair within the period, so a later repair by the landlord or the tenant does not undo it; the extent of rent reduction after repair is not modeled. §9(c) urgent self-repair without demand is not modeled; in a sublease under §25טו(c)(2) the duties fall on the owner-landlord, not the main tenant, so subleases are a guard. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one. The 30-day and 3-day limits are modeled as ordinary unadjusted periods only; when the last day is shifted the lapse is left unresolved (Interpretation Law §10(c)). coveredBy5777Amendment means the lease is one to which Part F, added by the 5777 (2017) amendment, applies under that amending law's commencement and application provisions (not in this text; an input), so earlier leases outside them are excluded. Same guard as the §25ה draft R3085755L162 and the §25יד draft R3085755L223.",
   "facts": {
     "residentialLease": "Bool",
+    "coveredBy5777Amendment": "Bool",
     "excludedBySection25tu": "Bool",
-    "defectCausedByTenantUnreasonableUse": "Bool",
-    "defectMinor": "Bool",
+    "defectExcludedFrom25chB": "Bool",
     "landlordReceivedTenantRepairDemand": "Bool",
     "daysSinceLandlordReceivedDemand": "Nat",
     "defectPreventsReasonableLiving": "Bool",
@@ -17,15 +17,15 @@
     "subleaseUnder25tuC": "Bool",
     "lastDayShiftedByRestDay": "Bool"
   },
-  "when": "residentialLease and not excludedBySection25tu and not defectCausedByTenantUnreasonableUse and not defectMinor and landlordReceivedTenantRepairDemand and landlordFailedToRepairWithinPeriod and not subleaseUnder25tuC and not section10DefectExcuse and not relativesAgreedOtherwise and ((defectPreventsReasonableLiving and daysSinceLandlordReceivedDemand > 3) or (not defectPreventsReasonableLiving and daysSinceLandlordReceivedDemand > 30)) and not lastDayShiftedByRestDay",
+  "when": "residentialLease and coveredBy5777Amendment and not excludedBySection25tu and not defectExcludedFrom25chB and landlordReceivedTenantRepairDemand and landlordFailedToRepairWithinPeriod and not subleaseUnder25tuC and not section10DefectExcuse and not relativesAgreedOtherwise and ((defectPreventsReasonableLiving and daysSinceLandlordReceivedDemand > 3) or (not defectPreventsReasonableLiving and daysSinceLandlordReceivedDemand > 30)) and not lastDayShiftedByRestDay",
   "requires": "landlordReceivedTenantRepairDemand and daysSinceLandlordReceivedDemand > 3",
   "examples": [
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -40,9 +40,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 30,
         "defectPreventsReasonableLiving": false,
@@ -57,9 +57,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 4,
         "defectPreventsReasonableLiving": true,
@@ -74,9 +74,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 3,
         "defectPreventsReasonableLiving": true,
@@ -91,9 +91,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": true,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": true,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -108,26 +108,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": true,
-        "landlordReceivedTenantRepairDemand": true,
-        "daysSinceLandlordReceivedDemand": 31,
-        "defectPreventsReasonableLiving": false,
-        "landlordFailedToRepairWithinPeriod": true,
-        "section10DefectExcuse": false,
-        "relativesAgreedOtherwise": false,
-        "subleaseUnder25tuC": false,
-        "lastDayShiftedByRestDay": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "residentialLease": true,
-        "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -142,9 +125,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": true,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -159,9 +142,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": false,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -176,9 +159,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -193,9 +176,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -210,9 +193,9 @@
     {
       "input": {
         "residentialLease": true,
+        "coveredBy5777Amendment": true,
         "excludedBySection25tu": false,
-        "defectCausedByTenantUnreasonableUse": false,
-        "defectMinor": false,
+        "defectExcludedFrom25chB": false,
         "landlordReceivedTenantRepairDemand": true,
         "daysSinceLandlordReceivedDemand": 31,
         "defectPreventsReasonableLiving": false,
@@ -221,6 +204,23 @@
         "relativesAgreedOtherwise": false,
         "subleaseUnder25tuC": false,
         "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "coveredBy5777Amendment": false,
+        "excludedBySection25tu": false,
+        "defectExcludedFrom25chB": false,
+        "landlordReceivedTenantRepairDemand": true,
+        "daysSinceLandlordReceivedDemand": 31,
+        "defectPreventsReasonableLiving": false,
+        "landlordFailedToRepairWithinPeriod": true,
+        "section10DefectExcuse": false,
+        "relativesAgreedOtherwise": false,
+        "subleaseUnder25tuC": false,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     }
