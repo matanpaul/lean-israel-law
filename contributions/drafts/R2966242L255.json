@@ -1,0 +1,259 @@
+{
+  "source": "R2966242L255:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "לא יפגע מעסיק בשכרו של עובד, בקידומו בעבודה או בתנאי עבודתו, ולא יפטרו מהעבודה, מחמת תביעה שהגיש העובד או ארגון העובדים כאמור [[בסעיף 28(ב)]], בתום לב, לתשלום שכר מולן או לפיצוי הלנת שכר, או מחמת שסייע העובד בתום לב לעובד אחר או לארגון העובדים, בקשר לתביעה כאמור.",
+  "effect": "An employer's harm to a worker's pay, promotion or working conditions, or dismissal of the worker, is within the §28א prohibition when it is because of a good-faith claim for delayed wages (שכר מולן) or delay compensation filed by the worker or by the workers' organization under §28(ב), or because the worker in good faith helped another worker or the organization in connection with such a claim. Modeled as a sufficient condition that also requires the claimed wages to have been unpaid past the §1 determining day.",
+  "limits": "Tests only whether the §28א prohibition is engaged. Remedies, burden of proof, penalties and jurisdiction are not in this section and are not modeled. A false result only means this rule alone does not establish the prohibition; another rule or a wider reading may still apply. FACTS are external judgments about one worker. adverseAct: the employer harmed that worker's pay, promotion or working conditions, or dismissed him. claimFiled: a claim for שכר מולן or פיצוי הלנת שכר was actually filed for that worker, by him or by the workers' organization under §28(ב) (assumed to qualify there: the representative organization at the workplace or, if none, the one the worker belongs to). A demand, complaint or threat to sue is not modeled as a filed claim; whether it is protected is left open. causedByClaim: the act was because of that filed claim. assisted: the worker helped another worker or the organization in connection with such a claim. causedByAssistance: the act was because of that help. The text says 'מחמת' (because of) without saying whether the claim or help must be the sole, main or only a contributing reason, so the reader decides. Claims for delayed severance (§20) or pension (§16) are outside this quote. GOOD FAITH is split by limb. claimGoodFaith: the claim concerned was filed in good faith (the worker's own claim, or in the assistance limb the claim helped). assistGoodFaith: the worker's own help was in good faith (false when there was no help). The draft requires both in the assistance limb, which is the stricter reading; a reading that needs only the helper's good faith ('כאמור') is unresolved and would widen the rule. Enter the facts for the one claim the act relates to; if two different claims are involved, evaluate each. DELAY. daysUnpaid is the number of days after the due date (due date = day 0) that the claimed wages remained unpaid, counted until payment or, if still unpaid, until the claim was filed or the help given; in the assistance limb it describes the helped claim's wages, not necessarily the harmed worker's. Payment on day 9 gives 9. It borrows §1: 'שכר מולן' is wage unpaid by the determining day, the ninth day after the due date, or the 21st for prisonFarmWorker (a worker in prison-service farm work under the Penal Law, עובד שירות בעבודת משק). Payment on the determining day is treated as timely, following §25ב(ב1) ('חלף היום הקובע'); a reading of 'עד' that excludes that day moves the boundary by one day. This delay test is a deliberate narrowing and is not stated in the quote, which protects a claim filed 'בתום לב'. A competing reading protects an honest claim even if the wages prove timely. The false results at 9 days (or 21 for farm work) therefore mean only that this rule alone does not establish protection. OPEN POINTS. Whether the harmed worker must be the claimant, or may merely benefit from an organization's claim, and whether help with a claim not yet filed is covered, are unsettled. The section header lists amendments תשס\"ב (2002) and תשע\"ד (2014); which version applies on a given date is not modeled. Provident-fund sums treated as delayed under §19א are not modeled. The quote keeps the source's wiki link markup. Legal correspondence with the Hebrew still needs human review.",
+  "facts": {
+    "adverseAct": "Bool",
+    "claimFiled": "Bool",
+    "causedByClaim": "Bool",
+    "assisted": "Bool",
+    "causedByAssistance": "Bool",
+    "claimGoodFaith": "Bool",
+    "assistGoodFaith": "Bool",
+    "prisonFarmWorker": "Bool",
+    "daysUnpaid": "Nat"
+  },
+  "when": "adverseAct and claimGoodFaith and ((not prisonFarmWorker and daysUnpaid > 9) or (prisonFarmWorker and daysUnpaid > 21)) and ((claimFiled and causedByClaim) or (assisted and causedByAssistance and assistGoodFaith))",
+  "requires": "adverseAct and ((claimFiled and claimGoodFaith) or (assisted and assistGoodFaith))",
+  "examples": [
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": false,
+        "causedByClaim": false,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": true,
+        "assistGoodFaith": true,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": false,
+        "causedByClaim": false,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": true,
+        "assistGoodFaith": true,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": true,
+        "assistGoodFaith": true,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": false,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": false,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": false,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": false,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": false,
+        "causedByClaim": false,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": false,
+        "causedByClaim": false,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": false,
+        "assistGoodFaith": true,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": false,
+        "assisted": true,
+        "causedByAssistance": true,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": true,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": false,
+        "daysUnpaid": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": true,
+        "daysUnpaid": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": true,
+        "daysUnpaid": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adverseAct": true,
+        "claimFiled": true,
+        "causedByClaim": true,
+        "assisted": false,
+        "causedByAssistance": false,
+        "claimGoodFaith": true,
+        "assistGoodFaith": false,
+        "prisonFarmWorker": true,
+        "daysUnpaid": 22
+      },
+      "supports": true
+    }
+  ]
+}
