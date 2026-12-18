@@ -2,7 +2,7 @@
   "source": "R3085755L58:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "לתקן את הפגם או את אי-ההתאמה ולדרוש מהמשכיר החזרת הוצאותיו הסבירות",
   "effect": "The landlord failed to repair after the tenant's demand and the tenant gave advance notice, or the repair was urgent, so the tenant may repair and recover reasonable expenses under §9(a)(1).",
-  "limits": "landlordDuty means the defect or nonconformity is one the landlord must repair under §7 (the ordinary §7 result, before §10). section10Exception means the §10 exception applies to this defect (as modeled in R3085755L66: unforeseen or unknowable circumstances the landlord could not prevent, with repair impossible or fundamentally different from what was agreed); §10 then bars reimbursement under §9(a)(1), including on the urgent route of §9(c), so it is applied before this rule and blocks it. tenantDemanded means the tenant demanded the repair. daysSinceReceipt counts days from when the landlord received the demand, not from when it was sent. daysSinceReceipt and reasonableDays turn the reasonable time into numbers; what is reasonable is an input and must be at least one day; a zero reasonable time is treated as invalid input and not supported. noticeGiven means the tenant told the landlord, a reasonable time ahead, that the tenant would repair (§9(b)). urgent means the repair is so urgent that the tenant cannot be asked to wait (§9(c)), which removes both the demand and the notice. landlordRepaired means the landlord has fixed it. Does not model rent reduction under §9(a)(2), §9(d) tenant-side repairs, or the amount of reasonable expenses.",
+  "limits": "landlordDuty means the defect or nonconformity is one the landlord must repair under §7 (the ordinary §7 result, before §10). section10Exception means the §10 exception applies to this defect (as modeled in R3085755L66: unforeseen or unknowable circumstances the landlord could not prevent, with repair impossible or fundamentally different from what was agreed); §10 then bars reimbursement under §9(a)(1), including on the urgent route of §9(c), so it is applied before this rule and blocks it. tenantDemanded means the tenant demanded the repair. daysSinceReceipt counts days from when the landlord received the demand, not from when it was sent. daysSinceReceipt and reasonableDays turn the reasonable time into numbers; what is reasonable is an input and must be at least one day; a zero reasonable time is treated as invalid input and not supported. noticeGiven means the tenant told the landlord, a reasonable time ahead, that the tenant would repair (§9(b)). urgent means the repair is so urgent that the tenant cannot be asked to wait (§9(c)), which removes both the demand and the notice. landlordRepaired means the landlord has fixed it. Does not model rent reduction under §9(a)(2), §9(d) tenant-side repairs, or the amount of reasonable expenses. transactionFrom1972 means the lease or loan was made on or after 1 January 1972, when this Law took effect (§34); for a transaction made earlier the prior law continues to apply, so the rule is not supported. Same commencement guard as R3085755L35. validContraryTerm means the lease validly provides otherwise on this point, or a contrary intention follows from it (§2(c)); in a residential lease covered by Part F (סימן ו', §25א) §25יד(2) lets such a term count only if it favours the tenant, unless §25טו(a) excludes the lease or §25טו(b) (landlord and a close relative) applies; whether a term is valid is an input. otherLawGoverns means another law has special provisions on the matter (§2(c)); whether §25יד's 'notwithstanding §2(c)' also displaces such laws is not resolved. §9 is among the provisions listed in §25יד(2). Same guards as R3085755L35 and R3085755L126.",
   "facts": {
     "landlordDuty": "Bool",
     "section10Exception": "Bool",
@@ -11,9 +11,12 @@
     "reasonableDays": "Nat",
     "noticeGiven": "Bool",
     "urgent": "Bool",
-    "landlordRepaired": "Bool"
+    "landlordRepaired": "Bool",
+    "transactionFrom1972": "Bool",
+    "validContraryTerm": "Bool",
+    "otherLawGoverns": "Bool"
   },
-  "when": "landlordDuty and not section10Exception and not landlordRepaired and ((tenantDemanded and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and noticeGiven) or urgent)",
+  "when": "transactionFrom1972 and landlordDuty and not section10Exception and not landlordRepaired and ((tenantDemanded and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and noticeGiven) or urgent) and not validContraryTerm and not otherLawGoverns",
   "requires": "not landlordRepaired and (noticeGiven or urgent)",
   "examples": [
     {
@@ -25,7 +28,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -38,7 +44,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -51,7 +60,10 @@
         "reasonableDays": 14,
         "noticeGiven": false,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -64,7 +76,10 @@
         "reasonableDays": 14,
         "noticeGiven": false,
         "urgent": true,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -77,7 +92,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -90,7 +108,10 @@
         "reasonableDays": 14,
         "noticeGiven": false,
         "urgent": true,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -103,7 +124,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -116,7 +140,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": true
+        "landlordRepaired": true,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -129,7 +156,10 @@
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -142,7 +172,58 @@
         "reasonableDays": 0,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": false,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 20,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "transactionFrom1972": false,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": false,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 20,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": true,
+        "otherLawGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": false,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 20,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "transactionFrom1972": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": true
       },
       "supports": false
     }
