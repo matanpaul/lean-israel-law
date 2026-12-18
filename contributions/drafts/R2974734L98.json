@@ -1,0 +1,95 @@
+{
+  "source": "R2974734L98:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
+  "quote": "חוזה עסקי שלא נקבעו בו הוראות לעניין אופן הפרשנות יפורש בהתאם ללשונו בלבד, אלא אם כן מתקיים אחד מאלה",
+  "effect": "The contract is interpreted according to its language alone.",
+  "limits": "Models §25(א)(1)-(3) and (5)(א) in the version for contracts made or renewed from 7 January 2026 (YYYYMMDD 20260107). A business contract without terms on interpretation is read by its language alone, unless reading by language alone gives an unreasonable result or a contradiction between provisions. Parties not represented by a lawyer in drafting are deemed not to have agreed on interpretation, so the default applies to them; that is not separately modeled. Agreed interpretation rules under (1) are modeled only as an exclusion. Non-business contracts, standard-form contracts, employment contracts and collective agreements (4) follow the parties' intent and are excluded. Whether a contract is 'business' is not defined here and is a given input. The pre-2026 version is not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "madeOrRenewedYmd": "Nat",
+    "businessContract": "Bool",
+    "standardFormOrEmployment": "Bool",
+    "agreedInterpretationTerms": "Bool",
+    "unreasonableResult": "Bool",
+    "internalContradiction": "Bool"
+  },
+  "when": "madeOrRenewedYmd >= 20260107 and businessContract and not standardFormOrEmployment and not agreedInterpretationTerms and not unreasonableResult and not internalContradiction",
+  "requires": "madeOrRenewedYmd >= 20260107 and businessContract",
+  "examples": [
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260107,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": false,
+        "internalContradiction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260106,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": false,
+        "internalContradiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": false,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": false,
+        "internalContradiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": true,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": false,
+        "internalContradiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": true,
+        "unreasonableResult": false,
+        "internalContradiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": true,
+        "internalContradiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "agreedInterpretationTerms": false,
+        "unreasonableResult": false,
+        "internalContradiction": true
+      },
+      "supports": false
+    }
+  ]
+}
