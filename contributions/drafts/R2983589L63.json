@@ -1,0 +1,88 @@
+{
+  "source": "R2983589L63:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "מפעיל טיסה או מארגן שהציע לנוסע כרטיס טיסה חלופי, והנוסע קיבל הצעה זו, רשאי להפחית במחצית את סכום הפיצוי הכספי שהנוסע זכאי לו",
+  "effect": "The flight operator or organizer may halve the denied-boarding compensation.",
+  "limits": "Models §5(ג). The operator offered a substitute ticket and the passenger accepted it, and the arrival delay at the final destination compared with the original time is at most 4 hours (distance up to 2,000 km), 5 hours (over 2,000 up to 4,500 km) or 6 hours (over 4,500 km). Delay is in whole minutes; distance in whole kilometres. The exception for §6(ד) circumstances is a given input. Entitlement to compensation itself (§5(ב)) and its amounts are not modeled. Aviation Services Law amendments listed in the heading were not checked for commencement or transition. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "substituteOfferedAndAccepted": "Bool",
+    "section6dCircumstances": "Bool",
+    "distanceKm": "Nat",
+    "delayMinutes": "Nat"
+  },
+  "when": "substituteOfferedAndAccepted and not section6dCircumstances and ((distanceKm <= 2000 and delayMinutes <= 240) or (distanceKm > 2000 and distanceKm <= 4500 and delayMinutes <= 300) or (distanceKm > 4500 and delayMinutes <= 360))",
+  "requires": "substituteOfferedAndAccepted and delayMinutes <= 360",
+  "examples": [
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 2000,
+        "delayMinutes": 240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 2000,
+        "delayMinutes": 241
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 2001,
+        "delayMinutes": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 4500,
+        "delayMinutes": 301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 4501,
+        "delayMinutes": 360
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": false,
+        "distanceKm": 5000,
+        "delayMinutes": 361
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": false,
+        "section6dCircumstances": false,
+        "distanceKm": 1000,
+        "delayMinutes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "substituteOfferedAndAccepted": true,
+        "section6dCircumstances": true,
+        "distanceKm": 1000,
+        "delayMinutes": 60
+      },
+      "supports": false
+    }
+  ]
+}
