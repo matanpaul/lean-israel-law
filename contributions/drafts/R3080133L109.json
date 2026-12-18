@@ -1,25 +1,113 @@
 {
   "source": "R3080133L109:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
   "quote": "לא יכרות מלווה חוזה הלוואה שבו שיעור ריבית הפיגורים הידוע במועד כריתת החוזה עולה על שיעור ריבית הפיגורים המרבי הידוע באותו מועד, ולא יקבל תשלום לפי חוזה כאמור",
-  "effect": "The loan contract's late-payment interest rate exceeds the maximum late-payment rate, so §6(a) bars the lender from making the contract and from accepting payment under it.",
-  "limits": "Rates are annual, in basis points, on the same basis as the Second Schedule; both are the rates known when the contract was made. loanContract means a 'loan' under §1 between a lender and a borrower (individual or a designated corporation), not excluded by regulation; it is an input, not decided here. deemedRateApplies means one of §6(c)(1)-(3) holds (no written contract, missing §3(b)(2)-(8), (9) or (11) details, or a non-§4A late-interest base). Literal reading: when §6(c) applies, the highest late rate actually charged replaces the stated rate. Whether a stated rate above the cap still violates §6(a) when §6(c) applies and the charged rate is lower is left open (modeled as not supported). Does not model §6(b) (the mandatory clause), remedies, collection expenses under §7A, transitional dates or the Second Schedule's actual values.",
+  "effect": "For a loan contract made on or after the Amendment No. 5 start day (computed as 25.8.2019) and not taken out of §6 by §15, the contract's late-payment interest rate known when it was made exceeds the maximum late-payment rate known then, so §6(a) bars the lender from making that contract and from accepting payment under it.",
+  "limits": "Rates are annual, in basis points, on the same basis as the Second Schedule; both are the rates known when the contract was made. loanContract means a 'loan' under §1 between a lender and a borrower (individual or a designated corporation), not excluded by regulation; it is an input, not decided here. excludedBy15 (as in R3080133L101 and R3080133L117) means §15 takes the loan out of §6, checked separately from the amendment date: a loan over the indexed amount in §15(b)(1), a loan under an interest-rate order under the Interest Law (§15(b)(2)), a loan given through the holder of a licence to operate a credit intermediation system (§15(d), which excludes §§2-7), a loan with no consideration beyond the amount received or only exchange-rate or CPI linkage (§15(e)), or exempt non-interest credit (§15(f)); then this rule gives no support (example 10, the inputs of example 2 with §15(d) applying). §15(a) does not take the loan out of §6(a), so it is not part of excludedBy15. deemedRateApplies means one of the §6(c) grounds that applies to this lender holds: §6(c)(1) (no written contract) or §6(c)(2) (missing §3(b)(2)-(8), (9) or (11) details), but neither of these when the lender is an individual who did not lend in the course of business (§15(a) excludes §6(c)(1) and (2) for such a lender; a lender who lent to someone who is not a relative is treated as lending in the course of business unless it proves otherwise), or §6(c)(3) (a non-§4A late-interest base), which applies to every lender. For such a non-business individual lender with only a §6(c)(1) or (2) ground, deemedRateApplies is false and the stated rate is tested. Literal reading: when §6(c) applies, the highest late rate actually charged replaces the stated rate. Whether a stated rate above the cap still violates §6(a) when §6(c) applies and the charged rate is lower is left open (modeled as not supported). madeOnOrAfterAmendment5Start (as in R3080133L95 and R3080133L161): the loan contract was made on or after יום התחילה of Amendment No. 5 under its §23(a) (ס\"ח 2663, p. 1223: והוא יחול על חוזה הלוואה שנכרת ביום התחילה ואילך), computed as 25.8.2019, six months after the first regulations (ק\"ת 8180, 25.2.2019) as ס\"ח 2756 (p. 48) sets; the date is computed, not found in an official notice. A change or renewal of an earlier contract counts only if it makes a new loan contract, which this rule does not judge. The pinned §6 (its heading lists Amendment No. 5, תשע\"ז-3, and the 2019 amendment) applies only to such contracts; an earlier contract is governed by the earlier text of §6, which this rule does not model (example 9, the inputs of example 2 for a contract made in 2018: no support). §19(b) (line 281) does not apply §6 itself to contracts made before 1993 and never arises when madeOnOrAfterAmendment5Start is true. Does not model §6(b) (the mandatory clause), remedies, collection expenses under §7A or the Second Schedule's actual values.",
   "facts": {
+    "madeOnOrAfterAmendment5Start": "Bool",
     "loanContract": "Bool",
+    "excludedBy15": "Bool",
     "statedRateBp": "Nat",
     "maxRateBp": "Nat",
     "deemedRateApplies": "Bool",
     "highestChargedBp": "Nat"
   },
-  "when": "loanContract and ((not deemedRateApplies and statedRateBp > maxRateBp) or (deemedRateApplies and highestChargedBp > maxRateBp))",
+  "when": "madeOnOrAfterAmendment5Start and loanContract and not excludedBy15 and ((not deemedRateApplies and statedRateBp > maxRateBp) or (deemedRateApplies and highestChargedBp > maxRateBp))",
   "requires": "statedRateBp > maxRateBp or highestChargedBp > maxRateBp",
   "examples": [
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "statedRateBp": 1500,
         "maxRateBp": 1500,
         "deemedRateApplies": false,
-        "highestChargedBp": 0
+        "highestChargedBp": 0,
+        "excludedBy15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 1501,
+        "maxRateBp": 1500,
+        "deemedRateApplies": false,
+        "highestChargedBp": 0,
+        "excludedBy15": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 1200,
+        "maxRateBp": 1500,
+        "deemedRateApplies": false,
+        "highestChargedBp": 1800,
+        "excludedBy15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": false,
+        "statedRateBp": 3000,
+        "maxRateBp": 1500,
+        "deemedRateApplies": false,
+        "highestChargedBp": 0,
+        "excludedBy15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 1200,
+        "maxRateBp": 1500,
+        "deemedRateApplies": true,
+        "highestChargedBp": 1800,
+        "excludedBy15": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 1200,
+        "maxRateBp": 1500,
+        "deemedRateApplies": true,
+        "highestChargedBp": 1500,
+        "excludedBy15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 1200,
+        "maxRateBp": 1500,
+        "deemedRateApplies": true,
+        "highestChargedBp": 1501,
+        "excludedBy15": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "statedRateBp": 2000,
+        "maxRateBp": 1500,
+        "deemedRateApplies": true,
+        "highestChargedBp": 1400,
+        "excludedBy15": false
       },
       "supports": false
     },
@@ -29,67 +117,21 @@
         "statedRateBp": 1501,
         "maxRateBp": 1500,
         "deemedRateApplies": false,
-        "highestChargedBp": 0
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "loanContract": true,
-        "statedRateBp": 1200,
-        "maxRateBp": 1500,
-        "deemedRateApplies": false,
-        "highestChargedBp": 1800
+        "highestChargedBp": 0,
+        "madeOnOrAfterAmendment5Start": false,
+        "excludedBy15": false
       },
       "supports": false
     },
     {
       "input": {
-        "loanContract": false,
-        "statedRateBp": 3000,
+        "madeOnOrAfterAmendment5Start": true,
+        "loanContract": true,
+        "excludedBy15": true,
+        "statedRateBp": 1501,
         "maxRateBp": 1500,
         "deemedRateApplies": false,
         "highestChargedBp": 0
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "loanContract": true,
-        "statedRateBp": 1200,
-        "maxRateBp": 1500,
-        "deemedRateApplies": true,
-        "highestChargedBp": 1800
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "loanContract": true,
-        "statedRateBp": 1200,
-        "maxRateBp": 1500,
-        "deemedRateApplies": true,
-        "highestChargedBp": 1500
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "loanContract": true,
-        "statedRateBp": 1200,
-        "maxRateBp": 1500,
-        "deemedRateApplies": true,
-        "highestChargedBp": 1501
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "loanContract": true,
-        "statedRateBp": 2000,
-        "maxRateBp": 1500,
-        "deemedRateApplies": true,
-        "highestChargedBp": 1400
       },
       "supports": false
     }
