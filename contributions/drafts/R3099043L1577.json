@@ -1,0 +1,87 @@
+{
+  "source": "R3099043L1577:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "עסקה למכירת טובין, למעט מזון, שכללה פנייה שיווקית כהגדרתה [[בסעיף 16ב(א)]], למעט פנייה שיווקית שנעשתה לאחר שהצרכן פנה לעוסק וביקש ממנו שיחזור אליו.",
+  "effect": "עסקה למכירת טובין שאינם מזון נכללת בפרט 1 לתוספת התשיעית אם כללה פנייה שיווקית שלא קדמה לה בקשת הצרכן מהעוסק לחזור אליו.",
+  "limits": "לפי מועד התחילה שבנוסח המצורף, 22.3.2027. הקלט הוא תאריך בחינה תקין בתבנית YYYYMMDD. נבחנת עסקה מסוג אחד עם לכל היותר פנייה שיווקית אחת. סיווג הטובין והפנייה לפי סעיף 16ב(א) והעובדה שהצרכן פנה לעוסק וביקש שיחזור אליו לפני הפנייה השיווקית נקבעים מבחוץ. הסיווג אינו קובע אם התקיימו תנאי סעיף 16ד(ב) או אם חלה חובת הקלטה.",
+  "facts": {
+    "assessmentDate": "Nat",
+    "goodsSale": "Bool",
+    "food": "Bool",
+    "marketingCall": "Bool",
+    "requestedCallback": "Bool"
+  },
+  "when": "assessmentDate >= 20270322 and goodsSale and not food and marketingCall and not requestedCallback",
+  "requires": "marketingCall and not requestedCallback",
+  "examples": [
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "goodsSale": true,
+        "food": false,
+        "marketingCall": true,
+        "requestedCallback": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDate": 20270321,
+        "goodsSale": true,
+        "food": false,
+        "marketingCall": true,
+        "requestedCallback": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "goodsSale": true,
+        "food": true,
+        "marketingCall": true,
+        "requestedCallback": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "goodsSale": true,
+        "food": false,
+        "marketingCall": true,
+        "requestedCallback": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "goodsSale": true,
+        "food": false,
+        "marketingCall": false,
+        "requestedCallback": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "goodsSale": false,
+        "food": false,
+        "marketingCall": true,
+        "requestedCallback": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "goodsSale": true,
+        "food": false,
+        "marketingCall": true,
+        "requestedCallback": false
+      },
+      "supports": true
+    }
+  ]
+}
