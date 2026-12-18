@@ -1,0 +1,160 @@
+{
+  "source": "R2973093L48:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
+  "quote": "לא יזדקק בית־הדין האזורי לעבודה לתובענה בשל הפרת הוראות חוק זה שהוגשה לאחר שחלפו שלוש שנים מיום שנוצרה עילת התובענה; ואולם, בחישוב תקופת ההתיישנות לא תבוא במניין תקופה שלא תעלה על שנתיים שמיום הגשת תלונה באותו עניין לנציב תלונות הציבור לפי [[חוק מבקר המדינה, התשי\"ח-1958 [נוסח משולב]]], ועד לסיום הטיפול בתלונה ובירורה על ידו, על אף הוראות [[סעיף 45(א)(2) לחוק האמור]]",
+  "effect": "The regional labour court may not entertain a civil claim for violating this law that was filed more than three years after the cause of action arose. The three years are extended by the time from filing a complaint on the same matter with the Public Complaints Commissioner until the Commissioner finished handling it, counting at most two years of that time. The rule supports the bar only when the filing is late even on the longest calendar reading (three years as 1096 days, the two-year cap as 731 days).",
+  "limits": "Models only the time bar on a civil claim (תובענה) for violating this law in the regional labour court. It does not cover a prosecution under section 5א, a claim in another forum, or the other grounds in sections 3(b), 3(c) and 4. Inputs: daysCauseToFiling is the days from the day the cause of action arose to the day the claim was filed, not to today or to the hearing. commissionerComplaintSameMatter is true only for a complaint on the same matter filed with the Public Complaints Commissioner under the State Comptroller Law, not for a complaint to the employer, the police or a ministry; with no such complaint use false and 0. commissionerHandlingDays is the days from filing that complaint to the end of its handling and examination, or to the claim filing date if handling was still running then. The rule ignores it when the complaint fact is false (one example enters 500 for an unrelated complaint to show that it gives no extension). Counting: the passage speaks of calendar years, so the rule is deliberately conservative. It takes three years as at most 1096 days and the two-year cap as at most 731 days, and it supports the bar only when daysCauseToFiling exceeds 1096 plus the handling days (handling days capped at 731). A filing at 1095 or 1096 days, plus the excluded days, is left open because a Feb 29 may or may not fall in the span. How the first and last day are counted, and how years are counted when part of the span is excluded, were not checked. Cap: 'a period not exceeding two years' is read as a cap on the excluded time. Two competing readings are not adopted: that nothing is excluded when handling takes more than two years (the 1500-day, 800-handling example tests this) and that all handling time is excluded with no cap (the 1828-day, 800-handling example tests this). The 1827-day, 800-handling example shows the cap reached with the claim still open. The excluded time actually allowed can be shorter than commissionerHandlingDays, for example when the complaint was filed before the cause arose or after the three years had already run, which the text does not address, so a false result can still be barred in law. The clause 'על אף הוראות סעיף 45(א)(2) לחוק האמור' makes the exclusion apply despite that section of the State Comptroller Law. That law is not staged and the clause was not read, so it may widen the exclusion beyond what is modeled. Also not modeled: whether the court raises the bar itself or only on a defence, tolling or extension under other laws kept by section 7, transitional rules for the amendments marked in the heading, and what counts as the date the cause of action arose, which is an external judgment. A false result only means this passage alone does not establish the bar.",
+  "facts": {
+    "civilClaimInRegionalLabourCourt": "Bool",
+    "daysCauseToFiling": "Nat",
+    "commissionerComplaintSameMatter": "Bool",
+    "commissionerHandlingDays": "Nat"
+  },
+  "when": "civilClaimInRegionalLabourCourt and ((not commissionerComplaintSameMatter and daysCauseToFiling > 1096) or (commissionerComplaintSameMatter and commissionerHandlingDays <= 731 and daysCauseToFiling > 1096 + commissionerHandlingDays) or (commissionerComplaintSameMatter and commissionerHandlingDays > 731 and daysCauseToFiling > 1827))",
+  "requires": "daysCauseToFiling > 1096",
+  "examples": [
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1097,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1096,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1095,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 400,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1396,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1397,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1097,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 500,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1827,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1828,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1827,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1828,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1500,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": true,
+        "daysCauseToFiling": 1300,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": false,
+        "daysCauseToFiling": 2000,
+        "commissionerComplaintSameMatter": false,
+        "commissionerHandlingDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimInRegionalLabourCourt": false,
+        "daysCauseToFiling": 2000,
+        "commissionerComplaintSameMatter": true,
+        "commissionerHandlingDays": 200
+      },
+      "supports": false
+    }
+  ]
+}
