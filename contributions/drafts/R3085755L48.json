@@ -2,7 +2,7 @@
   "source": "R3085755L48:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "המשכיר חייב, תוך זמן סביר לאחר שקיבל דרישה לכך מאת השוכר, לתקן במושכר",
   "effect": "A defect the landlord must repair under §7 was not repaired within a reasonable time after the landlord received the tenant's demand, so the landlord is in breach of the §7(a) repair duty.",
-  "limits": "defect means something that substantially interferes with ordinary or agreed use of the leased property or of the landlord's property serving it, present at delivery or arising later. tenantLiable means the tenant is liable for it under the Bailees Law. notOnLandlord means that by agreement or custom the repair is not the landlord's. section10Exception means the §10 exception applies to this defect (as modeled in R3085755L66): it resulted from circumstances the landlord did not and should not have known of at formation or did not and should not have foreseen, could not prevent, and repair in those circumstances is impossible or would impose a fundamentally different obligation; then the defect is not a ground for a repair demand, damages or reimbursement under §9(a)(1). It is checked separately from notOnLandlord, which covers only agreement or custom. daysSinceReceipt counts days from when the landlord received the tenant's demand; reasonableDays is the reasonable time, an input, at least 1 day; a zero reasonable time is not supported (the text gives the landlord some time to repair). repaired means the landlord repaired it (for movables, a reasonable replacement under §7(b) counts). longLease means a long-term lease under §3 of the Land Law, which §7(e) excludes. residentialPartF means a residential lease covered by Part F; there §25H(b) applies \"notwithstanding §7\" with its own 30-day and 3-day limits, so this rule is not supported. The effect is the breach conclusion after §10, not just the ordinary §7 timing test. Does not model the tenant's remedies under §9 or replacement demands under §7(c).",
+  "limits": "defect means something that substantially interferes with ordinary or agreed use of the leased property or of the landlord's property serving it, present at delivery or arising later. tenantLiable means the tenant is liable for it under the Bailees Law. notOnLandlord means that by agreement or custom the repair is not the landlord's. section10Exception means the §10 exception applies to this defect (as modeled in R3085755L66): it resulted from circumstances the landlord did not and should not have known of at formation or did not and should not have foreseen, could not prevent, and repair in those circumstances is impossible or would impose a fundamentally different obligation; then the defect is not a ground for a repair demand, damages or reimbursement under §9(a)(1). It is checked separately from notOnLandlord, which covers only agreement or custom. daysSinceReceipt counts days from when the landlord received the tenant's demand; reasonableDays is the reasonable time, an input, at least 1 day; a zero reasonable time is not supported (the text gives the landlord some time to repair). repaired means the landlord repaired it (for movables, a reasonable replacement under §7(b) counts). longLease means a long-term lease under §3 of the Land Law, which §7(e) excludes. residentialPartF means a residential lease covered by Part F; there §25H(b) applies \"notwithstanding §7\" with its own 30-day and 3-day limits, so this rule is not supported. The effect is the breach conclusion after §10, not just the ordinary §7 timing test. Does not model the tenant's remedies under §9 or replacement demands under §7(c). transactionFrom1972 means the lease or loan was made on or after 1 January 1972, when this Law took effect (§34); for a transaction made earlier the prior law continues to apply, so the rule is not supported.",
   "facts": {
     "defect": "Bool",
     "tenantLiable": "Bool",
@@ -12,9 +12,10 @@
     "reasonableDays": "Nat",
     "repaired": "Bool",
     "longLease": "Bool",
-    "residentialPartF": "Bool"
+    "residentialPartF": "Bool",
+    "transactionFrom1972": "Bool"
   },
-  "when": "defect and not tenantLiable and not notOnLandlord and not section10Exception and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and not repaired and not longLease and not residentialPartF",
+  "when": "defect and not tenantLiable and not notOnLandlord and not section10Exception and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and not repaired and not longLease and not residentialPartF and transactionFrom1972",
   "requires": "daysSinceReceipt > reasonableDays and not repaired",
   "examples": [
     {
@@ -27,7 +28,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -41,7 +43,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -55,7 +58,8 @@
         "reasonableDays": 14,
         "repaired": true,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -69,7 +73,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -83,7 +88,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -97,7 +103,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -111,7 +118,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": true,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -125,7 +133,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": true
+        "residentialPartF": true,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -139,7 +148,8 @@
         "reasonableDays": 14,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -153,7 +163,8 @@
         "reasonableDays": 0,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -167,9 +178,25 @@
         "reasonableDays": 1,
         "repaired": false,
         "longLease": false,
-        "residentialPartF": false
+        "residentialPartF": false,
+        "transactionFrom1972": true
       },
       "supports": true
+    },
+    {
+      "input": {
+        "defect": true,
+        "tenantLiable": false,
+        "notOnLandlord": false,
+        "section10Exception": false,
+        "daysSinceReceipt": 15,
+        "reasonableDays": 14,
+        "repaired": false,
+        "longLease": false,
+        "residentialPartF": false,
+        "transactionFrom1972": false
+      },
+      "supports": false
     }
   ]
 }
