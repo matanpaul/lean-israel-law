@@ -1,0 +1,217 @@
+{
+  "source": "R3011349L78:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "העיצום הכספי יהיה לפי סכומו המעודכן ביום מסירת דרישת התשלום, ולגבי מעסיק שלא טען את טענותיו לפני הממונה כאמור [[בסעיף 7(ג)]] - ביום מסירת ההודעה על כוונת החיוב; הוגש ערר לפי [[סעיף 18]] או ערעור לפי [[סעיף 21]], וועדת הערר, בית הדין האזורי או בית הדין הארצי, לפי העניין, הורו על עיכוב תשלומו של העיצום הכספי - יהיה סכום העיצום הכספי לפי סכומו המעודכן ביום ההחלטה בערר או בערעור",
+  "effect": "For an employer who filed no written arguments with the Commissioner within the 30 days after delivery of the notice of intent to charge (so the notice is treated as a payment demand at the end of those 30 days under section 7(ג)), where no actual payment demand was delivered and no stay of payment was ordered on an appeal, the base monetary sanction is the section 3 amount as updated on the day the notice of intent was delivered, and not as updated on the later day on which the notice is treated as a demand.",
+  "limits": "Models only which day's updated amount fixes the base sanction in the clause of section 9(א) on an employer who did not argue, plus the stay exception. It does not compute any amount. The three amounts are inputs. They are assumed to be positive multiples of 10 shekels, as section 9(ב) rounds them, and are not validated. amountOnNoticeDay is the section 3 amount for this violation and this kind of employer (individual outside a business, or other), as updated under 9(ב) on the day the notice was delivered. amountOnDeemedDemandDay is the same amount as updated on the day the notice is treated as a payment demand under 7(ג), the end of the 30 days. The two differ only if a 1 January update (9(ב)) falls between those days, and a lower later figure is not excluded. baseAmountCharged is the base figure charged, before section 4 additions, section 8 reductions and section 11 interest and arrears. The equality baseAmountCharged == amountOnNoticeDay is a consistency check on a stated charge and not a derivation of the amount. The last conjunct of when is implied by that equality. It restates the contrast with the general limb and is kept so that the competing amount is an explicit input. requires restates the deadline, the no-arguments condition and the stay exception from when and is not an independent legal test. Who is covered: 'employer' follows the chapter definition in section 3, which also covers any other person with a duty under a Second Schedule provision. The State is treated like any employer (section 50). Not checked and left open: service orderers (section 16(ב) applies sub-chapter A except section 14, with the necessary changes, after the section 16(א) warning), a corporation's general manager sanctioned at 50% under section 14(ג), and whether the section 7(ג) deeming reaches them. A payment demand for a continuing violation after an administrative warning (section 15(ד)(1)) follows no notice of intent, so noticeDelivered does not fit it and the general demand-day limb applies. Not applied: an employer who filed arguments in time (the demand-delivery day applies instead) and the stay clause (the decision day applies). Day counting follows Interpretation Law section 10(א) and (ג) as staged in sources/2934042.txt, not checked for later amendment. The delivery day is day 0 and is not counted. daysSinceNotice is the number of days that have fully passed after the delivery day, up to the date the amount is asked about, so 30 means the 30th day has ended ('בתום 30 הימים' in 7(ג)). This matches the sibling draft R3011349L67. periodLastDay is the last day of the 30-day period, normally 30. Under section 10(ג) a rest, recess or holiday day counts inside a period but not as its last day, so if day 30 is such a day the period runs on and the input is a later day. It is supplied by the reader and not computed from a calendar. The example with no notice uses an arbitrary day count of 0. Late arguments filed after day 30 are treated as not filed within the 30 days, following the wording of 7(ג). Whether the Commissioner may still consider them is open. If an actual demand under 7(ב)(1) was delivered (actualDemandDelivered), the demand-day limb may apply, so this rule alone does not establish the amount. Filing an appeal alone does not stay payment (section 22(א)), so stayOrderedOnAppeal is true only if the committee or court ordered otherwise. False covers no appeal and an appeal without a stay, and the date is the same in both. True is treated as an exception and leaves other grounds open. Whether the stay clause also covers an employer who did not argue, and whether such an employer can appeal a deemed demand under section 18, which speaks of a decision under section 7, are unresolved. Not checked: validity of the notice (section 5), proof of the delivery date, publication of updated amounts (9(ג)), commencement (section 53) and the effect of the amendment of section 9 marked תשע\"ד in the source heading. Amounts in the examples are fictional round numbers, and 6,100 stands for the amount after a 1 January update. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "argumentsWithin30Days": "Bool",
+    "actualDemandDelivered": "Bool",
+    "stayOrderedOnAppeal": "Bool",
+    "periodLastDay": "Nat",
+    "daysSinceNotice": "Nat",
+    "amountOnNoticeDay": "Nat",
+    "amountOnDeemedDemandDay": "Nat",
+    "baseAmountCharged": "Nat"
+  },
+  "when": "noticeDelivered and not argumentsWithin30Days and not actualDemandDelivered and not stayOrderedOnAppeal and daysSinceNotice >= 30 and daysSinceNotice >= periodLastDay and baseAmountCharged == amountOnNoticeDay and (amountOnDeemedDemandDay == amountOnNoticeDay or baseAmountCharged != amountOnDeemedDemandDay)",
+  "requires": "not argumentsWithin30Days and not stayOrderedOnAppeal and daysSinceNotice >= 30",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6000,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 30,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 29,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 31,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 400,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 31,
+        "daysSinceNotice": 30,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 31,
+        "daysSinceNotice": 31,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": true,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6000,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": true,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 60,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": true,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6100,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 0,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6000,
+        "baseAmountCharged": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsWithin30Days": false,
+        "actualDemandDelivered": false,
+        "stayOrderedOnAppeal": false,
+        "periodLastDay": 30,
+        "daysSinceNotice": 45,
+        "amountOnNoticeDay": 6000,
+        "amountOnDeemedDemandDay": 6000,
+        "baseAmountCharged": 3000
+      },
+      "supports": false
+    }
+  ]
+}
