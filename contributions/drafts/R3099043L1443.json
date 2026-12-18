@@ -1,0 +1,95 @@
+{
+  "source": "R3099043L1443:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "שירות של חבילות תיירות ונופש היוצאות מישראל, ובלבד שמחירן בשקלים חדשים ייקבע לפי שער המכירה האחרון ביום העסקים שקדם למועד התשלום, כפי שפורסם בעיתון יומי בישראל.",
+  "effect": "בחבילת תיירות ונופש היוצאת מישראל מתקיים תנאי שער החליפין שבפרט 4 לחלק ב׳ בתוספת הראשונה כשמחירה בשקלים נקבע לפי שער המכירה האחרון ביום העסקים שקדם לתשלום, כפי שפורסם בעיתון יומי בישראל.",
+  "limits": "נבחן תשלום יחיד ביום עסקים במסגרת סעיף 17ז(ב). הימים הם מספרים סידוריים של ימי עסקים רצופים, בלי לספור ימים שאינם ימי עסקים. שער המכירה הוא שער להעברות והמחאות שבו בנק בישראל מוכר את המטבע. זיהוי החבילה, השער ששימש לקביעת המחיר ופרסומו נבדקים חיצונית. אין הכרעה בבחירה בין בנקים, בהצגת המחיר הכולל או בפטור לפי סעיף 17ז(א).",
+  "facts": {
+    "outboundPackage": "Bool",
+    "usesBankSaleRate": "Bool",
+    "lastRateOfDay": "Bool",
+    "inIsraeliDaily": "Bool",
+    "rateBusinessDay": "Nat",
+    "paymentBusinessDay": "Nat"
+  },
+  "when": "outboundPackage and usesBankSaleRate and lastRateOfDay and inIsraeliDaily and rateBusinessDay + 1 == paymentBusinessDay",
+  "requires": "usesBankSaleRate and rateBusinessDay < paymentBusinessDay",
+  "examples": [
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 17,
+        "paymentBusinessDay": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 18,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 16,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": false,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 17,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": false,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 17,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outboundPackage": true,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": false,
+        "rateBusinessDay": 17,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outboundPackage": false,
+        "usesBankSaleRate": true,
+        "lastRateOfDay": true,
+        "inIsraeliDaily": true,
+        "rateBusinessDay": 17,
+        "paymentBusinessDay": 18
+      },
+      "supports": false
+    }
+  ]
+}
