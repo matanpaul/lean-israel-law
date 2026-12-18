@@ -2,25 +2,23 @@
   "source": "R3080133L132:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
   "quote": "יצרף לכתב התביעה או לבקשה העתק של חוזה ההלוואה וכן העתק של פסק הדין או את השטר, לפי העניין",
   "effect": "The lender's court claim or execution application on a loan contract lacks the attachments §8(a) requires, so it does not comply with §8(a).",
-  "limits": "lenderFiled means a lender filed a court claim against a borrower, or an application to the execution office to enforce a judgment, a bill or a fixed-sum claim. onLoanContract means the filing concerns a loan contract under §1 with a borrower as defined there. attachedContract means a copy of the loan contract is attached. institutionalLender means a lender listed in the §1 definition. attachedRecordWith3b means the institutional lender attached, instead of the contract, an institutional record under §35 of the Evidence Ordinance that complies with the law and includes every detail §3(b) requires. needsJudgmentOrBill means the application enforces a judgment or a bill; attachedJudgmentOrBill means the judgment copy or the bill is attached. excludedWholeLaw means §15(e) or §15(f) or regulations under the §1 definition of loan take the transaction out of the whole law; §15(a) and §15(d) do not exclude §8. Does not model the §8(b) particulars or what the court or registrar does about a missing attachment.",
+  "limits": "lenderFiled means a lender filed a court claim against a borrower, or an application to the execution office to enforce a judgment, a bill or a fixed-sum claim. attachedContract means a copy of the loan contract is attached. institutionalLender means a lender listed in the §1 definition. attachedRecordWith3b means the institutional lender attached, instead of the contract, an institutional record under §35 of the Evidence Ordinance that complies with the law and includes every detail §3(b) requires. needsJudgmentOrBill means the application enforces a judgment or a bill; attachedJudgmentOrBill means the judgment copy or the bill is attached. Does not model the §8(b) particulars or what the court or registrar does about a missing attachment. thisLawAppliesToLoan (as in R3080133L147, R3080133L155 and R3080133L161, here for §8): the filing is in connection with a loan contract (חוזה הלוואה), and, under this Law and its regulations as in force when the contract was made, the credit is a הלוואה (§1) given by a מלווה (§1) to a לווה (§1), that is an individual or a corporation of a type designated under §15ג for a part of this Law that includes §8; §15ג does not deem it not a loan; no regulation under the definition of הלוואה excludes its type wholly or as to §8; §15(e) and (f) do not exclude it; and for a contract made before this Law came into force, §19(b) (line 281) applies §§7 to 14 to it, which it does only where the contract's cost of credit or late interest exceeds double the maximum under §5 or §6. Partial exclusions that omit §8 (§15(a), (b) and (d), item (4) of the First Schedule) do not make it false. It is false for a contract made before this Law came into force whose rates do not exceed that double (example 8, a 1992 contract at one and a half times the maximum, with no contract attached: no support), and for a loan with nothing to pay beyond the amount received (§15(e)). This input replaces the earlier onLoanContract and excludedWholeLaw inputs and keeps both of their tests. The pinned wording of §8 is applied; whether the 1993 text of §8 governs a contract made before 25.8.2019 is not decided here (see R3080133L161).",
   "facts": {
     "lenderFiled": "Bool",
-    "onLoanContract": "Bool",
-    "excludedWholeLaw": "Bool",
+    "thisLawAppliesToLoan": "Bool",
     "attachedContract": "Bool",
     "institutionalLender": "Bool",
     "attachedRecordWith3b": "Bool",
     "needsJudgmentOrBill": "Bool",
     "attachedJudgmentOrBill": "Bool"
   },
-  "when": "lenderFiled and onLoanContract and not excludedWholeLaw and ((not attachedContract and not (institutionalLender and attachedRecordWith3b)) or (needsJudgmentOrBill and not attachedJudgmentOrBill))",
+  "when": "lenderFiled and thisLawAppliesToLoan and ((not attachedContract and not (institutionalLender and attachedRecordWith3b)) or (needsJudgmentOrBill and not attachedJudgmentOrBill))",
   "requires": "not attachedContract or (needsJudgmentOrBill and not attachedJudgmentOrBill)",
   "examples": [
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
@@ -32,8 +30,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
@@ -45,8 +42,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": true,
         "attachedRecordWith3b": true,
@@ -58,8 +54,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": true,
@@ -71,8 +66,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": true,
         "attachedRecordWith3b": false,
@@ -84,8 +78,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
@@ -97,8 +90,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
@@ -110,8 +102,7 @@
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": false,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": false,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
@@ -123,21 +114,7 @@
     {
       "input": {
         "lenderFiled": false,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
-        "attachedContract": false,
-        "institutionalLender": false,
-        "attachedRecordWith3b": false,
-        "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": true,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
