@@ -1,0 +1,115 @@
+{
+  "source": "R3081331L327:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "בביטוח אחריות רשאי המבטח - ולפי דרישת הצד השלישי חייב הוא - לשלם לצד השלישי את תגמולי הביטוח שהמבטח חייב למבוטח",
+  "effect": "The liability insurer must pay the third party, on demand, the benefits it owes the insured.",
+  "limits": "Reads the 30-day written notice condition as applying to the duty on demand as well as the permission to pay. The objection window is open through day 30 after written notice to the insured, so the rule applies only from day 31, once it has expired without objection; on day 30 an objection may still be made. `insuredObjectedInTime` means an objection was made within the window. Defences the insurer has against the insured also apply against the third party and must be resolved before the amount owed is known. Excludes reinsurance, marine and aviation insurance (§72(a)); orders under §72(b) are not modeled. The section cannot be contracted out of (§71(a)). A failed test leaves other routes, including §69, open.",
+  "facts": {
+    "liabilityInsurance": "Bool",
+    "excludedClass": "Bool",
+    "thirdPartyDemands": "Bool",
+    "writtenNoticeToInsured": "Bool",
+    "daysSinceNotice": "Nat",
+    "insuredObjectedInTime": "Bool",
+    "amountOwedToInsured": "Nat"
+  },
+  "when": "liabilityInsurance and not excludedClass and thirdPartyDemands and writtenNoticeToInsured and daysSinceNotice > 30 and not insuredObjectedInTime and amountOwedToInsured > 0",
+  "requires": "writtenNoticeToInsured and daysSinceNotice > 30 and not insuredObjectedInTime",
+  "examples": [
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 30,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 29,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": true,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": false,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": false,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": true,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "excludedClass": false,
+        "thirdPartyDemands": true,
+        "writtenNoticeToInsured": true,
+        "daysSinceNotice": 31,
+        "insuredObjectedInTime": false,
+        "amountOwedToInsured": 0
+      },
+      "supports": false
+    }
+  ]
+}
