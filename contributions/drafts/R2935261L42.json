@@ -1,17 +1,19 @@
 {
   "source": "R2935261L42:d23830bd53925d55f72e9c8158d9cab88def50e02193206f28fa84af91730663",
   "quote": "אין הנושה רשאי לדרוש מן הערב מילוי ערבותו בלי שדרש תחילה מן החייב קיום חיובו, אלא באחת הנסיבות האלה",
-  "effect": "The guaranteed debt is due and unpaid, and the creditor first demanded performance from the debtor or one of the §8 exceptions applies, so the creditor may demand that the guarantor pay.",
-  "limits": "debtDue means the guaranteed obligation is due and not performed. demandedFromDebtor means the creditor first demanded performance from the debtor. guarantorWaived means the guarantor waived that demand (§8(1)); §32 does not list §8, so an individual guarantor may waive it. insolvencyOrder means a receivership or winding-up order against the debtor (§8(2)). deadAbroadOrHard means the debtor died, is outside Israel, or a demand involves special difficulty (§8(3)). protectedGuarantor means a protected guarantor under §19 and Chapter B; then §27 requires a judgment and exhausted execution first, and \"suing\" includes a demand for payment, so this rule is not supported. Does not model §26 notice, §25 additions or the guarantee amount.",
+  "effect": "The guaranteed debt is due and unpaid, the guarantee is otherwise enforceable against the guarantor, it is not an early repayment the individual guarantor is released from under §26(ד)(1), and the creditor first demanded performance from the debtor or one of the §8 exceptions applies, so the creditor may demand that the guarantor pay.",
+  "limits": "debtDue means the guaranteed obligation is due and not performed. demandedFromDebtor means the creditor first demanded performance from the debtor. guarantorWaived means the guarantor waived that demand (§8(1)); §32 does not list §8, so an individual guarantor may waive it. insolvencyOrder means a receivership or winding-up order against the debtor (§8(2)). deadAbroadOrHard means the debtor died, is outside Israel, or a demand involves special difficulty (§8(3)). protectedGuarantor means a protected guarantor under §19 and Chapter B; then §27 requires a judgment and exhausted execution first, and \"suing\" includes a demand for payment, so this rule is not supported. acceleratedWithoutNotice26d means the amount demanded is due only because the creditor accelerated an instalment loan for late payment, the guarantor is an individual guarantor (§19), and the creditor did not notify that guarantor at least 15 days in advance; under §26(ד)(1) the individual guarantor is then not liable for the early repayment, so this rule is not supported. The installment option in §26(ד)(2)-(3) and the 90-day default notice in §26(א) (companion R2935261L139) are not modeled. guaranteeOtherwiseEnforceable (as in R2935261L131) means the guarantor is not released or exempt on any other ground, including the release of an individual guarantor whose guarantee contract states no fixed amount (§21(b), companion R2935261L97), the §23(a)(1) and §23(a)(5) exemptions for non-disclosure, and form requirements; this is checked before calling this rule, and when it is false this rule does not support a payment demand (example 9, the inputs of example 1 for a non-protected individual guarantor whose contract states no fixed sum). Does not model §25 additions or the guarantee amount.",
   "facts": {
     "debtDue": "Bool",
     "demandedFromDebtor": "Bool",
     "guarantorWaived": "Bool",
     "insolvencyOrder": "Bool",
     "deadAbroadOrHard": "Bool",
-    "protectedGuarantor": "Bool"
+    "protectedGuarantor": "Bool",
+    "acceleratedWithoutNotice26d": "Bool",
+    "guaranteeOtherwiseEnforceable": "Bool"
   },
-  "when": "debtDue and not protectedGuarantor and (demandedFromDebtor or guarantorWaived or insolvencyOrder or deadAbroadOrHard)",
+  "when": "debtDue and guaranteeOtherwiseEnforceable and not protectedGuarantor and not acceleratedWithoutNotice26d and (demandedFromDebtor or guarantorWaived or insolvencyOrder or deadAbroadOrHard)",
   "requires": "debtDue and not protectedGuarantor",
   "examples": [
     {
@@ -21,7 +23,9 @@
         "guarantorWaived": false,
         "insolvencyOrder": false,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": true
     },
@@ -32,7 +36,9 @@
         "guarantorWaived": true,
         "insolvencyOrder": false,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": true
     },
@@ -43,7 +49,9 @@
         "guarantorWaived": false,
         "insolvencyOrder": true,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": true
     },
@@ -54,7 +62,9 @@
         "guarantorWaived": false,
         "insolvencyOrder": false,
         "deadAbroadOrHard": true,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": true
     },
@@ -65,7 +75,9 @@
         "guarantorWaived": false,
         "insolvencyOrder": false,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": false
     },
@@ -76,7 +88,22 @@
         "guarantorWaived": false,
         "insolvencyOrder": false,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": true
+        "protectedGuarantor": true,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtDue": true,
+        "demandedFromDebtor": true,
+        "guarantorWaived": false,
+        "insolvencyOrder": false,
+        "deadAbroadOrHard": false,
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": true,
+        "guaranteeOtherwiseEnforceable": true
       },
       "supports": false
     },
@@ -87,7 +114,22 @@
         "guarantorWaived": false,
         "insolvencyOrder": false,
         "deadAbroadOrHard": false,
-        "protectedGuarantor": false
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtDue": true,
+        "demandedFromDebtor": true,
+        "guarantorWaived": false,
+        "insolvencyOrder": false,
+        "deadAbroadOrHard": false,
+        "protectedGuarantor": false,
+        "acceleratedWithoutNotice26d": false,
+        "guaranteeOtherwiseEnforceable": false
       },
       "supports": false
     }
