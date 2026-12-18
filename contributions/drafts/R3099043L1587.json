@@ -1,0 +1,95 @@
+{
+  "source": "R3099043L1587:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "עסקה מתמשכת למתן שירות תיקונים ותחזוקה; לעניין זה, \"עסקה מתמשכת\" - עסקה אשר כללה התחייבות של העוסק למתן שירות מזמן לזמן במהלך תקופה שנקבעה (בהגדרה זו - תקופת ההתחייבות) והתחייבות של הצרכן לתשלום בעבור תקופת ההתחייבות לרבות תשלום עיתי.",
+  "effect": "עסקה לשירות תיקונים ותחזוקה נכללת בפרט 8 לתוספת התשיעית כשהעוסק התחייב לשירות מזמן לזמן בתקופה שנקבעה והצרכן התחייב לשלם בעדה, לרבות בתשלומים עיתיים.",
+  "limits": "הכלל משתמש בהגדרת עסקה מתמשכת שבפרט 8 ובמועד התחילה שבנוסח המצורף, 22.3.2027. תאריך הבחינה תקין בתבנית YYYYMMDD. תוכן ההתחייבויות נקבע מבחוץ. נבחנו תשלום אחד בעד כל התקופה ותשלום עיתי בעדה, ללא דרישה שהתשלום כבר בוצע. העסקה מסווגת כאן בלבד, וחובת הקלטה ותנאי סעיף 16ד(ב) נבחנים בנפרד.",
+  "facts": {
+    "assessmentDate": "Nat",
+    "repairAndMaintenance": "Bool",
+    "periodSet": "Bool",
+    "recurringServicePromised": "Bool",
+    "singlePeriodPaymentPromised": "Bool",
+    "periodicPaymentsPromised": "Bool"
+  },
+  "when": "assessmentDate >= 20270322 and repairAndMaintenance and periodSet and recurringServicePromised and (singlePeriodPaymentPromised or periodicPaymentsPromised)",
+  "requires": "recurringServicePromised and (singlePeriodPaymentPromised or periodicPaymentsPromised)",
+  "examples": [
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "repairAndMaintenance": true,
+        "periodSet": true,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": true,
+        "periodicPaymentsPromised": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDate": 20270323,
+        "repairAndMaintenance": true,
+        "periodSet": true,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": false,
+        "periodicPaymentsPromised": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDate": 20270321,
+        "repairAndMaintenance": true,
+        "periodSet": true,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": false,
+        "periodicPaymentsPromised": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "repairAndMaintenance": true,
+        "periodSet": true,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": false,
+        "periodicPaymentsPromised": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "repairAndMaintenance": true,
+        "periodSet": true,
+        "recurringServicePromised": false,
+        "singlePeriodPaymentPromised": true,
+        "periodicPaymentsPromised": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "repairAndMaintenance": true,
+        "periodSet": false,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": false,
+        "periodicPaymentsPromised": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDate": 20270322,
+        "repairAndMaintenance": false,
+        "periodSet": true,
+        "recurringServicePromised": true,
+        "singlePeriodPaymentPromised": true,
+        "periodicPaymentsPromised": false
+      },
+      "supports": false
+    }
+  ]
+}
