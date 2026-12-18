@@ -1,16 +1,18 @@
 {
   "source": "R2935473L25:8c94579a8831757faf9c1aeea76b2fe5eb030de03d66ece06be09d049c11c665",
   "quote": "הנפגע זכאי לאכיפת החוזה, זולת אם נתקיימה אחת מאלה",
-  "effect": "No §3 exception applies, so the injured party is entitled to enforcement of the contract.",
-  "limits": "injuredParty means the person is entitled to performance of a contract that was breached (§1). notPerformable, personalService, unreasonableSupervision and unjust are the four §3 exceptions; whether enforcement is unjust in the circumstances is a court judgment and is an input here. Does not model other remedies (damages, rescission), the choice between remedies, or conditions on enforcement under §4.",
+  "effect": "The contract was made on or after the law's 27 March 1971 commencement (§25), no §3 exception applies and §18(a) does not exclude enforcement, so the injured party is entitled to enforcement of the contract.",
+  "limits": "injuredParty means the person is entitled to performance of a contract that was breached (§1). notPerformable, personalService, unreasonableSupervision and unjust are the four §3 exceptions; whether enforcement is unjust in the circumstances is a court judgment and is an input here. Does not model other remedies (damages, rescission), the choice between remedies, or conditions on enforcement under §4. frustration18 means §18(a) applies (companion R2935473L87: unforeseen circumstances the breaching party could not prevent made performance impossible or fundamentally different), so the breach is no ground for enforcement, and the rule is not supported. contractAfterLawStart reflects §25: the contract was made on or after 27 March 1971 (1 Nisan 5731), when this law took effect; contracts made before that date stay under the prior law, so the rule is not supported (a contract made on 26 March 1971 is the negative control).",
   "facts": {
     "injuredParty": "Bool",
     "notPerformable": "Bool",
     "personalService": "Bool",
     "unreasonableSupervision": "Bool",
-    "unjust": "Bool"
+    "unjust": "Bool",
+    "frustration18": "Bool",
+    "contractAfterLawStart": "Bool"
   },
-  "when": "injuredParty and not notPerformable and not personalService and not unreasonableSupervision and not unjust",
+  "when": "injuredParty and not notPerformable and not personalService and not unreasonableSupervision and not unjust and not frustration18 and contractAfterLawStart",
   "requires": "not notPerformable and not unjust",
   "examples": [
     {
@@ -19,9 +21,23 @@
         "notPerformable": false,
         "personalService": false,
         "unreasonableSupervision": false,
-        "unjust": false
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
+    },
+    {
+      "input": {
+        "injuredParty": true,
+        "notPerformable": false,
+        "personalService": false,
+        "unreasonableSupervision": false,
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -29,7 +45,9 @@
         "notPerformable": true,
         "personalService": false,
         "unreasonableSupervision": false,
-        "unjust": false
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -39,7 +57,9 @@
         "notPerformable": false,
         "personalService": true,
         "unreasonableSupervision": false,
-        "unjust": false
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -49,7 +69,9 @@
         "notPerformable": false,
         "personalService": false,
         "unreasonableSupervision": true,
-        "unjust": false
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -59,7 +81,21 @@
         "notPerformable": false,
         "personalService": false,
         "unreasonableSupervision": false,
-        "unjust": true
+        "unjust": true,
+        "frustration18": false,
+        "contractAfterLawStart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredParty": true,
+        "notPerformable": false,
+        "personalService": false,
+        "unreasonableSupervision": false,
+        "unjust": false,
+        "frustration18": true,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -69,7 +105,9 @@
         "notPerformable": false,
         "personalService": false,
         "unreasonableSupervision": false,
-        "unjust": false
+        "unjust": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     }
