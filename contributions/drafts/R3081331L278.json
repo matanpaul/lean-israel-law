@@ -1,0 +1,61 @@
+{
+  "source": "R3081331L278:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "חובת השיפוי של המבטח תהיה כשיעור הנזק שנגרם ובלבד שלא תעלה על הסכום שנתחייב בו בחוזה (להלן - סכום הביטוח)",
+  "effect": "The insurer's indemnity duty equals the damage caused.",
+  "limits": "Covers the first clause of §56(א) as an actual-loss rule where the damage is within the sum insured and no value was agreed. With damage of 50 and a sum insured of 100, the indemnity is 50 when no value was agreed; where the parties agreed an amount under §56(ד) (`agreedValueUnder56d`), the actual-loss branch does not apply and the agreed amount is not modeled. Indexation and larger damage are not modeled.",
+  "facts": {
+    "damageCoveredByPolicy": "Bool",
+    "agreedValueUnder56d": "Bool",
+    "damageAmount": "Nat",
+    "sumInsured": "Nat"
+  },
+  "when": "damageCoveredByPolicy and not agreedValueUnder56d and damageAmount <= sumInsured",
+  "requires": "damageAmount <= sumInsured",
+  "examples": [
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": false,
+        "damageAmount": 50,
+        "sumInsured": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": false,
+        "damageAmount": 100,
+        "sumInsured": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": false,
+        "damageAmount": 101,
+        "sumInsured": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": true,
+        "damageAmount": 50,
+        "sumInsured": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": false,
+        "agreedValueUnder56d": false,
+        "damageAmount": 50,
+        "sumInsured": 100
+      },
+      "supports": false
+    }
+  ]
+}
