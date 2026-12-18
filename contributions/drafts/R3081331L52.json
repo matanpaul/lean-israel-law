@@ -2,7 +2,7 @@
   "source": "R3081331L52:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "הודיע המבטח על ביטול החוזה על פי תנאיו או על פי חוק זה, מתבטל החוזה כעבור 15 ימים מהיום שבו נמסרה הודעת הביטול למבוטח",
   "effect": "The insurance contract is cancelled by the insurer's cancellation notice, the 15 days from the day the notice was delivered to the insured having passed by the tested day.",
-  "limits": "Covers §10(א) of the Insurance Contract Law. insurerEntitledToCancel means the insurer had a cancellation right under the policy or the Law (e.g. §7, §9(ד), §15, §18) and its conditions were met, including the §15(ב) notice to an irrevocable beneficiary where relevant; the merits of that right are not modeled. Days are numbered; the delivery day is not counted (Interpretation Law §10), so the 15 days run from deliveryDay + 1 to deliveryDay + 15 and the contract is treated as cancelled only from deliveryDay + 16 (on deliveryDay + 15 the period has not yet passed). periodEndsOnRestDay excludes cases where the last day of the period is a rest or holiday day, since Interpretation Law §10(ג) does not count such final days and the effect on the end date is left open. longerPeriodApplies excludes cases where the notice or the cancelling provision sets a later date (e.g. the 21 additional days in §15(א)); how §10(א) interacts with such periods is left open. §10 is not listed in §39, so a policy term may vary the period (policyVariesPeriod). Guards: §72(א) reinsurance, marine and aviation; §73 special law; §75(ב) pre-1982 contracts. Does not model cancellation by the insured (§10(ב)) or premium refunds.",
+  "limits": "Covers §10(א) of the Insurance Contract Law. insurerEntitledToCancel means the insurer had a cancellation right under the policy or the Law (e.g. §7, §9(ד), §15, §18) and its conditions were met, including the §15(ב) notice to an irrevocable beneficiary where relevant; the merits of that right are not modeled. Days are numbered; the delivery day is not counted (Interpretation Law §10), so the 15 days run from deliveryDay + 1 to deliveryDay + 15 and the contract is treated as cancelled only from deliveryDay + 16 (on deliveryDay + 15 the period has not yet passed). periodEndsOnRestDay excludes cases where the last day of the period is a rest or holiday day, since Interpretation Law §10(ג) does not count such final days and the effect on the end date is left open. longerPeriodApplies excludes cases where the notice or the cancelling provision sets a later date (e.g. the 21 additional days in §15(א)); how §10(א) interacts with such periods is left open. §10 is not listed in §39, so a policy term may vary the period (policyVariesPeriod). excludedClass covers §72(א) (reinsurance; marine and aviation insurance) and any order of the Minister of Justice under §72(ב), approved by the Knesset Constitution, Law and Justice Committee, excluding a type of transaction from all or part of this Law; whether such an order covers this contract and this provision is an input (same guard as companion drafts R3081331L102 and R3081331L135; companion draft R3081331L346 models the §72(א)(1) reinsurance exclusion). Other guards: §73 special law (noSpecialLaw); §75(ב) pre-1982 contracts (contractAfter1981). Does not model cancellation by the insured (§10(ב)) or premium refunds.",
   "facts": {
     "insurerGaveCancellationNotice": "Bool",
     "insurerEntitledToCancel": "Bool",
@@ -11,12 +11,11 @@
     "periodEndsOnRestDay": "Bool",
     "longerPeriodApplies": "Bool",
     "policyVariesPeriod": "Bool",
-    "notReinsurance": "Bool",
-    "notMarineOrAviation": "Bool",
+    "excludedClass": "Bool",
     "noSpecialLaw": "Bool",
     "contractAfter1981": "Bool"
   },
-  "when": "insurerGaveCancellationNotice and insurerEntitledToCancel and currentDay > noticeDeliveredDay + 15 and not periodEndsOnRestDay and not longerPeriodApplies and not policyVariesPeriod and notReinsurance and notMarineOrAviation and noSpecialLaw and contractAfter1981",
+  "when": "insurerGaveCancellationNotice and insurerEntitledToCancel and currentDay > noticeDeliveredDay + 15 and not periodEndsOnRestDay and not longerPeriodApplies and not policyVariesPeriod and not excludedClass and noSpecialLaw and contractAfter1981",
   "requires": "currentDay > noticeDeliveredDay + 15",
   "examples": [
     {
@@ -28,8 +27,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -44,8 +42,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -60,8 +57,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -76,8 +72,7 @@
         "periodEndsOnRestDay": true,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -92,8 +87,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -108,8 +102,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -124,8 +117,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": true,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -140,8 +132,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": true,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -156,8 +147,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": false,
-        "notMarineOrAviation": true,
+        "excludedClass": true,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -172,8 +162,7 @@
         "periodEndsOnRestDay": false,
         "longerPeriodApplies": false,
         "policyVariesPeriod": false,
-        "notReinsurance": true,
-        "notMarineOrAviation": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": false
       },
