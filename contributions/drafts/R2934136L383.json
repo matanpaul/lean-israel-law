@@ -1,0 +1,61 @@
+{
+  "source": "R2934136L383:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "לא יגבה תמורה מהמשלם בעד מתן הרשאת גישה לחשבון או ביטולה",
+  "effect": "A payer's account manager charging the payer for granting or revoking access, or for giving the advanced initiator access, breaches §39ח.",
+  "limits": "Charges for other services are not judged.",
+  "facts": {
+    "payerAccountManager": "Bool",
+    "chargedPayer": "Bool",
+    "forGrantOrRevoke": "Bool",
+    "forProvidingAccess": "Bool"
+  },
+  "when": "payerAccountManager and chargedPayer and (forGrantOrRevoke or forProvidingAccess)",
+  "requires": "chargedPayer",
+  "examples": [
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": true,
+        "forGrantOrRevoke": true,
+        "forProvidingAccess": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": true,
+        "forGrantOrRevoke": false,
+        "forProvidingAccess": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": true,
+        "forGrantOrRevoke": false,
+        "forProvidingAccess": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": false,
+        "forGrantOrRevoke": true,
+        "forProvidingAccess": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerAccountManager": false,
+        "chargedPayer": true,
+        "forGrantOrRevoke": true,
+        "forProvidingAccess": false
+      },
+      "supports": false
+    }
+  ]
+}
