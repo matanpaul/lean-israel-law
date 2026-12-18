@@ -1,0 +1,87 @@
+{
+  "source": "R2963236L199:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "סבור שר העבודה שרצוי לעשות כן למען האמנות, רשאי הוא להתיר, התרת שעה, העסקתו של נער שמלאו לו 10 שנים עד שעה 24.00, אם לדעתו הובטחו התנאים לשמירת בריאותו, חינוכו והתפתחותו המוסרית של הנער",
+  "effect": "The Minister of Labour may grant a temporary permit to employ this minor until the given end hour for the sake of art.",
+  "limits": "Models only §25(ד). 'נער' is under 18 (§1); the permit requires that the minor is at least 10. endHour counts hours from the start of the working day, so 24 is midnight and 25 is 01:00; minutes are not modeled. The Minister's view that the permit is desirable for art and that health, education and moral development are secured are taken as given inputs. The permit must be temporary (התרת שעה). Other permits in §25 (shift work until 23:00, emergencies, training, agriculture and industry) and the general night-work ban in §24 are not modeled. Amendments listed in the heading, and the Ministry's current name, were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "forArt": "Bool",
+    "conditionsSecured": "Bool",
+    "temporaryPermit": "Bool",
+    "ageYears": "Nat",
+    "endHour": "Nat"
+  },
+  "when": "forArt and conditionsSecured and temporaryPermit and ageYears >= 10 and ageYears < 18 and endHour <= 24",
+  "requires": "ageYears >= 10 and endHour <= 24",
+  "examples": [
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 10,
+        "endHour": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 9,
+        "endHour": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 14,
+        "endHour": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": false,
+        "temporaryPermit": true,
+        "ageYears": 14,
+        "endHour": 23
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": false,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 14,
+        "endHour": 23
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": false,
+        "ageYears": 14,
+        "endHour": 23
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 18,
+        "endHour": 23
+      },
+      "supports": false
+    }
+  ]
+}
