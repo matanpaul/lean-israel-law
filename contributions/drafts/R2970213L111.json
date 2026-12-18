@@ -1,0 +1,175 @@
+{
+  "source": "R2970213L111:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
+  "quote": "לגרום לרישום זכויות הקונה בדירה בפנקס בתים משותפים לא יאוחר מתום שישה חודשים ממועד רישום הבית בפנקס הבתים המשותפים או ממועד העמדת הדירה לרשות הקונה, לפי המאוחר.",
+  "effect": "The seller has not registered the buyer's rights in the condominium register by the end of the six-month period in section 6b(a)(3).",
+  "limits": "Models only the deadline in s.6b(a)(3), as a sufficient condition. A false result means this rule alone does not show that the duty is outstanding past its end. Paragraphs (a)(1), (a)(2) and (b) are different duties and are not modeled. registrableCondominiumSale is an external judgment that all of these hold: the person is a seller and the unit is an apartment, both as defined in s.1, including the s.1 exclusion of a seller who did not build the apartment and received no consideration; the building can be registered in the condominium register as s.6b(a) states by reference to s.142 of the Land Law; and s.6(c) gives those register terms their Land Law meaning. s.142 was not read. amendmentFiveApplies is an external judgment that s.11(c) does not exclude the apartment. s.11(c) says Amendment No. 5 does not apply where construction of the building ended, or the sale contract was made, before that amendment began. The source note gives 6 April 2011. That date is an editorial note and was not checked. bothStartsKnown means both dates in the quote have occurred: registration of the building in the condominium register, and placing the apartment at the buyer's disposal. The clock runs from the later date. Which event is later is the caller's judgment. This section does not define what counts as placing the apartment at the buyer's disposal. monthsFromLaterStart is whole calendar months from that later day to the day under test, and the later day itself is month 0. extraDays is the remaining days after those whole months, and it is 0 on the monthly anniversary. Days are not converted into months here, so extraDays above 30 does not add a month. excludedMonths counts only whole months that s.6b(c) leaves out of the period. The seller proved that the delay in registration was caused by circumstances beyond his control and that he could not prevent them. The quote does not include s.6b(c). Partial excluded periods are not modeled. If one could change the result, these numbers are not decisive. The draft reads 'no later than the end of six months' as still on time on the anniversary and late on the next day. A reading that the period is already over on the anniversary, or a count of about 180 days, would change the boundary examples. buyerRightsRegistered means the buyer's rights in the apartment are now registered in the condominium register. The registration date is not tested. If the rights are registered, this rule does not establish a miss, even when registration was late. The text names the buyer (קונה), not a sub-buyer (קונה משנה). A sub-buyer is not modeled. s.7a forbids a stipulation against this law except in the buyer's favor. A contract that gives the seller more time is not applied here. An earlier contractual deadline in the buyer's favor is not tested, so a false result does not mean that earlier date was met. s.10 does not list s.6b among the offence sections. No sanction is modeled. s.8, on the State as seller, is not a separate test. The source is Wikisource oldid 2970213, not an official text, and whether the section is in force today is not decided.",
+  "facts": {
+    "registrableCondominiumSale": "Bool",
+    "amendmentFiveApplies": "Bool",
+    "bothStartsKnown": "Bool",
+    "buyerRightsRegistered": "Bool",
+    "monthsFromLaterStart": "Nat",
+    "excludedMonths": "Nat",
+    "extraDays": "Nat"
+  },
+  "when": "registrableCondominiumSale and amendmentFiveApplies and bothStartsKnown and not buyerRightsRegistered and (monthsFromLaterStart > excludedMonths + 6 or (monthsFromLaterStart == excludedMonths + 6 and extraDays > 0))",
+  "requires": "monthsFromLaterStart > 6 or (monthsFromLaterStart == 6 and extraDays > 0)",
+  "examples": [
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 7,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 6,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 6,
+        "excludedMonths": 0,
+        "extraDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 8,
+        "excludedMonths": 2,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 8,
+        "excludedMonths": 2,
+        "extraDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 7,
+        "excludedMonths": 2,
+        "extraDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": false,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 12,
+        "excludedMonths": 0,
+        "extraDays": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": false,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 12,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": false,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 12,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": true,
+        "monthsFromLaterStart": 9,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 0,
+        "excludedMonths": 0,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 5,
+        "excludedMonths": 0,
+        "extraDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableCondominiumSale": true,
+        "amendmentFiveApplies": true,
+        "bothStartsKnown": true,
+        "buyerRightsRegistered": false,
+        "monthsFromLaterStart": 24,
+        "excludedMonths": 6,
+        "extraDays": 0
+      },
+      "supports": true
+    }
+  ]
+}
