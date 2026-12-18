@@ -1,0 +1,127 @@
+{
+  "source": "R3011349L157:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "אין בהגשת ערר או ערעור לפי [[סימן זה]] כדי לעכב תשלום של העיצום הכספי, אלא אם כן ועדת הערר, בית הדין האזורי או בית הדין הארצי, לפי העניין, הורו אחרת",
+  "effect": "Filing an appeal against a financial sanction, to the appeals committee under §18 or to the labour court under §21, does not by itself postpone payment of the sanction, unless the appeals committee or a labour court ordered otherwise (a stay). Combined with §10, which is not in the quote and sets payment within 30 days of delivery of the payment demand, this supports 'late despite the pending appeal' when no stay was ordered, the committee has not cancelled or changed the demand, and the sanction was paid, or is still unpaid, more than 30 days after delivery.",
+  "limits": "Sufficient condition only. It models §22(א) together with the 30-day period of §10, which is not in the quote. §22(א) alone supports only that filing an appeal does not postpone payment absent a stay. 'Late' and the 30-day count come from §10, and the consequences from §11. Without any appeal, §10 alone already makes a payment after day 30 late, so this rule adds only that a pending appeal is no excuse. It overlaps the late-payment interest rule drafted from §11 (R3011349L86), and the two should be reviewed together. A false result means only that this rule alone does not show the payment is late. For example, within the first 30 days nothing is late yet, and with no appeal, no demand, a stay or a committee change other rules or open readings govern. Not modeled: §22(ב) (refund with interest after an accepted appeal), interest and arrears under §11, the updated amount under §9(א), collection under §12, §13(ב) after an indictment, and the outcome of any appeal. 'סימן זה' is read as sub-chapter ה (§§18-22). The quote reproduces the source's wiki link markup. Facts. appealPending: an appeal concerning the sanction has been filed and not yet decided, either under §18 to the appeals committee or under §21 to the regional labour court (or, with leave under §21(ג), the national labour court). The facts do not distinguish these stages. Whether a pending request for leave under §21(ג) counts is left to the reader. An appeal against an administrative-warning decision under §15(ג) concerns no sanction and does not count. The example with paymentDemandDelivered false and appealPending true stands for such an appeal. It is a mechanical control: daysSinceDemand then has no meaning and 45 is an arbitrary placeholder, so the delivery fact alone makes the result false. paymentDemandDelivered: a §7 payment demand for the sanction was delivered, including a notice of intent deemed a demand under §7(ג) at the end of its 30 days, from which date the clock then runs. stayOrdered is an external judgment supplied as a Bool: the appeals committee, the regional labour court or the national labour court (as applicable) ordered otherwise. 'Ordered otherwise' is read as an all-or-nothing stay. A partial stay, a stay conditional on a guarantee, or a time-limited stay is an unresolved reading and is not modeled. Which body is competent to order the stay is not checked. committeeChangedDemand: true if the appeals committee has decided to cancel the payment demand, reduce the sanction or change the demand under §20. False if it has not yet decided or left the demand in place. §10 counts 30 days from delivery of the §7 payment demand. The text does not say whether a demand changed by the committee starts a new period, nor what a later court appeal does to the period. The draft assumes the clock runs from the original delivery, and any such change is entered as true, so this rule then does not establish lateness. This is a conservative modelling choice, not stated in the text. daysSinceDemand: whole days from delivery of the payment demand (day 0) to the day the sanction was actually paid in full or, if it is still unpaid, to the assessment day. A sanction paid on day 10 is entered as 10 even if it is assessed on day 45, and is then not late. Part payments are not modeled. Period and counting. §7(ב)(1) (and §5(ב)(2)) say that the demand states 'the period for its payment'. This rule assumes that period is the 30 days of §10. A demand stating another period is not modeled, and neither is any extension of the due date by other means. The delivery day is day 0 and is not counted (Interpretation Law §10(א), staged in sources/2934042.txt, not checked for later amendment). Day 30 is then the last on-time day and day 31 the first late day. Under §10(ג) of that law a rest, recess or holiday day that is the last day of a period does not end it. If day 30 is such a day, a payment on day 31 or later may still be on time, and this rule alone does not establish lateness in that case. The examples from day 31 on assume that day 30 is not such a day. Persons covered. §18 gives the right to appeal to an employer or a service orderer. §16(ב) applies sub-chapter א, including §10 but not §14, to a service orderer with the necessary changes, and §50 treats the State like any other employer or service orderer. The rule is read as covering all of them, and their differing notices are not modeled. A competing reading is that filing an appeal automatically suspends payment until the decision. The text ('אין ... כדי לעכב') points the other way, and that reading would turn the examples with 31, 45 and 400 days to false. The heading carries an amendment tag (5784), and whether it touched subsection (א) or when it took effect (§53) is not checked. The necessary condition restates the stay exception and the deadline and is not an independent legal test. The Hebrew is a Wikisource snapshot, not the official text, and whether the law applies today is not checked.",
+  "facts": {
+    "paymentDemandDelivered": "Bool",
+    "appealPending": "Bool",
+    "stayOrdered": "Bool",
+    "committeeChangedDemand": "Bool",
+    "daysSinceDemand": "Nat"
+  },
+  "when": "paymentDemandDelivered and appealPending and not stayOrdered and not committeeChangedDemand and daysSinceDemand > 30",
+  "requires": "not stayOrdered and daysSinceDemand >= 31",
+  "examples": [
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": true,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": true,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": false,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": false,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": false,
+        "daysSinceDemand": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": true,
+        "daysSinceDemand": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "appealPending": true,
+        "stayOrdered": false,
+        "committeeChangedDemand": true,
+        "daysSinceDemand": 31
+      },
+      "supports": false
+    }
+  ]
+}
