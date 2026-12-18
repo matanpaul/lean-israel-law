@@ -1,0 +1,52 @@
+{
+  "source": "R2983589L141:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "בית המשפט רשאי לפסוק לנוסע שהונפק לו כרטיס טיסה פיצויים שאינם תלויים בנזק (בסעיף זה - פיצויים לדוגמה)",
+  "effect": "The court may award the passenger exemplary damages of awardAmount.",
+  "limits": "Models §11(א). The court must find that one of the listed violations was done knowingly: the operator or organizer failed to give benefits under §§5, 6, 7 or 8, or compensation for a downgrade under §9(ב), or a ticket was issued for an unapproved time contrary to §10 and the flight was cancelled or left more than two hours off. The award may not exceed 10,000 shekels as updated under §13; the cap in force is a given input (the source notes 12,240 shekels for 2026). The factors in (ב) and the court's discretion are not modeled. Benefits for the same violation remain (ג). Amendments and notices listed in the heading were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "listedViolation": "Bool",
+    "knowingly": "Bool",
+    "awardAmount": "Nat",
+    "currentCap": "Nat"
+  },
+  "when": "listedViolation and knowingly and awardAmount <= currentCap",
+  "requires": "knowingly and awardAmount <= currentCap",
+  "examples": [
+    {
+      "input": {
+        "listedViolation": true,
+        "knowingly": true,
+        "awardAmount": 12240,
+        "currentCap": 12240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "knowingly": true,
+        "awardAmount": 12241,
+        "currentCap": 12240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "knowingly": false,
+        "awardAmount": 5000,
+        "currentCap": 12240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": false,
+        "knowingly": true,
+        "awardAmount": 5000,
+        "currentCap": 12240
+      },
+      "supports": false
+    }
+  ]
+}
