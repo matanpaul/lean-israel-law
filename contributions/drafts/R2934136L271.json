@@ -1,0 +1,147 @@
+{
+  "source": "R2934136L271:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "לא יהיה המשלם אחראי לשימוש לרעה שנעשה באמצעי התשלום לאחר מועד הסיום או ההחזרה כאמור",
+  "effect": "The payer is not liable for this misuse of the payment instrument.",
+  "limits": "Covers §25: misuse of the payment instrument after contract termination, return, or during a freeze. Assumes §26 applies such that payer fraud negates the limitation of liability. Other conditions of contract termination under §6 and other rules of the Law are not modeled. A failed test does not establish liability.",
+  "facts": {
+    "terminatedUnderSection6": "Bool",
+    "terminationTime": "Nat",
+    "returnedToProvider": "Bool",
+    "returnTime": "Nat",
+    "isFrozen": "Bool",
+    "freezeStartTime": "Nat",
+    "freezeEndTime": "Nat",
+    "misuseTime": "Nat",
+    "payerFraud": "Bool"
+  },
+  "when": "(((terminatedUnderSection6 and misuseTime > terminationTime) or (returnedToProvider and misuseTime > returnTime) or (isFrozen and misuseTime >= freezeStartTime and misuseTime <= freezeEndTime)) and not payerFraud)",
+  "requires": "not payerFraud",
+  "examples": [
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 10,
+        "payerFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": true,
+        "returnTime": 20,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 25,
+        "payerFraud": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": true,
+        "returnTime": 20,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 15,
+        "payerFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 35,
+        "payerFraud": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 45,
+        "payerFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 25,
+        "payerFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 50,
+        "payerFraud": false
+      },
+      "supports": false
+    }
+  ]
+}
