@@ -1,0 +1,18 @@
+{
+  "source": "R3099043L502:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "בעסקה לרכישת טובין, סוגי טובין, שירותים או סוגי שירותים, שקבע השר, רשאי צרכן לבטל את הסכם הרכישה בתוך תקופה שקבע השר, ובלבד שאם העסקה היא לרכישת טובין והצרכן קיבל את הטובין שרכש -\n:: (1) הוא יחזיר אותם לעוסק;\n:: (2) הטובין לא נפגמו ולא נעשה בהם שימוש.",
+  "effect": "A consumer may cancel a purchase agreement within the period set by the Minister for a prescribed goods or services transaction. If the transaction is for goods already received, the consumer must return the goods undamaged and unused.",
+  "limits": "The covered transaction types and cancellation period are set by regulations and are external inputs. This rule models only the goods-return condition stated in subsection (a); it does not decide exceptions, the amount or form of refund, cancellation fees, or eligibility under regulations. The source says the consumer may cancel, so this is permissive rather than automatic.",
+  "facts": {"prescribedTransaction":"Bool","withinPrescribedPeriod":"Bool","goodsReceived":"Bool","goodsReturned":"Bool","goodsUndamaged":"Bool","goodsUnused":"Bool"},
+  "when": "prescribedTransaction and withinPrescribedPeriod and (not goodsReceived or (goodsReturned and goodsUndamaged and goodsUnused))",
+  "requires": "prescribedTransaction and withinPrescribedPeriod",
+  "examples": [
+    {"input":{"prescribedTransaction":true,"withinPrescribedPeriod":true,"goodsReceived":true,"goodsReturned":true,"goodsUndamaged":true,"goodsUnused":true},"supports":true},
+    {"input":{"prescribedTransaction":true,"withinPrescribedPeriod":true,"goodsReceived":false,"goodsReturned":false,"goodsUndamaged":true,"goodsUnused":true},"supports":true},
+    {"input":{"prescribedTransaction":true,"withinPrescribedPeriod":false,"goodsReceived":true,"goodsReturned":true,"goodsUndamaged":true,"goodsUnused":true},"supports":false},
+    {"input":{"prescribedTransaction":false,"withinPrescribedPeriod":true,"goodsReceived":false,"goodsReturned":false,"goodsUndamaged":true,"goodsUnused":true},"supports":false},
+    {"input":{"prescribedTransaction":true,"withinPrescribedPeriod":true,"goodsReceived":true,"goodsReturned":true,"goodsUndamaged":false,"goodsUnused":true},"supports":false},
+    {"input":{"prescribedTransaction":true,"withinPrescribedPeriod":true,"goodsReceived":true,"goodsReturned":true,"goodsUndamaged":true,"goodsUnused":false},"supports":false}
+  ]
+}
+
