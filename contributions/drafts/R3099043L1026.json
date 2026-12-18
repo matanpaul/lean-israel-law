@@ -1,0 +1,128 @@
+{
+  "source": "R3099043L1026:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "בהפרה חוזרת ייווסף על העיצום הכספי שהיה ניתן להטיל בשלה אילו היתה הפרה ראשונה, סכום השווה למחצית העיצום הכספי כאמור;",
+  "effect": "Half of the monetary sanction is added for a repeat violation.",
+  "limits": "Covers §22י(ב). In the ordinary branch the earlier violation must be of the same provision (אותה הוראה, `previousIsSameProvision`): a seven-month-old violation of an unrelated provision does not count. For §22ג(א)(37) or (38) the relationship is separate: the earlier violation must be of those provisions (`previousIsPara37Or38`) and within nine months, so month 9 passes and month 10 fails, and the two-year window does not apply to them. Months are supplied as a count. Continuing violations and the sanction amounts are not modeled.",
+  "facts": {
+    "violatesProvisionListedIn22C": "Bool",
+    "sanctionOrConvictionForPrevious": "Bool",
+    "isPara37Or38": "Bool",
+    "previousIsSameProvision": "Bool",
+    "previousIsPara37Or38": "Bool",
+    "monthsSincePreviousViolation": "Nat"
+  },
+  "when": "violatesProvisionListedIn22C and sanctionOrConvictionForPrevious and ((not isPara37Or38 and previousIsSameProvision and monthsSincePreviousViolation <= 24) or (isPara37Or38 and previousIsPara37Or38 and monthsSincePreviousViolation <= 9))",
+  "requires": "sanctionOrConvictionForPrevious",
+  "examples": [
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": false,
+        "previousIsSameProvision": true,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": false,
+        "previousIsSameProvision": true,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": false,
+        "previousIsSameProvision": false,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": false,
+        "previousIsSameProvision": true,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": true,
+        "previousIsSameProvision": false,
+        "previousIsPara37Or38": true,
+        "monthsSincePreviousViolation": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": true,
+        "previousIsSameProvision": false,
+        "previousIsPara37Or38": true,
+        "monthsSincePreviousViolation": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": true,
+        "previousIsSameProvision": false,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": true,
+        "previousIsSameProvision": false,
+        "previousIsPara37Or38": true,
+        "monthsSincePreviousViolation": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": true,
+        "sanctionOrConvictionForPrevious": false,
+        "isPara37Or38": false,
+        "previousIsSameProvision": true,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatesProvisionListedIn22C": false,
+        "sanctionOrConvictionForPrevious": true,
+        "isPara37Or38": false,
+        "previousIsSameProvision": true,
+        "previousIsPara37Or38": false,
+        "monthsSincePreviousViolation": 24
+      },
+      "supports": false
+    }
+  ]
+}
