@@ -1,0 +1,61 @@
+{
+  "source": "R3099043L606:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": ": (ב) החובה לפי סעיף קטן (א) תחול על כל שיחה לעניין עסקה שמחירה הכולל הוא 750 שקלים חדשים לפחות, בין שנכרתה העסקה ובין שלא; לעניין זה -\n:: (1) בחישוב מחיר העסקה הכולל יובאו בחשבון -\n::: (א) הסכום לתשלום בעד עסקה נוספת, אחת או יותר, שנעשתה בעקבות השיווק לגבי העסקה;\n::: (ב) לעניין עסקה מתמשכת לתקופה בלתי קצובה - סך התשלומים השנתי;\n::: (ג) לעניין עסקה מתמשכת שהיא עסקה לתקופה קצובה כהגדרתה [[בסעיף 13א]] - סך התשלומים לכל תקופת ההתקשרות;\n:: (2) יראו עסקה שסכומה אינו ידוע במועד השיחה כעסקה שמחירה הכולל הוא 750 שקלים חדשים לפחות.",
+  "effect": "From March 22, 2027, the recording duties in section 16D(a) apply to calls about transactions of a type listed in the Ninth Schedule when the statutory total price is at least NIS 750; if the price is unknown at the time of the call, the threshold is treated as met.",
+  "limits": "This models only the scope trigger in subsection (b), together with its express rule for an unknown price. Whether a transaction type appears in the Ninth Schedule, how the statutory total price is calculated (including continuous transactions and related transactions), and the effective date are external facts. It does not model the recording, retention, notice, or delivery duties themselves, or exceptions and regulations elsewhere in the section. A negative result leaves other consumer rights open.",
+  "facts": {
+    "transactionTypeListedInNinthSchedule": "Bool",
+    "effectiveDateReached": "Bool",
+    "priceKnown": "Bool",
+    "priceAtLeast750": "Bool"
+  },
+  "when": "transactionTypeListedInNinthSchedule and effectiveDateReached and (not priceKnown or priceAtLeast750)",
+  "requires": "effectiveDateReached",
+  "examples": [
+    {
+      "input": {
+        "transactionTypeListedInNinthSchedule": true,
+        "effectiveDateReached": true,
+        "priceKnown": true,
+        "priceAtLeast750": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transactionTypeListedInNinthSchedule": true,
+        "effectiveDateReached": true,
+        "priceKnown": true,
+        "priceAtLeast750": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionTypeListedInNinthSchedule": true,
+        "effectiveDateReached": true,
+        "priceKnown": false,
+        "priceAtLeast750": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transactionTypeListedInNinthSchedule": false,
+        "effectiveDateReached": true,
+        "priceKnown": true,
+        "priceAtLeast750": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionTypeListedInNinthSchedule": true,
+        "effectiveDateReached": false,
+        "priceKnown": true,
+        "priceAtLeast750": true
+      },
+      "supports": false
+    }
+  ]
+}
