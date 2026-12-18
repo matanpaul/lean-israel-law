@@ -1,0 +1,67 @@
+{
+  "source": "R3079892L225:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "(ב)(1) בלי לגרוע מהוראות [[סעיף 2(א)(1)]], בנק שאינו בנק בעל היקף פעילות קטן או בנק בעל היקף פעילות זעיר יאפשר ללקוח להפקיד כספים בפיקדון כספי במטבע ישראלי באמצעות חשבון במערכת סגורה באופן פשוט ונוח, ובין השאר באופן מקוון; לעניין זה, יפעל בנק כאמור בהתאם לצו שקבע הנגיד מכוח סמכותו לפי [[סעיף 7 לחוק איסור הלבנת הון, התש\"ס-2000]], בקשר עם חשבון במערכת סגורה.",
+  "effect": "A bank outside the small-activity and very-small-activity categories must enable an individual customer to place a shekel deposit through a closed-system account in a simple and convenient way, including online, while following the applicable Bank of Israel Governor's order.",
+  "limits": "This models only section 5B2(b)(1). The customer must be an individual, and the bank's regulatory category, the account's closed-system status, and the applicable anti-money-laundering order are determined externally. It does not decide eligibility for a particular deposit, any foreign-currency facility under subsection (b)(2), or other exceptions in the section. A false result leaves other rights open.",
+  "facts": {
+    "bankOutsideSmallCategories": "Bool",
+    "individualCustomer": "Bool",
+    "closedSystemShekelDeposit": "Bool",
+    "simpleConvenientService": "Bool",
+    "compliesWithApplicableOrder": "Bool"
+  },
+  "when": "bankOutsideSmallCategories and individualCustomer and closedSystemShekelDeposit and simpleConvenientService and compliesWithApplicableOrder",
+  "requires": "bankOutsideSmallCategories",
+  "examples": [
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": false,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": false,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": false,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true
+      },
+      "supports": false
+    }
+  ]
+}
