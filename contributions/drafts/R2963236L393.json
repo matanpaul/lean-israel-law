@@ -1,0 +1,115 @@
+{
+  "source": "R2963236L393:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "ראש רשות ציבורית חייב לעשות את כל אלה, כדי למנוע העסקת נער בניגוד להוראות [[סעיפים 33]] [[ו-33א]] על ידי קבלן המבצע עבודה או הנותן שירותים לפי הזמנתה של הרשות הציבורית",
+  "effect": "The head of the public authority has breached a duty under §38א(ב), which §38א(ג)(1) punishes with half the fine in §33.",
+  "limits": "Models §38א(ב) with the penalty link in (ג)(1). The four duties are: appoint a responsible employee; include in the contract with the performing contractor a clause setting out §§33 and 33א and making their breach a breach of contract; report immediately to the Labour Law Enforcement Division a violation the responsible employee reported; and demand that the contractor stop it at once. Failure of any one is a breach. 'Immediately' and 'at once' are taken as given inputs (reportedToEnforcement, demandedStop). Whether the body is a public authority under the First Schedule, and whether the Minister exempted a company under item 9, are given inputs. The separate duty in (ד), when the head learns of a violation in another way, and the responsible employee's liability in (ג)(2) are not modeled. Mental element, defences and the fine amount are not modeled. Amendments in the heading were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "isPublicAuthority": "Bool",
+    "exemptedByOrder": "Bool",
+    "appointedResponsible": "Bool",
+    "contractClauseIncluded": "Bool",
+    "violationReportedByResponsible": "Bool",
+    "reportedToEnforcement": "Bool",
+    "demandedStop": "Bool"
+  },
+  "when": "isPublicAuthority and not exemptedByOrder and (not appointedResponsible or not contractClauseIncluded or (violationReportedByResponsible and (not reportedToEnforcement or not demandedStop)))",
+  "requires": "isPublicAuthority and not exemptedByOrder",
+  "examples": [
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": false,
+        "contractClauseIncluded": true,
+        "violationReportedByResponsible": false,
+        "reportedToEnforcement": false,
+        "demandedStop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": true,
+        "contractClauseIncluded": false,
+        "violationReportedByResponsible": false,
+        "reportedToEnforcement": false,
+        "demandedStop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": true,
+        "contractClauseIncluded": true,
+        "violationReportedByResponsible": true,
+        "reportedToEnforcement": false,
+        "demandedStop": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": true,
+        "contractClauseIncluded": true,
+        "violationReportedByResponsible": true,
+        "reportedToEnforcement": true,
+        "demandedStop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": true,
+        "contractClauseIncluded": true,
+        "violationReportedByResponsible": true,
+        "reportedToEnforcement": true,
+        "demandedStop": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": false,
+        "appointedResponsible": true,
+        "contractClauseIncluded": true,
+        "violationReportedByResponsible": false,
+        "reportedToEnforcement": false,
+        "demandedStop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "exemptedByOrder": true,
+        "appointedResponsible": false,
+        "contractClauseIncluded": false,
+        "violationReportedByResponsible": false,
+        "reportedToEnforcement": false,
+        "demandedStop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": false,
+        "exemptedByOrder": false,
+        "appointedResponsible": false,
+        "contractClauseIncluded": false,
+        "violationReportedByResponsible": false,
+        "reportedToEnforcement": false,
+        "demandedStop": false
+      },
+      "supports": false
+    }
+  ]
+}
