@@ -2,7 +2,7 @@
   "source": "R3081331L241:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "ביטול כאמור בשל אי תשלום דמי ביטוח אינו פוגע גם בזכותו להמרת הביטוח, ובלבד שהדרישה להמרת הביטוח תבוא תוך 30 ימים ממסירת הודעת הביטול של המבטח",
   "effect": "The insurer's cancellation of the life insurance for non-payment of premiums does not prevent the insured's timely written demand to convert the policy into paid-up insurance.",
-  "limits": "Covers the conversion branch of §47 of the Insurance Contract Law (life insurance, chapter ב). The underlying conversion right is taken from §46(א): premiums paid for at least two years and a written demand to the insurer. §46(ה): where a non-insured beneficiary was designated irrevocably, the beneficiary's written consent is required. Days are numbered; the demand must arrive within 30 days from delivery of the insurer's cancellation notice (delivery day not counted). §52(ב) allows contracting out of §47 only in the insured's favor, so a more generous policy period is not modeled. Guards: §72(א)(1) reinsurance, §73 special law, §75(ב) pre-1982 contracts. Does not model the separate redemption branch of §47 (no time limit), the amount of the paid-up benefit, or §54(א) application to fixed-sum accident and sickness insurance. Interpretation Law §10(ג) (a period whose last days are rest days) is not modeled; a demand after day noticeDeliveredDay + 30 in that case is left open.",
+  "limits": "Covers the conversion branch of §47 of the Insurance Contract Law (life insurance, chapter ב). The underlying conversion right is taken from §46(א): premiums paid for at least two years and a written demand to the insurer. §46(ה): where a non-insured beneficiary was designated irrevocably, the beneficiary's written consent is required. Days are numbered; the demand must arrive within 30 days from delivery of the insurer's cancellation notice (delivery day not counted). §52(ב) allows contracting out of §47 only in the insured's favor, so a more generous policy period is not modeled. excludedClass covers §72(א) (reinsurance; marine and aviation insurance) and any order of the Minister of Justice under §72(ב), approved by the Knesset Constitution, Law and Justice Committee, excluding a type of transaction from all or part of this Law; whether such an order covers this contract and this provision is an input (same guard as companion drafts R3081331L102 and R3081331L135; companion draft R3081331L346 models the §72(א)(1) reinsurance exclusion). Other guards: §73 special law (noSpecialLaw); §75(ב) pre-1982 contracts (contractAfter1981). Does not model the separate redemption branch of §47 (no time limit), the amount of the paid-up benefit, or §54(א) application to fixed-sum accident and sickness insurance. Interpretation Law §10(ג) (a period whose last days are rest days) is not modeled; a demand after day noticeDeliveredDay + 30 in that case is left open.",
   "facts": {
     "lifeInsurance": "Bool",
     "insurerCancelledForNonPayment": "Bool",
@@ -12,11 +12,11 @@
     "demandDay": "Nat",
     "irrevocableOtherBeneficiary": "Bool",
     "beneficiaryConsentInWriting": "Bool",
-    "notReinsurance": "Bool",
+    "excludedClass": "Bool",
     "noSpecialLaw": "Bool",
     "contractAfter1981": "Bool"
   },
-  "when": "lifeInsurance and insurerCancelledForNonPayment and premiumYearsPaid >= 2 and demandInWriting and demandDay >= noticeDeliveredDay and demandDay <= noticeDeliveredDay + 30 and (not irrevocableOtherBeneficiary or beneficiaryConsentInWriting) and notReinsurance and noSpecialLaw and contractAfter1981",
+  "when": "lifeInsurance and insurerCancelledForNonPayment and premiumYearsPaid >= 2 and demandInWriting and demandDay >= noticeDeliveredDay and demandDay <= noticeDeliveredDay + 30 and (not irrevocableOtherBeneficiary or beneficiaryConsentInWriting) and not excludedClass and noSpecialLaw and contractAfter1981",
   "requires": "demandDay <= noticeDeliveredDay + 30",
   "examples": [
     {
@@ -29,7 +29,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -45,7 +45,7 @@
         "demandDay": 131,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -61,7 +61,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -77,7 +77,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -93,7 +93,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -109,7 +109,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": true,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -125,7 +125,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": true,
         "beneficiaryConsentInWriting": true,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -141,7 +141,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": true,
+        "excludedClass": false,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
@@ -157,7 +157,7 @@
         "demandDay": 130,
         "irrevocableOtherBeneficiary": false,
         "beneficiaryConsentInWriting": false,
-        "notReinsurance": false,
+        "excludedClass": true,
         "noSpecialLaw": true,
         "contractAfter1981": true
       },
