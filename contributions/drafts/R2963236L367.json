@@ -1,0 +1,88 @@
+{
+  "source": "R2963236L367:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "בוצעה עבירה לפי [[סעיפים 33]], [[33א]], [[33ב]], [[33ג]], [[33ד]] [[או 33ד1]], בידי תאגיד, דינו - כפל הקנס הקבוע לאותה עבירה.",
+  "effect": "For a listed offence committed by a corporation, the fine is twice the fine fixed for that offence.",
+  "limits": "Models only §33ה. The listed offences are §§33, 33א, 33ב, 33ג, 33ד and 33ד1. §§33ח, 37, 38 and 38א are not in that list. Whether the conduct is one of those offences, and the amount of the fine fixed for it, are inputs. That amount includes a cross-reference, such as the Penal Law fine or the half penalty in §33ד(ב). Reads 'דינו - כפל הקנס הקבוע' as an exact double of that fixed fine. It is not a minimum, a ceiling, or a fine a court may reduce under the Penal Law. Does not remove imprisonment, add the §33ז daily fine, or decide §33ו strict liability or §38 officer liability. Whether an employee's act is the corporation's act is an input. A fixed fine of zero doubles to zero; the section does not discuss that case. Link marks in the quote are Wikisource markup. A false result means this section alone does not set that fine. Needs human legal review.",
+  "facts": {
+    "byCorporation": "Bool",
+    "listedOffense": "Bool",
+    "baseFine": "Nat",
+    "fine": "Nat"
+  },
+  "when": "byCorporation and listedOffense and fine == baseFine * 2",
+  "requires": "byCorporation",
+  "examples": [
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 1000,
+        "fine": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 1000,
+        "fine": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 1000,
+        "fine": 1999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 1000,
+        "fine": 2001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCorporation": false,
+        "listedOffense": true,
+        "baseFine": 1000,
+        "fine": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": false,
+        "baseFine": 1000,
+        "fine": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 1,
+        "fine": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byCorporation": true,
+        "listedOffense": true,
+        "baseFine": 0,
+        "fine": 0
+      },
+      "supports": true
+    }
+  ]
+}
