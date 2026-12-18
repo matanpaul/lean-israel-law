@@ -1,0 +1,70 @@
+{
+  "source": "R2963882L36:711734ff0a2be599d5b3e499aa071784f59ec50af02d3e8ca4dc61b952a41e63",
+  "quote": "הודעה כאמור תימסר לא יאוחר מ־14 ימים מהיום שבו אדם אחר התקבל לעבודה שלגביה נערכו הליכי המיון",
+  "effect": "An employer that has given a job candidate in screening no written notice of non-acceptance by 14 days after another person was accepted to the position has missed the deadline in §3א(א)(2).",
+  "limits": "Models only the 14-day deadline for the non-acceptance notice in §3א(א)(2), and only when no written notice was given at all. A notice given late, the required content of notices under §3א(ב), the progress notices of §3א(א)(1), how the day count starts when several people are accepted, and remedies are not decided. Whether a person was accepted and whether notice was written are inputs. A false result only means this passage alone does not show a missed deadline.",
+  "facts": {
+    "candidateInScreening": "Bool",
+    "anotherPersonAccepted": "Bool",
+    "writtenNoticeGiven": "Bool",
+    "daysSinceOtherAccepted": "Nat"
+  },
+  "when": "candidateInScreening and anotherPersonAccepted and not writtenNoticeGiven and daysSinceOtherAccepted > 14",
+  "requires": "daysSinceOtherAccepted >= 15",
+  "examples": [
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": true,
+        "daysSinceOtherAccepted": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": false,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": false,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15
+      },
+      "supports": false
+    }
+  ]
+}
