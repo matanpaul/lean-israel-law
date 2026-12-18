@@ -1,0 +1,73 @@
+{
+  "source": "R3099043L1586:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "@ 7. : \u05e2\u05e1\u05e7\u05d4 \u05dc\u05de\u05ea\u05df \u05e9\u05d9\u05e8\u05d5\u05ea \u05d1\u05e2\u05e0\u05d9\u05d9\u05df \u05ea\u05d9\u05e7\u05d5\u05df, \u05e9\u05d9\u05e4\u05d5\u05e8 \u05d0\u05d5 \u05de\u05d7\u05d9\u05e7\u05d4 \u05e9\u05dc \u05e0\u05ea\u05d5\u05e0\u05d9 \u05d0\u05e9\u05e8\u05d0\u05d9 \u05d0\u05d5 \u05e9\u05d9\u05e4\u05d5\u05e8 \u05d3\u05d9\u05e8\u05d5\u05d2 \u05d0\u05e9\u05e8\u05d0\u05d9 \u05db\u05d4\u05d2\u05d3\u05e8\u05ea\u05d5 [[\u05d1\u05d7\u05d5\u05e7 \u05e0\u05ea\u05d5\u05e0\u05d9 \u05d0\u05e9\u05e8\u05d0\u05d9, \u05d4\u05ea\u05e9\u05e2\"\u05d5-2016]], \u05e9\u05dc\u05d0 \u05d1\u05d9\u05d3\u05d9 \u05de\u05d9 \u05e9\u05e7\u05d9\u05d1\u05dc \u05e8\u05d9\u05e9\u05d9\u05d5\u05df \u05e9\u05d9\u05e8\u05d5\u05ea \u05e0\u05ea\u05d5\u05e0\u05d9 \u05d0\u05e9\u05e8\u05d0\u05d9 \u05de\u05db\u05d5\u05d7 [[\u05d4\u05d7\u05d5\u05e7 \u05db\u05d0\u05de\u05d5\u05e8]].",
+  "effect": "From 22 March 2027, this schedule entry includes a transaction for a service to repair, improve, or delete credit data, or improve a credit score, when the service is not provided by a person licensed under the Credit Data Law.",
+  "limits": "Models only whether the transaction matches this item in the Ninth Schedule for section 16\u05d3. The service category and licensing status are external classifications. It does not decide whether the additional conditions in section 16\u05d3(b), including the total-price threshold, apply, or determine the recording, retention, or delivery duties. Other schedule items may cover a transaction that does not match this entry.",
+  "facts": {
+    "year": "Nat",
+    "month": "Nat",
+    "day": "Nat",
+    "creditDataRepairImproveOrDeleteService": "Bool",
+    "creditScoreImprovementService": "Bool",
+    "providerLicensedUnderCreditDataLaw": "Bool"
+  },
+  "when": "year >= 1 and month >= 1 and month <= 12 and day >= 1 and day <= 31 and (creditDataRepairImproveOrDeleteService or creditScoreImprovementService) and not providerLicensedUnderCreditDataLaw and (year > 2027 or (year == 2027 and (month > 3 or (month == 3 and day >= 22))))",
+  "requires": "creditDataRepairImproveOrDeleteService or creditScoreImprovementService",
+  "examples": [
+    {
+      "input": {
+        "year": 2027,
+        "month": 3,
+        "day": 21,
+        "creditDataRepairImproveOrDeleteService": true,
+        "creditScoreImprovementService": false,
+        "providerLicensedUnderCreditDataLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "year": 2027,
+        "month": 3,
+        "day": 22,
+        "creditDataRepairImproveOrDeleteService": true,
+        "creditScoreImprovementService": false,
+        "providerLicensedUnderCreditDataLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "year": 2028,
+        "month": 1,
+        "day": 1,
+        "creditDataRepairImproveOrDeleteService": false,
+        "creditScoreImprovementService": true,
+        "providerLicensedUnderCreditDataLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "year": 2028,
+        "month": 1,
+        "day": 1,
+        "creditDataRepairImproveOrDeleteService": true,
+        "creditScoreImprovementService": false,
+        "providerLicensedUnderCreditDataLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "year": 2028,
+        "month": 13,
+        "day": 1,
+        "creditDataRepairImproveOrDeleteService": true,
+        "creditScoreImprovementService": false,
+        "providerLicensedUnderCreditDataLaw": false
+      },
+      "supports": false
+    }
+  ]
+}
