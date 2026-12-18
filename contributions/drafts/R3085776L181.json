@@ -1,0 +1,127 @@
+{
+  "source": "R3085776L181:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב רשאי לטעון את טענותיו, בכתב, לפני הממונה, לעניין הכוונה להטיל את העיצום הכספי ולעניין שיעורו, בתוך 30 ימים ממועד מסירת ההודעה.",
+  "effect": "מוכר שקיבל הודעה על כוונת חיוב רשאי להגיש לממונה טיעון בכתב על עצם הכוונה להטיל עיצום כספי, על שיעורו או על שניהם, בתוך 30 ימים מהמסירה.",
+  "limits": "המודל עוסק בהליך נגד מוכר לפי סעיף 4ב(א), מחוץ למסלולים המיוחדים בסעיף 4יד. תחולת הנוסח בזמן לפי סעיפים 5 ו־7 והתיקונים ומסירה לפי סעיף 4ג נבדקות בנפרד. הקלט הוא מספר הימים שנמנו מהמסירה עד הטיעון, ללא הארכה. אין הכרעה בתוצאת הטיעון לפי סעיף 4ה או בערר על הודעת חיוב לפי סעיף 4יג.",
+  "facts": {
+    "sellerProceeding": "Bool",
+    "noticeServed": "Bool",
+    "inWriting": "Bool",
+    "toCommissioner": "Bool",
+    "onIntent": "Bool",
+    "onAmount": "Bool",
+    "countedDay": "Nat"
+  },
+  "when": "sellerProceeding and noticeServed and inWriting and toCommissioner and (onIntent or onAmount) and countedDay <= 30",
+  "requires": "noticeServed and countedDay <= 30",
+  "examples": [
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": true,
+        "onAmount": false,
+        "countedDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": false,
+        "onAmount": true,
+        "countedDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": true,
+        "onAmount": true,
+        "countedDay": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": true,
+        "onAmount": false,
+        "countedDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": false,
+        "onAmount": false,
+        "countedDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": false,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": false,
+        "onAmount": true,
+        "countedDay": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": false,
+        "toCommissioner": true,
+        "onIntent": true,
+        "onAmount": true,
+        "countedDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerProceeding": true,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": false,
+        "onIntent": true,
+        "onAmount": true,
+        "countedDay": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerProceeding": false,
+        "noticeServed": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "onIntent": true,
+        "onAmount": true,
+        "countedDay": 8
+      },
+      "supports": false
+    }
+  ]
+}
