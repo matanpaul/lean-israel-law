@@ -1,0 +1,103 @@
+{
+  "source": "R2935343L75:7449713c8270d31669a9075c29f8c8f77189d2b3e56e0ef4c6f190b22dc534b9",
+  "quote": "ניתנה הסכמה בכתב לענין [[סעיף 8]] מאת רוב העובדים במקום עבודה פלוני, יראו בכך כאילו ניתנה הסכמתם של כל העובדים באותו מקום עבודה",
+  "effect": "Written consent for section 8 from a majority of the employees at one workplace is deemed to be the consent of all employees at that workplace.",
+  "limits": "Models only the first clause of section 9. The second clause (a change of a consent already given needs a majority of two thirds of the employees) is not modelled; it is unresolved whether 'majority of two thirds' means at least or more than two thirds, and how that clause limits a deemed consent after the count was made. coveredEmployees is the number of employees at the one workplace as defined in section 1 (sick pay not settled by a collective agreement); employees covered by a collective agreement are not counted. writtenConsents counts only the employees who consented in writing; employees who consented only orally are not counted, so a mixed workplace must be entered by its written consents alone. concernsSection8 means those written consents concern insurance under section 8. Assumes every counted consent is to the same insurance arrangement; the text does not say whether consents to different funds can be added together. Reads 'majority' as strictly more than half of all the employees at the workplace, not of those who responded or voted; the text does not say so expressly. The counts are taken when the consent is collected; the text does not say how a workplace is identified, how staff changes are counted, or whether the consent may be collected over time. A workplace with one employee is treated as having a majority, since that employee's own consent equals the consent of all. Inputs with more written consents than employees, or with no employees, are treated as invalid data and not as something the text decides; there the rule simply does not establish the effect. Only deemed consent is modelled. Whether the insurance meets section 8 (the fund, terms no worse than the benchmark) is not decided. The effect of a deemed consent on section 8(2) versus 8(3), and the insured period in section 4(ג), are not modelled. The proved necessary condition (a written consent exists and concerns section 8) is a sanity restriction, not an extra rule. A failed test leaves other grounds open.",
+  "facts": {
+    "concernsSection8": "Bool",
+    "coveredEmployees": "Nat",
+    "writtenConsents": "Nat"
+  },
+  "when": "concernsSection8 and writtenConsents <= coveredEmployees and writtenConsents * 2 > coveredEmployees",
+  "requires": "concernsSection8 and writtenConsents > 0",
+  "examples": [
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 5,
+        "writtenConsents": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 8,
+        "writtenConsents": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 7,
+        "writtenConsents": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 7,
+        "writtenConsents": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 8,
+        "writtenConsents": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 1,
+        "writtenConsents": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 2,
+        "writtenConsents": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 8,
+        "writtenConsents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": false,
+        "coveredEmployees": 8,
+        "writtenConsents": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 3,
+        "writtenConsents": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsSection8": true,
+        "coveredEmployees": 0,
+        "writtenConsents": 0
+      },
+      "supports": false
+    }
+  ]
+}
