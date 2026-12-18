@@ -2,7 +2,7 @@
   "source": "R3085755L126:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "השוכר אינו רשאי להעביר לאחר את הזכות להחזיק ולהשתמש במושכר וכן את חיוביו האחרים על פי חוזה השכירות או להשכיר את המושכר בשכירות משנה, אלא בהסכמת המשכיר",
   "effect": "The tenant may transfer the lease or sublet: the landlord consented in the required form, or for real estate refused or conditioned consent unreasonably, or a court allowed the deal.",
-  "limits": "realEstate means the lease is of real estate. consentGiven means the landlord consented; for real estate, consentInWritingInAdvance means it was given in advance and in writing (§22(b)), as required there. unreasonableRefusal means the landlord refused, or set conditions, for unreasonable reasons; for real estate §22(a)(1) lets the tenant go ahead without consent. contractExcludesSelfHelp means the lease validly excludes that self-help path; §2(c) makes the chapter a default rule and §25N does not list §22, but whether such a clause is valid is left as an input. courtAllowed means a court permitted the deal under §22(a)(2) (for real estate even against the lease). Does not model the terms the court may set or the effect on the landlord's rights against the transferee. otherLawGoverns means another law has special provisions on the matter, so §2(c) displaces §22 (for example the Tenant Protection Law for a protected tenancy), as in R3085755L121 and R3085755L262.",
+  "limits": "realEstate means the lease is of real estate. consentGiven means the landlord consented; for real estate, consentInWritingInAdvance means it was given in advance and in writing (§22(b)), as required there. unreasonableRefusal means the landlord refused, or set conditions, for unreasonable reasons; for real estate §22(a)(1) lets the tenant go ahead without consent. contractExcludesSelfHelp means the lease validly excludes that self-help path; §2(c) makes the chapter a default rule and §25N does not list §22, but whether such a clause is valid is left as an input. courtAllowed means a court permitted the deal under §22(a)(2) (for real estate even against the lease). Does not model the terms the court may set or the effect on the landlord's rights against the transferee. otherLawGoverns means another law has special provisions on the matter, so §2(c) displaces §22 (for example the Tenant Protection Law for a protected tenancy), as in R3085755L121 and R3085755L262. transactionFrom1972 means the lease or loan was made on or after 1 January 1972, when this Law took effect (§34); for a transaction made earlier the prior law continues to apply, so the rule is not supported. Same commencement guard as R3085755L35.",
   "facts": {
     "realEstate": "Bool",
     "consentGiven": "Bool",
@@ -10,9 +10,10 @@
     "unreasonableRefusal": "Bool",
     "contractExcludesSelfHelp": "Bool",
     "courtAllowed": "Bool",
-    "otherLawGoverns": "Bool"
+    "otherLawGoverns": "Bool",
+    "transactionFrom1972": "Bool"
   },
-  "when": "((consentGiven and (not realEstate or consentInWritingInAdvance)) or (realEstate and unreasonableRefusal and not contractExcludesSelfHelp) or courtAllowed) and not otherLawGoverns",
+  "when": "transactionFrom1972 and ((consentGiven and (not realEstate or consentInWritingInAdvance)) or (realEstate and unreasonableRefusal and not contractExcludesSelfHelp) or courtAllowed) and not otherLawGoverns",
   "requires": "consentGiven or unreasonableRefusal or courtAllowed",
   "examples": [
     {
@@ -23,7 +24,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -35,7 +37,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -47,7 +50,8 @@
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -59,7 +63,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": true,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -71,7 +76,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": true,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": true
     },
@@ -83,7 +89,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -95,7 +102,8 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -107,7 +115,8 @@
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": true,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -119,7 +128,8 @@
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": false
+        "otherLawGoverns": false,
+        "transactionFrom1972": true
       },
       "supports": false
     },
@@ -131,7 +141,21 @@
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
         "courtAllowed": false,
-        "otherLawGoverns": true
+        "otherLawGoverns": true,
+        "transactionFrom1972": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realEstate": true,
+        "consentGiven": true,
+        "consentInWritingInAdvance": true,
+        "unreasonableRefusal": false,
+        "contractExcludesSelfHelp": false,
+        "courtAllowed": false,
+        "otherLawGoverns": false,
+        "transactionFrom1972": false
       },
       "supports": false
     }
