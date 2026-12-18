@@ -1,0 +1,57 @@
+{
+  "source": "R3085776L162:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
+  "quote": "(5) קבלת סכום כסף העולה על שבעה אחוזים ממחיר הדירה, מהקונה על ידי המוכר, על חשבון מחיר הדירה, בניגוד להוראות [[סעיף 2]] - עיצום כספי בסכום של 400,000 שקלים חדשים (((נכון לשנת 2008; בשנת 2026, 528,080 ש\"ח))).",
+  "effect": "Under section 4b(a)(5), if the seller receives more than 7% of the apartment price from the buyer toward the price in violation of section 2, the listed administrative penalty is NIS 528,080 as adjusted for 2026.",
+  "limits": "This models only section 4b(a)(5) and the amount stated for 2026 in this source. It assumes this is a covered apartment sale and the seller received the money from the buyer on account of the price. Whether section 2 was violated and the amount calculation are external findings. It does not model the notice, hearing, adjustment, or collection procedures for this penalty. A negative result leaves other grounds open.",
+  "facts": {
+    "coveredApartmentSale": "Bool",
+    "sellerReceivedFromBuyer": "Bool",
+    "amountExceedsSevenPercent": "Bool",
+    "receivedOnAccountOfPrice": "Bool",
+    "violatesSection2": "Bool"
+  },
+  "when": "coveredApartmentSale and sellerReceivedFromBuyer and amountExceedsSevenPercent and receivedOnAccountOfPrice and violatesSection2",
+  "requires": "coveredApartmentSale",
+  "examples": [
+    {
+      "input": {
+        "coveredApartmentSale": true,
+        "sellerReceivedFromBuyer": true,
+        "amountExceedsSevenPercent": true,
+        "receivedOnAccountOfPrice": true,
+        "violatesSection2": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredApartmentSale": true,
+        "sellerReceivedFromBuyer": true,
+        "amountExceedsSevenPercent": false,
+        "receivedOnAccountOfPrice": true,
+        "violatesSection2": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredApartmentSale": true,
+        "sellerReceivedFromBuyer": true,
+        "amountExceedsSevenPercent": true,
+        "receivedOnAccountOfPrice": true,
+        "violatesSection2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredApartmentSale": false,
+        "sellerReceivedFromBuyer": true,
+        "amountExceedsSevenPercent": true,
+        "receivedOnAccountOfPrice": true,
+        "violatesSection2": true
+      },
+      "supports": false
+    }
+  ]
+}
