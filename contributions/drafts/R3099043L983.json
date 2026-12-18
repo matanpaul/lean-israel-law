@@ -1,0 +1,21 @@
+{
+  "source": "R3099043L983:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "שיעור העיצום הכספי שיוטל על הפרה שמתקיימות לגביה נסיבות מחמירות כאמור בפסקאות (1) ו-(2) להגדרה \"נסיבות מחמירות\" לא יעלה על פי אחד וחצי מסכום העיצום הכספי שניתן להטיל בשל אותה הפרה.",
+  "effect": "When a violation has both aggravated circumstances in section 22d(b)(1) and (2), the administrative fine imposed for that violation may not exceed one and a half times the ordinary fine available for the same violation.",
+  "limits": "This models only the monetary ceiling in section 22d(a1)(2), not whether a fine may or should be imposed. Whether the violation meets each aggravated-circumstance definition and the ordinary fine available under section 22c are external inputs. It does not model section 22d(a1)(1), which separately bars the second type of aggravating circumstance for a violation under section 22c(b1), nor other exceptions, procedures or discretionary authority. Amounts are whole shekels; the comparison uses multiplication to avoid rounding.",
+  "facts": {
+    "hasCircumstanceOne": "Bool",
+    "hasCircumstanceTwo": "Bool",
+    "ordinaryFine": "Nat",
+    "imposedFine": "Nat"
+  },
+  "when": "hasCircumstanceOne and hasCircumstanceTwo and imposedFine * 2 <= ordinaryFine * 3",
+  "requires": "hasCircumstanceOne and hasCircumstanceTwo",
+  "examples": [
+    {"input":{"hasCircumstanceOne":true,"hasCircumstanceTwo":true,"ordinaryFine":100,"imposedFine":150},"supports":true},
+    {"input":{"hasCircumstanceOne":true,"hasCircumstanceTwo":true,"ordinaryFine":100,"imposedFine":151},"supports":false},
+    {"input":{"hasCircumstanceOne":true,"hasCircumstanceTwo":false,"ordinaryFine":100,"imposedFine":150},"supports":false},
+    {"input":{"hasCircumstanceOne":false,"hasCircumstanceTwo":true,"ordinaryFine":100,"imposedFine":150},"supports":false}
+  ]
+}
+
