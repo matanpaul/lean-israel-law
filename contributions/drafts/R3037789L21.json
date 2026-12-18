@@ -1,0 +1,87 @@
+{
+  "source": "R3037789L21:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "כל עובד זכאי לחופשה שתינתן לפי הוראות חוק זה.",
+  "effect": "עובד שהחוק חל עליו ושאינו במסלול של תמורת חופשה זכאי עקרונית לחופשה שנתית לפי הוראות החוק.",
+  "limits": "מעמד העובד, החריג החקלאי שבסעיף 35(א)(1) במלואו והמסלול של תמורת חופשה לפי סעיפים 4, 15 ו־34 נקבעים בנפרד. לפי סעיף 35(א)(3) נדרשת גם ארעיות וגם עבודה שאינה לצורך עסקי המעסיק או מקצועו. אין חישוב ימים, מועד מימוש או תשלום, ומניחים שהחוק בתוקף.",
+  "facts": {
+    "employee": "Bool",
+    "excludedAgriculturalPay": "Bool",
+    "casualWork": "Bool",
+    "outsideEmployerBusinessOrProfession": "Bool",
+    "leavePayInstead": "Bool"
+  },
+  "when": "employee and not excludedAgriculturalPay and not (casualWork and outsideEmployerBusinessOrProfession) and not leavePayInstead",
+  "requires": "employee and not (casualWork and outsideEmployerBusinessOrProfession)",
+  "examples": [
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": false,
+        "casualWork": false,
+        "outsideEmployerBusinessOrProfession": false,
+        "leavePayInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": false,
+        "casualWork": true,
+        "outsideEmployerBusinessOrProfession": false,
+        "leavePayInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": false,
+        "casualWork": true,
+        "outsideEmployerBusinessOrProfession": true,
+        "leavePayInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": true,
+        "casualWork": false,
+        "outsideEmployerBusinessOrProfession": false,
+        "leavePayInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": false,
+        "casualWork": false,
+        "outsideEmployerBusinessOrProfession": false,
+        "leavePayInstead": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": false,
+        "excludedAgriculturalPay": false,
+        "casualWork": false,
+        "outsideEmployerBusinessOrProfession": false,
+        "leavePayInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "excludedAgriculturalPay": false,
+        "casualWork": false,
+        "outsideEmployerBusinessOrProfession": true,
+        "leavePayInstead": false
+      },
+      "supports": true
+    }
+  ]
+}
