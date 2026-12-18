@@ -1,0 +1,47 @@
+{
+  "source": "R3085776L158:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
+  "quote": "(ב) הורשע תאגיד בעבירה לפי [[סעיף 4(א) או (ב)]], חזקה היא כי נושא משרה בתאגיד הפר את חובתו לפי [[הסעיף האמור]], אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו.",
+  "effect": "When a corporation is convicted of an offense under §4(a) or (b), the statute presumes that a covered corporate officer breached the supervision duty unless the officer proves they did all that could be done to fulfill it.",
+  "limits": "This models only the rebuttable presumption in §4A(b). The offense, conviction, and status as an active manager, non-limited partner, or responsible officer are external facts. It does not decide what diligence counts as doing all that could be done, the separate penalty in §4A(a), or any other offense. A negative result leaves other legal grounds open.",
+  "facts": {
+    "corporationConvictedUnder4AB": "Bool",
+    "coveredOfficer": "Bool",
+    "provedAllPossibleSteps": "Bool"
+  },
+  "when": "corporationConvictedUnder4AB and coveredOfficer and not provedAllPossibleSteps",
+  "requires": "corporationConvictedUnder4AB",
+  "examples": [
+    {
+      "input": {
+        "corporationConvictedUnder4AB": true,
+        "coveredOfficer": true,
+        "provedAllPossibleSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationConvictedUnder4AB": true,
+        "coveredOfficer": true,
+        "provedAllPossibleSteps": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationConvictedUnder4AB": false,
+        "coveredOfficer": true,
+        "provedAllPossibleSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationConvictedUnder4AB": true,
+        "coveredOfficer": false,
+        "provedAllPossibleSteps": false
+      },
+      "supports": false
+    }
+  ]
+}
