@@ -1,0 +1,77 @@
+{
+  "source": "R2935473L51:8c94579a8831757faf9c1aeea76b2fe5eb030de03d66ece06be09d049c11c665",
+  "quote": "משבוטל החוזה, חייב המפר להשיב לנפגע מה שקיבל על פי החוזה, או לשלם לו את שוויו של מה שקיבל אם ההשבה היתה בלתי אפשרית או בלתי סבירה או שהנפגע בחר בכך",
+  "effect": "After rescission, the breaching party must pay the injured party the value of what it received under the contract instead of returning it in kind.",
+  "limits": "Models only the breaching party's side of §9(א) and only the switch from return in kind to payment of value. Whether return is impossible or unreasonable is taken as a given input; so is the injured party's choice. Valuation date and method are not stated here and not modeled. The injured party's own restitution duty (same subsection, mirror wording) and partial rescission (§9(ב)) are not modeled. Whether rescission was valid (§§7-8) is taken as given. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "contractRescinded": "Bool",
+    "breacherReceivedUnderContract": "Bool",
+    "returnImpossible": "Bool",
+    "returnUnreasonable": "Bool",
+    "injuredChoseValue": "Bool"
+  },
+  "when": "contractRescinded and breacherReceivedUnderContract and (returnImpossible or returnUnreasonable or injuredChoseValue)",
+  "requires": "contractRescinded",
+  "examples": [
+    {
+      "input": {
+        "contractRescinded": true,
+        "breacherReceivedUnderContract": true,
+        "returnImpossible": true,
+        "returnUnreasonable": false,
+        "injuredChoseValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractRescinded": true,
+        "breacherReceivedUnderContract": true,
+        "returnImpossible": false,
+        "returnUnreasonable": true,
+        "injuredChoseValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractRescinded": true,
+        "breacherReceivedUnderContract": true,
+        "returnImpossible": false,
+        "returnUnreasonable": false,
+        "injuredChoseValue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractRescinded": true,
+        "breacherReceivedUnderContract": true,
+        "returnImpossible": false,
+        "returnUnreasonable": false,
+        "injuredChoseValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractRescinded": false,
+        "breacherReceivedUnderContract": true,
+        "returnImpossible": true,
+        "returnUnreasonable": false,
+        "injuredChoseValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractRescinded": true,
+        "breacherReceivedUnderContract": false,
+        "returnImpossible": true,
+        "returnUnreasonable": false,
+        "injuredChoseValue": false
+      },
+      "supports": false
+    }
+  ]
+}
