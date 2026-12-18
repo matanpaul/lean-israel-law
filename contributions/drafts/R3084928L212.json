@@ -1,0 +1,70 @@
+{
+  "source": "R3084928L212:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "לא יפגע מעסיק בהיקף המשרה או בהכנסה של עובדת או עובד שחלה הגבלה על פיטוריהם לפי [[סעיף 9]], בתקופה שבה חלה ההגבלה כאמור, אלא בהיתר מאת שר התעשיה המסחר והתעסוקה",
+  "effect": "During a §9 dismissal-restriction period, harming the worker's job scope or income is prohibited unless the Minister of Industry, Trade and Labor grants a permit.",
+  "limits": "Models only the duty in §9א(א). Whether a §9 dismissal restriction applies to the worker and whether the checked day falls in that restriction period are external inputs. ministerPermitForHarm is an input for a permit that would allow the harm under this sentence. The Minister's refusal when the harm is tied to the restriction reason is not modelled. §9א(א2), the harm definitions in §9א(ב), sanctions and remedies are outside this draft. A false result means this passage alone does not establish the prohibition and leaves other grounds open.",
+  "facts": {
+    "dismissalRestrictionUnderSection9": "Bool",
+    "duringRestrictionPeriod": "Bool",
+    "employerHarmsScopeOrIncome": "Bool",
+    "ministerPermitForHarm": "Bool"
+  },
+  "when": "dismissalRestrictionUnderSection9 and duringRestrictionPeriod and employerHarmsScopeOrIncome and not ministerPermitForHarm",
+  "requires": "employerHarmsScopeOrIncome",
+  "examples": [
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": true,
+        "duringRestrictionPeriod": true,
+        "employerHarmsScopeOrIncome": true,
+        "ministerPermitForHarm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": true,
+        "duringRestrictionPeriod": true,
+        "employerHarmsScopeOrIncome": true,
+        "ministerPermitForHarm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": true,
+        "duringRestrictionPeriod": false,
+        "employerHarmsScopeOrIncome": true,
+        "ministerPermitForHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": false,
+        "duringRestrictionPeriod": true,
+        "employerHarmsScopeOrIncome": true,
+        "ministerPermitForHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": true,
+        "duringRestrictionPeriod": true,
+        "employerHarmsScopeOrIncome": false,
+        "ministerPermitForHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissalRestrictionUnderSection9": true,
+        "duringRestrictionPeriod": true,
+        "employerHarmsScopeOrIncome": false,
+        "ministerPermitForHarm": true
+      },
+      "supports": false
+    }
+  ]
+}
