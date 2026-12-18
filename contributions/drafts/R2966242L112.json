@@ -1,0 +1,183 @@
+{
+  "source": "R2966242L112:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "הזכות לפיצויי הלנת שכר, להבדיל משכר עבודה, תתיישן אם לא הוגשה תובענה לבית דין אזורי כמשמעותו [[בחוק בית הדין לעבודה, תשכ\"ט-1969]] (להלן - בית דין אזורי) תוך שנה מהיום שבו רואים את השכר כמולן, או תוך 60 ימים מהיום שקיבל העובד את השכר שבו קשור הפיצוי, הכל לפי המוקדם, אולם בית הדין האזורי רשאי להאריך את התקופה של 60 ימים לתקופה של 90 ימים",
+  "effect": "Basic limitation in §17א(א): as of the measurement day, the right to wage-delay compensation (not the wage itself) is time-barred if no suit reached the regional labour court within one year of the day the wage is deemed late or, once the wage was received, within 60 days of receipt (90 if the court extended it), whichever is earlier.",
+  "limits": "Models only the basic period in (א). Measurement day: the day the first suit for this compensation was filed in a regional labour court (as defined in the Labour Court Law), or the day examined if none was filed. A suit in another forum is not modeled. Facts: rightIsDelayCompensation is true only when the right at issue is the delay compensation, not the wage itself. yearElapsed is true when a year has passed between the day the wage is deemed late and the measurement day; that start day (the §1 determining day or the day after it) is assumed settled elsewhere. wagePaid is true once the worker received the wage the compensation relates to; what counts as receipt (cheque under §2, payment in kind under §3, payment through a third party under §6) is assumed settled. daysSinceReceipt counts the receipt day as day 0 and is ignored when wagePaid is false, because the 60 days run only from receipt. extendedTo90 is an external court judgment. repeatedDelays is the (ב) case: the employer delayed the wage, in whole or in part, three times within twelve consecutive months inside the three years after the payment day, whether completed before or after the measurement day. Doubt direction: because the rule fires on the barred side, a reader who is unsure should set repeatedDelays true, extendedTo90 true (also while an extension is pending or could still be sought), yearElapsed false, wagePaid false and rightIsDelayCompensation false, so that the rule claims nothing. A true result is as of the measurement day. While the three-year window of (ב) is open and the year has not run, a later (ב) pattern might change the period, so a bar that rests only on the 60-day limb, with the one-year limb not yet run, is provisional. A false result means only that this rule alone does not establish the bar, not that the right survives. The examples with repeatedDelays true return false on purpose and leave the (ג) question open. Whether the court may extend 60 to 90 days after the 60 days have run is unresolved. Reads 'whichever is earlier' literally, so a wage paid more than a year late is barred even if suit follows within 60 days of receipt; this was not checked against case law. The 'requires' condition restates the minimum waiting time and is not an independent legal test. Not modeled: interest and linkage that may remain under the general law after a bar (§18א), severance-pay compensation (§20(ד)), pensions (§16(ד)), pension-fund debts (§19א), the court's power to reduce or cancel compensation (§18), partial payments, day and anniversary counting, and which amendment version of §17א or §1 governs a delay that arose earlier (the heading lists amendments up to תשע\"ד and §1 up to תשפ\"ג). A failed test leaves other grounds open.",
+  "facts": {
+    "rightIsDelayCompensation": "Bool",
+    "repeatedDelays": "Bool",
+    "wagePaid": "Bool",
+    "daysSinceReceipt": "Nat",
+    "extendedTo90": "Bool",
+    "yearElapsed": "Bool"
+  },
+  "when": "rightIsDelayCompensation and not repeatedDelays and (yearElapsed or (wagePaid and ((not extendedTo90 and daysSinceReceipt > 60) or (extendedTo90 and daysSinceReceipt > 90))))",
+  "requires": "yearElapsed or (wagePaid and daysSinceReceipt > 60)",
+  "examples": [
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 61,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 60,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 30,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 75,
+        "extendedTo90": true,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 75,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 90,
+        "extendedTo90": true,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 91,
+        "extendedTo90": true,
+        "yearElapsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": false,
+        "daysSinceReceipt": 0,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": false,
+        "daysSinceReceipt": 100,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": false,
+        "daysSinceReceipt": 0,
+        "extendedTo90": false,
+        "yearElapsed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 10,
+        "extendedTo90": false,
+        "yearElapsed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 75,
+        "extendedTo90": true,
+        "yearElapsed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": true,
+        "wagePaid": true,
+        "daysSinceReceipt": 100,
+        "extendedTo90": false,
+        "yearElapsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": true,
+        "repeatedDelays": true,
+        "wagePaid": true,
+        "daysSinceReceipt": 100,
+        "extendedTo90": false,
+        "yearElapsed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightIsDelayCompensation": false,
+        "repeatedDelays": false,
+        "wagePaid": true,
+        "daysSinceReceipt": 200,
+        "extendedTo90": false,
+        "yearElapsed": true
+      },
+      "supports": false
+    }
+  ]
+}
