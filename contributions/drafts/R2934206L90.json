@@ -1,0 +1,47 @@
+{
+  "source": "R2934206L90:b44e6913a7dad8997159d5df47d031781724c40ecac287d648e477e0bcd426f4",
+  "quote": "יגיש הספק לבית הדין נוסח מתוקן של החוזה האחיד הכולל את הביטול או השינוי שעליו הורה בית הדין, בתוך 21 ימים מהמועד שבו הפכה ההחלטה לחלוטה",
+  "effect": "A supplier that has not filed the corrected contract more than 21 days after the voiding or changing decision became final is in breach.",
+  "limits": "§17(ב) only. Day counting and extensions of time are not modeled.",
+  "facts": {
+    "tribunalVoidedOrChanged": "Bool",
+    "daysSinceFinal": "Nat",
+    "filed": "Bool"
+  },
+  "when": "tribunalVoidedOrChanged and daysSinceFinal > 21 and not filed",
+  "requires": "tribunalVoidedOrChanged and not filed",
+  "examples": [
+    {
+      "input": {
+        "tribunalVoidedOrChanged": true,
+        "daysSinceFinal": 22,
+        "filed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalVoidedOrChanged": true,
+        "daysSinceFinal": 21,
+        "filed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalVoidedOrChanged": true,
+        "daysSinceFinal": 30,
+        "filed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalVoidedOrChanged": false,
+        "daysSinceFinal": 30,
+        "filed": false
+      },
+      "supports": false
+    }
+  ]
+}
