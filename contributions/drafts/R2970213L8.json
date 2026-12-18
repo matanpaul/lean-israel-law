@@ -1,0 +1,77 @@
+{
+  "source": "R2970213L8:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
+  "quote": "\"מוכר\" - מי שמוכר דירה שבנה או שהוא עתיד לבנות בעצמו או על ידי אדם אחר על קרקע שלו או של זולתו, על מנת למכרה",
+  "effect": "The person is a seller (מוכר) for the Sale (Apartments) Law.",
+  "limits": "Models only the definition of 'מוכר' in §1. A seller is someone who sells an apartment that they built or will build, themselves or through another, on their own or another's land, in order to sell it, or who sells an apartment they bought from such a builder in order to sell it. Excluded is a seller who did not build the apartment themselves and received no consideration from the buyer. The exclusion is read literally: a builder is never excluded by it; a non-builder is excluded only when no consideration was received. 'Sale' includes long leases of 25 years or more and the other cases in the definition; that is a given input. Purpose 'in order to sell' is a given input (see the presumption in §9). 'דירה' covers residence, business or any other purpose. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "sellsApartment": "Bool",
+    "builtOrWillBuild": "Bool",
+    "boughtFromBuilder": "Bool",
+    "forSale": "Bool",
+    "receivedConsideration": "Bool"
+  },
+  "when": "sellsApartment and forSale and (builtOrWillBuild or (boughtFromBuilder and receivedConsideration))",
+  "requires": "sellsApartment and forSale",
+  "examples": [
+    {
+      "input": {
+        "sellsApartment": true,
+        "builtOrWillBuild": true,
+        "boughtFromBuilder": false,
+        "forSale": true,
+        "receivedConsideration": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellsApartment": true,
+        "builtOrWillBuild": false,
+        "boughtFromBuilder": true,
+        "forSale": true,
+        "receivedConsideration": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellsApartment": true,
+        "builtOrWillBuild": false,
+        "boughtFromBuilder": true,
+        "forSale": true,
+        "receivedConsideration": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellsApartment": true,
+        "builtOrWillBuild": true,
+        "boughtFromBuilder": false,
+        "forSale": false,
+        "receivedConsideration": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellsApartment": false,
+        "builtOrWillBuild": true,
+        "boughtFromBuilder": false,
+        "forSale": true,
+        "receivedConsideration": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellsApartment": true,
+        "builtOrWillBuild": false,
+        "boughtFromBuilder": false,
+        "forSale": true,
+        "receivedConsideration": true
+      },
+      "supports": false
+    }
+  ]
+}
