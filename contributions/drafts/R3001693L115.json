@@ -1,0 +1,67 @@
+{
+  "source": "R3001693L115:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "שר העבודה רשאי לתת את צו ההרחבה אף אם טרם חלף חודש מיום פרסום ההודעה ברשומות, ובלבד שחלפו שבעה ימים לפחות מהיום האמור",
+  "effect": "The Minister of Labour may give the extension order at this time under the temporary §26א.",
+  "limits": "Models §26א(ב)(1) and (3). The Minister must be convinced that the general agreement was made because of the special home-front situation declared on 28 February 2026 and that extension is urgent; a notice saying so must have been published in Reshumot. The order may then be given at least seven days after publication, even before a month. daysSinceNotice counts whole days. The temporary provision applies from 28 February 2026 until three months after the special situation ends; that window is a given input. Appeals (ב)(2) and registration (ג) are not modeled. Amendments and notices listed in the heading were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "withinTemporaryPeriod": "Bool",
+    "convincedSpecialStateAgreement": "Bool",
+    "convincedUrgent": "Bool",
+    "noticePublished": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "withinTemporaryPeriod and convincedSpecialStateAgreement and convincedUrgent and noticePublished and daysSinceNotice >= 7",
+  "requires": "noticePublished and daysSinceNotice >= 7",
+  "examples": [
+    {
+      "input": {
+        "withinTemporaryPeriod": true,
+        "convincedSpecialStateAgreement": true,
+        "convincedUrgent": true,
+        "noticePublished": true,
+        "daysSinceNotice": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withinTemporaryPeriod": true,
+        "convincedSpecialStateAgreement": true,
+        "convincedUrgent": true,
+        "noticePublished": true,
+        "daysSinceNotice": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withinTemporaryPeriod": true,
+        "convincedSpecialStateAgreement": true,
+        "convincedUrgent": false,
+        "noticePublished": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withinTemporaryPeriod": false,
+        "convincedSpecialStateAgreement": true,
+        "convincedUrgent": true,
+        "noticePublished": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withinTemporaryPeriod": true,
+        "convincedSpecialStateAgreement": true,
+        "convincedUrgent": true,
+        "noticePublished": false,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    }
+  ]
+}
