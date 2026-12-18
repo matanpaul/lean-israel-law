@@ -1,0 +1,84 @@
+{
+  "source": "R2983589L38:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "התקיימה עילה מזכה בטיסה בחזרה מהיעד לנקודת המוצא - יהיה הנוסע זכאי לקבל את מחצית התמורה ששולמה בעד כרטיס הטיסה",
+  "effect": "The passenger is entitled to a refund of refundAmount for the round-trip ticket.",
+  "limits": "Models §3(ב)(2) for a round-trip ticket (outbound and return by the same operator) and amounts in whole shekels. A qualifying ground on the outbound flight gives the full price; on the return flight, half the price. The model checks the refund equals that share (refundAmount * 2 == price for half). The extra free ticket back from an intermediate stop, tour packages (ב)(3), and the loss of refund when the passenger chose a substitute ticket or flew anyway (ב)(4) are modeled only through the input choseSubstituteOrFlew. Whether a ground is 'qualifying' is a given input. Time limits for refund (21 days) are not modeled. Aviation Services Law amendments listed in the heading were not checked for commencement or transition. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "roundTripSameOperator": "Bool",
+    "groundOnOutbound": "Bool",
+    "groundOnReturn": "Bool",
+    "choseSubstituteOrFlew": "Bool",
+    "price": "Nat",
+    "refundAmount": "Nat"
+  },
+  "when": "roundTripSameOperator and not choseSubstituteOrFlew and ((groundOnOutbound and refundAmount == price) or (not groundOnOutbound and groundOnReturn and refundAmount * 2 == price))",
+  "requires": "roundTripSameOperator and not choseSubstituteOrFlew",
+  "examples": [
+    {
+      "input": {
+        "roundTripSameOperator": true,
+        "groundOnOutbound": true,
+        "groundOnReturn": false,
+        "choseSubstituteOrFlew": false,
+        "price": 2000,
+        "refundAmount": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roundTripSameOperator": true,
+        "groundOnOutbound": false,
+        "groundOnReturn": true,
+        "choseSubstituteOrFlew": false,
+        "price": 2000,
+        "refundAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roundTripSameOperator": true,
+        "groundOnOutbound": false,
+        "groundOnReturn": true,
+        "choseSubstituteOrFlew": false,
+        "price": 2000,
+        "refundAmount": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roundTripSameOperator": true,
+        "groundOnOutbound": true,
+        "groundOnReturn": false,
+        "choseSubstituteOrFlew": true,
+        "price": 2000,
+        "refundAmount": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roundTripSameOperator": false,
+        "groundOnOutbound": true,
+        "groundOnReturn": false,
+        "choseSubstituteOrFlew": false,
+        "price": 2000,
+        "refundAmount": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roundTripSameOperator": true,
+        "groundOnOutbound": false,
+        "groundOnReturn": false,
+        "choseSubstituteOrFlew": false,
+        "price": 2000,
+        "refundAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
