@@ -1,0 +1,55 @@
+{
+  "source": "R3001693L15:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "ובלבד שמספר זה אינו פחות משליש כלל העובדים שעליהם יחול ההסכם",
+  "effect": "The workers' organization is the representative organization for this special collective agreement.",
+  "limits": "Models §3. The organization must have, as members or as their representative for the agreement, the largest number of organized workers to whom the agreement will apply, and that number must be at least one third of all workers covered. Being the largest is a given input; organizedCount is that organization's number and coveredWorkers the total. Ties and how membership is counted are not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "isLargestOrg": "Bool",
+    "organizedCount": "Nat",
+    "coveredWorkers": "Nat"
+  },
+  "when": "isLargestOrg and organizedCount * 3 >= coveredWorkers and organizedCount > 0",
+  "requires": "organizedCount * 3 >= coveredWorkers",
+  "examples": [
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 100,
+        "coveredWorkers": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 99,
+        "coveredWorkers": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": false,
+        "organizedCount": 200,
+        "coveredWorkers": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 150,
+        "coveredWorkers": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 0,
+        "coveredWorkers": 0
+      },
+      "supports": false
+    }
+  ]
+}
