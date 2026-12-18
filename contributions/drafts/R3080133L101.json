@@ -2,8 +2,9 @@
   "source": "R3080133L101:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
   "quote": "לא יכרות מלווה חוזה הלוואה שבו שיעור העלות הממשית של האשראי הידוע במועד כריתת החוזה עולה על שיעור העלות המרבית של האשראי הידוע באותו מועד",
   "effect": "The loan contract's actual credit cost exceeds the maximum credit cost, so §5(a) bars the lender from making the contract and from accepting payment under it.",
-  "limits": "Rates are annual, in basis points, as known when the contract was made. maxCostBp must be positive; the maximum cost is never zero, so zero is treated as invalid input and not supported. loanContract means a loan under §1 between a lender and a borrower. excludedBy15 means §15 takes the loan out of §5: a loan over the indexed amount in §15(b)(1), a loan under an interest-rate order under the Interest Law (§15(b)(2)), a loan through a licensed credit-brokerage platform (§15(d)), a loan with no consideration beyond the amount or only exchange-rate or CPI linkage (§15(e)), or exempt non-interest credit (§15(f)). nonBusinessIndividual means an individual lender who did not lend in the course of business (§15(a)); then §5(c)(1) and (2) do not apply. deemedC1orC2 means no written contract or missing §3(b) details (§5(c)(1)-(2)); deemedC3 means a non-§4A linkage or interest base (§5(c)(3)). When a deemed branch applies, deemedCostBp is the cost computed with a fixed rate equal to the highest rate the lender charged; otherwise statedCostBp is used. Does not model §5(b), remedies, or the Schedule value of the maximum cost.",
+  "limits": "Rates are annual, in basis points, as known when the contract was made. maxCostBp must be positive; the maximum cost is never zero, so zero is treated as invalid input and not supported. loanContract means a loan under §1 between a lender and a borrower. excludedBy15 means §15 takes the loan out of §5: a loan over the indexed amount in §15(b)(1), a loan under an interest-rate order under the Interest Law (§15(b)(2)), a loan through a licensed credit-brokerage platform (§15(d)), a loan with no consideration beyond the amount or only exchange-rate or CPI linkage (§15(e)), or exempt non-interest credit (§15(f)). nonBusinessIndividual means an individual lender who did not lend in the course of business (§15(a)); then §5(c)(1) and (2) do not apply. deemedC1orC2 means no written contract or missing §3(b) details (§5(c)(1)-(2)); deemedC3 means a non-§4A linkage or interest base (§5(c)(3)). When a deemed branch applies, deemedCostBp is the cost computed with a fixed rate equal to the highest rate the lender charged; otherwise statedCostBp is used. Does not model §5(b), remedies, or the Schedule value of the maximum cost. madeOnOrAfterAmendment5Start (as in R3080133L95, R3080133L117 and R3080133L161): the loan contract was made on or after יום התחילה of Amendment No. 5 under its §23(a) (ס\"ח 2663, p. 1223: והוא יחול על חוזה הלוואה שנכרת ביום התחילה ואילך), computed as 25.8.2019, six months after the first regulations (ק\"ת 8180, 25.2.2019) as ס\"ח 2756 (p. 48) sets; the date is computed, not found in an official notice. A change or renewal of an earlier contract counts only if it makes a new loan contract, which this rule does not judge. The pinned §5 (its heading lists Amendment No. 5, תשע\"ז-3) applies only to such contracts; an earlier contract is governed by the earlier text of §5, which this rule does not model (example 11, the inputs of example 2 for a contract made in 2018: no support). §19(b) (line 281) never extends §5 to contracts made before this Law came into force in 1993, since it reaches only §§7 to 14.",
   "facts": {
+    "madeOnOrAfterAmendment5Start": "Bool",
     "loanContract": "Bool",
     "excludedBy15": "Bool",
     "nonBusinessIndividual": "Bool",
@@ -13,11 +14,12 @@
     "deemedCostBp": "Nat",
     "maxCostBp": "Nat"
   },
-  "when": "maxCostBp > 0 and loanContract and not excludedBy15 and ((not ((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and statedCostBp > maxCostBp) or (((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and deemedCostBp > maxCostBp))",
+  "when": "madeOnOrAfterAmendment5Start and maxCostBp > 0 and loanContract and not excludedBy15 and ((not ((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and statedCostBp > maxCostBp) or (((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and deemedCostBp > maxCostBp))",
   "requires": "statedCostBp > maxCostBp or deemedCostBp > maxCostBp",
   "examples": [
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -31,6 +33,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -44,6 +47,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": false,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -57,6 +61,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": true,
         "nonBusinessIndividual": false,
@@ -70,6 +75,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -83,6 +89,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -96,6 +103,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": true,
@@ -109,6 +117,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": true,
@@ -122,6 +131,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -135,6 +145,7 @@
     },
     {
       "input": {
+        "madeOnOrAfterAmendment5Start": true,
         "loanContract": true,
         "excludedBy15": false,
         "nonBusinessIndividual": false,
@@ -143,6 +154,20 @@
         "statedCostBp": 1,
         "deemedCostBp": 0,
         "maxCostBp": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOnOrAfterAmendment5Start": false,
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 1501,
+        "deemedCostBp": 0,
+        "maxCostBp": 1500
       },
       "supports": false
     }
