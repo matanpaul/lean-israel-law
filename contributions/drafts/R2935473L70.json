@@ -2,16 +2,17 @@
   "source": "R2935473L70:8c94579a8831757faf9c1aeea76b2fe5eb030de03d66ece06be09d049c11c665",
   "quote": "הוציא הנפגע הוצאות סבירות למניעת הנזק או להקטנתו, או שהתחייב בהתחייבויות סבירות לשם כך, חייב המפר לשפות אותו עליהן, בין אם נמנע הנזק או הוקטן ובין אם לאו",
   "effect": "The injured party spent money or took on obligations to prevent or reduce the loss from the breach, and the claimed amount is within both the actual outlay and its reasonable level, so the breaching party must reimburse it, whether or not the loss was avoided.",
-  "limits": "breach means a breach of contract. forMitigation means the outlay or obligation was made to prevent or reduce the loss. outlayAgorot is the amount spent or committed; reasonableAgorot is its reasonable level in the circumstances, a court finding and an input. If the outlay was unreasonable, §14(b) still allows reimbursement up to the reasonable level, so the cap is the lower of the two. claimedAgorot is the amount claimed. frustration18 means §18(a) applies; the effect on §14(b) reimbursement is left unresolved, so the rule is not supported then. Does not model §14(a) (losses that could have been avoided) or the relation to damages under §10.",
+  "limits": "breach means a breach of contract. forMitigation means the outlay or obligation was made to prevent or reduce the loss. outlayAgorot is the amount spent or committed; reasonableAgorot is its reasonable level in the circumstances, a court finding and an input. If the outlay was unreasonable, §14(b) still allows reimbursement up to the reasonable level, so the cap is the lower of the two. claimedAgorot is the amount claimed. frustration18 means §18(a) applies; the effect on §14(b) reimbursement is left unresolved, so the rule is not supported then. Does not model §14(a) (losses that could have been avoided) or the relation to damages under §10. contractAfterLawStart reflects §25: the contract was made on or after 27 March 1971 (1 Nisan 5731), when this law took effect; contracts made before that date stay under the prior law, so the rule is not supported (a contract made on 26 March 1971 is the negative control). Companion: R2935473L25.",
   "facts": {
     "breach": "Bool",
     "forMitigation": "Bool",
     "outlayAgorot": "Nat",
     "reasonableAgorot": "Nat",
     "claimedAgorot": "Nat",
-    "frustration18": "Bool"
+    "frustration18": "Bool",
+    "contractAfterLawStart": "Bool"
   },
-  "when": "breach and forMitigation and not frustration18 and claimedAgorot > 0 and claimedAgorot <= outlayAgorot and claimedAgorot <= reasonableAgorot",
+  "when": "breach and forMitigation and not frustration18 and claimedAgorot > 0 and claimedAgorot <= outlayAgorot and claimedAgorot <= reasonableAgorot and contractAfterLawStart",
   "requires": "claimedAgorot <= reasonableAgorot",
   "examples": [
     {
@@ -21,7 +22,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
     },
@@ -32,7 +34,8 @@
         "outlayAgorot": 50000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 50000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
     },
@@ -43,7 +46,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 200000,
         "claimedAgorot": 100000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
     },
@@ -54,7 +58,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80001,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -65,7 +70,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 0,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -76,7 +82,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -87,7 +94,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80000,
-        "frustration18": true
+        "frustration18": true,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -98,7 +106,8 @@
         "outlayAgorot": 100000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -109,7 +118,20 @@
         "outlayAgorot": 50000,
         "reasonableAgorot": 80000,
         "claimedAgorot": 80000,
-        "frustration18": false
+        "frustration18": false,
+        "contractAfterLawStart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breach": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "frustration18": false,
+        "contractAfterLawStart": false
       },
       "supports": false
     }
