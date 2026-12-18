@@ -2,16 +2,17 @@
   "source": "R2935355L68:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "לא הודיע הקונה על אי-ההתאמה כאמור בסעיף קטן (א), אין הוא זכאי להסתמך עליה",
   "effect": "The buyer did not give prompt notice of the nonconformity and neither the hidden-defect (§15) nor the concealment (§16) path saves it, so the buyer may not rely on the nonconformity.",
-  "limits": "nonconformity means a §11 nonconformity. promptNotice means the buyer notified the seller immediately after the earlier of the §13 inspection time or discovery (§14(a)). hiddenDefect means it could not be found by a reasonable inspection (§15); sellerConcealed means it came from facts the seller knew or should have known at contract time and did not disclose (§16). notifiedOnDiscovery means the buyer notified immediately after discovering it, which §15 and §16 require. The §15 long-stop limits for movables (two years for rescission, four for other remedies) and the §17 notice details are not modeled. agreementDisplaces means another law or the parties' intent displaces §14 (§4(b)); §16 applies despite any agreement, but that interaction is left unresolved, so the rule is not supported when agreementDisplaces is true.",
+  "limits": "nonconformity means a §11 nonconformity. promptNotice means the buyer notified the seller immediately after the earlier of the §13 inspection time or discovery (§14(a)). hiddenDefect means it could not be found by a reasonable inspection (§15); sellerConcealed means it came from facts the seller knew or should have known at contract time and did not disclose (§16). notifiedOnDiscovery means the buyer notified immediately after discovering it, which §15 and §16 require. The §15 long-stop limits for movables (two years for rescission, four for other remedies) and the §17 notice details are not modeled. agreementDisplaces means another law or the parties' intent displaces §14 (§4(b)); §16 applies despite any agreement, but that interaction is left unresolved, so the rule is not supported when agreementDisplaces is true. saleBeforeCommencement means the sale was made before 1 October 1968; §37 keeps such a sale under the previous law, so the rule is not supported (as in R2935355L88).",
   "facts": {
     "nonconformity": "Bool",
     "promptNotice": "Bool",
     "hiddenDefect": "Bool",
     "sellerConcealed": "Bool",
     "notifiedOnDiscovery": "Bool",
-    "agreementDisplaces": "Bool"
+    "agreementDisplaces": "Bool",
+    "saleBeforeCommencement": "Bool"
   },
-  "when": "nonconformity and not promptNotice and not ((hiddenDefect or sellerConcealed) and notifiedOnDiscovery) and not agreementDisplaces",
+  "when": "nonconformity and not promptNotice and not ((hiddenDefect or sellerConcealed) and notifiedOnDiscovery) and not agreementDisplaces and not saleBeforeCommencement",
   "requires": "not promptNotice",
   "examples": [
     {
@@ -21,7 +22,8 @@
         "hiddenDefect": false,
         "sellerConcealed": false,
         "notifiedOnDiscovery": false,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -32,7 +34,8 @@
         "hiddenDefect": true,
         "sellerConcealed": false,
         "notifiedOnDiscovery": false,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -43,7 +46,8 @@
         "hiddenDefect": false,
         "sellerConcealed": false,
         "notifiedOnDiscovery": true,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -54,7 +58,8 @@
         "hiddenDefect": false,
         "sellerConcealed": false,
         "notifiedOnDiscovery": false,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -65,7 +70,8 @@
         "hiddenDefect": true,
         "sellerConcealed": false,
         "notifiedOnDiscovery": true,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -76,7 +82,8 @@
         "hiddenDefect": false,
         "sellerConcealed": true,
         "notifiedOnDiscovery": true,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -87,7 +94,8 @@
         "hiddenDefect": false,
         "sellerConcealed": false,
         "notifiedOnDiscovery": false,
-        "agreementDisplaces": true
+        "agreementDisplaces": true,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -98,7 +106,20 @@
         "hiddenDefect": false,
         "sellerConcealed": false,
         "notifiedOnDiscovery": false,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "promptNotice": false,
+        "hiddenDefect": false,
+        "sellerConcealed": false,
+        "notifiedOnDiscovery": false,
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": true
       },
       "supports": false
     }
