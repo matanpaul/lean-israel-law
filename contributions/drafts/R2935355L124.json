@@ -2,7 +2,7 @@
   "source": "R2935355L124:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "לא עשה כן, ישלם את מחירה לפי השיעור המוסכם",
   "effect": "The seller delivered a separable excess quantity and the buyer did not reject it in time, so the buyer must pay for the excess at the agreed rate.",
-  "limits": "excessUnits is the quantity delivered above the agreed amount. separable means the excess can be separated without unreasonable cost or trouble. daysSinceDelivery counts days since the excess was delivered; reasonableDays is the reasonable time to reject, which is an input and must be at least one day (a zero reasonable time is not supported). rejected means the buyer told the seller the buyer rejects the excess, on day noticeDay after delivery; noticeDay cannot be later than daysSinceDelivery, so a notice dated after today is not supported. With no notice, the buyer must pay only once the reasonable time has passed. If the excess cannot be separated, §29 does not apply and the case is not supported here. The Sale Law is a default rule (§4(ב)): another law with special provisions, or a contrary intention implied by the parties' agreement, can displace §29; agreementDisplaces means that has happened, which is checked before calling this rule (compare the companion §4(ב) draft), and then the rule is not supported. Does not model the bar on rescission or §28 price reduction.",
+  "limits": "excessUnits is the quantity delivered above the agreed amount. separable means the excess can be separated without unreasonable cost or trouble. daysSinceDelivery counts days since the excess was delivered; reasonableDays is the reasonable time to reject, which is an input and must be at least one day (a zero reasonable time is not supported). rejected means the buyer told the seller the buyer rejects the excess, on day noticeDay after delivery; noticeDay cannot be later than daysSinceDelivery, so a notice dated after today is not supported. With no notice, the buyer must pay only once the reasonable time has passed. If the excess cannot be separated, §29 does not apply and the case is not supported here. The Sale Law is a default rule (§4(ב)): another law with special provisions, or a contrary intention implied by the parties' agreement, can displace §29; agreementDisplaces means that has happened, which is checked before calling this rule (compare the companion §4(ב) draft), and then the rule is not supported. Does not model the bar on rescission or §28 price reduction. saleBeforeCommencement means the sale was made before 1 October 1968; §37 keeps such a sale under the previous law, so the rule is not supported (as in R2935355L88).",
   "facts": {
     "excessUnits": "Nat",
     "separable": "Bool",
@@ -10,9 +10,10 @@
     "noticeDay": "Nat",
     "daysSinceDelivery": "Nat",
     "reasonableDays": "Nat",
-    "agreementDisplaces": "Bool"
+    "agreementDisplaces": "Bool",
+    "saleBeforeCommencement": "Bool"
   },
-  "when": "(excessUnits > 0 and separable and reasonableDays > 0 and ((not rejected and daysSinceDelivery > reasonableDays) or (rejected and noticeDay > reasonableDays and noticeDay <= daysSinceDelivery))) and not agreementDisplaces",
+  "when": "(excessUnits > 0 and separable and reasonableDays > 0 and ((not rejected and daysSinceDelivery > reasonableDays) or (rejected and noticeDay > reasonableDays and noticeDay <= daysSinceDelivery))) and not agreementDisplaces and not saleBeforeCommencement",
   "requires": "excessUnits > 0 and separable",
   "examples": [
     {
@@ -23,7 +24,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 1,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -35,7 +37,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 7,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -47,7 +50,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 8,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -59,7 +63,8 @@
         "noticeDay": 3,
         "daysSinceDelivery": 8,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -71,7 +76,8 @@
         "noticeDay": 10,
         "daysSinceDelivery": 10,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -83,7 +89,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 8,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -95,7 +102,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 8,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -107,7 +115,8 @@
         "noticeDay": 0,
         "daysSinceDelivery": 1,
         "reasonableDays": 0,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -119,7 +128,8 @@
         "noticeDay": 10,
         "daysSinceDelivery": 3,
         "reasonableDays": 7,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -131,7 +141,21 @@
         "noticeDay": 0,
         "daysSinceDelivery": 8,
         "reasonableDays": 7,
-        "agreementDisplaces": true
+        "agreementDisplaces": true,
+        "saleBeforeCommencement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 8,
+        "reasonableDays": 7,
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": true
       },
       "supports": false
     }
