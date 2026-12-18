@@ -1,0 +1,53 @@
+{
+  "source": "R3079892L271:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": ":: (1) סירוב בעל רישיון נותן שירותי תשלום יציבותי שהוא סולק כרטיסי חיוב גדול להתקשר עם מאגד, שאינו מנומק בכתב, בתוך 20 ימי עסקים מיום שפנה אליו המאגד;",
+  "effect": "For section 7ב, a large acquirer’s refusal to contract with an aggregator is treated as unreasonable when it is not explained in writing within 20 business days after the aggregator’s approach.",
+  "limits": "This models only the specific example in subsection (c)(1), not every form of unreasonable refusal. Whether the acquirer is a licensed stable payment services provider and a large acquirer, whether the other party is an aggregator under the applicable version of subsection (a), whether a refusal occurred, and the business-day count are external inputs. The aggregator definition included a temporary expansion from 6 June 2024 for two years; this model does not determine which definition applies to a particular date. It does not resolve other defenses or remedies. A false result leaves other grounds for unreasonable refusal open.",
+  "facts": {
+    "largeAcquirer": "Bool",
+    "qualifyingAggregator": "Bool",
+    "refusalToContract": "Bool",
+    "writtenReasonWithin20BusinessDays": "Bool"
+  },
+  "when": "largeAcquirer and qualifyingAggregator and refusalToContract and not writtenReasonWithin20BusinessDays",
+  "requires": "refusalToContract",
+  "examples": [
+    {
+      "input": {
+        "largeAcquirer": true,
+        "qualifyingAggregator": true,
+        "refusalToContract": true,
+        "writtenReasonWithin20BusinessDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeAcquirer": true,
+        "qualifyingAggregator": true,
+        "refusalToContract": true,
+        "writtenReasonWithin20BusinessDays": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeAcquirer": true,
+        "qualifyingAggregator": true,
+        "refusalToContract": false,
+        "writtenReasonWithin20BusinessDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeAcquirer": false,
+        "qualifyingAggregator": true,
+        "refusalToContract": true,
+        "writtenReasonWithin20BusinessDays": false
+      },
+      "supports": false
+    }
+  ]
+}
+
