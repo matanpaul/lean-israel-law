@@ -1,0 +1,79 @@
+{
+  "source": "R3099043L1030:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "העיצום הכספי ישולם בתוך 45 ימים מיום מסירת דרישת התשלום כאמור [[בסעיף 22ז]].",
+  "effect": "בהיעדר עיכוב תשלום, תשלום מלוא העיצום הכספי בתוך 45 ימים מיום מסירת דרישת התשלום לפי סעיף 22ז עומד במועד שבסעיף 22יא.",
+  "limits": "מועד המסירה, לרבות מסירה מכוח סעיף 22ז(ד), ומניין הימים עד לתשלום נקבעים מבחוץ. אפס מציין תשלום ביום המסירה. ההנחה היא שאין שינוי מיוחד במועד. ערעור לבדו אינו מעכב תשלום. מקרים של עיכוב לפי סעיף 22כ(ב) מחוץ למודל, ואין להסיק מתוצאה שלילית שהיה פיגור.",
+  "facts": {
+    "demandServed": "Bool",
+    "paidInFull": "Bool",
+    "paymentStayed": "Bool",
+    "countedDays": "Nat"
+  },
+  "when": "demandServed and paidInFull and not paymentStayed and countedDays <= 45",
+  "requires": "countedDays <= 45",
+  "examples": [
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": true,
+        "paymentStayed": false,
+        "countedDays": 44
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": true,
+        "paymentStayed": false,
+        "countedDays": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": true,
+        "paymentStayed": false,
+        "countedDays": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": false,
+        "paymentStayed": false,
+        "countedDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": false,
+        "paidInFull": true,
+        "paymentStayed": false,
+        "countedDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": true,
+        "paymentStayed": true,
+        "countedDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "paidInFull": true,
+        "paymentStayed": false,
+        "countedDays": 0
+      },
+      "supports": true
+    }
+  ]
+}
