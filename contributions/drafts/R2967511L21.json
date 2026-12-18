@@ -1,0 +1,133 @@
+{
+  "source": "R2967511L21:5add7b47b8e7cc46a138879fefa9226b4d3a297d317d8109f4f21b59401be1ca",
+  "quote": "עובד שהוא הורה של אדם עם מוגבלות, ועבד שנה לפחות אצל אותו מעסיק או באותו מקום עבודה, זכאי לזקוף עד 18 ימים בשנה של היעדרות על חשבון תקופת המחלה הצבורה שלו או על חשבון ימי החופשה המגיעים לו",
+  "effect": "The employee may charge daysCharged days of absence this year, for personal assistance to the person with a disability, to accrued sick leave or annual leave.",
+  "limits": "Models §1ב(א) with (ג) and (ה). The employee must be a parent of a person with a disability (as defined in §5 of the Equal Rights for Persons with Disabilities Law) and have worked at least 12 months with the same employer or at the same workplace. daysCharged includes days charged under §§1 or 1א for that child's illness (ג). The base limit is 18 days a year. Up to 18 more days are available if the spouse is an employee who was not absent under this right, or is self-employed and did not stop work to assist, or the employee is a single parent, or has sole custody, and no other person used the additional days for the same person. The section does not apply where the disability is not permanent, is expected to pass within 60 days and is not expected to recur. Partial days (א1), the 52 hours (א2) and guardians (ב) are not modeled. Whether absence is 'required' for assistance is a given input. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "parentOfDisabled": "Bool",
+    "monthsWorked": "Nat",
+    "daysCharged": "Nat",
+    "spouseEmployeeNotAbsent": "Bool",
+    "spouseSelfEmployedNotAbsent": "Bool",
+    "singleParent": "Bool",
+    "soleCustody": "Bool",
+    "otherUsedExtra": "Bool",
+    "transientDisability": "Bool"
+  },
+  "when": "parentOfDisabled and monthsWorked >= 12 and not transientDisability and (daysCharged <= 18 or (daysCharged <= 36 and (spouseEmployeeNotAbsent or spouseSelfEmployedNotAbsent or singleParent or soleCustody) and not otherUsedExtra))",
+  "requires": "monthsWorked >= 12 and daysCharged <= 36",
+  "examples": [
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysCharged": 18,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 11,
+        "daysCharged": 5,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysCharged": 19,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysCharged": 36,
+        "spouseEmployeeNotAbsent": true,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysCharged": 37,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": true,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysCharged": 30,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": true,
+        "otherUsedExtra": true,
+        "transientDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysCharged": 10,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": false,
+        "monthsWorked": 24,
+        "daysCharged": 10,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false
+      },
+      "supports": false
+    }
+  ]
+}
