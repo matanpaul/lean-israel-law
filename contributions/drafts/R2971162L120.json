@@ -1,0 +1,77 @@
+{
+  "source": "R2971162L120:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
+  "quote": "מתווך במקרקעין בעל ותק של חמש שנים לפחות",
+  "effect": "The person may be appointed to the broker seat on the disciplinary committee as far as §14ב is concerned.",
+  "limits": "Models §14ב(ב)(2), (ג) and (ד) for the broker seat only. The person must be a real-estate broker with at least five years' seniority, appointed after consulting the Registrar and the advisory committee, and not a former advisory-committee member whose term ended less than a year (12 months) earlier. Seniority is in whole years as a given input; how it is counted (licence or practice) is not stated. A person who never sat on the advisory committee is entered with formerAdvisoryMember false. The other seats, alternates (ה) and the bars in §14ג are not modeled. The 2012 (תשע\"ב) amendment that added or changed this section was not checked for transition rules. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "isBroker": "Bool",
+    "seniorityYears": "Nat",
+    "consultedRegistrarAndCommittee": "Bool",
+    "formerAdvisoryMember": "Bool",
+    "monthsSinceAdvisoryEnded": "Nat"
+  },
+  "when": "isBroker and seniorityYears >= 5 and consultedRegistrarAndCommittee and (not formerAdvisoryMember or monthsSinceAdvisoryEnded >= 12)",
+  "requires": "seniorityYears >= 5 and consultedRegistrarAndCommittee",
+  "examples": [
+    {
+      "input": {
+        "isBroker": true,
+        "seniorityYears": 5,
+        "consultedRegistrarAndCommittee": true,
+        "formerAdvisoryMember": false,
+        "monthsSinceAdvisoryEnded": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "seniorityYears": 4,
+        "consultedRegistrarAndCommittee": true,
+        "formerAdvisoryMember": false,
+        "monthsSinceAdvisoryEnded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "seniorityYears": 8,
+        "consultedRegistrarAndCommittee": false,
+        "formerAdvisoryMember": false,
+        "monthsSinceAdvisoryEnded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "seniorityYears": 8,
+        "consultedRegistrarAndCommittee": true,
+        "formerAdvisoryMember": true,
+        "monthsSinceAdvisoryEnded": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "seniorityYears": 8,
+        "consultedRegistrarAndCommittee": true,
+        "formerAdvisoryMember": true,
+        "monthsSinceAdvisoryEnded": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBroker": false,
+        "seniorityYears": 8,
+        "consultedRegistrarAndCommittee": true,
+        "formerAdvisoryMember": false,
+        "monthsSinceAdvisoryEnded": 0
+      },
+      "supports": false
+    }
+  ]
+}
