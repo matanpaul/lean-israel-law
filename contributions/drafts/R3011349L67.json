@@ -1,0 +1,167 @@
+{
+  "source": "R3011349L67:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא הגיש המעסיק את טענותיו לפי הוראות [[סעיף 6]], בתוך 30 ימים מיום שנמסרה לו ההודעה על כוונת חיוב, יראו הודעה זו, בתום 30 הימים האמורים, כדרישת תשלום שנמסרה למעסיק במועד האמור",
+  "effect": "If the employer files no arguments under section 6 within the 30 days that run from delivery of a notice of intent to impose a financial sanction (the delivery day not counted), the notice is deemed a payment demand delivered when those 30 days end. Section 6 requires the arguments to be written and addressed to the Supervisor.",
+  "limits": "Models only the deemed payment demand of section 7(ג). Not modelled: the Supervisor's decision after arguments (7(א), 7(ב)), the amount, the payment deadline and appeals. Section 7(ג) says only 'arguments under section 6'. That they must be written, addressed to the Supervisor (הממונה) and concern the intent to impose a sanction or its amount comes from section 6. writtenArgsFiled is an external judgment that such arguments were filed. Oral submissions, requests for an extension and arguments to another body are not modelled. Day counting: the delivery day is day 0 and is not counted (Interpretation Law section 10(א), staged in sources/2934042.txt, not checked for later amendment), so filedDay is the number of the counted day on which the arguments were filed. daysSinceDelivery is the number of complete days after the delivery day that have passed when the question is asked: 30 means the end of day 30 has been reached and 29 means it has not. Under Interpretation Law section 10(ג) a last day that is a rest, recess or holiday day does not end the period, so lastDay is 30 unless day 30 is such a day. Then the reader supplies the later day on which the period ends. The calendar is not checked, only lastDay of at least 30 is accepted, and dating the deeming at the end of that later day is a reading of section 10(ג) that section 7 does not state. If the delivery day counted as day one, the period would end a day earlier. That competing reading is not adopted, and the 29-day example shows the chosen one. Section 6 says 'ממועד מסירת ההודעה' while section 7(ג) says 'מיום שנמסרה לו ההודעה'. This draft treats them as the same and follows 7(ג). The sibling draft R3011349L78 (section 9(א)) uses daysSinceNotice > 30 for the same period, so its day count and this draft's daysSinceDelivery are not aligned. A human should settle one convention before the drafts are combined. Input rules: filedDay is ignored when writtenArgsFiled is false (enter 0). A filing later than the day the question is asked (filedDay above daysSinceDelivery) is incoherent and gives false, as does lastDay below 30. The two examples with those inputs test only these guards, not the statute. Late arguments: on the text the deeming arises at the end of the period when nothing was filed in time. The text does not say what a later filing does to the deemed demand, or whether the Supervisor must or may consider it. The late-filing example asserts only that the deeming arose. Assumes a valid section 5 notice properly delivered to the employer. Delivery methods and the required contents under 5(ב) are not modelled, and the text does not say whether a defective notice can be deemed a payment demand. 'Employer' follows the section 3 definition of מעסיק, which covers anyone bound by a Second Schedule duty. Section 16(ב) applies the same subchapter, 7(ג) included, to service orderers and is not modelled. The heading of section 7 carries an amendment mark (תשע״ד). The earlier text, the amendment dates and the section 53 commencement were not checked. Omitted rules can displace a true result as well as leave a false one open: the bar on proceedings once an indictment is filed (13(ב)), if one is filed before the period ends; an invalid notice; and a rest-day extension misjudged by the reader. Also omitted are the amount and its update (sections 3, 8, 9), the payment deadline (10) and administrative warnings (15). A false result means only that this rule alone does not establish the deemed demand.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "writtenArgsFiled": "Bool",
+    "filedDay": "Nat",
+    "daysSinceDelivery": "Nat",
+    "lastDay": "Nat"
+  },
+  "when": "noticeDelivered and lastDay >= 30 and daysSinceDelivery >= lastDay and (not writtenArgsFiled or filedDay <= daysSinceDelivery) and not (writtenArgsFiled and filedDay <= lastDay)",
+  "requires": "daysSinceDelivery >= 30 and (not writtenArgsFiled or filedDay > 30)",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 30,
+        "lastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 29,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 31,
+        "lastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 30,
+        "daysSinceDelivery": 30,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 31,
+        "daysSinceDelivery": 45,
+        "lastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 10,
+        "daysSinceDelivery": 60,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 40,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 0,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 0,
+        "daysSinceDelivery": 30,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 30,
+        "lastDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 31,
+        "lastDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 31,
+        "daysSinceDelivery": 31,
+        "lastDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 32,
+        "daysSinceDelivery": 40,
+        "lastDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": true,
+        "filedDay": 31,
+        "daysSinceDelivery": 30,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArgsFiled": false,
+        "filedDay": 0,
+        "daysSinceDelivery": 40,
+        "lastDay": 29
+      },
+      "supports": false
+    }
+  ]
+}
