@@ -2,19 +2,21 @@
   "source": "R3099043L475:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "לא יציע עוסק לצרכן עסקה הכוללת מדיניות ביטול, אלא אם כן מסר לצרכן בעת השיווק מרחוק וטרם ההתקשרות מידע בדבר מדיניות הביטול בעסקאות מהסוג המוצע",
   "effect": "The trader offered a consumer a distance-sale deal for tourism services given wholly abroad by a foreign provider with the foreign provider's cancellation policy, without first giving the required cancellation-policy information during the distance marketing and before contracting, which §14ג2(b) prohibits.",
-  "limits": "remoteTourismAbroad means the offer is for a distance-sale transaction (§14ג(f)) for tourism services (lodging, travel, holiday or leisure) provided wholly outside Israel, excluding the Area, through a service provider outside Israel; under §14ג2(f) intermediate flight legs of a flight to or from Israel do not count as wholly abroad. offersCancellationPolicy means the offered deal includes the foreign provider's cancellation policy. policyInfoGiven means, during the distance marketing and before contracting, the trader told the consumer about the cancellation policy for deals of that type, including whether it allows cancellation. policyAllowsCancellation means the policy includes a right to cancel. cancellationDetailsGiven means that information also gave the cancellation dates and any fees and refund options. The duty to repeat the details in the §14ג(b) document, website publication under §14ג2(c), refunds under §14ג2(d) and the trader's burden of proof under §14ג2(e) are not modeled.",
+  "limits": "remoteTourismAbroad means the offer is for a distance-sale transaction (§14ג(f)) for tourism services (lodging, travel, holiday or leisure) provided wholly outside Israel, excluding the Area, through a service provider outside Israel; under §14ג2(f) intermediate flight legs of a flight to or from Israel do not count as wholly abroad. offersCancellationPolicy means the offered deal includes the foreign provider's cancellation policy. policyInfoGiven means, during the distance marketing and before contracting, the trader told the consumer about the cancellation policy for deals of that type, including whether it allows cancellation. policyAllowsCancellation means the policy includes a right to cancel. cancellationDetailsGiven means that information also gave the cancellation dates and any fees and refund options. The duty to repeat the details in the §14ג(b) document, website publication under §14ג2(c), refunds under §14ג2(d) and the trader's burden of proof under §14ג2(e) are not modeled. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. Example 7 is example 1 offered by a payment company (§39(4)): no support.",
   "facts": {
+    "excludedBySec39": "Bool",
     "remoteTourismAbroad": "Bool",
     "offersCancellationPolicy": "Bool",
     "policyInfoGiven": "Bool",
     "policyAllowsCancellation": "Bool",
     "cancellationDetailsGiven": "Bool"
   },
-  "when": "remoteTourismAbroad and offersCancellationPolicy and (not policyInfoGiven or (policyAllowsCancellation and not cancellationDetailsGiven))",
+  "when": "remoteTourismAbroad and not excludedBySec39 and offersCancellationPolicy and (not policyInfoGiven or (policyAllowsCancellation and not cancellationDetailsGiven))",
   "requires": "remoteTourismAbroad and offersCancellationPolicy",
   "examples": [
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": true,
         "offersCancellationPolicy": true,
         "policyInfoGiven": false,
@@ -25,6 +27,7 @@
     },
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": true,
         "offersCancellationPolicy": true,
         "policyInfoGiven": true,
@@ -35,6 +38,7 @@
     },
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": true,
         "offersCancellationPolicy": true,
         "policyInfoGiven": true,
@@ -45,6 +49,7 @@
     },
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": true,
         "offersCancellationPolicy": true,
         "policyInfoGiven": true,
@@ -55,6 +60,7 @@
     },
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": true,
         "offersCancellationPolicy": false,
         "policyInfoGiven": false,
@@ -65,7 +71,19 @@
     },
     {
       "input": {
+        "excludedBySec39": false,
         "remoteTourismAbroad": false,
+        "offersCancellationPolicy": true,
+        "policyInfoGiven": false,
+        "policyAllowsCancellation": true,
+        "cancellationDetailsGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedBySec39": true,
+        "remoteTourismAbroad": true,
         "offersCancellationPolicy": true,
         "policyInfoGiven": false,
         "policyAllowsCancellation": true,
