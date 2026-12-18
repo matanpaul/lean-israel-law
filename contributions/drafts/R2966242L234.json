@@ -1,0 +1,103 @@
+{
+  "source": "R2966242L234:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "תהא חובת ההוכחה על המעסיק כי העובד לא עמד לרשות העבודה במשך שעות העבודה השנויות במחלוקת, אם המעסיק לא הציג רישומי נוכחות מתוך פנקס שעות עבודה, ככל שהוא חייב לנהלו",
+  "effect": "The employer bears the burden of proving that the employee was not available for work during the disputed hours.",
+  "limits": "Models §26ב(א)-(ב). The claim must be an employee's claim for wages (including overtime or weekly-rest pay) in which the hours are disputed. 'ככל שהוא חייב לנהלו' is read as limiting the shift to employers obliged to keep a register of hours; whether an employer not so obliged is affected is not modeled. For overtime pay, the shift covers only up to 15 overtime hours a week or 60 a month; the model takes the claimed weekly and monthly counts for the period in question and treats either limit as sufficient, a reading the word 'או' suggests but does not settle. Hours above the cap fall back to the ordinary burden. §26ב(ג) (presumed global wage) is not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "employeeWageClaim": "Bool",
+    "hoursDisputed": "Bool",
+    "obligedToKeepRegister": "Bool",
+    "presentedRecords": "Bool",
+    "isOvertimeClaim": "Bool",
+    "overtimeWeekly": "Nat",
+    "overtimeMonthly": "Nat"
+  },
+  "when": "employeeWageClaim and hoursDisputed and obligedToKeepRegister and not presentedRecords and (not isOvertimeClaim or overtimeWeekly <= 15 or overtimeMonthly <= 60)",
+  "requires": "not presentedRecords",
+  "examples": [
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": false,
+        "overtimeWeekly": 0,
+        "overtimeMonthly": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": true,
+        "isOvertimeClaim": false,
+        "overtimeWeekly": 0,
+        "overtimeMonthly": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": true,
+        "overtimeWeekly": 15,
+        "overtimeMonthly": 64
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": true,
+        "overtimeWeekly": 16,
+        "overtimeMonthly": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": true,
+        "overtimeWeekly": 16,
+        "overtimeMonthly": 64
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": false,
+        "presentedRecords": false,
+        "isOvertimeClaim": false,
+        "overtimeWeekly": 0,
+        "overtimeMonthly": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": false,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": false,
+        "overtimeWeekly": 0,
+        "overtimeMonthly": 0
+      },
+      "supports": false
+    }
+  ]
+}
