@@ -1,0 +1,40 @@
+{
+  "source": "R3099043L1158:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "הממונה ייתן את החלטתו בתוך 14 ימים מתום תקופת השימוע, או מהיום שבו התקבלו טענות העוסק בהתאם [[לסעיף 22ל]], לפי המוקדם, והוא רשאי מטעמים מיוחדים להאריך תקופה זו בשבעה ימים נוספים.",
+  "effect": "When the merchant submitted arguments during the hearing period, the commissioner must decide within 14 days from the earlier of the hearing period's end or receipt of the arguments. For special reasons, the commissioner may extend this deadline by seven days.",
+  "limits": "This draft models only the deadline in subsection (b)(1), not whether the decision was substantively correct. The anchor is supplied as the number of days since the earlier of the two statutory dates. Calendar-day counting and the existence of special reasons are inputs; this text does not specify working-day exclusions. It does not model subsections (b)(2) and (b)(3), including the separate 45-day outer limit or regulation-based extensions, nor subsection (c) when no arguments were submitted.",
+  "facts": {
+    "daysAfterEarlierAnchor": "Nat",
+    "specialReasonsForExtension": "Bool",
+    "extensionGranted": "Bool"
+  },
+  "when": "daysAfterEarlierAnchor <= 14 or (specialReasonsForExtension and extensionGranted and daysAfterEarlierAnchor <= 21)",
+  "requires": "daysAfterEarlierAnchor <= 21",
+  "examples": [
+    {
+      "input": {"daysAfterEarlierAnchor": 14, "specialReasonsForExtension": false, "extensionGranted": false},
+      "supports": true
+    },
+    {
+      "input": {"daysAfterEarlierAnchor": 15, "specialReasonsForExtension": true, "extensionGranted": true},
+      "supports": true
+    },
+    {
+      "input": {"daysAfterEarlierAnchor": 21, "specialReasonsForExtension": true, "extensionGranted": true},
+      "supports": true
+    },
+    {
+      "input": {"daysAfterEarlierAnchor": 22, "specialReasonsForExtension": true, "extensionGranted": true},
+      "supports": false
+    },
+    {
+      "input": {"daysAfterEarlierAnchor": 15, "specialReasonsForExtension": false, "extensionGranted": true},
+      "supports": false
+    },
+    {
+      "input": {"daysAfterEarlierAnchor": 15, "specialReasonsForExtension": true, "extensionGranted": false},
+      "supports": false
+    }
+  ]
+}
+
