@@ -2,9 +2,10 @@
   "source": "R3079892L71:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": "בהודעה כאמור יפרט את הטעמים לסירוב, אלא אם כן פירוט כאמור עלול לסכל את המטרה שלשמה נדרש הסירוב",
   "effect": "The bank must notify the customer of the refusal within a reasonable time and state its reasons.",
-  "limits": "tinyBankOrAux means a very-small-activity bank under §1 (assets up to 2.5% of all banks, or another rate under §19A) or an auxiliary corporation it controls; this status is an input. fullYearsSinceLicensed counts complete years since the bank itself became licensed; '5 years have passed' is modeled as at least 5. detailCouldFrustrate covers detail forbidden by law or a reasonable suspicion of fraud; in that case only the duty to state reasons falls away, while the duty to notify may remain (not modeled separately). 'Reasonable time' is not modeled. The amendment is from 5786 (2025-26); its commencement date was not verified. The five years are the ordinary unadjusted period only. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one; then whether the five years have passed on the refusal date is left unresolved (not supported here). exemptedUnderSection19B means an exemption order under §19ב (by the Minister of Finance with the Governor's consent, after consulting the Minister of Justice and with Economic Committee approval, for types of banking corporations or of customers, possibly on conditions) covers this case and exempts it from §2ב, any condition of the order having been met; the order's content is an external judgment (same guard as companion drafts R3079892L304 and R3079892L433).",
+  "limits": "tinyBankOrAux means a very-small-activity bank under §1 (assets up to 2.5% of all banks, or another rate under §19A) or an auxiliary corporation it controls; this status is an input. fullYearsSinceLicensed counts complete years since the bank itself became licensed; '5 years have passed' is modeled as at least 5. detailCouldFrustrate covers detail forbidden by law or a reasonable suspicion of fraud; in that case only the duty to state reasons falls away, while the duty to notify may remain (not modeled separately). 'Reasonable time' is not modeled. The amendment is from 5786 (2025-26); its commencement date was not verified. The five years are the ordinary unadjusted period only. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one; then whether the five years have passed on the refusal date is left unresolved (not supported here). exemptedUnderSection19B means an exemption order under §19ב (by the Minister of Finance with the Governor's consent, after consulting the Minister of Justice and with Economic Committee approval, for types of banking corporations or of customers, possibly on conditions) covers this case and exempts it from §2ב, any condition of the order having been met; the order's content is an external judgment (same guard as companion drafts R3079892L304 and R3079892L433). auxiliaryTypeExcludedUnderSection9 means the Governor declared under §9 that the actor's type of auxiliary corporation is not a banking corporation for this Law; such an auxiliary corporation is treated as outside §2ב (same guard as companion drafts R3079892L304 and R3079892L78; companion R3079892L68 for §2א reaches the same result through its status fact). It is false for a bank itself.",
   "facts": {
     "tinyBankOrAux": "Bool",
+    "auxiliaryTypeExcludedUnderSection9": "Bool",
     "offersCurrentAccount": "Bool",
     "refusedRequest": "Bool",
     "fullYearsSinceLicensed": "Nat",
@@ -12,12 +13,13 @@
     "lastDayShiftedByRestDay": "Bool",
     "exemptedUnderSection19B": "Bool"
   },
-  "when": "tinyBankOrAux and offersCurrentAccount and refusedRequest and fullYearsSinceLicensed >= 5 and not detailCouldFrustrate and not lastDayShiftedByRestDay and not exemptedUnderSection19B",
+  "when": "tinyBankOrAux and not auxiliaryTypeExcludedUnderSection9 and offersCurrentAccount and refusedRequest and fullYearsSinceLicensed >= 5 and not detailCouldFrustrate and not lastDayShiftedByRestDay and not exemptedUnderSection19B",
   "requires": "fullYearsSinceLicensed >= 5",
   "examples": [
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 5,
@@ -30,6 +32,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 4,
@@ -42,6 +45,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 12,
@@ -54,6 +58,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 8,
@@ -66,6 +71,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": false,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 8,
@@ -78,6 +84,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": false,
         "fullYearsSinceLicensed": 8,
@@ -90,6 +97,7 @@
     {
       "input": {
         "tinyBankOrAux": false,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 8,
@@ -102,6 +110,7 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 5,
@@ -114,12 +123,26 @@
     {
       "input": {
         "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": false,
         "offersCurrentAccount": true,
         "refusedRequest": true,
         "fullYearsSinceLicensed": 5,
         "detailCouldFrustrate": false,
         "lastDayShiftedByRestDay": false,
         "exemptedUnderSection19B": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tinyBankOrAux": true,
+        "auxiliaryTypeExcludedUnderSection9": true,
+        "offersCurrentAccount": true,
+        "refusedRequest": true,
+        "fullYearsSinceLicensed": 5,
+        "detailCouldFrustrate": false,
+        "lastDayShiftedByRestDay": false,
+        "exemptedUnderSection19B": false
       },
       "supports": false
     }
