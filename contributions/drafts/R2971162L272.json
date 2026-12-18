@@ -1,0 +1,106 @@
+{
+  "source": "R2971162L272:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
+  "quote": "חלפו שישה חודשים ממועד החלטת הרשם על התליה לפי סעיף קטן (א), ולא התקבלה החלטה לעניין העמדתו של המתווך במקרקעין לדין משמעתי או פלילי, בטלה ההתליה",
+  "effect": "The temporary suspension of the broker's licence under §14כז is still in force at this point.",
+  "limits": "Models §14כז(ב)-(ג) on duration only. monthsSinceSuspension is whole months from the Registrar's suspension decision. If six months pass with no decision whether to prosecute, the suspension lapses unless the Registrar, after consulting the advisory committee, extended it; the total may not exceed 12 months from the first suspension. An extension is a given input, as is its end within that cap. A decision not to prosecute ends the suspension; once prosecuted, it lasts until final judgment. An earlier end ordered by the Registrar ends it. The grounds and hearing for suspension (א), publication (ד) and crediting (ה) are not modeled. The 2023 amendment was not checked. The 2012 (תשע\"ב) amendment that added or changed this section was not checked for transition rules. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "monthsSinceSuspension": "Nat",
+    "prosecutionDecided": "Bool",
+    "decidedNotToProsecute": "Bool",
+    "finalJudgment": "Bool",
+    "extendedByRegistrar": "Bool",
+    "registrarEndedEarly": "Bool"
+  },
+  "when": "not registrarEndedEarly and not decidedNotToProsecute and ((prosecutionDecided and not finalJudgment) or (not prosecutionDecided and (monthsSinceSuspension < 6 or (extendedByRegistrar and monthsSinceSuspension < 12))))",
+  "requires": "not registrarEndedEarly and not decidedNotToProsecute",
+  "examples": [
+    {
+      "input": {
+        "monthsSinceSuspension": 5,
+        "prosecutionDecided": false,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 6,
+        "prosecutionDecided": false,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 8,
+        "prosecutionDecided": false,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": true,
+        "registrarEndedEarly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 12,
+        "prosecutionDecided": false,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": true,
+        "registrarEndedEarly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 20,
+        "prosecutionDecided": true,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 20,
+        "prosecutionDecided": true,
+        "decidedNotToProsecute": false,
+        "finalJudgment": true,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 3,
+        "prosecutionDecided": true,
+        "decidedNotToProsecute": true,
+        "finalJudgment": false,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSuspension": 3,
+        "prosecutionDecided": false,
+        "decidedNotToProsecute": false,
+        "finalJudgment": false,
+        "extendedByRegistrar": false,
+        "registrarEndedEarly": true
+      },
+      "supports": false
+    }
+  ]
+}
