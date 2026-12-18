@@ -2,7 +2,7 @@
   "source": "R2935355L121:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "זכאי הוא לנכות מן המחיר את הסכום שבו פחת שווי הממכר עקב אי-ההתאמה לעומת שוויו לפי החוזה",
   "effect": "The seller delivered a nonconforming item, did not fix it within a reasonable time after the buyer's notice, and the buyer chose neither enforcement nor rescission, so the buyer may deduct the claimed amount, which does not exceed the drop in value, from the price.",
-  "limits": "nonconformity means the seller breached §11. buyerKnewAtContract means the buyer knew of the nonconformity when the contract was made, so §12 bars relying on it. mayRelyOnNotice means the buyer's notice met §14, §15 or §16 (timely notice, hidden defect, or seller concealment); that is decided under those sections and is an input here. daysSinceNotice counts days since the buyer notified the seller; reasonableDays is the reasonable time to fix, an input, at least 1 day; a zero reasonable time is not supported (the text gives the seller time to cure). sellerFixed means the seller cured it. seeksEnforcementOrRescission means the buyer wants to enforce or rescind instead. claimedDeduction and valueDrop are in agorot; valueDrop is the drop in value against the contract value. The Sale Law is a default rule (§4(b)): another law or a contrary intent of the parties can displace it; agreementDisplaces covers that. Does not model damages or the amount of the price.",
+  "limits": "nonconformity means the seller breached §11. buyerKnewAtContract means the buyer knew of the nonconformity when the contract was made, so §12 bars relying on it. mayRelyOnNotice means the buyer's notice met §14, §15 or §16 (timely notice, hidden defect, or seller concealment); that is decided under those sections and is an input here. daysSinceNotice counts days since the buyer notified the seller; reasonableDays is the reasonable time to fix, an input, at least 1 day; a zero reasonable time is not supported (the text gives the seller time to cure). sellerFixed means the seller cured it. seeksEnforcementOrRescission means the buyer wants to enforce or rescind instead. claimedDeduction and valueDrop are in agorot; valueDrop is the drop in value against the contract value. The Sale Law is a default rule (§4(b)): another law or a contrary intent of the parties can displace it; agreementDisplaces covers that. Does not model damages or the amount of the price. saleBeforeCommencement means the sale was made before 1 October 1968; §37 keeps such a sale under the previous law, so the rule is not supported (as in R2935355L88).",
   "facts": {
     "nonconformity": "Bool",
     "buyerKnewAtContract": "Bool",
@@ -13,9 +13,10 @@
     "seeksEnforcementOrRescission": "Bool",
     "claimedDeduction": "Nat",
     "valueDrop": "Nat",
-    "agreementDisplaces": "Bool"
+    "agreementDisplaces": "Bool",
+    "saleBeforeCommencement": "Bool"
   },
-  "when": "nonconformity and not buyerKnewAtContract and mayRelyOnNotice and reasonableDays >= 1 and daysSinceNotice > reasonableDays and not sellerFixed and not seeksEnforcementOrRescission and claimedDeduction > 0 and claimedDeduction <= valueDrop and not agreementDisplaces",
+  "when": "nonconformity and not buyerKnewAtContract and mayRelyOnNotice and reasonableDays >= 1 and daysSinceNotice > reasonableDays and not sellerFixed and not seeksEnforcementOrRescission and claimedDeduction > 0 and claimedDeduction <= valueDrop and not agreementDisplaces and not saleBeforeCommencement",
   "requires": "claimedDeduction <= valueDrop and daysSinceNotice > reasonableDays",
   "examples": [
     {
@@ -29,7 +30,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -44,7 +46,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -59,7 +62,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 20000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
     },
@@ -74,7 +78,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -89,7 +94,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -104,7 +110,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -119,7 +126,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -134,7 +142,8 @@
         "seeksEnforcementOrRescission": true,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -149,7 +158,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50001,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -164,7 +174,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": true
+        "agreementDisplaces": true,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -179,7 +190,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -194,7 +206,8 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": false
     },
@@ -209,9 +222,26 @@
         "seeksEnforcementOrRescission": false,
         "claimedDeduction": 50000,
         "valueDrop": 50000,
-        "agreementDisplaces": false
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false,
+        "saleBeforeCommencement": true
+      },
+      "supports": false
     }
   ]
 }
