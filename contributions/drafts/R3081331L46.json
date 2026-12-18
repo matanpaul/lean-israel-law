@@ -1,0 +1,137 @@
+{
+  "source": "R3081331L46:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "רואים את המבטח כמסכים להארכה אם לא הודיע למבוטח בכתב, תוך 15 ימים ממסירת ההצעה, על סירובו",
+  "effect": "The insurer is deemed to agree to extend the insurance as proposed.",
+  "limits": "Covers §9(ב) only. The insurer's window is 15 days from delivery of the proposal. Deemed consent arises only once that window has ended without a written refusal: `effectiveRefusalWindowClosed` is the externally determined fact that the effective last day, after any counting or holiday adjustment, has passed. Day 16 with the window still open therefore does not give deemed consent. Section 39 does not list §9(ב) as mandatory, so an agreed contrary term is treated as displacing it, which is this draft's reading. Excludes reinsurance, marine and aviation insurance (§72(a)). Automatic extension under §9(ג) is separate. A failed test leaves other grounds for extension open.",
+  "facts": {
+    "agreedPeriod": "Bool",
+    "writtenProposalStatesPeriod": "Bool",
+    "daysBeforeEnd": "Nat",
+    "daysSinceDelivery": "Nat",
+    "effectiveRefusalWindowClosed": "Bool",
+    "writtenRefusalWithin15": "Bool",
+    "contraryTerm": "Bool",
+    "excludedClass": "Bool"
+  },
+  "when": "agreedPeriod and writtenProposalStatesPeriod and daysBeforeEnd >= 30 and daysSinceDelivery > 15 and effectiveRefusalWindowClosed and not writtenRefusalWithin15 and not contraryTerm and not excludedClass",
+  "requires": "daysBeforeEnd >= 30 and not writtenRefusalWithin15",
+  "examples": [
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 29,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 15,
+        "effectiveRefusalWindowClosed": false,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": false,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": true,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": false,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": false,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": true,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreedPeriod": true,
+        "writtenProposalStatesPeriod": true,
+        "daysBeforeEnd": 30,
+        "daysSinceDelivery": 16,
+        "effectiveRefusalWindowClosed": true,
+        "writtenRefusalWithin15": false,
+        "contraryTerm": false,
+        "excludedClass": true
+      },
+      "supports": false
+    }
+  ]
+}
