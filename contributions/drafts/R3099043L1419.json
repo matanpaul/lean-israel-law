@@ -1,0 +1,48 @@
+{
+  "source": "R3099043L1419:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": ": חוק זה יפורסם תוך שלושים ימים מיום קבלתו בכנסת.",
+  "effect": "For a law enacted by the Knesset, section 44 supports that publication by the thirtieth day after enactment meets the stated publication deadline.",
+  "limits": "This models only whether a completed publication met the thirty-day period. The number of elapsed days is an input computed under the applicable date-counting rules; the source does not define them. It does not decide remedies or consequences of late publication, or any separate commencement or validity issue. A false result leaves other rules open.",
+  "facts": {
+    "enactedByKnesset": "Bool",
+    "wasPublished": "Bool",
+    "daysFromEnactmentToPublication": "Nat"
+  },
+  "when": "enactedByKnesset and wasPublished and daysFromEnactmentToPublication <= 30",
+  "requires": "daysFromEnactmentToPublication >= 0",
+  "examples": [
+    {
+      "input": {
+        "enactedByKnesset": true,
+        "wasPublished": true,
+        "daysFromEnactmentToPublication": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enactedByKnesset": true,
+        "wasPublished": true,
+        "daysFromEnactmentToPublication": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enactedByKnesset": false,
+        "wasPublished": true,
+        "daysFromEnactmentToPublication": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enactedByKnesset": true,
+        "wasPublished": false,
+        "daysFromEnactmentToPublication": 30
+      },
+      "supports": false
+    }
+  ]
+}
+
