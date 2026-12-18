@@ -1,15 +1,17 @@
 {
   "source": "R2935473L74:8c94579a8831757faf9c1aeea76b2fe5eb030de03d66ece06be09d049c11c665",
   "quote": "רשאי בית המשפט להפחיתם אם מצא שהפיצויים נקבעו ללא כל יחס סביר לנזק שניתן היה לראותו מראש",
-  "effect": "There is agreed compensation (or an agreed forfeit of prepaid sums) and it bears no reasonable relation to the foreseeable damage, so the court may reduce it.",
-  "limits": "breach means the contract was breached. agreedDamages means the parties agreed the compensation in advance (§15(a)); prepaidForfeit means sums paid before the breach that the parties agreed in advance would be forfeit, which §15(c) treats as agreed compensation. noReasonableRelation means the amount was set without any reasonable relation to the damage foreseeable at contract time as a probable result of the breach; that is a court finding and an input here. The section allows but does not require reduction. Does not model the amount of reduction or the injured party's choice under §15(b) to claim damages instead.",
+  "effect": "The contract was made on or after the law's 27 March 1971 commencement (§25), there is agreed compensation (or an agreed forfeit of prepaid sums) and it bears no reasonable relation to the foreseeable damage, §18 does not remove the claim, so the court may reduce it.",
+  "limits": "breach means the contract was breached. agreedDamages means the parties agreed the compensation in advance (§15(a)); prepaidForfeit means sums paid before the breach that the parties agreed in advance would be forfeit, which §15(c) treats as agreed compensation. noReasonableRelation means the amount was set without any reasonable relation to the damage foreseeable at contract time as a probable result of the breach; that is a court finding and an input here. The section allows but does not require reduction. Does not model the amount of reduction or the injured party's choice under §15(b) to claim damages instead. frustration18 means §18(a) applies (companion R2935473L87: unforeseen circumstances the breaching party could not prevent made performance impossible or fundamentally different), so the breach is no ground for damages; agreed compensation then does not arise, so the rule is not supported. The court's discretion under §18(b) is not modeled. contractAfterLawStart reflects §25: the contract was made on or after 27 March 1971 (1 Nisan 5731), when this law took effect; contracts made before that date stay under the prior law, so the rule is not supported (a contract made on 26 March 1971 is the negative control).",
   "facts": {
     "breach": "Bool",
     "agreedDamages": "Bool",
     "prepaidForfeit": "Bool",
-    "noReasonableRelation": "Bool"
+    "noReasonableRelation": "Bool",
+    "frustration18": "Bool",
+    "contractAfterLawStart": "Bool"
   },
-  "when": "breach and (agreedDamages or prepaidForfeit) and noReasonableRelation",
+  "when": "breach and (agreedDamages or prepaidForfeit) and noReasonableRelation and not frustration18 and contractAfterLawStart",
   "requires": "breach and noReasonableRelation",
   "examples": [
     {
@@ -17,7 +19,9 @@
         "breach": true,
         "agreedDamages": true,
         "prepaidForfeit": false,
-        "noReasonableRelation": true
+        "noReasonableRelation": true,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
     },
@@ -26,7 +30,31 @@
         "breach": true,
         "agreedDamages": true,
         "prepaidForfeit": false,
-        "noReasonableRelation": false
+        "noReasonableRelation": true,
+        "frustration18": false,
+        "contractAfterLawStart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breach": true,
+        "agreedDamages": true,
+        "prepaidForfeit": false,
+        "noReasonableRelation": true,
+        "frustration18": true,
+        "contractAfterLawStart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breach": true,
+        "agreedDamages": true,
+        "prepaidForfeit": false,
+        "noReasonableRelation": false,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -35,7 +63,9 @@
         "breach": true,
         "agreedDamages": false,
         "prepaidForfeit": true,
-        "noReasonableRelation": true
+        "noReasonableRelation": true,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": true
     },
@@ -44,7 +74,9 @@
         "breach": true,
         "agreedDamages": false,
         "prepaidForfeit": false,
-        "noReasonableRelation": true
+        "noReasonableRelation": true,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     },
@@ -53,7 +85,9 @@
         "breach": false,
         "agreedDamages": true,
         "prepaidForfeit": false,
-        "noReasonableRelation": true
+        "noReasonableRelation": true,
+        "frustration18": false,
+        "contractAfterLawStart": true
       },
       "supports": false
     }
