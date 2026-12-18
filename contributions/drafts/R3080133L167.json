@@ -1,0 +1,22 @@
+{
+  "source": "R3080133L167:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
+  "quote": "הוראות [[סעיפים 2]], [[3]], [[5(ב) ו-(ג)(1) ו-(2)]], [[6(ב) ו-(ג)(1) ו-(2)]] [[ו-7]], לא יחולו על מלווה יחיד שנתן הלוואה שלא דרך עיסוק; לעניין זה יראו מלווה שנתן הלוואה למי שאינו קרוב משפחתו כמי שנתן הלוואה דרך עיסוק, אלא אם כן הוכיח המלווה אחרת",
+  "effect": "The listed provisions of the Fair Credit Law do not apply to a loan made by an individual lender outside the lender's business, subject to a presumption of business lending for a borrower who is not a family member unless the lender proves otherwise.",
+  "limits": "This models only the §15(a) exception and its rebuttable presumption. The listed provisions are §§2, 3, 5(b), 5(c)(1)–(2), 6(b), 6(c)(1)–(2), and 7; it does not exempt the loan from the entire law or other rules. Whether the lender is an individual, whether the loan was outside a business, whether a borrower is a listed relative, and whether the lender proved otherwise are external findings. The statutory family-member list includes spouse, parents, grandparents, children and their spouses, siblings and their children, siblings-in-law, uncles/aunts and their children, parents-in-law, sons/daughters-in-law, grandchildren, and step-relations. A false result means only this exception is not established.",
+  "facts": {
+    "lenderIsIndividual": "Bool",
+    "loanWasOutsideBusiness": "Bool",
+    "borrowerIsListedRelative": "Bool",
+    "lenderProvedLoanWasOutsideBusiness": "Bool"
+  },
+  "when": "lenderIsIndividual and loanWasOutsideBusiness and (borrowerIsListedRelative or lenderProvedLoanWasOutsideBusiness)",
+  "requires": "lenderIsIndividual and loanWasOutsideBusiness",
+  "examples": [
+    {"input":{"lenderIsIndividual":true,"loanWasOutsideBusiness":true,"borrowerIsListedRelative":true,"lenderProvedLoanWasOutsideBusiness":false},"supports":true},
+    {"input":{"lenderIsIndividual":true,"loanWasOutsideBusiness":true,"borrowerIsListedRelative":false,"lenderProvedLoanWasOutsideBusiness":true},"supports":true},
+    {"input":{"lenderIsIndividual":true,"loanWasOutsideBusiness":true,"borrowerIsListedRelative":false,"lenderProvedLoanWasOutsideBusiness":false},"supports":false},
+    {"input":{"lenderIsIndividual":true,"loanWasOutsideBusiness":false,"borrowerIsListedRelative":true,"lenderProvedLoanWasOutsideBusiness":false},"supports":false},
+    {"input":{"lenderIsIndividual":false,"loanWasOutsideBusiness":true,"borrowerIsListedRelative":true,"lenderProvedLoanWasOutsideBusiness":false},"supports":false}
+  ]
+}
+
