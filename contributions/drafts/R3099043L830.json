@@ -1,0 +1,115 @@
+{
+  "source": "R3099043L830:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": ": (4) להיכנס למקום העסק בכל עת סבירה, ובלבד שלא ייכנס למקום המשמש למגורים אלא לפי צו של בית משפט",
+  "effect": "The Commissioner or an inspector may enter the place.",
+  "limits": "Covers the entry power in §21(4) for the Commissioner and for an inspector separately. An inspector may use the power only after identifying themselves under §20ב, visibly wearing the identifying badge and holding the inspector's certificate (`inspectorIdentifiedWithBadgeAndCertificate`); an inspector who has yet to identify themselves does not get permission to enter. The Commissioner case has no such prerequisite here. Other powers are not modeled.",
+  "facts": {
+    "isCommissioner": "Bool",
+    "isInspector": "Bool",
+    "inspectorIdentifiedWithBadgeAndCertificate": "Bool",
+    "isPlaceOfBusiness": "Bool",
+    "reasonableTime": "Bool",
+    "usedAsResidence": "Bool",
+    "courtOrder": "Bool"
+  },
+  "when": "isPlaceOfBusiness and reasonableTime and (not usedAsResidence or courtOrder) and (isCommissioner or (isInspector and inspectorIdentifiedWithBadgeAndCertificate))",
+  "requires": "isPlaceOfBusiness and reasonableTime",
+  "examples": [
+    {
+      "input": {
+        "isCommissioner": true,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorIdentifiedWithBadgeAndCertificate": true,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": true,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": true,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": true,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": true,
+        "courtOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommissioner": true,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": false,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": true,
+        "isInspector": false,
+        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "isPlaceOfBusiness": false,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false
+      },
+      "supports": false
+    }
+  ]
+}
