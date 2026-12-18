@@ -1,0 +1,77 @@
+{
+  "source": "R2935473L64:8c94579a8831757faf9c1aeea76b2fe5eb030de03d66ece06be09d049c11c665",
+  "quote": "אם היתה התמורה שכנגד החיוב שהופר בלתי סבירה, או שלא היתה תמורה כלל, רשאי בית המשפט להפחית את הפיצויים עד כדי האמור [[בסעיף 11]]",
+  "effect": "The court may reduce the damages proven under §10 to the amount reducedTo.",
+  "limits": "Models only the reduction power in §12. provenDamages is the §10 amount proven and section11Amount is the amount available without proof of damage under §11; both are given inputs in whole shekels. The reduction may go down to, but not below, the §11 amount. The court's discretion whether to reduce is not modeled. Whether consideration was unreasonable is taken as a given input. If section11Amount exceeds provenDamages no reduction is possible here. The 2024 (תשפ\"ד) amendment to §11 was not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "considerationUnreasonable": "Bool",
+    "noConsideration": "Bool",
+    "provenDamages": "Nat",
+    "section11Amount": "Nat",
+    "reducedTo": "Nat"
+  },
+  "when": "(considerationUnreasonable or noConsideration) and reducedTo >= section11Amount and reducedTo <= provenDamages",
+  "requires": "reducedTo >= section11Amount",
+  "examples": [
+    {
+      "input": {
+        "considerationUnreasonable": true,
+        "noConsideration": false,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "considerationUnreasonable": false,
+        "noConsideration": true,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "considerationUnreasonable": true,
+        "noConsideration": false,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 299
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "considerationUnreasonable": false,
+        "noConsideration": false,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "considerationUnreasonable": true,
+        "noConsideration": false,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "considerationUnreasonable": true,
+        "noConsideration": false,
+        "provenDamages": 1000,
+        "section11Amount": 300,
+        "reducedTo": 1000
+      },
+      "supports": true
+    }
+  ]
+}
