@@ -1,0 +1,22 @@
+{
+  "source": "R3099043L1009:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "לא ביקש המפר לטעון את טענותיו לפי הוראות [[סעיף 22ו(א)]], בתוך 45 ימים מיום שנמסרה לו ההודעה על כוונת חיוב או בתוך תקופה ארוכה יותר שנקבעה לפי [[סעיף 22ו(ב)]], ככל שנקבעה, יראו הודעה זו, בתום התקופה האמורה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "אם המפר לא ביקש לטעון במועד, ההודעה על כוונת חיוב נחשבת לדרישת תשלום בתום תקופת הטיעון החלה עליו.",
+  "limits": "מודל רק את סעיף קטן 22ז(ד). העובדה שלא הוגשה בקשת טיעון, מועד מסירת ההודעה, וכל הארכה שנקבעה לפי 22ו(ב) הם נתונים חיצוניים; `responseWindowDays` הוא משך התקופה החל, והוא לפחות 45 יום. המודל אינו מכריע כיצד סופרים ימים, אם נמסרה הודעה כדין, אם הוטל עיצום או מה סכומו. הכלל מתייחס להודעה כאילו הייתה דרישת תשלום בתום המועד, ואינו קובע מועד תשלום אחר מהאמור בסעיף 22יא.",
+  "facts": {
+    "noticeWasDelivered": "Bool",
+    "offenderRequestedHearing": "Bool",
+    "responseWindowDays": "Nat",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "noticeWasDelivered and not offenderRequestedHearing and responseWindowDays >= 45 and daysSinceDelivery >= responseWindowDays",
+  "requires": "noticeWasDelivered and not offenderRequestedHearing",
+  "examples": [
+    {"input": {"noticeWasDelivered": true, "offenderRequestedHearing": false, "responseWindowDays": 45, "daysSinceDelivery": 45}, "supports": true},
+    {"input": {"noticeWasDelivered": true, "offenderRequestedHearing": false, "responseWindowDays": 45, "daysSinceDelivery": 44}, "supports": false},
+    {"input": {"noticeWasDelivered": true, "offenderRequestedHearing": false, "responseWindowDays": 60, "daysSinceDelivery": 59}, "supports": false},
+    {"input": {"noticeWasDelivered": true, "offenderRequestedHearing": false, "responseWindowDays": 60, "daysSinceDelivery": 60}, "supports": true},
+    {"input": {"noticeWasDelivered": true, "offenderRequestedHearing": true, "responseWindowDays": 45, "daysSinceDelivery": 45}, "supports": false},
+    {"input": {"noticeWasDelivered": false, "offenderRequestedHearing": false, "responseWindowDays": 45, "daysSinceDelivery": 45}, "supports": false}
+  ]
+}
