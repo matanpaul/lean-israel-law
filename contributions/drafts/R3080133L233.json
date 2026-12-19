@@ -1,0 +1,61 @@
+{
+  "source": "R3080133L233:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
+  "quote": "כרת חוזה הלוואה בלא מסמך בכתב או לא תיעד את הסכמת הלקוח לכריתת חוזה ההלוואה, בניגוד להוראות לפי [[סעיף 2]]",
+  "effect": "Section 15ה(b)(1) identifies an unwritten loan contract or unrecorded customer consent as a ground on which the relevant supervisor may impose an administrative monetary sanction on an institutional lender.",
+  "limits": "This models only the sanction ground in section 15ה(b)(1). Whether the lender is an institutional lender, whether the agreement or consent record meets the stated condition, and whether the supervisor exercises the discretionary power are separate legal or factual determinations. It does not calculate a sanction.",
+  "facts": {
+    "institutionalLender": "Bool",
+    "writtenLoanDocumentMissing": "Bool",
+    "consentRecordMissing": "Bool",
+    "competentSupervisor": "Bool"
+  },
+  "when": "institutionalLender and competentSupervisor and (writtenLoanDocumentMissing or consentRecordMissing)",
+  "requires": "institutionalLender",
+  "examples": [
+    {
+      "input": {
+        "institutionalLender": true,
+        "writtenLoanDocumentMissing": true,
+        "consentRecordMissing": false,
+        "competentSupervisor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionalLender": true,
+        "writtenLoanDocumentMissing": false,
+        "consentRecordMissing": true,
+        "competentSupervisor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionalLender": true,
+        "writtenLoanDocumentMissing": false,
+        "consentRecordMissing": false,
+        "competentSupervisor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionalLender": false,
+        "writtenLoanDocumentMissing": true,
+        "consentRecordMissing": false,
+        "competentSupervisor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionalLender": true,
+        "writtenLoanDocumentMissing": true,
+        "consentRecordMissing": false,
+        "competentSupervisor": false
+      },
+      "supports": false
+    }
+  ]
+}
