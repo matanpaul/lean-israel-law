@@ -1,0 +1,117 @@
+{
+  "source": "R3011349L332:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "בתקופה של 18 חודשים מיום התחילה ייקראו סעיפים אלה כך:\n: (1) [[בסעיף 27(2)]], במקום \"בדיקות תקופתיות שנערכו בידי בודק שכר מוסמך, לפי הוראות [[פרק ו']]\" יבוא \"בדיקות של רואה חשבון שנערכו לגבי 10% לפחות מהעובדים, לפחות אחת לתשעה חודשים\"",
+  "effect": "לעניין סעיף 27(2) בתקופת הוראת השעה, רכיב הבדיקות מתקיים כשביצע רואה חשבון בדיקות לגבי לפחות עשירית מהעובדים בתדירות של לפחות אחת לתשעה חודשים.",
+  "limits": "החודשים נספרים מ־1 ביום התחילה לפי סעיף 53(א), ו־0 מציין מועד קודם. הקלט קובע את קבוצת העובדים, את מספר הנבדקים השונים מתוכה ואת העמידה בתדירות. נבדק רכיב הבדיקות בלבד. תחולת ההגנה, תום לב, צעדי התיקון, סייגי סעיף 28 והמסלול הפלילי בסעיף 33 נבחנים בנפרד.",
+  "facts": {
+    "monthSinceStart": "Nat",
+    "byAccountant": "Bool",
+    "workers": "Nat",
+    "examined": "Nat",
+    "nineMonthFrequency": "Bool"
+  },
+  "when": "monthSinceStart >= 1 and monthSinceStart <= 18 and byAccountant and workers > 0 and examined <= workers and examined * 10 >= workers and nineMonthFrequency",
+  "requires": "examined > 0 and monthSinceStart <= 18",
+  "examples": [
+    {
+      "input": {
+        "monthSinceStart": 1,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 10,
+        "nineMonthFrequency": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthSinceStart": 18,
+        "byAccountant": true,
+        "workers": 101,
+        "examined": 11,
+        "nineMonthFrequency": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthSinceStart": 18,
+        "byAccountant": true,
+        "workers": 101,
+        "examined": 10,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 1,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 9,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 0,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 10,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 19,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 10,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 12,
+        "byAccountant": false,
+        "workers": 100,
+        "examined": 10,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 12,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 10,
+        "nineMonthFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 12,
+        "byAccountant": true,
+        "workers": 0,
+        "examined": 0,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthSinceStart": 12,
+        "byAccountant": true,
+        "workers": 100,
+        "examined": 101,
+        "nineMonthFrequency": true
+      },
+      "supports": false
+    }
+  ]
+}
