@@ -1,0 +1,106 @@
+{
+  "source": "R3079166L8:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "\"שכר מינימום יומי\" - החלק ה־25 של שכר המינימום לגבי עובד המועסק שבוע עבודה בן ששה ימים, והחלק ה־21²⁄₃ של שכר המינימום לגבי עובד המועסק שבוע עבודה בן חמישה ימים;",
+  "effect": "הסכום היומי המוצע תואם בדיוק את הגדרת שכר המינימום היומי בסעיף 1. בשבוע בן שישה ימים מחלקים את הסכום החודשי ב־25 ובשבוע בן חמישה ימים כופלים אותו ב־3 ומחלקים ב־65.",
+  "limits": "הסכומים באגורות והדוגמאות בדויות. סכום המינימום החודשי החיובי, מתכונת שבוע העבודה ותחולת ההגדרה הרגילה ללא הוראה שונה לפי סעיף 18(ג) או הסדר מיוחד נבדקים חיצונית. נבדקת זהות מדויקת בלבד, ללא עיגול שברי אגורה, קביעת הזכאות לפי סעיף 2 או בדיקת השכר ששולם.",
+  "facts": {
+    "standardDefinitionApplies": "Bool",
+    "workdaysPerWeek": "Nat",
+    "monthlyAgorot": "Nat",
+    "dailyAgorot": "Nat"
+  },
+  "when": "standardDefinitionApplies and monthlyAgorot > 0 and ((workdaysPerWeek == 6 and dailyAgorot * 25 == monthlyAgorot) or (workdaysPerWeek == 5 and dailyAgorot * 65 == monthlyAgorot * 3))",
+  "requires": "dailyAgorot > 0 and dailyAgorot < monthlyAgorot",
+  "examples": [
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 6,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 26000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 5,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 6,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 26001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 5,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 29999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 5,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 26000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 6,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 4,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": false,
+        "workdaysPerWeek": 6,
+        "monthlyAgorot": 650000,
+        "dailyAgorot": 26000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 5,
+        "monthlyAgorot": 650001,
+        "dailyAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardDefinitionApplies": true,
+        "workdaysPerWeek": 6,
+        "monthlyAgorot": 0,
+        "dailyAgorot": 0
+      },
+      "supports": false
+    }
+  ]
+}
