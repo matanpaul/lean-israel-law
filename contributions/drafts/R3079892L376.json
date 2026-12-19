@@ -1,0 +1,67 @@
+{
+  "source": "R3079892L376:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": ": (ב) היו ללקוח כמה הלוואות לדיור באותו תאגיד בנקאי וביקש הלקוח לשנות את מועד הפירעון החודשי של יותר מהלוואה אחת לדיור שקיבל, רשאי התאגיד הבנקאי לגבות עמלה של חמישים שקלים חדשים בעבור שינוי מועד פירעון של כל הלוואה נוספת, ובלבד שסך כל העמלות שיגבה התאגיד הבנקאי, בעבור שינוי מועדי פירעון של כלל ההלוואות לדיור כאמור, לא יעלה על מאתיים עשרים וחמישה שקלים חדשים.",
+  "effect": "If a customer has several housing loans at the same bank and asks to change the monthly due date for more than one, the bank may charge an additional fee for each additional loan, within the statutory limits.",
+  "limits": "The customer's loan types, common bank, scope of the request, and applicable annual indexed fee ceilings are external inputs. The shekel amounts in subsections (a), (a1), and (b) are updated yearly under subsection (d), so this model does not hard-code the printed base amounts. It models only the permission for an additional-loan fee under subsection (b), not the initial fee or the interest adjustment under subsection (c).",
+  "facts": {
+    "severalHousingLoansAtSameBank": "Bool",
+    "requestChangesMoreThanOneDueDate": "Bool",
+    "additionalLoanCount": "Nat",
+    "eachExtraFeeWithinIndexedLimit": "Bool",
+    "totalFeesWithinIndexedAggregateLimit": "Bool"
+  },
+  "when": "severalHousingLoansAtSameBank and requestChangesMoreThanOneDueDate and additionalLoanCount > 0 and eachExtraFeeWithinIndexedLimit and totalFeesWithinIndexedAggregateLimit",
+  "requires": "requestChangesMoreThanOneDueDate",
+  "examples": [
+    {
+      "input": {
+        "severalHousingLoansAtSameBank": true,
+        "requestChangesMoreThanOneDueDate": true,
+        "additionalLoanCount": 1,
+        "eachExtraFeeWithinIndexedLimit": true,
+        "totalFeesWithinIndexedAggregateLimit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalHousingLoansAtSameBank": true,
+        "requestChangesMoreThanOneDueDate": false,
+        "additionalLoanCount": 1,
+        "eachExtraFeeWithinIndexedLimit": true,
+        "totalFeesWithinIndexedAggregateLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalHousingLoansAtSameBank": true,
+        "requestChangesMoreThanOneDueDate": true,
+        "additionalLoanCount": 1,
+        "eachExtraFeeWithinIndexedLimit": false,
+        "totalFeesWithinIndexedAggregateLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalHousingLoansAtSameBank": true,
+        "requestChangesMoreThanOneDueDate": true,
+        "additionalLoanCount": 1,
+        "eachExtraFeeWithinIndexedLimit": true,
+        "totalFeesWithinIndexedAggregateLimit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalHousingLoansAtSameBank": false,
+        "requestChangesMoreThanOneDueDate": true,
+        "additionalLoanCount": 1,
+        "eachExtraFeeWithinIndexedLimit": true,
+        "totalFeesWithinIndexedAggregateLimit": true
+      },
+      "supports": false
+    }
+  ]
+}
