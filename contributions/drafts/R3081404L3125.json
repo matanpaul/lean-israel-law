@@ -1,0 +1,70 @@
+{
+  "source": "R3081404L3125:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "ישתתף המבוטח בסך של 17 ש\"ח לטיפול",
+  "effect": "The insured pays 17 NIS per speech-therapy treatment given at an institute outside the HMO.",
+  "limits": "Covers only clause (א) at source line 3126 under §8 of part two of the second schedule. Clauses (ב) and (ג) govern stammering, so this rule treats stammering as excluded; the text of (א) does not say so explicitly, and this is an interpretive assumption. The HMO-paid remainder up to the Ministry of Health tariff is not modelled. The 17 NIS amount is taken from the amendment noted in the section heading (ק\"ת תשפ\"ג-3) and may change. Whether the insured's status or the wider statute affects eligibility is not modelled. Treatment counting is taken as given.",
+  "facts": {
+    "speechTherapy": "Bool",
+    "outsideHMOInstitute": "Bool",
+    "stammering": "Bool",
+    "treatmentCount": "Nat"
+  },
+  "when": "speechTherapy and outsideHMOInstitute and not stammering and treatmentCount > 0",
+  "requires": "treatmentCount > 0",
+  "examples": [
+    {
+      "input": {
+        "speechTherapy": true,
+        "outsideHMOInstitute": true,
+        "stammering": false,
+        "treatmentCount": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "speechTherapy": true,
+        "outsideHMOInstitute": false,
+        "stammering": false,
+        "treatmentCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speechTherapy": false,
+        "outsideHMOInstitute": true,
+        "stammering": false,
+        "treatmentCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speechTherapy": true,
+        "outsideHMOInstitute": true,
+        "stammering": true,
+        "treatmentCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speechTherapy": true,
+        "outsideHMOInstitute": true,
+        "stammering": false,
+        "treatmentCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speechTherapy": true,
+        "outsideHMOInstitute": true,
+        "stammering": false,
+        "treatmentCount": 1
+      },
+      "supports": true
+    }
+  ]
+}
