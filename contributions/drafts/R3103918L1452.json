@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L1452:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ולא יפחת משכר מינימום יומי כהגדרתו [[בסעיף 1 לחוק שכר מינימום]]",
+  "effect": "The daily minimum wage floor raises the average daily wage used.",
+  "limits": "Covers only the floor clause of §170(ו). The cap at one twenty-fifth of the maximum income, and the cap-related table reference, are not modeled. The minimum daily wage is taken as a given natural number in the same units as the computed wage; the definition in the Minimum Wage Law §1 and the partial-minimum rule of its §2 are not formalized. The computed wage is assumed to be the result of §170(א)-(ה) and any choice under §170(ג). Soldiers under §170(ב) and other special cases are assumed to be covered by the same floor, which the text does not confirm here. The claimant-in-scope fact is a single Bool and does not verify eligibility for benefits. A failed test leaves other grounds open.",
+  "facts": {
+    "claimantInScope": "Bool",
+    "computedWage": "Nat",
+    "minimumDailyWage": "Nat"
+  },
+  "when": "claimantInScope and computedWage < minimumDailyWage",
+  "requires": "minimumDailyWage > 0",
+  "examples": [
+    {
+      "input": {
+        "claimantInScope": true,
+        "computedWage": 80,
+        "minimumDailyWage": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantInScope": true,
+        "computedWage": 100,
+        "minimumDailyWage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInScope": true,
+        "computedWage": 120,
+        "minimumDailyWage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInScope": false,
+        "computedWage": 80,
+        "minimumDailyWage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInScope": true,
+        "computedWage": 0,
+        "minimumDailyWage": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantInScope": true,
+        "computedWage": 0,
+        "minimumDailyWage": 0
+      },
+      "supports": false
+    }
+  ]
+}
