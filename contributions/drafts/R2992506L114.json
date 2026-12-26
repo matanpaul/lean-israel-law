@@ -1,8 +1,8 @@
 {
   "source": "R2992506L114:77d98cea33f0bcb8b0f7225c0a84f4ae5add79b60b93495ff1f71cc4129fda00",
   "quote": "(ב) על אף האמור בסעיף קטן (א), רשאי השר, בנסיבות מיוחדות ובאישור הממשלה, להאריך את תקופת כהונתם של חברי המועצה לחינוך ממלכתי דתי בשנה נוספת.",
-  "effect": "השר רשאי להאריך את תקופת הכהונה של חברי המועצה.",
-  "limits": "נבדק רק סעיף קטן (ב). councilMembersInOffice מציין שמדובר בחברי המועצה לחינוך ממלכתי דתי שמונו לפי (א). specialCircumstances מציין נסיבות מיוחדות, ו-governmentApproved אישור של הממשלה. extensionMonths הוא אורך ההארכה בחודשים; הנוסח מדבר על שנה נוספת, והוא נקרא כאן כתקרה. הארכה שנייה והרכב המועצה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "effect": "השר רשאי להאריך את תקופת הכהונה של חברי המועצה בשנה נוספת.",
+  "limits": "נבדק רק סעיף קטן (ב), ורק הארכה של שנה שלמה, כלשון הנוסח \"בשנה נוספת\". councilMembersInOffice מציין שמדובר בחברי המועצה לחינוך ממלכתי דתי שמונו לפי (א). specialCircumstances מציין נסיבות מיוחדות, ו-governmentApproved אישור של הממשלה. extensionMonths הוא אורך ההארכה בחודשים, והכלל תומך רק ב-12. הארכה של שישה חודשים נשארת פתוחה: הנוסח אינו אומר אם הסמכות להאריך בשנה כוללת גם תקופה קצרה יותר, ולא נמצא לכך מקור. תוצאה שלילית אינה קובעת שהיא אסורה. הארכה שנייה והרכב המועצה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "councilMembersInOffice": "Bool",
     "specialCircumstances": "Bool",
@@ -10,8 +10,8 @@
     "extensionMonths": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(councilMembersInOffice and specialCircumstances and governmentApproved and extensionMonths <= 12) and not otherArrangement",
-  "requires": "councilMembersInOffice",
+  "when": "(councilMembersInOffice and specialCircumstances and governmentApproved and extensionMonths == 12) and not otherArrangement",
+  "requires": "councilMembersInOffice and extensionMonths == 12",
   "examples": [
     {
       "input": {
@@ -22,6 +22,46 @@
         "otherArrangement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "councilMembersInOffice": true,
+        "specialCircumstances": true,
+        "governmentApproved": true,
+        "extensionMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembersInOffice": true,
+        "specialCircumstances": true,
+        "governmentApproved": true,
+        "extensionMonths": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembersInOffice": true,
+        "specialCircumstances": true,
+        "governmentApproved": true,
+        "extensionMonths": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembersInOffice": true,
+        "specialCircumstances": true,
+        "governmentApproved": true,
+        "extensionMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -52,26 +92,6 @@
         "otherArrangement": false
       },
       "supports": false
-    },
-    {
-      "input": {
-        "councilMembersInOffice": true,
-        "specialCircumstances": true,
-        "governmentApproved": true,
-        "extensionMonths": 13,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "councilMembersInOffice": true,
-        "specialCircumstances": true,
-        "governmentApproved": true,
-        "extensionMonths": 11,
-        "otherArrangement": false
-      },
-      "supports": true
     },
     {
       "input": {
