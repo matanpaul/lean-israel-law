@@ -1,0 +1,71 @@
+{
+  "source": "R3099039L1757:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "תעמיד המשטרה לרשותו של מנהל הרשות הלאומית לבטיחות בדרכים או לנציגו, בתוך 24 שעות משעה שנודע לה לראשונה על אירוע התאונה",
+  "effect": "The police must make the accident information available within 24 hours of first learning of the accident.",
+  "limits": "Applies only to a road accident in which a person was killed or suffered serious injury (חבלה של ממש); that severity judgment is taken as an input, not modeled. Covers only information the police hold at the time (ככל שמידע זה מצוי בידיה אותה עת). The clock runs from when police first learned of the accident to when the information is made available; hoursSinceLearned counts that interval and is assumed to be a whole number of hours with 24 inclusive. The second 24-hour clock for later-arriving information, the minister's power to amend the schedule (§83(א)(2)), the use restriction in §83(ב), and the schedule contents are omitted. Assumes the accident meets the definition of תאונת דרכים elsewhere in the Ordinance. A failed test leaves other grounds open.",
+  "facts": {
+    "fatalOrSeriousInjury": "Bool",
+    "infoInPoliceHands": "Bool",
+    "hoursSinceLearned": "Nat"
+  },
+  "when": "fatalOrSeriousInjury and infoInPoliceHands and hoursSinceLearned <= 24",
+  "requires": "fatalOrSeriousInjury",
+  "examples": [
+    {
+      "input": {
+        "fatalOrSeriousInjury": true,
+        "infoInPoliceHands": true,
+        "hoursSinceLearned": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": true,
+        "infoInPoliceHands": true,
+        "hoursSinceLearned": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": true,
+        "infoInPoliceHands": true,
+        "hoursSinceLearned": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": true,
+        "infoInPoliceHands": true,
+        "hoursSinceLearned": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": false,
+        "infoInPoliceHands": true,
+        "hoursSinceLearned": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": true,
+        "infoInPoliceHands": false,
+        "hoursSinceLearned": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fatalOrSeriousInjury": false,
+        "infoInPoliceHands": false,
+        "hoursSinceLearned": 30
+      },
+      "supports": false
+    }
+  ]
+}
