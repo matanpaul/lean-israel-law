@@ -1,0 +1,150 @@
+{
+  "source": "R3073764L149:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "סכום כסף שאינו עולה על סכום השווה לסכום הבסיסי כפול ארבע, ולגבי מי שעמו ילד או שיש לו בן זוג – סכום שאינו עולה על הסכום הבסיסי כפול שש",
+  "effect": "A person's money is a sum not taken into account, and so is not counted as an asset for section 9, when it does not exceed four times the basic amount, or six times the basic amount for a person who has a child with him or has a spouse.",
+  "limits": "Tests only paragraph (1) of the definition of a sum not taken into account in section 9(c), which works for section 9 (asset income). It does not decide what the person's income or entitlement is. money_total_agorot is all the money, in whole agorot, held on the tested date by the person together with any spouse and any child who is with him. Whether the ceiling is applied to each holder or to that total is open, so the rule asks for the total, which is the harder test. basic_amount_agorot is the basic amount of section 1, as updated for that date, in whole agorot; the fifth schedule's different basic amount is not it. A false result does not say whether a larger sum is counted in full or only above the ceiling, and does not test paragraph (2) on money received for selling a home. Money paid as the disengagement compensation named in section 9(b1), as a lump sum or by instalments, is left to that subsection's own rules and is not claimed. spouse_not_counted means that the Law does not take that spouse into account as a spouse under section 3ג, or that section 14A(f)(1) has the person treated as single because the spouse is regarded as abroad. Child and spouse follow section 1, including a publicly known partner. Other assets, vehicles under section 9A and the home are not modelled. Assumes the tested date or month is one to which the wording of this revision applies; the staged text gives no commencement dates for its amendments.",
+  "facts": {
+    "money_total_agorot": "Nat",
+    "basic_amount_agorot": "Nat",
+    "child_with_person": "Bool",
+    "person_has_spouse": "Bool",
+    "spouse_not_counted": "Bool",
+    "money_is_disengagement_payment_under_9b1": "Bool"
+  },
+  "when": "not money_is_disengagement_payment_under_9b1 and (money_total_agorot <= basic_amount_agorot * 4 or ((child_with_person or (person_has_spouse and not spouse_not_counted)) and money_total_agorot <= basic_amount_agorot * 6))",
+  "requires": "not money_is_disengagement_payment_under_9b1 and money_total_agorot <= basic_amount_agorot * 6",
+  "examples": [
+    {
+      "input": {
+        "money_total_agorot": 4152800,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 4152801,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "money_total_agorot": 4152801,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": true,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 4152801,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 6229200,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 6229200,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": true,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 6229201,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": true,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "money_total_agorot": 5191000,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": true,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "money_total_agorot": 5191000,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": true,
+        "person_has_spouse": true,
+        "spouse_not_counted": true,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 3114600,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": true,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "money_total_agorot": 5191000,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "money_total_agorot": 1038200,
+        "basic_amount_agorot": 1038200,
+        "child_with_person": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "money_is_disengagement_payment_under_9b1": true
+      },
+      "supports": false
+    }
+  ]
+}

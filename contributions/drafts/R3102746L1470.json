@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L1470:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יגרום אדם הפרעה לתנועת עוברי דרך במדרכה.",
+  "effect": "ההפרעה במדרכה אסורה.",
+  "limits": "causesObstruction מציין שאדם גרם להפרעה, ו-affectsRoadUsersMovement שהיא פוגעת בתנועת עוברי דרך. onSidewalk מציין שההפרעה במדרכה כהגדרתה בתקנה 1. funeralOrLawfulProcession מציין אדם המשתתף בהלוויה כלשהי, או בתהלוכה שנערכה כדין, שתקנה 115(א) פוטרת מהאיסור. לא ברור אם המילים 'שנערכה כדין' חלות גם על הלוויה, ולכן בכל הלוויה הכלל אינו קובע איסור. מידת ההפרעה הנדרשת אינה מוגדרת, וההערכה נשארת חיצונית. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "causesObstruction": "Bool",
+    "affectsRoadUsersMovement": "Bool",
+    "onSidewalk": "Bool",
+    "funeralOrLawfulProcession": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "causesObstruction and affectsRoadUsersMovement and onSidewalk and not funeralOrLawfulProcession and not otherArrangement",
+  "requires": "causesObstruction and onSidewalk and not funeralOrLawfulProcession",
+  "examples": [
+    {
+      "input": {
+        "causesObstruction": true,
+        "affectsRoadUsersMovement": true,
+        "onSidewalk": true,
+        "funeralOrLawfulProcession": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "causesObstruction": false,
+        "affectsRoadUsersMovement": true,
+        "onSidewalk": true,
+        "funeralOrLawfulProcession": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causesObstruction": true,
+        "affectsRoadUsersMovement": false,
+        "onSidewalk": true,
+        "funeralOrLawfulProcession": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causesObstruction": true,
+        "affectsRoadUsersMovement": true,
+        "onSidewalk": false,
+        "funeralOrLawfulProcession": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causesObstruction": true,
+        "affectsRoadUsersMovement": true,
+        "onSidewalk": true,
+        "funeralOrLawfulProcession": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causesObstruction": true,
+        "affectsRoadUsersMovement": true,
+        "onSidewalk": true,
+        "funeralOrLawfulProcession": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

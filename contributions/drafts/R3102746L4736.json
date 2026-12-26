@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L4736:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) לא יגרור אדם גרור ברכב שמשקלו הכולל המותר עולה על 10,000 ק\"ג אלא על פי היתר מיוחד שקבעה רשות הרישוי, שבו צוין כושר הגרירה של הרכב הגורר והמשקל הכולל המותר של הגרור.",
+  "effect": "אסור לגרור את הגרור בלי היתר מיוחד.",
+  "limits": "נבדקת רק תקנת משנה (ב). towsTrailer מציין גרירה של גרור. towingGrossKg הוא המשקל הכולל המותר של הרכב הגורר בק\"ג; לפי הקריאה כאן הסף, יותר מ-10,000, מתייחס לרכב הגורר. specialPermit מציין היתר מיוחד של רשות הרישוי שבו צוינו כושר הגרירה ומשקל הגרור. אישור המעבדה והצמדת ההיתר לרישיון אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "towsTrailer": "Bool",
+    "towingGrossKg": "Nat",
+    "specialPermit": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(towsTrailer and towingGrossKg > 10000 and not specialPermit) and not otherArrangement",
+  "requires": "towsTrailer",
+  "examples": [
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 10001,
+        "specialPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "towsTrailer": false,
+        "towingGrossKg": 10001,
+        "specialPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 10001,
+        "specialPermit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 10000,
+        "specialPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 9999,
+        "specialPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 10002,
+        "specialPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "towsTrailer": true,
+        "towingGrossKg": 10001,
+        "specialPermit": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

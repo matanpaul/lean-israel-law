@@ -1,0 +1,161 @@
+{
+  "source": "R3103918L2319:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) תקופת האכשרה המזכה בקצבת אזרח ותיק היא אחת מאלה:\n:: (1) 60 חודשים, בין שהם רצופים ובין שאינם רצופים, שבהם היה אדם מבוטח תוך עשר השנים האחרונות שקדמו לגיל המזכה אותו בקצבת אזרח ותיק;\n:: (2) 144 חודשים שבהם היה אדם מבוטח, בין שתקופה זו רצופה ובין שאינה רצופה;\n:: (3) לא פחות מ-60 חודשים, אף אם אינם רצופים, שבהם היה אדם עובד מבוטח או עובדת מבוטחת, ובלבד שמספר חודשים אלה אינו פחות ממספר החודשים שבהם התקיימו ההוראות שלהלן:\n::: (א) הוא לא היה מבוטח מחמת שחדל להיות תושב ישראל;",
+  "effect": "הושלמה תקופת אכשרה המזכה בקצבת אזרח ותיק.",
+  "limits": "נבדק רק סעיף קטן (א). insuredMonthsLastTen הוא מספר החודשים שבהם האדם היה מבוטח בעשר השנים שקדמו לגיל המזכה; insuredMonthsTotal מספר חודשי הביטוח בסך הכול; workerMonths מספר החודשים שבהם היה עובד מבוטח; nonWorkerMonths מספר החודשים שיש להשוות אליהם לפי פסקה (3)(א) ו-(ב), שחישובו נעשה מחוץ למודל. די באחד מאלה: 60 חודשים בעשר השנים, 144 בסך הכול, או 60 חודשי עבודה שאינם פחותים מ-nonWorkerMonths. פטור לאישה לפי (ב) אינו נבדק. claimsOldAgePension מציין שנבדקת קצבת אזרח ותיק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimsOldAgePension": "Bool",
+    "insuredMonthsLastTen": "Nat",
+    "insuredMonthsTotal": "Nat",
+    "workerMonths": "Nat",
+    "nonWorkerMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(claimsOldAgePension and (insuredMonthsLastTen >= 60 or insuredMonthsTotal >= 144 or (workerMonths >= 60 and workerMonths >= nonWorkerMonths))) and not otherArrangement",
+  "requires": "claimsOldAgePension",
+  "examples": [
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 60,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": false,
+        "insuredMonthsLastTen": 60,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 59,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 61,
+        "insuredMonthsTotal": 61,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 144,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 143,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 145,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 60,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 60,
+        "nonWorkerMonths": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 59,
+        "nonWorkerMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 61,
+        "workerMonths": 61,
+        "nonWorkerMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 0,
+        "insuredMonthsTotal": 70,
+        "workerMonths": 70,
+        "nonWorkerMonths": 71,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsOldAgePension": true,
+        "insuredMonthsLastTen": 60,
+        "insuredMonthsTotal": 60,
+        "workerMonths": 0,
+        "nonWorkerMonths": 60,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

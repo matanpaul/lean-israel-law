@@ -1,0 +1,151 @@
+{
+  "source": "R2996600L290:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "קיבל מבקש ילד למטרת אימוץ בין־ארצי, לא תאשר עמותה מוכרת מסירת ילד נוסף למבקש, למעט בן־משפחה של אותו ילד, אם טרם חלפו שמונה עשר חודשים מיום שהמבקש קיבל את הילד לביתו.",
+  "effect": "Tests whether a recognised association is barred from approving the handover of an additional child to an applicant who received a child for intercountry adoption. The bar holds while eighteen months have not passed since the applicant received that child into their home, unless the additional child is a family member of that child.",
+  "limits": "All facts concern one applicant, one child already received, one additional child and one proposed approval by one body; recognition is taken as on the day of approval. Days are whole numbers on one continuous count of calendar days, such as days since 1 January 1970. The eighteen months are counted from the day the applicant received the child into their home, which may differ from the day of handover abroad. Their last day is worked out outside the rule, including anything that moves it, and cannot be less than 545 days after the day of receipt. An approval on that last day is treated as still inside the period. The bar is not limited to the association that handled the first child. This law does not define 'family member'; it is judged outside and is not limited to siblings. The text states no exception for a first child who has since left the applicant. Where several children were received, each receipt is tested on its own. Whether the central authority acting under section 28ה(א) is bound, the offence in section 33(b) and other grounds for refusing approval are not tested. Current wording only: the pinned text states no commencement date for this section. A false result does not mean the association may approve.",
+  "facts": {
+    "isRecognisedAssociation": "Bool",
+    "receivedChildForIntercountryAdoption": "Bool",
+    "approvalIsForAdditionalChild": "Bool",
+    "additionalChildIsFamilyOfThatChild": "Bool",
+    "receivedIntoHomeDay": "Nat",
+    "approvalDay": "Nat",
+    "lastDayOfEighteenMonths": "Nat"
+  },
+  "when": "isRecognisedAssociation and receivedChildForIntercountryAdoption and approvalIsForAdditionalChild and not additionalChildIsFamilyOfThatChild and approvalDay >= receivedIntoHomeDay and lastDayOfEighteenMonths >= receivedIntoHomeDay + 545 and approvalDay <= lastDayOfEighteenMonths",
+  "requires": "not additionalChildIsFamilyOfThatChild and approvalDay <= lastDayOfEighteenMonths",
+  "examples": [
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19000,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 18999,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19548,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19549,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19545
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19544
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": true,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": false,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": false,
+        "approvalIsForAdditionalChild": true,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "receivedChildForIntercountryAdoption": true,
+        "approvalIsForAdditionalChild": false,
+        "additionalChildIsFamilyOfThatChild": false,
+        "receivedIntoHomeDay": 19000,
+        "approvalDay": 19300,
+        "lastDayOfEighteenMonths": 19548
+      },
+      "supports": false
+    }
+  ]
+}

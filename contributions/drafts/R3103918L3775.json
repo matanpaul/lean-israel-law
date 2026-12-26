@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L3775:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) מבוטח שנפטר בלי שקיימת מכוחו זכאות לגמלת שאירים או תלויים, לא יהיה המוסד זכאי לגבות כל חוב של דמי ביטוח שהמבוטח שנפטר היה חייב בהם בעד עצמו.",
+  "effect": "המוסד אינו זכאי לגבות את חוב דמי הביטוח.",
+  "limits": "נבדק רק סעיף קטן (א). insuredDied מציין שהמבוטח נפטר. survivorsOrDependantsRight מציין שקיימת מכוחו זכאות לגמלת שאירים או תלויים. ownContributionDebt מציין שהחוב הוא של דמי ביטוח שהמבוטח היה חייב בעד עצמו; חובו כמעסיק בעד עובדיו אינו נכלל. החלטה מיוחדת שלא לגבות לפי (ב) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredDied": "Bool",
+    "survivorsOrDependantsRight": "Bool",
+    "ownContributionDebt": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredDied and not survivorsOrDependantsRight and ownContributionDebt) and not otherArrangement",
+  "requires": "insuredDied",
+  "examples": [
+    {
+      "input": {
+        "insuredDied": true,
+        "survivorsOrDependantsRight": false,
+        "ownContributionDebt": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredDied": false,
+        "survivorsOrDependantsRight": false,
+        "ownContributionDebt": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "survivorsOrDependantsRight": false,
+        "ownContributionDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "survivorsOrDependantsRight": true,
+        "ownContributionDebt": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "survivorsOrDependantsRight": false,
+        "ownContributionDebt": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

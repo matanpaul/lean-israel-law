@@ -1,0 +1,327 @@
+{
+  "source": "R3081404L2922:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "שיקום לב לחולים במחלת לב הסובלים מאחד מהמצבים האלה:\n: (1) חולים שעברו התקף לב;\n: (2) חולים שעברו ניתוחי מעקפים;\n: (3) חולים עם אי-ספיקת לב בדרגה II-III ו/או %LVEF < 35 (ירידה בתפקוד חדר שמאל בחומרה בינונית ומעלה);\n: (4) חולים שעברו השתלת קוצב לב דפיברילטור;\n: (5) חולים שעברו צנתור התערבותי.",
+  "effect": "Item 27 lists cardiac rehabilitation for heart-disease patients who have one of five listed conditions: a past heart attack, bypass surgery, heart failure of grade II-III and/or an ejection fraction below 35%, a pacemaker-defibrillator implant, or interventional catheterisation. The rule tests whether one patient falls within that entry.",
+  "limits": "All facts concern one patient. insured means entitled to services under this law that day: a resident, not a soldier in regular service excluded by section 55(a) and not in a section 58 waiting period. The hadPacemakerDefibrillator fact means an implanted pacemaker-defibrillator; an ordinary pacemaker or a diagnostic catheterisation does not meet items (4) or (5). heartFailureGrade is 0 when no heart failure is diagnosed, otherwise 1 to 4; the text does not name the grading scale. ejectionFractionPercent is the measured left-ventricular ejection fraction in whole percent rounded down, or 0 if not measured. 'And/or' is read as two alternative routes for a patient with heart failure: grade II or III, or a fraction below 35 at any grade. A low fraction without diagnosed heart failure is an open reading and claims nothing. The bracketed words on moderate or worse dysfunction are not read to raise the threshold. otherLawCovers means entitlement to this service under another enactment (section 3(a)); section 3(d) requires medical judgment and places basket services in Israel. Item 12(א)(33) separately lists rehabilitation of heart patients after discharge from hospital without these conditions; how the two entries relate is open, and a false result does not rule out cover. No time limit, number of sessions or co-payment is decided. Changes approved for a fund under section 8(a1), residency determination under section 3A, later orders and commencement of amendments are not modelled.",
+  "facts": {
+    "hasHeartDisease": "Bool",
+    "hadHeartAttack": "Bool",
+    "hadBypassSurgery": "Bool",
+    "heartFailureGrade": "Nat",
+    "ejectionFractionPercent": "Nat",
+    "hadPacemakerDefibrillator": "Bool",
+    "hadInterventionalCath": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "inIsrael": "Bool",
+    "insured": "Bool",
+    "otherLawCovers": "Bool"
+  },
+  "when": "hasHeartDisease and (hadHeartAttack or hadBypassSurgery or heartFailureGrade == 2 or heartFailureGrade == 3 or heartFailureGrade >= 1 and ejectionFractionPercent >= 1 and ejectionFractionPercent < 35 or hadPacemakerDefibrillator or hadInterventionalCath) and medicalJudgmentSupports and inIsrael and insured and not otherLawCovers",
+  "requires": "hasHeartDisease",
+  "examples": [
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": true,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": true,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": true,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 2,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 3,
+        "ejectionFractionPercent": 50,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 1,
+        "ejectionFractionPercent": 34,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 1,
+        "ejectionFractionPercent": 35,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 4,
+        "ejectionFractionPercent": 30,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 4,
+        "ejectionFractionPercent": 50,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 20,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 1,
+        "ejectionFractionPercent": 1,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 1,
+        "ejectionFractionPercent": 0,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": false,
+        "hadHeartAttack": false,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": true,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": false,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": true,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": false,
+        "insured": true,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": true,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": false,
+        "otherLawCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasHeartDisease": true,
+        "hadHeartAttack": true,
+        "hadBypassSurgery": false,
+        "heartFailureGrade": 0,
+        "ejectionFractionPercent": 60,
+        "hadPacemakerDefibrillator": false,
+        "hadInterventionalCath": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "insured": true,
+        "otherLawCovers": true
+      },
+      "supports": false
+    }
+  ]
+}

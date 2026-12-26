@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2876:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) גמלה, המשולמת במועד תשלום שחל לאחר שחלף חודש קלנדרי מלא מהחודש לתשלום, תעודכן בשיעור שבו עלה המדד שפורסם לאחרונה לפני מועד התשלום, לעומת המדד שפורסם בחודש לתשלום.",
+  "effect": "יש לעדכן את הגמלה לפי עליית המדד.",
+  "limits": "נבדק רק סעיף קטן (ב). benefitUnderLaw מציין גמלה המשולמת לפי החוק. fullCalendarMonths הוא מספר החודשים הקלנדריים המלאים שחלפו מהחודש לתשלום, כהגדרתו בסעיף קטן (א), עד מועד התשלום; נדרש אחד לפחות. indexRose מציין שהמדד שפורסם לאחרונה לפני מועד התשלום גבוה מהמדד שפורסם בחודש לתשלום. שיעור העדכון אינו מחושב כאן. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitUnderLaw": "Bool",
+    "fullCalendarMonths": "Nat",
+    "indexRose": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitUnderLaw and fullCalendarMonths >= 1 and indexRose) and not otherArrangement",
+  "requires": "benefitUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "benefitUnderLaw": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitUnderLaw": false,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderLaw": true,
+        "fullCalendarMonths": 1,
+        "indexRose": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderLaw": true,
+        "fullCalendarMonths": 0,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderLaw": true,
+        "fullCalendarMonths": 2,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitUnderLaw": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

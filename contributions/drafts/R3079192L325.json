@@ -1,0 +1,87 @@
+{
+  "source": "R3079192L325:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "מפר רשאי לעיין בחומר הנוגע להפרת תעבורה שבשלה הומצאה לו הודעה על החלטה להטיל קנס, ולהעתיקו, ובלבד שבקשת המפר לעיין בחומר כאמור תוגש בתוך שנתיים מיום שהומצאה לו ההודעה כאמור.",
+  "effect": "The violator has a right under section 36(a) to inspect and copy the material in question.",
+  "limits": "Covers only section 36(a). Whether a person is a 'violator' (מפר), whether a notice of a decision to impose a fine was validly served, and whether the material concerns the traffic violation for which that notice was served are external judgments. The time input is the number of months from the day of service to the day the request was submitted, with any part of a month rounded up, so that 24 means no later than two years. The exact computation of the two-year period (first and last day, rest days, extensions) is not modelled and is assumed to be done outside the rule. Regulations under section 36(b) may set provisions and restrict the scope of the right and the manner of exercising it; they are not modelled, and the effect is subject to them. Other sources of a right to inspect, and any privilege or confidentiality rules, are not modelled. A result of false does not mean that inspection is forbidden or unavailable on another ground.",
+  "facts": {
+    "isViolator": "Bool",
+    "fineDecisionNoticeServed": "Bool",
+    "materialConcernsNoticedViolation": "Bool",
+    "inspectionRequestSubmitted": "Bool",
+    "monthsFromServiceToRequestRoundedUp": "Nat"
+  },
+  "when": "isViolator and fineDecisionNoticeServed and materialConcernsNoticedViolation and inspectionRequestSubmitted and monthsFromServiceToRequestRoundedUp <= 24",
+  "requires": "fineDecisionNoticeServed and monthsFromServiceToRequestRoundedUp <= 24",
+  "examples": [
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isViolator": false,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": false,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": false,
+        "inspectionRequestSubmitted": true,
+        "monthsFromServiceToRequestRoundedUp": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isViolator": true,
+        "fineDecisionNoticeServed": true,
+        "materialConcernsNoticedViolation": true,
+        "inspectionRequestSubmitted": false,
+        "monthsFromServiceToRequestRoundedUp": 3
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "source": "R2933962L365:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(א) הממונה אינו רשאי להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים [[בסעיף 37]] או [[בתוספת השנייה]], לפי העניין, אלא לפי הוראות סעיף קטן (ב).",
+  "effect": "Tests whether section 43(a) forbids the sanctions commissioner to impose a proposed monetary sanction because it is lower than the amount set for the violation and regulations under section 43(b) do not allow it.",
+  "limits": "Tests only this floor; false does not authorise any amount. All facts concern one violator, one violation and one proposed sanction. listedViolation: section 37 or the second addendum sets a monetary sanction for the violation. statutoryAmountNis is that amount for this violation and size of day care, as updated under section 44 for the relevant day, and proposedAmountNis is what the sanctions commissioner (section 36) would impose for it, both in whole new shekels. A proposal of 0 means imposing no sanction, which section 41(b)(2) provides for, and is not treated as a reduced amount. regulationsAllowThisAmount: regulations under section 43(b) permit exactly this lower amount for this violation under their cases, circumstances, considerations and rates; the source names the 2025 reduction regulations but gives neither their content nor their commencement. violationDay is the date (YYYYMMDD) of the violation, or its first day if it continued. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so the user supplies it as chapterSevenStartDay (a date as YYYYMMDD, counted as inside the chapter) and the example values are invented. The rule claims nothing for earlier violations. excludedBySection61: the day care concerned falls within section 61(a) or (b). Amounts raised for aggravation (section 38) or continuing or repeat violation (section 42) are not used as the floor, so a proposal at or above the set amount but below a raised one is not decided. A court's power on a petition (section 52) is not addressed.",
+  "facts": {
+    "listedViolation": "Bool",
+    "violationDay": "Nat",
+    "chapterSevenStartDay": "Nat",
+    "excludedBySection61": "Bool",
+    "statutoryAmountNis": "Nat",
+    "proposedAmountNis": "Nat",
+    "regulationsAllowThisAmount": "Bool"
+  },
+  "when": "listedViolation and violationDay >= chapterSevenStartDay and not excludedBySection61 and proposedAmountNis > 0 and proposedAmountNis < statutoryAmountNis and not regulationsAllowThisAmount",
+  "requires": "proposedAmountNis < statutoryAmountNis and not regulationsAllowThisAmount",
+  "examples": [
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 6000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5999,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 7000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 0,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 1,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedViolation": false,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20230101,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20221231,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedViolation": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": true,
+        "statutoryAmountNis": 6000,
+        "proposedAmountNis": 5000,
+        "regulationsAllowThisAmount": false
+      },
+      "supports": false
+    }
+  ]
+}

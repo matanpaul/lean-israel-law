@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L713:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "השר רשאי, בתקנות ובאישור ועדת הכספים של הכנסת, לפטור, בתנאים שיקבע -\n: (1) סוגי אנשים - מאגרת רשיון נהיגה, כולה או מקצתה;\n: (2) רכב השייך לסוג אנשים או לרשות פלונית או המשמש בתפקידים מסויימים - מאגרת רישום ומאגרת רשיון רכב, כולן או מקצתן.",
+  "effect": "השר רשאי לתת את הפטור מהאגרה.",
+  "limits": "byRegulations מציין שהפטור ניתן בתקנות. financeCommitteeApproved מציין אישור של ועדת הכספים. drivingFeeForPersons מציין פטור לסוגי אנשים מאגרת רישיון נהיגה. vehicleFeeForGroup מציין פטור מאגרת רישום או רישיון לרכב השייך לסוג אנשים או לרשות פלונית, או המשמש בתפקידים מסוימים. די באחד. הפטור יכול להיות מלא או חלקי ובתנאים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "byRegulations": "Bool",
+    "financeCommitteeApproved": "Bool",
+    "drivingFeeForPersons": "Bool",
+    "vehicleFeeForGroup": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(byRegulations and financeCommitteeApproved and (drivingFeeForPersons or vehicleFeeForGroup)) and not otherArrangement",
+  "requires": "byRegulations",
+  "examples": [
+    {
+      "input": {
+        "byRegulations": true,
+        "financeCommitteeApproved": true,
+        "drivingFeeForPersons": true,
+        "vehicleFeeForGroup": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byRegulations": false,
+        "financeCommitteeApproved": true,
+        "drivingFeeForPersons": true,
+        "vehicleFeeForGroup": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byRegulations": true,
+        "financeCommitteeApproved": false,
+        "drivingFeeForPersons": true,
+        "vehicleFeeForGroup": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byRegulations": true,
+        "financeCommitteeApproved": true,
+        "drivingFeeForPersons": false,
+        "vehicleFeeForGroup": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byRegulations": true,
+        "financeCommitteeApproved": true,
+        "drivingFeeForPersons": false,
+        "vehicleFeeForGroup": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byRegulations": true,
+        "financeCommitteeApproved": true,
+        "drivingFeeForPersons": true,
+        "vehicleFeeForGroup": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

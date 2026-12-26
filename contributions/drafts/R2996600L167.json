@@ -1,0 +1,77 @@
+{
+  "source": "R2996600L167:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "תוצאות האימוץ חלות מיום מתן צו האימוץ, אם לא קבע בית המשפט בצו האימוץ שתוצאותיו, כולן או מקצתן, יחולו מיום אחר.",
+  "effect": "תוצאות האימוץ חלות ביום הנבדק.",
+  "limits": "adoptionOrderGiven מציין שניתן צו אימוץ. orderDay ו-testedDay הם מספרי ימים רצופים מאותה נקודת מוצא: יום מתן הצו והיום הנבדק. courtSetOtherDay מציין שבית המשפט קבע בצו שהתוצאות, כולן או מקצתן, יחולו מיום אחר; אז הכלל אינו מכריע. ביטול של צו האימוץ אינו נבדק ויסומן ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "adoptionOrderGiven": "Bool",
+    "orderDay": "Nat",
+    "testedDay": "Nat",
+    "courtSetOtherDay": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(adoptionOrderGiven and testedDay >= orderDay and not courtSetOtherDay) and not otherArrangement",
+  "requires": "adoptionOrderGiven",
+  "examples": [
+    {
+      "input": {
+        "adoptionOrderGiven": true,
+        "orderDay": 100,
+        "testedDay": 100,
+        "courtSetOtherDay": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderGiven": false,
+        "orderDay": 100,
+        "testedDay": 100,
+        "courtSetOtherDay": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderGiven": true,
+        "orderDay": 100,
+        "testedDay": 100,
+        "courtSetOtherDay": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderGiven": true,
+        "orderDay": 100,
+        "testedDay": 99,
+        "courtSetOtherDay": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderGiven": true,
+        "orderDay": 100,
+        "testedDay": 101,
+        "courtSetOtherDay": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderGiven": true,
+        "orderDay": 100,
+        "testedDay": 100,
+        "courtSetOtherDay": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

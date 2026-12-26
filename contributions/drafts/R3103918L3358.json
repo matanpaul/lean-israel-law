@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L3358:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א2)(1) היתה למוסד זכות תביעה כאמור בסעיף קטן (א), רשאי הוא להעביר למבטח של הצד השלישי דרישה לתשלום סכום הפיצוי על הגמלה, או סכום פיצוי מופחת אם נקבע סכום כאמור בהסכם בין המוסד לבין המבטח; דרישת תשלום לפי סעיף קטן זה לא תועבר למבטח אם הוגשה תובענה על הסכום האמור.\n:: (2) העביר המוסד דרישת תשלום כאמור בפסקה (1), ישלם המבטח למוסד את הסכום שאינו שנוי במחלוקת מהסכום הנקוב בדרישה, בתוך 60 ימים מיום קבלת דרישת התשלום.",
+  "effect": "המבטח איחר בתשלום הסכום שאינו שנוי במחלוקת.",
+  "limits": "נבדקות רק פסקאות (1) ו-(2) של סעיף קטן (א2). validDemand מציין דרישת תשלום שהמוסד העביר למבטח של צד שלישי בלי שהוגשה תובענה על הסכום. undisputedUnpaid מציין שהסכום שאינו שנוי במחלוקת לא שולם עד היום הנבדק. daysSinceReceipt הוא מספר הימים מקבלת הדרישה; המועד הוא 60. agreementOtherwise מציין הסכם שקבע אחרת לפי פסקה (4). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "validDemand": "Bool",
+    "undisputedUnpaid": "Bool",
+    "daysSinceReceipt": "Nat",
+    "agreementOtherwise": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(validDemand and undisputedUnpaid and daysSinceReceipt > 60 and not agreementOtherwise) and not otherArrangement",
+  "requires": "validDemand",
+  "examples": [
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 61,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "validDemand": false,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 61,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": false,
+        "daysSinceReceipt": 61,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 61,
+        "agreementOtherwise": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 60,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 59,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 62,
+        "agreementOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "validDemand": true,
+        "undisputedUnpaid": true,
+        "daysSinceReceipt": 61,
+        "agreementOtherwise": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

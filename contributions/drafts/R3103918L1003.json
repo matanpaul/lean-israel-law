@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L1003:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לאסיר או לעציר, או למי שנמצא במעון או במעון נעול או במעצר על פי [[חוק הנוער]], לא ישולמו דמי פגיעה.",
+  "effect": "לא ישולמו לאדם דמי פגיעה.",
+  "limits": "claimsInjuryAllowance מציין מי שמבוקשים בעדו דמי פגיעה. prisoner מציין אסיר, detainee עציר, ו-youthLawCustody מי שנמצא במעון, במעון נעול או במעצר על פי חוק הנוער; די באחד. העובדות נבדקות ביחס לתקופה שבעדה מבוקש התשלום. עובדי שירות וחלופות מעצר אינם מוכרעים כאן, וגמלאות אחרות אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimsInjuryAllowance": "Bool",
+    "prisoner": "Bool",
+    "detainee": "Bool",
+    "youthLawCustody": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(claimsInjuryAllowance and (prisoner or detainee or youthLawCustody)) and not otherArrangement",
+  "requires": "claimsInjuryAllowance",
+  "examples": [
+    {
+      "input": {
+        "claimsInjuryAllowance": true,
+        "prisoner": true,
+        "detainee": false,
+        "youthLawCustody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsInjuryAllowance": false,
+        "prisoner": true,
+        "detainee": false,
+        "youthLawCustody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsInjuryAllowance": true,
+        "prisoner": false,
+        "detainee": false,
+        "youthLawCustody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsInjuryAllowance": true,
+        "prisoner": false,
+        "detainee": true,
+        "youthLawCustody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsInjuryAllowance": true,
+        "prisoner": false,
+        "detainee": false,
+        "youthLawCustody": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsInjuryAllowance": true,
+        "prisoner": true,
+        "detainee": false,
+        "youthLawCustody": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

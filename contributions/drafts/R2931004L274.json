@@ -1,0 +1,231 @@
+{
+  "source": "R2931004L274:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "צו ראשון לפי סעיף קטן (א) ייקבע עד יום התחילה לפי עקרונות [[סעיף 3]], ובהתאם למאפיין של גיל הזכאי לקבל את שירותי הרווחה ובלא תלות בסוג המוגבלות.",
+  "effect": "Tests whether an order meets the requirements for the first order phasing in welfare services: made by the Minister with the Finance Minister's consent, published before the commencement day, under the section 3 principles, by the age of the eligible person and not by type of disability. The committee approval and prior consultations that section 39(d) requires for every order are tested too.",
+  "limits": "All facts concern one and the same order, the one said to be the first order under section 43(a). orderPublicationDay is the day that order was published and commencementDay is the day fixed by section 42; both are day numbers in whole days, counted from one common fixed day chosen by the caller. madeByWelfareMinister means the Minister of Welfare and Social Security made that order, and financeMinisterConsented means the Finance Minister consented to it. knessetCommitteeApproved means the Knesset Labour and Welfare Committee approved that order; approval by any other committee does not count. equalityCommissionConsultedFirst means that, before that order was made, there was consultation on it with the Commission for Equal Rights of Persons with Disabilities, as defined in the Equal Rights for Persons with Disabilities Law. disabilityRightsGroupsConsultedFirst means that, before that order was made, there was consultation on it with organisations that work to advance the rights of persons with disabilities; the text uses the plural, so consulting only one is left open and should be answered false. followsSection3Principles means that order was made according to the section 3 principles, an outside judgment; section 3 is itself subject to the section 4 funding limit. phasedByRecipientAge means that order phases in the services according to the age of the person entitled to receive them, and dependsOnDisabilityType means that phasing depends on the type of disability. The publication day is used as a cautious choice, so an order signed in time and published later is left open. The text says by the commencement day: publication on the commencement day itself, or later under any extension of that deadline, is also left open and is not established here. The rule requires phasing by age but does not decide whether other characteristics, apart from type of disability, may be used as well. Later orders, the content of the services, the five-year period in section 43(a) and the effect of a late or defective order are not modelled.",
+  "facts": {
+    "firstOrderUnderSection43a": "Bool",
+    "madeByWelfareMinister": "Bool",
+    "financeMinisterConsented": "Bool",
+    "knessetCommitteeApproved": "Bool",
+    "equalityCommissionConsultedFirst": "Bool",
+    "disabilityRightsGroupsConsultedFirst": "Bool",
+    "followsSection3Principles": "Bool",
+    "phasedByRecipientAge": "Bool",
+    "dependsOnDisabilityType": "Bool",
+    "orderPublicationDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "firstOrderUnderSection43a and madeByWelfareMinister and financeMinisterConsented and knessetCommitteeApproved and equalityCommissionConsultedFirst and disabilityRightsGroupsConsultedFirst and followsSection3Principles and phasedByRecipientAge and not dependsOnDisabilityType and orderPublicationDay < commencementDay",
+  "requires": "orderPublicationDay < commencementDay and not dependsOnDisabilityType",
+  "examples": [
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 40,
+        "commencementDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 100,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 101,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": false,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": false,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": false,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": false,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": false,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": false,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": false,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": false,
+        "dependsOnDisabilityType": false,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOrderUnderSection43a": true,
+        "madeByWelfareMinister": true,
+        "financeMinisterConsented": true,
+        "knessetCommitteeApproved": true,
+        "equalityCommissionConsultedFirst": true,
+        "disabilityRightsGroupsConsultedFirst": true,
+        "followsSection3Principles": true,
+        "phasedByRecipientAge": true,
+        "dependsOnDisabilityType": true,
+        "orderPublicationDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

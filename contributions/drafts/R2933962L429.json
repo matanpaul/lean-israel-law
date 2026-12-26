@@ -1,0 +1,117 @@
+{
+  "source": "R2933962L429:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "על החלטות הממונה לפי [[פרק ג']] והחלטות המנהל הכללי או אדם שמונה מטעמו לפי [[סעיף 16(ב)]] ניתן לערור לפני ועדת ערר.",
+  "effect": "Tests whether section 55 allows a decision to be appealed to the appeals committee, as a decision of the supervisor under Chapter 3 or a decision under section 16(b) of the director general or a person appointed on the director general's behalf.",
+  "limits": "All facts concern one decision. decisionDay is the day it was given, a valid calendar date written YYYYMMDD; only decisions from 1 September 2019, the commencement day in section 74, are claimed. excludedBySection61: the day care the decision concerns falls within any exclusion in section 61(a) or (b). madeBySupervisor: the decision is that of the supervisor defined in section 2, not of the monetary-sanction officer of section 36. takenUnderChapter3: it was taken under a provision of Chapter 3 (sections 4 to 19), which includes section 16(b). madeByDirectorGeneralOrAppointee: it is that of the director general of the Ministry of Education or of a person appointed on the director general's behalf. takenUnderSection16b: it decides a written objection under section 16(b). Following the words of section 55, a supervisor's Chapter 3 decision is supported whether or not an objection under section 16(b) was made first. Not modelled: who may appeal, time limits and procedure (section 56(b) applies the Administrative Tribunals Law, which is not in this source), the merits, whether a failure to decide can be appealed, and decisions under the transition provisions in sections 76 to 78, including initial approvals. A false result does not say that the decision cannot be challenged in another way.",
+  "facts": {
+    "decisionDay": "Nat",
+    "excludedBySection61": "Bool",
+    "madeBySupervisor": "Bool",
+    "takenUnderChapter3": "Bool",
+    "madeByDirectorGeneralOrAppointee": "Bool",
+    "takenUnderSection16b": "Bool"
+  },
+  "when": "decisionDay >= 20190901 and not excludedBySection61 and (madeBySupervisor and takenUnderChapter3 or madeByDirectorGeneralOrAppointee and takenUnderSection16b)",
+  "requires": "takenUnderChapter3 and madeBySupervisor or takenUnderSection16b and madeByDirectorGeneralOrAppointee",
+  "examples": [
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": true,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": false,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": true,
+        "takenUnderSection16b": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": true,
+        "takenUnderChapter3": false,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": false,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": true,
+        "takenUnderSection16b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": false,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": true,
+        "madeBySupervisor": true,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDay": 20190831,
+        "excludedBySection61": false,
+        "madeBySupervisor": true,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDay": 20190901,
+        "excludedBySection61": false,
+        "madeBySupervisor": true,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDay": 20200301,
+        "excludedBySection61": false,
+        "madeBySupervisor": false,
+        "takenUnderChapter3": true,
+        "madeByDirectorGeneralOrAppointee": false,
+        "takenUnderSection16b": true
+      },
+      "supports": false
+    }
+  ]
+}

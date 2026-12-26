@@ -1,0 +1,163 @@
+{
+  "source": "R3102746L4379:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ג1) ברכב נוסעים פרטי ובמונית ששנת ייצורם 1981 או לאחריה, וברכב מסחרי שמשקלו הכולל המותר עד 5,000 ק\"ג וששנת ייצורו 1989 או לאחריה, יותקנו במושבים הקדמיים משענות ראש לנוהג ברכב וליושב לצדו.",
+  "effect": "חסרות ברכב משענות הראש הנדרשות.",
+  "limits": "נבדקת רק תקנת משנה (ג1). privateOrTaxi מציין רכב נוסעים פרטי או מונית, משנת ייצור 1981 ואילך. commercialVehicle מציין רכב מסחרי, משנת ייצור 1989 ואילך ובמשקל כולל מותר grossKg של עד 5,000 ק\"ג. manufactureYear היא שנת הייצור. bothHeadrests מציין משענות ראש במושבים הקדמיים לנהג וליושב לצדו. דרישות התקן לרכב משנת 2005 אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleChecked": "Bool",
+    "privateOrTaxi": "Bool",
+    "commercialVehicle": "Bool",
+    "manufactureYear": "Nat",
+    "grossKg": "Nat",
+    "bothHeadrests": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleChecked and ((privateOrTaxi and manufactureYear >= 1981) or (commercialVehicle and manufactureYear >= 1989 and grossKg <= 5000)) and not bothHeadrests) and not otherArrangement",
+  "requires": "vehicleChecked",
+  "examples": [
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1981,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": false,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1981,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": false,
+        "manufactureYear": 1981,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1981,
+        "grossKg": 1500,
+        "bothHeadrests": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1980,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1982,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": true,
+        "manufactureYear": 1989,
+        "grossKg": 5000,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": true,
+        "manufactureYear": 1988,
+        "grossKg": 5000,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": true,
+        "manufactureYear": 1990,
+        "grossKg": 4999,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": true,
+        "manufactureYear": 1989,
+        "grossKg": 5001,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": false,
+        "commercialVehicle": false,
+        "manufactureYear": 1989,
+        "grossKg": 5000,
+        "bothHeadrests": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "privateOrTaxi": true,
+        "commercialVehicle": false,
+        "manufactureYear": 1981,
+        "grossKg": 1500,
+        "bothHeadrests": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

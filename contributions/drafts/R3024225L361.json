@@ -1,0 +1,311 @@
+{
+  "source": "R3024225L361:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "ממועד כניסתו לתוקף של ייפוי כוח מתמשך, זכאים קרובי הממנה ואדם מיודע לקבל מידע על הפקדת ייפוי הכוח, על זהותם של מיופה הכוח ושל אדם מיודע ועל סוגי העניינים שלגביהם ניתן ייפוי הכוח, אלא אם כן הגביל הממנה בייפוי הכוח המתמשך את זכאותם כאמור והודיע על כך לאפוטרופוס הכללי בעת הפקדת ייפוי הכוח המתמשך.",
+  "effect": "Tests whether §32יח(ב) entitles one requester, as the principal's relative or informed person, to information on the deposit of an enduring power of attorney, who the attorney and informed person are, and the kinds of matters it covers. It does after the power has entered into force, unless the principal limited that entitlement in the power and told the Administrator General of the limit at deposit.",
+  "limits": "All facts concern one requester, one principal, one power and one request. A relative is only a spouse, parent, child, sibling, grandparent or grandchild of the principal (§80). requesterNamedAsInformedPerson: the power names the requester under §32טז(א) as a person the attorney must report to; someone named only under §32יג(ז) is not counted. §32טז(ב) bars a relative of the attorney from being an informed person unless the attorney is a relative of the principal. depositDayOrZero is the day the power was deposited under §32יז(א), entryIntoForceDayOrZero the day it entered into force under §32יט(א), limitNoticeDayOrZero the day the principal told the Administrator General of the limit, and requestDay the day of the request. All are day numbers from one shared fictional day 0, real events fall on day 1 or later, and 0 means the event never happened. The entry day is the later of the day the principal ceased to understand and the day the attorney delivered the declaration. Use 0 where only part of the power has entered into force, or where a property power only started early under §32יט(ב): whether this entitlement arises then is not claimed. §32יז(א) makes deposit a precondition of entry into force, so nothing is claimed for a power deposited after the entry day, which also leaves aside an undeposited medical power under §32יז(ב). A request on the entry day is not claimed because order within a day is not modelled. A limit notified on or before the deposit day blocks support; one notified only later is not at deposit. Any limit on this requester's entitlement, even a partial one, is treated as blocking. Requiring that the power has not lapsed or been cancelled is a cautious reading that §32יח(ב) does not state. The subsection gives no right to a copy. The rights of the principal, the attorney and the officials in subsection (א), and bodies or third parties added under (ג) and (ד), are not tested. Advance directives on a guardian (§35א) and statements of wishes (§64א), to which this section applies with changes, are not tested. Choice of law under §77 is not modelled. currentWordingGovernsRequest: the pinned wording, added in 5776, governs; the source gives no commencement or transition, so this is supplied. False does not mean the requester has no right to the information.",
+  "facts": {
+    "currentWordingGovernsRequest": "Bool",
+    "requesterIsRelativeOfPrincipal": "Bool",
+    "requesterNamedAsInformedPerson": "Bool",
+    "requesterIsRelativeOfAttorney": "Bool",
+    "attorneyIsRelativeOfPrincipal": "Bool",
+    "depositDayOrZero": "Nat",
+    "entryIntoForceDayOrZero": "Nat",
+    "requestDay": "Nat",
+    "powerLapsedOrCancelledByRequestDay": "Bool",
+    "principalLimitedThisRequestersEntitlementInPower": "Bool",
+    "limitNoticeDayOrZero": "Nat"
+  },
+  "when": "currentWordingGovernsRequest and (requesterIsRelativeOfPrincipal or (requesterNamedAsInformedPerson and (not requesterIsRelativeOfAttorney or attorneyIsRelativeOfPrincipal))) and depositDayOrZero > 0 and depositDayOrZero <= entryIntoForceDayOrZero and requestDay > entryIntoForceDayOrZero and not powerLapsedOrCancelledByRequestDay and not (principalLimitedThisRequestersEntitlementInPower and limitNoticeDayOrZero > 0 and limitNoticeDayOrZero <= depositDayOrZero)",
+  "requires": "entryIntoForceDayOrZero > 0 and requestDay > entryIntoForceDayOrZero",
+  "examples": [
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 101,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 100,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 0,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": false,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": false,
+        "requesterNamedAsInformedPerson": true,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": false,
+        "requesterNamedAsInformedPerson": true,
+        "requesterIsRelativeOfAttorney": true,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": false,
+        "requesterNamedAsInformedPerson": true,
+        "requesterIsRelativeOfAttorney": true,
+        "attorneyIsRelativeOfPrincipal": true,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": true,
+        "limitNoticeDayOrZero": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": true,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": true,
+        "limitNoticeDayOrZero": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": true,
+        "limitNoticeDayOrZero": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 0,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 100,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 101,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": true,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": true,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsRequest": false,
+        "requesterIsRelativeOfPrincipal": true,
+        "requesterNamedAsInformedPerson": false,
+        "requesterIsRelativeOfAttorney": false,
+        "attorneyIsRelativeOfPrincipal": false,
+        "depositDayOrZero": 10,
+        "entryIntoForceDayOrZero": 100,
+        "requestDay": 150,
+        "powerLapsedOrCancelledByRequestDay": false,
+        "principalLimitedThisRequestersEntitlementInPower": false,
+        "limitNoticeDayOrZero": 0
+      },
+      "supports": false
+    }
+  ]
+}

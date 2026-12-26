@@ -1,0 +1,347 @@
+{
+  "source": "R3081404L2424:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "טיפול פסיכותרפוטי פעיל וממושך לא יותר משנתיים, במידה שקיימת אינדיקציה למתן טיפולים מעבר לכך - על פי המלצת הגורם המטפל הבכיר.",
+  "effect": "Tests whether active long-term psychotherapy on a given day is within item 22(d)(6): within two years of the start of the course, or with an indication for more and the senior treating professional's recommendation.",
+  "limits": "All facts concern one patient, one course and the treatment day asked about. insuredResident means a resident covered by this law (§3(a)). soldierExcludedBySec55 means §55(a) takes this person outside the law (regular service, not unpaid compulsory service). inSec58WaitingPeriod means this person is in a §58 waiting period. entitledUnderOtherEnactment is about this same treatment; givenInIsrael follows §3(d). activePsychotherapy means active, prolonged psychotherapy given as part of the psychological service of item 22(d). courseDay counts calendar days from the first day of the course (day 1), breaks included. twoYearsLastDay is, on the same count, the last day of the two years (730 or 731); another value claims nothing through that path. furtherIndicated means an indication for treatment beyond two years, and seniorRecommends that the senior treating professional recommends it for this day; both are needed. The item does not say whether an earlier course counts toward the two years, so with earlierCourse true only that second path applies. wordingInForce is supplied. Session numbers, payments, medical judgment and funding limits are not tested. Psychotherapy under item 22a(b)(1) is not tested; false leaves it and other grounds open.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "insuredResident": "Bool",
+    "soldierExcludedBySec55": "Bool",
+    "inSec58WaitingPeriod": "Bool",
+    "entitledUnderOtherEnactment": "Bool",
+    "givenInIsrael": "Bool",
+    "activePsychotherapy": "Bool",
+    "courseDay": "Nat",
+    "twoYearsLastDay": "Nat",
+    "earlierCourse": "Bool",
+    "furtherIndicated": "Bool",
+    "seniorRecommends": "Bool"
+  },
+  "when": "wordingInForce and insuredResident and not soldierExcludedBySec55 and not inSec58WaitingPeriod and not entitledUnderOtherEnactment and givenInIsrael and activePsychotherapy and courseDay >= 1 and ((not earlierCourse and twoYearsLastDay >= 730 and twoYearsLastDay <= 731 and courseDay <= twoYearsLastDay) or (furtherIndicated and seniorRecommends))",
+  "requires": "courseDay <= twoYearsLastDay or seniorRecommends",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 0,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 730,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 731,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 731,
+        "twoYearsLastDay": 731,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 100,
+        "twoYearsLastDay": 729,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 100,
+        "twoYearsLastDay": 732,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 900,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": true,
+        "seniorRecommends": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 900,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": true,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 900,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 100,
+        "twoYearsLastDay": 730,
+        "earlierCourse": true,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 100,
+        "twoYearsLastDay": 730,
+        "earlierCourse": true,
+        "furtherIndicated": true,
+        "seniorRecommends": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": false,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": false,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": true,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": true,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": true,
+        "givenInIsrael": true,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": false,
+        "activePsychotherapy": true,
+        "courseDay": 1,
+        "twoYearsLastDay": 730,
+        "earlierCourse": false,
+        "furtherIndicated": false,
+        "seniorRecommends": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3102686L595:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בתחנות תחבורה ציבורית בתחום בית חולים, לרבות בשירות הסעות פנימי בבית חולים, יתקיימו הוראות",
+  "effect": "The public transit accessibility regulations apply to this station.",
+  "limits": "The sentence is a reference: it makes the public transit accessibility regulations (the 2003 regulations on access to public transit services) apply. Their content is not modeled, and no specific requirement is verified. 'Within hospital grounds' (בתחום בית חולים) is not defined here. Treats a stop of an internal hospital shuttle as a station in scope, per the phrase 'לרבות בשירות הסעות פנימי'. Assumes the section sits under the existing-hospital heading (התאמות נגישות בבית חולים קיים), so a new hospital is not covered by this rule. Assumes no other exemption applies. A failed test leaves other grounds open.",
+  "facts": {
+    "inHospitalGrounds": "Bool",
+    "publicTransitStation": "Bool",
+    "internalShuttleStop": "Bool"
+  },
+  "when": "inHospitalGrounds and (publicTransitStation or internalShuttleStop)",
+  "requires": "inHospitalGrounds",
+  "examples": [
+    {
+      "input": {
+        "inHospitalGrounds": true,
+        "publicTransitStation": true,
+        "internalShuttleStop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inHospitalGrounds": true,
+        "publicTransitStation": false,
+        "internalShuttleStop": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inHospitalGrounds": true,
+        "publicTransitStation": true,
+        "internalShuttleStop": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inHospitalGrounds": true,
+        "publicTransitStation": false,
+        "internalShuttleStop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inHospitalGrounds": false,
+        "publicTransitStation": true,
+        "internalShuttleStop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inHospitalGrounds": false,
+        "publicTransitStation": false,
+        "internalShuttleStop": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "R3081404L3153:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "הקופה תשתתף בטיפולי אורתופטיקה, בשיעור של 50% מתעריף משרד הבריאות, על פי אישור של רופא עיניים של הקופה",
+  "effect": "For an orthoptics treatment approved by an ophthalmologist of the insured's fund, the fund's participation covers a claimed share that is no more than 50% of the Ministry of Health tariff.",
+  "limits": "Amounts are agorot for one treatment of one insured: tariffAgorot is the Ministry of Health tariff in force for it, and fundShareAgorot is the part claimed from the fund. orthopticsTreatment means exercise therapy for squint given in Israel, not squint surgery. approvedByFundEyeDoctor means an ophthalmologist of this insured's fund approved this treatment; the line does not say when the approval must be given. entitledUnderLaw means the insured was entitled to basket services then (no s.58 waiting period, no entitlement to this under another enactment). excludedSoldier is a regular-service soldier excluded by s.55. fundPlanOtherTerm means an approved s.8(א1) term of the fund sets another share or payment for orthoptics. A claim above half is not rejected: exemptions such as road-accident or work injury may give the insured more. Number of treatments, choice of provider and medical judgement under s.3(ד) are not modelled.",
+  "facts": {
+    "orthopticsTreatment": "Bool",
+    "approvedByFundEyeDoctor": "Bool",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "fundPlanOtherTerm": "Bool",
+    "tariffAgorot": "Nat",
+    "fundShareAgorot": "Nat"
+  },
+  "when": "orthopticsTreatment and approvedByFundEyeDoctor and entitledUnderLaw and not excludedSoldier and not fundPlanOtherTerm and fundShareAgorot > 0 and fundShareAgorot * 2 <= tariffAgorot",
+  "requires": "approvedByFundEyeDoctor",
+  "examples": [
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10001,
+        "fundShareAgorot": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": false,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "fundPlanOtherTerm": false,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orthopticsTreatment": true,
+        "approvedByFundEyeDoctor": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "fundPlanOtherTerm": true,
+        "tariffAgorot": 10000,
+        "fundShareAgorot": 5000
+      },
+      "supports": false
+    }
+  ]
+}

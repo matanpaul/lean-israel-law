@@ -1,0 +1,97 @@
+{
+  "source": "R3102686L631:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "ממדי תא מעלית שהיה קיים ערב יום התחילה יהיה כאמור [[פרט 2.9 תוספת הראשונה לתקנות נגישות בניין קיים|בטבלת הביצוע בתקנות נגישות בניין קיים, טור ג' שלצד פרט משנה (9), פסקה (2)]]; נוסף על כך, גובה קו האמצע של הלחיץ הנמוך ביותר בתא מעלית לא יפחת מ-90 ס\"מ וגובה קו האמצע של הלחיץ הגבוה ביותר לא יעלה על 140 ס\"מ; הלחיץ המסמן את קומת הכניסה יובחן משאר לחיצי הפיקוד בניגוד מישושי.",
+  "effect": "הלחיצים בתא המעלית אינם עומדים בדרישות.",
+  "limits": "existingClinicLift מציין מעלית במרפאה קיימת שתא שלה היה קיים ערב יום התחילה. lowestButtonCm ו-highestButtonCm הם גובה קו האמצע של הלחיץ הנמוך ביותר, 90 ס\"מ לפחות, ושל הגבוה ביותר, 140 ס\"מ לכל היותר. entranceButtonTactile מציין שלחיץ קומת הכניסה מובחן בניגוד מישושי. די בליקוי אחד. ממדי התא אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "existingClinicLift": "Bool",
+    "lowestButtonCm": "Nat",
+    "highestButtonCm": "Nat",
+    "entranceButtonTactile": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(existingClinicLift and (lowestButtonCm < 90 or highestButtonCm > 140 or not entranceButtonTactile)) and not otherArrangement",
+  "requires": "existingClinicLift",
+  "examples": [
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 89,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingClinicLift": false,
+        "lowestButtonCm": 89,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 90,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 91,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 90,
+        "highestButtonCm": 141,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 90,
+        "highestButtonCm": 139,
+        "entranceButtonTactile": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 90,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingClinicLift": true,
+        "lowestButtonCm": 89,
+        "highestButtonCm": 140,
+        "entranceButtonTactile": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L2156:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) מבוטח הנמצא במוסד סיעודי או שמתקיים בו האמור [[בסעיף 307(א)]] לא יהיה זכאי לגמלת סיעוד.\n: (ב) על אף האמור בסעיף קטן (א), מבוטח שאושפז בבית חולים, יהיה זכאי לגמלת סיעוד לתקופה שאינה עולה על 30 ימים ממועד אשפוזו; בסעיף זה, \"בית חולים\" - בית חולים כמשמעותו [[בסעיף 24 לפקודת בריאות העם, 1940]], למעט בית חולים המיועד לפי תעודת הרישום שלו לאשפוז חולים סיעודיים, סיעודיים מורכבים, תשושי נפש או שיקומיים בלבד.",
+  "effect": "המבוטח אינו זכאי לגמלת סיעוד.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). inNursingInstitution מציין מבוטח הנמצא במוסד סיעודי, ו-section307Applies שמתקיים בו האמור בסעיף 307(א); די באחד. hospitalised מציין אשפוז בבית חולים כהגדרתו בסעיף, ו-daysSinceAdmission את הימים ממועד האשפוז; עד 30 ימים הזכאות נמשכת. חידוש הגמלה לאחר שחרור אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredPerson": "Bool",
+    "inNursingInstitution": "Bool",
+    "section307Applies": "Bool",
+    "hospitalised": "Bool",
+    "daysSinceAdmission": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredPerson and (inNursingInstitution or section307Applies) and not (hospitalised and daysSinceAdmission <= 30)) and not otherArrangement",
+  "requires": "insuredPerson",
+  "examples": [
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": false,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": false,
+        "hospitalised": true,
+        "daysSinceAdmission": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": true,
+        "section307Applies": false,
+        "hospitalised": false,
+        "daysSinceAdmission": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 32,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": false,
+        "daysSinceAdmission": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "inNursingInstitution": false,
+        "section307Applies": true,
+        "hospitalised": true,
+        "daysSinceAdmission": 31,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "source": "R3081404L1250:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(ב) לנשים שגילן מעל 50 - אחת לשנתיים ובהתקיים אחד מאלה:\n:::: (1) שבר קיים;\n:::: (2) שבר אוסטיאופורוטי בקרוב משפחה בקרבת דם מדרגה ראשונה;\n:::: (3) BMI‏ (Body Mass Index) נמוך מ-19;\n:::: (4) לנשים המקבלות טיפול בתרופות ALENDRONATE SODIUM או RALOXIFENE או RISEDRONATE SODIUM על פי ההוראות שנקבעו [[בצו ביטוח בריאות ממלכתי (תרופות בסל שירותי הבריאות), התשנ\"ה-1995]];",
+  "effect": "A DEXA bone density test for this woman falls within the listed service under the two-yearly track for women over 50.",
+  "limits": "Covers only track (ב) for women. A false result does not mean the test is excluded: track (א) (over age 60, once in 5 years), track (ב1) (men) and track (ג) (higher-risk diseases or glucocorticoid treatment) are not modelled. 'Over 50' is read as an age in whole years of at least 51; the text could also be read as including a woman who has passed her 50th birthday by some months. 'Once every two years' is read as no earlier DEXA test under the basket, or at least 2 completed years since the last one; how the interval is counted, and whether tests under other tracks or privately funded tests count, is not stated. Whether the fracture is existing, whether a relative's fracture is osteoporotic and first-degree, whether BMI is below 19, and whether the drug treatment follows the drugs order are external judgments supplied as inputs; the drugs order itself is not modelled. The words 'for medical reasons only' appear in item (4) on bone density and are not modelled for item (5) DEXA. The passage is in the Second Schedule, in the list of services of the General Federation of Labour health fund (Clalit) to its members on the determining date; its application to members of other funds depends on provisions of the law not modelled here. Eligibility conditions such as residency, referral, co-payment and later amendments are not modelled.",
+  "facts": {
+    "isWoman": "Bool",
+    "ageYears": "Nat",
+    "hasExistingFracture": "Bool",
+    "firstDegreeRelativeHadOsteoporoticFracture": "Bool",
+    "bmiBelow19": "Bool",
+    "receivesListedDrugPerDrugsOrder": "Bool",
+    "hadPriorDexa": "Bool",
+    "yearsSinceLastDexa": "Nat"
+  },
+  "when": "isWoman and ageYears > 50 and (hasExistingFracture or firstDegreeRelativeHadOsteoporoticFracture or bmiBelow19 or receivesListedDrugPerDrugsOrder) and (not hadPriorDexa or yearsSinceLastDexa >= 2)",
+  "requires": "ageYears > 50 and (not hadPriorDexa or yearsSinceLastDexa >= 2)",
+  "examples": [
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 55,
+        "hasExistingFracture": true,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": false,
+        "yearsSinceLastDexa": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 51,
+        "hasExistingFracture": false,
+        "firstDegreeRelativeHadOsteoporoticFracture": true,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": true,
+        "yearsSinceLastDexa": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 58,
+        "hasExistingFracture": false,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": true,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": true,
+        "yearsSinceLastDexa": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 53,
+        "hasExistingFracture": false,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": true,
+        "hadPriorDexa": false,
+        "yearsSinceLastDexa": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 50,
+        "hasExistingFracture": true,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": false,
+        "yearsSinceLastDexa": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 55,
+        "hasExistingFracture": false,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": false,
+        "yearsSinceLastDexa": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "ageYears": 55,
+        "hasExistingFracture": true,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": true,
+        "yearsSinceLastDexa": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": false,
+        "ageYears": 55,
+        "hasExistingFracture": true,
+        "firstDegreeRelativeHadOsteoporoticFracture": false,
+        "bmiBelow19": false,
+        "receivesListedDrugPerDrugsOrder": false,
+        "hadPriorDexa": false,
+        "yearsSinceLastDexa": 0
+      },
+      "supports": false
+    }
+  ]
+}

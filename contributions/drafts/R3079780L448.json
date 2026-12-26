@@ -1,0 +1,27 @@
+{
+  "source": "R3079780L448:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "לא יוסמך מפקח לפי הוראות [[סעיף 51(א)]] אלא אם כן מתקיימים בו כל אלה",
+  "effect": "Tests whether section 53 forbids authorising a person as an inspector under section 51(a) because one of its three conditions is not met.",
+  "limits": "A false result is no finding that the person may be authorised: section 51(a) has its own requirements, such as being a Ministry employee, which are not tested. All facts concern one person and one proposed authorisation. authorisationDayYmd is the calendar date of the proposed authorisation, written YYYYMMDD; the rule claims nothing before 6.12.2016, the commencement day noted in the source. authorisationUnderSection51a: the authorisation is as an inspector under section 51(a) of this law, not under another law. convictedOfAnOffence: the person has been convicted of an offence; a suspicion or charge without conviction does not count. ministerFindsUnfitBecauseOfOffence: the Minister's view is that the nature, severity or circumstances of that offence make the person unfit to serve as inspector. lacksSuitableTrainingAsMinisterSet: the Minister has set training in the field of the powers the inspector will have under this law, and the person has not received suitable training as so set. If the Minister had set none by that day, answer false: the text does not say how condition (2) then applies. The training regulations noted in the source are not included in it. failsAdditionalConditionMinisterDirected: the Minister directed an additional qualification condition and the person does not meet it (false if none was directed). Spent or expunged convictions under other law are not tested, nor are the conditions for using an inspector's powers (section 55). Sections 88 and 89 exclude kinds of care and placement, not an inspector's authorisation, so no input is taken for them.",
+  "facts": {
+    "authorisationDayYmd": "Nat",
+    "authorisationUnderSection51a": "Bool",
+    "convictedOfAnOffence": "Bool",
+    "ministerFindsUnfitBecauseOfOffence": "Bool",
+    "lacksSuitableTrainingAsMinisterSet": "Bool",
+    "failsAdditionalConditionMinisterDirected": "Bool"
+  },
+  "when": "authorisationDayYmd >= 20161206 and authorisationUnderSection51a and ((convictedOfAnOffence and ministerFindsUnfitBecauseOfOffence) or lacksSuitableTrainingAsMinisterSet or failsAdditionalConditionMinisterDirected)",
+  "requires": "authorisationUnderSection51a and (convictedOfAnOffence or lacksSuitableTrainingAsMinisterSet or failsAdditionalConditionMinisterDirected)",
+  "examples": [
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": false, "failsAdditionalConditionMinisterDirected": false}, "supports": false},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": true, "ministerFindsUnfitBecauseOfOffence": true, "lacksSuitableTrainingAsMinisterSet": false, "failsAdditionalConditionMinisterDirected": false}, "supports": true},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": true, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": false, "failsAdditionalConditionMinisterDirected": false}, "supports": false},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": true, "lacksSuitableTrainingAsMinisterSet": false, "failsAdditionalConditionMinisterDirected": false}, "supports": false},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": true, "failsAdditionalConditionMinisterDirected": false}, "supports": true},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": false, "failsAdditionalConditionMinisterDirected": true}, "supports": true},
+    {"input": {"authorisationDayYmd": 20180701, "authorisationUnderSection51a": false, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": true, "failsAdditionalConditionMinisterDirected": false}, "supports": false},
+    {"input": {"authorisationDayYmd": 20161205, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": true, "failsAdditionalConditionMinisterDirected": false}, "supports": false},
+    {"input": {"authorisationDayYmd": 20161206, "authorisationUnderSection51a": true, "convictedOfAnOffence": false, "ministerFindsUnfitBecauseOfOffence": false, "lacksSuitableTrainingAsMinisterSet": true, "failsAdditionalConditionMinisterDirected": false}, "supports": true}
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "source": "R3079780L623:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "יציאת הילד מהארץ לתקופה העולה על שבועיים, באישור מנחה האומנה שמונה לילד",
+  "effect": "Tests whether a foster parent has no authority under this law to consent to or approve the foster child leaving Israel for more than two weeks, where the child's foster mentor has approved that exit.",
+  "limits": "All inputs concern one person, one child and one planned exit from Israel on one day. The quoted item only names a matter; the lack of authority comes from section 43(ו), which applies to the matters in the Second Schedule. holdsFosterLicence: this person holds a foster licence under the law, including one deemed held under section 92. lawfullyReceivedThisChild: this same person lawfully received this child into his care for foster care (section 2, אומן). consentToChildLeavingIsrael: the consent or approval asked of this person is to this child leaving Israel. daysFromDepartureToReturn: the planned return date minus the departure date, in calendar days, so a return on the day of departure is 0. The rule claims the exit only when this is more than 14; how the days of departure and return count toward two weeks is not stated, and a difference of exactly 14 is left unclaimed. mentorApprovedThisExit: the foster mentor appointed for this child approved this exit. The item ends with the words about that approval, and it is unclear whether they narrow the listed matter or state what such an exit also needs, so the rule claims only the approved case. Nothing is claimed about an exit without that approval, and this is not a finding that the foster parent may consent to it. Exits of up to two weeks are the subject of item 11 of the First Schedule and are not modelled. appointedChildsGuardian: this person was appointed this child's guardian; section 43(ח) then gives him a guardian's rights and duties, subject to the appointment order or court decision, and the rule claims nothing. An appointment only as guardian for a legal proceeding under section 43(ה)(2) is not counted. otherProvisionGivesPower: another law, or a court direction (for example in confidential foster care under section 34(ג)), gives this person power over this exit; section 43(ו) leaves other law on these matters untouched. orphanOfBothParentsFromHostileAct: the care is that of an orphan of both parents who died from a hostile act as section 88 describes; the rule claims nothing for such care, whenever it began. placedWithOwnParentForParentingSkills: this is a placement that section 89 excludes, of a child with his parent in a family setting to teach or assess parenting skills. consentDayYmd is the calendar date, written YYYYMMDD, on which the consent would be given. wordingStartDayYmd is the first date, written YYYYMMDD, from which section 43(ו) and item 6 applied in the wording staged here; section 43 is tagged as amended in תשפ\"ד-2 and the source does not say when that wording of section 43(ו) began to apply. The rule also claims nothing if that date is put before 6.12.2016, the day the law commenced. A false result is no finding that the foster parent may consent. A true result does not say who may consent or whether the child may leave.",
+  "facts": {
+    "holdsFosterLicence": "Bool",
+    "lawfullyReceivedThisChild": "Bool",
+    "consentToChildLeavingIsrael": "Bool",
+    "daysFromDepartureToReturn": "Nat",
+    "mentorApprovedThisExit": "Bool",
+    "appointedChildsGuardian": "Bool",
+    "otherProvisionGivesPower": "Bool",
+    "orphanOfBothParentsFromHostileAct": "Bool",
+    "placedWithOwnParentForParentingSkills": "Bool",
+    "consentDayYmd": "Nat",
+    "wordingStartDayYmd": "Nat"
+  },
+  "when": "holdsFosterLicence and lawfullyReceivedThisChild and consentToChildLeavingIsrael and daysFromDepartureToReturn > 14 and mentorApprovedThisExit and not appointedChildsGuardian and not otherProvisionGivesPower and not orphanOfBothParentsFromHostileAct and not placedWithOwnParentForParentingSkills and wordingStartDayYmd >= 20161206 and consentDayYmd >= wordingStartDayYmd",
+  "requires": "daysFromDepartureToReturn > 14 and not appointedChildsGuardian and consentDayYmd >= 20161206",
+  "examples": [
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 15,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 14,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 7,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": false,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": false,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": true,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": true,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": true,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": false,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": false,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20250701,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20240301,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20240229,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161206,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToChildLeavingIsrael": true,
+        "daysFromDepartureToReturn": 21,
+        "mentorApprovedThisExit": true,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161205,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    }
+  ]
+}

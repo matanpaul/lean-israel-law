@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L2675:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) ניתן רשיון בית ספר לתאגיד - לא ייעשה כל שינוי בתאגיד על ידי הוספה או החלפה של חבר או שותף, או על ידי העברת השליטה בתאגיד או על ידי העברה, הוספה, חלוקה חדשה של זכויות, או על ידי ביטול, העברה או הקצאה חדשה של מניות, בין חברי התאגיד לבין עצמם או ביניהם לבין מי שאינו חבר התאגיד - אלא בהסכמה בכתב ומראש מאת רשות הרישוי.",
+  "effect": "השינוי בתאגיד אסור.",
+  "limits": "נבדקת רק תקנת משנה (א); החלתה על תאגיד אחר ששולט בתאגיד או מחזיק במניותיו, לפי (ב), אינה נבדקת. schoolLicenceHeldByCorporation מציין שרישיון בית הספר ניתן לתאגיד. membersChanged מציין הוספה או החלפה של חבר או שותף; controlTransferred העברת שליטה; rightsOrSharesChanged העברה, הוספה או חלוקה חדשה של זכויות, או ביטול, העברה או הקצאה חדשה של מניות, בין חברי התאגיד לבין עצמם או בינם לבין מי שאינו חבר בו. priorWrittenConsent מציין הסכמה של רשות הרישוי שניתנה גם בכתב וגם מראש. תוקף העסקה עצמה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "schoolLicenceHeldByCorporation": "Bool",
+    "membersChanged": "Bool",
+    "controlTransferred": "Bool",
+    "rightsOrSharesChanged": "Bool",
+    "priorWrittenConsent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(schoolLicenceHeldByCorporation and (membersChanged or controlTransferred or rightsOrSharesChanged) and not priorWrittenConsent) and not otherArrangement",
+  "requires": "schoolLicenceHeldByCorporation and not priorWrittenConsent",
+  "examples": [
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": true,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": false,
+        "membersChanged": true,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": false,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": true,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": false,
+        "controlTransferred": true,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": false,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": true,
+        "priorWrittenConsent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolLicenceHeldByCorporation": true,
+        "membersChanged": true,
+        "controlTransferred": false,
+        "rightsOrSharesChanged": false,
+        "priorWrittenConsent": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
