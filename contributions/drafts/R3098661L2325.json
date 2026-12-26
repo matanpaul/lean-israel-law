@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L2325:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "המאגר יכול שיהיה על-קרקעי או תת-קרקעי או שילוב של שניהם, למעט מאגר כאמור [[* $ לתוספת|בפרט 3.4.2.2(א)]];",
+  "effect": "מאגר מים לכיבוי אש לפי סימן ב' מותר שיהיה תת-קרקעי או משולב, אלא אם הוא מאגר הגג הנדרש בבניין רב-קומות.",
+  "limits": "מודל צר לפסקה (א)(2) בלבד. גובה הבניין נמדד בסנטימטרים לפי ההגדרה של בנין רב קומות (מעל 29 מטרים); מדידת ההפרש בפועל, מפלס הכניסה הקובעת וחדר מדרגות משותף אינם נבדקים. בניין גבוה אינו מוזכר בפרט 3.4.2.2(א) ולא נבחן כאן. החריג מתייחס למאגר שנועד לקיים את חובת 15 מ\"ק על הגג, ולא לכל מאגר בבניין כזה. אין כאן נפח המאגר, עמידה בת\"י 1596, קביעת נפח בנספח התברואה, תקנות תכן הבנייה (תברואה) או דרישות אחרות. אי-קיום התנאים אינו אוסר מאגר תת-קרקעי, אלא משאיר את השאלה לדינים אחרים.",
+  "facts": {
+    "reservoirServesFireWaterSupply": "Bool",
+    "anyPartUnderground": "Bool",
+    "entranceToTopOccupiedFloorHeightCm": "Nat",
+    "reliedOnForRoofReservoirDuty": "Bool"
+  },
+  "when": "reservoirServesFireWaterSupply and anyPartUnderground and not (entranceToTopOccupiedFloorHeightCm > 2900 and reliedOnForRoofReservoirDuty)",
+  "requires": "not (reliedOnForRoofReservoirDuty and entranceToTopOccupiedFloorHeightCm > 2900)",
+  "examples": [
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 1800,
+        "reliedOnForRoofReservoirDuty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 3500,
+        "reliedOnForRoofReservoirDuty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 3500,
+        "reliedOnForRoofReservoirDuty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 2901,
+        "reliedOnForRoofReservoirDuty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 2900,
+        "reliedOnForRoofReservoirDuty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 2899,
+        "reliedOnForRoofReservoirDuty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": false,
+        "entranceToTopOccupiedFloorHeightCm": 1800,
+        "reliedOnForRoofReservoirDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": false,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 1800,
+        "reliedOnForRoofReservoirDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservoirServesFireWaterSupply": true,
+        "anyPartUnderground": true,
+        "entranceToTopOccupiedFloorHeightCm": 0,
+        "reliedOnForRoofReservoirDuty": false
+      },
+      "supports": true
+    }
+  ]
+}
