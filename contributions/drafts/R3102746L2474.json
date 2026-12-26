@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L2474:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "משתתף בהשתלמות בנהיגה שנעדר מעל 20% משעות הלימוד שבה, או שנכשל שלוש פעמים",
+  "effect": "Under regulation 213(b), a driving refresher participant who misses more than 20 percent of the hours or fails the final exam three times is treated as not having passed.",
+  "limits": "Exemptions from attendance are not encoded. Absence in percent. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "refresherParticipant": "Bool",
+    "absentPercent": "Nat",
+    "failedExams": "Nat"
+  },
+  "when": "refresherParticipant and (absentPercent > 20 or failedExams >= 3)",
+  "requires": "refresherParticipant",
+  "examples": [
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 21,
+        "failedExams": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 20,
+        "failedExams": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 19,
+        "failedExams": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 0,
+        "failedExams": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 0,
+        "failedExams": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refresherParticipant": true,
+        "absentPercent": 0,
+        "failedExams": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refresherParticipant": false,
+        "absentPercent": 50,
+        "failedExams": 5
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L2466:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נהג שבדרך נהיגתו יש משום סכנה לעוברי דרך",
+  "effect": "Under regulation 212B(a), the authority disqualifies a dangerous driver for five years after 30 traffic offences or violations or five listed offences within five consecutive years.",
+  "limits": "Parking offences are excluded and shortening for special personal reasons is not encoded. Counts within five years. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "dangerousDrivingPattern": "Bool",
+    "offencesInFiveYears": "Nat",
+    "listedOffences": "Nat"
+  },
+  "when": "dangerousDrivingPattern and (offencesInFiveYears >= 30 or listedOffences >= 5)",
+  "requires": "dangerousDrivingPattern",
+  "examples": [
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 30,
+        "listedOffences": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 29,
+        "listedOffences": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 31,
+        "listedOffences": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 0,
+        "listedOffences": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 0,
+        "listedOffences": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": true,
+        "offencesInFiveYears": 0,
+        "listedOffences": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousDrivingPattern": false,
+        "offencesInFiveYears": 40,
+        "listedOffences": 9
+      },
+      "supports": false
+    }
+  ]
+}

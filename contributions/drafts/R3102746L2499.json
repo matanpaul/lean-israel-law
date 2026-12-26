@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L2499:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוא בעל רישיון להוראת נהיגה או מחזיק בידו תעודת בוחן נהיגה",
+  "effect": "Under regulation 213C(a), a practical course instructor may be certified only if an Israel resident holding a driving instruction licence or examiner certificate, with five years of licence in that class and a completed course.",
+  "limits": "The integrity condition, control test and exemptions are not encoded. Years licensed. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "israelResident": "Bool",
+    "instructionOrExaminerLicence": "Bool",
+    "yearsLicensedInClass": "Nat",
+    "courseCompleted": "Bool",
+    "certified": "Bool"
+  },
+  "when": "certified and (not israelResident or not instructionOrExaminerLicence or yearsLicensedInClass < 5 or not courseCompleted)",
+  "requires": "certified",
+  "examples": [
+    {
+      "input": {
+        "israelResident": false,
+        "instructionOrExaminerLicence": true,
+        "yearsLicensedInClass": 5,
+        "courseCompleted": true,
+        "certified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israelResident": true,
+        "instructionOrExaminerLicence": false,
+        "yearsLicensedInClass": 5,
+        "courseCompleted": true,
+        "certified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israelResident": true,
+        "instructionOrExaminerLicence": true,
+        "yearsLicensedInClass": 4,
+        "courseCompleted": true,
+        "certified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israelResident": true,
+        "instructionOrExaminerLicence": true,
+        "yearsLicensedInClass": 5,
+        "courseCompleted": false,
+        "certified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israelResident": true,
+        "instructionOrExaminerLicence": true,
+        "yearsLicensedInClass": 5,
+        "courseCompleted": true,
+        "certified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israelResident": true,
+        "instructionOrExaminerLicence": true,
+        "yearsLicensedInClass": 6,
+        "courseCompleted": true,
+        "certified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israelResident": false,
+        "instructionOrExaminerLicence": false,
+        "yearsLicensedInClass": 0,
+        "courseCompleted": false,
+        "certified": false
+      },
+      "supports": false
+    }
+  ]
+}
