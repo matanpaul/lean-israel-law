@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L1701:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "עד סכום שלא יעלה על סכום השווה לסכום הבסיסי כפול שניים לגבי כל עובד",
+  "effect": "The payment to a provident fund (קופת גמל) for this employee does not exceed twice the basic amount and does not exceed the employer's debt to that employee.",
+  "limits": "Covers only the per-employee cap in subsection (א) for a single fund. Does not model the aggregate cap across several funds in subsection (ב). The basic amount (הסכום הבסיסי) is defined elsewhere (section 183 and its amendments) and is treated as a given input. The text states the payment is subject to section 189(ב), which is not modeled, so any exception there is ignored. Treats the employer debt as a debt owed to the fund under this chapter. Does not model the priority order in section 187(ב). Assumes the payment is made under this chapter. A failed test leaves other grounds open.",
+  "facts": {
+    "fundClaim": "Bool",
+    "employeeDebt": "Nat",
+    "basicAmount": "Nat",
+    "paidToFund": "Nat"
+  },
+  "when": "fundClaim and paidToFund <= basicAmount * 2 and paidToFund <= employeeDebt",
+  "requires": "paidToFund <= employeeDebt",
+  "examples": [
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 150,
+        "basicAmount": 100,
+        "paidToFund": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 300,
+        "basicAmount": 100,
+        "paidToFund": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 300,
+        "basicAmount": 100,
+        "paidToFund": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 300,
+        "basicAmount": 100,
+        "paidToFund": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 150,
+        "basicAmount": 100,
+        "paidToFund": 160
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundClaim": false,
+        "employeeDebt": 150,
+        "basicAmount": 100,
+        "paidToFund": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 0,
+        "basicAmount": 100,
+        "paidToFund": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundClaim": true,
+        "employeeDebt": 300,
+        "basicAmount": 0,
+        "paidToFund": 0
+      },
+      "supports": true
+    }
+  ]
+}
