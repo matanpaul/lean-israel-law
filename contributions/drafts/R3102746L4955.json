@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L4955:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעל רשיון קו יבטיח חיטוי אחת לשנה של כל אוטובוס",
+  "effect": "Under regulation 406, a line, tour or private licence holder must ensure every bus is disinfected once a year, or at other intervals the authority sets.",
+  "limits": "An authority interval replaces the yearly one and is not encoded. Months since last disinfection. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "holdsLineTourOrPrivateLicence": "Bool",
+    "monthsSinceDisinfection": "Nat",
+    "authoritySetsOtherInterval": "Bool"
+  },
+  "when": "holdsLineTourOrPrivateLicence and monthsSinceDisinfection > 12 and not authoritySetsOtherInterval",
+  "requires": "holdsLineTourOrPrivateLicence",
+  "examples": [
+    {
+      "input": {
+        "holdsLineTourOrPrivateLicence": true,
+        "monthsSinceDisinfection": 13,
+        "authoritySetsOtherInterval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsLineTourOrPrivateLicence": true,
+        "monthsSinceDisinfection": 12,
+        "authoritySetsOtherInterval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLineTourOrPrivateLicence": true,
+        "monthsSinceDisinfection": 11,
+        "authoritySetsOtherInterval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLineTourOrPrivateLicence": true,
+        "monthsSinceDisinfection": 13,
+        "authoritySetsOtherInterval": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLineTourOrPrivateLicence": false,
+        "monthsSinceDisinfection": 20,
+        "authoritySetsOtherInterval": false
+      },
+      "supports": false
+    }
+  ]
+}
