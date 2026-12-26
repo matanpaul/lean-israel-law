@@ -1,0 +1,202 @@
+{
+  "source": "R2965464L186:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "מנהל בית ספר לא יסרב לרשום תלמיד הגר באזור שאליו משתייך בית הספר",
+  "effect": "Tests whether a school principal may not refuse, under regulation 17(b), to register a pupil who lives in the registration zone to which the school belongs.",
+  "limits": "All facts concern one pupil, one school, its principal and one request to register. officialSchool: the school is an official compulsory-education school, as regulation 1 defines a school; regulation 26(b) does not list regulation 17 for recognised unofficial schools. superRegionalSchool: the school is super-regional under regulation 35A(a) (experimental, special education, integrated state or new-immigrant absorption institution) or declared so under 35A(b). Nothing is claimed for it, even if an integrated school was attached to a zone under 7E(d). schoolHasPupilsGrade: the school has the grade the pupil is to attend. schoolZonedForThatGrade: for that grade it belongs to a registration zone set under regulation 7; junior-high quarters (7A) are not counted as zones. pupilLivesInThatZone: the pupil lives in that zone when registration is sought. askedPrincipalOfThatSchool: the request is to this school's principal, including a representative or, where there is no principal, the registration appointee (regulation 1). registrantMetReg11: whoever came to register the pupil gave the identification and authority that regulation 11 requires of that person. pupilPlacedElsewhere: the local education authority has determined another institution for this pupil, for example under regulation 29; whether the duty survives that is open. requestDay is the day registration is sought and firstRegistrationDay the first registration day the authority set for the school year concerned, day numbers on one running count (a larger number is later); nothing is claimed for an earlier request. A late request is covered (compare 6(f)). A full school is not an input: final placement and surplus pupils are dealt with under 17(c) and regulation 23. Not registering a pupil from outside the zone, the other half of 17(b), is not tested. A false result does not itself permit refusal. Current force and commencement were not checked.",
+  "facts": {
+    "officialSchool": "Bool",
+    "superRegionalSchool": "Bool",
+    "schoolHasPupilsGrade": "Bool",
+    "schoolZonedForThatGrade": "Bool",
+    "pupilLivesInThatZone": "Bool",
+    "askedPrincipalOfThatSchool": "Bool",
+    "registrantMetReg11": "Bool",
+    "pupilPlacedElsewhere": "Bool",
+    "requestDay": "Nat",
+    "firstRegistrationDay": "Nat"
+  },
+  "when": "officialSchool and not superRegionalSchool and schoolHasPupilsGrade and schoolZonedForThatGrade and pupilLivesInThatZone and askedPrincipalOfThatSchool and registrantMetReg11 and not pupilPlacedElsewhere and requestDay >= firstRegistrationDay",
+  "requires": "pupilLivesInThatZone and not superRegionalSchool",
+  "examples": [
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 100,
+        "firstRegistrationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 300,
+        "firstRegistrationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 99,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": false,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": true,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": false,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": false,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": false,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": false,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": false,
+        "pupilPlacedElsewhere": false,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "superRegionalSchool": false,
+        "schoolHasPupilsGrade": true,
+        "schoolZonedForThatGrade": true,
+        "pupilLivesInThatZone": true,
+        "askedPrincipalOfThatSchool": true,
+        "registrantMetReg11": true,
+        "pupilPlacedElsewhere": true,
+        "requestDay": 105,
+        "firstRegistrationDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

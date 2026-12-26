@@ -1,0 +1,79 @@
+{
+  "source": "R2978932L66:fa38c428f1224985204a0899777605ef156c9bc0dc09437e6b82dfc6d18e0e4b",
+  "quote": "צו לפי סעיף זה יהיה בתוקף לתקופה שלא תעלה על שבעה ימים, אלא אם כן הוארך לפי סעיף זה מעת לעת",
+  "effect": "Without an extension, a section 8 order stops being in force once seven days have passed since its issuance.",
+  "limits": "Covers only the duration cap in section 8. Does not model the Defense Minister's finding that the measure is essential for state security, the scope of the free-passage order, or the publication exemption that follows in the same sentence. Assumes that 'in force' means the toll exemption is effective and that the day count starts at issuance, which the text does not state. The form and timing of extensions ('מעת לעת') are not specified, so the rule treats any extension as taking the order outside this rule. Does not cover orders under section 9(c) or other sections. A new order issued after expiry is outside this rule. The consent requirement is treated as a necessary condition for a valid section 8 order. A failed test leaves other readings open.",
+  "facts": {
+    "defenseMinisterOrder": "Bool",
+    "transportFinanceConsent": "Bool",
+    "extended": "Bool",
+    "daysSinceIssued": "Nat"
+  },
+  "when": "defenseMinisterOrder and transportFinanceConsent and not extended and daysSinceIssued >= 7",
+  "requires": "transportFinanceConsent",
+  "examples": [
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": true,
+        "extended": false,
+        "daysSinceIssued": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": true,
+        "extended": false,
+        "daysSinceIssued": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": true,
+        "extended": false,
+        "daysSinceIssued": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": true,
+        "extended": true,
+        "daysSinceIssued": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": false,
+        "extended": false,
+        "daysSinceIssued": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": false,
+        "transportFinanceConsent": true,
+        "extended": false,
+        "daysSinceIssued": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterOrder": true,
+        "transportFinanceConsent": true,
+        "extended": false,
+        "daysSinceIssued": 0
+      },
+      "supports": false
+    }
+  ]
+}

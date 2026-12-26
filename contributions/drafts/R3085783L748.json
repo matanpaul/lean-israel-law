@@ -1,0 +1,202 @@
+{
+  "source": "R3085783L748:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(א) משווק רכב המוכר רכב שמחירו עולה על 50,000 שקלים חדשים (((מתואם לשנת 2017; בשנת 2026, 59,610 ש\"ח))) או על סכום שקבע השר לפי סעיף קטן (ח), לא יקבל מהקונה תשלום העולה על 20 אחוזים ממחיר הרכב, אלא אם כן מסר את הרכב לקונה או רשם אותו על שם הקונה, ואם לא עשה כן – יידע את הקונה, טרם ההתקשרות בעסקה, על זכותו לקבל ערבות בנקאית או ערבות מנותן ערבות אחר לפי הוראות סעיף זה; לעניין סעיף זה, יראו כתשלום בעד הרכב גם את אלה:\n:: (1) תשלום על חשבון מחיר הרכב שמשלם צד שלישי מטעמו של הקונה;\n:: (2) מכירת רכב אחר בבעלות הקונה למשווק הרכב, במסגרת ההתקשרות לרכישת רכב חדש שנערכה בין משווק הרכב לקונה.",
+  "effect": "אסור למשווק הרכב לקבל מהקונה את התשלום.",
+  "limits": "נבדק רק סעיף קטן (א). vehicleMarketer מציין משווק שמוכר רכב. priceShekels הוא מחיר הרכב, ו-thresholdShekels הסכום המעודכן שמעליו חל הסעיף ביום הנבדק. paidShekels הוא סך התשלומים, כולל תשלום של צד שלישי ורכב אחר שנמכר למשווק בעסקה; התקרה היא 20% מהמחיר. delivered ו-registeredToBuyer מציינים מסירה לקונה או רישום על שמו. informedOfGuarantee מציין שהקונה יודע, לפני ההתקשרות, על זכותו לערבות. מסירת הערבות עצמה, הוויתור וההחזר אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleMarketer": "Bool",
+    "priceShekels": "Nat",
+    "thresholdShekels": "Nat",
+    "paidShekels": "Nat",
+    "delivered": "Bool",
+    "registeredToBuyer": "Bool",
+    "informedOfGuarantee": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleMarketer and priceShekels > thresholdShekels and paidShekels + paidShekels + paidShekels + paidShekels + paidShekels > priceShekels and not delivered and not registeredToBuyer and not informedOfGuarantee) and not otherArrangement",
+  "requires": "vehicleMarketer",
+  "examples": [
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": false,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": true,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": true,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20000,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20002,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 19999,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 59610,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 59611,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 59609,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100005,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100004,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "priceShekels": 100000,
+        "thresholdShekels": 59610,
+        "paidShekels": 20001,
+        "delivered": false,
+        "registeredToBuyer": false,
+        "informedOfGuarantee": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

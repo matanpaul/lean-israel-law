@@ -1,0 +1,71 @@
+{
+  "source": "R2935512L129:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "לא ישולמו תשלומים למפרע כאמור [[בסעיף 6]], בשל תקופה שלפני תחילתו",
+  "effect": "No section 6 payment may cover any day before the law's commencement.",
+  "limits": "Covers only payments under section 6 (the wording is 'כאמור בסעיף 6'); it does not bar other payments. Assumes daysBeforeCommencement is computed against 1 October 1972 (כ\"ג בתשרי תשל\"ג). The rule uses paymentPeriodDays only as a consistency bound: the pre-commencement days cannot exceed the whole period. Inputs where daysBeforeCommencement exceeds paymentPeriodDays are treated as unsupported, not as errors in the law. Does not model section 22 (judgments given after 1 October 1971, or ministerial extension to earlier judgments), which the text does not link to this bar. Does not decide what counts as a retroactive payment or how the period is split across the commencement date. Only the pre-commencement part is barred; the rule does not say what happens to the post-commencement part. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentUnderSection6": "Bool",
+    "daysBeforeCommencement": "Nat",
+    "paymentPeriodDays": "Nat"
+  },
+  "when": "paymentUnderSection6 and daysBeforeCommencement > 0 and daysBeforeCommencement <= paymentPeriodDays",
+  "requires": "paymentPeriodDays > 0",
+  "examples": [
+    {
+      "input": {
+        "paymentUnderSection6": true,
+        "daysBeforeCommencement": 30,
+        "paymentPeriodDays": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentUnderSection6": true,
+        "daysBeforeCommencement": 0,
+        "paymentPeriodDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderSection6": false,
+        "daysBeforeCommencement": 30,
+        "paymentPeriodDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderSection6": true,
+        "daysBeforeCommencement": 1,
+        "paymentPeriodDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentUnderSection6": true,
+        "daysBeforeCommencement": 0,
+        "paymentPeriodDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderSection6": false,
+        "daysBeforeCommencement": 0,
+        "paymentPeriodDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderSection6": true,
+        "daysBeforeCommencement": 91,
+        "paymentPeriodDays": 90
+      },
+      "supports": false
+    }
+  ]
+}

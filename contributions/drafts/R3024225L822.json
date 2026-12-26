@@ -1,0 +1,61 @@
+{
+  "source": "R3024225L822:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "ומקום שבית דין דתי מוסמך על־פי דין לשפוט, יראו כל הוראה בחוק זה - פרט [[לסעיף 75]] - שמדובר בה בבית משפט כאילו מדובר בה בבית דין דתי",
+  "effect": "Tests whether a mention of a court in a provision of this Law other than §75 is read as a religious court because a religious court is competent by law to adjudicate the matter.",
+  "limits": "Models only the last clause of §79. All inputs concern the same provision and the same matter. The section says the Law neither adds to nor detracts from religious courts' jurisdiction, so competence must rest on law apart from this substitution; it is taken as decided, including which religious court is competent and any concurrent or consent-based competence. The court input means a general reference to the court; mentions of a particular named court, such as the Magistrate's Court in §27, are not decided. §75 is shown as repealed in this revision but is still named as the exception. Because of the saving in the first clause, nothing is concluded where the reading would affect marriage or divorce law. Reads the wording of this revision; commencement and transition provisions of amendments are not in the source. False does not decide which court is competent.",
+  "facts": {
+    "provisionSpeaksOfCourt": "Bool",
+    "provisionIsSection75": "Bool",
+    "religiousCourtCompetent": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool"
+  },
+  "when": "provisionSpeaksOfCourt and not provisionIsSection75 and religiousCourtCompetent and not affectsMarriageOrDivorceLaw",
+  "requires": "religiousCourtCompetent and not provisionIsSection75",
+  "examples": [
+    {
+      "input": {
+        "provisionSpeaksOfCourt": true,
+        "provisionIsSection75": false,
+        "religiousCourtCompetent": true,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionSpeaksOfCourt": true,
+        "provisionIsSection75": false,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionSpeaksOfCourt": false,
+        "provisionIsSection75": false,
+        "religiousCourtCompetent": true,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionSpeaksOfCourt": true,
+        "provisionIsSection75": true,
+        "religiousCourtCompetent": true,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionSpeaksOfCourt": true,
+        "provisionIsSection75": false,
+        "religiousCourtCompetent": true,
+        "affectsMarriageOrDivorceLaw": true
+      },
+      "supports": false
+    }
+  ]
+}

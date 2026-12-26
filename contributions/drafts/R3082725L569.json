@@ -1,0 +1,277 @@
+{
+  "source": "R3082725L569:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": ": (א) מי שעשה אחד מאלה, דינו - הקנס הקבוע [[בסעיף 61(א)(1) לחוק העונשין]]:\n:: (1) נסע ברכבת בלי ששילם מראש את דמי נסיעתו;\n:: (2) לא שילם את החיוב המוגדל לפי הוראות [[סעיף 17]].\n: (ב) על אף האמור בסעיף קטן (א), בהעדר נימוקים מיוחדים שיירשמו בידי התובע, לא יוגש כתב אישום בשל עבירה לפי סעיף קטן (א), בהתקיים אחד מאלה:\n:: (1) הנוסע שילם את החיוב המוגדל לפי הוראות [[סעיף 17]] או שטרם חלף המועד לתשלומו;\n:: (2) הדרישה לתשלום שנמסרה לחייב בתשלום הוגשה לביצוע בלשכת הוצאה לפועל לפי הוראות [[סעיף 17]].",
+  "effect": "Tests whether §36(ב) bars filing, on a given day, an indictment for a fare offence under §36(א). A true result means the indictment may not be filed.",
+  "limits": "All facts concern one passenger, one journey and one indictment. forSection36aOffence: the indictment is for travelling without paying the fare in advance (§36(א)(1)) or not paying the increased charge under §17 (§36(א)(2)); whether the offence was committed is external. specialReasonsRecorded: the prosecutor recorded special reasons for filing it, at any time; whether a later record cures an earlier filing is open and is not claimed. chargePaid and paidDay: this passenger paid the whole increased charge for this journey under §17, with any interest due, on that day. demandDelivered and demandDay: the written payment demand under §17(ד) for this charge was delivered to this passenger on that day. lastPayDay: the effective last day to pay, supplied from outside; §17(ד) gives 30 days from delivery, so a value under demandDay plus 30 does not support the not-yet-due branch, and it includes any rest-day carry-over or local-railway change (§46ב(2)). sentToExecution and executionDay: that demand was submitted to an execution office under §17 on that day. filingDay is the day the indictment is filed. All days are whole days on one calendar count. A payment, delivery or submission on the filing day itself is not claimed, as the order within the day is unknown. paidDay, demandDay, lastPayDay and executionDay are ignored where the matching fact is false. Two open readings are not claimed: that a payment made after lastPayDay on a delivered demand bars the indictment, and that the time to pay counts as not yet passed while no written demand has been delivered. A false result does not mean an indictment may be filed: the offence must be proved, §50 sets a one-year limit and other bars may apply. Assumes the amendments named in the heading were in force at the time of the offence and the filing; their commencement dates are not in this source.",
+  "facts": {
+    "forSection36aOffence": "Bool",
+    "specialReasonsRecorded": "Bool",
+    "chargePaid": "Bool",
+    "paidDay": "Nat",
+    "demandDelivered": "Bool",
+    "demandDay": "Nat",
+    "lastPayDay": "Nat",
+    "sentToExecution": "Bool",
+    "executionDay": "Nat",
+    "filingDay": "Nat"
+  },
+  "when": "forSection36aOffence and not specialReasonsRecorded and ((chargePaid and paidDay < filingDay and (not demandDelivered or paidDay <= lastPayDay)) or (demandDelivered and demandDay < filingDay and lastPayDay >= demandDay + 30 and filingDay <= lastPayDay) or (demandDelivered and sentToExecution and executionDay < filingDay))",
+  "requires": "forSection36aOffence and not specialReasonsRecorded",
+  "examples": [
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 131
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 129,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": false,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": true,
+        "paidDay": 100,
+        "demandDelivered": false,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": true,
+        "paidDay": 120,
+        "demandDelivered": false,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": true,
+        "paidDay": 130,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": true,
+        "paidDay": 131,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": true,
+        "executionDay": 150,
+        "filingDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": true,
+        "executionDay": 200,
+        "filingDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": false,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": true,
+        "executionDay": 150,
+        "filingDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": true,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": true,
+        "specialReasonsRecorded": true,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": true,
+        "executionDay": 150,
+        "filingDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSection36aOffence": false,
+        "specialReasonsRecorded": false,
+        "chargePaid": false,
+        "paidDay": 0,
+        "demandDelivered": true,
+        "demandDay": 100,
+        "lastPayDay": 130,
+        "sentToExecution": false,
+        "executionDay": 0,
+        "filingDay": 120
+      },
+      "supports": false
+    }
+  ]
+}

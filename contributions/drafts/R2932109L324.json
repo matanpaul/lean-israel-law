@@ -1,0 +1,161 @@
+{
+  "source": "R2932109L324:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "(א) המעון יפעל בכל ימי השבוע, למעט ימי המנוחה של מפעיל המעון כמשמעותם לפי [[סעיף 18א לפקודת סדרי השלטון והמשפט, התש\"ח-1948]], החל בשעה 7.30 בבוקר, עד השעה 15.30 אחר הצהריים, ובערבי ימי המנוחה כאמור - עד השעה 12.00 בצהריים.\n: (ב) המעון יפעל במשך כל ימי השנה למעט ימי חופשה המפורטים בלוח החופשות השנתי למעונות יום של האגף למעמד האישה, מעונות יום ומשפחתונים לגיל הרך, שבמשרד התעשיה המסחר והתעסוקה, אשר מתפרסם בעיתונות ובאתר האינטרנט של המשרד האמור.",
+  "effect": "המעון צריך לפעול בשעה הנבדקת.",
+  "limits": "נבדקות תקנות משנה (א) ו-(ב). restDay מציין יום מנוחה של מפעיל המעון, eveOfRestDay ערב יום כזה, ו-calendarHoliday יום חופשה בלוח החופשות השנתי. minuteOfDay היא השעה בדקות מחצות: פתיחה ב-7:30 היא 450, סגירה ב-15:30 היא 930 ובערב יום מנוחה ב-12:00 היא 720. רגע הסגירה עצמו אינו נכלל לפי קריאה זו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "centreLicensed": "Bool",
+    "restDay": "Bool",
+    "eveOfRestDay": "Bool",
+    "calendarHoliday": "Bool",
+    "minuteOfDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(centreLicensed and not restDay and not calendarHoliday and minuteOfDay >= 450 and ((not eveOfRestDay and minuteOfDay < 930) or (eveOfRestDay and minuteOfDay < 720))) and not otherArrangement",
+  "requires": "centreLicensed",
+  "examples": [
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 450,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centreLicensed": false,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 450,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": true,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 450,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": true,
+        "minuteOfDay": 450,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 449,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 451,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 929,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 930,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 931,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": true,
+        "calendarHoliday": false,
+        "minuteOfDay": 719,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": true,
+        "calendarHoliday": false,
+        "minuteOfDay": 720,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": true,
+        "calendarHoliday": false,
+        "minuteOfDay": 721,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centreLicensed": true,
+        "restDay": false,
+        "eveOfRestDay": false,
+        "calendarHoliday": false,
+        "minuteOfDay": 450,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

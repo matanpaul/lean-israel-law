@@ -1,0 +1,87 @@
+{
+  "source": "R2933962L120:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "בעל רישיון הפעלה יודיע לממונה, בכתב, על כל שינוי בפרט מהפרטים שמסר בבקשה לרישיון הפעלה, בתוך 30 ימים מיום השינוי.",
+  "effect": "בעל הרישיון איחר בהודעה על שינוי הפרטים.",
+  "limits": "holdsOperatingLicence מציין בעל רישיון הפעלה. applicationDetailChanged מציין שהשתנה פרט מהפרטים שמסר בבקשה לרישיון. daysSinceChange הוא מספר הימים מיום השינוי, כשיום השינוי אינו נספר; ההודעה נדרשת בתוך 30 ימים. writtenNoticeGiven מציין שנמסרה לממונה הודעה בכתב; הודעה בעל פה אינה מספיקה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "holdsOperatingLicence": "Bool",
+    "applicationDetailChanged": "Bool",
+    "daysSinceChange": "Nat",
+    "writtenNoticeGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(holdsOperatingLicence and applicationDetailChanged and daysSinceChange > 30 and not writtenNoticeGiven) and not otherArrangement",
+  "requires": "holdsOperatingLicence and applicationDetailChanged",
+  "examples": [
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 31,
+        "writtenNoticeGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": false,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 31,
+        "writtenNoticeGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": false,
+        "daysSinceChange": 31,
+        "writtenNoticeGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 31,
+        "writtenNoticeGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 30,
+        "writtenNoticeGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 32,
+        "writtenNoticeGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsOperatingLicence": true,
+        "applicationDetailChanged": true,
+        "daysSinceChange": 31,
+        "writtenNoticeGiven": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

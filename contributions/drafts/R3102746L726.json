@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L726:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג רכב לא יפנה ימינה או שמאלה תוך כדי נסיעה או כשהוא מתחיל לנסוע ולא יסטה מקו נסיעתו, אלא במהירות סבירה ובמידה שהוא יכול לעשות זאת בבטחה בלי להפריע את התנועה ובלי לסכן אדם או רכוש.",
+  "effect": "הפנייה או הסטייה מקו הנסיעה אסורה.",
+  "limits": "turnsOrDeviates מציין שהנוהג פונה ימינה או שמאלה, תוך כדי נסיעה או בתחילתה, או סוטה מקו נסיעתו. reasonableSpeed מציין מהירות סבירה. canDoSafely מציין שהוא יכול לעשות זאת בבטחה. disturbsTraffic מציין הפרעה לתנועה, ו-endangersPersonOrProperty סיכון לאדם או לרכוש. די בהפרה של אחד התנאים. הסבירות, הבטיחות וההפרעה הן הערכות שנעשות מחוץ למודל. מתן אות ומיקום הרכב לפני הפנייה מוסדרים בתקנות אחרות. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "turnsOrDeviates": "Bool",
+    "reasonableSpeed": "Bool",
+    "canDoSafely": "Bool",
+    "disturbsTraffic": "Bool",
+    "endangersPersonOrProperty": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "turnsOrDeviates and (not reasonableSpeed or not canDoSafely or disturbsTraffic or endangersPersonOrProperty) and not otherArrangement",
+  "requires": "turnsOrDeviates and (not reasonableSpeed or not canDoSafely or disturbsTraffic or endangersPersonOrProperty)",
+  "examples": [
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": false,
+        "canDoSafely": true,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turnsOrDeviates": false,
+        "reasonableSpeed": false,
+        "canDoSafely": true,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": true,
+        "canDoSafely": true,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": true,
+        "canDoSafely": false,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": true,
+        "canDoSafely": true,
+        "disturbsTraffic": true,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": true,
+        "canDoSafely": true,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turnsOrDeviates": true,
+        "reasonableSpeed": false,
+        "canDoSafely": true,
+        "disturbsTraffic": false,
+        "endangersPersonOrProperty": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

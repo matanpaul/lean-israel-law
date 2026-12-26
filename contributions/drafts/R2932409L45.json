@@ -1,0 +1,343 @@
+{
+  "source": "R2932409L45:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "סוטה שיעור הפגיעה במפעל גדול, בסכום של תקופת האיזון, ב-30% לפחות משיעור הפגיעה הממוצע ובמשך תקופת האיזון לא חל שינוי בסעיף הסיכון לפיו סווג המפעל, יופחתו או יוגדלו דמי הביטוח ששולמו תוך תקופת האיזון ובעדה, לפי הענין, ב-20% לגבי התקופה בה חלה הסטיה.",
+  "effect": "Tests whether §6(b) calls for a 20% reduction of the contributions paid in and for a balancing period: a large plant in a covered First Schedule branch had an injury rate at least 30% below the average injury rate, its risk code did not change during the period, and neither exclusion in §6(g) applies.",
+  "limits": "All facts concern one plant, its employer and one balancing period. balancingPeriodStartYear is the calendar year of the 1 April on which that period began; the first began in 1959, and later years are not checked against the cycle. firstScheduleBranch is the branch number (0 to 8) under which the plant is classified; §6(a) covers 0-5 and 7. workerMonthsInPriorFiscalYear adds up, over the twelve months of the full fiscal year immediately before the period, the workers for whom wages were paid in each month (1200 is a monthly average of 100); fewestWorkersInAMonthOfThatYear is the lowest monthly number. plantInjuryRate and averageInjuryRate are the two §6(a) ratios of injury pay to contributions for the period, both in parts per 10,000 (10000 means injury pay equal to contributions), with injury pay under section 36 of the Law left out (§6(c)). The average is taken as already built from the right plants, including the ten-plant and 15-month (8-month) continuity conditions; that continuity condition is read as limiting only the plants in the average. 30% is read as 30% of the average rate, not 30 percentage points. The 20% increase for a higher rate, and the decision and payment time limits of §6(d), are not tested. The text calls the period from 1.4.1979 to 31.3.1981 one year although it spans two; this is unresolved. The source states no commencement date for the current figures and does not show whether they applied to every period. A false result does not say the contributions must be increased or stay as paid on another ground.",
+  "facts": {
+    "wordingInForceForThisPeriod": "Bool",
+    "balancingPeriodStartYear": "Nat",
+    "firstScheduleBranch": "Nat",
+    "workerMonthsInPriorFiscalYear": "Nat",
+    "fewestWorkersInAMonthOfThatYear": "Nat",
+    "riskCodeUnchangedDuringPeriod": "Bool",
+    "plantInjuryRate": "Nat",
+    "averageInjuryRate": "Nat",
+    "employerPaysRateSetUnderReg5": "Bool",
+    "employerPaysAverageRateUnderReg3a": "Bool",
+    "employerMeetsSection162AndMinisterApproved": "Bool"
+  },
+  "when": "wordingInForceForThisPeriod and balancingPeriodStartYear >= 1959 and (firstScheduleBranch <= 5 or firstScheduleBranch == 7) and (workerMonthsInPriorFiscalYear >= 1200 or fewestWorkersInAMonthOfThatYear >= 50) and riskCodeUnchangedDuringPeriod and averageInjuryRate > 0 and plantInjuryRate * 10 <= averageInjuryRate * 7 and not employerPaysRateSetUnderReg5 and not employerPaysAverageRateUnderReg3a and not employerMeetsSection162AndMinisterApproved",
+  "requires": "riskCodeUnchangedDuringPeriod and plantInjuryRate * 10 <= averageInjuryRate * 7",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 7000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 7001,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 14000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 0,
+        "averageInjuryRate": 0,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1200,
+        "fewestWorkersInAMonthOfThatYear": 40,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1199,
+        "fewestWorkersInAMonthOfThatYear": 49,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 700,
+        "fewestWorkersInAMonthOfThatYear": 50,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 0,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 5,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 6,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 7,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 8,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1959,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1958,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": false,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": true,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": true,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": true,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThisPeriod": false,
+        "balancingPeriodStartYear": 1963,
+        "firstScheduleBranch": 2,
+        "workerMonthsInPriorFiscalYear": 1800,
+        "fewestWorkersInAMonthOfThatYear": 140,
+        "riskCodeUnchangedDuringPeriod": true,
+        "plantInjuryRate": 5000,
+        "averageInjuryRate": 10000,
+        "employerPaysRateSetUnderReg5": false,
+        "employerPaysAverageRateUnderReg3a": false,
+        "employerMeetsSection162AndMinisterApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

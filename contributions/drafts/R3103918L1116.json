@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L1116:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "על אף הוראות [[סעיף 118]] רשאים הרופא או הועדה הרפואית לקבוע דרגה שאינה יציבה, אף בשיעור העולה על הקבוע במבחנים, ובלבד שהשיעור לא יעלה על 100% והוא יכול להיות מלפני היום שבו נקבע, ולעתיד לא יהיה ליותר משנה אחת מהיום שבו נקבע.",
+  "effect": "מותר לקבוע את דרגת הנכות הבלתי יציבה הנבדקת.",
+  "limits": "setByDoctorOrCommittee מציין שהקביעה היא של הרופא או הוועדה הרפואית. unstableDegree מציין דרגה שאינה יציבה. degreePercent הוא שיעורה, עד 100, גם אם הוא עולה על הקבוע במבחנים. futureMonths הוא מספר החודשים מיום הקביעה ואילך, עד 12. מותר לקבוע אותה גם לתקופה שלפני יום הקביעה. הבסיס הרפואי אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "setByDoctorOrCommittee": "Bool",
+    "unstableDegree": "Bool",
+    "degreePercent": "Nat",
+    "futureMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(setByDoctorOrCommittee and unstableDegree and degreePercent <= 100 and futureMonths <= 12) and not otherArrangement",
+  "requires": "setByDoctorOrCommittee",
+  "examples": [
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 100,
+        "futureMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": false,
+        "unstableDegree": true,
+        "degreePercent": 100,
+        "futureMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": false,
+        "degreePercent": 100,
+        "futureMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 101,
+        "futureMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 99,
+        "futureMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 100,
+        "futureMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 100,
+        "futureMonths": 11,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByDoctorOrCommittee": true,
+        "unstableDegree": true,
+        "degreePercent": 100,
+        "futureMonths": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

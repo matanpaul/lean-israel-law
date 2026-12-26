@@ -1,0 +1,127 @@
+{
+  "source": "R3085783L1305:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "לא ימונה לחבר ועדת המשמעת מי שמתקיים בו אחד מאלה:\n: (1) הוא הורשע בפסק דין סופי, בעבירה פלילית או בעבירת משמעת, שמפאת מהותה, חומרתה או נסיבותיה אין הוא ראוי לשמש חבר בוועדת המשמעת; לעניין זה, ”הורשע” – לרבות מי שבית משפט קבע כי ביצע את העבירה;\n: (2) הוגשו נגדו כתב אישום או קובלנה בשל עבירה כאמור בפסקה (1) וטרם ניתן פסק דין בעניין;\n: (3) הוא עלול להימצא, במישרין או בעקיפין, באופן תדיר, במצב של ניגוד עניינים בין תפקידו כחבר ועדת המשמעת לבין עניין אישי או תפקיד אחר שהוא ממלא.",
+  "effect": "אסור למנות את האדם לחבר ועדת המשמעת.",
+  "limits": "candidate מציין מועמד לוועדת המשמעת. convictedFinally מציין הרשעה בפסק דין סופי בעבירה פלילית או בעבירת משמעת, וגם קביעה של בית משפט שביצע את העבירה. chargesFiled מציין כתב אישום או קובלנה, ו-judgmentGiven שכבר ניתן בהם פסק דין. unfitDueToOffence מציין שמפאת מהות העבירה, חומרתה או נסיבותיה האדם אינו ראוי לתפקיד או לעיסוק; היא נדרשת בשני המסלולים האלה. frequentConflict מציין שהוא עלול להימצא באופן תדיר בניגוד עניינים; זו עילה נפרדת. תנאי הכשירות לפי סעיף 164 אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "candidate": "Bool",
+    "convictedFinally": "Bool",
+    "chargesFiled": "Bool",
+    "judgmentGiven": "Bool",
+    "unfitDueToOffence": "Bool",
+    "frequentConflict": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(candidate and ((unfitDueToOffence and (convictedFinally or (chargesFiled and not judgmentGiven))) or frequentConflict)) and not otherArrangement",
+  "requires": "candidate",
+  "examples": [
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": true,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": false,
+        "convictedFinally": true,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": false,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": true,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": false,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": false,
+        "chargesFiled": true,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": false,
+        "chargesFiled": true,
+        "judgmentGiven": true,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": false,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": true,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": false,
+        "frequentConflict": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convictedFinally": true,
+        "chargesFiled": false,
+        "judgmentGiven": false,
+        "unfitDueToOffence": true,
+        "frequentConflict": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

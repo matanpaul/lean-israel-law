@@ -1,0 +1,77 @@
+{
+  "source": "R2935710L55:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "(א) בעל הזכיון יקבע את סכומי האגרה; סכומי האגרה יכול שייקבעו ביחס למרחק הנסיעה, ויכול שיהיו שונים בשעות מסוימות, בימים מסוימים או בהתאם לסוג הרכב, הכל בכפוף לתנאי חוזה הזכיון ולסכומים המרביים שנקבעו בו.",
+  "effect": "בעל הזיכיון רשאי לקבוע את סכום האגרה הנבדק.",
+  "limits": "נבדק רק סעיף קטן (א). setByConcessionaire מציין שבעל הזיכיון קובע את האגרה. meetsContractTerms מציין שהקביעה, ובכלל זה הבחנה לפי מרחק, שעה, יום או סוג רכב, תואמת את חוזה הזיכיון. tollAgorot הוא הסכום הנבדק, ו-maximumAgorot הסכום המרבי שנקבע בחוזה לאותה נסיעה, באגורות. הנחות, פטורים ופרסום לפי (ב) ו-(ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "setByConcessionaire": "Bool",
+    "meetsContractTerms": "Bool",
+    "tollAgorot": "Nat",
+    "maximumAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(setByConcessionaire and meetsContractTerms and tollAgorot <= maximumAgorot) and not otherArrangement",
+  "requires": "setByConcessionaire",
+  "examples": [
+    {
+      "input": {
+        "setByConcessionaire": true,
+        "meetsContractTerms": true,
+        "tollAgorot": 1000,
+        "maximumAgorot": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByConcessionaire": false,
+        "meetsContractTerms": true,
+        "tollAgorot": 1000,
+        "maximumAgorot": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByConcessionaire": true,
+        "meetsContractTerms": false,
+        "tollAgorot": 1000,
+        "maximumAgorot": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByConcessionaire": true,
+        "meetsContractTerms": true,
+        "tollAgorot": 1001,
+        "maximumAgorot": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByConcessionaire": true,
+        "meetsContractTerms": true,
+        "tollAgorot": 999,
+        "maximumAgorot": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByConcessionaire": true,
+        "meetsContractTerms": true,
+        "tollAgorot": 1000,
+        "maximumAgorot": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "source": "R3081404L407:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "לא ייגבה מבית מרקחת שאינו בהסדר עם קופת החולים תשלום כאמור בפסקה (1) בסכום העולה על הסכום שייגבה מבית מרקחת שבהסדר עמה.",
+  "effect": "A payment for access to a health fund's computerized system, charged to a pharmacy outside the fund's arrangement above what is charged to a pharmacy in its arrangement, is one that section 21ד(ו)(2) forbids.",
+  "limits": "All facts concern one health fund, one pharmacy and one payment for access over one period. wordingInForce means s.21ד as worded in this revision applied to that payment; the source does not date it. paymentForSystemAccess means the payment is for getting access to the fund's computerized system for dispensing electronic prescriptions under s.21ד, as in s.21ד(ו)(1). collectedByFundOrItsContractor means the fund collects it, itself or through whoever it engaged to give the access. payerIsPharmacy uses the definition referred to in s.21ג. payerInArrangementWithFund means the pharmacy gives services to that fund under s.23. fundHasArrangementPharmacy means the fund has at least one such pharmacy; without one there is nothing to compare and the rule claims nothing. chargedAgorot is what this pharmacy is charged and arrangementPharmacyAgorot is the highest amount charged to any arrangement pharmacy for the same access over the same period, including any part collected indirectly, both in agorot; zero means arrangement pharmacies pay nothing. Differences in the scope of access are not tested. Whether the amount is reasonable under (ו)(1), any maximum set under (ו)(3), dental corporations (s.32ו), refunds, penalties and remedies are not tested. A false result does not show that the payment is lawful.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "paymentForSystemAccess": "Bool",
+    "collectedByFundOrItsContractor": "Bool",
+    "payerIsPharmacy": "Bool",
+    "payerInArrangementWithFund": "Bool",
+    "fundHasArrangementPharmacy": "Bool",
+    "chargedAgorot": "Nat",
+    "arrangementPharmacyAgorot": "Nat"
+  },
+  "when": "wordingInForce and paymentForSystemAccess and collectedByFundOrItsContractor and payerIsPharmacy and not payerInArrangementWithFund and fundHasArrangementPharmacy and chargedAgorot > arrangementPharmacyAgorot",
+  "requires": "payerIsPharmacy and not payerInArrangementWithFund and chargedAgorot > arrangementPharmacyAgorot",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 10000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 10001,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 8000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 1,
+        "arrangementPharmacyAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": true,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": false,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": false,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": false,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": false,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "paymentForSystemAccess": true,
+        "collectedByFundOrItsContractor": true,
+        "payerIsPharmacy": true,
+        "payerInArrangementWithFund": false,
+        "fundHasArrangementPharmacy": true,
+        "chargedAgorot": 15000,
+        "arrangementPharmacyAgorot": 10000
+      },
+      "supports": false
+    }
+  ]
+}

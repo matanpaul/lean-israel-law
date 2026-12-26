@@ -1,0 +1,97 @@
+{
+  "source": "R2931004L186:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "\"תקופה ראשונה\" - התקופה שמיום תחילתה של שנת הכספים 2024 ועד לתום שנת הכספים שבה נקבעה בחוק התקציב השנתי התוספת התקציבית המרבית הקבועה [[בסעיף 28(1)(א)(1)]];",
+  "effect": "The tested fiscal year falls in the chapter 9 \"first period\": it is 2024 or later and no earlier fiscal year's annual budget law set the maximum budget supplement.",
+  "limits": "Models only the \"first period\" definition, not the other definitions in §27. Fiscal years are identified by calendar year, an assumption the passage does not state. maxSupplementFiscalYear is read as the fiscal year of the annual budget law that set the maximum supplement of §28(1)(א)(1), not the date the Knesset passed that law; it is ignored when no budget law has set the maximum. latestEnactedBudgetFiscalYear is the latest fiscal year with an enacted annual budget law and is used only while the maximum has not been set, so the rule claims nothing more than one year past it. Multi-year budget laws and years that passed without a budget law are not analysed. Whether and when the maximum was set, including after any §30 adjustment, is an external input. §32, which preserves the Budget Foundations Law, is not treated as changing this classification.",
+  "facts": {
+    "fiscalYear": "Nat",
+    "maxSupplementSet": "Bool",
+    "maxSupplementFiscalYear": "Nat",
+    "latestEnactedBudgetFiscalYear": "Nat"
+  },
+  "when": "fiscalYear >= 2024 and (maxSupplementSet and fiscalYear <= maxSupplementFiscalYear or not maxSupplementSet and fiscalYear <= latestEnactedBudgetFiscalYear + 1)",
+  "requires": "fiscalYear >= 2024",
+  "examples": [
+    {
+      "input": {
+        "fiscalYear": 2024,
+        "maxSupplementSet": false,
+        "maxSupplementFiscalYear": 0,
+        "latestEnactedBudgetFiscalYear": 2024
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYear": 2023,
+        "maxSupplementSet": false,
+        "maxSupplementFiscalYear": 0,
+        "latestEnactedBudgetFiscalYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYear": 2030,
+        "maxSupplementSet": false,
+        "maxSupplementFiscalYear": 0,
+        "latestEnactedBudgetFiscalYear": 2029
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYear": 2030,
+        "maxSupplementSet": false,
+        "maxSupplementFiscalYear": 0,
+        "latestEnactedBudgetFiscalYear": 2028
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYear": 2028,
+        "maxSupplementSet": true,
+        "maxSupplementFiscalYear": 2028,
+        "latestEnactedBudgetFiscalYear": 2024
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYear": 2029,
+        "maxSupplementSet": true,
+        "maxSupplementFiscalYear": 2028,
+        "latestEnactedBudgetFiscalYear": 2029
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYear": 2024,
+        "maxSupplementSet": true,
+        "maxSupplementFiscalYear": 2028,
+        "latestEnactedBudgetFiscalYear": 2024
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYear": 2023,
+        "maxSupplementSet": true,
+        "maxSupplementFiscalYear": 2028,
+        "latestEnactedBudgetFiscalYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYear": 2029,
+        "maxSupplementSet": false,
+        "maxSupplementFiscalYear": 2028,
+        "latestEnactedBudgetFiscalYear": 2028
+      },
+      "supports": true
+    }
+  ]
+}

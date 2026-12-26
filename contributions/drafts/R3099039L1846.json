@@ -1,0 +1,215 @@
+{
+  "source": "R3099039L1846:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "1. המקום, מספר הדרך או שם הרחוב ושם העיר (אם בשטח עירוני).\n: 2. מספר הק\"מ או מספר הבית.\n: 3. שם צומת עם דרך או עם רחוב.\n: 4. מאפיינים מיוחדים (כגון: עבודות בדרך, שמן בכביש, תאונות קודמות במקום).\n: 5. מזג האוויר.\n: 6. מצב הראות.\n: 7. מצב הכביש.\n: 8. נסיבות התנועה בדרך בעת אירוע התאונה (כגון: תנועה צפופה, קלה, פקק).\n: 9. ליקויים בדרך.",
+  "effect": "חסר פרט במידע שמסרה המשטרה על התאונה.",
+  "limits": "reportableAccident מציין תאונת דרכים שסעיף 83(א) חל עליה, שבה נהרג אדם או נחבל חבלה של ממש. העובדות מציינות שנמסרו, לפי סדר הפרט: placeGiven המקום והדרך, kmOrHouseGiven הק\"מ או הבית, junctionGiven הצומת, featuresGiven מאפיינים מיוחדים, weatherGiven מזג האוויר, visibilityGiven הראות, roadStateGiven מצב הכביש, trafficGiven נסיבות התנועה, ו-defectsGiven ליקויים בדרך. פרט שאינו מצוי בידי המשטרה אותה עת נחשב כאן כאילו נמסר, לפי סעיף 83(א)(1). מועד המסירה והשלמת מידע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reportableAccident": "Bool",
+    "placeGiven": "Bool",
+    "kmOrHouseGiven": "Bool",
+    "junctionGiven": "Bool",
+    "featuresGiven": "Bool",
+    "weatherGiven": "Bool",
+    "visibilityGiven": "Bool",
+    "roadStateGiven": "Bool",
+    "trafficGiven": "Bool",
+    "defectsGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reportableAccident and not (placeGiven and kmOrHouseGiven and junctionGiven and featuresGiven and weatherGiven and visibilityGiven and roadStateGiven and trafficGiven and defectsGiven)) and not otherArrangement",
+  "requires": "reportableAccident",
+  "examples": [
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": false,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": false,
+        "placeGiven": false,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": false,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": false,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": false,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": false,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": false,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": false,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": false,
+        "defectsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": true,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "placeGiven": false,
+        "kmOrHouseGiven": true,
+        "junctionGiven": true,
+        "featuresGiven": true,
+        "weatherGiven": true,
+        "visibilityGiven": true,
+        "roadStateGiven": true,
+        "trafficGiven": true,
+        "defectsGiven": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

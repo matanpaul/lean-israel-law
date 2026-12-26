@@ -1,0 +1,106 @@
+{
+  "source": "R2968540L107:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "מבטח שנתבקש להוציא פוליסה לפי דרישות [[סעיף 3]], כולן או מקצתן, לא יתנה הוצאתה בעשיית ביטוח נוסף בינו לבין המבקש.",
+  "effect": "Tests whether an insurer breaches section 8(א) by making the issue of a requested section 3 policy depend on additional insurance between that insurer and the applicant. Section 8(ב) sets a fine of 5,000 lira for the breach.",
+  "limits": "All facts concern one insurer, one applicant and one request for a policy. askedPartyIsInsurer: the party asked is a מבטח under section 1, that is a company, cooperative society or underwriter authorized under section 7 to engage in motor vehicle insurance business when asked; a מבטח from the Area or from the Palestinian civil responsibility areas is a different defined term and is answered false. askedForSection3Policy: the applicant asked this insurer to issue a policy under the requirements of section 3, all of them or some of them. issueConditionedOnMoreInsurance: this insurer made the issue of that requested policy depend on taking out additional insurance; merely offering more cover is not conditioning. moreInsuranceBetweenSameTwo: that additional insurance would be between this insurer and this applicant; a demand to insure with someone else or for someone else is not claimed. What counts as additional insurance or as conditioning, including by an agent, is judged outside the rule. requestYmd is the day of the request, YYYYMMDD; a day before 1 July 1970, when this version commenced (section 52), claims nothing. excludedCompetitiveUse: the requested policy is for a use of a licensed competitive vehicle that section 51א takes outside the Ordinance. Section 6 lifts only section 2, so it is not an input. A true result is a breach for which section 8(ב) states the fine; mental element, proof, conviction, the fine actually imposed and later conversion or updating of the amount are not modelled. A false result does not show that the conduct is lawful under another law.",
+  "facts": {
+    "askedPartyIsInsurer": "Bool",
+    "askedForSection3Policy": "Bool",
+    "issueConditionedOnMoreInsurance": "Bool",
+    "moreInsuranceBetweenSameTwo": "Bool",
+    "excludedCompetitiveUse": "Bool",
+    "requestYmd": "Nat"
+  },
+  "when": "askedPartyIsInsurer and askedForSection3Policy and issueConditionedOnMoreInsurance and moreInsuranceBetweenSameTwo and not excludedCompetitiveUse and requestYmd >= 19700701",
+  "requires": "askedForSection3Policy and issueConditionedOnMoreInsurance and moreInsuranceBetweenSameTwo",
+  "examples": [
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 20200310
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": false,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 20200310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": false,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 20200310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": false,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 20200310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": false,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 20200310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": true,
+        "requestYmd": 20200310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 19700701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedPartyIsInsurer": true,
+        "askedForSection3Policy": true,
+        "issueConditionedOnMoreInsurance": true,
+        "moreInsuranceBetweenSameTwo": true,
+        "excludedCompetitiveUse": false,
+        "requestYmd": 19700630
+      },
+      "supports": false
+    }
+  ]
+}

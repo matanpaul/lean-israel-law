@@ -1,0 +1,63 @@
+{
+  "source": "R3085783L1702:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "המנהל אינו רשאי להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים [[בפרק זה]], אלא לפי הוראות סעיף קטן (ב).",
+  "effect": "The administrator may not impose a fine below the chapter's stated amount unless a ministerial rule covers the case.",
+  "limits": "Covers only subsection (א) of §208. 'Administrator' (המנהל) is assumed to be defined elsewhere in the law and is not modeled beyond the imposerIsAdministrator fact. 'Stated amounts in this chapter' is read as the amounts fixed in chapter 11, including as indexed under §209. Subsection (ב) requires the minister's act with the consent of the Minister of Justice and committee approval; these are collapsed into the single ministerRuleCovers fact, so a reduction made without them is not modeled. The regulations cited in the note to subsection (ב) (התשע״ז–2017) are not in this passage; the draft does not know what they cover or whether they are still in force. The effect does not address whether a reduced fine is otherwise constrained, nor the procedure for imposing it. A failed test leaves other grounds open.",
+  "facts": {
+    "imposerIsAdministrator": "Bool",
+    "belowStatutoryAmount": "Bool",
+    "ministerRuleCovers": "Bool"
+  },
+  "when": "imposerIsAdministrator and belowStatutoryAmount and not ministerRuleCovers",
+  "requires": "imposerIsAdministrator",
+  "examples": [
+    {
+      "input": {
+        "imposerIsAdministrator": true,
+        "belowStatutoryAmount": true,
+        "ministerRuleCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "imposerIsAdministrator": true,
+        "belowStatutoryAmount": true,
+        "ministerRuleCovers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposerIsAdministrator": true,
+        "belowStatutoryAmount": false,
+        "ministerRuleCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposerIsAdministrator": true,
+        "belowStatutoryAmount": false,
+        "ministerRuleCovers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposerIsAdministrator": false,
+        "belowStatutoryAmount": true,
+        "ministerRuleCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposerIsAdministrator": false,
+        "belowStatutoryAmount": false,
+        "ministerRuleCovers": false
+      },
+      "supports": false
+    }
+  ]
+}

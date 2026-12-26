@@ -1,0 +1,87 @@
+{
+  "source": "R3079192L304:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "כל אדם זכאי לעיין בפרטי הרישום על עצמו שבמרשם התעבורה המינהלי, ואם גילה הוא כי נפלה טעות בפרט רישום כאמור, רשאי הוא לפנות למשטרת ישראל בבקשה לתיקון הטעות; קיבלה משטרת ישראל פנייה כאמור, תעבירה לגורם שמסר את פרט הרישום, ויחולו הוראות [[סעיף 30(ה)]].",
+  "effect": "Tests whether section 33 requires Israel Police to pass a person's request to correct an error in an administrative traffic registry detail about himself on to the body that supplied that detail.",
+  "limits": "All facts concern one person, one registry detail and one request. detailInRegistry: the detail is held in the administrative traffic registry (section 30); one that has been deleted under section 34 is not. detailAboutApplicant: the detail is about the person who makes the request. A request made for someone else, including by a representative, is not decided. requestSeeksErrorCorrection: the request asks to correct an error that the person says he discovered in that detail; a request only to inspect, or to contest the fine or the violation itself, does not count. Whether there really is an error is not tested: section 30(e), which section 33 then applies, has the supplying body correct an error that is found. receivedByIsraelPolice: Israel Police received that request; one sent only to another body is not tested. receiptDay is the calendar day Police received it, written YYYYMMDD; 20260208 is the commencement day noted under section 47(a). Who the supplying body is, how and how fast the request is passed on, and the correction itself are not tested. The separate right to inspect one's details is not the conclusion here.",
+  "facts": {
+    "detailInRegistry": "Bool",
+    "detailAboutApplicant": "Bool",
+    "requestSeeksErrorCorrection": "Bool",
+    "receivedByIsraelPolice": "Bool",
+    "receiptDay": "Nat"
+  },
+  "when": "detailInRegistry and detailAboutApplicant and requestSeeksErrorCorrection and receivedByIsraelPolice and receiptDay >= 20260208",
+  "requires": "detailAboutApplicant and receivedByIsraelPolice and receiptDay >= 20260208",
+  "examples": [
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260501
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260208
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260207
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailInRegistry": false,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": false,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": false,
+        "receivedByIsraelPolice": true,
+        "receiptDay": 20260501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailInRegistry": true,
+        "detailAboutApplicant": true,
+        "requestSeeksErrorCorrection": true,
+        "receivedByIsraelPolice": false,
+        "receiptDay": 20260501
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3073765L202:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "שולם לאדם סכום כסף, המהווה הכנסה לענין [[החוק]], בעד תקופה שקדמה למועד התשלום, יראו סכום זה כהכנסתו של מקבל התשלום בתקופה שבעדה שולם.",
+  "effect": "A paid sum that counts as income is attributed to the period it was paid for, not to the period of payment.",
+  "limits": "Deeming rule only: it says which period the income is attributed to, not whether the sum is income under the Law (that is determined elsewhere, e.g. §2 and §17 exclusions, which are not modelled). Assumes [[החוק]] is the Income Support Law (חוק הבטחת הכנסה). Assumes 'paid for an earlier period' means the whole period lies before the payment date; mixed periods straddling the payment date are not modelled and remain unresolved. Does not compute amounts, entitlement, or the Institute's assessment. Unlike §14, this section has no 'unless proven otherwise' clause, which the draft does not add. A failed test leaves other grounds open.",
+  "facts": {
+    "incomeUnderLaw": "Bool",
+    "paidForEarlierPeriod": "Bool",
+    "paidAmount": "Nat"
+  },
+  "when": "incomeUnderLaw and paidForEarlierPeriod and paidAmount > 0",
+  "requires": "paidAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "incomeUnderLaw": true,
+        "paidForEarlierPeriod": true,
+        "paidAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeUnderLaw": true,
+        "paidForEarlierPeriod": false,
+        "paidAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeUnderLaw": false,
+        "paidForEarlierPeriod": true,
+        "paidAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeUnderLaw": true,
+        "paidForEarlierPeriod": true,
+        "paidAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeUnderLaw": true,
+        "paidForEarlierPeriod": true,
+        "paidAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeUnderLaw": false,
+        "paidForEarlierPeriod": false,
+        "paidAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeUnderLaw": true,
+        "paidForEarlierPeriod": false,
+        "paidAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}

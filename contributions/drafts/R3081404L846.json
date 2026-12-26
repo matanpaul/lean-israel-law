@@ -1,0 +1,203 @@
+{
+  "source": "R3081404L846:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "מי שמינה או שבחר חבר למועצת הבריאות רשאי להעבירו מכהונתו לפני תום תקופת כהונתה של מועצת הבריאות באחת מאלה:\n: (1) נבצר ממנו, דרך קבע, למלא את תפקידו;\n: (2) הוגש נגדו כתב אישום בשל עבירה שלדעת היועץ המשפטי לממשלה יש עמה קלון.",
+  "effect": "Tests whether whoever appointed or elected a Health Council member may remove that member before the Council's term ends. The grounds are permanent inability to do the job, or an indictment for an offence that the Attorney General considers to involve moral turpitude.",
+  "limits": "All facts concern one member, one remover and one Council term. removalDay, indictmentDay and lastDayOfCouncilTerm are whole days counted from 1 January 1995, the day the law took effect, which is day 0. lastDayOfCouncilTerm is the last day of that Council's term (section 48(ג) sets four years) and is worked out by the caller. removerAppointedOrElectedMember: this remover is the one who appointed or elected this member; it is false for a seat held by virtue of office that nobody filled by appointment or election. memberStillServing: the person still holds the seat on removalDay, not having already ceased under section 50 or otherwise. permanentlyUnableToPerform refers to removalDay. indictmentDay matters only when indictmentFiled is true. indictmentDroppedOrAcquitted: by removalDay the indictment was withdrawn or ended in acquittal; the text does not address this, so the rule claims nothing on the indictment ground then. attorneyGeneralSeesTurpitude is the Attorney General's opinion about the offence in this indictment. The power is discretionary: the rule does not say that removal must follow, and hearing rights, reasonableness and other law (see section 61) are not checked.",
+  "facts": {
+    "removerAppointedOrElectedMember": "Bool",
+    "memberStillServing": "Bool",
+    "permanentlyUnableToPerform": "Bool",
+    "indictmentFiled": "Bool",
+    "indictmentDay": "Nat",
+    "indictmentDroppedOrAcquitted": "Bool",
+    "attorneyGeneralSeesTurpitude": "Bool",
+    "removalDay": "Nat",
+    "lastDayOfCouncilTerm": "Nat"
+  },
+  "when": "removerAppointedOrElectedMember and memberStillServing and removalDay <= lastDayOfCouncilTerm and (permanentlyUnableToPerform or (indictmentFiled and indictmentDay <= removalDay and not indictmentDroppedOrAcquitted and attorneyGeneralSeesTurpitude))",
+  "requires": "removerAppointedOrElectedMember and removalDay <= lastDayOfCouncilTerm and (permanentlyUnableToPerform or (indictmentFiled and attorneyGeneralSeesTurpitude))",
+  "examples": [
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": true,
+        "indictmentDay": 50,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": true,
+        "indictmentDay": 50,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": false,
+        "indictmentDay": 50,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": false,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": false,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 1460,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": false,
+        "indictmentDay": 0,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": false,
+        "removalDay": 1461,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": true,
+        "indictmentDay": 100,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": true,
+        "indictmentDay": 101,
+        "indictmentDroppedOrAcquitted": false,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": false,
+        "indictmentFiled": true,
+        "indictmentDay": 50,
+        "indictmentDroppedOrAcquitted": true,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removerAppointedOrElectedMember": true,
+        "memberStillServing": true,
+        "permanentlyUnableToPerform": true,
+        "indictmentFiled": true,
+        "indictmentDay": 50,
+        "indictmentDroppedOrAcquitted": true,
+        "attorneyGeneralSeesTurpitude": true,
+        "removalDay": 100,
+        "lastDayOfCouncilTerm": 1460
+      },
+      "supports": true
+    }
+  ]
+}

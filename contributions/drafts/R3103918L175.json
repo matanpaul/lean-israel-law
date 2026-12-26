@@ -1,0 +1,127 @@
+{
+  "source": "R3103918L175:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "עובד עצמאי שהיה למבוטח שאינו עובד ואינו עובד עצמאי ייחשב כעובד עצמאי עד ליום שבו הודיע הוא למוסד, או שהמוסד הודיע לו בדואר או במסירה אישית אף שלא בדואר, על היותו למבוטח כאמור; ואולם רשאי המוסד, לפי שיקול דעתו ולבקשת העובד העצמאי או הזכאי לגמלה מכוחו, לראותו כעובד עצמאי או כמבוטח שאינו עובד ואינו עובד עצמאי למרות ההודעה האמורה או אף בהעדרה.",
+  "effect": "המבוטח עדיין נחשב כעובד עצמאי ביום הנבדק.",
+  "limits": "wasSelfEmployed מציין שהיה עובד עצמאי. becameNeither מציין שנעשה מבוטח שאינו עובד ואינו עובד עצמאי. noticeGiven מציין שהוא הודיע על כך למוסד, או שהמוסד הודיע לו בדואר או במסירה אישית. testedDay ו-noticeDay הם מספרי ימים מאותה נקודת מוצא; יום ההודעה עצמו אינו מוכרע. institutionDecidedOtherwise מציין שהמוסד החליט, לפי בקשה, לראותו אחרת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "wasSelfEmployed": "Bool",
+    "becameNeither": "Bool",
+    "noticeGiven": "Bool",
+    "testedDay": "Nat",
+    "noticeDay": "Nat",
+    "institutionDecidedOtherwise": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(wasSelfEmployed and becameNeither and not institutionDecidedOtherwise and (not noticeGiven or testedDay < noticeDay)) and not otherArrangement",
+  "requires": "wasSelfEmployed and becameNeither",
+  "examples": [
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 99,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasSelfEmployed": false,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 99,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": false,
+        "noticeGiven": true,
+        "testedDay": 99,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 99,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 100,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 101,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 98,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": false,
+        "testedDay": 100,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasSelfEmployed": true,
+        "becameNeither": true,
+        "noticeGiven": true,
+        "testedDay": 99,
+        "noticeDay": 100,
+        "institutionDecidedOtherwise": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "source": "R3024225L85:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "לא באו ההורים לידי הסכמה ביניהם בענין הנוגע לרכוש הקטין, רשאי כל אחד מהם לפנות לבית המשפט והוא יכריע בדבר. לא באו ההורים לידי הסכמה ביניהם בענין אחר הנתון לאפוטרופסותם, רשאים הם יחד לפנות לבית המשפט, ובית המשפט, אם לא עלה בידו להביאם לידי הסכמה ואם ראה שיש מקום להכריע בדבר, יכריע הוא בעצמו או יטיל את ההכרעה על מי שימצא לנכון.",
+  "effect": "Tests whether section 19 opens a route to court for parents who failed to agree about their minor child. On a matter concerning the minor’s property either parent may apply alone or both may apply; on another matter within their guardianship they must apply together.",
+  "limits": "All facts concern one minor, that minor’s two parents, one matter and one application. withinBothParentsGuardianship: the matter is one over which both parents hold guardianship on the day of the application, so it is not met where a parent has died or where that parent’s guardianship over it was removed or limited, by a court or under an approved agreement (sections 24, 27, 27א, 28 and 29; see also section 27א1). minorAgeAtApplication is in completed years, counted from the birth day (section 11), on the day of the application; a minor is under 18 (section 3). Whether the parents failed to agree, and whether the matter concerns the minor’s property, are judgments taken as input. thisParentApplies and otherParentApplies say which of the two parents is an applicant. assetUnderSection31Condition: the matter concerns an asset that a giver or testator placed, by a condition section 31 upholds, under one parent only or a non-parent; the rule then claims nothing on a property matter, which does not decide that no application is possible. The fact has no effect on other matters. Only the route to court under section 19 is tested: not whether the court will succeed in bringing the parents to agreement, see room to decide, decide itself or pass the decision to another, and not what it should decide. A parent acting alone in a matter that cannot bear delay (section 18(a)) and other routes to court, such as sections 13א, 25 and 68, are not tested, so a false result does not show that a parent cannot apply to court. The court is the Family Court, or a religious court where it has jurisdiction (sections 78 and 79); which court is competent, including under section 76, is not tested. israeliLawGoverns means that the law of the minor’s domicile, which section 77 applies, is Israeli law. wouldImpairMarriageLaw: applying this route here would affect marriage and divorce law, which section 79 leaves untouched. Whether the pinned wording was in force on the day of the application is supplied.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "israeliLawGoverns": "Bool",
+    "minorAgeAtApplication": "Nat",
+    "withinBothParentsGuardianship": "Bool",
+    "parentsFailedToAgree": "Bool",
+    "concernsMinorsProperty": "Bool",
+    "assetUnderSection31Condition": "Bool",
+    "thisParentApplies": "Bool",
+    "otherParentApplies": "Bool",
+    "wouldImpairMarriageLaw": "Bool"
+  },
+  "when": "wordingInForce and israeliLawGoverns and minorAgeAtApplication < 18 and withinBothParentsGuardianship and parentsFailedToAgree and not wouldImpairMarriageLaw and ((concernsMinorsProperty and not assetUnderSection31Condition and (thisParentApplies or otherParentApplies)) or (not concernsMinorsProperty and thisParentApplies and otherParentApplies))",
+  "requires": "parentsFailedToAgree and (thisParentApplies or otherParentApplies) and (concernsMinorsProperty or (thisParentApplies and otherParentApplies))",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": false,
+        "otherParentApplies": true,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": true,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": false,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": false,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": true,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": false,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": false,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": false,
+        "otherParentApplies": true,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": false,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": true,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": false,
+        "assetUnderSection31Condition": true,
+        "thisParentApplies": true,
+        "otherParentApplies": true,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": false,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 17,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 18,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": false,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "israeliLawGoverns": true,
+        "minorAgeAtApplication": 9,
+        "withinBothParentsGuardianship": true,
+        "parentsFailedToAgree": true,
+        "concernsMinorsProperty": true,
+        "assetUnderSection31Condition": false,
+        "thisParentApplies": true,
+        "otherParentApplies": false,
+        "wouldImpairMarriageLaw": true
+      },
+      "supports": false
+    }
+  ]
+}

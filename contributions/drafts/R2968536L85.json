@@ -1,0 +1,77 @@
+{
+  "source": "R2968536L85:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "חייב שלא שילם תשלום תכוף על-פי דרישה במועד, ישלם על הסכום שהושהה תוספת הפרשי הצמדה וריבית צמודה בשיעור של 12% לשנה, שיחושבו החל במועד האמור עד יום התשלום בפועל, זולת אם מצא בית-המשפט נסיבות המצדיקות שיעור ריבית נמוך מזה.",
+  "effect": "על הסכום שהושהה חלה תוספת הפרשי הצמדה וריבית צמודה של 12% לשנה.",
+  "limits": "urgentPaymentDue מציין שהחייב היה חייב בתשלום תכוף על פי דרישה. dueDatePassed מציין שחלף המועד: 60 ימים מקבלת הדרישה בהוצאות ריפוי, או היום שקבע בית המשפט בתשלום חודשי. paidOnTime מציין שהסכום שולם במועד. courtSetLowerRate מציין שבית המשפט מצא נסיבות המצדיקות שיעור ריבית נמוך יותר; אז הכלל אינו קובע מהו השיעור. חישוב ההצמדה, הסכום והתקופה עד התשלום בפועל אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "urgentPaymentDue": "Bool",
+    "dueDatePassed": "Bool",
+    "paidOnTime": "Bool",
+    "courtSetLowerRate": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(urgentPaymentDue and dueDatePassed and not paidOnTime and not courtSetLowerRate) and not otherArrangement",
+  "requires": "urgentPaymentDue and dueDatePassed",
+  "examples": [
+    {
+      "input": {
+        "urgentPaymentDue": true,
+        "dueDatePassed": true,
+        "paidOnTime": false,
+        "courtSetLowerRate": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "urgentPaymentDue": false,
+        "dueDatePassed": true,
+        "paidOnTime": false,
+        "courtSetLowerRate": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urgentPaymentDue": true,
+        "dueDatePassed": false,
+        "paidOnTime": false,
+        "courtSetLowerRate": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urgentPaymentDue": true,
+        "dueDatePassed": true,
+        "paidOnTime": true,
+        "courtSetLowerRate": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urgentPaymentDue": true,
+        "dueDatePassed": true,
+        "paidOnTime": false,
+        "courtSetLowerRate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urgentPaymentDue": true,
+        "dueDatePassed": true,
+        "paidOnTime": false,
+        "courtSetLowerRate": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

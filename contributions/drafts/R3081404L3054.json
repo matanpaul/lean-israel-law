@@ -1,0 +1,139 @@
+{
+  "source": "R3081404L3054:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "תינוקות עד גיל חודשיים הפונים עקב הופעה פתאומית של חום גבוה (מעל 38.5°C).",
+  "effect": "An insured infant under two months old who comes to an emergency room because of a sudden fever above 38.5°C is exempt from payment at the emergency room for that visit.",
+  "limits": "Tests only case 11 of the exemption list; another case (such as admission or a referral letter) may exempt when this one fails. insured is the infant and emergencyRoomVisit is this arrival at a hospital emergency room in Israel (s.3(ד)). ageMonths is the infant's completed calendar months on arrival. עד גיל חודשיים is read as before reaching two months; whether that day itself counts is open. temperatureTenths is the infant's fever in tenths of a degree Celsius, so 385 is exactly 38.5 and does not qualify; how and when it is measured is not decided. The 01:00-06:00 fee-only clause expressly leaves out cases 1-12, so arrival time is not an input. The following line, on referrals justified in retrospect, is read as reaching only people not already exempt. otherLawEntitles follows s.3(א); fundTerms means approved fund terms under s.8(א1) set a different emergency-room payment. The regular soldier and waiting period exclusions cannot arise for an infant this young. The ambulance charge and whether this wording is current are not tested.",
+  "facts": {
+    "insured": "Bool",
+    "emergencyRoomVisit": "Bool",
+    "ageMonths": "Nat",
+    "suddenFever": "Bool",
+    "temperatureTenths": "Nat",
+    "otherLawEntitles": "Bool",
+    "fundTerms": "Bool"
+  },
+  "when": "insured and emergencyRoomVisit and ageMonths < 2 and suddenFever and temperatureTenths > 385 and not otherLawEntitles and not fundTerms",
+  "requires": "ageMonths < 2 and temperatureTenths > 385",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 0,
+        "suddenFever": true,
+        "temperatureTenths": 400,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 2,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 7,
+        "suddenFever": true,
+        "temperatureTenths": 400,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 385,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": false,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": false,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": true,
+        "fundTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "emergencyRoomVisit": true,
+        "ageMonths": 1,
+        "suddenFever": true,
+        "temperatureTenths": 386,
+        "otherLawEntitles": false,
+        "fundTerms": true
+      },
+      "supports": false
+    }
+  ]
+}

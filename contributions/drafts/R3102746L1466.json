@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L1466:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) הולך רגל לא יחצה כביש במקום שבו מותקן מעקה בטיחות להולכי רגל בצד הכביש או גדר בשטח ההפרדה שבדרך או כאשר בשטח ההפרדה גדלה צמחיה, וזאת אף אם אין המעקה, הגדר או הצמחיה מונעים את המעבר.",
+  "effect": "חציית הכביש במקום הזה אסורה להולך הרגל.",
+  "limits": "נבדקת רק תקנת משנה (א). pedestrianCrossesHere מציין שהולך רגל חוצה את הכביש במקום הנבדק. guardrailAtRoadside מציין מעקה בטיחות להולכי רגל בצד הכביש, fenceInMedian גדר בשטח ההפרדה ו-vegetationInMedian צמחייה שגדלה בו. די באחד מהם, גם אם אינו מונע את המעבר בפועל. הנוסח אינו אומר איזה היקף של צמחייה נדרש; הסיווג נשאר חיצוני. הימצאות בכביש לצד מעקה לפי תקנת משנה (ב) אינה נבדקת. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "pedestrianCrossesHere": "Bool",
+    "guardrailAtRoadside": "Bool",
+    "fenceInMedian": "Bool",
+    "vegetationInMedian": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "pedestrianCrossesHere and (guardrailAtRoadside or fenceInMedian or vegetationInMedian) and not otherArrangement",
+  "requires": "pedestrianCrossesHere and (guardrailAtRoadside or fenceInMedian or vegetationInMedian)",
+  "examples": [
+    {
+      "input": {
+        "pedestrianCrossesHere": true,
+        "guardrailAtRoadside": true,
+        "fenceInMedian": false,
+        "vegetationInMedian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pedestrianCrossesHere": false,
+        "guardrailAtRoadside": true,
+        "fenceInMedian": false,
+        "vegetationInMedian": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pedestrianCrossesHere": true,
+        "guardrailAtRoadside": false,
+        "fenceInMedian": false,
+        "vegetationInMedian": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pedestrianCrossesHere": true,
+        "guardrailAtRoadside": false,
+        "fenceInMedian": true,
+        "vegetationInMedian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pedestrianCrossesHere": true,
+        "guardrailAtRoadside": false,
+        "fenceInMedian": false,
+        "vegetationInMedian": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pedestrianCrossesHere": true,
+        "guardrailAtRoadside": true,
+        "fenceInMedian": false,
+        "vegetationInMedian": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

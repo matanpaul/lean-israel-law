@@ -1,0 +1,127 @@
+{
+  "source": "R2931004L160:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": ": למפקח כאמור [[בסעיף 21]] יוסמך מי שמתקיימים בו כל אלה:\n: (1) הוא לא הורשע בעבירה אשר מפאת מהותה, חומרתה או נסיבותיה הוא אינו ראוי, לדעת השר, לשמש מפקח;\n: (2) הוא קיבל הכשרה מתאימה בתחום הסמכויות שיהיו נתונות לו לפי [[פרק זה]], כפי שהורה השר, לתפקיד הפיקוח שיוטל עליו;\n: (3) הוא עומד בתנאי כשירות נוספים, כפי שהורה השר.",
+  "effect": "This person meets the conditions for being authorized as an inspector under section 21 for the intended supervision role.",
+  "limits": "All inputs concern one candidate and one intended authorization. authorizationDay and commencementDay are whole day numbers on one common count from any fixed start. commencementDay is the day the Law took effect, 18 months after its publication (section 42); the source does not give that publication date. isMinistryStaff is the section 21 precondition that the candidate is an employee of the Minister's ministry. hasConviction means the candidate was convicted of any offence. ministerFindsConvictionUnfit means the Minister holds that at least one such offence, by its nature, gravity or circumstances, makes the candidate unfit to be an inspector; it matters only with a conviction. trainedAsDirected means the candidate received suitable training, as the Minister directed, in the field of the chapter 8 powers to be given and for the supervision role to be assigned. meetsAddedConditions means the candidate meets the further qualification conditions the Minister directed; this rule does not decide how to answer where the Minister directed none. Meeting the conditions does not oblige the Minister to authorize and does not itself confer any power. Indictments, spent or expunged convictions and other law on criminal records are not modelled.",
+  "facts": {
+    "authorizationDay": "Nat",
+    "commencementDay": "Nat",
+    "isMinistryStaff": "Bool",
+    "hasConviction": "Bool",
+    "ministerFindsConvictionUnfit": "Bool",
+    "trainedAsDirected": "Bool",
+    "meetsAddedConditions": "Bool"
+  },
+  "when": "authorizationDay >= commencementDay and isMinistryStaff and not (hasConviction and ministerFindsConvictionUnfit) and trainedAsDirected and meetsAddedConditions",
+  "requires": "trainedAsDirected",
+  "examples": [
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationDay": 700,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationDay": 699,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": true,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": true,
+        "ministerFindsConvictionUnfit": true,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": true,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": false,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": false,
+        "meetsAddedConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationDay": 800,
+        "commencementDay": 700,
+        "isMinistryStaff": true,
+        "hasConviction": false,
+        "ministerFindsConvictionUnfit": false,
+        "trainedAsDirected": true,
+        "meetsAddedConditions": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "source": "R3082725L577:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "מעשן בתא שנתייחד ללא־מעשנים, בלי הסכמת הנוסעים האחרים בתא",
+  "effect": "Smoking in a compartment set aside for non-smokers, without the consent of the other passengers in it, is an offence under item 4 of section 37.",
+  "limits": "Covers only item (4) of §37, not smoking elsewhere on the railway, which item (5) addresses by a different test (places where smoking is prohibited). Assumes 'תא' means a railway compartment and that 'שנתייחד ללא־מעשנים' means the compartment was designated for non-smokers under the railway's rules; the designation mechanism is not in this passage. Reads 'הסכמת הנוסעים האחרים' as consent from the other passengers present in the compartment; the othersConsent fact is a single Bool and does not model partial consent. Mens rea and defences are not analysed; the item says 'מעשה' without an explicit intent element. Penalty is one month imprisonment per the chapeau, taken from the pinned oldid 3082725 wording only. Other statutes, including anti-smoking legislation and the Penal Law, are not checked and may also apply. A failed test would leave other grounds open.",
+  "facts": {
+    "inTrainCompartment": "Bool",
+    "reservedNonSmoking": "Bool",
+    "smokes": "Bool",
+    "othersConsent": "Bool"
+  },
+  "when": "inTrainCompartment and reservedNonSmoking and smokes and not othersConsent",
+  "requires": "inTrainCompartment",
+  "examples": [
+    {
+      "input": {
+        "inTrainCompartment": true,
+        "reservedNonSmoking": true,
+        "smokes": true,
+        "othersConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inTrainCompartment": true,
+        "reservedNonSmoking": true,
+        "smokes": false,
+        "othersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTrainCompartment": true,
+        "reservedNonSmoking": true,
+        "smokes": true,
+        "othersConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTrainCompartment": true,
+        "reservedNonSmoking": false,
+        "smokes": true,
+        "othersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTrainCompartment": false,
+        "reservedNonSmoking": true,
+        "smokes": true,
+        "othersConsent": false
+      },
+      "supports": false
+    }
+  ]
+}

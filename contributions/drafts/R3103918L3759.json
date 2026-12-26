@@ -1,0 +1,95 @@
+{
+  "source": "R3103918L3759:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "השר, באישור ועדת העבודה והרווחה, רשאי לקבוע הנחות שיינתנו לעובד עצמאי ולמי שאינו עובד ואינו עובד עצמאי, ששילמו דמי ביטוח לפני המועד שנקבע לתשלומם או באמצעות גביה מרוכזת, והכל בשיעורים ובתנאים שקבע, דרך כלל או לסוגים של מבוטחים.",
+  "effect": "השר רשאי לקבוע את ההנחה בדמי הביטוח.",
+  "limits": "committeeApproved מציין אישור של ועדת העבודה והרווחה. selfEmployed מציין עובד עצמאי, ו-neitherEmployeeNorSelf מי שאינו עובד ואינו עובד עצמאי; די באחד. paidEarly מציין תשלום לפני המועד שנקבע, ו-centralCollection תשלום באמצעות גבייה מרוכזת; די באחד. שיעור ההנחה ותנאיה אינם נבדקים, ואין בכך זכות אוטומטית להנחה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "committeeApproved": "Bool",
+    "selfEmployed": "Bool",
+    "neitherEmployeeNorSelf": "Bool",
+    "paidEarly": "Bool",
+    "centralCollection": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(committeeApproved and (selfEmployed or neitherEmployeeNorSelf) and (paidEarly or centralCollection)) and not otherArrangement",
+  "requires": "committeeApproved",
+  "examples": [
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": true,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": true,
+        "centralCollection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeApproved": false,
+        "selfEmployed": true,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": true,
+        "centralCollection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": false,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": true,
+        "centralCollection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": true,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": false,
+        "centralCollection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": false,
+        "neitherEmployeeNorSelf": true,
+        "paidEarly": true,
+        "centralCollection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": true,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": false,
+        "centralCollection": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeApproved": true,
+        "selfEmployed": true,
+        "neitherEmployeeNorSelf": false,
+        "paidEarly": true,
+        "centralCollection": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

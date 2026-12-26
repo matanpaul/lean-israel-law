@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L2923:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) לא ימונה אדם כמקבל גמלה לפי סעיף קטן (א) אלא אם כן -\n:: (1) נמסרה הודעה על כך 15 ימים מראש לזכאי לגמלה, ואם הגמלה שולמה כבר לאדם אחר שמונה לפני כן כמקבל גמלה - גם לאותו אדם, ולאדם שבדעת המוסד למנותו כמקבל הגמלה;\n:: (2) האדם שבדעת המוסד למנותו הודיע למוסד כי הוא מסכים למינוי.",
+  "effect": "אין למנות את האדם כמקבל הגמלה.",
+  "limits": "נבדק רק סעיף קטן (ב). appointmentProposed מציין שהמוסד מתכוון למנות אדם כמקבל גמלה. noticeDays הוא מספר הימים שחלפו מההודעה האחרונה שנדרשה ועד המינוי; נדרשים 15 מראש. allRequiredNotified מציין שההודעה נמסרה לזכאי, למועמד, ואם כבר היה מקבל גמלה אחר, גם לו. candidateAgreed מציין שהמועמד הודיע למוסד שהוא מסכים. העילה למינוי, ההתייעצות עם פקיד שיקום והתנאים לפי (א) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "appointmentProposed": "Bool",
+    "noticeDays": "Nat",
+    "allRequiredNotified": "Bool",
+    "candidateAgreed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(appointmentProposed and (noticeDays < 15 or not allRequiredNotified or not candidateAgreed)) and not otherArrangement",
+  "requires": "appointmentProposed",
+  "examples": [
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 14,
+        "allRequiredNotified": true,
+        "candidateAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": false,
+        "noticeDays": 14,
+        "allRequiredNotified": true,
+        "candidateAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 15,
+        "allRequiredNotified": true,
+        "candidateAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 16,
+        "allRequiredNotified": true,
+        "candidateAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 15,
+        "allRequiredNotified": false,
+        "candidateAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 15,
+        "allRequiredNotified": true,
+        "candidateAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "noticeDays": 14,
+        "allRequiredNotified": true,
+        "candidateAgreed": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

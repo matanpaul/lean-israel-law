@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L914:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(ב) אדם שהמנהל פסל את רישיונו לפי סעיף זה לא יגיש בקשה לקבלת רישיון חדש, אלא לאחר שחלפה שנה ממועד הפסילה.",
+  "effect": "אסור לאדם להגיש עדיין בקשה לרישיון חדש.",
+  "limits": "נבדק רק סעיף קטן (ב). disqualifiedUnderSection מציין שהמנהל פסל את הרישיון לנהיגת רכבת מקומית לפי סעיף זה; התליה או הגבלה אינן פסילה. testedDay הוא יום הגשת הבקשה, ו-yearEndDay היום האחרון של השנה ממועד הפסילה, באותו מניין; הבקשה מותרת רק לאחר שהשנה חלפה. עצם מתן הרישיון החדש אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "disqualifiedUnderSection": "Bool",
+    "testedDay": "Nat",
+    "yearEndDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(disqualifiedUnderSection and testedDay <= yearEndDay) and not otherArrangement",
+  "requires": "disqualifiedUnderSection",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedUnderSection": true,
+        "testedDay": 365,
+        "yearEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedUnderSection": false,
+        "testedDay": 365,
+        "yearEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnderSection": true,
+        "testedDay": 366,
+        "yearEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnderSection": true,
+        "testedDay": 367,
+        "yearEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnderSection": true,
+        "testedDay": 364,
+        "yearEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedUnderSection": true,
+        "testedDay": 365,
+        "yearEndDay": 365,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L341:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נהג מונית יסיע בנסיעה שיתופית רק נוסע שהזמין את נסיעתו מראש באמצעות שירות מקוון או טלפוני, ובלבד שבעת ההזמנה מתקיימים כל אלה:\n: (1) נמסרו למזמין הנסיעה פרטים אלה:\n:: (א) מחיר הנסיעה השיתופית בהתאם להוראות [[סעיף 14כב]];\n:: (ב) המחיר המשוער לנסיעה מיוחדת;\n:: (ג) הערכת זמן משוערת לנסיעה עד ליעד המבוקש;\n:: (ד) מספר העצירות המרבי לשם איסוף הנוסעים והורדתם עד להורדתם ביעד המבוקש;\n: (2) מזמין הנסיעה הסכים לכל אלה:\n:: (א) מחיר הנסיעה השיתופית, בהתאם להוראות [[סעיף 14כב]];\n:: (ב) מקום האיסוף וההורדה שלו;\n:: (ג) מועד האיסוף המשוער שלו.",
+  "effect": "אסור לנהג המונית להסיע את הנוסע בנסיעה שיתופית.",
+  "limits": "sharedRide מציין נסיעה שיתופית במונית. bookedOnlineOrPhone מציין שהנוסע הזמין מראש בשירות מקוון או טלפוני. allDetailsGiven מציין שבעת ההזמנה נמסרו לו כל הפרטים שבפסקה (1): המחיר, המחיר המשוער לנסיעה מיוחדת, הזמן ומספר העצירות. passengerAgreed מציין שהסכים למחיר, למקומות ולמועד האיסוף לפי פסקה (2). כל התנאים מצטברים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sharedRide": "Bool",
+    "bookedOnlineOrPhone": "Bool",
+    "allDetailsGiven": "Bool",
+    "passengerAgreed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(sharedRide and (not bookedOnlineOrPhone or not allDetailsGiven or not passengerAgreed)) and not otherArrangement",
+  "requires": "sharedRide",
+  "examples": [
+    {
+      "input": {
+        "sharedRide": true,
+        "bookedOnlineOrPhone": false,
+        "allDetailsGiven": true,
+        "passengerAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sharedRide": false,
+        "bookedOnlineOrPhone": false,
+        "allDetailsGiven": true,
+        "passengerAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sharedRide": true,
+        "bookedOnlineOrPhone": true,
+        "allDetailsGiven": true,
+        "passengerAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sharedRide": true,
+        "bookedOnlineOrPhone": true,
+        "allDetailsGiven": false,
+        "passengerAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sharedRide": true,
+        "bookedOnlineOrPhone": true,
+        "allDetailsGiven": true,
+        "passengerAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sharedRide": true,
+        "bookedOnlineOrPhone": false,
+        "allDetailsGiven": true,
+        "passengerAgreed": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

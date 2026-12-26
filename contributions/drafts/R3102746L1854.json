@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L1854:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(1) 240 מיקרוגרם אלכוהול בליטר אוויר נשוף;",
+  "effect": "A breath sample showing more than 240 micrograms of alcohol per liter of exhaled air counts as alcohol concentration in the body above the statutory threshold for this chapter.",
+  "limits": "Definition only: it sets when a concentration counts as 'ריכוז אלכוהול בגוף' for this chapter and does not itself impose liability. Applies only within the chapter (169א says 'בפרק זה'). Assumes the reading comes from a breath device approved under the 'בדיקת נשיפה' definition (deviceApproved). The blood threshold (50 mg per 100 ml) is omitted. Section 169ב(ג) refers to 'המידה הקבועה', which 169א marks as deleted ('נמחקה'), so how the threshold applies to the drunkenness presumption is an unresolved reading and is not modeled here. Sample procedure, measurement accuracy, and whether a reading exactly at 240 counts are not modeled beyond the strict 'exceeding' wording. A failed test leaves other grounds open.",
+  "facts": {
+    "breathSampleTaken": "Bool",
+    "deviceApproved": "Bool",
+    "breathMicrogramsPerLiter": "Nat"
+  },
+  "when": "deviceApproved and breathSampleTaken and breathMicrogramsPerLiter > 240",
+  "requires": "breathSampleTaken",
+  "examples": [
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 241
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 239
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": false,
+        "breathMicrogramsPerLiter": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breathSampleTaken": false,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breathSampleTaken": true,
+        "deviceApproved": true,
+        "breathMicrogramsPerLiter": 0
+      },
+      "supports": false
+    }
+  ]
+}

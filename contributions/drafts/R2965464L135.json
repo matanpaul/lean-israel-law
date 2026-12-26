@@ -1,0 +1,128 @@
+{
+  "source": "R2965464L135:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "רשות חינוך מקומית תשלח למנהל המחוז העתק מדוייק מנוסח המודעה האמורה [[בתקנה 8]], לא יאוחר משלושה שבועות לפני התחלת הרישום.",
+  "effect": "Tests whether a local education authority has missed the regulation 9(ב) duty to send the district director an exact copy of the wording of the regulation 8 announcement no later than three weeks before registration starts.",
+  "limits": "All facts concern one authority and one registration. The four day facts are calendar day numbers on one running count (a larger number is later). registrationStartDay: the first registration day the authority set under 6(א). The start of registration could instead mean 1 Shevat, when the regulation 5 period opens, which would give an earlier deadline; the rule takes the later one. effectiveLastSendDay: the effective last day for sending, after any rest-day rule or lawful extension; the rule claims nothing if it is earlier than 21 days before registrationStartDay. copySentToDistrictDirector: a copy of the announcement wording was sent to the district director. sentCopyIsExact: that copy matches the wording exactly. copySentDay: the day that copy was sent, ignored if none was sent; if several were sent, the three copy facts describe the first exact one. observationDay: the day the question is asked; a miss is claimed only after effectiveLastSendDay. Not tested: the notices under 9(א), publication under regulation 8, changes the district director may demand under 9(ג), receipt of the copy, or any consequence of lateness. Current force and commencement were not checked.",
+  "facts": {
+    "registrationStartDay": "Nat",
+    "effectiveLastSendDay": "Nat",
+    "observationDay": "Nat",
+    "copySentToDistrictDirector": "Bool",
+    "sentCopyIsExact": "Bool",
+    "copySentDay": "Nat"
+  },
+  "when": "effectiveLastSendDay + 21 >= registrationStartDay and observationDay > effectiveLastSendDay and not (copySentToDistrictDirector and sentCopyIsExact and copySentDay <= effectiveLastSendDay)",
+  "requires": "observationDay + 21 > registrationStartDay",
+  "examples": [
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": true,
+        "copySentDay": 979
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": true,
+        "copySentDay": 980
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": true,
+        "copySentDay": 960
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 990,
+        "copySentToDistrictDirector": false,
+        "sentCopyIsExact": true,
+        "copySentDay": 979
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": false,
+        "copySentDay": 979
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 980,
+        "copySentToDistrictDirector": false,
+        "sentCopyIsExact": true,
+        "copySentDay": 979
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 979,
+        "observationDay": 979,
+        "copySentToDistrictDirector": false,
+        "sentCopyIsExact": true,
+        "copySentDay": 979
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 981,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": true,
+        "copySentDay": 981
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 981,
+        "observationDay": 990,
+        "copySentToDistrictDirector": true,
+        "sentCopyIsExact": true,
+        "copySentDay": 982
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationStartDay": 1000,
+        "effectiveLastSendDay": 978,
+        "observationDay": 990,
+        "copySentToDistrictDirector": false,
+        "sentCopyIsExact": true,
+        "copySentDay": 979
+      },
+      "supports": false
+    }
+  ]
+}

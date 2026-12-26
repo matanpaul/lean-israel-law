@@ -1,0 +1,106 @@
+{
+  "source": "R3082725L404:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יפעיל אדם מסילת ברזל ארצית אלא על פי תכנית הפעלה שאישר המנהל.",
+  "effect": "Tests whether §23ב(a) bars this person's operating of a national railway on a given day, because no operating plan approved by the Administrator covers it or the operating departs from that plan.",
+  "limits": "All facts concern one person, one railway and one day. sectionAppliesOnThatDay: §23ב is in force and no transition provision of the amending law lets this operating go on without a plan; the commencement and transition provisions of the 2017 amendment are not in this source. operatesTheRailway: the person operates it; what counts as operating, including trial running of a part still being built, is an outside judgment. isNationalRailway: it is marked in a national outline plan for railways (§1). approvedPlanCoversIt: the Administrator approved an operating plan for this operating of this railway and the approval is in force; the text does not say the plan must have been approved in this person's own name. operatingFollowsThatPlan: the operating accords with that plan; it is ignored when no approved plan covers it, and how serious a departure must be is left to judgment. preservedLawAllowsOperation: an outside finding that another law, preserved by §58, allows this operating despite §23ב(a); the rule then claims nothing. What a plan must contain under §23ב(b), amendments to it, limits the Administrator may put on an operator, filings under §47, approvals under §48 and penalties are not tested. A false result does not mean the operating is lawful.",
+  "facts": {
+    "sectionAppliesOnThatDay": "Bool",
+    "operatesTheRailway": "Bool",
+    "isNationalRailway": "Bool",
+    "approvedPlanCoversIt": "Bool",
+    "operatingFollowsThatPlan": "Bool",
+    "preservedLawAllowsOperation": "Bool"
+  },
+  "when": "sectionAppliesOnThatDay and operatesTheRailway and isNationalRailway and not preservedLawAllowsOperation and (not approvedPlanCoversIt or not operatingFollowsThatPlan)",
+  "requires": "operatesTheRailway and isNationalRailway and not (approvedPlanCoversIt and operatingFollowsThatPlan)",
+  "examples": [
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": true,
+        "operatingFollowsThatPlan": true,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": true,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": true,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": false,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": false,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": true,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnThatDay": false,
+        "operatesTheRailway": true,
+        "isNationalRailway": true,
+        "approvedPlanCoversIt": false,
+        "operatingFollowsThatPlan": false,
+        "preservedLawAllowsOperation": false
+      },
+      "supports": false
+    }
+  ]
+}

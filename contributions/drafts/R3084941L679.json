@@ -1,0 +1,189 @@
+{
+  "source": "R3084941L679:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "המספק כרטיסים לאירועים בפני קהל, יבצע נוסף על התאמות הנגישות לפי [[תקנות 9 עד 34]], לפי העניין, התאמות אלה:\n: (1) לבקשת אדם עם מוגבלות, יספק לו מידע על אודות –\n:: (א) התאמות הנגישות שבוצעו במקום הציבורי שנערך בו האירוע;\n:: (ב) התאמות הנגישות שיסופקו לפי תקנות אלה באירוע שהאדם מבקש לקבל לגביו כרטיס;\n: (2) יציע לאדם עם מוגבלות בניידות כרטיס למקום ישיבה מיוחד, למושב מותאם או לאזור ישיבה נגיש, לפי העניין;\n: (3) יציע לאדם עם מוגבלות המלווה בחיית שירות כרטיס למקום ישיבה מתאים;\n: (4) לא יספק למי שאינו אדם עם מוגבלות בניידות, בתשלום או שלא בתשלום, כרטיסים למקומות ישיבה מיוחדים, או למושבים מותאמים ולא יאפשר לאדם כאמור להשתמש במקום ישיבה מיוחד או במושב מותאם –\n:: (א) בהצגות ומופעים, עד שבוע ימים לפחות לפני מועד ההצגה או המופע;\n:: (ב) בסרט, עד עשרים דקות לפחות לפני מועד ההקרנה;\n:: (ג) באירוע אחר, עד זמן סביר לפני מועד האירוע, לפי הנסיבות.",
+  "effect": "אסור עדיין לספק את הכרטיס למי שאינו אדם עם מוגבלות בניידות.",
+  "limits": "נבדקת רק פסקה (4), חלופות (א) ו-(ב). ticketSupplier מציין מספק כרטיסים לאירועים. reservedSeat מציין מקום ישיבה מיוחד או מושב מותאם. mobilityDisabledBuyer מציין שהמקבל הוא אדם עם מוגבלות בניידות. stageShow מציין הצגה או מופע, ו-daysBefore מספר הימים עד המועד. film מציין סרט, ו-minutesBefore מספר הדקות עד ההקרנה. לפי הקריאה כאן האיסור מסתיים שבוע או עשרים דקות לפני המועד. אירוע אחר אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "ticketSupplier": "Bool",
+    "reservedSeat": "Bool",
+    "mobilityDisabledBuyer": "Bool",
+    "stageShow": "Bool",
+    "daysBefore": "Nat",
+    "film": "Bool",
+    "minutesBefore": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(ticketSupplier and reservedSeat and not mobilityDisabledBuyer and ((stageShow and daysBefore > 7) or (film and minutesBefore > 20))) and not otherArrangement",
+  "requires": "ticketSupplier",
+  "examples": [
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketSupplier": false,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": false,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": false,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": true,
+        "stageShow": true,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 7,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 6,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 9,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": false,
+        "daysBefore": 0,
+        "film": true,
+        "minutesBefore": 19,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": false,
+        "daysBefore": 0,
+        "film": true,
+        "minutesBefore": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": false,
+        "daysBefore": 0,
+        "film": true,
+        "minutesBefore": 21,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": false,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketSupplier": true,
+        "reservedSeat": true,
+        "mobilityDisabledBuyer": false,
+        "stageShow": true,
+        "daysBefore": 8,
+        "film": false,
+        "minutesBefore": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

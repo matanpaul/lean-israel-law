@@ -1,0 +1,215 @@
+{
+  "source": "R2933962L472:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "על אף האמור בחוק זה, ניתן להפעיל את הסמכויות לפי [[פרקים ה']] [[ו-ו']], בשינויים המחויבים, גם לעניין מקום המשמש או נועד לשמש מקום שהייה יומי לפעוטות שהוראות לפי חוק זה לא חלות לגביו, בשל כך שמספר הפעוטות השוהים בו קטן מהמספר הקבוע [[בתוספת הראשונה]] או שמועד ההחלה שנקבע לגביו כאמור [[בסעיף 75]] טרם הגיע, אם נשקפת סכנה של ממש לפעוטות השוהים בו.",
+  "effect": "Section 63 allows the chapter 5 inspection powers and chapter 6 closure-order powers to be used, with the necessary changes, for this place although the law does not otherwise apply to it.",
+  "limits": "All facts are about one place on the day a power is used. toddlersStaying counts persons staying there who are toddlers under section 2. addendumNumber is the First Addendum number of toddlers in force that day: seven in this revision, and section 65(a) lets an order set only a smaller one. applicationDate is the section 75 application date set for this place and counts only when applicationDateSet is true. Dates are valid calendar dates as YYYYMMDD; the law started on 1 September 2019. A place within a section 61 exclusion is not claimed, even if it also has few toddlers or its date has not arrived. The rule does not test a particular power's own conditions, such as inspector identification (section 30), the home-entry limit (section 29(3)), warnings and hearings (section 32) or a court's decision, and does not cover chapter 7 sanctions. A false result says nothing about places to which the law applies in the ordinary way.",
+  "facts": {
+    "usedOrMeantForDailyToddlerStay": "Bool",
+    "excludedBySection61": "Bool",
+    "toddlersStaying": "Nat",
+    "addendumNumber": "Nat",
+    "applicationDateSet": "Bool",
+    "applicationDate": "Nat",
+    "exerciseDate": "Nat",
+    "realDangerToThoseToddlers": "Bool"
+  },
+  "when": "usedOrMeantForDailyToddlerStay and not excludedBySection61 and realDangerToThoseToddlers and toddlersStaying > 0 and exerciseDate >= 20190901 and ((addendumNumber <= 7 and toddlersStaying < addendumNumber) or (applicationDateSet and exerciseDate < applicationDate))",
+  "requires": "realDangerToThoseToddlers and toddlersStaying > 0 and exerciseDate >= 20190901",
+  "examples": [
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 1,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 7,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 0,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 30,
+        "addendumNumber": 7,
+        "applicationDateSet": true,
+        "applicationDate": 20250901,
+        "exerciseDate": 20250831,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 30,
+        "addendumNumber": 7,
+        "applicationDateSet": true,
+        "applicationDate": 20250901,
+        "exerciseDate": 20250901,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 30,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 20250901,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 5,
+        "addendumNumber": 7,
+        "applicationDateSet": true,
+        "applicationDate": 20200101,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": true,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": false,
+        "excludedBySection61": false,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20190901,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 6,
+        "addendumNumber": 7,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20190831,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 5,
+        "addendumNumber": 5,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedOrMeantForDailyToddlerStay": true,
+        "excludedBySection61": false,
+        "toddlersStaying": 7,
+        "addendumNumber": 8,
+        "applicationDateSet": false,
+        "applicationDate": 0,
+        "exerciseDate": 20240101,
+        "realDangerToThoseToddlers": true
+      },
+      "supports": false
+    }
+  ]
+}

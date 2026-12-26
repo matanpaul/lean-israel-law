@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L2817:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) סכום התגמול המיוחד ליום לא יפחת מהתגמול המזערי ולא יעלה על התגמול המרבי.",
+  "effect": "התגמול היומי חורג מהגבולות שנקבעו.",
+  "limits": "נבדק רק סעיף קטן (ב). specialBenefit מציין תגמול מיוחד לפי סימן זה. dailyAgorot הוא הסכום ליום, minimumAgorot התגמול המזערי המעודכן שחל על אותו חטוף או נעדר, ו-maximumAgorot התגמול המרבי, כולם באגורות. סכום השווה לאחד הגבולות אינו חורג. חישוב ההכנסה לפי סעיף קטן (א) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "specialBenefit": "Bool",
+    "dailyAgorot": "Nat",
+    "minimumAgorot": "Nat",
+    "maximumAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(specialBenefit and (dailyAgorot < minimumAgorot or dailyAgorot > maximumAgorot)) and not otherArrangement",
+  "requires": "specialBenefit",
+  "examples": [
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 24999,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialBenefit": false,
+        "dailyAgorot": 24999,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 25000,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 25001,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 24998,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 170000,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 169999,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 170001,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 170002,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialBenefit": true,
+        "dailyAgorot": 24999,
+        "minimumAgorot": 25000,
+        "maximumAgorot": 170000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

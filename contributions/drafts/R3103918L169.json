@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L169:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "החל משנת המס שלאחר המועד שבו שונה הסיווג",
+  "effect": "A reported change of a shitufi kibbutz's classification applies for this law from the tax year after the date the classification changed.",
+  "limits": "Covers only a society that is a shitufi kibbutz at the start of the case, and only where it reported the change to the institute during the tax year. Does not decide how the change date is established or proved, or what happens if the report is late or missing. The text says 'or vice versa', but its subject is a shitufi kibbutz, so the reverse direction (starting as a mitchadesh kibbutz) is left unresolved and this draft does not cover it. Tax years are modeled as comparable whole numbers. Does not address other sections that may refer to the classification, and does not state the legal consequences of the classification itself.",
+  "facts": {
+    "isShitufiKibbutz": "Bool",
+    "reportedSwitch": "Bool",
+    "changeTaxYear": "Nat",
+    "assessedTaxYear": "Nat"
+  },
+  "when": "isShitufiKibbutz and reportedSwitch and assessedTaxYear > changeTaxYear",
+  "requires": "reportedSwitch",
+  "examples": [
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": true,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2021
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": true,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2020
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": true,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2019
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": true,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2022
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": false,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2021
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": false,
+        "reportedSwitch": true,
+        "changeTaxYear": 2020,
+        "assessedTaxYear": 2021
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShitufiKibbutz": true,
+        "reportedSwitch": true,
+        "changeTaxYear": 2024,
+        "assessedTaxYear": 2025
+      },
+      "supports": true
+    }
+  ]
+}
