@@ -1,0 +1,56 @@
+{
+  "source": "R3103918L769:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מענק הלימודים בעד ילד שלפני 31 בדצמבר של אותה שנת לימודים מלאו לו 6 שנים ולא מלאו לו 18 שנים יהיה בשיעור של 11.6% מהסכום הבסיסי.",
+  "effect": "The study grant for this child is at the 11.6% rate.",
+  "limits": "Covers only the rate in §74(ב)(2). Assumes the child's grant eligibility under §74(ב)(1), (ב1) and (ב2) is already met; the eligibility flag is an input, not checked here. Reads 'לפני 31 בדצמבר ... מלאו לו 6 שנים ולא מלאו לו 18 שנים' as: full age on 31 December of the school year is at least 6 and below 18. This is an interpretation of the Hebrew phrasing, which is not fully explicit about 'before' versus 'by'. The rate is a percentage of the basic amount (הסכום הבסיסי), which is not defined in this section, so no shekel amount is derived. The one-grant-per-child-per-year limit in (ב1), the 'school year' definition in (א), and any rules outside this section are omitted. The pinned Wikisource revision may differ from the current consolidated text. A failed test leaves other grounds open.",
+  "facts": {
+    "grantEligible": "Bool",
+    "childAgeOnDec31": "Nat"
+  },
+  "when": "grantEligible and childAgeOnDec31 >= 6 and childAgeOnDec31 < 18",
+  "requires": "childAgeOnDec31 >= 6",
+  "examples": [
+    {
+      "input": {
+        "grantEligible": true,
+        "childAgeOnDec31": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "grantEligible": true,
+        "childAgeOnDec31": 17
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "grantEligible": true,
+        "childAgeOnDec31": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "grantEligible": true,
+        "childAgeOnDec31": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "grantEligible": false,
+        "childAgeOnDec31": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "grantEligible": true,
+        "childAgeOnDec31": 12
+      },
+      "supports": true
+    }
+  ]
+}
