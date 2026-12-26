@@ -1,0 +1,88 @@
+{
+  "source": "R3073765L29:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "הוא ילד יתום משני הוריו",
+  "effect": "A resident child orphaned from both parents is entitled to the benefit despite not meeting the conditions of §2 of the law, if the child is under 18, or is 18 or 19 and mainly studies at a secondary educational institution.",
+  "limits": "Models only the first branch of paragraph (1) of regulation 2(א), the both-parents orphan branch. Omits the one-orphan-with-absent-parent branch, the abandonment branch in paragraph (2), and paragraph (ב) (adopted child in the adoptive parent's custody is excluded). The phrase 'בכפוף להוראות החוק' means the law's other conditions still apply; the effect only excuses the §2 conditions. The study requirement is read as applying only from age 18 up to under 20, following the sentence structure. The text is silent on a child aged 20 or older, so the draft makes no claim for that age and no example covers it. 'Child' is not defined in this section and is taken as the ordinary meaning. Benefit amounts and the 'נעדר' definition in paragraph (ג) are not modeled. A failed test leaves other grounds for entitlement open.",
+  "facts": {
+    "residentIsrael": "Bool",
+    "orphanBothParents": "Bool",
+    "age": "Nat",
+    "studiesSecondary": "Bool"
+  },
+  "when": "residentIsrael and orphanBothParents and (age < 18 or (age < 20 and studiesSecondary))",
+  "requires": "residentIsrael",
+  "examples": [
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": true,
+        "age": 10,
+        "studiesSecondary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": true,
+        "age": 17,
+        "studiesSecondary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": true,
+        "age": 18,
+        "studiesSecondary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": true,
+        "age": 18,
+        "studiesSecondary": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": true,
+        "age": 19,
+        "studiesSecondary": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentIsrael": true,
+        "orphanBothParents": false,
+        "age": 10,
+        "studiesSecondary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentIsrael": false,
+        "orphanBothParents": true,
+        "age": 10,
+        "studiesSecondary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentIsrael": false,
+        "orphanBothParents": true,
+        "age": 18,
+        "studiesSecondary": true
+      },
+      "supports": false
+    }
+  ]
+}
