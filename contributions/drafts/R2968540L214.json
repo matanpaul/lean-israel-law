@@ -1,0 +1,88 @@
+{
+  "source": "R2968540L214:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "לא יגבה בעד אותו טיפול סכום העולה על המגיע לו לפי סעיף זה או על פי הזכות האחרת, הכל לפי הסכום הגדול יותר",
+  "effect": "A hospital entitled under both this section and another right may not charge more than the larger of the two entitlements.",
+  "limits": "Applies only where the hospital is entitled both under §28 and under another right for the same treatment (§28(b)(1)). Reads the 'larger amount' as the cap, so a charge above the larger entitlement is excluded; charges at or below it are not addressed by this rule. Amounts are modeled as whole shekels (Nat). Does not model the §28(a) insurer payment, the 180-day or one-year limits, the 'reasonable expenses' definition in §28(c), or whether the hospital qualifies under the non-profit definition in §28(c). 'Other right' is not defined in this section and is treated as an input. Ignores amendment history (תיקון: תשל\"ב, תשנ\"ה, תשס\"ח). A failed test leaves other grounds open.",
+  "facts": {
+    "hospitalEntitledBoth": "Bool",
+    "chargedAmount": "Nat",
+    "sectionEntitlement": "Nat",
+    "otherEntitlement": "Nat"
+  },
+  "when": "hospitalEntitledBoth and chargedAmount > sectionEntitlement and chargedAmount > otherEntitlement",
+  "requires": "chargedAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 5000,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 4000,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 3500,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": false,
+        "chargedAmount": 5000,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 4001,
+        "sectionEntitlement": 4000,
+        "otherEntitlement": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 0,
+        "sectionEntitlement": 0,
+        "otherEntitlement": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 3000,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalEntitledBoth": true,
+        "chargedAmount": 4500,
+        "sectionEntitlement": 3000,
+        "otherEntitlement": 3000
+      },
+      "supports": true
+    }
+  ]
+}
