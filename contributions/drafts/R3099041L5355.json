@@ -1,0 +1,202 @@
+{
+  "source": "R3099041L5355:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לעניין רשות מקומית במחוז הצפון ובמחוז הדרום שיעור ההפחתה של דמי השכירות ממחיר השוק לא יפחת מ־10% ולא יעלה על 30%, ולעניין רשות מקומית במחוז אחר – לא יפחת מ־20% ולא יעלה על 40%.",
+  "effect": "The local authority may, by this decision, set this rent discount rate (different from the statutory 20%) for reduced-price rental units in its area.",
+  "limits": "Covers only the local authority route in section 5(a)(1b), not the Israel Land Council route in 5(a)(1b)(c) or the default 20% rate. Discount rates are modelled as whole percentages, so fractional rates are not represented. District classification, land status, the reduced-rent ceiling and the adequacy of the reasons are external inputs. The rent input stands for the rent resulting from the chosen rate, and its calculation from the appraiser's market price is not modelled. The three-year bar is reduced to one input saying whether the decision changes an earlier decision adopted less than three years before. Reads \"different from the rate in that paragraph\" as excluding a rate of exactly 20%. The rule that the decision applies to plans submitted during that period is not modelled, nor is which units or areas within the authority each rate covers. A false result does not decide what rent applies.",
+  "facts": {
+    "reducedPriceRentalUnitInAuthorityArea": "Bool",
+    "landIsIsraelLands": "Bool",
+    "authorityInNorthOrSouthDistrict": "Bool",
+    "discountPercent": "Nat",
+    "monthlyRent": "Nat",
+    "reducedRentCeiling": "Nat",
+    "adoptedByAuthorityCouncil": "Bool",
+    "proposedByAuthorityHead": "Bool",
+    "decisionIsReasoned": "Bool",
+    "changesDecisionUnderThreeYearsOld": "Bool"
+  },
+  "when": "reducedPriceRentalUnitInAuthorityArea and not landIsIsraelLands and monthlyRent <= reducedRentCeiling and adoptedByAuthorityCouncil and proposedByAuthorityHead and decisionIsReasoned and not changesDecisionUnderThreeYearsOld and discountPercent != 20 and ((authorityInNorthOrSouthDistrict and discountPercent >= 10 and discountPercent <= 30) or (not authorityInNorthOrSouthDistrict and discountPercent >= 20 and discountPercent <= 40))",
+  "requires": "not landIsIsraelLands and monthlyRent <= reducedRentCeiling and discountPercent >= 10 and discountPercent <= 40",
+  "examples": [
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 10,
+        "monthlyRent": 3000,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": false,
+        "discountPercent": 10,
+        "monthlyRent": 3000,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": false,
+        "discountPercent": 40,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": false,
+        "discountPercent": 20,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 9,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": true,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 3001,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": false,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": false,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": false,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": true,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reducedPriceRentalUnitInAuthorityArea": false,
+        "landIsIsraelLands": false,
+        "authorityInNorthOrSouthDistrict": true,
+        "discountPercent": 25,
+        "monthlyRent": 2500,
+        "reducedRentCeiling": 3000,
+        "adoptedByAuthorityCouncil": true,
+        "proposedByAuthorityHead": true,
+        "decisionIsReasoned": true,
+        "changesDecisionUnderThreeYearsOld": false
+      },
+      "supports": false
+    }
+  ]
+}
