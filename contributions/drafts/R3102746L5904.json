@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L5904:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אם הרכב נמצא באופן זמני בארץ ועומד לרשותו של אדם שהוא תושב קבוע בחוץ לארץ",
+  "effect": "The car is exempt from registration and licence duty under section 2 of the Ordinance.",
+  "limits": "Models only the first sentence of rule 572, read as one conjunction. Assumes 'within a year of entry' means monthsSinceEntry < 12 (counting from entry); the exact boundary and how months are counted are not settled by the text. 'Temporarily in the country' and 'permanent resident abroad' are not defined in this passage and are taken as given facts. The second sentence (a person absent for a full consecutive year is deemed a permanent resident abroad) is omitted, so permanentResidentAbroad is a plain input here. 'Registered in its country of origin' is read as registeredAbroad. Not modelled: rule 575 fees, rule 576 (registration required after one year), section 2 of the Ordinance itself, and rule 573 for commercial vehicles and buses. Based only on revision 3102746; later amendments are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "privateCar": "Bool",
+    "registeredAbroad": "Bool",
+    "enteredIsrael": "Bool",
+    "monthsSinceEntry": "Nat",
+    "temporaryInIsrael": "Bool",
+    "permanentResidentAbroad": "Bool"
+  },
+  "when": "privateCar and registeredAbroad and enteredIsrael and monthsSinceEntry < 12 and temporaryInIsrael and permanentResidentAbroad",
+  "requires": "enteredIsrael",
+  "examples": [
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 6,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 11,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 0,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 12,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCar": false,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 6,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": false,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 6,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": false,
+        "monthsSinceEntry": 0,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 6,
+        "temporaryInIsrael": false,
+        "permanentResidentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCar": true,
+        "registeredAbroad": true,
+        "enteredIsrael": true,
+        "monthsSinceEntry": 6,
+        "temporaryInIsrael": true,
+        "permanentResidentAbroad": false
+      },
+      "supports": false
+    }
+  ]
+}
