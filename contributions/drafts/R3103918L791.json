@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L791:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לא יעלה על 30 מיליון שקלים חדשים",
+  "effect": "The commitment is within the base ceiling of §74א(א) for that fiscal year.",
+  "limits": "The 30 million NIS figure is the base amount in §74א(א) as printed in this consolidated text. Under §74א(ג) it is indexed each 1 January, so baseCeilingNIS must be the current indexed amount, supplied as an input. The rule covers the aggregate of commitments for the fiscal year, including commitments for later fiscal years. It does not model the exceptions in §74א(ב)(1)-(3) (extra commitments with Treasury consent, carry-forward, and re-commitment after cancellation), or the transitional rule in §74א(ו). It does not check the terms and rules set by the Minister under §74א(א), the source of funds under §74א(ד), or whether the actions are for children at risk beyond the fictional input. Subsection (ה) is repealed and not used. A failed test here does not show that the commitment is unlawful, because other subsections may permit it.",
+  "facts": {
+    "councilRecommended": "Bool",
+    "childRiskServices": "Bool",
+    "totalCommitmentNIS": "Nat",
+    "baseCeilingNIS": "Nat"
+  },
+  "when": "councilRecommended and childRiskServices and totalCommitmentNIS <= baseCeilingNIS",
+  "requires": "councilRecommended",
+  "examples": [
+    {
+      "input": {
+        "councilRecommended": true,
+        "childRiskServices": true,
+        "totalCommitmentNIS": 20000000,
+        "baseCeilingNIS": 30000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecommended": true,
+        "childRiskServices": true,
+        "totalCommitmentNIS": 30000000,
+        "baseCeilingNIS": 30000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecommended": true,
+        "childRiskServices": true,
+        "totalCommitmentNIS": 30000001,
+        "baseCeilingNIS": 30000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilRecommended": true,
+        "childRiskServices": true,
+        "totalCommitmentNIS": 35000000,
+        "baseCeilingNIS": 36000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecommended": false,
+        "childRiskServices": true,
+        "totalCommitmentNIS": 10000000,
+        "baseCeilingNIS": 30000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilRecommended": true,
+        "childRiskServices": false,
+        "totalCommitmentNIS": 10000000,
+        "baseCeilingNIS": 30000000
+      },
+      "supports": false
+    }
+  ]
+}
