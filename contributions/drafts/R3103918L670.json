@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L670:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטחת, שהיתה בשמירת הריון שלושים ימים רצופים לפחות, תהיה זכאית לגמלה בעד התקופה האמורה",
+  "effect": "An insured woman with at least 30 consecutive days of pregnancy maintenance meets the entitlement condition of §59 for that period.",
+  "limits": "Covers only the §59 entitlement threshold, not the amount (§60) or payment. §61 can bar payment for the same period when she receives other payments, and §61(b) carves out sick pay under the Women's Labor Law. The extra 14-consecutive-day periods are not modeled. Medical certificates, rules, conditions and tests set by the minister are collapsed into one Bool and were not checked against the 1991 regulations referenced in the footnote. 'Insured woman' is assumed to mean a person insured under the law, with no definitional detail modeled. Days are assumed to be calendar days in one consecutive spell. A failed test leaves other grounds open.",
+  "facts": {
+    "insuredWoman": "Bool",
+    "consecutiveDays": "Nat",
+    "certificatesAndRulesMet": "Bool"
+  },
+  "when": "insuredWoman and consecutiveDays >= 30 and certificatesAndRulesMet",
+  "requires": "insuredWoman",
+  "examples": [
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 30,
+        "certificatesAndRulesMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 29,
+        "certificatesAndRulesMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 31,
+        "certificatesAndRulesMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 45,
+        "certificatesAndRulesMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWoman": false,
+        "consecutiveDays": 30,
+        "certificatesAndRulesMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 0,
+        "certificatesAndRulesMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 14,
+        "certificatesAndRulesMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWoman": true,
+        "consecutiveDays": 60,
+        "certificatesAndRulesMet": true
+      },
+      "supports": true
+    }
+  ]
+}
