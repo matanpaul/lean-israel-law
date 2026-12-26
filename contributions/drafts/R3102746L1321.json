@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L1321:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג אדם רכב בעקבות רכב בטחון אלא בריווח של לפחות מאה מטר ממנו",
+  "effect": "Following a security vehicle at under 100 metres breaches this paragraph.",
+  "limits": "Covers only the distance rule in paragraph (ב) of §93, read as a single 100-metre minimum gap ('לפחות מאה מטר', so exactly 100 m complies). Assumes the vehicle is a 'רכב בטחון' as defined in §1, which is not reproduced here. Does not cover the yielding duty in paragraph (א), the exceptions in §94 or §95, or penalties. The exception clause ('אין הוראה זו חלה על נוהג רכב בטחון אחר או רכב הקשור באותה שעה בתפקידי רכב הבטחון') is modelled as two Bool facts; the scope of 'רכב הקשור באותה שעה בתפקידי רכב הבטחון' is not settled and is taken narrowly. The verb 'בעקבות' (following) is read as driving behind the vehicle; whether it applies to a stationary vehicle or how distance is measured is not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "followsSecurityVehicle": "Bool",
+    "distanceMeters": "Nat",
+    "otherSecurityVehicle": "Bool",
+    "linkedToSecurityDuty": "Bool"
+  },
+  "when": "followsSecurityVehicle and distanceMeters < 100 and not otherSecurityVehicle and not linkedToSecurityDuty",
+  "requires": "followsSecurityVehicle",
+  "examples": [
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 99,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 100,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 150,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 50,
+        "otherSecurityVehicle": true,
+        "linkedToSecurityDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 50,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": false,
+        "distanceMeters": 20,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "followsSecurityVehicle": true,
+        "distanceMeters": 30,
+        "otherSecurityVehicle": false,
+        "linkedToSecurityDuty": false
+      },
+      "supports": true
+    }
+  ]
+}
