@@ -1,0 +1,63 @@
+{
+  "source": "R2980497L12:b62ad0b03807410b8b575d02fd9a6f3cc1d58ea5c04bfa4ea13bf28a5fab6440",
+  "quote": "הסכום המתקבל מהכפלת השכר הממוצע ליום עבודה ברבע השנה כאמור בתקנת משנה (א) ב-75 וחלוקת המכפלה ב-90",
+  "effect": "The regular wage is the average daily wage times 75, divided by 90.",
+  "limits": "Applies only to a claimant in §2(א) who is entitled to maternity benefit for six weeks. The §2(א) trigger is modeled as one Bool (a pregnancy-related stoppage or unpaid full wage before the first benefit day), so the pregnancy-link and the unpaid-wage branches are not separated. The quarter definition in §2א and the averaging of daily wage are not modeled; avgDailyWage is assumed already computed correctly in whole shekels. The statute adds a floor: the result may not fall below the amount under §7 of the Seventh Schedule, which this draft does not compute, so the effect is the formula input, not the final regular wage. §2(ב), §2(ה) and the twelve-week rule in §2ב are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "sixWeekBenefit": "Bool",
+    "preBenefitGap": "Bool",
+    "avgDailyWage": "Nat"
+  },
+  "when": "sixWeekBenefit and preBenefitGap and avgDailyWage >= 1",
+  "requires": "avgDailyWage > 0",
+  "examples": [
+    {
+      "input": {
+        "sixWeekBenefit": true,
+        "preBenefitGap": true,
+        "avgDailyWage": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sixWeekBenefit": true,
+        "preBenefitGap": true,
+        "avgDailyWage": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sixWeekBenefit": false,
+        "preBenefitGap": true,
+        "avgDailyWage": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sixWeekBenefit": true,
+        "preBenefitGap": false,
+        "avgDailyWage": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sixWeekBenefit": true,
+        "preBenefitGap": true,
+        "avgDailyWage": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sixWeekBenefit": false,
+        "preBenefitGap": false,
+        "avgDailyWage": 0
+      },
+      "supports": false
+    }
+  ]
+}
