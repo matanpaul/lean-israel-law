@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L5948:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לא הגיע עדיין המועד הקבוע כאמור בהוראות לפי [[סעיף 19ט לחוק השוויון]] עד למועד מתן ההיתר לתוספת, ימולאו התנאים המפורטים [[$ לתוספת|בחלק זה]] ביחס לתוספת בלבד; ואולם כאשר היקף התוספת המבוקשת עולה על 30% מהשטח העיקרי של המבנה הקיים, כמשמעותו [[בתקנות חישוב שטחים]], יכלול היתר הבנייה אף את ביצוע ההתאמות הנדרשות לפי [[סעיף 19ט לחוק השוויון]].",
+  "effect": "The building permit for the addition to an existing public building must also include carrying out the accessibility adjustments required under section 19I of the Equal Rights for Persons with Disabilities Law.",
+  "limits": "Covers only the 30% exception in item 8.41(b), where the date set under section 19I has not yet arrived by the time the permit for the addition is granted. Whether the building is a public building within this Part, and whether that date has arrived, are external inputs. Areas are whole numbers in one unit. The existing figure is the main area as defined in the area calculation regulations. The text does not say how the scope of the requested addition is measured, so the input takes that measured figure as given. The 30% comparison is exact and strictly greater than. Item 8.45 rounds results of percentage calculations (half rounds down); it is not applied here and could change the result near the threshold. A zero existing main area is excluded as a modelling assumption. Which adjustments section 19I requires, the engineer's power in 8.41(c), the choice of location in 8.41(d), reliance on existing adjustments in 8.41(e), and the exclusion in item 8.43 are not modelled. A failed test does not mean no adjustments are required: item 8.41(a) and (c) or other law may still require them.",
+  "facts": {
+    "additionToExistingPublicBuilding": "Bool",
+    "section19IDateArrivedByPermitGrant": "Bool",
+    "requestedAdditionArea": "Nat",
+    "existingMainArea": "Nat"
+  },
+  "when": "additionToExistingPublicBuilding and not section19IDateArrivedByPermitGrant and existingMainArea > 0 and requestedAdditionArea * 10 > existingMainArea * 3",
+  "requires": "requestedAdditionArea * 10 > existingMainArea * 3",
+  "examples": [
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 400,
+        "existingMainArea": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 300,
+        "existingMainArea": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 301,
+        "existingMainArea": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 100,
+        "existingMainArea": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": true,
+        "requestedAdditionArea": 400,
+        "existingMainArea": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": false,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 400,
+        "existingMainArea": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 400,
+        "existingMainArea": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionToExistingPublicBuilding": true,
+        "section19IDateArrivedByPermitGrant": false,
+        "requestedAdditionArea": 50,
+        "existingMainArea": 0
+      },
+      "supports": false
+    }
+  ]
+}
