@@ -1,0 +1,79 @@
+{
+  "source": "R2932409L242:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "יראו גנון או מקום שבו נמצא הילד 4 שעות או יותר ביממה או לפחות עשרה ימים בחודש, כמקום אחר שבו נמצא הילד לפי הסדר קבע.",
+  "effect": "For section 37 of the Law, a place where a child is found at the stated daily or monthly frequency is regarded as another place where the child is under a regular arrangement.",
+  "limits": "Applies only for section 37 of the National Insurance Law, which is not modelled; the conclusion does not by itself establish that an accident is a work injury. Assumes the input concerns a kindergarten (גנון) or other place where the child is found, distinct from the places section 37 treats separately. The text can be read as making any גנון qualify regardless of hours or days; this draft conservatively requires a threshold for every place, so a false result does not rule out a גנון. 'Up to age ten' may or may not include age ten; only ages under ten in completed years are covered without the escort ground. Hours are whole completed hours per 24-hour day and days are days per month; how these are measured or averaged is not resolved. Whether the child needs escort because of a physical or mental impairment is an external judgment. A failed test leaves other grounds open.",
+  "facts": {
+    "childAgeYears": "Nat",
+    "needsEscortDueToImpairment": "Bool",
+    "hoursAtPlacePerDay": "Nat",
+    "daysAtPlacePerMonth": "Nat"
+  },
+  "when": "(childAgeYears < 10 or needsEscortDueToImpairment) and (hoursAtPlacePerDay >= 4 or daysAtPlacePerMonth >= 10)",
+  "requires": "hoursAtPlacePerDay >= 4 or daysAtPlacePerMonth >= 10",
+  "examples": [
+    {
+      "input": {
+        "childAgeYears": 3,
+        "needsEscortDueToImpairment": false,
+        "hoursAtPlacePerDay": 4,
+        "daysAtPlacePerMonth": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childAgeYears": 6,
+        "needsEscortDueToImpairment": false,
+        "hoursAtPlacePerDay": 2,
+        "daysAtPlacePerMonth": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childAgeYears": 6,
+        "needsEscortDueToImpairment": false,
+        "hoursAtPlacePerDay": 3,
+        "daysAtPlacePerMonth": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childAgeYears": 9,
+        "needsEscortDueToImpairment": false,
+        "hoursAtPlacePerDay": 8,
+        "daysAtPlacePerMonth": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childAgeYears": 12,
+        "needsEscortDueToImpairment": false,
+        "hoursAtPlacePerDay": 8,
+        "daysAtPlacePerMonth": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childAgeYears": 15,
+        "needsEscortDueToImpairment": true,
+        "hoursAtPlacePerDay": 5,
+        "daysAtPlacePerMonth": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childAgeYears": 15,
+        "needsEscortDueToImpairment": true,
+        "hoursAtPlacePerDay": 2,
+        "daysAtPlacePerMonth": 4
+      },
+      "supports": false
+    }
+  ]
+}
