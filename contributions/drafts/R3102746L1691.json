@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L1691:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ישתמש אדם בתמרור לצרכי תעמולה או פרסומת בדרך או בקרבתה, בין בדמות התמרור בלבד ובין בצירוף עם כל ציור או סימן אחר, אלא אם הורשה לכך בכתב על ידי רשות התימרור המרכזית.",
+  "effect": "Using a traffic sign for propaganda or advertising on or near a road without written authorization from the central traffic sign authority is prohibited.",
+  "limits": "Assumes the sign is a traffic sign within the regulation's definition, which is not quoted here. 'On or near the road' (בדרך או בקרבתה) is treated as a Bool fact without a distance test. The rule does not distinguish propaganda from advertising, so both are treated alike. Whether a combination with other drawings or marks counts as use (the quote's 'בצירוף עם כל ציור או סימן אחר' clause) is assumed to be covered by usesSignForPromo and not modeled separately. Only the prohibition is formalized; penalties, enforcement, the procedure for granting authorization, and any other law on advertising or municipal signs are omitted. The amendment history in the source header was not checked against the current version.",
+  "facts": {
+    "usesSignForPromo": "Bool",
+    "nearRoad": "Bool",
+    "authorizedInWriting": "Bool"
+  },
+  "when": "usesSignForPromo and nearRoad and not authorizedInWriting",
+  "requires": "usesSignForPromo",
+  "examples": [
+    {
+      "input": {
+        "usesSignForPromo": true,
+        "nearRoad": true,
+        "authorizedInWriting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usesSignForPromo": true,
+        "nearRoad": true,
+        "authorizedInWriting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSignForPromo": true,
+        "nearRoad": false,
+        "authorizedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSignForPromo": false,
+        "nearRoad": true,
+        "authorizedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSignForPromo": false,
+        "nearRoad": false,
+        "authorizedInWriting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSignForPromo": true,
+        "nearRoad": false,
+        "authorizedInWriting": true
+      },
+      "supports": false
+    }
+  ]
+}
