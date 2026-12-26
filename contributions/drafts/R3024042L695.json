@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L695:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "המהנדס רשאי לחייב אחראי לביקורת על הביצוע לערוך ביקורת בשלבים נוספים או במועדים שיקבע בהודעה, לאחר שנתן לבעל ההיתר הזדמנות נאותה להביא לפניו את טענותיו",
+  "effect": "The engineer's notice can validly require the person responsible for inspecting the execution to inspect at additional stages or dates.",
+  "limits": "Day numbers only order events on one calendar. Same-day events are not ordered, so they leave other grounds open. The text sets no minimum period or form for the hearing. Whether the opportunity was adequate is a human judgment. The notice form is not defined here. Who is the engineer comes from the definitions section. This rule does not decide whether the extra inspection is reasonable.",
+  "facts": {
+    "issuerIsEngineer": "Bool",
+    "addresseeIsResponsibleInspector": "Bool",
+    "noticeGiven": "Bool",
+    "adequateOpportunityGiven": "Bool",
+    "opportunityDay": "Nat",
+    "noticeDay": "Nat"
+  },
+  "when": "issuerIsEngineer and addresseeIsResponsibleInspector and noticeGiven and adequateOpportunityGiven and opportunityDay < noticeDay",
+  "requires": "adequateOpportunityGiven and opportunityDay < noticeDay",
+  "examples": [
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 10,
+        "noticeDay": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 13,
+        "noticeDay": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 14,
+        "noticeDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 15,
+        "noticeDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": false,
+        "opportunityDay": 10,
+        "noticeDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsEngineer": false,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 10,
+        "noticeDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": false,
+        "noticeGiven": true,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 10,
+        "noticeDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsEngineer": true,
+        "addresseeIsResponsibleInspector": true,
+        "noticeGiven": false,
+        "adequateOpportunityGiven": true,
+        "opportunityDay": 10,
+        "noticeDay": 14
+      },
+      "supports": false
+    }
+  ]
+}
