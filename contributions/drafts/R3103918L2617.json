@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L2617:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) אדם שהחל לשרת במילואים תוך תקופה שנקבעה לכך מסיום שירותו הקודם במילואים שבעדו קיבל תגמול לפי [[פרק זה]], יראוהו, לענין חישוב התגמול בעד תקופת שירותו הנוסף, כממשיך בשירותו הקודם, זולת אם לטובתו הוא שחישוב התגמול ייעשה ללא התייחסות לשירותו הקודם.",
+  "effect": "רואים את המשרת כממשיך בשירותו הקודם לעניין חישוב התגמול.",
+  "limits": "נבדק רק סעיף קטן (א). previousServicePaid מציין שבעד שירותו הקודם במילואים קיבל תגמול לפי הפרק. withinPrescribedPeriod מציין שהשירות הנוסף החל בתוך התקופה שנקבעה מסיום הקודם. separateIsBetter מציין שלטובתו שהחישוב ייעשה בלי השירות הקודם. startedInEmergency מציין שירות נוסף שהחל בתקופת חירום, שהוחרג ב-(ב)(1); החריג לחריג שב-(ב)(2) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "previousServicePaid": "Bool",
+    "withinPrescribedPeriod": "Bool",
+    "separateIsBetter": "Bool",
+    "startedInEmergency": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(previousServicePaid and withinPrescribedPeriod and not separateIsBetter and not startedInEmergency) and not otherArrangement",
+  "requires": "previousServicePaid",
+  "examples": [
+    {
+      "input": {
+        "previousServicePaid": true,
+        "withinPrescribedPeriod": true,
+        "separateIsBetter": false,
+        "startedInEmergency": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "previousServicePaid": false,
+        "withinPrescribedPeriod": true,
+        "separateIsBetter": false,
+        "startedInEmergency": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "previousServicePaid": true,
+        "withinPrescribedPeriod": false,
+        "separateIsBetter": false,
+        "startedInEmergency": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "previousServicePaid": true,
+        "withinPrescribedPeriod": true,
+        "separateIsBetter": true,
+        "startedInEmergency": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "previousServicePaid": true,
+        "withinPrescribedPeriod": true,
+        "separateIsBetter": false,
+        "startedInEmergency": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "previousServicePaid": true,
+        "withinPrescribedPeriod": true,
+        "separateIsBetter": false,
+        "startedInEmergency": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

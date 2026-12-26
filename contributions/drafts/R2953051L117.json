@@ -1,0 +1,77 @@
+{
+  "source": "R2953051L117:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "קיום המועצה, סמכויותיה ותוקף החלטותיה, לא ייפגעו מחמת שנתפנה מקומו של חבר המועצה, או מחמת ליקוי במינויו או בהמשך כהונתו.",
+  "effect": "תוקף ההחלטה אינו נפגע מחמת הליקוי הנבדק.",
+  "limits": "councilDecision מציין החלטה של המועצה. vacantSeat מציין שהתפנה מקומו של חבר. appointmentDefect ו-tenureDefect מציינים ליקוי במינויו של חבר או בהמשך כהונתו. הסעיף מגן רק מפני טעמים אלה; חוסר מניין, ניגוד עניינים, חריגה מסמכות או פגם אחר עלולים לפגוע בהחלטה ואינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilDecision": "Bool",
+    "vacantSeat": "Bool",
+    "appointmentDefect": "Bool",
+    "tenureDefect": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilDecision and (vacantSeat or appointmentDefect or tenureDefect)) and not otherArrangement",
+  "requires": "councilDecision",
+  "examples": [
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": true,
+        "appointmentDefect": false,
+        "tenureDefect": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecision": false,
+        "vacantSeat": true,
+        "appointmentDefect": false,
+        "tenureDefect": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": false,
+        "appointmentDefect": false,
+        "tenureDefect": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": false,
+        "appointmentDefect": true,
+        "tenureDefect": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": false,
+        "appointmentDefect": false,
+        "tenureDefect": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": true,
+        "appointmentDefect": false,
+        "tenureDefect": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

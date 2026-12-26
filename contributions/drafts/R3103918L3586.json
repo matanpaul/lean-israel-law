@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L3586:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) מבוטח שאין לו הכנסה או שהכנסתו אינה מגיעה לסכום המזערי האמור לגביו [[בלוח י\"א]], ישתלמו בעדו דמי הביטוח כאילו הכנסתו היתה הסכום המזערי האמור.",
+  "effect": "דמי הביטוח ישולמו לפי הסכום המזערי.",
+  "limits": "נבדק רק סעיף קטן (ב). insuredPerson מציין מבוטח. incomeShekels היא הכנסתו, ואפס אם אין לו הכנסה, ו-minimumShekels הסכום המזערי האמור לגביו בלוח י\"א לאותה תקופה. הכנסה השווה לסכום המזערי מגיעה אליו. הסכום המרבי, דמי אבטלה והקבוצות שבסעיף קטן (ה) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredPerson": "Bool",
+    "incomeShekels": "Nat",
+    "minimumShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredPerson and incomeShekels < minimumShekels) and not otherArrangement",
+  "requires": "insuredPerson",
+  "examples": [
+    {
+      "input": {
+        "insuredPerson": true,
+        "incomeShekels": 0,
+        "minimumShekels": 2000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": false,
+        "incomeShekels": 0,
+        "minimumShekels": 2000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "incomeShekels": 1999,
+        "minimumShekels": 2000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "incomeShekels": 2000,
+        "minimumShekels": 2000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "incomeShekels": 2001,
+        "minimumShekels": 2000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "incomeShekels": 0,
+        "minimumShekels": 2000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

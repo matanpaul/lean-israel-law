@@ -1,0 +1,176 @@
+{
+  "source": "R2968540L302:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "נדרש אדם, מכוח סמכות שניתנה בפקודה זו או בתקנה לפיה, לעשות מעשה או לחדול מעשותו, ולא קיים את הדרישה, יהא בית המשפט שהרשיע אותו רשאי, בנוסף לעונש שיטיל עליו, לצוות על האדם לקיים את הדרישה",
+  "effect": "Tests whether the court that convicted a person may, in addition to the punishment, order that person to comply with a requirement to act or to stop acting, made under the Ordinance or its regulations, which the person has not complied with.",
+  "limits": "All facts concern one person, one requirement and one court. requiredToActOrStop: this person was required to do an act or to stop doing one. powerUnderOrdinanceOrRegulation: the requirement was made under a power given in this Ordinance or a regulation under it, not only under another law. lastDayToComplyYmd: the last day the requirement allows for doing the act or stopping, with any lawful extension, decided outside the rule; a value before 1 July 1970, when this version commenced (section 52), claims nothing. decisionYmd: the day the court decides on the order; it must be after that last day. Both dates are YYYYMMDD. stillNotComplied: the person has not complied by the decision day; late compliance before then is not tested, so answer false for it. convictedForThatFailure: this court convicted this person of an offence consisting of that failure; whether a conviction for something else would do is open, so answer false for it. punishmentImposed: the court imposes a punishment on the person in that case. excludedCompetitiveUse: the requirement concerns a use of a licensed competitive vehicle that section 51א takes outside the Ordinance. A true result is a discretion; the court need not make the order. Conditions added to the order, breach of the order (section 50) and the lawfulness of the requirement are not tested. A false result does not show that no order is available under another source.",
+  "facts": {
+    "requiredToActOrStop": "Bool",
+    "powerUnderOrdinanceOrRegulation": "Bool",
+    "stillNotComplied": "Bool",
+    "convictedForThatFailure": "Bool",
+    "punishmentImposed": "Bool",
+    "excludedCompetitiveUse": "Bool",
+    "lastDayToComplyYmd": "Nat",
+    "decisionYmd": "Nat"
+  },
+  "when": "requiredToActOrStop and powerUnderOrdinanceOrRegulation and stillNotComplied and convictedForThatFailure and punishmentImposed and not excludedCompetitiveUse and lastDayToComplyYmd >= 19700701 and decisionYmd > lastDayToComplyYmd",
+  "requires": "stillNotComplied and convictedForThatFailure and decisionYmd > lastDayToComplyYmd",
+  "examples": [
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240311
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240309
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": false,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": false,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": false,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": false,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": false,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": true,
+        "lastDayToComplyYmd": 20240310,
+        "decisionYmd": 20240501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 19700701,
+        "decisionYmd": 19700801
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requiredToActOrStop": true,
+        "powerUnderOrdinanceOrRegulation": true,
+        "stillNotComplied": true,
+        "convictedForThatFailure": true,
+        "punishmentImposed": true,
+        "excludedCompetitiveUse": false,
+        "lastDayToComplyYmd": 19700630,
+        "decisionYmd": 19700801
+      },
+      "supports": false
+    }
+  ]
+}

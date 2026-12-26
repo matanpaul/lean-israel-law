@@ -1,0 +1,364 @@
+{
+  "source": "R3073764L308:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "(ב)(1) קיבל מקבל גמלה הודעה מהמוסד לביטוח לאומי בדואר רשום בדבר הפרטים האמורים [[בתוספת החמישית]] והמשפיעים על הזכאות לגמלה או על שיעורה, שעליהם הוא נדרש לדווח, וחל שינוי באחד או יותר מהפרטים האמורים בתקופה של ארבע שנים ממועד משלוח ההודעה, ומקבל הגמלה לא דיווח בכתב למוסד על השינוי בתוך שישים ימים ממועד השינוי, בניגוד להוראות [[סעיף 20]], דינו – קנס כאמור [[בסעיף 61(א)(2) לחוק העונשין]].",
+  "effect": "Tests whether a benefit recipient's failure to report a change, after a notice from the National Insurance Institute, meets the conditions in section 20ב(ב) for the fine of Penal Law section 61(a)(2).",
+  "limits": "Only subsection (ב) is modelled; the false-declaration offence in subsection (א) is not. All inputs concern one person, one notice and one change. Days are whole days. noticeDay, changeDay and fourYearsLastDay are counted from the day the registered notice was sent (day 0); reportOrCheckDay and reportLastDay are counted from the day of the change. noticeUnderSubsection: the Institute sent this person, while he received a benefit under this law, a registered-mail notice under this subsection as worded here, on the Fifth Schedule details that affect his entitlement or rate and that he must report, with the Part C warning, in Hebrew, Arabic, Russian and Amharic, showing the basic-amount rates also in new shekels, with a Hebrew update form attached; and he was still a recipient when the report fell due. The commencement of the 5771 (תשע״א) amendment is not in the source. receivedByRegisteredPost: he actually got it by registered mail. sentRegisteredToBothAddresses: it was sent by registered mail both to the address he last gave the Institute and to his Population Registry address. provedNonReceipt: he proved he did not get the registered notice for reasons not depending on him and not because he avoided it; then only receipt from an Institute employee counts (handedByInstituteEmployee). noticeDay: the day he got it by post or by hand, or, when relying on deemed service, the effective last day of the 15 days (at least 15). That day must be before the change; a change that comes earlier, though within four years of sending, is open and not claimed. fourYearsLastDay and reportLastDay: the effective last days of the four years and the sixty days, at least 1460 and 60, as found by the caller. reportableChange: a change in a Fifth Schedule Part A detail, after the caller applies the 9% and 13% thresholds of items 1, 3 and 4, that may affect entitlement or rate as section 20 requires; the notice is taken to have told him the detail is needed. reportOrCheckDay: the day he reported this change to the Institute in writing (a report no later than the day of the change is entered as 0), or, if he has not reported, the day the matter is examined. excludedByParagraph5: a medical disability was determined for him under item 33, 34 or 91 of the list of impairments, or he was found to need constant supervision within section 224(א)(2) of the National Insurance Law. Mental element, defences, proof, prosecution, limitation and the amount of the fine are not modelled. A false result leaves other offences and powers open.",
+  "facts": {
+    "noticeUnderSubsection": "Bool",
+    "excludedByParagraph5": "Bool",
+    "receivedByRegisteredPost": "Bool",
+    "sentRegisteredToBothAddresses": "Bool",
+    "provedNonReceipt": "Bool",
+    "handedByInstituteEmployee": "Bool",
+    "noticeDay": "Nat",
+    "changeDay": "Nat",
+    "fourYearsLastDay": "Nat",
+    "reportableChange": "Bool",
+    "reportOrCheckDay": "Nat",
+    "reportLastDay": "Nat"
+  },
+  "when": "noticeUnderSubsection and not excludedByParagraph5 and ((not provedNonReceipt and (receivedByRegisteredPost or (sentRegisteredToBothAddresses and noticeDay >= 15))) or (provedNonReceipt and handedByInstituteEmployee)) and noticeDay < changeDay and fourYearsLastDay >= 1460 and changeDay <= fourYearsLastDay and reportableChange and reportLastDay >= 60 and reportOrCheckDay > reportLastDay",
+  "requires": "noticeUnderSubsection and not excludedByParagraph5 and noticeDay < changeDay and reportOrCheckDay > 60",
+  "examples": [
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 1461,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": true,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 15,
+        "changeDay": 16,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": true,
+        "handedByInstituteEmployee": true,
+        "noticeDay": 99,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 63,
+        "reportLastDay": 62
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 62,
+        "reportLastDay": 62
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 60,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 0,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 90,
+        "reportLastDay": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 1462,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1459,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 100,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": true,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 14,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": true,
+        "provedNonReceipt": true,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 15,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": true,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": true,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": false,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 20,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 1460,
+        "fourYearsLastDay": 1460,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": true,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": true,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": false,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeUnderSubsection": false,
+        "excludedByParagraph5": false,
+        "receivedByRegisteredPost": true,
+        "sentRegisteredToBothAddresses": false,
+        "provedNonReceipt": false,
+        "handedByInstituteEmployee": false,
+        "noticeDay": 5,
+        "changeDay": 100,
+        "fourYearsLastDay": 1461,
+        "reportableChange": true,
+        "reportOrCheckDay": 61,
+        "reportLastDay": 60
+      },
+      "supports": false
+    }
+  ]
+}

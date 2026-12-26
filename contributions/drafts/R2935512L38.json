@@ -1,0 +1,107 @@
+{
+  "source": "R2935512L38:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "(א) תשלום לפי חוק זה ישולם לזוכה במשך התקופה הקבועה בפסק הדין למזונות, כל עוד מוטלת על החייב חובה בתשלום המזונות, אולם לא ישולם למפרע אלא עד היום שנקבע בפסק הדין או עד שנה אחת לפני יום הגשת הבקשה למוסד, הכל לפי המאוחר.",
+  "effect": "אין לשלם למפרע בעד היום הנבדק.",
+  "limits": "נבדקת רק ההגבלה על תשלום למפרע שבסעיף קטן (א). paymentUnderLaw מציין תשלום לזוכה לפי חוק זה. שלושת הימים נמסרים כמספרי ימים רצופים מאותה נקודת מוצא: testedDay היום שבעדו מבקשים תשלום; judgmentStartDay היום שנקבע בפסק הדין; yearBeforeApplicationDay היום שחל שנה אחת לפני הגשת הבקשה. הגבול הוא המאוחר מבין השניים, ולכן די שהיום הנבדק מוקדם מאחד מהם. חישוב השנה נעשה מחוץ למודל. סוף התקופה ותחולת חוק הביטוח הלאומי לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paymentUnderLaw": "Bool",
+    "testedDay": "Nat",
+    "judgmentStartDay": "Nat",
+    "yearBeforeApplicationDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(paymentUnderLaw and (testedDay < judgmentStartDay or testedDay < yearBeforeApplicationDay)) and not otherArrangement",
+  "requires": "paymentUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 99,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentUnderLaw": false,
+        "testedDay": 99,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 100,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 101,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 98,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 99,
+        "judgmentStartDay": 50,
+        "yearBeforeApplicationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 100,
+        "judgmentStartDay": 50,
+        "yearBeforeApplicationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 101,
+        "judgmentStartDay": 50,
+        "yearBeforeApplicationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentUnderLaw": true,
+        "testedDay": 99,
+        "judgmentStartDay": 100,
+        "yearBeforeApplicationDay": 50,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

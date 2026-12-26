@@ -1,0 +1,106 @@
+{
+  "source": "R3102746L945:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) נוהג רכב המתקרב למעבר חציה, והולכי רגל חוצים במעבר, יאפשר להם להשלים את החציה בבטחה ואם יש צורך בכך יעצור את רכבו לשם כך.\n: (א1) נוהג רכב המתקרב למעבר חצייה, יאט את רכבו אם הולך רגל עומד על המדרכה בסמוך למעבר החצייה ואם ניכר שבכוונתו של הולך הרגל לחצות את הכביש, ייתן לו זכות קדימה.\n: (א2) התקרב נוהג רכב למעבר חצייה ובנתיב אחר האט רכב לפני מעבר החצייה, יאט את רכבו לפני מעבר החצייה האמור, ואם הרכב בנתיב האחר עצר - יעצור אף הוא; היה הולך רגל חוצה את הכביש במעבר החצייה, ייתן לו זכות קדימה.\n: (ב) מעבר החציה המחולק על ידי שטח הפרדה, יראו כל חלק ממעבר החציה כמעבר נפרד.",
+  "effect": "נוהג הרכב חייב לאפשר להולך הרגל לעבור במעבר החצייה.",
+  "limits": "approachingCrossing מציין נוהג רכב המתקרב למעבר חצייה. pedestrianCrossing מציין הולך רגל שכבר חוצה במעבר, לפי תקנת משנה (א). pedestrianOnAdjacentSidewalk מציין הולך רגל העומד על המדרכה בסמוך למעבר, ו-intentToCrossEvident שניכר שבכוונתו לחצות, לפי (א1); עמידה סמוכה בלי כוונה ניכרת מחייבת האטה, אך לא נבדקת כאן. sameCrossingPart מציין שהולך הרגל והרכב נוגעים לאותו חלק של המעבר: לפי (ב), מעבר שמחולק בשטח הפרדה נחשב לשני מעברים נפרדים; במעבר לא מחולק הערך חיובי. חובת ההאטה או העצירה כשרכב בנתיב אחר האט או עצר, לפי (א2), אינה נבדקת. מעבר המוסדר ברמזור מסומן ב-otherArrangement, כי התקנה אינה מסדירה את היחס לאורות. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "approachingCrossing": "Bool",
+    "pedestrianCrossing": "Bool",
+    "pedestrianOnAdjacentSidewalk": "Bool",
+    "intentToCrossEvident": "Bool",
+    "sameCrossingPart": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "approachingCrossing and sameCrossingPart and (pedestrianCrossing or (pedestrianOnAdjacentSidewalk and intentToCrossEvident)) and not otherArrangement",
+  "requires": "approachingCrossing and (pedestrianCrossing or intentToCrossEvident)",
+  "examples": [
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": true,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approachingCrossing": false,
+        "pedestrianCrossing": true,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": false,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": true,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": false,
+        "pedestrianOnAdjacentSidewalk": true,
+        "intentToCrossEvident": true,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": false,
+        "pedestrianOnAdjacentSidewalk": true,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": false,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": true,
+        "sameCrossingPart": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "pedestrianCrossing": true,
+        "pedestrianOnAdjacentSidewalk": false,
+        "intentToCrossEvident": false,
+        "sameCrossingPart": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

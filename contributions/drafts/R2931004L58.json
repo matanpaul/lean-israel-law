@@ -1,0 +1,203 @@
+{
+  "source": "R2931004L58:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "שירותי רווחה יינתנו על בסיס רצונותיו, בחירותיו, צרכיו, יכולותיו, גילו וכישוריו של הזכאי, ובשיתופו בהליך בחירת השירותים המתאימים לו על פי התחומים המנויים [[בתוספת]]",
+  "effect": "Tests whether the participation that section 3(a)(3) requires took place when the welfare services suited to an eligible person were chosen. A person who has a representative but can take part must have taken part as well as the representative (section 34).",
+  "limits": "Sufficient condition for this participation requirement only; a false result only means this rule does not establish it. All facts concern one person and one process of choosing services. A true result says nothing on whether the choice rests on the person's wishes, choices, needs, abilities, age and skills, fits the support level set for them, protects their rights and personal security, meets the other principles of §3(א), or can be funded (§4, to which all of §3(א) is subject). recipientIsZakai means the person is a zakai under §1, including one treated as such under §44(a). choosingFromScheduleAreas means this is the process of choosing the services suited to that person by the areas listed in the Schedule. excludedRehabDayCare means the choice concerns the rehabilitation day-care service that a toddler with a disability is entitled to under the Rehabilitation Day Care Law, which §38 takes out of this Law. hasRepresentative means the person has a representative (נציג: a guardian or holder of a power of attorney under law) whose authority covers this matter. canParticipateInPerson is an outside judgment about that person's ability to take part in this process. participatedInPerson is about the person, representativeParticipated about that representative. Where a representative exists and the person cannot take part, the representative's participation is treated as enough; this is inferred from §34, not stated in §3. Without a representative only the person's own participation counts, and canParticipateInPerson does not change the result. The personal plan or other arrangement under §19 is not tested. choiceDay is the day the services are chosen and commencementDay is the day this Law takes effect (§42: 18 months after its publication; the source gives no publication date), both as whole day numbers on one common count. Before commencement the rule claims nothing. Fictional inputs only.",
+  "facts": {
+    "choiceDay": "Nat",
+    "commencementDay": "Nat",
+    "recipientIsZakai": "Bool",
+    "choosingFromScheduleAreas": "Bool",
+    "excludedRehabDayCare": "Bool",
+    "hasRepresentative": "Bool",
+    "canParticipateInPerson": "Bool",
+    "participatedInPerson": "Bool",
+    "representativeParticipated": "Bool"
+  },
+  "when": "choiceDay >= commencementDay and recipientIsZakai and choosingFromScheduleAreas and not excludedRehabDayCare and ((not hasRepresentative and participatedInPerson) or (hasRepresentative and representativeParticipated and (participatedInPerson or not canParticipateInPerson)))",
+  "requires": "participatedInPerson or (hasRepresentative and not canParticipateInPerson)",
+  "examples": [
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": false,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": true,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": true,
+        "canParticipateInPerson": true,
+        "participatedInPerson": false,
+        "representativeParticipated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": true,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": true,
+        "canParticipateInPerson": false,
+        "participatedInPerson": false,
+        "representativeParticipated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": true,
+        "canParticipateInPerson": false,
+        "participatedInPerson": false,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": false,
+        "participatedInPerson": false,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": false,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": false,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1200,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": true,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "choiceDay": 1000,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "choiceDay": 999,
+        "commencementDay": 1000,
+        "recipientIsZakai": true,
+        "choosingFromScheduleAreas": true,
+        "excludedRehabDayCare": false,
+        "hasRepresentative": false,
+        "canParticipateInPerson": true,
+        "participatedInPerson": true,
+        "representativeParticipated": false
+      },
+      "supports": false
+    }
+  ]
+}

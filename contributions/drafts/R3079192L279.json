@@ -1,0 +1,87 @@
+{
+  "source": "R3079192L279:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "על אף האמור בסעיף קטן (א), במרשם התעבורה המינהלי לא ייכללו פרטי רישום לגבי החלטה להטיל קנס שבוטלה.",
+  "effect": "Tests whether section 30(d) keeps a registration detail out of the administrative traffic registry because the decision to impose a fine that it concerns was cancelled.",
+  "limits": "Sufficient condition only; a false result does not say that the detail must be in the registry. All facts concern one detail, one fine decision and one day. recordIsAdministrativeTrafficRegistry: the question is about the registry of section 30(a), not another record that the police keep for their needs, which section 30(f) leaves unaffected. decisionUnderThisLawForTrafficViolation: the decision to impose the fine was made under this Law for a traffic violation as section 1 defines it (so not one with an accident that injured a person or damaged property) to which this Law applies under sections 47(c) and 48(a). detailConcernsThatDecision: the detail is a registration detail about that same decision. decisionStandsCancelled: on that day the decision as a whole stands cancelled; a change to the violation or a part of the decision is not treated as a cancellation, and whether a cancellation is in effect is judged outside the model. checkDay is the calendar day on which the registry's content is tested, written as YYYYMMDD; 20260208 is the commencement day noted under section 47(a). How and when a cancellation reaches the police, correction of errors (section 30(e)) and erasure (section 34) are not modelled.",
+  "facts": {
+    "checkDay": "Nat",
+    "recordIsAdministrativeTrafficRegistry": "Bool",
+    "decisionUnderThisLawForTrafficViolation": "Bool",
+    "detailConcernsThatDecision": "Bool",
+    "decisionStandsCancelled": "Bool"
+  },
+  "when": "checkDay >= 20260208 and recordIsAdministrativeTrafficRegistry and decisionUnderThisLawForTrafficViolation and detailConcernsThatDecision and decisionStandsCancelled",
+  "requires": "recordIsAdministrativeTrafficRegistry and detailConcernsThatDecision and decisionStandsCancelled",
+  "examples": [
+    {
+      "input": {
+        "checkDay": 20260501,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "checkDay": 20260501,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "checkDay": 20260501,
+        "recordIsAdministrativeTrafficRegistry": false,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "checkDay": 20260501,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": false,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "checkDay": 20260501,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": false,
+        "decisionStandsCancelled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "checkDay": 20260208,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "checkDay": 20260207,
+        "recordIsAdministrativeTrafficRegistry": true,
+        "decisionUnderThisLawForTrafficViolation": true,
+        "detailConcernsThatDecision": true,
+        "decisionStandsCancelled": true
+      },
+      "supports": false
+    }
+  ]
+}

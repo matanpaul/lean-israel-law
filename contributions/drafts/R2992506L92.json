@@ -1,0 +1,88 @@
+{
+  "source": "R2992506L92:77d98cea33f0bcb8b0f7225c0a84f4ae5add79b60b93495ff1f71cc4129fda00",
+  "quote": "השר לא יצווה על מיזוגם של מוסדות חינוך רשמיים בשתי רשויות חינוך מקומיות או יותר, אלא אם נתן הודעה מוקדמת על כך בכתב לרשויות החינוך המקומיות הנוגעות בדבר",
+  "effect": "The minister is barred from ordering this merger.",
+  "limits": "Covers only the cross-authority bar in §10(b): official schools located in two or more local authorities, with no prior written notice to the authorities concerned. Does not cover the §10(a) ban on merging a state school with a state-religious school, or the power to order same-authority mergers. Assumes the minister acts under §10 and the schools are official (רשמיים) as defined elsewhere in the Act. Does not model the required opportunity for authorities to object, the content or timing of the notice, or any regulation under the Act. Treats 'notice given' as a proper prior written notice; whether a defective notice counts is unresolved. Absence of notice is the only route to the bar modelled here.",
+  "facts": {
+    "officialSchools": "Bool",
+    "crossAuthorities": "Bool",
+    "noticeGiven": "Bool",
+    "schoolCount": "Nat"
+  },
+  "when": "officialSchools and crossAuthorities and not noticeGiven and schoolCount > 1",
+  "requires": "officialSchools",
+  "examples": [
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": true,
+        "noticeGiven": false,
+        "schoolCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": true,
+        "noticeGiven": true,
+        "schoolCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchools": false,
+        "crossAuthorities": true,
+        "noticeGiven": false,
+        "schoolCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": false,
+        "noticeGiven": false,
+        "schoolCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": true,
+        "noticeGiven": false,
+        "schoolCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": true,
+        "noticeGiven": false,
+        "schoolCount": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": true,
+        "noticeGiven": true,
+        "schoolCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchools": true,
+        "crossAuthorities": false,
+        "noticeGiven": false,
+        "schoolCount": 3
+      },
+      "supports": false
+    }
+  ]
+}

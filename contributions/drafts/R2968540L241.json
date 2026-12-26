@@ -1,0 +1,79 @@
+{
+  "source": "R2968540L241:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "לא יפגע שום דבר האמור בפקודה זו בזכויותיו של המבוטח כלפי המבטח ביחס לעודף",
+  "effect": "This ordinance does not impair the insured's rights against the insurer for the excess.",
+  "limits": "Assumes the rights under §29 or §30 have passed to the third party, which this passage does not define. Liability amounts are assumed comparable in the same units and measured at the same time; the passage does not say how liability is measured. §32 is subject to §37, which limits settlements made after insolvency or liquidation; this draft does not model §37. Excludes the cases in §38 (voluntary liquidation for restructuring or merger, and the cases in §9(1), (2) and (4) of the Employees Compensation Ordinance, 1947), where the chapter does not apply. The rule preserves the insured's rights but does not itself create a claim or fix the amount of the excess; contract and other law decide that. Does not address the remainder rule in clause (2), which concerns the third party's rights against the insured. A failed test leaves other grounds open.",
+  "facts": {
+    "rightsTransferred": "Bool",
+    "excludedBySection38": "Bool",
+    "insurerToInsured": "Nat",
+    "insuredToThird": "Nat"
+  },
+  "when": "rightsTransferred and not excludedBySection38 and insurerToInsured > insuredToThird",
+  "requires": "insurerToInsured > 0",
+  "examples": [
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": false,
+        "insurerToInsured": 500,
+        "insuredToThird": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": false,
+        "insurerToInsured": 300,
+        "insuredToThird": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": false,
+        "insurerToInsured": 300,
+        "insuredToThird": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsTransferred": false,
+        "excludedBySection38": false,
+        "insurerToInsured": 500,
+        "insuredToThird": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": true,
+        "insurerToInsured": 500,
+        "insuredToThird": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": false,
+        "insurerToInsured": 1,
+        "insuredToThird": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsTransferred": true,
+        "excludedBySection38": false,
+        "insurerToInsured": 0,
+        "insuredToThird": 0
+      },
+      "supports": false
+    }
+  ]
+}

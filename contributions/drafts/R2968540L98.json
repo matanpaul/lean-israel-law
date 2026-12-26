@@ -1,0 +1,194 @@
+{
+  "source": "R2968540L98:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "קבעה הרשות תעריפי ביטוח לפול, יהיה מרכיב ההעמסה הצפוי למימון העלות לביטוח אופנועים במסגרת הפול בין 5.5 אחוזים ל-8 אחוזים מעלות הסיכון הטהור, ואולם בשנתיים שמיום י\"ח בתמוז התשע\"ח (1 ביולי 2018), במקום \"ל-8 אחוזים\" יקראו \"ל-8.5 אחוזים\".",
+  "effect": "Tests whether the expected motorcycle loading component under pool tariffs set by the Authority is within the share of the pure risk cost that section 7א(ב) requires. The range is 5.5% to 8%, with a ceiling of 8.5% in the two years from 1 July 2018.",
+  "limits": "All facts concern one set of pool tariffs and one day on which they apply. authoritySetPoolTariffs: the Authority (הרשות under section 1) set insurance tariffs for the pool (הפול, section 7(ד)). expectedMotorcycleLoading: the expected loading component (מרכיב ההעמסה, section 7א(א)) that finances the cost of insuring motorcycles within the pool, not the whole pool loading and not the cost actually incurred. pureRiskCost: עלות הסיכון הטהור as defined in section 7א(א). Both are amounts in agorot on the same basis, for example per the same premium. Motorcycle has the meaning in section 3(ג) of the Compensation Law, which is not in this text. Both ends of the range are read as inside it. settingYmd is the day the tariffs were set and appliesYmd the day of application tested, both valid dates written YYYYMMDD. A setting before 1 July 2018 is not claimed, because the text does not show when the present range began; an application day before the setting is not claimed either. Whether the two-year window goes by the day of setting or of application is open, so above 8% both must fall in it. On a Gregorian count it ends on 30 June 2020; whether a Hebrew-date count carries it into July 2020 is open, so above 8% nothing is claimed after 30 June 2020. excludedCompetitiveUse: the tariffs concern use of licensed competitive vehicles that section 51א takes outside the Ordinance. The tariff mechanism, actual pool results and remedies are not modelled. A false result is not by itself a finding that a tariff is invalid.",
+  "facts": {
+    "authoritySetPoolTariffs": "Bool",
+    "excludedCompetitiveUse": "Bool",
+    "expectedMotorcycleLoading": "Nat",
+    "pureRiskCost": "Nat",
+    "settingYmd": "Nat",
+    "appliesYmd": "Nat"
+  },
+  "when": "authoritySetPoolTariffs and not excludedCompetitiveUse and pureRiskCost > 0 and settingYmd >= 20180701 and appliesYmd >= settingYmd and expectedMotorcycleLoading * 1000 >= pureRiskCost * 55 and (expectedMotorcycleLoading * 1000 <= pureRiskCost * 80 or (expectedMotorcycleLoading * 1000 <= pureRiskCost * 85 and appliesYmd <= 20200630))",
+  "requires": "authoritySetPoolTariffs and expectedMotorcycleLoading * 1000 >= pureRiskCost * 55 and expectedMotorcycleLoading * 1000 <= pureRiskCost * 85",
+  "examples": [
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 6000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 5500,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 5499,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8001,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8500,
+        "pureRiskCost": 100000,
+        "settingYmd": 20190301,
+        "appliesYmd": 20190401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8501,
+        "pureRiskCost": 100000,
+        "settingYmd": 20190301,
+        "appliesYmd": 20190401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8500,
+        "pureRiskCost": 100000,
+        "settingYmd": 20180701,
+        "appliesYmd": 20180701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8500,
+        "pureRiskCost": 100000,
+        "settingYmd": 20200630,
+        "appliesYmd": 20200630
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8500,
+        "pureRiskCost": 100000,
+        "settingYmd": 20200701,
+        "appliesYmd": 20200701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 8300,
+        "pureRiskCost": 100000,
+        "settingYmd": 20200601,
+        "appliesYmd": 20200801
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 6000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20180630,
+        "appliesYmd": 20190101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 6000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20190301,
+        "appliesYmd": 20190228
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": false,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 6000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": true,
+        "expectedMotorcycleLoading": 6000,
+        "pureRiskCost": 100000,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authoritySetPoolTariffs": true,
+        "excludedCompetitiveUse": false,
+        "expectedMotorcycleLoading": 0,
+        "pureRiskCost": 0,
+        "settingYmd": 20210301,
+        "appliesYmd": 20210401
+      },
+      "supports": false
+    }
+  ]
+}

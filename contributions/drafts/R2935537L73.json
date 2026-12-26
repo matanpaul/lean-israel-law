@@ -1,0 +1,79 @@
+{
+  "source": "R2935537L73:e8ed42e138f432f21b8c46185ac911917c2723e8d77a7fb7856e1c5745187c63",
+  "quote": "אך אין החובה להחזרת הסעד חלה על העזבון אלא במידה שיש בו עודף על הדרוש לסיפוק מזונותיהם של הזכאים להם",
+  "effect": "The estate owes no repayment of this aid when its value does not exceed the dependants' maintenance needs.",
+  "limits": "Covers only the estate's repayment duty under a claim brought under §7. It does not limit a claim against the person himself, which the first clause allows. It does not define 'surplus', how the dependants' maintenance needs are measured, or who counts as an entitled dependant (זכאים); the facts assume these are already quantified in the same units. estateValue is assumed to be net value available after debts, which the passage does not state. The time limit in §8(ג) and any priority rules in other laws (e.g. inheritance law) are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "claimUnderSection7": "Bool",
+    "againstEstate": "Bool",
+    "estateValue": "Nat",
+    "dependantNeed": "Nat"
+  },
+  "when": "claimUnderSection7 and againstEstate and estateValue <= dependantNeed",
+  "requires": "againstEstate",
+  "examples": [
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": true,
+        "estateValue": 100,
+        "dependantNeed": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": true,
+        "estateValue": 150,
+        "dependantNeed": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": true,
+        "estateValue": 80,
+        "dependantNeed": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": false,
+        "estateValue": 80,
+        "dependantNeed": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderSection7": false,
+        "againstEstate": true,
+        "estateValue": 80,
+        "dependantNeed": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": true,
+        "estateValue": 0,
+        "dependantNeed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderSection7": true,
+        "againstEstate": true,
+        "estateValue": 101,
+        "dependantNeed": 100
+      },
+      "supports": false
+    }
+  ]
+}

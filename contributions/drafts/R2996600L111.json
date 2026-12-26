@@ -1,0 +1,117 @@
+{
+  "source": "R2996600L111:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(א) לבקשת הורה, רשאי בית המשפט לבטל את הסכמתו של ההורה למסירת ילדו לאימוץ אם מצא שהתקבלה באמצעים פסולים, או להרשות להורה לחזור בו מהסכמתו למסירת ילדו לאימוץ מטעמים מיוחדים שיירשמו, ובלבד שבמועד הגשת הבקשה טרם חלפו 60 ימים מיום מסירת הילד למי שהסכים לקבלו לביתו בכוונה לאמצו או מיום חתימת ההורה על כתב ההסכמה, לפי המאוחר, וטרם ניתן צו אימוץ; הבקשה תוגש לבית המשפט בטופס בקשה כפי שייקבע בתקנות.",
+  "effect": "בית המשפט רשאי לבטל את הסכמת ההורה או להרשות לו לחזור בו.",
+  "limits": "נבדק רק סעיף קטן (א). parentApplied מציין בקשה של ההורה. improperMeans מציין שבית המשפט מצא שההסכמה התקבלה באמצעים פסולים, ואז הוא רשאי לבטלה; specialReasons מציין טעמים מיוחדים שנרשמו, ואז הוא רשאי להתיר חזרה ממנה. daysSinceLaterEvent הוא מספר הימים שחלפו עד הגשת הבקשה מהמאוחר מבין מסירת הילד למי שהסכים לקבלו לשם אימוץ ויום החתימה על כתב ההסכמה; יום 60 עצמו אינו מוכרע. adoptionOrderGiven מציין שכבר ניתן צו אימוץ. זו סמכות שבשיקול דעת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "parentApplied": "Bool",
+    "improperMeans": "Bool",
+    "specialReasons": "Bool",
+    "daysSinceLaterEvent": "Nat",
+    "adoptionOrderGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(parentApplied and (improperMeans or specialReasons) and daysSinceLaterEvent < 60 and not adoptionOrderGiven) and not otherArrangement",
+  "requires": "parentApplied and not adoptionOrderGiven",
+  "examples": [
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentApplied": false,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": false,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": false,
+        "specialReasons": true,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 60,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 61,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 58,
+        "adoptionOrderGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentApplied": true,
+        "improperMeans": true,
+        "specialReasons": false,
+        "daysSinceLaterEvent": 59,
+        "adoptionOrderGiven": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

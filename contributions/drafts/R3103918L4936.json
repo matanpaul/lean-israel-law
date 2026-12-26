@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L4936:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "היות הזכאי לגמלה בעל אזרחות זרה או שינוי לעניין אזרחות כאמור.",
+  "effect": "הפרט נמנה עם הפרטים המשפיעים על הזכאות או על שיעורה.",
+  "limits": "citizenshipInfo מציין שהפרט עוסק באזרחות של הזכאי לגמלה. foreignCitizen מציין שהוא בעל אזרחות זרה, ו-changed שינוי לעניין אזרחות כזאת; די באחד. השפעת האזרחות על הזכאות עצמה אינה נבדקת. הרשימה היא לעניין סעיף 398(א2) לחוק הביטוח הלאומי. חובת הדיווח, המועד והסנקציה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "citizenshipInfo": "Bool",
+    "foreignCitizen": "Bool",
+    "changed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(citizenshipInfo and (foreignCitizen or changed)) and not otherArrangement",
+  "requires": "citizenshipInfo",
+  "examples": [
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "citizenshipInfo": false,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": false,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": false,
+        "changed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

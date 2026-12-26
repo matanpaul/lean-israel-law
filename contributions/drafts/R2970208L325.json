@@ -1,0 +1,79 @@
+{
+  "source": "R2970208L325:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "תחילתו של חוק זה בתום שלושה חודשים מיום פרסומו",
+  "effect": "Tests whether wording of this Law as first published had commenced on the day of a given event: the day must come after the three months from the Law's publication have ended.",
+  "limits": "threeMonthsLastDay and eventDay are whole days counted from the Law's publication day, which is day 0. threeMonthsLastDay is the last day of the three calendar months from publication of this Law; the caller works it out on the calendar under the general time-counting rules. The rule rejects a value below 89, the shortest three calendar months when the publication day itself is not counted. eventDay is the day of the act or event to which the wording is applied. wordingAsFirstPublished means that wording is part of the Law as first published; wording added or replaced by a later amendment has its own commencement and is not covered. The pinned source gives the Knesset's adoption date (1 May 1996) but not the publication date. Events before publication cannot be entered. The source states no transition rule for matters that began before commencement and continued after it, and none is decided here. Commencement does not by itself mean that a particular duty applies to the event.",
+  "facts": {
+    "wordingAsFirstPublished": "Bool",
+    "threeMonthsLastDay": "Nat",
+    "eventDay": "Nat"
+  },
+  "when": "wordingAsFirstPublished and threeMonthsLastDay >= 89 and eventDay > threeMonthsLastDay",
+  "requires": "eventDay > 89",
+  "examples": [
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 92,
+        "eventDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 92,
+        "eventDay": 92
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 92,
+        "eventDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 92,
+        "eventDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 89,
+        "eventDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 88,
+        "eventDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": true,
+        "threeMonthsLastDay": 93,
+        "eventDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingAsFirstPublished": false,
+        "threeMonthsLastDay": 92,
+        "eventDay": 1000
+      },
+      "supports": false
+    }
+  ]
+}

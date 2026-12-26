@@ -1,0 +1,247 @@
+{
+  "source": "R2933962L525:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "ביקש מפעיל של מעון יום לפעוטות בקשה כאמור בסעיף קטן (א), רשאי הממונה לתת לו רישיון הפעלה המתיר לו להמשיך ולהפעיל את כיתת הגן אף שלא מתקיימות ההוראות לפי [[סעיפים 6(א)(4)]] [[ו-7(א)]], ובלבד שיש לגבי אותה כיתת גן רישיון לפי [[חוק פיקוח על בתי ספר, התשכ\"ט-1969]]",
+  "effect": "Tests whether section 78(b) permits the supervisor to grant this operator an operating licence that lets the operator keep running this kindergarten class although sections 6(a)(4) and 7(a) are not met for it.",
+  "limits": "All facts concern one operator, one toddler day care (a place within the section 2 definition, with at least the first-addendum number of toddlers), one class in its area and one licence application. A true result is a discretion, not a duty: section 8 and the supervisor's judgment remain, and this rule creates no licence. childrenInClass counts only children as defined in section 2 (36 months reached on 31 December of the school year and compulsory education applies), not toddlers, so more than ten means at least 11; the text does not say on which day they are counted. The two 'OnEve' facts refer to the eve of the application date set for this day care, which is set in regulations not in the source. The three day inputs are calendar days on one shared scale: periodFirstDay and periodLastDay are the first and effective last day of the period the Minister set for the section 77(a) application (not in the source), and applicationFiledDay is the day it was filed. applicationStatesClassAndCount means the application states the wish to keep running this class and the number of children in it. otherLicenceConditionsMet means every section 6(a) condition is met apart from non-compliance with sections 6(a)(4) and 7(a) attributable to this class; no waiver is claimed for the rest of the day care. excludedUnderSection61 covers any exclusion in section 61(a) or (b). Not modelled: the licence condition on the class stands only while the school-supervision licence does, and the Director General of the Ministry of Education notifies the supervisor when that licence expires.",
+  "facts": {
+    "excludedUnderSection61": "Bool",
+    "operatorRanDaycareOnEve": "Bool",
+    "classRanInDaycareOnEve": "Bool",
+    "toddlersAndChildrenShareClass": "Bool",
+    "childrenInClass": "Nat",
+    "periodFirstDay": "Nat",
+    "periodLastDay": "Nat",
+    "applicationFiledDay": "Nat",
+    "applicationStatesClassAndCount": "Bool",
+    "classHasSchoolLicence": "Bool",
+    "otherLicenceConditionsMet": "Bool"
+  },
+  "when": "not excludedUnderSection61 and operatorRanDaycareOnEve and classRanInDaycareOnEve and toddlersAndChildrenShareClass and childrenInClass > 10 and applicationFiledDay >= periodFirstDay and applicationFiledDay <= periodLastDay and applicationStatesClassAndCount and classHasSchoolLicence and otherLicenceConditionsMet",
+  "requires": "classHasSchoolLicence and childrenInClass >= 11",
+  "examples": [
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 10,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 25,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": true,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": false,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": false,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": false,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 100,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 99,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 190,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 191,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": false,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": false,
+        "otherLicenceConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanDaycareOnEve": true,
+        "classRanInDaycareOnEve": true,
+        "toddlersAndChildrenShareClass": true,
+        "childrenInClass": 11,
+        "periodFirstDay": 100,
+        "periodLastDay": 190,
+        "applicationFiledDay": 150,
+        "applicationStatesClassAndCount": true,
+        "classHasSchoolLicence": true,
+        "otherLicenceConditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}

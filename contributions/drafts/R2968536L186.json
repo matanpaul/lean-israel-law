@@ -1,0 +1,63 @@
+{
+  "source": "R2968536L186:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "יעברו זכויותיו של המבטח כלפי מבטח המשנה לגבי אותו מקרה לקרן, על אף האמור בדין אחר",
+  "effect": "When the fund bears liability for the case and the insurer is under a licensed manager or in liquidation, the insurer's reinsurance rights for that case pass to the fund.",
+  "limits": "Applies only to rights against the reinsurer for the same case, and only where the fund's liability for that case exists under section 12(a)(2a) or (3). The cross-referenced rules are not formalized; the draft treats the fund's liability as a single input. Assumes the reinsurance covers the third-party liabilities at issue. Subsections (ב) and (ג) are not formalized: (ב) preserves the reinsurer's defences against the insurer as against the fund, and (ג) says the reinsurance contract and insurer conduct cannot reduce the fund's rights. The phrase 'על אף האמור בדין אחר' (notwithstanding other law) overrides other law but its scope is not modelled. Amounts, timing and procedure are not addressed. The 'under manager or liquidation' condition is combined into one Bool and treats 'מנהל מורשה' and 'פירוק' as equivalent for this purpose. Amendment history (תשמ\"ה, תשנ\"ג) is not checked against the source.",
+  "facts": {
+    "insurerUnderManagerOrLiquidation": "Bool",
+    "reinsuredForClaim": "Bool",
+    "fundLiableForCase": "Bool"
+  },
+  "when": "insurerUnderManagerOrLiquidation and reinsuredForClaim and fundLiableForCase",
+  "requires": "reinsuredForClaim",
+  "examples": [
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": true,
+        "reinsuredForClaim": true,
+        "fundLiableForCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": true,
+        "reinsuredForClaim": true,
+        "fundLiableForCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": true,
+        "reinsuredForClaim": false,
+        "fundLiableForCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": false,
+        "reinsuredForClaim": true,
+        "fundLiableForCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": false,
+        "reinsuredForClaim": false,
+        "fundLiableForCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerUnderManagerOrLiquidation": false,
+        "reinsuredForClaim": true,
+        "fundLiableForCase": false
+      },
+      "supports": false
+    }
+  ]
+}

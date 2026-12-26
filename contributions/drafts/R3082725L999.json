@@ -1,0 +1,77 @@
+{
+  "source": "R3082725L999:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) אירע אירוע בטיחותי עם נפגעים, לא יפעיל המנהל את סמכויותיו לפי [[סימן זה]], אלא אם כן קיבל את אישורה של משטרת ישראל לכך ובהתאם לתנאי האישור.",
+  "effect": "אסור למנהל להפעיל את סמכותו לפי הסימן.",
+  "limits": "נבדק רק סעיף קטן (א). incidentWithCasualties מציין אירוע בטיחותי עם נפגעים, כולל תקרית שבה נהרג או נפגע אדם. powerUnderPart מציין סמכות לפי סימן ט', אירוע בטיחותי. policeApproved מציין אישור של משטרת ישראל, ו-followsApprovalTerms שההפעלה תואמת את תנאי האישור; שניהם נדרשים. אירוע בלי נפגעים והנחיות המשטרה לפי (ב) ו-(ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "incidentWithCasualties": "Bool",
+    "powerUnderPart": "Bool",
+    "policeApproved": "Bool",
+    "followsApprovalTerms": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(incidentWithCasualties and powerUnderPart and (not policeApproved or not followsApprovalTerms)) and not otherArrangement",
+  "requires": "incidentWithCasualties",
+  "examples": [
+    {
+      "input": {
+        "incidentWithCasualties": true,
+        "powerUnderPart": true,
+        "policeApproved": false,
+        "followsApprovalTerms": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incidentWithCasualties": false,
+        "powerUnderPart": true,
+        "policeApproved": false,
+        "followsApprovalTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incidentWithCasualties": true,
+        "powerUnderPart": false,
+        "policeApproved": false,
+        "followsApprovalTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incidentWithCasualties": true,
+        "powerUnderPart": true,
+        "policeApproved": true,
+        "followsApprovalTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incidentWithCasualties": true,
+        "powerUnderPart": true,
+        "policeApproved": true,
+        "followsApprovalTerms": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incidentWithCasualties": true,
+        "powerUnderPart": true,
+        "policeApproved": false,
+        "followsApprovalTerms": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

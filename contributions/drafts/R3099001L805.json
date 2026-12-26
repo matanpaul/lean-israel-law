@@ -1,0 +1,97 @@
+{
+  "source": "R3099001L805:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "אישור המנהל או הנחיות המנהל הנדרשים בהתאם להוראות לפי [[חוק רישוי עסקים]], לסילוק פסולת שמקורה בשטח הנמצא בתחום תוכנית מטרו או בשטח סמוך לשטח כאמור, או לסילוק פסולת הנמצאת בו, יינתנו לחברה מבצעת לגבי כלל הפסולת שסילוקה נדרש בבקשה מסוימת של החברה המבצעת, בתוך 30 ימים ממועד פניית החברה המבצעת; בסעיף זה, \"המנהל\", \"סילוק\" ו\"פסולת\" - כהגדרתם לפי [[חוק רישוי עסקים]].",
+  "effect": "המענה הנדרש לסילוק הפסולת לא ניתן במועד.",
+  "limits": "companyApplied מציין פנייה של חברה מבצעת לקבלת אישור או הנחיות של המנהל לפי חוק רישוי עסקים. coveredWaste מציין פסולת שמקורה בתחום תוכנית מטרו או בשטח סמוך, או שנמצאת בו. responseForAllWaste מציין שעד היום הנבדק ניתן מענה לגבי כלל הפסולת שבבקשה. daysSinceApplication הוא מספר הימים מהפנייה; המועד הוא 30. תוכן האישור ותוצאת האיחור אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "companyApplied": "Bool",
+    "coveredWaste": "Bool",
+    "responseForAllWaste": "Bool",
+    "daysSinceApplication": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(companyApplied and coveredWaste and not responseForAllWaste and daysSinceApplication > 30) and not otherArrangement",
+  "requires": "companyApplied",
+  "examples": [
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyApplied": false,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": false,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": true,
+        "daysSinceApplication": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 32,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyApplied": true,
+        "coveredWaste": true,
+        "responseForAllWaste": false,
+        "daysSinceApplication": 31,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

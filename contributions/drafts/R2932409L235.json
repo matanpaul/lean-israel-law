@@ -1,0 +1,35 @@
+{
+  "source": "R2932409L235:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "אם התאונה אירעה בשעות העבודה של המבוטח, או אף לאחר מכן - אם מילוי התפקיד נמשך ברציפות לאחר שעות העבודה הרגילות; אולם אם התאונה אירעה תוך כדי ועקב השתתפות בישיבות ועד העובדים או האיגוד המקצועי וכן תוך כדי ועקב השתתפות בימי עיון מטעם האיגוד המקצועי הקשורים במילוי תפקידו של המבוטח כחבר ועד עובדים - גם אם היא אירעה בזמן אחר או במקום אחר.",
+  "effect": "Tests whether an accident that section 36(5) of the Law deals with meets the condition in reg 43א(a)(2). It must happen in the insured's working hours or an unbroken continuation of the duty after them, or, even at another time or place, during and because of a committee or union meeting or a qualifying union study day.",
+  "limits": "All facts concern one accident to one insured person. underSection36Para5 is an outside finding that the accident is of the kind section 36(5) of the Law deals with; the Law's text is not in this source, so a true result does not by itself make it a work accident. The four minute fields are minutes counted from 00:00 on the day the insured's working period began, running past 1440 into later days. workStartMinute and workEndMinute are the start and end of the insured's regular working hours, both included. dutyContinuedUntilMinute is the last minute to which the duty ran without a break after the end of those hours, or 0 if it did not continue. duringAndDueToMeeting means participation in meetings of the workers' committee or the trade union, and duringAndDueToStudyDay means participation in a study day, with the accident both during and because of it. The word 'וכן' between meetings and study days is read as either one, not both together. The requirements that the study day be on behalf of the trade union and related to the insured's role as a committee member are read as applying to study days only. Paragraph (a)(1), on section 36(4), is not modelled. The regulation was amended; commencement dates are not in this source.",
+  "facts": {
+    "underSection36Para5": "Bool",
+    "accidentMinute": "Nat",
+    "workStartMinute": "Nat",
+    "workEndMinute": "Nat",
+    "dutyContinuedUntilMinute": "Nat",
+    "duringAndDueToMeeting": "Bool",
+    "duringAndDueToStudyDay": "Bool",
+    "studyDayByTradeUnion": "Bool",
+    "studyDayRelatedToCommitteeRole": "Bool"
+  },
+  "when": "underSection36Para5 and ((accidentMinute >= workStartMinute and (accidentMinute <= workEndMinute or accidentMinute <= dutyContinuedUntilMinute)) or duringAndDueToMeeting or (duringAndDueToStudyDay and studyDayByTradeUnion and studyDayRelatedToCommitteeRole))",
+  "requires": "underSection36Para5 and (accidentMinute >= workStartMinute or duringAndDueToMeeting or duringAndDueToStudyDay)",
+  "examples": [
+    {"input": {"underSection36Para5": true, "accidentMinute": 600, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 480, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 479, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": false},
+    {"input": {"underSection36Para5": true, "accidentMinute": 960, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 961, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": false},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1100, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 1100, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1101, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 1100, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": false},
+    {"input": {"underSection36Para5": true, "accidentMinute": 300, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": true, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1200, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": true, "studyDayByTradeUnion": true, "studyDayRelatedToCommitteeRole": true}, "supports": true},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1200, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": true, "studyDayByTradeUnion": true, "studyDayRelatedToCommitteeRole": false}, "supports": false},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1200, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": true, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": true}, "supports": false},
+    {"input": {"underSection36Para5": true, "accidentMinute": 1200, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": true, "studyDayRelatedToCommitteeRole": true}, "supports": false},
+    {"input": {"underSection36Para5": false, "accidentMinute": 600, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": false, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": false},
+    {"input": {"underSection36Para5": false, "accidentMinute": 1200, "workStartMinute": 480, "workEndMinute": 960, "dutyContinuedUntilMinute": 0, "duringAndDueToMeeting": true, "duringAndDueToStudyDay": false, "studyDayByTradeUnion": false, "studyDayRelatedToCommitteeRole": false}, "supports": false}
+  ]
+}

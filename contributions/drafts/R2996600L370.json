@@ -1,0 +1,217 @@
+{
+  "source": "R2996600L370:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "עמותה מוכרת לא תדרוש ממבקש, לא תגבה ולא תקבל ממנו במישרין או בעקיפין, תשלומים בעבורה או בעבור אחר, בעד פעילותה באימוץ בין־ארצי בארץ ובמדינת החוץ, אלא עבור הוצאות שהוציאה בפועל בפעילותה באימוץ כאמור, ועבור שירותים שקבע שר העבודה והרווחה, הכל בשיעור שלא יעלה על הסכומים המרביים שקבע, ורשאי הוא לקבוע סכומים כאמור במטבע חוץ.",
+  "effect": "Tests whether section 28לג bars a recognised association from demanding, collecting or receiving one charge from an applicant for its intercountry-adoption work, because the charge exceeds what the association actually spent and is not for a service the minister set, or because it exceeds the maximum the minister set.",
+  "limits": "All facts concern one association, one applicant (section 28ז(a)) and one charge item; a bill that mixes items is split first. soughtFromApplicant: the association demands, collects or receives the charge from this applicant, directly or indirectly, for itself or for another. forIntercountryActivity: it is for the association's intercountry-adoption work, in Israel or in the foreign state. forServiceSetByMinister: it is for a service that the Minister of Labour and Welfare set for this purpose. actualExpense: what the association has actually spent in that work on the item charged for, 0 if nothing. 'Actually spent' is read literally, so money asked in advance and not yet spent is caught unless it is for a set service; any rule on advances in the regulations was not read. maximumSet: the minister set a maximum that applies to this item; maximumAmount is that maximum and is ignored when maximumSet is false. All three amounts are whole numbers of the smallest unit of the currency in which the maximum is stated (it may be a foreign currency), and all three cover the same item and period; a ceiling running over several items, exchange rates and the conversion day are not modelled. Actual expenses and set services are read as two separate permitted heads, both subject to the maximum; a narrower reading that requires both would bar more. The maximum-payment regulations noted in the source were not read. The pinned source carries amendment notes but no commencement date, so whether this wording applied on the day of the demand, collection or receipt is asked as a fact. Section 28לד, the consideration offence in section 32 and the offence in section 33(b) are not tested. A false result does not clear the charge.",
+  "facts": {
+    "wordingInForceOnPaymentDay": "Bool",
+    "associationRecognised": "Bool",
+    "soughtFromApplicant": "Bool",
+    "forIntercountryActivity": "Bool",
+    "forServiceSetByMinister": "Bool",
+    "chargedAmount": "Nat",
+    "actualExpense": "Nat",
+    "maximumSet": "Bool",
+    "maximumAmount": "Nat"
+  },
+  "when": "wordingInForceOnPaymentDay and associationRecognised and soughtFromApplicant and forIntercountryActivity and ((not forServiceSetByMinister and chargedAmount > actualExpense) or (maximumSet and chargedAmount > maximumAmount))",
+  "requires": "chargedAmount > actualExpense or (maximumSet and chargedAmount > maximumAmount)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 500,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 499,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": true,
+        "chargedAmount": 1000,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": true,
+        "chargedAmount": 1001,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 1000,
+        "actualExpense": 1000,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 1200,
+        "actualExpense": 1500,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": true,
+        "chargedAmount": 5000,
+        "actualExpense": 0,
+        "maximumSet": false,
+        "maximumAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": false,
+        "maximumAmount": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 0,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": false,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": false,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": false,
+        "forIntercountryActivity": true,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnPaymentDay": true,
+        "associationRecognised": true,
+        "soughtFromApplicant": true,
+        "forIntercountryActivity": false,
+        "forServiceSetByMinister": false,
+        "chargedAmount": 500,
+        "actualExpense": 0,
+        "maximumSet": true,
+        "maximumAmount": 1000
+      },
+      "supports": false
+    }
+  ]
+}

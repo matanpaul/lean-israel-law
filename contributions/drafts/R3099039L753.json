@@ -1,0 +1,70 @@
+{
+  "source": "R3099039L753:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(ה) רשם של בית משפט שהחל בדיון ונתמנה שופט תעבורה, יהיה מוסמך לסיים את הדיון תוך שלושה חודשים מיום שנתמנה כאמור.",
+  "effect": "שופט התעבורה מוסמך לסיים את הדיון.",
+  "limits": "נבדק רק סעיף קטן (ה). beganAsRegistrar מציין רשם של בית משפט שהחל בדיון. appointedTrafficJudge מציין שהוא התמנה לאחר מכן לשופט תעבורה. monthsSinceAppointment הוא מספר החודשים מיום המינוי ועד סיום הדיון; שלושה חודשים בדיוק נכללים. כשירות למינוי ודיונים חדשים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "beganAsRegistrar": "Bool",
+    "appointedTrafficJudge": "Bool",
+    "monthsSinceAppointment": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(beganAsRegistrar and appointedTrafficJudge and monthsSinceAppointment <= 3) and not otherArrangement",
+  "requires": "beganAsRegistrar",
+  "examples": [
+    {
+      "input": {
+        "beganAsRegistrar": true,
+        "appointedTrafficJudge": true,
+        "monthsSinceAppointment": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beganAsRegistrar": false,
+        "appointedTrafficJudge": true,
+        "monthsSinceAppointment": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beganAsRegistrar": true,
+        "appointedTrafficJudge": false,
+        "monthsSinceAppointment": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beganAsRegistrar": true,
+        "appointedTrafficJudge": true,
+        "monthsSinceAppointment": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beganAsRegistrar": true,
+        "appointedTrafficJudge": true,
+        "monthsSinceAppointment": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beganAsRegistrar": true,
+        "appointedTrafficJudge": true,
+        "monthsSinceAppointment": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

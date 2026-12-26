@@ -1,0 +1,87 @@
+{
+  "source": "R2968536L78:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "(ב) לא הגיש המבקש את התביעה העיקרית עד המועד האחרון, יופסק התשלום התכוף מאותו מועד; הגיש המבקש את התביעה העיקרית וביטלה לאחר מכן, יופסק התשלום התכוף מיום ביטול התביעה.",
+  "effect": "יש להפסיק את התשלום התכוף.",
+  "limits": "נבדק רק סעיף קטן (ב). courtOrderedPayment מציין שבית המשפט החליט על תשלום תכוף. deadlinePassed מציין שחלף המועד האחרון שקבע בית המשפט להגשת התביעה העיקרית. mainClaimFiled מציין שהיא הוגשה עד אותו מועד, ו-mainClaimWithdrawn שהמבקש ביטל אותה לאחר שהוגשה. ההפסקה היא מהמועד האחרון או מיום ביטול התביעה, לפי העניין. החזר סכומים שכבר שולמו אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "courtOrderedPayment": "Bool",
+    "deadlinePassed": "Bool",
+    "mainClaimFiled": "Bool",
+    "mainClaimWithdrawn": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(courtOrderedPayment and ((deadlinePassed and not mainClaimFiled) or (mainClaimFiled and mainClaimWithdrawn))) and not otherArrangement",
+  "requires": "courtOrderedPayment",
+  "examples": [
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": true,
+        "mainClaimFiled": false,
+        "mainClaimWithdrawn": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedPayment": false,
+        "deadlinePassed": true,
+        "mainClaimFiled": false,
+        "mainClaimWithdrawn": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": false,
+        "mainClaimFiled": false,
+        "mainClaimWithdrawn": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": true,
+        "mainClaimFiled": true,
+        "mainClaimWithdrawn": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": true,
+        "mainClaimFiled": true,
+        "mainClaimWithdrawn": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": false,
+        "mainClaimFiled": true,
+        "mainClaimWithdrawn": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedPayment": true,
+        "deadlinePassed": true,
+        "mainClaimFiled": false,
+        "mainClaimWithdrawn": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

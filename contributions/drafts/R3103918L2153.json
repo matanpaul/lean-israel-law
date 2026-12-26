@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2153:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "תקופת האכשרה המזכה לגמלת סיעוד היא 12 חודשים רצופים בתכוף לפני הגשת התביעה לגמלה.",
+  "effect": "הושלמה תקופת האכשרה לגמלת סיעוד.",
+  "limits": "claimFiled מציין שהוגשה תביעה לגמלת סיעוד. continuousMonths הוא מספר חודשי הביטוח הרצופים, 12 לפחות, ו-immediatelyBeforeClaim מציין שהרצף הוא בתכוף לפני הגשת התביעה. חישוב חודשי הביטוח, מידת התלות ויתר תנאי הזכאות אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimFiled": "Bool",
+    "continuousMonths": "Nat",
+    "immediatelyBeforeClaim": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(claimFiled and continuousMonths >= 12 and immediatelyBeforeClaim) and not otherArrangement",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "claimFiled": true,
+        "continuousMonths": 12,
+        "immediatelyBeforeClaim": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "continuousMonths": 12,
+        "immediatelyBeforeClaim": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "continuousMonths": 12,
+        "immediatelyBeforeClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "continuousMonths": 11,
+        "immediatelyBeforeClaim": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "continuousMonths": 13,
+        "immediatelyBeforeClaim": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "continuousMonths": 12,
+        "immediatelyBeforeClaim": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

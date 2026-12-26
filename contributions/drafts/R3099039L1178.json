@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L1178:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יוסמך מפקח לפי הוראות סעיף קטן (א), אלא אם כן מתקיימים בו כל אלה",
+  "effect": "A ministry employee who fails any of the three listed conditions cannot be authorized as an inspector under this section.",
+  "limits": "Models only the conjunctive eligibility test in section 61ז(ב) for authorization under 61ז(א). Condition (1) turns on the minister's judgment about which offenses make a person unsuitable; the fact noDisqualifyingCharge is a simplification that assumes the minister's judgment is already applied to the person's record. Condition (2) training content and condition (3) additional conditions are set by the minister's directions, which are not in the passage, so they are opaque booleans. The rule that the employee must be a ministry employee is taken from 61ז(א) and is modeled as a requirement. The effect does not say whether an eligible person must be authorized, whether an authorization can be revoked, or how the national security minister consent in 61ט(ב)(2) changes training requirements. It also does not address whether a conviction or indictment for a non-disqualifying offense is relevant. A failed test would leave other grounds open.",
+  "facts": {
+    "isMinistryEmployee": "Bool",
+    "noDisqualifyingCharge": "Bool",
+    "trained": "Bool",
+    "extraConditionsMet": "Bool"
+  },
+  "when": "isMinistryEmployee and (not noDisqualifyingCharge or not trained or not extraConditionsMet)",
+  "requires": "isMinistryEmployee",
+  "examples": [
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "noDisqualifyingCharge": true,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "noDisqualifyingCharge": false,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "noDisqualifyingCharge": true,
+        "trained": false,
+        "extraConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "noDisqualifyingCharge": true,
+        "trained": true,
+        "extraConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "noDisqualifyingCharge": false,
+        "trained": false,
+        "extraConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": false,
+        "noDisqualifyingCharge": true,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": false,
+        "noDisqualifyingCharge": false,
+        "trained": false,
+        "extraConditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}

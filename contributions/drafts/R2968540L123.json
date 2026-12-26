@@ -1,0 +1,87 @@
+{
+  "source": "R2968540L123:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "פרטי מידע שחובה על מבטח למסור לכל אחד ממאגרי המידע; פרטי המידע כאמור לא יכללו פרטים בדבר דתם, לאומם או מוצאם של המבוטחים",
+  "effect": "Tests whether section 11א(b)(1) bars a data item from the details that regulations oblige insurers to give to the motor insurance databases, because it is a detail about the insureds' religion, nationality or origin.",
+  "limits": "All facts concern one data item. itemInInsurerReportingDuty means regulations under section 11א make, or are proposed to make, the item one that an insurer must give to either database (risk-cost or fraud detection). Each of the three detail facts means the item is a detail about that attribute of the insureds themselves; a detail about another person does not count. Nationality translates the word לאום; whether citizenship is included is left open and entered as false. Whether an indirect indicator of religion, nationality or origin is caught is left open and entered as false. Whether the bar also reaches what an insured gives the insurer under subsection (b)(2), or information given to a database without a duty, is left open, and the rule claims nothing for it. Section 51א takes use of a competitive vehicle holding a competitive vehicle licence out of the Ordinance, except such use in sport driving on a connecting section or in non-sport driving that was permitted under section 12(d) of the Sport Driving Law. excludedCompetitiveVehicleMatter is true when the item concerns only such excluded use. Connecting-section sport driving without that permission is also entered as true, because whether it needs the permission is left open. Not modelled: the use limits in subsection (c), approval of the regulations by the Knesset committee under subsection (d), other laws such as privacy law, and whether any regulations were made. A false result does not show that the item may be required.",
+  "facts": {
+    "itemInInsurerReportingDuty": "Bool",
+    "detailOfInsuredsReligion": "Bool",
+    "detailOfInsuredsNationality": "Bool",
+    "detailOfInsuredsOrigin": "Bool",
+    "excludedCompetitiveVehicleMatter": "Bool"
+  },
+  "when": "itemInInsurerReportingDuty and (detailOfInsuredsReligion or detailOfInsuredsNationality or detailOfInsuredsOrigin) and not excludedCompetitiveVehicleMatter",
+  "requires": "itemInInsurerReportingDuty and (detailOfInsuredsReligion or detailOfInsuredsNationality or detailOfInsuredsOrigin)",
+  "examples": [
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": true,
+        "detailOfInsuredsNationality": false,
+        "detailOfInsuredsOrigin": false,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": false,
+        "detailOfInsuredsNationality": true,
+        "detailOfInsuredsOrigin": false,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": false,
+        "detailOfInsuredsNationality": false,
+        "detailOfInsuredsOrigin": true,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": false,
+        "detailOfInsuredsNationality": false,
+        "detailOfInsuredsOrigin": false,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": false,
+        "detailOfInsuredsReligion": true,
+        "detailOfInsuredsNationality": false,
+        "detailOfInsuredsOrigin": false,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": false,
+        "detailOfInsuredsNationality": false,
+        "detailOfInsuredsOrigin": true,
+        "excludedCompetitiveVehicleMatter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemInInsurerReportingDuty": true,
+        "detailOfInsuredsReligion": true,
+        "detailOfInsuredsNationality": true,
+        "detailOfInsuredsOrigin": true,
+        "excludedCompetitiveVehicleMatter": false
+      },
+      "supports": true
+    }
+  ]
+}

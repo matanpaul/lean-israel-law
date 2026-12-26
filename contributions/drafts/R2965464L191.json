@@ -1,0 +1,189 @@
+{
+  "source": "R2965464L191:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "תוך 14 ימים מתאריך הרישום האחרון תמציא רשות חינוך מקומית למנהל המחוז רשימת הילדים שנרשמו לגני הילדים בשני העתקים. הרשימות ייערכו לפי הבחירה בין גני ילדים ממלכתיים לבין גני ילדים ממלכתיים דתיים ולבין גני ילדים שאינם מוסדות רשמיים שאליהם נרשמו התלמידים לפי [[תקנה 25]].",
+  "effect": "Tests whether a local education authority's list of children registered to kindergartens meets regulation 18(c): the whole list, arranged by the kind of kindergarten chosen, was delivered to the district director in two copies within the 14-day period from the last registration date.",
+  "limits": "All facts concern one local education authority, one registration round and its list. listFurnishedByLocalAuthority: the authority that held the registration supplied the list. furnishedToDistrictDirector: it was supplied to the district director of the Ministry of Education. listsAllRegisteredKindergartenChildren: it includes every child registered to kindergartens in that round. arrangedByKindergartenChoice: it is arranged by the choice among state kindergartens, state-religious kindergartens, and kindergartens that are not official institutions to which children were registered under regulation 25. copiesFurnished is the number of copies delivered; more than two is taken to include the two required. lastRegistrationDay, effectiveLastDay and furnishedDay are day numbers on one running count (a larger number is later). lastRegistrationDay is taken to be the last registration day set under regulation 6(a); whether later registrations, such as at the year-round office under 6(c), move it or call for another list is open. furnishedDay is the day of delivery. effectiveLastDay is the last day of the period, at least 14 days after lastRegistrationDay; any rest-day or lawful extension is decided outside the rule, and nothing is claimed if effectiveLastDay is under 14 days after it. A delivery before the last registration day is not claimed. The form of the list and the changes regulations 41 and 44G may require are not tested. A false result does not by itself establish a breach or affect any registration. Current force and commencement were not checked.",
+  "facts": {
+    "listFurnishedByLocalAuthority": "Bool",
+    "furnishedToDistrictDirector": "Bool",
+    "listsAllRegisteredKindergartenChildren": "Bool",
+    "arrangedByKindergartenChoice": "Bool",
+    "copiesFurnished": "Nat",
+    "lastRegistrationDay": "Nat",
+    "effectiveLastDay": "Nat",
+    "furnishedDay": "Nat"
+  },
+  "when": "listFurnishedByLocalAuthority and furnishedToDistrictDirector and listsAllRegisteredKindergartenChildren and arrangedByKindergartenChoice and copiesFurnished >= 2 and effectiveLastDay >= lastRegistrationDay + 14 and furnishedDay >= lastRegistrationDay and furnishedDay <= effectiveLastDay",
+  "requires": "furnishedDay >= lastRegistrationDay and furnishedDay <= effectiveLastDay",
+  "examples": [
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 114
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 116,
+        "furnishedDay": 116
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 113,
+        "furnishedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 1,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 3,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": false,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": false,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": false,
+        "arrangedByKindergartenChoice": true,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFurnishedByLocalAuthority": true,
+        "furnishedToDistrictDirector": true,
+        "listsAllRegisteredKindergartenChildren": true,
+        "arrangedByKindergartenChoice": false,
+        "copiesFurnished": 2,
+        "lastRegistrationDay": 100,
+        "effectiveLastDay": 114,
+        "furnishedDay": 110
+      },
+      "supports": false
+    }
+  ]
+}

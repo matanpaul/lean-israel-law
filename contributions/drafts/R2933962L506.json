@@ -1,0 +1,128 @@
+{
+  "source": "R2933962L506:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "בתקנות לפי [[סעיף 7]], רשאי השר לקבוע כי הוראות התקנות יחולו בהדרגה, בהתאם למספר הפעוטות השוהים במעון היום לפעוטות, החל במועד שייקבע בהן (בחוק זה - מועד ההחלה), ובלבד שבתוך חמש שנים ממועד פרסומן של תקנות ראשונות לפי [[סעיף 7]] הן יחולו על כל מעונות היום לפעוטות.",
+  "effect": "Tests whether a schedule that phases in regulations under section 7 stays within section 75(b): it is phased by the number of toddlers, starts on days set in the regulations and reaches every toddler day care within five years of publication of the first section 7 regulations.",
+  "limits": "All facts concern one phasing schedule. latestStartDay is the latest day on which the provisions start to apply to any toddler day care under that schedule, counted in days from the publication day of the first section 7 regulations (day 0), even if the schedule sits in later regulations. fiveYearLastDay is the effective last day of the five-year period on the same scale, supplied by the caller: it is at least 1826 (five years from a 2021 publication) and may be later, for example when the period ends on a rest day. The publication date is not in the source. everyDaycareGetsStartDay covers every toddler day care to which the Law applies (the section 2 definition with the first-addendum number, without those excluded by section 61). A true result only means this rule finds the schedule inside section 75(b): committee approval under section 7(a), other section 7 requirements and the content of the conditions are not tested. A false result does not say that any regulation is void or whether a day care is bound by it. Different conditions by type of day care or age under section 7(b) are not tested as phasing. The one-year deadline and six-monthly reports of section 75(a) are not modelled.",
+  "facts": {
+    "scheduleInSection7Regulations": "Bool",
+    "phasedByNumberOfToddlers": "Bool",
+    "startDaysSetInRegulations": "Bool",
+    "everyDaycareGetsStartDay": "Bool",
+    "latestStartDay": "Nat",
+    "fiveYearLastDay": "Nat"
+  },
+  "when": "scheduleInSection7Regulations and phasedByNumberOfToddlers and startDaysSetInRegulations and everyDaycareGetsStartDay and fiveYearLastDay >= 1826 and latestStartDay <= fiveYearLastDay",
+  "requires": "everyDaycareGetsStartDay and latestStartDay <= fiveYearLastDay",
+  "examples": [
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1826
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1826,
+        "fiveYearLastDay": 1826
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1827,
+        "fiveYearLastDay": 1826
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1828,
+        "fiveYearLastDay": 1828
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1825
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 0,
+        "fiveYearLastDay": 1826
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": false,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1826
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": false,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1826
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": false,
+        "everyDaycareGetsStartDay": true,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1826
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleInSection7Regulations": true,
+        "phasedByNumberOfToddlers": true,
+        "startDaysSetInRegulations": true,
+        "everyDaycareGetsStartDay": false,
+        "latestStartDay": 1095,
+        "fiveYearLastDay": 1826
+      },
+      "supports": false
+    }
+  ]
+}

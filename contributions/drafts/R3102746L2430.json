@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L2430:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אם הטיל עליו בית המשפט עונש של פסילה מהחזיק רישיון נהיגה לתקופה העולה על שלושה חודשים - בחינה עיונית ובחינה מעשית;",
+  "effect": "A new driver must pass a practical driving test before the license is renewed.",
+  "limits": "Covers only the practical-test requirement of clause (2). Does not model the theory test of clauses (1) and (2), or the medical checks of clause (3). Assumes the disqualification was imposed by a court, as the text requires, and is measured in whole months. 'נהג חדש' and the Third Schedule offence and violation lists are not defined in this passage and are taken as given. Assumes the offence or final decision is one listed in those schedules (scheduledOffence). Does not model the case of failing the test. Does not model the boundary case of exactly 3 months, which falls under clause (1) and requires only a theory test. Based on the pinned revision, which may not reflect later amendments.",
+  "facts": {
+    "newDriver": "Bool",
+    "scheduledOffence": "Bool",
+    "courtDisqualMonths": "Nat"
+  },
+  "when": "newDriver and scheduledOffence and courtDisqualMonths > 3",
+  "requires": "newDriver",
+  "examples": [
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": false,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": false,
+        "courtDisqualMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "scheduledOffence": true,
+        "courtDisqualMonths": 1
+      },
+      "supports": false
+    }
+  ]
+}

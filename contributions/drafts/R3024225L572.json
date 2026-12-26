@@ -1,0 +1,117 @@
+{
+  "source": "R3024225L572:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית אחרת, ובכלל זה כמה פעולות הקשורות בעסקה אחת, ששוויין עולה על 100,000 שקלים חדשים, אלא אם כן ניתנה הסמכה מפורשת בהנחיות מקדימות; ניתנה הסמכה מפורשת כאמור, תובא לאישור בית המשפט פעולה משפטית כאמור ששווייה עולה על 500,000 שקלים חדשים",
+  "effect": "The appointed guardian is not authorized to represent the person in this other legal act without prior approval, because of its value (§47(a)(5c)).",
+  "limits": "Covers only the value ground in §47(a)(5c). Whether the act is an 'other' legal act (not governed by another paragraph of §47(a)) is an external classification. valueNis is the externally determined total value in whole new shekels of the act, including several acts connected to one transaction. expressAuthorization means an express authorization in advance directives that covers this act; its validity and scope are external judgments. The text says an authorized act worth over 500,000 is brought to court approval; this draft reads it as subject to the prior approval required by the opening of §47(a), under §74A, whose procedure is not modeled. urgentSpecialCase stands for urgency to protect the person's interests in a special case, where §47(b) lets the guardian request retroactive approval; the draft then draws no prior-approval conclusion, and this does not mean that no approval is needed. exemptByRegulations means an exemption set under §47(c); whether any such regulations exist is not checked. Other grounds for approval, including §47(a)(6) and §48 conflicts of interest, are omitted. A failed test does not mean the guardian is authorized to act.",
+  "facts": {
+    "appointedGuardian": "Bool",
+    "otherLegalAct": "Bool",
+    "valueNis": "Nat",
+    "expressAuthorization": "Bool",
+    "urgentSpecialCase": "Bool",
+    "exemptByRegulations": "Bool"
+  },
+  "when": "appointedGuardian and otherLegalAct and not urgentSpecialCase and not exemptByRegulations and ((not expressAuthorization and valueNis > 100000) or valueNis > 500000)",
+  "requires": "appointedGuardian and valueNis > 100000",
+  "examples": [
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 100001,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 100000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 500000,
+        "expressAuthorization": true,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 500001,
+        "expressAuthorization": true,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 600000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedGuardian": false,
+        "otherLegalAct": true,
+        "valueNis": 600000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": false,
+        "valueNis": 600000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 200000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": true,
+        "exemptByRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedGuardian": true,
+        "otherLegalAct": true,
+        "valueNis": 200000,
+        "expressAuthorization": false,
+        "urgentSpecialCase": false,
+        "exemptByRegulations": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R2996600L205:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "מוסמך לענין חוק זה גם בית דין דתי, והוא כשנתקיימו שתי אלה",
+  "effect": "A religious court has jurisdiction under this law when both written consents in §27(a) are given, with Attorney General consent if the adoptee cannot understand the matter or is under 9.",
+  "limits": "Models only the two conditions in §27(a) (lines 206-208) and the AG-consent proviso for the adoptee. The parents' or adopters' consent is collapsed into one Bool, although the text says 'as the case may be'. The cross-reference to §9 for the form of parental consent is not modeled. 'Capable of understanding the matter' is a judgment, taken as a Bool. The age cutoff is read as adoptee age >= 9 needs no AG consent; the boundary at exactly 9 follows the text's 'under 9' wording. The overriding of §26 ('notwithstanding §26') is not modeled, so the rule does not say which court is the default. §27(b) procedural duties and §§28-39 cross-references are not modeled. No revocation of consent is modeled. Assumes the court is a qualifying religious court. A failed test leaves other grounds open.",
+  "facts": {
+    "parentsConsentedWriting": "Bool",
+    "adopteeConsentedWriting": "Bool",
+    "adopteeCouldUnderstand": "Bool",
+    "adopteeAge": "Nat",
+    "agConsented": "Bool"
+  },
+  "when": "parentsConsentedWriting and adopteeConsentedWriting and (adopteeCouldUnderstand and adopteeAge >= 9 or agConsented)",
+  "requires": "parentsConsentedWriting and adopteeConsentedWriting",
+  "examples": [
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 12,
+        "agConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": false,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 12,
+        "agConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": false,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 12,
+        "agConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 9,
+        "agConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 8,
+        "agConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": true,
+        "adopteeAge": 8,
+        "agConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": false,
+        "adopteeAge": 12,
+        "agConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentsConsentedWriting": true,
+        "adopteeConsentedWriting": true,
+        "adopteeCouldUnderstand": false,
+        "adopteeAge": 12,
+        "agConsented": true
+      },
+      "supports": true
+    }
+  ]
+}

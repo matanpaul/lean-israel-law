@@ -1,0 +1,95 @@
+{
+  "source": "R3102686L303:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "דרך ההגעה של אדם עם מוגבלות משטח ציבורי הגובל בבית חולים קיים, לשטחי חוץ של בית חולים קיים, לכניסה אליו ובתוכו, למקומות שבהם ניתן שירות ציבורי לכלל הציבור, היא הדרך שכלל הציבור משתמש בה; לעניין זה, סטייה מקטע דרך שבה הולך כלל הציבור לשם התגברות על הפרש גובה לא תיחשב כאי-עמידה בדרישה האמורה. הותקנה דרך נגישה לאחר יום התחילה, תהיה סטייה כאמור בסמוך ככל האפשר לדרך שבה הולך כלל הציבור.",
+  "effect": "דרך ההגעה אינה הדרך שכלל הציבור משתמש בה.",
+  "limits": "hospitalRoute מציין דרך הגעה של אדם עם מוגבלות לבית חולים קיים או בתוכו, למקום שבו ניתן שירות לציבור. samePublicRoute מציין שזו הדרך של כלל הציבור. levelDetour מציין סטייה רק לשם התגברות על הפרש גובה, שמותרת. builtAfterStart מציין שהדרך הנגישה הותקנה לאחר יום התחילה, ואז נדרש גם detourNearby, סטייה סמוכה ככל האפשר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "hospitalRoute": "Bool",
+    "samePublicRoute": "Bool",
+    "levelDetour": "Bool",
+    "builtAfterStart": "Bool",
+    "detourNearby": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(hospitalRoute and not samePublicRoute and not (levelDetour and (detourNearby or not builtAfterStart))) and not otherArrangement",
+  "requires": "hospitalRoute",
+  "examples": [
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": false,
+        "levelDetour": false,
+        "builtAfterStart": true,
+        "detourNearby": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalRoute": false,
+        "samePublicRoute": false,
+        "levelDetour": false,
+        "builtAfterStart": true,
+        "detourNearby": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": true,
+        "levelDetour": false,
+        "builtAfterStart": true,
+        "detourNearby": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": false,
+        "levelDetour": true,
+        "builtAfterStart": true,
+        "detourNearby": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": false,
+        "levelDetour": true,
+        "builtAfterStart": true,
+        "detourNearby": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": false,
+        "levelDetour": true,
+        "builtAfterStart": false,
+        "detourNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalRoute": true,
+        "samePublicRoute": false,
+        "levelDetour": false,
+        "builtAfterStart": true,
+        "detourNearby": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "source": "R2934456L22:8b64f48011418ac75738f80125c1c4919b2bad21c51a9d67e7d818fd331e5d74",
+  "quote": "שונה שיעור מס ערך מוסף, יותאמו התשלומים שהמדינה מעבירה למפעילי התחבורה הציבורית למימון הפעלת התחבורה הציבורית, כך שבעקבות שינוי שיעור המס כאמור לא יחול שינוי בתעריפי התחבורה הציבורית, ואולם התעריפים ימשיכו לכלול מס ערך מוסף, בשיעורו המעודכן; הוראות סעיף זה יחולו על התשלומים המשולמים למפעילי התחבורה הציבורית שלגביהם נדרשת ההתאמה ובשיעור הנדרש, לפי ההסכמים שיהיו בין המדינה למפעילי התחבורה הציבורית, באותה העת.",
+  "effect": "Tests whether one operator's adjusted state operating payment meets section 4 after a VAT rate change: an agreement in force at that time requires the adjustment, the payment is set as required, and the public transport tariff stays the same while including VAT at the new rate.",
+  "limits": "All facts concern one VAT change, one operator, one operating-funding payment period and one public transport tariff under section 1. vatChangeDate is the day the new rate took effect (YYYYMMDD, a valid date); the rule counts changes from 18 January 2016, when the Knesset passed the Law (the publication date is not in the source). The three VAT facts are rates in hundredths of a percent (1700 is 17%); vatInFareBasisPoints is the rate included in the fare after the change. fareBeforeAgorot and fareAfterAgorot include VAT, immediately before and after the change. adjustmentRequiredByAgreement refers to the agreements between the state and operators existing at the time of the change, not at commencement. requiredPaymentAgorot and adjustedPaymentAgorot are the required and the set payment for that period; the calculation of the required sum is not modelled. The rule requires equal tariffs before and after: a tariff that moved at the same time, even for another reason, is not established by it, and it does not look into why a tariff stayed equal.",
+  "facts": {
+    "publicTransportTariff": "Bool",
+    "vatChangeDate": "Nat",
+    "oldVatBasisPoints": "Nat",
+    "newVatBasisPoints": "Nat",
+    "publicTransportOperator": "Bool",
+    "operatingFundingPayment": "Bool",
+    "adjustmentRequiredByAgreement": "Bool",
+    "requiredPaymentAgorot": "Nat",
+    "adjustedPaymentAgorot": "Nat",
+    "fareBeforeAgorot": "Nat",
+    "fareAfterAgorot": "Nat",
+    "vatInFareBasisPoints": "Nat"
+  },
+  "when": "publicTransportTariff and vatChangeDate >= 20160118 and oldVatBasisPoints != newVatBasisPoints and publicTransportOperator and operatingFundingPayment and adjustmentRequiredByAgreement and adjustedPaymentAgorot == requiredPaymentAgorot and fareAfterAgorot == fareBeforeAgorot and vatInFareBasisPoints == newVatBasisPoints",
+  "requires": "fareAfterAgorot == fareBeforeAgorot",
+  "examples": [
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20270101,
+        "oldVatBasisPoints": 1800,
+        "newVatBasisPoints": 1700,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 99000,
+        "adjustedPaymentAgorot": 99000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1700
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20160118,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20160117,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20151001,
+        "oldVatBasisPoints": 1800,
+        "newVatBasisPoints": 1700,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1700,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": false,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": false,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": false,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": false,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 100999,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101001,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 605,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 595,
+        "vatInFareBasisPoints": 1800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportTariff": true,
+        "vatChangeDate": 20250101,
+        "oldVatBasisPoints": 1700,
+        "newVatBasisPoints": 1800,
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "adjustmentRequiredByAgreement": true,
+        "requiredPaymentAgorot": 101000,
+        "adjustedPaymentAgorot": 101000,
+        "fareBeforeAgorot": 600,
+        "fareAfterAgorot": 600,
+        "vatInFareBasisPoints": 1900
+      },
+      "supports": false
+    }
+  ]
+}
