@@ -1,0 +1,117 @@
+{
+  "source": "R2931572L115:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "הוכנס ילד נכה למוסד כאמור [[בתקנה 4(א)(2)]] או נמסר למשפחת אומנה, יודיע על כך מקבל הגמלה למוסד לביטוח לאומי בתוך שלושה שבועות.",
+  "effect": "מקבל הגמלה איחר בהודעה למוסד לביטוח לאומי.",
+  "limits": "benefitRecipient מציין מקבל גמלה לפי התקנות. placedInInstitution ו-placedInFosterFamily מציינים שהילד הנכה הוכנס למוסד כאמור בתקנה 4(א)(2) או נמסר למשפחת אומנה; די באחד. notified מציין שההודעה נמסרה עד היום הנבדק. daysSincePlacement הוא מספר הימים מההכנסה או המסירה; המועד הוא שלושה שבועות, 21 ימים. ההשפעה על הגמלה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitRecipient": "Bool",
+    "placedInInstitution": "Bool",
+    "placedInFosterFamily": "Bool",
+    "notified": "Bool",
+    "daysSincePlacement": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitRecipient and (placedInInstitution or placedInFosterFamily) and not notified and daysSincePlacement > 21) and not otherArrangement",
+  "requires": "benefitRecipient",
+  "examples": [
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 22,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitRecipient": false,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": false,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": true,
+        "daysSincePlacement": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": false,
+        "placedInFosterFamily": true,
+        "notified": false,
+        "daysSincePlacement": 22,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 23,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitRecipient": true,
+        "placedInInstitution": true,
+        "placedInFosterFamily": false,
+        "notified": false,
+        "daysSincePlacement": 22,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

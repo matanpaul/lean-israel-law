@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L939:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ייכנס נוהג רכב לצומת או למפגש מסילת ברזל אלא אם ביכלתו לעבור ולהמשיך בנסיעתו ללא הפרעה, גם אם תמרור הכוונה (רמזור) מתיר כניסה לצומת או למפגש כאמור.",
+  "effect": "הכניסה לצומת או למפגש מסילת הברזל אסורה.",
+  "limits": "entersJunction ו-entersRailCrossing מציינים כניסה לצומת או למפגש מסילת ברזל. canPassWithoutObstruction מציין שהנוהג יכול לעבור ולהמשיך בנסיעתו ללא הפרעה, למשל שיש מקום פנוי בצד האחר. אור ירוק או תמרור הכוונה אחר המתיר כניסה אינו משנה את התוצאה, ולכן אינו עובדה במודל. הנוסח אינו אומר באיזה רגע נבחנת היכולת לעבור; ההערכה, ברגע הכניסה, נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entersJunction": "Bool",
+    "entersRailCrossing": "Bool",
+    "canPassWithoutObstruction": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entersJunction or entersRailCrossing) and not canPassWithoutObstruction and not otherArrangement",
+  "requires": "(entersJunction or entersRailCrossing) and not canPassWithoutObstruction",
+  "examples": [
+    {
+      "input": {
+        "entersJunction": true,
+        "entersRailCrossing": false,
+        "canPassWithoutObstruction": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entersJunction": false,
+        "entersRailCrossing": false,
+        "canPassWithoutObstruction": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entersJunction": true,
+        "entersRailCrossing": false,
+        "canPassWithoutObstruction": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entersJunction": false,
+        "entersRailCrossing": true,
+        "canPassWithoutObstruction": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entersJunction": true,
+        "entersRailCrossing": false,
+        "canPassWithoutObstruction": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "R3082725L601:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "הנושא במסילה דבר מסוכן או פוגע, או מוסר דבר כאמור להובלה בלי להצהיר בכתב במפורש מה טיבו, דינו - הקנס הקבוע [[בסעיף 61(א)(1) לחוק העונשין]], והוא יהיה אחראי לכל אבדן, חבלה או נזק שנגרמו מחמת שהובא הדבר אל המסילה.",
+  "effect": "Tests whether §38 makes a person liable for a particular loss, injury or damage caused by a dangerous or offensive thing that he carried on the railway, or delivered for carriage, without declaring its nature expressly in writing.",
+  "limits": "All facts concern one person, one thing and one loss, injury or damage. dangerousOrOffensive: the thing is dangerous or offensive (דבר מסוכן או פוגע); the Ordinance does not define this, so it is an external judgment. carriesOnRailway: this person carries it on the railway. deliversForCarriage: this person hands it over to be carried. declaredInWriting: this person declared in writing, expressly, what the thing is; the text names no recipient. declarationMinute and handoverMinute are minutes on one clock, counted from the same starting instant: when that declaration was made, and when he delivered the thing or started carrying it. declarationMinute is ignored when declaredInWriting is false, and a declaration in the same minute is not claimed as late. damageFromBringingIt: this loss, injury or damage was caused by the thing having been brought to the railway; causation is a supplied finding. The declaration words are read as covering both carrying and delivering: a carrier who declared in time is not claimed, although the text can also be read to reach carrying regardless of a declaration. The personal-baggage carve-out in §21 concerns §21 declarations and is not read into §38. The fine under Penal Law §61(א)(1), its mental element, who may recover, the amount and defences under other law (§58) are not tested. §50 requires a claim within one year after the event; whether one can still be filed is not tested. §46ב applies the Ordinance to local railways with changes required by the line's features, which are not tested. Assumes the amendment named in the heading was in force at the time; its commencement date is not in this source. A false result does not mean there is no liability under other law.",
+  "facts": {
+    "dangerousOrOffensive": "Bool",
+    "carriesOnRailway": "Bool",
+    "deliversForCarriage": "Bool",
+    "declaredInWriting": "Bool",
+    "declarationMinute": "Nat",
+    "handoverMinute": "Nat",
+    "damageFromBringingIt": "Bool"
+  },
+  "when": "dangerousOrOffensive and (carriesOnRailway or deliversForCarriage) and (not declaredInWriting or declarationMinute > handoverMinute) and damageFromBringingIt",
+  "requires": "dangerousOrOffensive and damageFromBringingIt",
+  "examples": [
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": true,
+        "deliversForCarriage": false,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": false,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": true,
+        "deliversForCarriage": true,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": true,
+        "declarationMinute": 59,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": true,
+        "declarationMinute": 60,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": true,
+        "declarationMinute": 61,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": true,
+        "deliversForCarriage": false,
+        "declaredInWriting": true,
+        "declarationMinute": 30,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": false,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dangerousOrOffensive": true,
+        "carriesOnRailway": false,
+        "deliversForCarriage": true,
+        "declaredInWriting": false,
+        "declarationMinute": 0,
+        "handoverMinute": 60,
+        "damageFromBringingIt": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3073764L93:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "מי שזכאותו לגמלה מותנית בקיום האמור [[בסעיף 2(א)(2)]], ולשכת שירות התעסוקה הציעה לו עבודה מתאימה והוא סירב לקבלה, לא יהיה זכאי לגמלה בעד החודש הקלנדרי שבו חל הסירוב האמור ובעד החודש שלאחריו.",
+  "effect": "A person whose entitlement depends on section 2(a)(2) is not entitled to a benefit for the calendar month in which the person refused suitable work offered by an Employment Service bureau, or for the month after it.",
+  "limits": "Tests only this two-month bar; a false result does not mean the person is entitled or that no other bar applies. All facts are about one claimant and one refusal. dependsOn2a2 means the claimant's entitlement is conditional on section 2(a)(2), registration at the Employment Service as unemployed; a person entitled on another ground is not claimed. suitableWorkOffered means an Employment Service bureau offered the claimant suitable work, and refusedIt means the claimant refused to accept that work. Section 2(a)(2) defines suitable work, for that paragraph, as work matching health and physical ability or training on a referral; whether refusing training counts under section 3A is left to those two inputs. relaxationApplies means a rule made by the Minister under section 3(4)(b)(2) for a studying single parent removes this consequence for the claimant; no such rule is in the staged text. Months are whole calendar months numbered as year times 12 plus the month from 1 to 12, so December 2025 is 24312 and January 2026 is 24313. refusalMonth is the month in which the refusal happened and testedMonth the month whose benefit is tested. The effect of a refusal on a partner's benefit is not tested. Assumes the current wording was in force at the refusal; the staged text gives no commencement date for the amendments.",
+  "facts": {
+    "dependsOn2a2": "Bool",
+    "suitableWorkOffered": "Bool",
+    "refusedIt": "Bool",
+    "relaxationApplies": "Bool",
+    "refusalMonth": "Nat",
+    "testedMonth": "Nat"
+  },
+  "when": "dependsOn2a2 and suitableWorkOffered and refusedIt and not relaxationApplies and testedMonth >= refusalMonth and testedMonth <= refusalMonth + 1",
+  "requires": "testedMonth >= refusalMonth and testedMonth <= refusalMonth + 1",
+  "examples": [
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24312
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24313
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24314
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24311
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependsOn2a2": false,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24312
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": false,
+        "refusedIt": true,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24312
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": false,
+        "relaxationApplies": false,
+        "refusalMonth": 24312,
+        "testedMonth": 24312
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependsOn2a2": true,
+        "suitableWorkOffered": true,
+        "refusedIt": true,
+        "relaxationApplies": true,
+        "refusalMonth": 24312,
+        "testedMonth": 24312
+      },
+      "supports": false
+    }
+  ]
+}

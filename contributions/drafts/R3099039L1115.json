@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L1115:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא ניתנה החלטת שופט התעבורה תוך 60 יום מיום החלטת רשות הרישוי על הפסילה ולא הורה השופט הוראה אחרת תופסק הפסילה עד שתינתן החלטת השופט.",
+  "effect": "הפסילה מופסקת עד שתינתן החלטת שופט התעבורה.",
+  "limits": "disqualifiedByAuthority מציין פסילה בהחלטה של רשות הרישוי, שעניינה הובא לשופט התעבורה. judgeDecided מציין שהשופט כבר נתן החלטה. otherOrder מציין שהשופט הורה הוראה אחרת. daysSinceDecision הוא מספר הימים מיום החלטת הרשות; ההפסקה חלה לאחר 60 ימים. פסילה בידי בית משפט או קצין משטרה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "disqualifiedByAuthority": "Bool",
+    "judgeDecided": "Bool",
+    "otherOrder": "Bool",
+    "daysSinceDecision": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(disqualifiedByAuthority and not judgeDecided and not otherOrder and daysSinceDecision > 60) and not otherArrangement",
+  "requires": "disqualifiedByAuthority",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 61,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": false,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": true,
+        "otherOrder": false,
+        "daysSinceDecision": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": true,
+        "daysSinceDecision": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 62,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByAuthority": true,
+        "judgeDecided": false,
+        "otherOrder": false,
+        "daysSinceDecision": 61,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

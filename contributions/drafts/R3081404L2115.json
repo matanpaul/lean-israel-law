@@ -1,0 +1,263 @@
+{
+  "source": "R3081404L2115:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "::: (א) בחולה סוכרת מטיפוס 1 הסובל מאחד ממצבים אלה:\n:::: (1) התקפים חוזרים של נוירוהיפוגליקמיה;\n:::: (2) התקפים חוזרים של קטואצידוזיס והיפוגליקמיה המחייבים אשפוז;\n:::: (3) רמת המוגלובין AIC שלו היא 7.5 ומעלה;\n:::: (4) אינו מגיע למצב של איזון ברמות הסוכר בדמו למרות מיצוי חלופות טיפול מקובלות אחרות הכלולות בסל שירותי הבריאות, לרבות טיפול בשלוש זריקות אינסולין או יותר ביממה;",
+  "effect": "Tests whether subcutaneous insulin pump infusion for a type 1 diabetic is included in the basket under item 15(ו)(6)(א). The patient must have recurrent neurohypoglycaemia, or recurrent ketoacidosis and hypoglycaemia needing admission, or HbA1c of 7.5 or more, or still be unbalanced after other accepted basket options including three or more insulin injections a day.",
+  "limits": "All facts concern one patient and one requested treatment. entitledUnderThisLaw: the patient is an insured resident; it is false for a soldier to whom section 55(א) says the law does not apply, during a section 58 waiting period, and for a time before the residency application where section 3א(ה)(1) applies. entitledByOtherEnactment follows section 3(א). israelAndMedicalJudgment: given in Israel on medical judgment (section 3(ד)); its time, distance and funding limits are not modelled. hba1cTenthsPercent is the patient's current HbA1c (written AIC in the text) when the pump is decided, in tenths of a percent, rounded down; the percent unit is assumed. dailyInjectionsInThoseOptions is the most insulin injections per day in the options already exhausted. The second condition is read as needing recurrent attacks of both kinds, each needing admission; an either-or reading is open and is not claimed. The injection words are read as required for the fourth condition. Pregnancy (sub-paragraph (ב)), type 2 (sub-paragraph (ג)) and the hybrid system (paragraph (9)) are separate, so a false result does not show exclusion. Co-payment, fund changes under section 8(א1), later orders and commencement of amendments are not checked.",
+  "facts": {
+    "entitledUnderThisLaw": "Bool",
+    "entitledByOtherEnactment": "Bool",
+    "israelAndMedicalJudgment": "Bool",
+    "subcutaneousInsulinPumpInfusion": "Bool",
+    "type1Diabetes": "Bool",
+    "recurrentNeurohypoglycemia": "Bool",
+    "recurrentKetoacidosisNeedingAdmission": "Bool",
+    "recurrentHypoglycemiaNeedingAdmission": "Bool",
+    "hba1cTenthsPercent": "Nat",
+    "unbalancedDespiteOtherBasketOptions": "Bool",
+    "dailyInjectionsInThoseOptions": "Nat"
+  },
+  "when": "entitledUnderThisLaw and not entitledByOtherEnactment and israelAndMedicalJudgment and subcutaneousInsulinPumpInfusion and type1Diabetes and (recurrentNeurohypoglycemia or (recurrentKetoacidosisNeedingAdmission and recurrentHypoglycemiaNeedingAdmission) or hba1cTenthsPercent >= 75 or (unbalancedDespiteOtherBasketOptions and dailyInjectionsInThoseOptions >= 3))",
+  "requires": "type1Diabetes and (recurrentNeurohypoglycemia or recurrentKetoacidosisNeedingAdmission or hba1cTenthsPercent >= 75 or unbalancedDespiteOtherBasketOptions)",
+  "examples": [
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": true,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": true,
+        "recurrentHypoglycemiaNeedingAdmission": true,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": true,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": true,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 75,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 74,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": true,
+        "dailyInjectionsInThoseOptions": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": true,
+        "dailyInjectionsInThoseOptions": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": false,
+        "recurrentNeurohypoglycemia": false,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 90,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": false,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": true,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": false,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": true,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": true,
+        "israelAndMedicalJudgment": true,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": true,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderThisLaw": true,
+        "entitledByOtherEnactment": false,
+        "israelAndMedicalJudgment": false,
+        "subcutaneousInsulinPumpInfusion": true,
+        "type1Diabetes": true,
+        "recurrentNeurohypoglycemia": true,
+        "recurrentKetoacidosisNeedingAdmission": false,
+        "recurrentHypoglycemiaNeedingAdmission": false,
+        "hba1cTenthsPercent": 70,
+        "unbalancedDespiteOtherBasketOptions": false,
+        "dailyInjectionsInThoseOptions": 0
+      },
+      "supports": false
+    }
+  ]
+}

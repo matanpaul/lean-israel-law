@@ -1,0 +1,128 @@
+{
+  "source": "R3103918L2534:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "- \"שירות חצי-יומי\" - שירות מילואים שתחילתו לאחר השעה 16:00 ושמשכו, לרבות זמני הנסיעה אל מקום השירות וממנו, אינו עולה על שש שעות באותו היום, בהתייצבות אחת, בהתאם לכללים ולהוראות שייקבעו בפקודות הצבא, כהגדרתן [[בחוק השיפוט הצבאי, התשט\"ו-1955]];",
+  "effect": "השירות הוא שירות חצי-יומי.",
+  "limits": "נבדקת רק ההגדרה שירות חצי-יומי. reserveService מציין שירות מילואים. startMinute היא שעת ההתחלה בדקות מחצות; השעה 16:00 היא 960, והשירות חייב להתחיל אחריה. durationMinutes הוא משך השירות באותו יום, כולל הנסיעה אל המקום וממנו, עד 360 דקות. singleReporting מציין התייצבות אחת. followsArmyOrders מציין התאמה לכללים ולהוראות שבפקודות הצבא. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reserveService": "Bool",
+    "startMinute": "Nat",
+    "durationMinutes": "Nat",
+    "singleReporting": "Bool",
+    "followsArmyOrders": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reserveService and startMinute > 960 and durationMinutes <= 360 and singleReporting and followsArmyOrders) and not otherArrangement",
+  "requires": "reserveService",
+  "examples": [
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveService": false,
+        "startMinute": 961,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 360,
+        "singleReporting": false,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 960,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 959,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 962,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 361,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 359,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveService": true,
+        "startMinute": 961,
+        "durationMinutes": 360,
+        "singleReporting": true,
+        "followsArmyOrders": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

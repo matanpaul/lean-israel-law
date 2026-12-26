@@ -1,0 +1,322 @@
+{
+  "source": "R2933962L459:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(א) הוראות חוק זה לא יחולו על מעון יום לפעוטות שמתקיים לגביו אחד מאלה:\n:: (1) הוא פועל במוסד רפואי, ומשמש או נועד לשמש מקום שהייה יומי רק לפעוטות המאושפזים באותו מוסד רפואי לתקופה ממושכת; לעניין זה, \"מוסד רפואי\" - בית חולים כמשמעותו [[בסעיף 24 לפקודת בריאות העם, 1940]], או מרפאה כמשמעותה [[בסעיף 34 לפקודה האמורה]];\n:: (2) הוא פועל במקום המשמש, דרך קבע, בית מגוריהם של כל הפעוטות השוהים בו או של קרוביהם; לעניין זה, \"קרוב\" - בן זוג, הורה, הורה הורה, הורה של בן זוג, אח או אחות וילדיהם, גיס, גיסה, דוד או דודה וילדיהם, חותן, חותנת, נכד או נכדה או אדם אחר שהפעוט סמוך על שולחנו, וכן בן זוג של כל אחד מהוריו.\n: (ב) הוראות חוק זה לא יחולו על -\n:: (1) משפחת אומנה כהגדרתה [[בחוק אומנה לילדים, התשע\"ו-2016]];\n:: (2) מוסד לטיפול במשתמשים בסמים לפי [[חוק הפיקוח על מוסדות לטיפול במשתמשים בסמים, התשנ\"ג-1993]];\n:: (3) מעון יום שיקומי כהגדרתו [[בחוק מעונות יום שיקומיים, התש\"ס-2000]];\n:: (4) מעון לפי [[חוק הפיקוח על מעונות]], למעט מעון יום לפעוטות לפי חוק זה.",
+  "effect": "Tests whether section 61 takes a toddler day care, or one of the listed frameworks, outside this Law, so that the provisions of this Law do not apply to it.",
+  "limits": "All facts concern one place or framework on the day dayYmd (yyyymmdd). 20190901 is the commencement day in section 74; earlier days are not decided. isToddlerDayCare means the place meets both conditions of the section 2 definition: it serves or is meant to serve as a daily place of education and care for toddlers, and at least the number of toddlers in the first addendum stay there (seven as printed; a smaller number set by order under section 65(a) counts instead). The two section 61(a) exclusions apply only to such a day care. operatesInMedicalInstitution means a hospital (section 24 of the Public Health Ordinance) or a clinic (section 34). onlyForToddlersHospitalisedThereProlonged means it serves or is meant to serve as a daily place of stay only for toddlers hospitalised in that same institution for a prolonged period; what is prolonged is a judgment. toddlersStaying counts the toddlers staying at the place. toddlersWhoseOwnOrRelativesHomeItIs counts those of them for whom the place permanently serves as their own home or the home of a relative in the section 61(a)(2) sense (spouse, parent, grandparent, parent of a spouse, sibling and their children, in-law, uncle or aunt and their children, grandchild, another person on whom the toddler is dependent, and a spouse of each parent). Mixing toddlers who live there with toddlers whose relatives live there is read as qualifying. The four framework facts take their meaning from the foster care law, the drug-user treatment institutions supervision law, the rehabilitative day care law and the homes supervision law, none read here; whether a place is one is an outside judgment. A home under the homes supervision law is not excluded on that ground when it is a toddler day care under this Law. Section 63, which extends inspection and closure powers for two other reasons, section 62 and duties under other law are not modelled. A false result does not mean this Law applies.",
+  "facts": {
+    "dayYmd": "Nat",
+    "isToddlerDayCare": "Bool",
+    "operatesInMedicalInstitution": "Bool",
+    "onlyForToddlersHospitalisedThereProlonged": "Bool",
+    "toddlersStaying": "Nat",
+    "toddlersWhoseOwnOrRelativesHomeItIs": "Nat",
+    "isFosterFamily": "Bool",
+    "isDrugUserTreatmentInstitution": "Bool",
+    "isRehabilitativeDayCare": "Bool",
+    "isHomeUnderHomesSupervisionLaw": "Bool"
+  },
+  "when": "dayYmd >= 20190901 and ((isToddlerDayCare and ((operatesInMedicalInstitution and onlyForToddlersHospitalisedThereProlonged) or (toddlersStaying > 0 and toddlersWhoseOwnOrRelativesHomeItIs == toddlersStaying))) or isFosterFamily or isDrugUserTreatmentInstitution or isRehabilitativeDayCare or (isHomeUnderHomesSupervisionLaw and not isToddlerDayCare))",
+  "requires": "dayYmd >= 20190901 and (isToddlerDayCare or isFosterFamily or isDrugUserTreatmentInstitution or isRehabilitativeDayCare or isHomeUnderHomesSupervisionLaw)",
+  "examples": [
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": true,
+        "onlyForToddlersHospitalisedThereProlonged": true,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": true,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": true,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": true,
+        "onlyForToddlersHospitalisedThereProlonged": true,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 8,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 7,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 8,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 0,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": true,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": true,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": true,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": true,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": true,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": true,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": true,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20190901,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": true,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dayYmd": 20190831,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": true,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dayYmd": 20240301,
+        "isToddlerDayCare": false,
+        "operatesInMedicalInstitution": false,
+        "onlyForToddlersHospitalisedThereProlonged": false,
+        "toddlersStaying": 8,
+        "toddlersWhoseOwnOrRelativesHomeItIs": 0,
+        "isFosterFamily": false,
+        "isDrugUserTreatmentInstitution": false,
+        "isRehabilitativeDayCare": false,
+        "isHomeUnderHomesSupervisionLaw": false
+      },
+      "supports": false
+    }
+  ]
+}

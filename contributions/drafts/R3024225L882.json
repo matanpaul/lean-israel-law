@@ -1,0 +1,87 @@
+{
+  "source": "R3024225L882:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "מוסד רפואי שהוא אחד מאלה:\n: (1) בית חולים כמשמעותו [[בסעיף 24 לפקודת בריאות העם, 1940]];\n: (2) מרפאה כמשמעותה [[בסעיף 34 לפקודה האמורה בפסקה (1)]];\n: (3) קופת חולים כמשמעותה [[בחוק ביטוח בריאות ממלכתי, התשנ\"ד-1994]].",
+  "effect": "Tests whether a body is listed in item 5 of the First Schedule for section 18(b) to (d): it is a medical institution that is a hospital, a clinic or a sick fund in the sense the item gives each. It tests the listing only, not any duty to send or withhold information.",
+  "limits": "All facts concern one and the same body. itemInForceOnRelevantDay: the item, in the quoted wording, is in force on the day of the sending, delivery or notice under section 18(b) to (d) that is being considered. The pinned source gives no commencement day, and section 18(e) lets the Minister of Justice change the schedule. medicalInstitution: the body is a medical institution. These opening words of the item are kept as a separate condition; whether every listed hospital, clinic or sick fund is one by definition is left open, so nothing is claimed when this input is false. hospitalUnderSection24: a hospital within the meaning of section 24 of the Public Health Ordinance, 1940. clinicUnderSection34: a clinic within the meaning of section 34 of that Ordinance. sickFundUnderHealthInsuranceLaw: a sick fund within the meaning of the National Health Insurance Law, 5754-1994. The definitions are external inputs that the caller must establish; one of the three categories is enough. Not tested: a duty under other law to give a parent written information about their minor child, whether the Address Update Law schedule also lists it, a parent's written request, and a court decision that blocks information under section 18(d). A false result means only that this item does not list it; another item of the schedule may.",
+  "facts": {
+    "itemInForceOnRelevantDay": "Bool",
+    "medicalInstitution": "Bool",
+    "hospitalUnderSection24": "Bool",
+    "clinicUnderSection34": "Bool",
+    "sickFundUnderHealthInsuranceLaw": "Bool"
+  },
+  "when": "itemInForceOnRelevantDay and medicalInstitution and (hospitalUnderSection24 or clinicUnderSection34 or sickFundUnderHealthInsuranceLaw)",
+  "requires": "hospitalUnderSection24 or clinicUnderSection34 or sickFundUnderHealthInsuranceLaw",
+  "examples": [
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": true,
+        "clinicUnderSection34": false,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": false,
+        "clinicUnderSection34": true,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": false,
+        "clinicUnderSection34": false,
+        "sickFundUnderHealthInsuranceLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": true,
+        "clinicUnderSection34": true,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": false,
+        "clinicUnderSection34": false,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": true,
+        "medicalInstitution": false,
+        "hospitalUnderSection24": false,
+        "clinicUnderSection34": true,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemInForceOnRelevantDay": false,
+        "medicalInstitution": true,
+        "hospitalUnderSection24": true,
+        "clinicUnderSection34": false,
+        "sickFundUnderHealthInsuranceLaw": false
+      },
+      "supports": false
+    }
+  ]
+}

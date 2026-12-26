@@ -1,0 +1,79 @@
+{
+  "source": "R3084941L455:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "יקיים את חקירתו של אותו אדם תוך שימוש בהתאמת הנגישות המתאימה",
+  "effect": "The investigator must conduct the interrogation using the matching accessibility accommodation.",
+  "limits": "Assumes the investigator believes the person has a disability listed in Table 1 of the First Schedule (column A). The matching accommodation is the one in column B, which is not reproduced in this passage. 'Reasonable effort' and 'urgent' are undefined here and are treated as judgments of the investigator. The urgency purposes (preventing obstruction, preventing risk to life or safety, enabling arrest of further suspects, discovering evidence) are listed in the passage and modeled only as a single urgentNeed flag. The exception applies only when the aid is unavailable and the questioning is urgent. Omitted: 39(b)(2) (other accessibility means at the detainee's request or with consent, documented), 39(b)(1) (no duty to supply a personal aid, see reg. 26(b)), 39(c) (duty extends to investigative acts requiring presence, unless special circumstances recorded), 39(d) (signature alternatives), and 39(e) (overlap with the suspects law, the mental-disability interrogation law, the child evidence law, and other law). Regulation 40 says a breach alone does not invalidate the interrogation, so this effect concerns the duty only, not admissibility. The effect is a narrow reading of the duty and does not cover the remedy.",
+  "facts": {
+    "believesListedDisability": "Bool",
+    "interrogating": "Bool",
+    "accommodationAvailable": "Bool",
+    "urgentNeed": "Bool"
+  },
+  "when": "interrogating and believesListedDisability and (accommodationAvailable or not urgentNeed)",
+  "requires": "interrogating",
+  "examples": [
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": true,
+        "accommodationAvailable": true,
+        "urgentNeed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": true,
+        "accommodationAvailable": false,
+        "urgentNeed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": true,
+        "accommodationAvailable": false,
+        "urgentNeed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": true,
+        "accommodationAvailable": true,
+        "urgentNeed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "believesListedDisability": false,
+        "interrogating": true,
+        "accommodationAvailable": true,
+        "urgentNeed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": false,
+        "accommodationAvailable": true,
+        "urgentNeed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "believesListedDisability": true,
+        "interrogating": false,
+        "accommodationAvailable": false,
+        "urgentNeed": false
+      },
+      "supports": false
+    }
+  ]
+}

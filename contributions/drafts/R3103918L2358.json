@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L2358:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) מבוטח ששולמה לו קצבת נכות בתכוף לפני שנעשה זכאי לקצבת אזרח ותיק, וסכום קצבת האזרח הוותיק שהוא זכאי לו נמוך מסכום קצבת הנכות האמורה, זכאי לקצבת האזרח הוותיק בצירוף גמלה נוספת לנכה (בסעיף זה - קצבת אזרח ותיק לנכה), ואולם תוספת התלויים תחושב בעד כל חודש בהתאם למספר התלויים בנכה באותו חודש כמשמעותם [[בסעיף 200(ג)]]; קצבת האזרח הוותיק לנכה תעודכן בשיעורים ובמועדים שבהם מתעדכנת קצבת הנכות.",
+  "effect": "המבוטח זכאי לגמלה נוספת לנכה.",
+  "limits": "נבדק רק סעיף קטן (ב). disabilityPaidJustBefore מציין שקצבת נכות שולמה למבוטח בתכוף לפני שנעשה זכאי לקצבת אזרח ותיק. seniorEntitled מציין זכאות לקצבת אזרח ותיק. seniorShekels ו-disabilityShekels הם סכומי שתי הקצבאות לפי הגדרות סעיף קטן (א). תוספת התלויים, העדכון והתיקונים לפי סעיפים קטנים (ג) ו-(ד) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "disabilityPaidJustBefore": "Bool",
+    "seniorEntitled": "Bool",
+    "seniorShekels": "Nat",
+    "disabilityShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(disabilityPaidJustBefore and seniorEntitled and seniorShekels < disabilityShekels) and not otherArrangement",
+  "requires": "disabilityPaidJustBefore",
+  "examples": [
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": true,
+        "seniorShekels": 2999,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": false,
+        "seniorEntitled": true,
+        "seniorShekels": 2999,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": false,
+        "seniorShekels": 2999,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": true,
+        "seniorShekels": 3000,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": true,
+        "seniorShekels": 3001,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": true,
+        "seniorShekels": 2998,
+        "disabilityShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabilityPaidJustBefore": true,
+        "seniorEntitled": true,
+        "seniorShekels": 2999,
+        "disabilityShekels": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

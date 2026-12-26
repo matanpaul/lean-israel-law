@@ -1,0 +1,259 @@
+{
+  "source": "R3082725L369:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) לא יהא אדם זכאי לפיצויים בעד אבדן או היזק של חבילות שקיבל מפעיל מסילת ברזל ארצית להובלה במסילה, אלא אם הוגשה תביעתו למפעיל בכתב תוך חודש מיום שנתקבלו החבילות כאמור.\n: (ב) נלקחו החבילות מהמסילה והנשגר נתן עליהן, לפקיד הרכבת שמסר לו אותן, קבלה ללא הסתייגות, לא תקובל תביעה בשל נזק לחבילות.",
+  "effect": "Tests whether §23 bars compensation for lost or damaged parcels that a national railway operator received for carriage, because no written claim was filed with the operator within one month of the day they were received. For damage it also tests the separate bar: the parcels were taken from the railway and the consignee gave the delivering clerk a receipt without reservation.",
+  "limits": "All facts are about one claimant, the same parcels and the operator of a national railway. Parcels (חבילות) are as §1 defines them: items carried on passenger trains or emergency vehicles, including personal baggage; goods and live animals are outside, even though §18(א) makes goods include parcels. §23 names only the national operator; whether §46ב carries it to local railways is left open, and the rule claims nothing there. claimForLoss and claimForDamage say what compensation is sought for; enter each head of claim separately. If both are marked true, the receipt bar, which covers damage only, is not applied. acceptanceDay, lastClaimDay, assessmentDay and claimFilingDay are day numbers on one calendar. acceptanceDay is the day the operator received the parcels for carriage, not the day they were delivered. lastClaimDay is the effective last day of the one-month period, set outside the rule with any rest-day carry-over; it must be at least 28 days after acceptanceDay, and the rule does not prove the value right. assessmentDay is the day on which the question is asked. writtenClaimFiled: this claimant has filed the claim in writing with the operator by assessmentDay; claimFilingDay is the day of the first such filing and is ignored when there is none. unreservedReceiptGiven: the parcels were taken from the railway and the consignee gave the clerk who handed them over a receipt for them without reservation. The words of that bar are not limited to the consignee's own claim, and the rule applies it to any claimant. Other law preserved by §58, regulations on liability, contract terms, fraud, waiver and the one-year limit of §50 are not tested. Assumes the current wording was in force when the parcels were received; commencement dates are not in this source. A false result does not show that compensation is due.",
+  "facts": {
+    "parcelsAcceptedByNationalOperator": "Bool",
+    "claimForLoss": "Bool",
+    "claimForDamage": "Bool",
+    "acceptanceDay": "Nat",
+    "lastClaimDay": "Nat",
+    "assessmentDay": "Nat",
+    "writtenClaimFiled": "Bool",
+    "claimFilingDay": "Nat",
+    "unreservedReceiptGiven": "Bool"
+  },
+  "when": "parcelsAcceptedByNationalOperator and (((claimForLoss or claimForDamage) and lastClaimDay >= acceptanceDay + 28 and assessmentDay > lastClaimDay and (not writtenClaimFiled or claimFilingDay > lastClaimDay)) or (claimForDamage and not claimForLoss and unreservedReceiptGiven))",
+  "requires": "parcelsAcceptedByNationalOperator and (claimForDamage or (claimForLoss and assessmentDay > lastClaimDay))",
+  "examples": [
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 131,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 132,
+        "unreservedReceiptGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 131,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 127,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 128,
+        "assessmentDay": 129,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 105,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": true,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": true,
+        "claimForLoss": false,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": false,
+        "claimForLoss": true,
+        "claimForDamage": false,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": false,
+        "claimFilingDay": 0,
+        "unreservedReceiptGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parcelsAcceptedByNationalOperator": false,
+        "claimForLoss": false,
+        "claimForDamage": true,
+        "acceptanceDay": 100,
+        "lastClaimDay": 131,
+        "assessmentDay": 140,
+        "writtenClaimFiled": true,
+        "claimFilingDay": 120,
+        "unreservedReceiptGiven": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L301:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "תוקפם של רישיון קו שירות, רישיון קו שירות מותאם ביקוש למוניות ורישיון לנסיעת שירות יהיה עד 31 בדצמבר של השנה שבה ניתנו, וניתן לחדשם, על פי בקשת בעל הרישיון, לתקופות נוספות של שנה, בהתקיים התנאים למתן הרישיונות האמורים לפי [[סימן זה]], ובלבד שרישיון קו שירות או שרישיון קו שירות מותאם ביקוש למוניות לא יחודש אלא עד לתום התקופה שנקבעה לגבי קו השירות או קו השירות מותאם הביקוש למוניות בהליך התחרותי לפי [[סעיף 14ח(ב)(1א)]].",
+  "effect": "ניתן לחדש את הרישיון לתקופה הנבדקת.",
+  "limits": "renewalRequested מציין בקשה של בעל רישיון מהסוגים שבנוסח. conditionsMet מציין שמתקיימים התנאים למתן הרישיון. renewalMonths הוא משך החידוש, שנה אחת. lineLicence מציין רישיון קו שירות, רגיל או מותאם ביקוש. renewalEndDay ו-tenderPeriodEndDay הם תום החידוש ותום התקופה שנקבעה בהליך התחרותי, באותו מניין; המגבלה חלה רק על רישיון קו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "renewalRequested": "Bool",
+    "conditionsMet": "Bool",
+    "renewalMonths": "Nat",
+    "lineLicence": "Bool",
+    "renewalEndDay": "Nat",
+    "tenderPeriodEndDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(renewalRequested and conditionsMet and renewalMonths == 12 and (not lineLicence or renewalEndDay <= tenderPeriodEndDay)) and not otherArrangement",
+  "requires": "renewalRequested",
+  "examples": [
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": false,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": false,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 11,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 13,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 366,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 364,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": false,
+        "renewalEndDay": 366,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "conditionsMet": true,
+        "renewalMonths": 12,
+        "lineLicence": true,
+        "renewalEndDay": 365,
+        "tenderPeriodEndDay": 365,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

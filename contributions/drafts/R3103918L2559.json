@@ -1,0 +1,107 @@
+{
+  "source": "R3103918L2559:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) לענין [[סעיף 272]], מי שברבע השנה עבד פחות מ-60 ימים, יהיה שכר עבודתו הרגיל או הכנסתו הממוצעת, לפי הענין, סכום ההכנסה בעד שלושת החודשים שבחר לעצמו, מתוך ששת החודשים שקדמו ל-1 בחודש שבו החל שירות המילואים, והוראות סעיף קטן (א)(2) יחולו לגבי כל חודש שבחר לעצמו כאמור; חל פיצוי לאחר חודש שבחר, יוגדלו שכר העבודה הרגיל וההכנסה הממוצעת בעד אותו חודש בשיעור הפיצוי שחל לאחריו ועד סיום תקופת השירות; סכום ההכנסה המתקבל כאמור יחולק ב-90.",
+  "effect": "בסיס החישוב הוא ההכנסה בשלושת החודשים שנבחרו.",
+  "limits": "נבדק רק סעיף קטן (ב). reservist מציין עובד או עובד עצמאי ששירת במילואים. daysWorkedInQuarter הוא מספר ימי עבודתו ברבע השנה שקדם ל-1 בחודש שבו החל השירות; ההסדר חל בפחות מ-60. chosenMonths הוא מספר החודשים שבחר, שלושה. withinPreviousSix מציין שכולם בתוך ששת החודשים שקדמו לאותו מועד. רצפת ההכנסה, פיצוי, חלוקה ב-90 ותקופת חירום אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reservist": "Bool",
+    "daysWorkedInQuarter": "Nat",
+    "chosenMonths": "Nat",
+    "withinPreviousSix": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reservist and daysWorkedInQuarter < 60 and chosenMonths == 3 and withinPreviousSix) and not otherArrangement",
+  "requires": "reservist",
+  "examples": [
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservist": false,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 3,
+        "withinPreviousSix": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 60,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 61,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 58,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 2,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 4,
+        "withinPreviousSix": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservist": true,
+        "daysWorkedInQuarter": 59,
+        "chosenMonths": 3,
+        "withinPreviousSix": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L5907:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב מסחרי או אוטובוס יהיו פטורים מחובת רישום ורשיון רכב",
+  "effect": "A commercial vehicle or bus that entered Israel under an agreement with its country of origin and stays at most 60 days is exempt from registration and licensing.",
+  "limits": "Covers only the exemption from registration and licence under section 2 of the Ordinance, as the passage states. Does not address the fees under regulation 577, which the passage cross-references but does not waive. Does not cover private cars (regulation 572) or the temporary-entry fee rules (regulations 575-576). The fact enteredUnderAgreement is a stand-in for the condition that the agreement concerns transport of goods or passengers between the two countries; the content of the agreement is not checked. Assumes the vehicle is a commercial vehicle or bus in the regulatory sense. The method for counting the 60 days (for example partial days or re-entries) is not stated in the passage. Assumes the regulation is in force as written on the pinned revision.",
+  "facts": {
+    "commercialOrBus": "Bool",
+    "enteredUnderAgreement": "Bool",
+    "daysInIsrael": "Nat"
+  },
+  "when": "commercialOrBus and enteredUnderAgreement and daysInIsrael <= 60",
+  "requires": "enteredUnderAgreement",
+  "examples": [
+    {
+      "input": {
+        "commercialOrBus": true,
+        "enteredUnderAgreement": true,
+        "daysInIsrael": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialOrBus": true,
+        "enteredUnderAgreement": true,
+        "daysInIsrael": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialOrBus": true,
+        "enteredUnderAgreement": true,
+        "daysInIsrael": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrBus": false,
+        "enteredUnderAgreement": true,
+        "daysInIsrael": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrBus": true,
+        "enteredUnderAgreement": false,
+        "daysInIsrael": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrBus": true,
+        "enteredUnderAgreement": false,
+        "daysInIsrael": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrBus": false,
+        "enteredUnderAgreement": false,
+        "daysInIsrael": 5
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3085783L338:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "בלי לגרוע מחובות הדיווח לפי חוק זה, בעל רישיון לייצור רכב ושיווקו ימסור למנהל –\n: (1) אישור רואה חשבון המבוסס על דוחות כספיים מבוקרים, לגבי השנה שקדמה למועד הגשת האישור, המעיד כי יש בידו הון עצמי כאמור [[בסעיף 20(8)]] (בסעיף זה – הון עצמי) וכי הוא עומד בעקרון עסק חי; אישורים כאמור יימסרו למנהל מידי שנה ולא יאוחר מ־31 בדצמבר;\n: (2) דיווח על כל אירוע שעלול להביא, לדעת רואה חשבון, לירידה בהון העצמי של בעל הרישיון או לאי־עמידתו של בעל הרישיון בעקרון עסק חי; דיווח כאמור יימסר למנהל בהקדם האפשרי ולא יאוחר משבעה ימים מהמועד שבו נודע לבעל הרישיון על אירוע כאמור.",
+  "effect": "בעל הרישיון איחר בדיווח למנהל על האירוע.",
+  "limits": "נבדקת רק פסקה (2). licensedManufacturer מציין בעל רישיון לייצור רכב ושיווקו. mayReduceEquity ו-mayBreakGoingConcern מציינים שהאירוע עלול, לדעת רואה חשבון, להביא לירידה בהון העצמי או לאי-עמידה בעקרון עסק חי; די באחד. reported מציין שהדיווח נמסר עד היום הנבדק. daysSinceKnown הוא מספר הימים מהמועד שבו נודע לו; המועד האחרון הוא שבעה. החובה לדווח בהקדם האפשרי עוד קודם לכן והאישור השנתי לפי פסקה (1) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "licensedManufacturer": "Bool",
+    "mayReduceEquity": "Bool",
+    "mayBreakGoingConcern": "Bool",
+    "reported": "Bool",
+    "daysSinceKnown": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(licensedManufacturer and (mayReduceEquity or mayBreakGoingConcern) and not reported and daysSinceKnown > 7) and not otherArrangement",
+  "requires": "licensedManufacturer",
+  "examples": [
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": false,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": false,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": true,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": false,
+        "mayBreakGoingConcern": true,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 7,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 9,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "mayReduceEquity": true,
+        "mayBreakGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

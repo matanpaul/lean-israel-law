@@ -1,0 +1,263 @@
+{
+  "source": "R3024225L512:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "מי שניתן לו ייפוי כוח שאינו ייפוי כוח מתמשך אשר היה בתוקף עד למועד שבו חדל הממנה להיות מסוגל להבין בדבר, רשאי לפנות לבית המשפט ולבקש להתמנות אפוטרופוס לאדם בעניין שלגביו ניתן ייפוי הכוח, ובית המשפט רשאי למנותו אם ראה כי יש צורך למנות אפוטרופוס לפי [[סעיף 33א]] באותם עניינים וכי טובת הממנה היא למנות את אותו מיופה כוח כאפוטרופוס לאותם עניינים, ובלבד שהממנה לא נתן באותו עניין ייפוי כוח מתמשך או הנחיות מקדימות כאמור [[בסעיף 32לא]] שבהן ביקש את מינויו של אדם אחר כאפוטרופוס.",
+  "effect": "Tests whether §33ב empowers the court to appoint a person who holds a power of attorney that is not an enduring one, and who asks for it, as guardian of the person who gave it, in the matter the power covered. It is a power to appoint, not a duty.",
+  "limits": "All facts concern one applicant, one appointer (the person for whom a guardian is sought) and one matter. The three days are calendar days written as YYYYMMDD. dayAppointerCeasedToUnderstand is the day the appointer stopped being able to understand the matter, or 0 if that has not happened. lastDayPoaWasInForce is the last day the power relied on was in force; a power revoked or expired before the loss on the same day is entered as ending the day before, and a power that has not ended is entered with any day from the loss onwards. A power given on the day of the loss is left undecided, so the rule claims nothing for it. The court's two findings are inputs; the conditions of §33א behind the need for a guardian are taken from the finding and not re-tested. The proviso is read cautiously: any other enduring power of attorney the appointer gave in the matter blocks the rule, even one that names no other guardian or was later revoked. A narrower reading, limited to instruments that ask for another guardian, is open. appointerDirectivesAskForAnotherGuardian covers advance directives in the matter asking for another person's appointment, whether under §32לא as the text cites or under §35א, which deals with naming a guardian. Not modelled: hearing the person (§36), eligibility under §34, and a relative-guardian's will or document of wishes naming someone else (§§32כח(ג) and 64א). The application is taken as the consent required by §37. Where a religious court is competent, §79 reads it for the court. Assumes the 5776 amendment that added the section applies; its commencement and transition provisions are not in the pinned source. False leaves other grounds for appointing this person open.",
+  "facts": {
+    "applicantWasGivenPoaByThisPerson": "Bool",
+    "thatPoaIsEnduring": "Bool",
+    "dayPoaWasGiven": "Nat",
+    "lastDayPoaWasInForce": "Nat",
+    "dayAppointerCeasedToUnderstand": "Nat",
+    "applicantAskedCourtToBeAppointed": "Bool",
+    "requestIsForMatterOfThatPoa": "Bool",
+    "courtSawNeedForGuardianUnderSection33a": "Bool",
+    "courtSawApplicantsAppointmentForAppointersGood": "Bool",
+    "appointerGaveAnotherEnduringPoaInMatter": "Bool",
+    "appointerDirectivesAskForAnotherGuardian": "Bool"
+  },
+  "when": "applicantWasGivenPoaByThisPerson and not thatPoaIsEnduring and dayPoaWasGiven < dayAppointerCeasedToUnderstand and lastDayPoaWasInForce >= dayAppointerCeasedToUnderstand and applicantAskedCourtToBeAppointed and requestIsForMatterOfThatPoa and courtSawNeedForGuardianUnderSection33a and courtSawApplicantsAppointmentForAppointersGood and not appointerGaveAnotherEnduringPoaInMatter and not appointerDirectivesAskForAnotherGuardian",
+  "requires": "dayPoaWasGiven < dayAppointerCeasedToUnderstand and lastDayPoaWasInForce >= dayAppointerCeasedToUnderstand",
+  "examples": [
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250302,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250228,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20250228,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20250301,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20250302,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 0,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": true,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": false,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": false,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": false,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": false,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": false,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": true,
+        "appointerDirectivesAskForAnotherGuardian": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantWasGivenPoaByThisPerson": true,
+        "thatPoaIsEnduring": false,
+        "dayPoaWasGiven": 20200110,
+        "lastDayPoaWasInForce": 20250301,
+        "dayAppointerCeasedToUnderstand": 20250301,
+        "applicantAskedCourtToBeAppointed": true,
+        "requestIsForMatterOfThatPoa": true,
+        "courtSawNeedForGuardianUnderSection33a": true,
+        "courtSawApplicantsAppointmentForAppointersGood": true,
+        "appointerGaveAnotherEnduringPoaInMatter": false,
+        "appointerDirectivesAskForAnotherGuardian": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "source": "R3081404L1343:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "בדיקת סקר לגילוי מוקדם של מפרצת אאורטלית בטנית;\n::: בדיקת סקר חד-פעמית באמצעות סונר (אולטראסאונד) ממוקד לאאורטה;\n::: הבדיקה תבוצע בגברים מעשנים או שעישנו בעבר, בגילאי 65 שנים עד 74 שנים;",
+  "effect": "Tests whether a one-time focused aortic ultrasound screening for abdominal aortic aneurysm is within item 5(6)(12a) of the health basket for an insured man aged 65 to 74 who smokes or has smoked.",
+  "limits": "All facts concern one man and one test. insured means a resident entitled under this law. male means the person is a man. ageYears is his completed years on the test date, and the range 65 to 74 is read inclusively. priorScreenings counts the aneurysm screening tests of this kind he had before this one; an ultrasound done to work up symptoms is not counted. smokesNow and smokedInPast have no minimum quantity or duration in the text. earlyDetectionScreening means the test screens for early detection, and focusedAorticUltrasound that it is an ultrasound focused on the aorta. wordingInForce means the quoted wording applied on the test date; the staged text does not date it. medicalJudgmentSupports and inIsrael reflect section 3(d); its standards of quality, time, distance and funding are not decided. generalBarApplies means one of these applies to this person for this service on that date: another enactment entitles the person to it (section 3(a)); regular military service, other than compulsory service without pay (section 55(a)); section 58 denies the person services; or section 3A(e)(1) denies them for a period before a late residency application, whose refunds are not modelled. Payment, provider and follow-up are not decided. A false result leaves other imaging entries and other grounds open.",
+  "facts": {
+    "insured": "Bool",
+    "male": "Bool",
+    "smokesNow": "Bool",
+    "smokedInPast": "Bool",
+    "ageYears": "Nat",
+    "priorScreenings": "Nat",
+    "earlyDetectionScreening": "Bool",
+    "focusedAorticUltrasound": "Bool",
+    "wordingInForce": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "inIsrael": "Bool",
+    "generalBarApplies": "Bool"
+  },
+  "when": "insured and male and (smokesNow or smokedInPast) and ageYears >= 65 and ageYears <= 74 and priorScreenings == 0 and earlyDetectionScreening and focusedAorticUltrasound and wordingInForce and medicalJudgmentSupports and inIsrael and not generalBarApplies",
+  "requires": "male and (smokesNow or smokedInPast) and ageYears >= 65 and ageYears <= 74 and priorScreenings == 0",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": false,
+        "smokedInPast": true,
+        "ageYears": 74,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": false,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 64,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 75,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": false,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 1,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": false,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": false,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": false,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "male": true,
+        "smokesNow": true,
+        "smokedInPast": false,
+        "ageYears": 65,
+        "priorScreenings": 0,
+        "earlyDetectionScreening": true,
+        "focusedAorticUltrasound": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": true
+      },
+      "supports": false
+    }
+  ]
+}

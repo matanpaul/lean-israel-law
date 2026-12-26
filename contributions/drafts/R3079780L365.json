@@ -1,0 +1,87 @@
+{
+  "source": "R3079780L365:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "לא יגלו אותו לאחר, ולא יעשו בו כל שימוש אלא לפי צו של בית משפט או אם חלה עליהם חובה לפי דין לגלותו או אם הגילוי או השימוש נדרשים לשם ביצוע הוראות חוק זה",
+  "effect": "Disclosure of child information received under this law to another person is barred.",
+  "limits": "Models only disclosure to another person, not the separate bar on any other use (שימוש). Models a single family-member status as the disclosing party's duty, which covers the foster parent and family members alike. The 'במידה הנדרשת' proportionality limit is not modeled, so a disclosure that exceeds what is needed is treated the same as any other. The 'בלי לגרוע מהוראות סעיף 65' cross-reference is not analyzed; §65 may add obligations or exceptions. The court-order and legal-duty exceptions are facts supplied by the user and not checked against any statute. neededForLawTasks is a single Bool, while the text ties it to performing this law's provisions, including the duties owed to the child. infoFromThisLaw is a Bool; the rule does not define how information 'arrives under this law'. The examples are fictional and test only the drafted condition. A failed test would leave other grounds open.",
+  "facts": {
+    "infoFromThisLaw": "Bool",
+    "disclosedToOutsider": "Bool",
+    "courtOrder": "Bool",
+    "legalDuty": "Bool",
+    "neededForLawTasks": "Bool"
+  },
+  "when": "infoFromThisLaw and disclosedToOutsider and not courtOrder and not legalDuty and not neededForLawTasks",
+  "requires": "disclosedToOutsider",
+  "examples": [
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": true,
+        "courtOrder": false,
+        "legalDuty": false,
+        "neededForLawTasks": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": true,
+        "courtOrder": true,
+        "legalDuty": false,
+        "neededForLawTasks": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": true,
+        "courtOrder": false,
+        "legalDuty": true,
+        "neededForLawTasks": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": true,
+        "courtOrder": false,
+        "legalDuty": false,
+        "neededForLawTasks": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": false,
+        "courtOrder": false,
+        "legalDuty": false,
+        "neededForLawTasks": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromThisLaw": false,
+        "disclosedToOutsider": true,
+        "courtOrder": false,
+        "legalDuty": false,
+        "neededForLawTasks": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromThisLaw": true,
+        "disclosedToOutsider": true,
+        "courtOrder": true,
+        "legalDuty": true,
+        "neededForLawTasks": true
+      },
+      "supports": false
+    }
+  ]
+}

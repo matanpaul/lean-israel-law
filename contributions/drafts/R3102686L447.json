@@ -1,0 +1,70 @@
+{
+  "source": "R3102686L447:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בדרך ובמקומות בהם ניתנים שירותי בריאות או המשמשים את הציבור בבית חולים קיים, התקיימו הוראות",
+  "effect": "The obstacle-treatment and lighting provisions referenced in item 12 of the First Schedule apply to this route or place.",
+  "limits": "Covers only whether item 12 applies, not whether the referenced provisions are met. Their content (column C of the existing-building accessibility regulations: sub-item (5) paragraph (a)(2) on obstacles and sub-item (15) on lighting) is not formalized. Assumes the First Schedule applies to the case; the regulations that invoke it, exemptions, alternatives and transitional rules are not modeled. Whether a hospital is an 'existing hospital', and whether something is a route or place, are external classifications. Reads 'where health services are given or which serve the public' as qualifying both the route and the places; a reading in which every route in an existing hospital is covered is not adopted. Reads the source wording 'התקיימו' as imposing a requirement that the provisions be met. A false result does not rule out duties under other provisions.",
+  "facts": {
+    "existingHospital": "Bool",
+    "isRouteOrPlace": "Bool",
+    "healthServicesGivenThere": "Bool",
+    "usedByPublic": "Bool"
+  },
+  "when": "existingHospital and isRouteOrPlace and (healthServicesGivenThere or usedByPublic)",
+  "requires": "existingHospital and (healthServicesGivenThere or usedByPublic)",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "isRouteOrPlace": true,
+        "healthServicesGivenThere": true,
+        "usedByPublic": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "isRouteOrPlace": true,
+        "healthServicesGivenThere": true,
+        "usedByPublic": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "isRouteOrPlace": true,
+        "healthServicesGivenThere": false,
+        "usedByPublic": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "isRouteOrPlace": true,
+        "healthServicesGivenThere": false,
+        "usedByPublic": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "isRouteOrPlace": true,
+        "healthServicesGivenThere": true,
+        "usedByPublic": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "isRouteOrPlace": false,
+        "healthServicesGivenThere": true,
+        "usedByPublic": true
+      },
+      "supports": false
+    }
+  ]
+}

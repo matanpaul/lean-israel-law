@@ -1,0 +1,151 @@
+{
+  "source": "R3081404L966:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "תושב שערב תחילתו של החוק היה רשום ביותר מקופת חולים אחת, יראו אותו כמי שנרשם בקופת החולים שבה נרשם לאחרונה.",
+  "effect": "Section 68(b): a resident who was registered in more than one health fund on the eve of the Law's commencement is deemed registered in this fund if he registered in it later than in each of the others.",
+  "limits": "All facts concern one person and one fund. The eve is 31 December 1994 and commencement is 1 January 1995 (s.71). residentAtStart means the person was a resident under s.2 at commencement. fundsOnEve counts the different health funds in which the person was registered on the eve. inThisFundOnEve means this fund is one of them. fundInSchedule7 means this fund is named in the seventh schedule (s.67). thisDaysBefore is the number of days, counted back from 1 January 1995, to the day the person registered in this fund (31 December 1994 is 1; 0 is not before commencement). otherDaysBefore is the same count for the most recent registration among the other funds in which the person was still registered on the eve. Two registrations on the same day are left undecided. excludedSoldier means the person was at commencement a regular-service soldier to whom s.55(a) says the Law does not apply. A person registered in only one fund is outside this rule (see s.68(a)). Institute data as prima facie evidence of registration dates (s.68(d)(3)), an appeal under s.68(g), later moves under s.5 and entitlement to services are not tested.",
+  "facts": {
+    "residentAtStart": "Bool",
+    "excludedSoldier": "Bool",
+    "fundsOnEve": "Nat",
+    "inThisFundOnEve": "Bool",
+    "fundInSchedule7": "Bool",
+    "thisDaysBefore": "Nat",
+    "otherDaysBefore": "Nat"
+  },
+  "when": "residentAtStart and not excludedSoldier and fundsOnEve > 1 and inThisFundOnEve and fundInSchedule7 and thisDaysBefore >= 1 and thisDaysBefore < otherDaysBefore",
+  "requires": "residentAtStart and fundsOnEve > 1 and thisDaysBefore < otherDaysBefore",
+  "examples": [
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 3,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 1,
+        "otherDaysBefore": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 400,
+        "otherDaysBefore": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 0,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 1,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": false,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": false,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": false,
+        "excludedSoldier": false,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentAtStart": true,
+        "excludedSoldier": true,
+        "fundsOnEve": 2,
+        "inThisFundOnEve": true,
+        "fundInSchedule7": true,
+        "thisDaysBefore": 30,
+        "otherDaysBefore": 400
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "source": "R2932354L20:66a895aad38957c48f55fa8559785be6a940a0b8df386be44a7e39c19356ba93",
+  "quote": "(ב) הנמצא בהכשרה שהכנסתו ממנה פחותה מסכום הגימלה לפי [[סעיף 5(א)(1) לחוק]], זכאי לגימלה לפי [[סעיף 2(א)(3) לחוק]] אם מתקיימים בו תנאים אלה:\n:: (1) שירות התעסוקה הפנה אותו להכשרה כמי שמיועד לשיקום;\n:: (2) ההכשרה ניתנה לו במסגרת לימודי יום, הנמשכים, בהתאם לתכנית הלימודים, תקופה שאינה עולה על 12 חדשים, או במסגרת הכשרה אינדיוידואלית לתקופה כאמור;\n:: (3) הוא משתתף בלימודי ההכשרה באופן סדיר.",
+  "effect": "הנמצא בהכשרה עומד בתנאי הזכאות של תקנת המשנה.",
+  "limits": "נבדקת רק תקנת משנה (ב). inTraining מציין אדם שנמצא בהכשרה. incomeShekels היא הכנסתו ממנה ו-benefitShekels סכום הגמלה לפי סעיף 5(א)(1) לחוק. referredForRehab מציין הפניה של שירות התעסוקה כמי שמיועד לשיקום. dayStudies ו-individualTraining מציינים את סוג ההכשרה; די באחד. programMonths הוא משכה, עד 12 חודשים בשני הסוגים. attendsRegularly מציין השתתפות סדירה. יתר תנאי החוק אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "inTraining": "Bool",
+    "incomeShekels": "Nat",
+    "benefitShekels": "Nat",
+    "referredForRehab": "Bool",
+    "dayStudies": "Bool",
+    "individualTraining": "Bool",
+    "programMonths": "Nat",
+    "attendsRegularly": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(inTraining and incomeShekels < benefitShekels and referredForRehab and (dayStudies or individualTraining) and programMonths <= 12 and attendsRegularly) and not otherArrangement",
+  "requires": "inTraining",
+  "examples": [
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inTraining": false,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": false,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": false,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": false,
+        "individualTraining": true,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 1000,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 1001,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 998,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 13,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 11,
+        "attendsRegularly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inTraining": true,
+        "incomeShekels": 999,
+        "benefitShekels": 1000,
+        "referredForRehab": true,
+        "dayStudies": true,
+        "individualTraining": false,
+        "programMonths": 12,
+        "attendsRegularly": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

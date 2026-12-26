@@ -1,0 +1,215 @@
+{
+  "source": "R3084941L691:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(ב) לבקשת אדם עם מוגבלות, לא יקיימו הגופים המפורטים להלן אירוע או פעילות פנאי ליותר מ־100 איש במקום ציבורי אם אין מתקיימות בו דרישות הנגישות המפורטות בתקנת משנה (ג):\n:: (1) רשות ציבורית, לרבות מוסד להשכלה גבוהה;\n:: (2) איגוד מקצועי שחברים בו 500 איש לפחות;\n:: (3) מי שמעסיק 500 עובדים לפחות והמציע אירוע לכלל הציבור; במספר העובדים ייכלל גם מי שמועסק על ידי קבלן כוח אדם או קבלן שירותים כהגדרתם [[בחוק העסקת עובדים על ידי קבלני כוח אדם, התשנ״ו–1996]].",
+  "effect": "אסור לגוף לקיים את האירוע במקום.",
+  "limits": "נבדקת רק תקנת משנה (ב). interimPeriod מציין את תקופת הביניים. requestedByPerson מציין בקשה של אדם עם מוגבלות. attendees הוא מספר המשתתפים, יותר מ-100. publicAuthority מציין רשות ציבורית. unionMembers הוא מספר החברים באיגוד מקצועי, ו-0 אם אין איגוד; employerStaff מספר העובדים של מעסיק המציע אירוע לכלל הציבור, ו-0 אם אין כזה; בשניהם 500 לפחות. requirementsMet מציין שדרישות תקנת משנה (ג) מתקיימות במקום. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "interimPeriod": "Bool",
+    "requestedByPerson": "Bool",
+    "attendees": "Nat",
+    "publicAuthority": "Bool",
+    "unionMembers": "Nat",
+    "employerStaff": "Nat",
+    "requirementsMet": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(interimPeriod and requestedByPerson and attendees > 100 and (publicAuthority or unionMembers >= 500 or employerStaff >= 500) and not requirementsMet) and not otherArrangement",
+  "requires": "interimPeriod",
+  "examples": [
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": false,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": false,
+        "attendees": 101,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 100,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 99,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 102,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 499,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 500,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 501,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 0,
+        "employerStaff": 499,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 0,
+        "employerStaff": 500,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": false,
+        "unionMembers": 0,
+        "employerStaff": 501,
+        "requirementsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimPeriod": true,
+        "requestedByPerson": true,
+        "attendees": 101,
+        "publicAuthority": true,
+        "unionMembers": 0,
+        "employerStaff": 0,
+        "requirementsMet": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

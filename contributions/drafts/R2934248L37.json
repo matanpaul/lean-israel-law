@@ -1,0 +1,61 @@
+{
+  "source": "R2934248L37:32b8c079e4cc44bbb526216aa400e7ce823dd367c649e31ace5e39b158e76bf0",
+  "quote": "במשטרת ישראל תוקם יחידה שתרכז את ההודעות בנוגע לנפגעי תאונות הדרכים ותהיה אחראית למתן הודעות לבני משפחתם של הנפגעים, כאמור [[בסעיף 5]] (בחוק זה - היחידה המשטרתית); היחידה המשטרתית תעביר למרכז נתונים על פעולותיה.",
+  "effect": "היחידה המשטרתית אחראית למתן ההודעה.",
+  "limits": "roadAccidentCasualty מציין נפגע תאונת דרכים. noticeToFamily מציין הודעה המיועדת לבני משפחתו של הנפגע לפי סעיף 5. familyExcludedBySection7 מציין שהחוק אינו חל על בני המשפחה בגלל סעיף 7, למשל כשהפגיעה אירעה בשירות צבאי ועקב השירות. האחריות היא מוסדית; זהות השוטר והמלווים מוסדרת בסעיף 5. העברת הנתונים למרכז אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "roadAccidentCasualty": "Bool",
+    "noticeToFamily": "Bool",
+    "familyExcludedBySection7": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(roadAccidentCasualty and noticeToFamily and not familyExcludedBySection7) and not otherArrangement",
+  "requires": "roadAccidentCasualty and noticeToFamily",
+  "examples": [
+    {
+      "input": {
+        "roadAccidentCasualty": true,
+        "noticeToFamily": true,
+        "familyExcludedBySection7": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccidentCasualty": false,
+        "noticeToFamily": true,
+        "familyExcludedBySection7": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccidentCasualty": true,
+        "noticeToFamily": false,
+        "familyExcludedBySection7": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccidentCasualty": true,
+        "noticeToFamily": true,
+        "familyExcludedBySection7": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccidentCasualty": true,
+        "noticeToFamily": true,
+        "familyExcludedBySection7": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

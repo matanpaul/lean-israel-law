@@ -1,0 +1,176 @@
+{
+  "source": "R3102746L4417:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) באוטובוס, ברכב מסחרי שמשקלו הכולל המותר עולה על 15,000 ק\"ג, ברכב עבודה ובטרקטור, יותקן זמזם לנסיעה לאחור.",
+  "effect": "חסר ברכב זמזם לנסיעה לאחור.",
+  "limits": "נבדקת רק תקנת משנה (א). bus, workVehicle ו-tractor מציינים אוטובוס, רכב עבודה וטרקטור. heavyCommercial מציין רכב מסחרי, ו-grossKg את משקלו הכולל המותר, יותר מ-15,000 ק\"ג. די בסוג אחד. buzzerFitted מציין שהותקן זמזם. סוג הזמזם, הפעלתו האוטומטית ומועדי התחולה לפי תקנות משנה (ב) עד (ד) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleChecked": "Bool",
+    "bus": "Bool",
+    "workVehicle": "Bool",
+    "tractor": "Bool",
+    "heavyCommercial": "Bool",
+    "grossKg": "Nat",
+    "buzzerFitted": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleChecked and (bus or workVehicle or tractor or (heavyCommercial and grossKg > 15000)) and not buzzerFitted) and not otherArrangement",
+  "requires": "vehicleChecked",
+  "examples": [
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": true,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": false,
+        "bus": true,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": true,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": true,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": true,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": true,
+        "grossKg": 15001,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": true,
+        "grossKg": 15000,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": true,
+        "grossKg": 14999,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": true,
+        "grossKg": 15002,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": false,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 15001,
+        "buzzerFitted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleChecked": true,
+        "bus": true,
+        "workVehicle": false,
+        "tractor": false,
+        "heavyCommercial": false,
+        "grossKg": 12000,
+        "buzzerFitted": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

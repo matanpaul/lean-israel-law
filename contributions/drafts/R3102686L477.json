@@ -1,0 +1,127 @@
+{
+  "source": "R3102686L477:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בדלתות ובשערים בבית חולים קיים שהציבור עושה בהם שימוש יתקיימו ההוראות האלה:\n: (1) הוראות [[#פרט 8.76 תוספת שנייה|סעיף 8.76(ב) בחלק ח1 בתקנות התכנון]] לגבי דלת מסתובבת בלבד;\n: (2) דלתות שאינן שקופות שמשמשות את הציבור – כנף הדלת או השול בצד שבו היא נפתחת יובחנו בניגוד חזותי מסביבתן;\n: (3) [[פרט 2.4 תוספת הראשונה לתקנות נגישות בניין קיים|טבלת הביצוע בתקנות נגישות בניין קיים, טור ג' שלצד פרט משנה (4), פסקה (ג)]] הדנה במקשרי פנים (אינטרקום) לרבות במקרה שלא היתה זו כניסה נגישה;\n: (4) בדלתות ובשערים הנפתחים אוטומטית או בדלת מבוקרת כניסה, יש אמצעי הגנה למניעת הילכדות אדם עם מוגבלות המבקש לעבור בפתח; היו אלה גם דלת או שער הסובבים על ציר צד, יימצא אמצעי אזהרה למניעת פגיעה מהן באמצעות התרעה קולית וחזותית.",
+  "effect": "חסר בדלת אמצעי הגנה או אזהרה.",
+  "limits": "נבדקת רק פסקה (4). publicDoor מציין דלת או שער בבית חולים קיים שהציבור משתמש בהם. automaticOpening ו-controlledEntry מציינים פתיחה אוטומטית או כניסה מבוקרת; די באחד. trapProtection מציין אמצעי הגנה מפני הילכדות. sideHinged מציין שהם סובבים על ציר צד, ואז נדרש גם warningSignal, התרעה קולית וחזותית. יתר הפסקאות אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "publicDoor": "Bool",
+    "automaticOpening": "Bool",
+    "controlledEntry": "Bool",
+    "trapProtection": "Bool",
+    "sideHinged": "Bool",
+    "warningSignal": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(publicDoor and (automaticOpening or controlledEntry) and (not trapProtection or (sideHinged and not warningSignal))) and not otherArrangement",
+  "requires": "publicDoor",
+  "examples": [
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": false,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicDoor": false,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": false,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": false,
+        "controlledEntry": false,
+        "trapProtection": false,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": true,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": false,
+        "controlledEntry": true,
+        "trapProtection": false,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": true,
+        "sideHinged": true,
+        "warningSignal": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": true,
+        "sideHinged": true,
+        "warningSignal": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": true,
+        "sideHinged": false,
+        "warningSignal": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicDoor": true,
+        "automaticOpening": true,
+        "controlledEntry": false,
+        "trapProtection": false,
+        "sideHinged": false,
+        "warningSignal": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

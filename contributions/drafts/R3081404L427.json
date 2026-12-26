@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L427:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "קופת חולים או נותן שירותים, שנתנו שירותי בריאות למי שחלה או למי שנפגע ממזיק זכאים להיפרע את הטבת הנזק מהמזיק או ממבטחו או מכל אדם אחר, בשל חבותם לפי כל דין או לפי כל חוזה ביטוח, בסכום ההוצאות אשר הוציאו בפועל למתן שירותי הבריאות למי שנפגע או שחלה כאמור",
+  "effect": "Section 22: a health fund or service provider that gave health services to a person made ill or injured by a tortfeasor may recover, from one liable for that harm under a law or an insurance contract, the expenses it actually spent on those services. The rule tests one claimed sum against one defendant.",
+  "limits": "All facts concern one claimant, one patient, one harm, one defendant and one claimed sum. serviceDate is the day the services were given, written as yyyymmdd; days before the Law commenced on 1 January 1995 (s.71) are left out. wordingInForce means s.22 as staged governed those services; the commencement of its later amendment is not checked. claimantIsFundOrProvider means the claimant is a health fund, a dedicated dental corporation (included through s.32F) or a service provider, which is a medical institution within s.24 of the Public Health Ordinance, 1940 (s.2). claimantGaveServices means this claimant gave health services to this patient for this harm. harmedByTortfeasor means the patient fell ill or was injured by a tortfeasor. tortfeasorIsFundOrProvider means the one who caused the harm is a health fund, dental corporation or service provider, which the section leaves out of the word tortfeasor. defendantLiable means this defendant (the tortfeasor, the tortfeasor's insurer or anyone else) is liable for this harm under a law or an insurance contract for at least the claimed sum; fault, causation, contributory negligence, policy limits and limitation periods are judged outside the rule. roadAccident means the harm was caused in a road accident under the Road Accident Victims Compensation Law, 1975. That law (ss.2(b1) and 5(e)) removes the duty to compensate for many basket services and keeps some cases, so every road accident is left outside this rule. excludedSoldier means the patient was, when served, a soldier to whom s.55(a) says this Law does not apply. spentAgorot is what the claimant itself actually spent on those services, in agorot; whether a provider may count a service that a fund already paid it for is not decided, and such sums are left out of it. claimedAgorot is the sum claimed from this defendant, in agorot. Double recovery, sharing between claimants or defendants, the direct collection under s.15(d) and the forum are not tested. A false result does not show that no claim exists on another ground.",
+  "facts": {
+    "serviceDate": "Nat",
+    "wordingInForce": "Bool",
+    "claimantIsFundOrProvider": "Bool",
+    "claimantGaveServices": "Bool",
+    "harmedByTortfeasor": "Bool",
+    "tortfeasorIsFundOrProvider": "Bool",
+    "defendantLiable": "Bool",
+    "roadAccident": "Bool",
+    "excludedSoldier": "Bool",
+    "spentAgorot": "Nat",
+    "claimedAgorot": "Nat"
+  },
+  "when": "serviceDate >= 19950101 and wordingInForce and claimantIsFundOrProvider and claimantGaveServices and harmedByTortfeasor and not tortfeasorIsFundOrProvider and defendantLiable and not roadAccident and not excludedSoldier and claimedAgorot >= 1 and claimedAgorot <= spentAgorot",
+  "requires": "not tortfeasorIsFundOrProvider and defendantLiable and claimedAgorot <= spentAgorot",
+  "examples": [
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": false,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": false,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": false,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": true,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": false,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": true,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": true,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 20250601,
+        "wordingInForce": false,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceDate": 19950101,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceDate": 19941231,
+        "wordingInForce": true,
+        "claimantIsFundOrProvider": true,
+        "claimantGaveServices": true,
+        "harmedByTortfeasor": true,
+        "tortfeasorIsFundOrProvider": false,
+        "defendantLiable": true,
+        "roadAccident": false,
+        "excludedSoldier": false,
+        "spentAgorot": 500000,
+        "claimedAgorot": 500000
+      },
+      "supports": false
+    }
+  ]
+}

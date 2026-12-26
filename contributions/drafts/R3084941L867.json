@@ -1,0 +1,70 @@
+{
+  "source": "R3084941L867:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "לבקשת אדם עם מוגבלות אשר הוגשה זמן סביר מראש, יספק אמצעי עזר לשימוש במחשב",
+  "effect": "The obligor must provide computer-use aids to a disabled requester for computer-assisted training.",
+  "limits": "Assumes the obligor is the party bound by these regulations and that the training is delivered with a computer. Models only the chapeau of paragraph (2) and treats materialNatureChange as an input: it stands for the exemption in §71(1) for accommodations that materially alter the nature of the training or exam. Does not model the list of aids (a)-(e), including the 19-inch screen, the ת\"י 1918 desk standard, or the catch-all in (ה). Does not model the §71 assessment and documentation rules, the §71(3) decision deadlines, or the §69(ב)(15) definition of 'reasonable time', which is reduced to the requestTimely input. Paragraphs (1) on internet services and (3) on computer placement are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "computerAssistedTraining": "Bool",
+    "disabledRequester": "Bool",
+    "requestTimely": "Bool",
+    "materialNatureChange": "Bool"
+  },
+  "when": "computerAssistedTraining and disabledRequester and requestTimely and not materialNatureChange",
+  "requires": "computerAssistedTraining",
+  "examples": [
+    {
+      "input": {
+        "computerAssistedTraining": true,
+        "disabledRequester": true,
+        "requestTimely": true,
+        "materialNatureChange": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "computerAssistedTraining": false,
+        "disabledRequester": true,
+        "requestTimely": true,
+        "materialNatureChange": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "computerAssistedTraining": true,
+        "disabledRequester": false,
+        "requestTimely": true,
+        "materialNatureChange": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "computerAssistedTraining": true,
+        "disabledRequester": true,
+        "requestTimely": false,
+        "materialNatureChange": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "computerAssistedTraining": true,
+        "disabledRequester": true,
+        "requestTimely": true,
+        "materialNatureChange": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "computerAssistedTraining": true,
+        "disabledRequester": false,
+        "requestTimely": false,
+        "materialNatureChange": true
+      },
+      "supports": false
+    }
+  ]
+}

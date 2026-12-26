@@ -1,0 +1,88 @@
+{
+  "source": "R3082725L1119:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "הוראות [[סעיפים 71ב עד 71ז לפקודת התעבורה]] יחולו על מפעיל מסילת ברזל בתחום רצועות זכות הדרך של מסילות הברזל כפי שהן מסומנות לפי דין ועל בעל היתר להפעלת מסילת ברזל מקומית שניתן לפי [[סימן ה בפרק ד'1]], בתנאים ובשינויים שקבע השר באישור ועדת הכלכלה של הכנסת.",
+  "effect": "Tests whether §53A applies sections 71B to 71G of the Traffic Ordinance, on the Minister's conditions and changes, to an entity either as a railway operator within the legally marked right-of-way strips or as the holder of a local railway operating permit.",
+  "limits": "True means only that §53A applies those sections; their duties, and the conditions and changes the Minister set (which may narrow or alter them), were not read or modeled. All facts concern one entity, one railway and the same day. operatesThisRailway: the entity is the operator (מפעיל מסילת ברזל) of this railway; Chapter 5 has no definition (the §14A one is for another part), so this is an external classification and is not limited to the national operator. withinMarkedRightOfWay: the matter in question is inside the railways' right-of-way strips as marked by law. The text is read as attaching that area condition to the operator route only, not to the permit holder; a reading that limits both is not adopted. holdsLocalPermit: the entity holds a permit under Siman E of Chapter D'1 to operate this local railway, in force and not cancelled or suspended; a franchise alone is not a permit, though such an entity may still qualify as operator. conditionsInForce: §53A is in force and the Minister's conditions and changes, approved by the Knesset Economics Committee, are set and in force. Requiring them before any application is a cautious reading. A wiki note reports 5776-2015 regulations; their wording and commencement were not checked, and this text states no commencement date for §53A. False leaves other sources of a duty open.",
+  "facts": {
+    "operatesThisRailway": "Bool",
+    "withinMarkedRightOfWay": "Bool",
+    "holdsLocalPermit": "Bool",
+    "conditionsInForce": "Bool"
+  },
+  "when": "conditionsInForce and ((operatesThisRailway and withinMarkedRightOfWay) or holdsLocalPermit)",
+  "requires": "conditionsInForce and (withinMarkedRightOfWay or holdsLocalPermit)",
+  "examples": [
+    {
+      "input": {
+        "operatesThisRailway": true,
+        "withinMarkedRightOfWay": true,
+        "holdsLocalPermit": false,
+        "conditionsInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesThisRailway": true,
+        "withinMarkedRightOfWay": false,
+        "holdsLocalPermit": false,
+        "conditionsInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesThisRailway": false,
+        "withinMarkedRightOfWay": true,
+        "holdsLocalPermit": false,
+        "conditionsInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesThisRailway": false,
+        "withinMarkedRightOfWay": false,
+        "holdsLocalPermit": true,
+        "conditionsInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesThisRailway": true,
+        "withinMarkedRightOfWay": false,
+        "holdsLocalPermit": true,
+        "conditionsInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesThisRailway": true,
+        "withinMarkedRightOfWay": true,
+        "holdsLocalPermit": false,
+        "conditionsInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesThisRailway": false,
+        "withinMarkedRightOfWay": false,
+        "holdsLocalPermit": true,
+        "conditionsInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesThisRailway": false,
+        "withinMarkedRightOfWay": false,
+        "holdsLocalPermit": false,
+        "conditionsInForce": true
+      },
+      "supports": false
+    }
+  ]
+}

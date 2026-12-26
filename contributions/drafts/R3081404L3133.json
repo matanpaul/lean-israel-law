@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L3133:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "השתתפות עצמית של עד 100%.",
+  "effect": "Tests whether the charge to an insured for a non-hormonal intrauterine device supplied by the fund is above 100% of the device's cost, the most item 9א allows.",
+  "limits": "All inputs concern one insured, one device and the day it is supplied. deviceChargeAgorot is the insured's own participation for the device and deviceFullCostAgorot is the full cost of that device, both in agorot (100 to the shekel). The item does not define the cost on which the percentage is taken, and an insertion fee or visit charge is left out of both amounts. A cost of zero is treated as unknown. soldierExcludedBySec55 means section 55(א) takes the insured outside the law (not unpaid compulsory service). fundApprovedDifferentPayment means the fund has an approved payment under section 8(א1)-(א2) that replaces this one. Whether the pinned wording governs the supply day is supplied. Hormonal devices, other contraceptives and private purchases are not tested. Exemptions that could lower the charge are not tested: a false result does not show the charge is lawful.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "insuredUnderThisLaw": "Bool",
+    "soldierExcludedBySec55": "Bool",
+    "inSec58WaitingPeriod": "Bool",
+    "entitledUnderOtherEnactment": "Bool",
+    "fundApprovedDifferentPayment": "Bool",
+    "suppliedByFundAsBasketService": "Bool",
+    "intrauterineDevice": "Bool",
+    "hormonalDevice": "Bool",
+    "deviceChargeAgorot": "Nat",
+    "deviceFullCostAgorot": "Nat"
+  },
+  "when": "currentTextGoverns and insuredUnderThisLaw and not soldierExcludedBySec55 and not inSec58WaitingPeriod and not entitledUnderOtherEnactment and not fundApprovedDifferentPayment and suppliedByFundAsBasketService and intrauterineDevice and not hormonalDevice and deviceFullCostAgorot > 0 and deviceChargeAgorot > deviceFullCostAgorot",
+  "requires": "deviceChargeAgorot > deviceFullCostAgorot",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30000,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 15000,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 45000,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 100,
+        "deviceFullCostAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": false,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": true,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": true,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": true,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": true,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": false,
+        "intrauterineDevice": true,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": false,
+        "hormonalDevice": false,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "insuredUnderThisLaw": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "fundApprovedDifferentPayment": false,
+        "suppliedByFundAsBasketService": true,
+        "intrauterineDevice": true,
+        "hormonalDevice": true,
+        "deviceChargeAgorot": 30001,
+        "deviceFullCostAgorot": 30000
+      },
+      "supports": false
+    }
+  ]
+}

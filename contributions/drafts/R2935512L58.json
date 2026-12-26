@@ -1,0 +1,79 @@
+{
+  "source": "R2935512L58:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "הזוכה יצא את ישראל ארבע פעמים או יותר באותה שנה קלנדרית - בעד חודש היציאה הקלנדרי",
+  "effect": "No maintenance payment is due for the exit month of a claimant's fourth or later exit from Israel in the same calendar year.",
+  "limits": "Covers only the exit-month withholding in §9א(ב)(1) for the fourth and later exits. Does not model the return month, the calendar month spent entirely abroad, or the 72-day rule in §9א(ב)(2). The entitlement-to-previous-month condition in §9א(ג)(1) is folded into exemptionApplies as an input, not derived. §9א(ג)(2) regulations by the Minister of Justice, §9א(ד) (183-day rule and its exceptions), and §9א(ה) definitions are omitted. The exit ordinal is assumed to be counted by the institution per calendar year. Whether the count is correct across year boundaries is not modeled. A failed test or a regulatory change leaves other grounds open.",
+  "facts": {
+    "isClaimant": "Bool",
+    "exitMonth": "Bool",
+    "exitOrdinal": "Nat",
+    "exemptionApplies": "Bool"
+  },
+  "when": "isClaimant and exitMonth and exitOrdinal >= 4 and not exemptionApplies",
+  "requires": "isClaimant",
+  "examples": [
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": true,
+        "exitOrdinal": 4,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": true,
+        "exitOrdinal": 3,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": true,
+        "exitOrdinal": 6,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": true,
+        "exitOrdinal": 5,
+        "exemptionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": false,
+        "exitOrdinal": 4,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": false,
+        "exitMonth": true,
+        "exitOrdinal": 4,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "exitMonth": true,
+        "exitOrdinal": 1,
+        "exemptionApplies": false
+      },
+      "supports": false
+    }
+  ]
+}

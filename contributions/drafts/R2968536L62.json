@@ -1,0 +1,127 @@
+{
+  "source": "R2968536L62:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "(ב) מי שחייב בפיצויים לפי חוק זה ישלם, כחלק מהם, לנפגע או למי מהתלויים בו, תוך 60 ימים מקבלת דרישתו בכתב -\n:: (1) הוצאות שהוציא הנפגע לצרכי ריפויו, לרבות הוצאות אישפוז בבית חולים;\n:: (2) תשלומים חדשיים שיהיה בהם כדי לספק, עד להחלטה הסופית בענין הפיצויים, את צרכי ריפויו של הנפגע וסיעודו ואת צרכי מחייתו ומחיית בני משפחתו שפרנסתם עליו או את צרכי מחייתם של התלויים בו, לפי הענין; התשלומים לצרכי מחיה ייקבעו תוך התחשבות בהכנסתו של הנפגע עובר לתאונת הדרכים, ובלבד שאם הכנסתו עלתה על ההכנסה המרבית תילקח בחשבון ההכנסה המרבית בלבד.\n: (ג) הוראות סעיף זה יחולו גם על מבטח שביטח חבות לפי חוק זה, לרבות ביטוח כאמור [[+|בסעיף 3(א)(2)]] [[ובסעיף 3(ד) לפקודת הביטוח]].\n: (ד) תשלום לפי פסקאות (1) או (2) של סעיף קטן (ב) ייקרא להלן \"תשלום תכוף\".\n: (ה)(1) חובת התשלום לפי סעיף קטן (ב)(1) לא תחול לגבי נפגע שהוא תושב כהגדרתו [[בחוק ביטוח בריאות ממלכתי]], לגבי הוצאות בשל שירותי בריאות הכלולים [[+|בתוספת השניה]] או בצו לפי [[סעיף 8(ז) לחוק ביטוח בריאות ממלכתי]], ובלבד שהנפגע זכאי להם לפי [[אותו חוק]].\n:: (2) אין באמור בפסקה (1), כדי לגרוע מחובת התשלום כאמור לגבי נפגע שהוא תושב בתקופת המתנה לפי [[סעיף 58 לחוק ביטוח בריאות ממלכתי]], חייל [[שחוק ביטוח בריאות ממלכתי]] אינו חל עליו לפי [[סעיף 55 לחוק האמור]], או מי שזכאי בשל הפגיעה לגמלה לפי [[פרק ה' לחוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995]].",
+  "effect": "חלף המועד לתשלום הוצאות הריפוי כתשלום תכוף.",
+  "limits": "נבדקות רק הוצאות ריפוי לפי סעיף קטן (ב)(1); תשלומים חודשיים לפי (ב)(2) אינם נבדקים. liablePayer מציין מי שחייב בפיצויים לפי החוק, או מבטח שביטח את החבות. writtenDemandReceived מציין שהתקבלה דרישה בכתב, ו-daysSinceDemand את מספר הימים מיום קבלתה, כשיום הקבלה אינו נספר; התשלום נדרש תוך 60 ימים. treatmentExpensesIncurred מציין הוצאות שהנפגע הוציא לצורכי ריפויו. healthLawExemption מציין שהחובה אינה חלה לפי (ה)(1), אחרי בדיקת החריגים שב-(ה)(2). paid מציין שההוצאות שולמו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "liablePayer": "Bool",
+    "writtenDemandReceived": "Bool",
+    "daysSinceDemand": "Nat",
+    "treatmentExpensesIncurred": "Bool",
+    "healthLawExemption": "Bool",
+    "paid": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(liablePayer and writtenDemandReceived and daysSinceDemand > 60 and treatmentExpensesIncurred and not healthLawExemption and not paid) and not otherArrangement",
+  "requires": "liablePayer and writtenDemandReceived and treatmentExpensesIncurred",
+  "examples": [
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liablePayer": false,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": false,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": false,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": true,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 60,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 62,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liablePayer": true,
+        "writtenDemandReceived": true,
+        "daysSinceDemand": 61,
+        "treatmentExpensesIncurred": true,
+        "healthLawExemption": false,
+        "paid": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

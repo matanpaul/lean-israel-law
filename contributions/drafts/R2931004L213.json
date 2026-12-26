@@ -1,0 +1,232 @@
+{
+  "source": "R2931004L213:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "(2) החל מהשנה העוקבת, אם בשנת כספים מסוימת מומש במלואו התקציב למתן שירותי רווחה, תיווסף יתרת התקציב של שנת הבסיס לתקציב השנתי של שנת הכספים שלאחריה.",
+  "effect": "The unused supplement balance of the base year is to be added to the annual budget of the target year, the year right after the first later budget year in which the budget for providing welfare services was fully realized.",
+  "limits": "Models only section 30(b)(2). The deductions under 30(b)(1), the year they stop and any amount computation are not modeled. All facts concern one balance from one base year; years are budget year numbers. unrealizedSupplementNIS is the amount, in new shekels, of a budget supplement not realized at the end of the base year. It must be a supplement listed in section 30(a): the 430 million a year under section 28(1)(a)(1), or the demographic growth product under section 28(1)(b)(1). Supplements start with budget year 2024 (section 27), so an earlier base year claims nothing. testedYear is a budget year after the base year, and full realization refers to the whole budget for providing welfare services (section 27), not only the supplement. The balance is read as added once, after the first such year, so an earlier full realization after the base year excludes a later one. lastEndedBudgetYear is the last budget year that had ended when the question is asked; full realization is judged only after testedYear ended. Where the Budget Foundations Law prevents the addition the rule claims nothing (section 32); applying section 32 despite the opening 'notwithstanding this chapter' of section 30(b) is a cautious reading, not a settled one. Whether the addition was in fact budgeted and any remedy are not modeled. A false result does not by itself bar adding the balance.",
+  "facts": {
+    "unrealizedSupplementNIS": "Nat",
+    "isSupplementUnderSection28_1_a_1": "Bool",
+    "isSupplementUnderSection28_1_b_1": "Bool",
+    "baseYear": "Nat",
+    "testedYear": "Nat",
+    "welfareBudgetFullyRealizedInTestedYear": "Bool",
+    "fullyRealizedInEarlierYearAfterBase": "Bool",
+    "lastEndedBudgetYear": "Nat",
+    "targetYear": "Nat",
+    "budgetFoundationsLawPreventsAddition": "Bool"
+  },
+  "when": "unrealizedSupplementNIS > 0 and (isSupplementUnderSection28_1_a_1 or isSupplementUnderSection28_1_b_1) and baseYear >= 2024 and testedYear >= baseYear + 1 and testedYear <= lastEndedBudgetYear and welfareBudgetFullyRealizedInTestedYear and not fullyRealizedInEarlierYearAfterBase and targetYear == testedYear + 1 and not budgetFoundationsLawPreventsAddition",
+  "requires": "targetYear >= baseYear + 2",
+  "examples": [
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2027,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2027,
+        "targetYear": 2028,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": false,
+        "isSupplementUnderSection28_1_b_1": true,
+        "baseYear": 2031,
+        "testedYear": 2032,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2034,
+        "targetYear": 2033,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2024,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2025,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2027,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2025,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2024,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": false,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2027,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": true,
+        "lastEndedBudgetYear": 2027,
+        "targetYear": 2028,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 0,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 1,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": false,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2023,
+        "testedYear": 2024,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2024,
+        "targetYear": 2025,
+        "budgetFoundationsLawPreventsAddition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unrealizedSupplementNIS": 50000000,
+        "isSupplementUnderSection28_1_a_1": true,
+        "isSupplementUnderSection28_1_b_1": false,
+        "baseYear": 2024,
+        "testedYear": 2025,
+        "welfareBudgetFullyRealizedInTestedYear": true,
+        "fullyRealizedInEarlierYearAfterBase": false,
+        "lastEndedBudgetYear": 2025,
+        "targetYear": 2026,
+        "budgetFoundationsLawPreventsAddition": true
+      },
+      "supports": false
+    }
+  ]
+}

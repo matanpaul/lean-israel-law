@@ -1,0 +1,95 @@
+{
+  "source": "R3081404L514:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "לא תרכוש ולא תחזיק, במישרין או בעקיפין, אמצעי שליטה בשיעור כלשהו, בתאגיד שהתאגד על פי דין זר",
+  "effect": "The kupat holim may not hold this foreign control interest.",
+  "limits": "Models only the first prong of §29A(a) for a corporation organized under foreign law. The alternative prong (a corporation whose management centre or main activity is outside Israel) is folded into foreignControlHolding and is treated as true only when that corporation's centre or main activity is outside Israel and outside the areas excluded in §29A(d). 'Control' (אמצעי שליטה) is not defined in this section and is assumed to be a fact supplied by the user. The rule against regularly operating abroad without control is omitted. Exception (2) is simplified to halfSharesGiveControl; it also has a tech-idea clause that is modelled conservatively: if techVehicleOnlyPurpose is true, the rule makes no prohibition claim, although the exact reading of that clause is unresolved. Exception (1) is simplified to healthOnlyMemberService, which combines the two conditions in (1). Exception (3) assumes a permit granted in advance by the Minister of Health and the Minister of Finance. The waiver in §29A1 and the sanctions in §29(ד) are omitted. §29A(c) (non-control investments) does not apply because the facts concern control. Based on the pinned revision only; amendments not checked.",
+  "facts": {
+    "kupatHolim": "Bool",
+    "foreignControlHolding": "Bool",
+    "healthOnlyMemberService": "Bool",
+    "halfSharesGiveControl": "Bool",
+    "techVehicleOnlyPurpose": "Bool",
+    "ministerialPermit": "Bool"
+  },
+  "when": "kupatHolim and foreignControlHolding and not healthOnlyMemberService and not halfSharesGiveControl and not techVehicleOnlyPurpose and not ministerialPermit",
+  "requires": "kupatHolim",
+  "examples": [
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "kupatHolim": false,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": false,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": true,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": true,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": true,
+        "ministerialPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kupatHolim": true,
+        "foreignControlHolding": true,
+        "healthOnlyMemberService": false,
+        "halfSharesGiveControl": false,
+        "techVehicleOnlyPurpose": false,
+        "ministerialPermit": true
+      },
+      "supports": false
+    }
+  ]
+}
