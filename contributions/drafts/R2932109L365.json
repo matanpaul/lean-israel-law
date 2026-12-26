@@ -1,0 +1,63 @@
+{
+  "source": "R2932109L365:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "במעון שמספר הפעוטות עם מוגבלות בו קטן או גדול מ-14, תקטן או תגדל בהתאמה תקינת כוח האדם באופן יחסי למספר הפעוטות.",
+  "effect": "For a rehab daycare, the staffing norm is scaled in proportion to the number of disabled toddlers when that number is not 14.",
+  "limits": "Applies only to a rehab daycare under these regulations. The 14-toddler table is the baseline; the scaling clause covers counts above or below 14. Assumes linear proportional scaling, since the text says 'באופן יחסי' but gives no formula or rounding rule for fractional FTE. The table also lists some roles by hours and some by FTE, and the scaling is not specified per role. Omits the extra hours set by the Ministry of Health for particular toddlers under rules 19(b) and 19(c), and the 56 and 43 hour lines are not modeled. Zero disabled toddlers is treated as outside the rule. A failed test leaves other grounds open.",
+  "facts": {
+    "isRehabDaycare": "Bool",
+    "disabledToddlers": "Nat"
+  },
+  "when": "isRehabDaycare and disabledToddlers > 0 and disabledToddlers != 14",
+  "requires": "isRehabDaycare",
+  "examples": [
+    {
+      "input": {
+        "isRehabDaycare": true,
+        "disabledToddlers": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRehabDaycare": true,
+        "disabledToddlers": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDaycare": true,
+        "disabledToddlers": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRehabDaycare": true,
+        "disabledToddlers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDaycare": false,
+        "disabledToddlers": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDaycare": true,
+        "disabledToddlers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRehabDaycare": false,
+        "disabledToddlers": 14
+      },
+      "supports": false
+    }
+  ]
+}
