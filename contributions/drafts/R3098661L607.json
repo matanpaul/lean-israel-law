@@ -1,0 +1,128 @@
+{
+  "source": "R3098661L607:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "צינור איוור נפרד המצוייד במאוור מיכני זעיר בפתח כניסתו לחדר שירות יותקן באחת הדרכים האלה",
+  "effect": "A separate pipe with a small mechanical fan at the service room entrance uses a route that item 2.45 lists. The route is vertical above the roof, or horizontal through an external wall with at most one kitchen branch.",
+  "limits": "Covers only the route list in item 2.45. It does not check fan size, pipe size, fire rules or items 2.41-2.44, 2.46 and 2.47. The text allows a branch only for the horizontal route, so a branch on a vertical pipe is left open. Whether a fan is small (זעיר) is a human judgment. A pipe that has both exits is left open. The reading that one apartment has one kitchen branch is an assumption.",
+  "facts": {
+    "separatePipe": "Bool",
+    "miniFanAtEntrance": "Bool",
+    "risesVerticallyAboveRoof": "Bool",
+    "exitsHorizontallyThroughExternalWall": "Bool",
+    "kitchenBranchPipes": "Nat",
+    "otherBranchPipes": "Nat"
+  },
+  "when": "separatePipe and miniFanAtEntrance and ((risesVerticallyAboveRoof and not exitsHorizontallyThroughExternalWall and kitchenBranchPipes == 0 and otherBranchPipes == 0) or (exitsHorizontallyThroughExternalWall and not risesVerticallyAboveRoof and kitchenBranchPipes <= 1 and otherBranchPipes == 0))",
+  "requires": "kitchenBranchPipes <= 1 and otherBranchPipes == 0",
+  "examples": [
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": true,
+        "exitsHorizontallyThroughExternalWall": false,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": false,
+        "exitsHorizontallyThroughExternalWall": true,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": false,
+        "exitsHorizontallyThroughExternalWall": true,
+        "kitchenBranchPipes": 1,
+        "otherBranchPipes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": false,
+        "exitsHorizontallyThroughExternalWall": true,
+        "kitchenBranchPipes": 2,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": false,
+        "exitsHorizontallyThroughExternalWall": true,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": true,
+        "exitsHorizontallyThroughExternalWall": false,
+        "kitchenBranchPipes": 1,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": false,
+        "risesVerticallyAboveRoof": true,
+        "exitsHorizontallyThroughExternalWall": false,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": false,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": true,
+        "exitsHorizontallyThroughExternalWall": false,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": false,
+        "exitsHorizontallyThroughExternalWall": false,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "separatePipe": true,
+        "miniFanAtEntrance": true,
+        "risesVerticallyAboveRoof": true,
+        "exitsHorizontallyThroughExternalWall": true,
+        "kitchenBranchPipes": 0,
+        "otherBranchPipes": 0
+      },
+      "supports": false
+    }
+  ]
+}
