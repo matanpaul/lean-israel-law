@@ -1,0 +1,70 @@
+{
+  "source": "R3079192L147:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "יוחזר הסכום ששולם בתוספת ריבית שקלית, מיום תשלומו ועד יום החזרתו",
+  "effect": "The paid fine is refunded with Shekel interest from the payment date.",
+  "limits": "Applies only where a traffic tribunal or court, on appeal or review of a fine decision, orders the refund of a fine paid earlier. Assumes the fine was imposed by an inspector or local authority employee under section 28; section 28 is not reproduced in the passage, so the scope of those officials is not checked. Does not model the appeal process itself, the grounds for ordering a refund, or any partial refund. Interest is computed under the Interest and Linkage Law as modified; that law is not reproduced, so the rate and calculation are not checked. Fines paid to the central collection body under section 12(b) are not covered. The refund amount is assumed to equal the amount paid. A failed test leaves other grounds for refund open.",
+  "facts": {
+    "finePaid": "Bool",
+    "inspectorFine": "Bool",
+    "refundOrdered": "Bool",
+    "paidAmount": "Nat"
+  },
+  "when": "finePaid and inspectorFine and refundOrdered and paidAmount > 0",
+  "requires": "paidAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "finePaid": true,
+        "inspectorFine": true,
+        "refundOrdered": true,
+        "paidAmount": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finePaid": true,
+        "inspectorFine": false,
+        "refundOrdered": true,
+        "paidAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finePaid": true,
+        "inspectorFine": true,
+        "refundOrdered": false,
+        "paidAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finePaid": false,
+        "inspectorFine": true,
+        "refundOrdered": true,
+        "paidAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finePaid": true,
+        "inspectorFine": true,
+        "refundOrdered": true,
+        "paidAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finePaid": false,
+        "inspectorFine": false,
+        "refundOrdered": false,
+        "paidAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
