@@ -1,0 +1,115 @@
+{
+  "source": "R3098661L1284:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מותר להתקין פתחי אור בקירותיו החיצוניים של חדר מדרגות מוגן, בתנאי שיתקיימו תנאים אלה:",
+  "effect": "Installing light openings in an external wall of a protected stairwell is permitted under item 3.2.3.1(g).",
+  "limits": "Formalizes only the permission in paragraph (g) with its three conditions. Whether the stairwell is a protected stairwell, whether the wall is external, and whether the glazing is fixed are external judgments. The 30-minute fire resistance is for initial failure only, as tested under SI 931 part 1.1; the test itself is not modelled. Areas are whole square decimetres, measured per storey against the external wall area of the protected stairwell on that storey. The distance is the shortest distance in centimetres from the openings to any building facade that is perpendicular to, or a continuation of, the wall with the openings; use 300 or more if there is no such facade. Whether such a facade within 3 metres is built of fire-resistant elements is an external judgment, and drawing 3.2.3.1 A is not modelled. The rest of item 3.2.3.1, the high-rise and multi-storey rules of chapter 7 referred to in paragraph (יב), and other laws are not checked. A false result does not decide that the openings are forbidden on some other basis, such as an exemption.",
+  "facts": {
+    "inExternalWallOfProtectedStairwell": "Bool",
+    "fixedGlazing": "Bool",
+    "initialFailureFireResistanceMinutes": "Nat",
+    "openingsAreaSqDm": "Nat",
+    "storeyExternalWallAreaSqDm": "Nat",
+    "relevantFacadeDistanceCm": "Nat",
+    "relevantFacadeFireResistant": "Bool"
+  },
+  "when": "inExternalWallOfProtectedStairwell and fixedGlazing and initialFailureFireResistanceMinutes >= 30 and openingsAreaSqDm > 0 and openingsAreaSqDm * 5 <= storeyExternalWallAreaSqDm and (relevantFacadeDistanceCm >= 300 or relevantFacadeFireResistant)",
+  "requires": "initialFailureFireResistanceMinutes >= 30 and openingsAreaSqDm * 5 <= storeyExternalWallAreaSqDm",
+  "examples": [
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 30,
+        "openingsAreaSqDm": 200,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 300,
+        "relevantFacadeFireResistant": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 30,
+        "openingsAreaSqDm": 201,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 300,
+        "relevantFacadeFireResistant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 29,
+        "openingsAreaSqDm": 100,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 500,
+        "relevantFacadeFireResistant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": false,
+        "initialFailureFireResistanceMinutes": 60,
+        "openingsAreaSqDm": 100,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 500,
+        "relevantFacadeFireResistant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 60,
+        "openingsAreaSqDm": 100,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 299,
+        "relevantFacadeFireResistant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 60,
+        "openingsAreaSqDm": 100,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 100,
+        "relevantFacadeFireResistant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": false,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 60,
+        "openingsAreaSqDm": 100,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 500,
+        "relevantFacadeFireResistant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExternalWallOfProtectedStairwell": true,
+        "fixedGlazing": true,
+        "initialFailureFireResistanceMinutes": 60,
+        "openingsAreaSqDm": 0,
+        "storeyExternalWallAreaSqDm": 1000,
+        "relevantFacadeDistanceCm": 500,
+        "relevantFacadeFireResistant": true
+      },
+      "supports": false
+    }
+  ]
+}
