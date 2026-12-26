@@ -1,0 +1,115 @@
+{
+  "source": "R3079780L191:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "יחודש רישיון האומנה בדרך שבה ניתן, בהתאם להמלצה בחוות דעת של מנחה האומנה, אם התקיימו כל אלה:",
+  "effect": "The foster licence is renewed when every listed condition holds.",
+  "limits": "Models only the cumulative conditions of §29 main clause and sub-clauses (1)-(4) as facts. Assumes a renewal application under §28(b) was filed. The spousal proviso in (1) lets the national supervisor renew despite a failed §24(a)(9) condition when he judges it serves the child's welfare; this model treats noDisqualifyingCircumstances as false in that case, so it may under-approve. §24 itself is not in the passage, so its disqualifying circumstances are a single unmodelled Bool. childCareConditionsMet bundles sub-clauses (2)(a)-(c) and assumes all three hold when a child is placed. 'בדרך שבה ניתן' (in the manner it was granted) is left unresolved and is not modelled. Assumes the mentor recommendation is positive and the training under §47(c) is complete. Cooperation under (4) is treated as a single Bool with no definition. A failed test leaves other grounds open.",
+  "facts": {
+    "applicationFiled": "Bool",
+    "mentorRecommends": "Bool",
+    "noDisqualifyingCircumstances": "Bool",
+    "trainingCompleted": "Bool",
+    "cooperated": "Bool",
+    "childPlaced": "Bool",
+    "childCareConditionsMet": "Bool"
+  },
+  "when": "applicationFiled and mentorRecommends and noDisqualifyingCircumstances and trainingCompleted and cooperated and (not childPlaced or childCareConditionsMet)",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFiled": false,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": false,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": false,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": false,
+        "cooperated": true,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": false,
+        "childPlaced": false,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": true,
+        "childCareConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "mentorRecommends": true,
+        "noDisqualifyingCircumstances": true,
+        "trainingCompleted": true,
+        "cooperated": true,
+        "childPlaced": true,
+        "childCareConditionsMet": true
+      },
+      "supports": true
+    }
+  ]
+}
