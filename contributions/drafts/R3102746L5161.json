@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L5161:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בנסיעות עירוניות - כפל השכר בעד הנסיעה",
+  "effect": "Under regulation 450(1), a passenger on an urban journey who fails to show a valid ticket on demand pays the fare plus an additional payment of twice the fare for the journey.",
+  "limits": "The intercity rate in paragraph (2) is not encoded. Amounts in agorot. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "urbanJourneyWithoutTicketOnDemand": "Bool",
+    "fare": "Nat",
+    "extraPaid": "Nat"
+  },
+  "when": "urbanJourneyWithoutTicketOnDemand and extraPaid < fare * 2",
+  "requires": "urbanJourneyWithoutTicketOnDemand",
+  "examples": [
+    {
+      "input": {
+        "urbanJourneyWithoutTicketOnDemand": true,
+        "fare": 1,
+        "extraPaid": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "urbanJourneyWithoutTicketOnDemand": true,
+        "fare": 1,
+        "extraPaid": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urbanJourneyWithoutTicketOnDemand": true,
+        "fare": 1,
+        "extraPaid": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "urbanJourneyWithoutTicketOnDemand": true,
+        "fare": 2,
+        "extraPaid": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "urbanJourneyWithoutTicketOnDemand": false,
+        "fare": 1,
+        "extraPaid": 0
+      },
+      "supports": false
+    }
+  ]
+}

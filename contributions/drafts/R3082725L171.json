@@ -1,0 +1,228 @@
+{
+  "source": "R3082725L171:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) מקים או מפעיל לא ייכנס למקרקעין לשם ביצוע פעולה קלה או פעולה משמעותית, אלא אם כן -\n:: (1) נתן לבעל המקרקעין הודעה על הכוונה להיכנס למקרקעין ולבצע בהם פעולה קלה או פעולה משמעותית, על מהות הפעולה המתוכננת במקרקעין ועל העיתוי המשוער לביצועה;\n:: (2) לעניין פעולה קלה - בעל המקרקעין לא התנגד לכניסה למקרקעין בהתאם להוראות [[סעיף 14ד]];\n:: (3) לעניין פעולה משמעותית - בעל המקרקעין הסכים מראש ובכתב לכניסה למקרקעין בהתאם להוראות [[סעיף 14ה]];\n:: (4) לעניין כניסה למקרקעין המוחזקים בידי מערכת הביטחון - הגוף המוסמך לכך על פי דין לגבי אותם מקרקעין נתן אישור מראש ובכתב לכניסה למקרקעין.\n: (ב) ניתנה הסכמה כאמור בסעיף קטן (א)(3) על ידי חוכר לדורות או מי שזכאי להירשם כחוכר לדורות כאמור [[14א|בפסקה (2) להגדרה \"בעל מקרקעין\"]] או על ידי דייר מוגן כאמור [[14א|בפסקה (4) להגדרה האמורה]], יראו את הסכמתו גם כהסכמת בעל המקרקעין כמשמעותו [[14א|בפסקה (1) להגדרה האמורה]].",
+  "effect": "Tests whether §14ג(a)(3) bars a builder or operator from entering land for a significant action as against its registered owner, because no advance written consent was given by that owner, or by a long-term lessee or protected tenant whose consent subsection (b) treats as the owner's too.",
+  "limits": "All facts concern one entry, for one action, on one parcel, and one registered owner of it, meaning a holder under paragraph (1) of the §14א definition of בעל מקרקעין (registered as owner or entitled to be). onOrAfterAmendment8: the entry is on or after the commencement of Amendment 8 (תשע\"ה-2014), which the source's editorial note to §14יא(ו) gives as 16 November 2014; transition for works already under way was not checked. builderOrOperatorEntersCoveredLand: a מקים or מפעיל as §14א defines enters this parcel, which is מקרקעי מסילת ברזל or מקרקעין מושפעים. significantAction: the action is a פעולה משמעותית, meaning a §14ב(a) action other than complex strengthening, and for paragraphs (1) to (3) only if meant for a residential home; where a Metro action also falls within the light action definition as changed by §14יג1, the classification is open and should be entered as false. urgentNeedFound: the entrant found the urgent need and immediate danger of §14ח(a)(1); the rule then claims nothing, even if the reporting, hearing, 96-hour or defence-approval conditions of §14ח were not met. otherLawAuthorisesEntry: an outside finding that another law, preserved by §58, lets this entrant make this entry without this consent. administratorPermittedEntry and permissionDay: the Administrator accepted a §14ה request permitting this entry as against this owner, and the day of that decision; §14ג(a)(3) mentions only consent, and reading the §14ה permission as lifting the bar is this draft's choice. registeredOwnerConsented: this owner consented to the entry in writing. longLesseeOrProtectedTenantConsented: a lessee for generations, or a person entitled to be registered as one, under paragraph (2), or a protected tenant under paragraph (4), of this parcel consented to the entry in writing. entryDay, permissionDay and the two consent days are whole calendar days numbered from one common starting day; time of day is not modelled. A consent day or permissionDay is ignored when its matching fact is false. A consent or permission dated on the entry day is treated as in time, so no bar is claimed for it. Withdrawal or conditions of a consent, and the effect of consent by only one of several co-owners or co-lessees, are not decided. Not tested: the bar as against other holders, including the deeming of the owner's consent to renters and other lessees under (c); the notice required by (a)(1); objections to light actions under (a)(2); and defence-body approval under (a)(4). Any of these can bar an entry even when this rule is false. A false result grants no permission.",
+  "facts": {
+    "onOrAfterAmendment8": "Bool",
+    "builderOrOperatorEntersCoveredLand": "Bool",
+    "significantAction": "Bool",
+    "urgentNeedFound": "Bool",
+    "otherLawAuthorisesEntry": "Bool",
+    "entryDay": "Nat",
+    "administratorPermittedEntry": "Bool",
+    "permissionDay": "Nat",
+    "registeredOwnerConsented": "Bool",
+    "registeredOwnerConsentDay": "Nat",
+    "longLesseeOrProtectedTenantConsented": "Bool",
+    "longLesseeOrTenantConsentDay": "Nat"
+  },
+  "when": "onOrAfterAmendment8 and builderOrOperatorEntersCoveredLand and significantAction and not urgentNeedFound and not otherLawAuthorisesEntry and not (administratorPermittedEntry and permissionDay <= entryDay) and not (registeredOwnerConsented and registeredOwnerConsentDay <= entryDay) and not (longLesseeOrProtectedTenantConsented and longLesseeOrTenantConsentDay <= entryDay)",
+  "requires": "significantAction and not urgentNeedFound and not (registeredOwnerConsented and registeredOwnerConsentDay <= entryDay)",
+  "examples": [
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": true,
+        "registeredOwnerConsentDay": 100,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": true,
+        "registeredOwnerConsentDay": 101,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": true,
+        "longLesseeOrTenantConsentDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": true,
+        "longLesseeOrTenantConsentDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": true,
+        "permissionDay": 100,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": true,
+        "permissionDay": 101,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": true,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": true,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": false,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "builderOrOperatorEntersCoveredLand": false,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": false,
+        "builderOrOperatorEntersCoveredLand": true,
+        "significantAction": true,
+        "urgentNeedFound": false,
+        "otherLawAuthorisesEntry": false,
+        "entryDay": 100,
+        "administratorPermittedEntry": false,
+        "permissionDay": 0,
+        "registeredOwnerConsented": false,
+        "registeredOwnerConsentDay": 0,
+        "longLesseeOrProtectedTenantConsented": false,
+        "longLesseeOrTenantConsentDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

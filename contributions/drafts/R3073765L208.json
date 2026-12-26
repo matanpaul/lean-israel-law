@@ -1,0 +1,77 @@
+{
+  "source": "R3073765L208:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "(11) הכנסה מדמי שכירות שאדם מקבל בעד השכרת דירתו, בסכום שאינו עולה על סכום דמי השכירות שהוא משלם בעד דירה אחרת שהוא שוכר למגוריו;",
+  "effect": "דמי השכירות שהתקבלו לא ייחשבו כהכנסה.",
+  "limits": "נבדקת רק פסקה (11) ברשימת התשלומים שאינם נחשבים הכנסה לעניין הזכאות לגמלה ושיעורה. letsOwnHome מציין שהאדם משכיר את דירתו. rentsHomeToLiveIn מציין שהוא שוכר דירה אחרת למגוריו. rentReceived ו-rentPaid הם דמי השכירות שהוא מקבל ומשלם לאותה תקופה, בשקלים חדשים. מה דין החלק העודף אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "letsOwnHome": "Bool",
+    "rentsHomeToLiveIn": "Bool",
+    "rentReceived": "Nat",
+    "rentPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(letsOwnHome and rentsHomeToLiveIn and rentReceived <= rentPaid) and not otherArrangement",
+  "requires": "letsOwnHome",
+  "examples": [
+    {
+      "input": {
+        "letsOwnHome": true,
+        "rentsHomeToLiveIn": true,
+        "rentReceived": 3000,
+        "rentPaid": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "letsOwnHome": false,
+        "rentsHomeToLiveIn": true,
+        "rentReceived": 3000,
+        "rentPaid": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letsOwnHome": true,
+        "rentsHomeToLiveIn": false,
+        "rentReceived": 3000,
+        "rentPaid": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letsOwnHome": true,
+        "rentsHomeToLiveIn": true,
+        "rentReceived": 3001,
+        "rentPaid": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letsOwnHome": true,
+        "rentsHomeToLiveIn": true,
+        "rentReceived": 2999,
+        "rentPaid": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "letsOwnHome": true,
+        "rentsHomeToLiveIn": true,
+        "rentReceived": 3000,
+        "rentPaid": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

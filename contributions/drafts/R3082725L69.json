@@ -1,0 +1,245 @@
+{
+  "source": "R3082725L69:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רשאי השר להסמיך את המנהל לשנות את המפלס או המקום של צינור להספקת מים, גז, נפט או אויר דחוס, לרבות צינור ביוב ותעלת ניקוז, או את מקומו של תיל חשמלי או עמוד חשמל, בכפוף להוראות אלה",
+  "effect": "Tests whether §4 supports the Administrator's change, as carried out, to the level or position of a listed pipe or drainage channel, or to the position of an electric wire or pole. The conditions of paragraphs (1) to (3) on notice, supervision, continuity and electricity law are included.",
+  "limits": "All facts concern one object, one change and one carrying out of the work. ministerAuthorised: the Minister authorised the Administrator (§2A) to make this change for the purposes of the Ordinance. changesPipe: it alters the level or position of a pipe supplying water, gas, oil or compressed air, of a sewage pipe or of a drainage channel. movesWire and movesPole: it alters the position, and not the level, of an electric wire or an electric pole; the section names only position for these, so a change that also alters their level is not claimed. noticeToController: the person who controls that pipe, wire or pole received notice of both the intention to make the change and the day work would start, and work did not start before that day. noticeDay (day the notice was received) and workStartDay (day work actually began) are whole-day numbers on one calendar, counted from the same day zero. leadDays is an outside judgment of the fewest whole days before workStartDay that are a reasonable time in advance here; zero is not accepted. supervisorUnsatisfied: the person who received the notice sent someone to supervise and the work was not done to that supervisor's reasonable satisfaction. continuityArranged: arrangements were made to keep the supply, sewage or drainage service of the object running during the work. It is required even when no supervisor was sent, and also for drainage, which paragraph (2) does not list; both are cautious readings. wireLawMet: the change to an electric wire also met the electricity-works enactments then in force; paragraph (3) names only a wire, so it is ignored for a pipe or pole. otherLawBars: an outside finding that another law, preserved by §58, bars this change. Compensation, the changes §46ב makes for local railways, and earlier wording of the section are not modelled. A false result does not rule out a power under other provisions.",
+  "facts": {
+    "ministerAuthorised": "Bool",
+    "changesPipe": "Bool",
+    "movesWire": "Bool",
+    "movesPole": "Bool",
+    "noticeToController": "Bool",
+    "noticeDay": "Nat",
+    "leadDays": "Nat",
+    "workStartDay": "Nat",
+    "supervisorUnsatisfied": "Bool",
+    "continuityArranged": "Bool",
+    "wireLawMet": "Bool",
+    "otherLawBars": "Bool"
+  },
+  "when": "ministerAuthorised and (changesPipe or movesWire or movesPole) and noticeToController and leadDays > 0 and noticeDay + leadDays <= workStartDay and not supervisorUnsatisfied and continuityArranged and (not movesWire or wireLawMet) and not otherLawBars",
+  "requires": "ministerAuthorised and noticeToController and continuityArranged and noticeDay < workStartDay",
+  "examples": [
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": false,
+        "movesWire": true,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": true,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": false,
+        "movesWire": true,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": false,
+        "movesWire": false,
+        "movesPole": true,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": false,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": false,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": false,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 106,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 107,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 120,
+        "leadDays": 0,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": true,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": false,
+        "wireLawMet": false,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerAuthorised": true,
+        "changesPipe": true,
+        "movesWire": false,
+        "movesPole": false,
+        "noticeToController": true,
+        "noticeDay": 100,
+        "leadDays": 14,
+        "workStartDay": 120,
+        "supervisorUnsatisfied": false,
+        "continuityArranged": true,
+        "wireLawMet": false,
+        "otherLawBars": true
+      },
+      "supports": false
+    }
+  ]
+}

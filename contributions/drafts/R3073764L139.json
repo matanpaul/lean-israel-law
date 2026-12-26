@@ -1,0 +1,262 @@
+{
+  "source": "R3073764L139:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "זכאי שהכנסתו, המחושבת לפי [[סעיפים 9 עד 11]], אינה נמוכה מהסכום הקובע החל לגביו – לא תשולם לו גימלה",
+  "effect": "Where section 7 applies to an entitled person, no benefit is paid to him when his income computed under sections 9 to 11 is not lower than the determining amount that applies to him.",
+  "limits": "Tests only the no-payment limb of section 7(b); the cap on the benefit of a person with lower income is not tested. A false result does not mean that a benefit is due. determining_amount_applies means the Minister set, in regulations under section 7(a), a determining amount for the person's class; determining_amount_agorot is that amount for the month and income_agorot is the income of the same month computed under sections 9 to 11 (with a spouse's income combined under section 11, and without the deductions of sections 12 to 12B, which serve section 5), both in whole agorot. The person is assumed to be otherwise entitled. Under section 7(c) the section does not apply to one who reached retirement age or is paid under section 5(a)(2)(a), read here as under 55 completed years with none of the old-age, survivors' or dependants' pensions of section 5(a)(1); a single parent under 55 without such a pension is read as inside that group. For a couple it does not apply if either spouse is in one of these groups. receives_listed_pension and spouse_receives_listed_pension refer to those three pensions only. spouse_not_counted means that the Law does not take that spouse into account as a spouse under section 3ג, or that section 14A(f)(1) has the person treated as single because the spouse is regarded as abroad. paid_at_section_30a_rate concerns the benefit of this person or couple; how section 7(c) applies to that rate is open, so it is not claimed. Ages are completed years for the tested month, and how a birthday inside that month counts is left to the inputs. Assumes the tested date or month is one to which the wording of this revision applies; the staged text gives no commencement dates for its amendments.",
+  "facts": {
+    "determining_amount_applies": "Bool",
+    "income_agorot": "Nat",
+    "determining_amount_agorot": "Nat",
+    "reached_retirement_age": "Bool",
+    "age_years": "Nat",
+    "receives_listed_pension": "Bool",
+    "person_has_spouse": "Bool",
+    "spouse_not_counted": "Bool",
+    "spouse_reached_retirement_age": "Bool",
+    "spouse_age_years": "Nat",
+    "spouse_receives_listed_pension": "Bool",
+    "paid_at_section_30a_rate": "Bool"
+  },
+  "when": "determining_amount_applies and income_agorot >= determining_amount_agorot and not paid_at_section_30a_rate and not reached_retirement_age and (age_years >= 55 or receives_listed_pension) and (not person_has_spouse or spouse_not_counted or (not spouse_reached_retirement_age and (spouse_age_years >= 55 or spouse_receives_listed_pension)))",
+  "requires": "determining_amount_applies and income_agorot >= determining_amount_agorot and not reached_retirement_age",
+  "examples": [
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 500000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 499999,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 55,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 54,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 40,
+        "receives_listed_pension": true,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": true,
+        "age_years": 68,
+        "receives_listed_pension": true,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": false,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 55,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 54,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 50,
+        "spouse_receives_listed_pension": true,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": true,
+        "spouse_age_years": 68,
+        "spouse_receives_listed_pension": true,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 50,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 60,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": true,
+        "spouse_not_counted": true,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 50,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determining_amount_applies": true,
+        "income_agorot": 600000,
+        "determining_amount_agorot": 500000,
+        "reached_retirement_age": false,
+        "age_years": 57,
+        "receives_listed_pension": false,
+        "person_has_spouse": false,
+        "spouse_not_counted": false,
+        "spouse_reached_retirement_age": false,
+        "spouse_age_years": 0,
+        "spouse_receives_listed_pension": false,
+        "paid_at_section_30a_rate": true
+      },
+      "supports": false
+    }
+  ]
+}

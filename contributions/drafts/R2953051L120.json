@@ -1,0 +1,87 @@
+{
+  "source": "R2953051L120:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "(א) חבר המועצה יימנע מהשתתפות בדיון ומהצבעה בישיבות המועצה, אם הנושא הנדון עלול לגרום לו להימצא, במישרין או בעקיפין, במצב של ניגוד ענינים בין תפקידו כחבר המועצה לבין ענין אישי שלו, או לבין תפקיד אחר שלו, למעט תפקידו בגוף שאותו הוא מייצג במועצה; חבר המועצה לא יטפל במסגרת תפקידו בנושא כאמור, גם מחוץ לישיבות המועצה.",
+  "effect": "על חבר המועצה להימנע מדיון, מהצבעה ומטיפול בנושא.",
+  "limits": "נבדק רק סעיף קטן (א). councilMember מציין חבר המועצה. personalInterestConflict מציין שהנושא עלול לגרום, במישרין או בעקיפין, לניגוד בין התפקיד לבין עניין אישי שלו כהגדרתו ב-(ד). otherRoleConflict מציין ניגוד כזה עם תפקיד אחר שלו, גם בלי תמורה. roleInRepresentedBody מציין שהתפקיד האחר הוא בגוף שהוא מייצג במועצה; ניגוד כזה מוחרג. חובת ההודעה לפי (ב) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilMember": "Bool",
+    "personalInterestConflict": "Bool",
+    "otherRoleConflict": "Bool",
+    "roleInRepresentedBody": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilMember and (personalInterestConflict or (otherRoleConflict and not roleInRepresentedBody))) and not otherArrangement",
+  "requires": "councilMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "roleInRepresentedBody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "roleInRepresentedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": false,
+        "otherRoleConflict": false,
+        "roleInRepresentedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": false,
+        "otherRoleConflict": true,
+        "roleInRepresentedBody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": false,
+        "otherRoleConflict": true,
+        "roleInRepresentedBody": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": true,
+        "otherRoleConflict": true,
+        "roleInRepresentedBody": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "roleInRepresentedBody": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

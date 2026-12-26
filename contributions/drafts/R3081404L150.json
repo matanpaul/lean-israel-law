@@ -1,0 +1,296 @@
+{
+  "source": "R3081404L150:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "גבתה קופת חולים תשלום ממבוטח כאמור, לפני שנתברר לה כי השירות ניתן בשל פגיעה בעבודה כאמור, תשיב לו את הסכומים שגבתה בתוך 50 ימים מהיום שבו נוכחה לדעת, בין על פי בקשת המבוטח ובין בדרך אחרת, כי השירות שבעדו נגבה התשלום ניתן למבוטח בשל פגיעה כאמור.",
+  "effect": "Tests whether a health fund has missed its refund duty under section 8(a2)(4). The duty is to return, within 50 days of learning that a service was given because of a work injury or an injury under chapter 13 or 13'1 of the National Insurance Law, a copayment collected from the insured before the fund knew this.",
+  "limits": "All facts concern one insured, one injury, the copayments one health fund collected from that insured for services given because of it, and one observation. Days are whole days counted from the day the fund became satisfied, through the insured's request or otherwise, that the services were given because of the injury (day 0). lastRefundDay is the effective last day for the refund, at least 50 and later if it moves past a rest day; it is supplied, not computed. Amounts are in agorot. fullRefundDay is the day the last of the collected sum was returned to the insured; it is ignored while refundedAgorot is below collectedAgorot. serviceInSchedule2OrDrugOrder means the services are in the second schedule or in the order under section 8(g). givenUnderThisLaw means the fund gave them to this insured under this Law. workOrNiiCh13Injury means they were given because of a work injury as defined in chapter 5 of the National Insurance Law, or because of an injury to which chapter 13 or 13'1 of that law applies; whether an injury is one is not decided here. collectedBeforeFundKnew means the sum was collected before the fund became satisfied; a later charge is outside this refund duty and is not tested. soldierExcludedBySec55 means section 55(a) took the person outside this Law when the services were given, and inSec58WaitingPeriod means the person was then in a section 58 waiting period. wordingInForce means this wording of paragraph (a2)(4) applied when the sum was collected; the source does not date it. Dental designated corporations, interest and other exemptions from copayment are not tested. A false result does not show that the charge was lawful.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "soldierExcludedBySec55": "Bool",
+    "inSec58WaitingPeriod": "Bool",
+    "serviceInSchedule2OrDrugOrder": "Bool",
+    "givenUnderThisLaw": "Bool",
+    "workOrNiiCh13Injury": "Bool",
+    "collectedBeforeFundKnew": "Bool",
+    "collectedAgorot": "Nat",
+    "refundedAgorot": "Nat",
+    "fullRefundDay": "Nat",
+    "lastRefundDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "wordingInForce and not soldierExcludedBySec55 and not inSec58WaitingPeriod and serviceInSchedule2OrDrugOrder and givenUnderThisLaw and workOrNiiCh13Injury and collectedBeforeFundKnew and collectedAgorot > 0 and lastRefundDay >= 50 and observationDay > lastRefundDay and (refundedAgorot < collectedAgorot or fullRefundDay > lastRefundDay)",
+  "requires": "collectedAgorot > 0 and lastRefundDay >= 50 and observationDay > lastRefundDay and (refundedAgorot < collectedAgorot or fullRefundDay > lastRefundDay)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 3500,
+        "fullRefundDay": 50,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 3500,
+        "fullRefundDay": 51,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 3499,
+        "fullRefundDay": 40,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 49,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 3500,
+        "fullRefundDay": 52,
+        "lastRefundDay": 52,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 0,
+        "refundedAgorot": 0,
+        "fullRefundDay": 55,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": false,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": false,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": false,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": false,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": true,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": true,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "serviceInSchedule2OrDrugOrder": true,
+        "givenUnderThisLaw": true,
+        "workOrNiiCh13Injury": true,
+        "collectedBeforeFundKnew": true,
+        "collectedAgorot": 3500,
+        "refundedAgorot": 0,
+        "fullRefundDay": 0,
+        "lastRefundDay": 50,
+        "observationDay": 60
+      },
+      "supports": false
+    }
+  ]
+}

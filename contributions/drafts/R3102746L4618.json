@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L4618:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יירשם רכב ולא יחודש רישיון לרכב מסוג האמור להלן, אלא אם כן הותקנו בו מערכת התרעה מפני התנגשות מלפנים מסוג כמפורט [[בפרט 29 בחלק ג' לתוספת השנייה]] ומערכת התרעה על סטייה מנתיב מסוג כמפורט [[בפרט 30 בחלק ג' לתוספת השנייה]]:\n:: (1) אוטובוס ואוטובוס זעיר, מסוג M2 למעט סיווגי משנה 5 עד 7, 9 ו-10, ומסוג M3 למעט סיווגי משנה 5 עד 7 ו-9;\n:: (2) רכב מסוג N2‏, N3 למעט סיווגי משנה 1 עד 3, 5 ו-7.",
+  "effect": "אין לרשום את הרכב או לחדש את רישיונו בלי שתי המערכות.",
+  "limits": "נבדקת רק תקנת משנה (א). registrationOrRenewal מציין רישום או חידוש רישיון. listedBus ו-listedTruck מציינים רכב מהסוגים שבפסקאות (1) ו-(2), לאחר הוצאת סיווגי המשנה שהוחרגו. forwardCollisionWarning ו-laneDepartureWarning מציינים מערכות מהסוג הנדרש; שתיהן נדרשות. רכב דיפלומטי או ביטחוני לפי תקנת משנה (א1) נכלל בהוראה אחרת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "registrationOrRenewal": "Bool",
+    "listedBus": "Bool",
+    "listedTruck": "Bool",
+    "forwardCollisionWarning": "Bool",
+    "laneDepartureWarning": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(registrationOrRenewal and (listedBus or listedTruck) and not (forwardCollisionWarning and laneDepartureWarning)) and not otherArrangement",
+  "requires": "registrationOrRenewal",
+  "examples": [
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": true,
+        "listedTruck": false,
+        "forwardCollisionWarning": false,
+        "laneDepartureWarning": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": false,
+        "listedBus": true,
+        "listedTruck": false,
+        "forwardCollisionWarning": false,
+        "laneDepartureWarning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": false,
+        "listedTruck": false,
+        "forwardCollisionWarning": false,
+        "laneDepartureWarning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": true,
+        "listedTruck": false,
+        "forwardCollisionWarning": true,
+        "laneDepartureWarning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": false,
+        "listedTruck": true,
+        "forwardCollisionWarning": false,
+        "laneDepartureWarning": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": true,
+        "listedTruck": false,
+        "forwardCollisionWarning": true,
+        "laneDepartureWarning": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "listedBus": true,
+        "listedTruck": false,
+        "forwardCollisionWarning": false,
+        "laneDepartureWarning": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

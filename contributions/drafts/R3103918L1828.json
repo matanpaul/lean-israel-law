@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L1828:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "בעד כל אחד משני ילדיו הראשונים - 10% מהסכום הבסיסי",
+  "effect": "This child counts for the 10% child supplement under section 200(c)(2), as the claimant's first or second child.",
+  "limits": "Applies only to a claimant who meets the section 200(a) conditions (single disabled person, 100% work-incapacity rating, income at or below 50.23% of the average wage). Those conditions are modeled as one external fact, claimantEligible200, and are not checked here. Section 200(c) requires the dependent to be an Israeli resident; this is modeled as childIsIsraeliResident. The text does not define 'first' or 'second' child. This draft reads it as birth order among all the claimant's children, with residency as a separate condition, so a non-resident child still takes an order slot. That reading is unresolved. 'Child' is defined in section 238, which is not modeled and is entered as childIsIlad. The 10% is a percentage of the basic sum, which is defined elsewhere and not modeled; no amount is computed. Omitted: the 7% increase in section 200(d), the spouse supplement in 200(c)(1), the section 307 carve-outs, and the reductions in sections 201 and 202. A failed test leaves other grounds open.",
+  "facts": {
+    "claimantEligible200": "Bool",
+    "childIsIsraeliResident": "Bool",
+    "childIsIlad": "Bool",
+    "childBirthOrder": "Nat"
+  },
+  "when": "claimantEligible200 and childIsIsraeliResident and childIsIlad and childBirthOrder >= 1 and childBirthOrder <= 2",
+  "requires": "childBirthOrder > 0",
+  "examples": [
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": true,
+        "childIsIlad": true,
+        "childBirthOrder": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": true,
+        "childIsIlad": true,
+        "childBirthOrder": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": true,
+        "childIsIlad": true,
+        "childBirthOrder": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": true,
+        "childIsIlad": true,
+        "childBirthOrder": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible200": false,
+        "childIsIsraeliResident": true,
+        "childIsIlad": true,
+        "childBirthOrder": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": false,
+        "childIsIlad": true,
+        "childBirthOrder": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible200": true,
+        "childIsIsraeliResident": true,
+        "childIsIlad": false,
+        "childBirthOrder": 1
+      },
+      "supports": false
+    }
+  ]
+}

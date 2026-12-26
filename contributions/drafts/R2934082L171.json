@@ -1,0 +1,71 @@
+{
+  "source": "R2934082L171:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "לא שילם המפר עיצום כספי במועד, ייווספו על העיצום הכספי, לתקופת הפיגור, ריבית שקלית ודמי פיגורים, עד לתשלומו, ויחולו הוראות [[חוק פסיקת ריבית והצמדה]], בשינויים המחויבים",
+  "effect": "Shekel interest and late fees are added to an unpaid sanction for the period of delay.",
+  "limits": "Does not set the interest rate or the late-fee formula; those come from the Interest and Linkage Law, applied with necessary changes, which is not analysed here. Assumes the sanction was validly imposed and became due under the payment-demand rules (§7י and §7יד); the rule does not decide when the deadline starts. Does not model installment plans under §7טז, where a revoked plan makes the balance immediately due. Treats daysLate == 0 as no delay period, so the rule does not fire at the deadline day itself. Amounts are nominal shekels and the rule does not compute the resulting sum. Collection under §7יז and the single-sanction cap in §7יח are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionUnpaidAtDeadline": "Bool",
+    "daysLate": "Nat",
+    "sanctionAmount": "Nat"
+  },
+  "when": "sanctionUnpaidAtDeadline and daysLate > 0 and sanctionAmount > 0",
+  "requires": "sanctionAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": true,
+        "daysLate": 10,
+        "sanctionAmount": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": false,
+        "daysLate": 0,
+        "sanctionAmount": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": true,
+        "daysLate": 0,
+        "sanctionAmount": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": true,
+        "daysLate": 1,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": true,
+        "daysLate": 1,
+        "sanctionAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": true,
+        "daysLate": 90,
+        "sanctionAmount": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionUnpaidAtDeadline": false,
+        "daysLate": 30,
+        "sanctionAmount": 20000
+      },
+      "supports": false
+    }
+  ]
+}

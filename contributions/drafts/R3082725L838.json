@@ -1,0 +1,107 @@
+{
+  "source": "R3082725L838:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "מי שיש לו זיכיון להפעלתה של מסילת ברזל מקומית לפי [[סעיף 46א(א)]] או חברה ממשלתית שהממשלה התקשרה עמה להפעלה של מסילת ברזל מקומית, שהמנהל אישר שהם בתהליך לקבלת היתר הפעלה",
+  "effect": "For the land-acquisition subchapter (sections 46טז1 to 46טז8), tests whether a person is a local-railway operator. That is an operating-permit holder, or an operating franchisee or engaged government company that the Administrator confirmed is in the process of getting a permit.",
+  "limits": "Tests only the definition of \"מפעיל מסילת ברזל מקומית\" in section 46טז1, for one person and one local railway; the section's other definitions are not modelled. termReadInSubchapterSeven1 means the term is being read in this subchapter; Chapter B has its own definitions. holdsOperatingPermit means an operating permit in force; a cancelled or expired permit is false, and whether a suspended one counts is left open, so enter false. holdsOperatingFranchiseUnder46aA means a franchise granted under section 46א(א) that covers operation; a construction-only franchise does not count, and whether a management-only franchise counts is left open, so enter false. isGovernmentCompanyEngagedToOperate means a government company the government contracted with to operate the railway. administratorConfirmedInPermitProcess means the Administrator confirmed that this person is in the process of obtaining an operating permit; the text is read as requiring this of both the franchisee and the government company. Meeting the definition does not itself allow operation, which section 46ד makes depend on a permit. Commencement of the amending laws is not checked. A false result only means this definition is not shown to be met.",
+  "facts": {
+    "termReadInSubchapterSeven1": "Bool",
+    "holdsOperatingPermit": "Bool",
+    "holdsOperatingFranchiseUnder46aA": "Bool",
+    "isGovernmentCompanyEngagedToOperate": "Bool",
+    "administratorConfirmedInPermitProcess": "Bool"
+  },
+  "when": "termReadInSubchapterSeven1 and (holdsOperatingPermit or ((holdsOperatingFranchiseUnder46aA or isGovernmentCompanyEngagedToOperate) and administratorConfirmedInPermitProcess))",
+  "requires": "holdsOperatingPermit or administratorConfirmedInPermitProcess",
+  "examples": [
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": true,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": true,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": true,
+        "administratorConfirmedInPermitProcess": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": true,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": true,
+        "administratorConfirmedInPermitProcess": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": true,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": false,
+        "holdsOperatingPermit": true,
+        "holdsOperatingFranchiseUnder46aA": false,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInSubchapterSeven1": false,
+        "holdsOperatingPermit": false,
+        "holdsOperatingFranchiseUnder46aA": true,
+        "isGovernmentCompanyEngagedToOperate": false,
+        "administratorConfirmedInPermitProcess": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "source": "R2970208L54:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטפל או מוסד רפואי לא יפלו בין מטופל למטופל מטעמי דת, גזע, מין, לאום, ארץ מוצא, נטיה מינית, גיל או מטעם אחר כיוצא באלה.\n: (ב) אין רואים הפליה מטעמי גיל לפי סעיף זה כאשר ההבחנה נדרשת משיקולים רפואיים.",
+  "effect": "Tests whether section 4 forbids a therapist's or medical institution's discrimination between patients on a listed or similar ground. A distinction by age that medical considerations require is not age discrimination.",
+  "limits": "All facts concern one actor, one distinction and the same two people. actorIsTherapistOrMedicalInstitution follows section 2: a listed or recognised therapist, a hospital, or a clinic where at least five therapists give care. comparedPeopleAreBothPatients: the person disadvantaged and the person compared with are each a patient (sick, or asking for or receiving medical care). actorDiscriminatedBetweenThem means the actor treated them differently in a way that amounts to discrimination, a judgment made outside the rule and before applying section 4(b); whether a difference resting on medical need is discrimination on a ground other than age is part of that judgment. groundIsReligionRaceSexNationalityOriginOrOrientation means religion, race, sex, nationality, country of origin or sexual orientation; groundIsAnotherOfTheSameKind is an outside judgment on an unnamed ground. ageDistinctionRequiredByMedicalConsiderations answers only the age ground and does not excuse any other ground relied on as well. anotherLawRequiresOrAllowsIt: a law other than this one requires or allows that very distinction, which this Law does not take away (section 29(1)); treating a permission this way is a cautious reading. conductDay is the day of the distinction and currentWordingDay the day the current wording of section 4 took effect, both whole days counted from the Law's publication day, which is day 0; the source gives neither date nor which grounds each amendment added, so earlier conduct is not assessed. The fine under section 28(a), the tort under section 28A and any remedy are not modelled. A false result does not establish that the distinction is lawful.",
+  "facts": {
+    "actorIsTherapistOrMedicalInstitution": "Bool",
+    "comparedPeopleAreBothPatients": "Bool",
+    "actorDiscriminatedBetweenThem": "Bool",
+    "groundIsReligionRaceSexNationalityOriginOrOrientation": "Bool",
+    "groundIsAge": "Bool",
+    "groundIsAnotherOfTheSameKind": "Bool",
+    "ageDistinctionRequiredByMedicalConsiderations": "Bool",
+    "anotherLawRequiresOrAllowsIt": "Bool",
+    "conductDay": "Nat",
+    "currentWordingDay": "Nat"
+  },
+  "when": "actorIsTherapistOrMedicalInstitution and comparedPeopleAreBothPatients and actorDiscriminatedBetweenThem and (groundIsReligionRaceSexNationalityOriginOrOrientation or groundIsAnotherOfTheSameKind or (groundIsAge and not ageDistinctionRequiredByMedicalConsiderations)) and not anotherLawRequiresOrAllowsIt and conductDay >= currentWordingDay",
+  "requires": "not anotherLawRequiresOrAllowsIt and (groundIsReligionRaceSexNationalityOriginOrOrientation or groundIsAnotherOfTheSameKind or not ageDistinctionRequiredByMedicalConsiderations)",
+  "examples": [
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": true,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": true,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": true,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": true,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": true,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": true,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": true,
+        "groundIsAnotherOfTheSameKind": true,
+        "ageDistinctionRequiredByMedicalConsiderations": true,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": false,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": true,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": true,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": false,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": false,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": false,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": true,
+        "conductDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 3000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsTherapistOrMedicalInstitution": true,
+        "comparedPeopleAreBothPatients": true,
+        "actorDiscriminatedBetweenThem": true,
+        "groundIsReligionRaceSexNationalityOriginOrOrientation": true,
+        "groundIsAge": false,
+        "groundIsAnotherOfTheSameKind": false,
+        "ageDistinctionRequiredByMedicalConsiderations": false,
+        "anotherLawRequiresOrAllowsIt": false,
+        "conductDay": 2999,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R2984883L53:25a93fcfc1a9d27711c75a691c58b8a0e2137af1d4b74ee695d8070c5b857468",
+  "quote": "פקח לא יעשה שימוש בסמכויות הנתונות לו לפי חוק זה כלפי כל אחד מאלה:\n: (1) עובר דרך המשרת בגוף המפורט להלן או עובד בגוף כאמור, בעת מילוי תפקידו, אם יש בציות להוראות המנויות [[בתוספת הראשונה]] כדי למנוע מעובר הדרך האמור את מילוי התפקיד:\n:: (א) משטרת ישראל;\n:: (ב) צבא הגנה לישראל;\n:: (ג) שירות הביטחון הכללי;\n:: (ד) המוסד למודיעין ולתפקידים מיוחדים;\n:: (ה) הרשות להגנה על עדים;\n:: (ו) שירות בתי הסוהר;\n:: (ז) גוף אחר המנוי בהגדרה ”רכב ביטחון”, כהגדרתו לפי [[פקודת התעבורה]];\n: (2) רכב של גוף כאמור בפסקה (1).",
+  "effect": "אסור לפקח להשתמש בסמכויותיו כלפי האדם או הרכב.",
+  "limits": "inspectorUsesPower מציין שפקח מבקש להשתמש בסמכות לפי החוק. servesInListedBody מציין עובר דרך שמשרת או עובד בגוף שמנוי בפסקה (1). performingRole מציין שהוא במילוי תפקידו. compliancePreventsRole מציין שציות להוראות שבתוספת הראשונה ימנע ממנו למלא את התפקיד; שלושת אלה נדרשים יחד. vehicleOfListedBody מציין רכב של גוף כזה, שמוגן לפי פסקה (2) בלי התנאים הנוספים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "inspectorUsesPower": "Bool",
+    "servesInListedBody": "Bool",
+    "performingRole": "Bool",
+    "compliancePreventsRole": "Bool",
+    "vehicleOfListedBody": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(inspectorUsesPower and ((servesInListedBody and performingRole and compliancePreventsRole) or vehicleOfListedBody)) and not otherArrangement",
+  "requires": "inspectorUsesPower",
+  "examples": [
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": true,
+        "performingRole": true,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesPower": false,
+        "servesInListedBody": true,
+        "performingRole": true,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": false,
+        "performingRole": true,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": true,
+        "performingRole": false,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": true,
+        "performingRole": true,
+        "compliancePreventsRole": false,
+        "vehicleOfListedBody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": false,
+        "performingRole": true,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "servesInListedBody": true,
+        "performingRole": true,
+        "compliancePreventsRole": true,
+        "vehicleOfListedBody": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

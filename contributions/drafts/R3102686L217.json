@@ -1,0 +1,117 @@
+{
+  "source": "R3102686L217:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(ג) (((החל ממועד המחייב השני):)) הגיעה תלונה לקופת חולים או לגוף ציבורי, יעבירו קופת חולים או הגוף הציבורי לספק השירות, בתוך שבעה ימי עבודה, את התלונה, ויבקשו את עמדתו וכן כי יעביר העתק מעמדתו גם למתלונן; קופת החולים או הגוף הציבורי יפנו לספק השירות לקבלת עמדתו גם אם נודע להם, או שלפי הצהרת הנגישות שלו עולה, כי אינו עומד בתקנות אלה (((הוראת שעה מהמועד המחייב הראשון ועד המועד המחייב החמישי):)) או באחת הדרכים לפי [[תקנה 7ג]].",
+  "effect": "הגוף לא טיפל בתלונה במועד כנדרש.",
+  "limits": "נבדקת רק תקנת משנה (ג), מהמועד המחייב השני. complaintReceived מציין תלונה שהגיעה לקופת חולים או לגוף ציבורי. workingDays הוא מספר ימי העבודה מאז, עד שבעה. forwarded מציין שהתלונה הועברה לספק, positionRequested שהתבקשה עמדתו, ו-copyRequested שהתבקש להעביר העתק ממנה למתלונן. פנייה ביוזמת הגוף אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "complaintReceived": "Bool",
+    "workingDays": "Nat",
+    "forwarded": "Bool",
+    "positionRequested": "Bool",
+    "copyRequested": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(complaintReceived and workingDays > 7 and not (forwarded and positionRequested and copyRequested)) and not otherArrangement",
+  "requires": "complaintReceived",
+  "examples": [
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 8,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintReceived": false,
+        "workingDays": 8,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 8,
+        "forwarded": true,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 7,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 6,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 9,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 8,
+        "forwarded": true,
+        "positionRequested": false,
+        "copyRequested": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 8,
+        "forwarded": true,
+        "positionRequested": true,
+        "copyRequested": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintReceived": true,
+        "workingDays": 8,
+        "forwarded": false,
+        "positionRequested": true,
+        "copyRequested": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

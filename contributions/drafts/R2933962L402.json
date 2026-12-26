@@ -1,0 +1,87 @@
+{
+  "source": "R2933962L402:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "על מעשה אחד המהווה הפרה של הוראה מההוראות לפי חוק זה המנויות [[בסעיף 37]] או [[בתוספת השנייה]] ושל הוראה מההוראות לפי חוק אחר, לא יוטל יותר מעיצום כספי אחד.",
+  "effect": "Tests whether section 51 bars a further monetary sanction on a person for one act that breaches both a listed provision under this law and a provision under another law, once one monetary sanction has been imposed on that person for that act.",
+  "limits": "All facts concern one person and one single act; whether conduct is one act or several is decided by the caller. actBreachesProvisionListedInSection37OrSecondSchedule: the act breaches a provision under this law listed in section 37 or in the second schedule. sameActBreachesProvisionUnderAnotherLaw: that same act also breaches a provision under another law. sanctionsImposedOnThisPersonForThisAct is the number (not the amount) of monetary sanctions already imposed on that person for that act, under either law, counted up to when a further one is considered. A sanction on a different person for the same act, and an act that breaches only this law or only another law, are left open. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so chapter7InForceOnActDay is an input. dayCareExcludedBySection61: the day care the act concerns falls within section 61(a) or (b). Not modelled: which authority imposes the single sanction and its amount, the increases of sections 38 and 42, administrative warnings and criminal liability (section 54). A false result does not mean that a sanction may be imposed.",
+  "facts": {
+    "chapter7InForceOnActDay": "Bool",
+    "dayCareExcludedBySection61": "Bool",
+    "actBreachesProvisionListedInSection37OrSecondSchedule": "Bool",
+    "sameActBreachesProvisionUnderAnotherLaw": "Bool",
+    "sanctionsImposedOnThisPersonForThisAct": "Nat"
+  },
+  "when": "chapter7InForceOnActDay and not dayCareExcludedBySection61 and actBreachesProvisionListedInSection37OrSecondSchedule and sameActBreachesProvisionUnderAnotherLaw and sanctionsImposedOnThisPersonForThisAct >= 1",
+  "requires": "sanctionsImposedOnThisPersonForThisAct >= 1",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": false,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": false,
+        "sanctionsImposedOnThisPersonForThisAct": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": false,
+        "dayCareExcludedBySection61": false,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnActDay": true,
+        "dayCareExcludedBySection61": true,
+        "actBreachesProvisionListedInSection37OrSecondSchedule": true,
+        "sameActBreachesProvisionUnderAnotherLaw": true,
+        "sanctionsImposedOnThisPersonForThisAct": 1
+      },
+      "supports": false
+    }
+  ]
+}

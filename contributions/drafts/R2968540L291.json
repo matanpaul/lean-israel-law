@@ -1,0 +1,95 @@
+{
+  "source": "R2968540L291:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "הנוהג ברכב מנועי שעבר עבירה על הוראות פקודה זו או על התקנות לפיה, וסירב למסור לשוטר, לפי דרישתו, את שמו ומענו, או מסר שם או מען כוזבים - יאשם בעבירה; בעל הרכב יהא חייב, לפי דרישתו של שוטר, למסור לו כל ידיעה שברשותו העשויה להביא לזיהויו ולתפיסתו של הנוהג, ואם לא עשה כן יאשם בעבירה.",
+  "effect": "הנוהג הפר את חובת ההזדהות שבסעיף 46.",
+  "limits": "נבדקת רק חובת הנוהג; חובתו של בעל הרכב למסור מידע לזיהוי הנוהג אינה נבדקת. drivesMotorVehicle מציין נוהג ברכב מנועי. committedOffence מציין שעבר עבירה על הפקודה או על התקנות לפיה, תנאי שהסעיף דורש. officerDemanded מציין דרישה של שוטר לשם ולמען. refused מציין סירוב למסור אותם, ו-gaveFalseDetails מסירת שם או מען כוזבים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "drivesMotorVehicle": "Bool",
+    "committedOffence": "Bool",
+    "officerDemanded": "Bool",
+    "refused": "Bool",
+    "gaveFalseDetails": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(drivesMotorVehicle and committedOffence and officerDemanded and (refused or gaveFalseDetails)) and not otherArrangement",
+  "requires": "drivesMotorVehicle and committedOffence and officerDemanded",
+  "examples": [
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": true,
+        "officerDemanded": true,
+        "refused": true,
+        "gaveFalseDetails": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": false,
+        "committedOffence": true,
+        "officerDemanded": true,
+        "refused": true,
+        "gaveFalseDetails": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": false,
+        "officerDemanded": true,
+        "refused": true,
+        "gaveFalseDetails": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": true,
+        "officerDemanded": false,
+        "refused": true,
+        "gaveFalseDetails": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": true,
+        "officerDemanded": true,
+        "refused": false,
+        "gaveFalseDetails": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": true,
+        "officerDemanded": true,
+        "refused": false,
+        "gaveFalseDetails": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "committedOffence": true,
+        "officerDemanded": true,
+        "refused": true,
+        "gaveFalseDetails": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

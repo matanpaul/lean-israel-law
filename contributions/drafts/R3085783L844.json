@@ -1,0 +1,70 @@
+{
+  "source": "R3085783L844:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "לא ייצר אדם מוצר תעבורה, אלא אם כן קיבל אישור לייצור דגם מוצר התעבורה לפי הוראות [[סימן זה]], ובהתאם לתנאי האישור ולהוראות לפי חוק זה.",
+  "effect": "אסור לאדם לייצר את מוצר התעבורה.",
+  "limits": "producesTrafficProduct מציין ייצור של מוצר תעבורה כהגדרתו בחוק. hasModelApproval מציין אישור לייצור אותו דגם לפי סימן זה. followsApprovalAndLaw מציין שהייצור הוא לפי תנאי האישור והוראות החוק. שני התנאים נדרשים יחד. הצורך ברישיון ייצור לפי סעיף 98 ופטורים אינם נבדקים בנפרד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "producesTrafficProduct": "Bool",
+    "hasModelApproval": "Bool",
+    "followsApprovalAndLaw": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(producesTrafficProduct and (not hasModelApproval or not followsApprovalAndLaw)) and not otherArrangement",
+  "requires": "producesTrafficProduct",
+  "examples": [
+    {
+      "input": {
+        "producesTrafficProduct": true,
+        "hasModelApproval": false,
+        "followsApprovalAndLaw": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "producesTrafficProduct": false,
+        "hasModelApproval": false,
+        "followsApprovalAndLaw": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "producesTrafficProduct": true,
+        "hasModelApproval": true,
+        "followsApprovalAndLaw": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "producesTrafficProduct": true,
+        "hasModelApproval": true,
+        "followsApprovalAndLaw": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "producesTrafficProduct": true,
+        "hasModelApproval": false,
+        "followsApprovalAndLaw": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "producesTrafficProduct": true,
+        "hasModelApproval": false,
+        "followsApprovalAndLaw": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

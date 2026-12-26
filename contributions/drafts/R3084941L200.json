@@ -1,0 +1,79 @@
+{
+  "source": "R3084941L200:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "בתא מעלית במקום ציבורי חדש או בתא מעלית חדש במקום ציבורי קיים, תותקן כריזה קולית, אשר תציין את מספר הקומה עם ההגעה אליה ואת השירותים העיקריים המסופקים בקומה זו, וכל אלה באופן ברור, בקצב איטי, בעוצמה סבירה ובשפה רשמית אחת לפחות הנפוצה באזור שמותקנת בו המעלית; הוראות תקנת משנה זו יחולו על תא מעלית שיותקן לאחר יום התחילה.",
+  "effect": "Under §17(d), a voice announcement system must be installed in this elevator cabin.",
+  "limits": "Covers only the duty in §17(d) to install a voice announcement, not §17(a)-(c). The classification of the place as a new or existing public place, whether a cabin is a new cabin, and the commencement day are external inputs taken from definitions and provisions not encoded here. The required content and quality of the announcement (floor number on arrival, main services on that floor, clarity, slow pace, reasonable volume, at least one official language common in the area) are not checked. The last clause is read as limiting all of §17(d), including cabins in new public places, to cabins installed after the commencement day; a cabin installed on that day is treated as not installed after it. Exemptions and other provisions elsewhere in the regulations or the enabling law are not modelled. A false result does not mean that no accessibility duty applies on other grounds.",
+  "facts": {
+    "inNewPublicPlace": "Bool",
+    "inExistingPublicPlace": "Bool",
+    "isNewCabin": "Bool",
+    "installedAfterCommencement": "Bool"
+  },
+  "when": "installedAfterCommencement and (inNewPublicPlace or (inExistingPublicPlace and isNewCabin))",
+  "requires": "installedAfterCommencement",
+  "examples": [
+    {
+      "input": {
+        "inNewPublicPlace": true,
+        "inExistingPublicPlace": false,
+        "isNewCabin": true,
+        "installedAfterCommencement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inNewPublicPlace": true,
+        "inExistingPublicPlace": false,
+        "isNewCabin": false,
+        "installedAfterCommencement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inNewPublicPlace": false,
+        "inExistingPublicPlace": true,
+        "isNewCabin": true,
+        "installedAfterCommencement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inNewPublicPlace": false,
+        "inExistingPublicPlace": true,
+        "isNewCabin": false,
+        "installedAfterCommencement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewPublicPlace": true,
+        "inExistingPublicPlace": false,
+        "isNewCabin": true,
+        "installedAfterCommencement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewPublicPlace": false,
+        "inExistingPublicPlace": true,
+        "isNewCabin": true,
+        "installedAfterCommencement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewPublicPlace": false,
+        "inExistingPublicPlace": false,
+        "isNewCabin": true,
+        "installedAfterCommencement": true
+      },
+      "supports": false
+    }
+  ]
+}

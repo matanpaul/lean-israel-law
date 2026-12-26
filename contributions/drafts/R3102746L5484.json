@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L5484:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יסיע אדם נוסע במונית ולא יניח בעל מונית לאחר להסיע בה אלא לפי רשיון הסעה שניתן עליה ובהתאם לתנאיו",
+  "effect": "Carrying a passenger in this taxi without a service license issued for this taxi is not permitted under this section.",
+  "limits": "Covers only the license requirement for carrying a passenger in a taxi. Does not model the 'in accordance with its terms' condition: a taxi that is licensed but breaches the license terms is outside this when clause and the effect does not apply. Does not model the owner-allows-another-driver limb separately; the when clause only covers a passenger being carried. Assumes the vehicle is a taxi under these regulations and that the license was validly issued and not expired or revoked. Does not decide whether the carriage is for hire or whether the person is a passenger in the regulatory sense. Does not consider §498א, §501 or §502, which may impose further conditions on the same carriage.",
+  "facts": {
+    "isTaxi": "Bool",
+    "carriesPassenger": "Bool",
+    "taxiLicensed": "Bool"
+  },
+  "when": "isTaxi and carriesPassenger and not taxiLicensed",
+  "requires": "carriesPassenger",
+  "examples": [
+    {
+      "input": {
+        "isTaxi": true,
+        "carriesPassenger": true,
+        "taxiLicensed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "carriesPassenger": true,
+        "taxiLicensed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "carriesPassenger": false,
+        "taxiLicensed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": false,
+        "carriesPassenger": true,
+        "taxiLicensed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "carriesPassenger": false,
+        "taxiLicensed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": false,
+        "carriesPassenger": false,
+        "taxiLicensed": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3085783L368:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "הרכב הוא רכב חדש ולעניין רכב כאמור שהוא רכב נוסעים מסוג M1, רכב מסחרי מסוג N1 או אופנוע - מספר הקילומטרים של כלל נסיעות הרכב אינו עולה על 150",
+  "effect": "For a direct importer, the vehicle meets §32(5)(ב) when it is new and, for a passenger M1, commercial N1 or motorcycle, its odometer reading is at most 150 km.",
+  "limits": "Covers only sub-clause (5)(ב), which applies only to a direct importer (יבואן ישיר). Does not decide whether the other conditions of §32 (1)-(4), (5)(א), the indirect-importer rules in (6), or the micro-importer rules in (7) are met. 'New' (רכב חדש) is not defined in this passage and is assumed to follow the definition in the wider law. The M1, N1 and motorcycle classifications come from outside this passage and are treated as given facts. The odometer reading is assumed to be the total of all vehicle trips (כלל נסיעות הרכב). For vehicle categories outside M1, N1 and motorcycle the 150 km limit is read as not applying, which is the plain reading of the text. The text is the pinned revision with amendments; later amendments are not checked.",
+  "facts": {
+    "directImporter": "Bool",
+    "newVehicle": "Bool",
+    "passengerCommercialOrMotorcycle": "Bool",
+    "odometerKm": "Nat"
+  },
+  "when": "directImporter and newVehicle and (not passengerCommercialOrMotorcycle or odometerKm <= 150)",
+  "requires": "newVehicle",
+  "examples": [
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": true,
+        "passengerCommercialOrMotorcycle": true,
+        "odometerKm": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": true,
+        "passengerCommercialOrMotorcycle": true,
+        "odometerKm": 151
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": true,
+        "passengerCommercialOrMotorcycle": false,
+        "odometerKm": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": false,
+        "passengerCommercialOrMotorcycle": true,
+        "odometerKm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": false,
+        "newVehicle": true,
+        "passengerCommercialOrMotorcycle": true,
+        "odometerKm": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": true,
+        "passengerCommercialOrMotorcycle": true,
+        "odometerKm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "newVehicle": false,
+        "passengerCommercialOrMotorcycle": false,
+        "odometerKm": 0
+      },
+      "supports": false
+    }
+  ]
+}

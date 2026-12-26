@@ -1,0 +1,137 @@
+{
+  "source": "R3082725L528:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "העושה בהתרשלות ובלי הצדק כדין מעשה העלול לסכן את בטיחותו הוא או את בטיחותו של נוסע או של אדם אחר הנמצא במסילה, דינו - מאסר ששה חדשים.",
+  "effect": "Tests whether a person's act, done negligently and without lawful justification and liable to endanger safety, falls under §28. The stated penalty is six months' imprisonment.",
+  "limits": "All facts are about one person and one act of that person. actDay and amendment6StartDay are day numbers on one calendar: the day of the conduct, and the commencement day of Amendment 6 (תשע\"א-2), which the section heading cites. Its commencement was postponed by order and the date is not in this source, so it is supplied; conduct before that day is not decided. actedNegligently: the person did an act and did it negligently (בהתרשלות). Deliberate conduct is not decided by this rule, and whether a mere omission counts is left open, so enter false for both. hadLawfulJustification: the person had lawful justification (הצדק כדין) for that act. The three danger facts say whether the act was liable to endanger the safety of the actor, of a passenger (נוסע, §1), or of another person who is on the railway; actual harm is not required. actorOnRailway: the actor was on the railway, in the §2 meaning, at the time. Where only the actor was endangered, this rule requires him to have been on the railway; whether someone off the railway who endangers only himself is covered is left open. §46ב applies the Ordinance to local railways with necessary changes, which are not modelled. Penal Law rules on the mental element and defences, other offences, double punishment (§55), conviction and sentence are not tested. A false result does not mean the act was lawful.",
+  "facts": {
+    "actDay": "Nat",
+    "amendment6StartDay": "Nat",
+    "actedNegligently": "Bool",
+    "hadLawfulJustification": "Bool",
+    "liableToEndangerActor": "Bool",
+    "actorOnRailway": "Bool",
+    "liableToEndangerPassenger": "Bool",
+    "liableToEndangerOtherPersonOnRailway": "Bool"
+  },
+  "when": "actDay >= amendment6StartDay and actedNegligently and not hadLawfulJustification and ((liableToEndangerActor and actorOnRailway) or liableToEndangerPassenger or liableToEndangerOtherPersonOnRailway)",
+  "requires": "actedNegligently and not hadLawfulJustification",
+  "examples": [
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": true,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": false,
+        "liableToEndangerOtherPersonOnRailway": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": true,
+        "actorOnRailway": true,
+        "liableToEndangerPassenger": false,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": true,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": false,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": true,
+        "liableToEndangerPassenger": false,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": false,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": true,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": true,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": true,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 100,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": true,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 99,
+        "amendment6StartDay": 100,
+        "actedNegligently": true,
+        "hadLawfulJustification": false,
+        "liableToEndangerActor": false,
+        "actorOnRailway": false,
+        "liableToEndangerPassenger": true,
+        "liableToEndangerOtherPersonOnRailway": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2407:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "יהיו הילדים שהניחה אחריה זכאים לקצבת שאירים",
+  "effect": "The children a deceased homemaker left behind are entitled to survivor pension under section 252(c).",
+  "limits": "Covers only subsection (a). Subsection (b), which extends the rule to children of women who died before the day set in (b)(1) or reached 65 before that day, is not modeled. The facts treat the insured status as one Bool, but the Hebrew phrase 'לפי סימן ג' בלבד' and the cross-reference to section 240(b) are not resolved here; the draft assumes the homemaker is insured only under Siman Gimel. The list of exemptions from the qualifying period in section 253(b) is not fully modeled; exemptFromQualifyingPeriod is an opaque input. 'Qualifying period met' is read as never met for the relevant death, which is an assumption. The conditions and amount of the pension under 252(c) are not in this passage and are not checked. Whether the children meet their own conditions (age, status) is not modeled. Source is the Wikisource revision pinned in the source file; amendments are noted in the heading but not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "insuredOnlyUnderSimanG": "Bool",
+    "exemptFromQualifyingPeriod": "Bool",
+    "qualifyingPeriodMet": "Bool",
+    "childrenLeft": "Nat"
+  },
+  "when": "insuredOnlyUnderSimanG and not exemptFromQualifyingPeriod and not qualifyingPeriodMet and childrenLeft > 0",
+  "requires": "childrenLeft > 0",
+  "examples": [
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": true,
+        "exemptFromQualifyingPeriod": false,
+        "qualifyingPeriodMet": false,
+        "childrenLeft": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": true,
+        "exemptFromQualifyingPeriod": false,
+        "qualifyingPeriodMet": false,
+        "childrenLeft": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": true,
+        "exemptFromQualifyingPeriod": false,
+        "qualifyingPeriodMet": false,
+        "childrenLeft": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": true,
+        "exemptFromQualifyingPeriod": true,
+        "qualifyingPeriodMet": false,
+        "childrenLeft": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": true,
+        "exemptFromQualifyingPeriod": false,
+        "qualifyingPeriodMet": true,
+        "childrenLeft": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOnlyUnderSimanG": false,
+        "exemptFromQualifyingPeriod": false,
+        "qualifyingPeriodMet": false,
+        "childrenLeft": 2
+      },
+      "supports": false
+    }
+  ]
+}

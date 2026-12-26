@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L1119:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) בקביעת דרגת נכות לא ישימו לב לכל מום, פגם או ליקוי מלידה או כתוצאה ממחלה, מתאונה או מכל סיבה אחרת שהיו לפני הפגיעה שבקשר אתה מוערכת דרגת הנכות, וכן לכל מום, פגם או ליקוי שבאו ממחלה, מתאונה או מכל סיבה אחרת אחרי פגיעה בעבודה כאמור אם אינם תוצאה ישירה מאותה פגיעה בעבודה.",
+  "effect": "אין להתחשב בליקוי בקביעת דרגת הנכות.",
+  "limits": "נבדק רק סעיף קטן (א). workInjuryAssessment מציין קביעת דרגת נכות בקשר לפגיעה בעבודה. existedBefore מציין מום, פגם או ליקוי, מלידה או מסיבה אחרת, שהיו לפני הפגיעה. aroseAfter מציין ליקוי שבא אחריה, ו-directResult שהוא תוצאה ישירה של אותה פגיעה; אז אין להתעלם ממנו. החמרה של ליקוי קודם, הוראות לפי (ב) והתחשבות בנכות קודמת לפי סעיף 121 אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "workInjuryAssessment": "Bool",
+    "existedBefore": "Bool",
+    "aroseAfter": "Bool",
+    "directResult": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(workInjuryAssessment and (existedBefore or (aroseAfter and not directResult))) and not otherArrangement",
+  "requires": "workInjuryAssessment",
+  "examples": [
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": true,
+        "aroseAfter": false,
+        "directResult": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workInjuryAssessment": false,
+        "existedBefore": true,
+        "aroseAfter": false,
+        "directResult": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": false,
+        "aroseAfter": false,
+        "directResult": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": false,
+        "aroseAfter": true,
+        "directResult": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": false,
+        "aroseAfter": true,
+        "directResult": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": true,
+        "aroseAfter": false,
+        "directResult": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workInjuryAssessment": true,
+        "existedBefore": true,
+        "aroseAfter": false,
+        "directResult": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3085783L798:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "פחת ההון העצמי של סוחר ברכב מיבואן מההון העצמי כאמור [[בסעיף 89(3)]], ידווח על כך למנהל בכתב בתוך שבעה ימים.",
+  "effect": "An importer-dealer whose equity is below the §89(3) amount must report the shortfall to the Director in writing.",
+  "limits": "Covers only §91(b), the duty to report a decline in equity. It does not cover the annual accountant's certificate in §91(a), the minister's rules on the audited statements, or the form of the report. The seven-day deadline is not modelled. The §89(3) amount is treated as an input (requiredEquityNIS), and the rule that defines it is not in this passage. Reading assumed: any decline from the §89(3) amount triggers the duty, so the test is equity strictly below the required amount, not a substantive insolvency test. §93 dealers (not importers) are outside this rule and are modelled as false. Facts use whole shekels as Nat values. A failed test leaves other grounds open.",
+  "facts": {
+    "importerDealer": "Bool",
+    "equityNIS": "Nat",
+    "requiredEquityNIS": "Nat"
+  },
+  "when": "importerDealer and equityNIS < requiredEquityNIS",
+  "requires": "requiredEquityNIS > 0",
+  "examples": [
+    {
+      "input": {
+        "importerDealer": true,
+        "equityNIS": 500,
+        "requiredEquityNIS": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "importerDealer": true,
+        "equityNIS": 999,
+        "requiredEquityNIS": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "importerDealer": true,
+        "equityNIS": 1000,
+        "requiredEquityNIS": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importerDealer": true,
+        "equityNIS": 1200,
+        "requiredEquityNIS": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importerDealer": false,
+        "equityNIS": 500,
+        "requiredEquityNIS": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importerDealer": false,
+        "equityNIS": 0,
+        "requiredEquityNIS": 1000
+      },
+      "supports": false
+    }
+  ]
+}

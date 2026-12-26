@@ -1,0 +1,79 @@
+{
+  "source": "R2934082L168:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "על המפר לשלם את העיצום הכספי בתוך 30 ימים מיום מסירת דרישת התשלום כאמור [[בסעיף 7י]].",
+  "effect": "המפר איחר בתשלום העיצום הכספי.",
+  "limits": "demandDelivered מציין שנמסרה דרישת תשלום לפי סעיף 7י, או שרואים את ההודעה על כוונת חיוב כדרישה כזו. fullyPaid מציין שהעיצום שולם במלואו עד היום הנבדק. daysSinceDelivery הוא מספר הימים ממסירת הדרישה; המועד הוא 30. עיכוב תשלום בשל ערעור, פריסה, ריבית וגבייה הם הסדרים אחרים ואינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "fullyPaid": "Bool",
+    "daysSinceDelivery": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(demandDelivered and not fullyPaid and daysSinceDelivery > 30) and not otherArrangement",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": false,
+        "daysSinceDelivery": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "fullyPaid": false,
+        "daysSinceDelivery": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": true,
+        "daysSinceDelivery": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": false,
+        "daysSinceDelivery": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": false,
+        "daysSinceDelivery": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": false,
+        "daysSinceDelivery": 32,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "fullyPaid": false,
+        "daysSinceDelivery": 31,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

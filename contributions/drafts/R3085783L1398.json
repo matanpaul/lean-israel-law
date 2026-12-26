@@ -1,0 +1,70 @@
+{
+  "source": "R3085783L1398:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ב) מי שרישיונו בוטל לפי הוראות סעיף קטן (א)(6), לא יגיש בקשה לרישיון לפני שחלפו שבע שנים מיום ביטול הרישיון.",
+  "effect": "אסור להגיש בקשה לרישיון.",
+  "limits": "נבדק רק סעיף קטן (ב). revokedByCommittee מציין שהרישיון בוטל כאמצעי משמעת לפי (א)(6); ביטול מטעם אחר אינו נכלל. applicationDay ו-sevenYearsCompletedDay הם מספרי ימים מאותה נקודת מוצא: יום הבקשה, והיום הראשון שבו חלפו שבע שנים מיום הביטול. אמצעי המשמעת האחרים לפי (א) והזכאות לרישיון לאחר התקופה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "revokedByCommittee": "Bool",
+    "applicationDay": "Nat",
+    "sevenYearsCompletedDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(revokedByCommittee and applicationDay < sevenYearsCompletedDay) and not otherArrangement",
+  "requires": "revokedByCommittee",
+  "examples": [
+    {
+      "input": {
+        "revokedByCommittee": true,
+        "applicationDay": 99,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "revokedByCommittee": false,
+        "applicationDay": 99,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "revokedByCommittee": true,
+        "applicationDay": 100,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "revokedByCommittee": true,
+        "applicationDay": 101,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "revokedByCommittee": true,
+        "applicationDay": 98,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "revokedByCommittee": true,
+        "applicationDay": 99,
+        "sevenYearsCompletedDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "source": "R3082725L112:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "בעל או תופש של מקרקעין הסמוכים למסילה, הסמוכים לטלגרף או לטלפון שעליה או הסמוכים לתיל חשמלי שעליה או מתחתיה או לסיב אופטי שמתחתיה אשר נועד להפעלת המסילה בלבד, המתכוון לגדוע או לפנות עצים על המקרקעין שלו, יודיע על כוונתו בכתב למנהל שבעה ימים מראש וינקוט אמצעי זהירות סבירים כפי שהמנהל ידרוש לשם הגנת המסילה, הטלגרף, הטלפון, התיל החשמלי או הסיב האופטי, לפי העניין, ואם גרם נזק להם יהיה חייב בפיצויים.",
+  "effect": "Tests whether an owner or holder of land next to the railway, or next to the listed telegraph, telephone, electric wire or optical fibre, cut or cleared trees on that land without having given the Administrator the written notice seven days ahead that §14 requires.",
+  "limits": "All facts concern one person, one piece of land and one cutting or clearing of trees. onOrAfterAmendment6: the cutting is on or after the commencement day of Amendment 6 (תשע\"א-2011); the heading marks a תשע\"א amendment to this section, the day is not in this source, and earlier wording is not modelled. ownerOrHolderOfLand: this person is the owner (בעל) or holder (תופש) of that land. The adjoining facts concern the same land. adjoinsRailway: it adjoins the railway. adjoinsRailwayTelegraphPhoneOrElectricWire: it adjoins a telegraph or telephone on the railway, or an electric wire on or under it. adjoinsOpticalFibreUnderRailway: it adjoins an optical fibre under the railway. fibreForRailwayOperationOnly: that fibre is meant for operating the railway only; this phrase is read as qualifying the fibre and not the electric wire. cutOrClearedTreesOnOwnLand: the person did cut or clear (לגדוע או לפנות) trees on that land; an intention not yet carried out is not tested. directedByAdministratorUnderSection10: the cutting was done on the Administrator's direction under §10(a); §14 does not say whether notice is then needed, so the rule claims nothing. writtenNoticeGiven: written notice of the intention to do this cutting was given to the Administrator. noticeDay is the day it was given (§51 allows delivery to the Administrator's main office or by registered post; when posted notice counts is decided outside) and is ignored when no notice was given. cuttingDay is the day the cutting or clearing began. lastNoticeDay is the effective last day for giving notice, determined outside, including any rest-day rule that moves it earlier; it must be at least seven calendar days before cuttingDay, otherwise the rule claims nothing. noticeDay, lastNoticeDay and cuttingDay are whole calendar days numbered from one common starting day. Notice exactly seven days before the cutting is treated as in time; whether seven clear days are needed is open. Not tested: the reasonable precautions the Administrator requires, liability to pay for damage (including whether it depends on fault), changes for local railways under §46B, and other law on felling trees. A false result does not mean the cutting was lawful or that no compensation is due.",
+  "facts": {
+    "onOrAfterAmendment6": "Bool",
+    "ownerOrHolderOfLand": "Bool",
+    "adjoinsRailway": "Bool",
+    "adjoinsRailwayTelegraphPhoneOrElectricWire": "Bool",
+    "adjoinsOpticalFibreUnderRailway": "Bool",
+    "fibreForRailwayOperationOnly": "Bool",
+    "cutOrClearedTreesOnOwnLand": "Bool",
+    "directedByAdministratorUnderSection10": "Bool",
+    "writtenNoticeGiven": "Bool",
+    "noticeDay": "Nat",
+    "lastNoticeDay": "Nat",
+    "cuttingDay": "Nat"
+  },
+  "when": "onOrAfterAmendment6 and ownerOrHolderOfLand and (adjoinsRailway or adjoinsRailwayTelegraphPhoneOrElectricWire or (adjoinsOpticalFibreUnderRailway and fibreForRailwayOperationOnly)) and cutOrClearedTreesOnOwnLand and not directedByAdministratorUnderSection10 and lastNoticeDay + 7 <= cuttingDay and (not writtenNoticeGiven or noticeDay > lastNoticeDay)",
+  "requires": "cutOrClearedTreesOnOwnLand and lastNoticeDay + 7 <= cuttingDay",
+  "examples": [
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": true,
+        "noticeDay": 93,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": true,
+        "noticeDay": 94,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 94,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": true,
+        "noticeDay": 92,
+        "lastNoticeDay": 91,
+        "cuttingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": false,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": true,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": false,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": true,
+        "fibreForRailwayOperationOnly": true,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": false,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": true,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": false,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": true,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": false,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": false,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": true,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": false,
+        "ownerOrHolderOfLand": true,
+        "adjoinsRailway": true,
+        "adjoinsRailwayTelegraphPhoneOrElectricWire": false,
+        "adjoinsOpticalFibreUnderRailway": false,
+        "fibreForRailwayOperationOnly": false,
+        "cutOrClearedTreesOnOwnLand": true,
+        "directedByAdministratorUnderSection10": false,
+        "writtenNoticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 93,
+        "cuttingDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

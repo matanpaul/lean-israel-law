@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L2569:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "סכום ההכנסה בעד רבע השנה שקדם ליום שבעדו הגיעו לו לראשונה דמי הפגיעה האמורים",
+  "effect": "Where a reservist was entitled to injury benefits just before reserve service and the quarter-year income before the first injury-benefit day exceeds the regular wage or average income, that quarter-year income is the income used for the benefit.",
+  "limits": "Covers only the comparison step in the first sentence of §274א for a person entitled to injury benefits under §92 just before reserve service. Assumes the §92 entitlement is established and the first date on which injury benefits became due is known. The regular wage or average income under §274 is treated as an input (baseIncome) and its computation is not modelled. Does not state the final benefit amount, the division by 90 (which applies to the result), the §274ב emergency-period rules, §274ג, or regulations under §275. Where the passage says the quarter-year amount is used, that is read as the income figure for the benefit calculation. A failed test leaves other grounds open.",
+  "facts": {
+    "injuryEntitled": "Bool",
+    "quarterIncome": "Nat",
+    "baseIncome": "Nat"
+  },
+  "when": "injuryEntitled and quarterIncome > baseIncome",
+  "requires": "quarterIncome > 0",
+  "examples": [
+    {
+      "input": {
+        "injuryEntitled": true,
+        "quarterIncome": 9000,
+        "baseIncome": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryEntitled": true,
+        "quarterIncome": 6000,
+        "baseIncome": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryEntitled": true,
+        "quarterIncome": 7000,
+        "baseIncome": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryEntitled": false,
+        "quarterIncome": 9000,
+        "baseIncome": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryEntitled": true,
+        "quarterIncome": 0,
+        "baseIncome": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryEntitled": false,
+        "quarterIncome": 1,
+        "baseIncome": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryEntitled": true,
+        "quarterIncome": 8000,
+        "baseIncome": 0
+      },
+      "supports": true
+    }
+  ]
+}

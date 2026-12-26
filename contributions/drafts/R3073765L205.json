@@ -1,0 +1,87 @@
+{
+  "source": "R3073765L205:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "היתה לתובע או למקבל גימלה הכנסה מהמקורות המפורטים [[+#2.1|בסעיף 2(1)]] [[#2.8|או (8) לפקודה]], תהיה הכנסתו החדשית, לענין [[החוק]], הכנסתו השוטפת, לאחר שנוכו ממנה ההוצאות הקשורות במישרין בהשגת ההכנסה, הכל כפי שהוערך על-ידי המוסד לביטוח לאומי.",
+  "effect": "הסכום הנבדק הוא ההכנסה החודשית לאחר ניכוי ההוצאות.",
+  "limits": "incomeFromListedSources מציין הכנסה מהמקורות שבסעיף 2(1) או (8) לפקודה. grossShekels היא ההכנסה השוטפת, directExpenses ההוצאות הקשורות במישרין בהשגתה, ו-countedShekels הסכום הנבדק, כולם לחודש ולפי הערכת המוסד לביטוח לאומי. הסכום נכון כשהוא וההוצאות מצטרפים בדיוק להכנסה השוטפת. סיווג ההוצאות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "incomeFromListedSources": "Bool",
+    "grossShekels": "Nat",
+    "directExpenses": "Nat",
+    "countedShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(incomeFromListedSources and countedShekels + directExpenses == grossShekels) and not otherArrangement",
+  "requires": "incomeFromListedSources",
+  "examples": [
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeFromListedSources": false,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 3001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 2999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 0,
+        "countedShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeFromListedSources": true,
+        "grossShekels": 5000,
+        "directExpenses": 2000,
+        "countedShekels": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

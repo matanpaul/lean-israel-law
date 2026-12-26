@@ -1,0 +1,245 @@
+{
+  "source": "R3037792L203:bf79a0798284b2ce91aa1a3522eb8f8a08bcc280bb76d9fb8eb10a4e84dc070a",
+  "quote": "עמותה או חברה לתועלת הציבור שמתקיימים בה שני אלה רשאית להגיש בקשה להכיר בה כארגון הסטודנטים היציג:",
+  "effect": "Tests whether the applicant may file with the Council for Higher Education this request to be recognised as the national representative student organisation.",
+  "limits": "All facts concern one applicant body and one request. The two type facts are the body's own status as an association (amuta) or as a company for the public benefit. associationsInAll counts student associations at all higher-education institutions (section 1 sense); memberAssociations counts those of them that are members or shareholders of the applicant. studentsInAll counts people studying at all higher-education institutions; studentsRepresented counts, without double counting, those of them whom the member associations represent. Both majorities are judged at filing. dataAttached means the request carries data on the member associations and on the number of students they represent. filingDay and lastFilingDay count days of the filing year, 1 January being day 1; filingDay 0 means before that day. lastFilingDay is the effective last day of the January window: 31, or later only if a rule outside this section, such as one on rest days, moves it. Not tested: recognition itself (which the director general may grant after consultation), the hearing right, renewal, revocation and the one-organisation limit of subsection (e). An existing recognised organisation is not treated as barring a request. Commencement and transition of the 2016 amendment are not tested. A false result does not mean a request must be refused.",
+  "facts": {
+    "applicantIsAmuta": "Bool",
+    "applicantIsPublicBenefitCompany": "Bool",
+    "associationsInAll": "Nat",
+    "memberAssociations": "Nat",
+    "studentsInAll": "Nat",
+    "studentsRepresented": "Nat",
+    "dataAttached": "Bool",
+    "filingDay": "Nat",
+    "lastFilingDay": "Nat"
+  },
+  "when": "(applicantIsAmuta or applicantIsPublicBenefitCompany) and memberAssociations <= associationsInAll and memberAssociations * 2 > associationsInAll and studentsRepresented <= studentsInAll and studentsRepresented * 2 > studentsInAll and dataAttached and filingDay >= 1 and filingDay <= lastFilingDay and lastFilingDay >= 31",
+  "requires": "memberAssociations * 2 > associationsInAll and studentsRepresented * 2 > studentsInAll",
+  "examples": [
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": false,
+        "applicantIsPublicBenefitCompany": true,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": false,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 20,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150000,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 35,
+        "studentsInAll": 300000,
+        "studentsRepresented": 120000,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 40,
+        "studentsInAll": 300000,
+        "studentsRepresented": 300000,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 41,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 300001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": false,
+        "filingDay": 15,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 1,
+        "lastFilingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 0,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 31,
+        "lastFilingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 32,
+        "lastFilingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 32,
+        "lastFilingDay": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsAmuta": true,
+        "applicantIsPublicBenefitCompany": false,
+        "associationsInAll": 40,
+        "memberAssociations": 21,
+        "studentsInAll": 300000,
+        "studentsRepresented": 150001,
+        "dataAttached": true,
+        "filingDay": 15,
+        "lastFilingDay": 30
+      },
+      "supports": false
+    }
+  ]
+}

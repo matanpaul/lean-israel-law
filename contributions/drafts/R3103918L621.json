@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L621:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטחת לפי [[פרק י\"א]], או אשת מבוטח לפי [[פרק י\"א]], שקיבלה לאימוץ ילד עד גיל 10 וכן מבוטח לפי [[פרק י\"א]] שהוא לבדו אימץ ילד כאמור, יהיו זכאים למענק לידה",
+  "effect": "An adopter in the listed class qualifies for the birth grant under §57(א).",
+  "limits": "Covers only the entitlement to a birth grant under §57(א), not its amount or payment mechanics (which follow §§46 and Chapter B). The 'adopter in class' fact stands for an insured woman under Chapter 11, a wife of an insured person under Chapter 11, or an insured man under Chapter 11 who adopted alone; the passage's definitions of these categories are taken as given. 'עד גיל 10' is read as inclusive (age 10 qualifies); this boundary reading is an unresolved assumption. 'Adoption received' is treated as the legal adoption event, not separately defined. The proviso in §57(א)(1) (notice to a social worker under §6 of the Adoption Law) is modeled as noticeGiven. §57(א)(2) (no grant if the child is the partner's child) is modeled as partnerChild. §42(א) is overridden only as stated; other statutory conditions for the grant are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "adopterInClass": "Bool",
+    "adoptionReceived": "Bool",
+    "childAge": "Nat",
+    "noticeGiven": "Bool",
+    "partnerChild": "Bool"
+  },
+  "when": "adopterInClass and adoptionReceived and childAge <= 10 and noticeGiven and not partnerChild",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 5,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 10,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 11,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 5,
+        "noticeGiven": false,
+        "partnerChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 5,
+        "noticeGiven": true,
+        "partnerChild": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adopterInClass": false,
+        "adoptionReceived": true,
+        "childAge": 2,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": false,
+        "childAge": 3,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adopterInClass": true,
+        "adoptionReceived": true,
+        "childAge": 0,
+        "noticeGiven": true,
+        "partnerChild": false
+      },
+      "supports": true
+    }
+  ]
+}

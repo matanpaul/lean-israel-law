@@ -1,0 +1,163 @@
+{
+  "source": "R2965464L177:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "ברישום לבית ספר קיים יימסר העתק אחד לארכיון בית הספר והמקור יועבר תוך שלושה ימים מיום הרישום, לרשות החינוך המקומית.",
+  "effect": "Tests whether, for a registration to an existing school, the original registration form has missed the deadline in regulation 16(ז): it goes to the local education authority within three days from the registration day.",
+  "limits": "All facts concern one pupil's registration and the original of that registration form. registrationToExistingSchool means the registration is to an existing school that is an official one (regulation 1). It is false for a kindergarten, for registration where the locality has no school (subsection (ו)), and for a recognized non-official school, where regulation 26(ב) applies regulation 16 with adaptations not decided here. websiteRegistration means registration on the authority's website; regulation 44ז does not list regulation 16, so the rule claims nothing for it. registrationDay, effectiveLastDay, asOfDay and originalSentDay are calendar day numbers on one scale. effectiveLastDay is the last day of the three days counted from the registration day, including any lawful extension such as for rest days; it is supplied from outside, and the rule claims nothing if it is less than registrationDay plus 3. asOfDay is the day of the check and must be after effectiveLastDay. originalSent means the original has been sent to the local education authority, and originalSentDay, read only then, is the day it was sent. Whether the form must also arrive by the last day is left open, so a form sent in time is not claimed late. The archive copy, the other subsections, who must send and the effect of lateness are not tested. The heading marks a תשל\"ז amendment and the text gives no commencement day, so the facts are taken to arise after it took effect.",
+  "facts": {
+    "registrationToExistingSchool": "Bool",
+    "websiteRegistration": "Bool",
+    "registrationDay": "Nat",
+    "effectiveLastDay": "Nat",
+    "asOfDay": "Nat",
+    "originalSent": "Bool",
+    "originalSentDay": "Nat"
+  },
+  "when": "registrationToExistingSchool and not websiteRegistration and effectiveLastDay >= registrationDay + 3 and asOfDay > effectiveLastDay and (not originalSent or originalSentDay > effectiveLastDay)",
+  "requires": "asOfDay > registrationDay + 3",
+  "examples": [
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 14,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 14,
+        "originalSent": true,
+        "originalSentDay": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 14,
+        "originalSent": true,
+        "originalSentDay": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 13,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 12,
+        "asOfDay": 14,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 14,
+        "asOfDay": 15,
+        "originalSent": true,
+        "originalSentDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 14,
+        "asOfDay": 15,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 14,
+        "asOfDay": 14,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": false,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 14,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": true,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 14,
+        "originalSent": false,
+        "originalSentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 30,
+        "originalSent": true,
+        "originalSentDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationToExistingSchool": true,
+        "websiteRegistration": false,
+        "registrationDay": 10,
+        "effectiveLastDay": 13,
+        "asOfDay": 30,
+        "originalSent": true,
+        "originalSentDay": 20
+      },
+      "supports": true
+    }
+  ]
+}

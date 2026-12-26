@@ -1,0 +1,247 @@
+{
+  "source": "R2965464L44:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "באין מנהל מחלקה לחינוך, תמנה רשות חינוך מקומית, לא יאוחר מחודש ימים לפני התחלת הרישום, אדם מתאים אחר - השולט בעברית ובישובים לא יהודיים בערבית - להיות רשם ראשי לצורך תקנות אלה ותצייד אותו בכתב מינוי.",
+  "effect": "Tests whether a local education authority with no director of an education department has appointed one person as chief registrar as regulation 2(ב) requires: a suitable person with the required languages, appointed in time and given a letter of appointment.",
+  "limits": "All facts concern one authority, one appointee and one registration. noEducationDirector means that when appointing, the authority has no director of an education department as regulation 1 defines it, which includes the holder of a similar post or title. nonJewishLocality means the registration the appointee heads is in a non-Jewish locality, where Arabic is required in addition to Hebrew. Days are day numbers on one calendar count. registrationStartDay is the day registration starts; whether that is the opening of the regulation 5 period or the first registration day under regulation 6 is open and left to the caller. lastAppointmentDay is the effective last day that is one month before that start, as the caller determines it, including any rest-day effect; nothing is claimed if it is fewer than 28 days before the start. appointmentDay is read with appointedByAuthority, and letterDay with letterGiven. The text does not say whether the deadline also governs the letter, so nothing is claimed for a letter given after lastAppointmentDay. Who acts for the authority when there is no director is left open. Suitability and command of a language are judgments supplied as input. Regulation 2(א) and (ג), use of regulation 2 in other settings and amendment commencement dates are not tested.",
+  "facts": {
+    "noEducationDirector": "Bool",
+    "appointedByAuthority": "Bool",
+    "appointeeSuitable": "Bool",
+    "mastersHebrew": "Bool",
+    "nonJewishLocality": "Bool",
+    "mastersArabic": "Bool",
+    "letterGiven": "Bool",
+    "letterDay": "Nat",
+    "appointmentDay": "Nat",
+    "lastAppointmentDay": "Nat",
+    "registrationStartDay": "Nat"
+  },
+  "when": "noEducationDirector and appointedByAuthority and appointeeSuitable and mastersHebrew and (not nonJewishLocality or mastersArabic) and letterGiven and lastAppointmentDay + 28 <= registrationStartDay and appointmentDay <= lastAppointmentDay and letterDay <= lastAppointmentDay",
+  "requires": "noEducationDirector and appointmentDay + 28 <= registrationStartDay",
+  "examples": [
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noEducationDirector": false,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": false,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": false,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": false,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": true,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": true,
+        "mastersArabic": true,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": false,
+        "nonJewishLocality": true,
+        "mastersArabic": true,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": false,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 170,
+        "appointmentDay": 170,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 171,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 171,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 172,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noEducationDirector": true,
+        "appointedByAuthority": true,
+        "appointeeSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "letterGiven": true,
+        "letterDay": 150,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 173,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3099039L358:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) השר, באישור ועדת הכלכלה של הכנסת, רשאי לקבוע הוראות בעניינים אלה:\n:: (1) אופן הזמנת נסיעה שיתופית;\n:: (2) אופן התשלום בעד נסיעה שיתופית ומועד התשלום;\n:: (3) פיקוח ובקרה על הפעלת נסיעה שיתופית, לרבות חובות דיווח החלות על בעל רישיון להפעלת מונית או על נהג מונית לגבי נסיעה שיתופית.\n: (ב) תקנות לפי סעיף קטן (א)(2) ייקבעו בהסכמת שר האוצר.",
+  "effect": "אסור לקבוע את התקנות לפני שניתנו האישור וההסכמה הנדרשים.",
+  "limits": "regulationsProposed מציין הוראות של השר לפי הסעיף. aboutPayment מציין שהן עוסקות באופן התשלום בעד נסיעה שיתופית או במועדו, לפי (א)(2). committeeApproved מציין אישור של ועדת הכלכלה, שנדרש תמיד. financeConsent מציין הסכמה של שר האוצר, שנדרשת רק בענייני תשלום לפי (ב). תוכן התקנות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "regulationsProposed": "Bool",
+    "aboutPayment": "Bool",
+    "committeeApproved": "Bool",
+    "financeConsent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(regulationsProposed and (not committeeApproved or (aboutPayment and not financeConsent))) and not otherArrangement",
+  "requires": "regulationsProposed",
+  "examples": [
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": true,
+        "committeeApproved": false,
+        "financeConsent": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsProposed": false,
+        "aboutPayment": true,
+        "committeeApproved": false,
+        "financeConsent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": true,
+        "committeeApproved": true,
+        "financeConsent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": true,
+        "committeeApproved": true,
+        "financeConsent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": false,
+        "committeeApproved": true,
+        "financeConsent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": false,
+        "committeeApproved": false,
+        "financeConsent": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsProposed": true,
+        "aboutPayment": true,
+        "committeeApproved": false,
+        "financeConsent": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

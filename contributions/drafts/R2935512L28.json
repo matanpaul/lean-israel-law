@@ -1,0 +1,147 @@
+{
+  "source": "R2935512L28:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "שיעורי התשלום הם כפי שנקבעו בפסק הדין למזונות או בתקנות, הכל לפי השיעור הקטן יותר.",
+  "effect": "הסכום הנבדק הוא שיעור התשלום לפי סעיף 3.",
+  "limits": "judgmentAmount הוא השיעור שנקבע בפסק הדין למזונות, regulationsAmount השיעור שנקבע בתקנות, ו-testedAmount הסכום הנבדק. שלושתם לאותה תקופה, באגורות שלמות. התשלום הוא הנמוך מבין השניים. judgmentForMaintenance מציין שקיים פסק דין למזונות כמשמעותו בחוק. ניכויים, הכנסות של הזוכה וחישוב השיעור בתקנות נעשים מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "judgmentForMaintenance": "Bool",
+    "judgmentAmount": "Nat",
+    "regulationsAmount": "Nat",
+    "testedAmount": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(judgmentForMaintenance and ((testedAmount == judgmentAmount and judgmentAmount <= regulationsAmount) or (testedAmount == regulationsAmount and regulationsAmount <= judgmentAmount))) and not otherArrangement",
+  "requires": "judgmentForMaintenance",
+  "examples": [
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 100000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": false,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 100000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 150000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 99999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 100001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 200000,
+        "regulationsAmount": 150000,
+        "testedAmount": 150000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 200000,
+        "regulationsAmount": 150000,
+        "testedAmount": 200000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 200000,
+        "regulationsAmount": 150000,
+        "testedAmount": 149999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 200000,
+        "regulationsAmount": 150000,
+        "testedAmount": 150001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 150000,
+        "regulationsAmount": 150000,
+        "testedAmount": 150000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 150001,
+        "regulationsAmount": 150000,
+        "testedAmount": 150000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 149999,
+        "regulationsAmount": 150000,
+        "testedAmount": 149999,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentForMaintenance": true,
+        "judgmentAmount": 100000,
+        "regulationsAmount": 150000,
+        "testedAmount": 100000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "source": "R3099035L2412:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) חייב שניתן לגביו צו לפתיחת הליכים, ולעניין חייב כאמור שהוא תאגיד - חבר התאגיד או נושא משרה בו, שעשה אחת מאלה, דינו - מאסר שלוש שנים:\n:: (1) הסתיר נכס מנכסיו של החייב טרם מתן הצו לפתיחת הליכים, במטרה שלא ייכלל בנכסי קופת הנשייה;\n:: (2) הסתיר נכס מנכסיו של החייב לאחר מתן הצו לפתיחת הליכים;",
+  "effect": "Tests whether hiding an asset of a debtor for whom an opening order was given falls under section 346(a)(1) or (2), which states three years' imprisonment. The actor must be the debtor where the debtor is not a corporation, and a member or officer of it where it is. Hiding after the order, while the proceedings are still open, needs no particular purpose, while hiding before the order must be meant to keep the asset out of the creditors' pool.",
+  "limits": "Covers only paragraphs (1) and (2) of subsection (a), not paragraph (3) or subsections (b) and (c). A positive result is not a finding of guilt: the general criminal mental element, defences, limitation, proof and sentencing are outside the rule, and the three years are read as the stated penalty, not a fixed sentence. All facts concern the same debtor, proceeding, order, asset and actor. openingOrderGiven is an opening order under this law. proceedingStartYmd is the day the application for that order was filed (section 4), so an order dated before it supports nothing. orderYmd is the day that order was actually given; the date deemed under section 319כח(ב)(1) after a temporary stay order is not claimed. proceedingEnded and proceedingEndYmd follow the section 4 end of insolvency proceedings: cancellation of the order, or else an individual's discharge, or a corporation's plan approval or liquidation. proceedingEndYmd is ignored if the proceedings have not ended. Paragraph (2) states no end point, so concealment on or after that day is left open and not claimed. debtorIsCorporation uses the section 4 meaning (a company other than a public benefit company, or a partnership); extension under section 354 is not tested. actorIsDebtor counts only where the debtor is not a corporation: for a corporate debtor the passage names a member or officer, so liability of the corporation itself, including under general rules of corporate criminal liability, is left open and not claimed. actorIsMemberOrOfficer refers to that corporate debtor, and the passage does not fix when membership or office must be held. Dates are existing calendar dates in the form YYYYMMDD. The law commenced on 15.9.2019 (section 373(a)); earlier concealment and proceedings begun earlier, including those kept under old law by section 373(b), are not claimed. Concealment on the day of the order without the pool purpose is not claimed, because the hour is not modelled. What counts as concealment, and whether assets excluded from the pool are covered, are left to the court.",
+  "facts": {
+    "openingOrderGiven": "Bool",
+    "proceedingStartYmd": "Nat",
+    "orderYmd": "Nat",
+    "concealmentYmd": "Nat",
+    "proceedingEnded": "Bool",
+    "proceedingEndYmd": "Nat",
+    "actorIsDebtor": "Bool",
+    "debtorIsCorporation": "Bool",
+    "actorIsMemberOrOfficer": "Bool",
+    "concealedDebtorAsset": "Bool",
+    "meantToKeepAssetOutOfPool": "Bool"
+  },
+  "when": "openingOrderGiven and proceedingStartYmd >= 20190915 and orderYmd >= proceedingStartYmd and concealmentYmd >= 20190915 and concealedDebtorAsset and ((actorIsDebtor and not debtorIsCorporation) or (debtorIsCorporation and actorIsMemberOrOfficer)) and (not proceedingEnded or concealmentYmd < proceedingEndYmd) and (concealmentYmd > orderYmd or meantToKeepAssetOutOfPool)",
+  "requires": "(concealmentYmd > orderYmd or meantToKeepAssetOutOfPool) and (not proceedingEnded or concealmentYmd < proceedingEndYmd)",
+  "examples": [
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210302,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210301,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210301,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210401,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": false,
+        "debtorIsCorporation": true,
+        "actorIsMemberOrOfficer": true,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": true,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": false,
+        "debtorIsCorporation": true,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": false,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": true,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": false,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": false,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190915,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20190915,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20190914,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190914,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20210201,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20220601,
+        "proceedingEnded": true,
+        "proceedingEndYmd": 20230101,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20260101,
+        "proceedingEnded": true,
+        "proceedingEndYmd": 20230101,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20260101,
+        "proceedingEnded": true,
+        "proceedingEndYmd": 20230101,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210301,
+        "concealmentYmd": 20230101,
+        "proceedingEnded": true,
+        "proceedingEndYmd": 20230101,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20210101,
+        "concealmentYmd": 20210302,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20210101,
+        "orderYmd": 20201231,
+        "concealmentYmd": 20210302,
+        "proceedingEnded": false,
+        "proceedingEndYmd": 0,
+        "actorIsDebtor": true,
+        "debtorIsCorporation": false,
+        "actorIsMemberOrOfficer": false,
+        "concealedDebtorAsset": true,
+        "meantToKeepAssetOutOfPool": false
+      },
+      "supports": false
+    }
+  ]
+}
