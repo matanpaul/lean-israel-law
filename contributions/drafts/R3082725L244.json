@@ -1,0 +1,87 @@
+{
+  "source": "R3082725L244:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "הרואה עצמו נפגע מהחלטת המנהל לפי סעיף זה רשאי לערור על ההחלטה, בתוך 30 ימים מהיום שבו נמסרה לו הודעה עליה, לפני ועדת ערר שהוקמה לפי סעיף קטן (ב).",
+  "effect": "An appeal under this section is timely if filed within 30 days after notice of the administrator's decision.",
+  "limits": "The section is marked as lapsed in the source ('סעיף זה פקע'). By the text's own terms, the five-year period from 16.11.2014 plus extensions capped at five more years ends no later than 16.11.2024, so the rule is unlikely to be in force on the current date unless a later amendment exists that this pinned revision does not show. The sectionInForce fact must be checked against current law before any use. The rule assumes the appellant is a person who 'considers himself harmed' (a standing test whose content is not defined here). It does not say which administrator decisions are 'under this section': the section itself contains no administrator decision, so the reference is probably to decisions under §14ב, which is an unresolved reading. The day count is taken as given; rules on computing time, delivery of notice, and any extension of the deadline under the Administrative Tribunals Act (incorporated by subsection ד) are not modelled. The composition and procedure of the appeal committee are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "sectionInForce": "Bool",
+    "appellantHarmed": "Bool",
+    "decisionUnderSection": "Bool",
+    "noticeGiven": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "sectionInForce and appellantHarmed and decisionUnderSection and noticeGiven and daysSinceNotice <= 30",
+  "requires": "appellantHarmed and noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": true,
+        "decisionUnderSection": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": true,
+        "decisionUnderSection": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": true,
+        "decisionUnderSection": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForce": false,
+        "appellantHarmed": true,
+        "decisionUnderSection": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": false,
+        "decisionUnderSection": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": true,
+        "decisionUnderSection": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForce": true,
+        "appellantHarmed": true,
+        "decisionUnderSection": true,
+        "noticeGiven": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}
