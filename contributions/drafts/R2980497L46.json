@@ -1,0 +1,71 @@
+{
+  "source": "R2980497L46:b62ad0b03807410b8b575d02fd9a6f3cc1d58ea5c04bfa4ea13bf28a5fab6440",
+  "quote": "נולדו בלידה אחת יותר משלושה ילדים, יינתן, בנוסף למענק האמור [[#סעיף 42|בפרט 3 של לוח ו' לחוק]], מענק מיוחד בסך 850 שקלים חדשים בעד כל ילד נוסף שנולד באותה לידה, ובלבד שהנולד נמצא בחיים בתום שבוע מיום הלידה.",
+  "effect": "A child beyond the third in a birth of more than three children, who is alive at the end of a week from birth, supports the 850 NIS special birth grant.",
+  "limits": "Models only the special grant of this section. The grant under item 3 of schedule 6 of the law, referenced in the quote, is not modeled and is payable in addition. The amount 850 NIS is taken from the pinned revision (oldid 2980497); current amounts may differ and were not verified. Reads 'additional child' as a child numbered above three in the birth order; the text could alternatively be read as paying each child of such a birth, which this draft does not support. The condition childOrder <= birthTotal is added so that the child is one of those born in the birth; this is an interpretive input model. Survival is reduced to a single Bool at the end of one week from birth. Stillbirths, claimant eligibility, the mother's insurance status, and payment procedure are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "birthTotal": "Nat",
+    "childOrder": "Nat",
+    "aliveAfterWeek": "Bool"
+  },
+  "when": "birthTotal > 3 and childOrder > 3 and childOrder <= birthTotal and aliveAfterWeek",
+  "requires": "childOrder <= birthTotal",
+  "examples": [
+    {
+      "input": {
+        "birthTotal": 3,
+        "childOrder": 3,
+        "aliveAfterWeek": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "birthTotal": 4,
+        "childOrder": 4,
+        "aliveAfterWeek": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "birthTotal": 4,
+        "childOrder": 3,
+        "aliveAfterWeek": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "birthTotal": 4,
+        "childOrder": 4,
+        "aliveAfterWeek": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "birthTotal": 5,
+        "childOrder": 5,
+        "aliveAfterWeek": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "birthTotal": 1,
+        "childOrder": 1,
+        "aliveAfterWeek": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "birthTotal": 6,
+        "childOrder": 2,
+        "aliveAfterWeek": true
+      },
+      "supports": false
+    }
+  ]
+}
