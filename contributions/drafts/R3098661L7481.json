@@ -1,0 +1,43 @@
+{
+  "source": "R3098661L7481:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "קרקעית בריכת שחיה הנמצאת בעומק העולה על 1.6 מטר, יכול ששיפועה יהיה עד 7%",
+  "effect": "A pool bottom lying deeper than 1.6 m may have a slope above the general 5% ceiling, up to 7%.",
+  "limits": "Slope is in tenths of a percent (70 = 7%) and depth is in whole centimetres. Assumes the uniform slope toward the drain openings still applies, because the 7% clause does not repeat it. Does not decide whether the part deeper than 1.6 m is only a section of the bottom or the whole bottom. Does not model the separate 1.2 m depth split, the 5% rule for shallower parts, or the duty that a slope change must not harm the public purposes. A failed test leaves other grounds open.",
+  "facts": {
+    "slopeUniformTowardDrains": "Bool",
+    "bottomDepthCm": "Nat",
+    "slopeTenthsPercent": "Nat"
+  },
+  "when": "slopeUniformTowardDrains and bottomDepthCm > 160 and slopeTenthsPercent <= 70",
+  "requires": "slopeTenthsPercent <= 70",
+  "examples": [
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 200, "slopeTenthsPercent": 65 },
+      "supports": true
+    },
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 200, "slopeTenthsPercent": 70 },
+      "supports": true
+    },
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 200, "slopeTenthsPercent": 71 },
+      "supports": false
+    },
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 161, "slopeTenthsPercent": 60 },
+      "supports": true
+    },
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 160, "slopeTenthsPercent": 60 },
+      "supports": false
+    },
+    {
+      "input": { "slopeUniformTowardDrains": true, "bottomDepthCm": 120, "slopeTenthsPercent": 60 },
+      "supports": false
+    },
+    {
+      "input": { "slopeUniformTowardDrains": false, "bottomDepthCm": 200, "slopeTenthsPercent": 60 },
+      "supports": false
+    }
+  ]
+}
