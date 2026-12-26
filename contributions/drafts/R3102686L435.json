@@ -1,0 +1,88 @@
+{
+  "source": "R3102686L435:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "רוחב המעבר החופשי בפרוזדור יהיה כמפורט בטור ב':",
+  "effect": "The corridor clear width meets the 90 cm row of column B for this opening.",
+  "limits": "Models only the 90 cm row of the table in section 11. The 80 cm row, the general rule in part 2.5 paragraph (h) of the existing-building annex, and the fallback when part 19 does not apply are omitted. Assumes existingHospital means a hospital that is an existing building under the regulations. Treats requiredOpeningCm as the output of part 19 and openingCm as the clear opening width B. The reading of 'לא יפחת' is unresolved: the 90 row is modeled as applying only when the required minimum is exactly 90, not when it exceeds 90. Units are centimeters. Drawings A and B are not modeled. The passage does not state what follows if the corridor fails the table, so the rule supports only the positive conclusion. Assumes section 1 scope applies. A failed test leaves other grounds open.",
+  "facts": {
+    "existingHospital": "Bool",
+    "requiredOpeningCm": "Nat",
+    "openingCm": "Nat",
+    "corridorCm": "Nat"
+  },
+  "when": "existingHospital and requiredOpeningCm == 90 and corridorCm >= 90 and corridorCm + openingCm >= 230",
+  "requires": "existingHospital",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 100,
+        "corridorCm": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 100,
+        "corridorCm": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 100,
+        "corridorCm": 85
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 150,
+        "corridorCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 139,
+        "corridorCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 80,
+        "openingCm": 100,
+        "corridorCm": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "requiredOpeningCm": 90,
+        "openingCm": 100,
+        "corridorCm": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "requiredOpeningCm": 90,
+        "openingCm": 120,
+        "corridorCm": 110
+      },
+      "supports": true
+    }
+  ]
+}
