@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L918:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בדרך עירונית לא ישמיע אדם אות אזהרה בצופר אלא למתן אות אזהרה למניעת סכנה קרובה שאין למנוע אותה באופן אחר.",
+  "effect": "Sounding a warning horn on an urban road is prohibited when it is not given to prevent imminent danger that cannot otherwise be prevented.",
+  "limits": "Formalizes only sub-regulation (ג) of §63. Sub-regulation (א) on prolonged or repeated horn use and sub-regulation (ב), which was repealed, are omitted. 'Urban road' (דרך עירונית) is taken as a given fact; its definition is in the general definitions of the Regulations and is not in this passage. Whether a blast is a 'warning' (אות אזהרה) and whether danger is 'imminent' and 'cannot otherwise be prevented' are external judgments, collapsed here into Bool facts. 'otherMeansAvailable' is a single flag for any other means of preventing the danger. The rule addresses persons sounding a horn, so 'personSoundedHorn' is required. Penalties, evidentiary issues and any exceptions outside §63 are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "personSoundedHorn": "Bool",
+    "urbanRoad": "Bool",
+    "warningBlast": "Bool",
+    "imminentDanger": "Bool",
+    "otherMeansAvailable": "Bool"
+  },
+  "when": "personSoundedHorn and urbanRoad and warningBlast and not (imminentDanger and not otherMeansAvailable)",
+  "requires": "personSoundedHorn",
+  "examples": [
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": true,
+        "warningBlast": true,
+        "imminentDanger": false,
+        "otherMeansAvailable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": true,
+        "warningBlast": true,
+        "imminentDanger": true,
+        "otherMeansAvailable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": true,
+        "warningBlast": true,
+        "imminentDanger": true,
+        "otherMeansAvailable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": false,
+        "warningBlast": true,
+        "imminentDanger": false,
+        "otherMeansAvailable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": true,
+        "warningBlast": false,
+        "imminentDanger": false,
+        "otherMeansAvailable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSoundedHorn": false,
+        "urbanRoad": true,
+        "warningBlast": true,
+        "imminentDanger": false,
+        "otherMeansAvailable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSoundedHorn": true,
+        "urbanRoad": true,
+        "warningBlast": true,
+        "imminentDanger": false,
+        "otherMeansAvailable": true
+      },
+      "supports": true
+    }
+  ]
+}
