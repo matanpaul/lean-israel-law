@@ -1,0 +1,79 @@
+{
+  "source": "R3098664L1289:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "עמד המפר בתנאי כתב ההתחייבות שהגיש לפי [[סימן זה]], יוחזר לו, בתום תקופת ההתחייבות, העירבון שהפקיד בתוספת ריבית שקלית מיום הפקדתו עד יום החזרתו, ויחולו הוראות [[חוק פסיקת ריבית והצמדה]] לעניין ריבית זו, בשינויים המחויבים.",
+  "effect": "A violator who submitted an undertaking under this chapter and met its terms gets the deposit back, with Shekel interest, at the end of the undertaking period.",
+  "limits": "Applies only to a deposit (bond) given with an undertaking under this chapter (סימן ג), and only when the violator met the undertaking's terms. Does not apply if the violator breached the terms, and does not cover forfeiture under the rules in §26ה and §26ו. The rule does not fix the interest rate or the calculation method; it refers to the Interest and Linkage Law (חוק פסיקת ריבית והצמדה) with necessary changes, which is not reproduced here. The 'end of the undertaking period' is defined elsewhere and is treated as a given input. Partial compliance is not addressed. Court-ordered refunds under §26כז(ג) are a separate rule and are not modeled. Set-off against other amounts owed is not addressed.",
+  "facts": {
+    "submittedUndertaking": "Bool",
+    "metTerms": "Bool",
+    "periodEnded": "Bool",
+    "depositAmount": "Nat"
+  },
+  "when": "submittedUndertaking and metTerms and periodEnded and depositAmount > 0",
+  "requires": "depositAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": true,
+        "periodEnded": true,
+        "depositAmount": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": false,
+        "periodEnded": true,
+        "depositAmount": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": true,
+        "periodEnded": false,
+        "depositAmount": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": true,
+        "periodEnded": true,
+        "depositAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": true,
+        "periodEnded": true,
+        "depositAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedUndertaking": false,
+        "metTerms": true,
+        "periodEnded": true,
+        "depositAmount": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedUndertaking": true,
+        "metTerms": false,
+        "periodEnded": false,
+        "depositAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
