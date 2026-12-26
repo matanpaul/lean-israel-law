@@ -1,0 +1,63 @@
+{
+  "source": "R3081404L3136:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "השתתפות כספית עצמית בשיעור של 80% מעלות התותב",
+  "effect": "The insured person pays an 80% co-payment of the prosthesis cost.",
+  "limits": "Applies only to a prosthesis (תותב) listed in part two of the second schedule of the National Health Insurance Law, for an insured member. Exception: the 80% rule does not apply to a prosthesis of the kind referred to in §11(d)(5) of part one of the schedule (post-surgery jaw-tumor prostheses, fully covered); that section is not modelled here and is only represented by the jawTumorProsthesis fact. The parenthetical for limb prostheses defers to Ministry of Health procedures that are not in this text, so limb prostheses are not separately analysed. The cost base ('מעלות התותב') is not defined in this passage. The separate implant-of-prosthesis line in edentulous cases ($388 fixed co-payment) is a different rule and is not covered. Amendment dates and effective dates are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "prosthesisItem": "Bool",
+    "memberInsured": "Bool",
+    "jawTumorProsthesis": "Bool"
+  },
+  "when": "prosthesisItem and memberInsured and not jawTumorProsthesis",
+  "requires": "memberInsured",
+  "examples": [
+    {
+      "input": {
+        "prosthesisItem": true,
+        "memberInsured": true,
+        "jawTumorProsthesis": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prosthesisItem": true,
+        "memberInsured": true,
+        "jawTumorProsthesis": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prosthesisItem": false,
+        "memberInsured": true,
+        "jawTumorProsthesis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prosthesisItem": true,
+        "memberInsured": false,
+        "jawTumorProsthesis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prosthesisItem": false,
+        "memberInsured": false,
+        "jawTumorProsthesis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prosthesisItem": true,
+        "memberInsured": true,
+        "jawTumorProsthesis": false
+      },
+      "supports": true
+    }
+  ]
+}
