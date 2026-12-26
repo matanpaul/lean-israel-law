@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L515:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב של משטרת ישראל שהנוהג בו או הנמצא בו ממלא תפקיד רשמי בפועל לא יחולו לגביו הוראות [[חלק ב']] אם היה בקיומן כדי למנוע את מילוי התפקיד.",
+  "effect": "The Part B traffic rules do not apply to this police vehicle.",
+  "limits": "Covers only Israel Police vehicles (subsection א). Subsection ב (IDF vehicles) and subsection ד (general security service and Mossad vehicles) are excluded and not modeled. Subsection ג is repealed. The rule does not exempt the vehicle from other laws, such as criminal law or the Traffic Ordinance. 'Official duty in fact' and 'would prevent performing the duty' are factual judgments the draft takes as Bool inputs; the text does not define how they are assessed. The draft assumes the Part B referenced in the text covers all Part B provisions. The necessity test is applied per provision in the text, but this draft models a single global Bool. A failed test leaves other grounds open.",
+  "facts": {
+    "isPoliceVehicle": "Bool",
+    "officialDutyInProgress": "Bool",
+    "complianceWouldPreventDuty": "Bool"
+  },
+  "when": "isPoliceVehicle and officialDutyInProgress and complianceWouldPreventDuty",
+  "requires": "officialDutyInProgress",
+  "examples": [
+    {
+      "input": {
+        "isPoliceVehicle": true,
+        "officialDutyInProgress": true,
+        "complianceWouldPreventDuty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoliceVehicle": false,
+        "officialDutyInProgress": true,
+        "complianceWouldPreventDuty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoliceVehicle": true,
+        "officialDutyInProgress": false,
+        "complianceWouldPreventDuty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoliceVehicle": true,
+        "officialDutyInProgress": true,
+        "complianceWouldPreventDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoliceVehicle": true,
+        "officialDutyInProgress": false,
+        "complianceWouldPreventDuty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoliceVehicle": false,
+        "officialDutyInProgress": false,
+        "complianceWouldPreventDuty": false
+      },
+      "supports": false
+    }
+  ]
+}
