@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L693:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ישלם המוסד, באמצעות משרד הבריאות, את מחיר הבדיקה",
+  "effect": "The Institute must pay the price of the amniocentesis for this woman.",
+  "limits": "Applies only where the woman is insured under chapter 11 or is the wife of an insured person under chapter 11 (the definition in §63(א)). Age is counted in completed years at the start of the pregnancy, and the 35 to under 37 window is taken as inclusive of 35 and exclusive of 37. The test must be one the health regulations (תקנות בריאות העם, בדיקת מי שפיר) do not already entitle her to; the regulations are not in the passage, so eligibility is modeled as a plain input. The test must be performed in a hospital as defined in those regulations, which is not spelled out here. The price is whatever the permit under the price-stabilization law sets, so the amount is not computed. Transfers to the Ministry of Health and the timing and periods of those transfers are omitted. The passage does not address enforcement, claims procedure, or whether the woman pays up front. A failed test leaves other sections and payment routes open.",
+  "facts": {
+    "insuredOrSpouseOfInsured": "Bool",
+    "ageAtPregnancyStart": "Nat",
+    "eligibleUnderTestRegulations": "Bool",
+    "testInHospital": "Bool"
+  },
+  "when": "insuredOrSpouseOfInsured and ageAtPregnancyStart >= 35 and ageAtPregnancyStart < 37 and not eligibleUnderTestRegulations and testInHospital",
+  "requires": "testInHospital",
+  "examples": [
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 35,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 36,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 37,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 34,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 36,
+        "eligibleUnderTestRegulations": true,
+        "testInHospital": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": false,
+        "ageAtPregnancyStart": 36,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredOrSpouseOfInsured": true,
+        "ageAtPregnancyStart": 36,
+        "eligibleUnderTestRegulations": false,
+        "testInHospital": false
+      },
+      "supports": false
+    }
+  ]
+}
