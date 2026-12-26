@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L4452:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "שלד עץ בחתך מינימלי של 10 סנטימטרים, ורצפתם תהיה עשויה עץ בעובי מינימלי של 4 סנטימטרים",
+  "effect": "A wooden skeleton of a stage and its stairs, with a member cross-section of at least 10 cm and a wooden floor at least 4 cm thick, fits the wood alternative in item 3.9.38.2.",
+  "limits": "Covers only a wooden skeleton. A metal skeleton is left open here. Uses the smallest side of the member as the cross-section, which is the strict reading of 10 cm. The text does not say if 10 cm means one side or a 10 by 10 square. Reads the 4 cm floor condition as part of the wood alternative. Only the floor and stairs wood exception is modelled. Fire classification of the wood and the other material requirements of the building are not modelled. Does not cover an integrated stage under 3.9.38.3 or a raised platform under 3.9.38.1. Whole millimetres only.",
+  "facts": {
+    "isPlainStage": "Bool",
+    "skeletonIsWood": "Bool",
+    "smallestMemberSideMm": "Nat",
+    "floorIsWood": "Bool",
+    "floorThicknessMm": "Nat"
+  },
+  "when": "isPlainStage and skeletonIsWood and smallestMemberSideMm >= 100 and floorIsWood and floorThicknessMm >= 40",
+  "requires": "smallestMemberSideMm >= 100 and floorThicknessMm >= 40",
+  "examples": [
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 100,
+        "floorIsWood": true,
+        "floorThicknessMm": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 99,
+        "floorIsWood": true,
+        "floorThicknessMm": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 100,
+        "floorIsWood": true,
+        "floorThicknessMm": 39
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 240,
+        "floorIsWood": true,
+        "floorThicknessMm": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 120,
+        "floorIsWood": false,
+        "floorThicknessMm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPlainStage": true,
+        "skeletonIsWood": false,
+        "smallestMemberSideMm": 0,
+        "floorIsWood": true,
+        "floorThicknessMm": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPlainStage": false,
+        "skeletonIsWood": true,
+        "smallestMemberSideMm": 120,
+        "floorIsWood": true,
+        "floorThicknessMm": 45
+      },
+      "supports": false
+    }
+  ]
+}
