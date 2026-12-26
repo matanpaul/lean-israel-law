@@ -1,0 +1,88 @@
+{
+  "source": "R2933962L361:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "בהפרה חוזרת ייווסף על העיצום הכספי הקבוע לאותה הפרה סכום השווה לעיצום הכספי כאמור",
+  "effect": "A repeat violation increases the fixed fine for that violation by an amount equal to the fixed fine.",
+  "limits": "Covers only the repeat-violation rule in subsection (ב). Does not cover the continuing-violation rule in subsection (א), which adds one fiftieth of the fine per month. Assumes the current violation is of a provision listed in section 37 or the Second Schedule, and that the prior violation of the same provision led to a fixed fine or a conviction. Counts the two-year window as inclusive of 24 months and measures it in whole months. Does not resolve whether the window runs from the start or end of the prior violation. The phrase 'העיצום הכספי כאמור' is read as the fixed fine for the violation, not as a reduced or updated amount, so sections 43 and 44 (reduced amounts and annual updates) are not modeled. Does not address interest under section 46 or how the amount is collected under section 47. A failed test leaves other grounds open.",
+  "facts": {
+    "listedProvision": "Bool",
+    "priorSameProvision": "Bool",
+    "priorFinedOrConvicted": "Bool",
+    "monthsSincePrior": "Nat"
+  },
+  "when": "listedProvision and priorSameProvision and priorFinedOrConvicted and monthsSincePrior <= 24",
+  "requires": "priorSameProvision and priorFinedOrConvicted",
+  "examples": [
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedProvision": false,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": false,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": false,
+        "monthsSincePrior": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedProvision": true,
+        "priorSameProvision": true,
+        "priorFinedOrConvicted": true,
+        "monthsSincePrior": 36
+      },
+      "supports": false
+    }
+  ]
+}
