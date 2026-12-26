@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L5781:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "יראו אותה כמסורה לנהג בתום 15 ימים מיום משלוחה, זולת אם הוכיח שלא קיבל את ההודעה מסיבות שאינן תלויות בו ולא עקב הימנעותו מלקבלה.",
+  "effect": "A remedial-measure notice sent by registered mail to the recorded address is deemed delivered to the driver 15 days after dispatch, unless the driver proves non-receipt.",
+  "limits": "Covers only notices on measures under §549(a) and (b), sent under §550(a) by registered mail to the address in the drivers database. Does not cover personal delivery, notices on §549(c) or (d) disqualifications, or §550(c). Counting of the 15 days from dispatch is taken from the text. The standard of proof for non-receipt is not defined in the passage. The passage does not say what follows if proof succeeds, so the effect is limited to the default deemed-delivery rule. Interaction with the six-month period in §551(a) is not modeled. Source is a Wikisource transcription and may lag the official text. Other grounds for delivery or knowledge are not assessed.",
+  "facts": {
+    "sentRegisteredMailToRecordedAddress": "Bool",
+    "measureUnder549AB": "Bool",
+    "daysSinceSent": "Nat",
+    "nonReceiptProved": "Bool"
+  },
+  "when": "sentRegisteredMailToRecordedAddress and measureUnder549AB and daysSinceSent >= 15 and not nonReceiptProved",
+  "requires": "daysSinceSent >= 15",
+  "examples": [
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": true,
+        "daysSinceSent": 15,
+        "nonReceiptProved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": true,
+        "daysSinceSent": 14,
+        "nonReceiptProved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": true,
+        "daysSinceSent": 30,
+        "nonReceiptProved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": true,
+        "daysSinceSent": 20,
+        "nonReceiptProved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": false,
+        "measureUnder549AB": true,
+        "daysSinceSent": 20,
+        "nonReceiptProved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": false,
+        "daysSinceSent": 20,
+        "nonReceiptProved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMailToRecordedAddress": true,
+        "measureUnder549AB": true,
+        "daysSinceSent": 0,
+        "nonReceiptProved": false
+      },
+      "supports": false
+    }
+  ]
+}
