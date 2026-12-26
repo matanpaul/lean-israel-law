@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L2037:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "על דלת אש של חדר מדרגות מוגן, שאינה בקומת הכניסה, יותקן שלט קבוע בצד המבואה הקומתית, ועליו המילים \"דלת אש! החזק סגורה!\"",
+  "effect": "A permanent sign reading \"Fire door! Keep closed!\" must be installed on the floor-lobby side of this door.",
+  "limits": "Covers only the duty to install the sign under sub-item (d) for a door not on the entrance floor. Entrance-floor doors are outside this rule, although sub-item (e) separately requires signs on or near them; a false result does not mean no sign is required. Encodes the sub-item (f) exception as three cumulative conditions: normally open, fitted with an automatic closing mechanism for fire, and approved by the fire authority as an open door. Whether a door is a fire door, belongs to a protected stairwell, or is on the entrance floor is an external judgment. Does not check the sign's colours, letter size or position, or whether an installed sign complies. Assumes these regulations apply to the building; transitional provisions and other exemptions are not modelled.",
+  "facts": {
+    "isFireDoor": "Bool",
+    "ofProtectedStairwell": "Bool",
+    "onEntranceFloor": "Bool",
+    "normallyOpen": "Bool",
+    "hasAutomaticFireClosing": "Bool",
+    "approvedAsOpenByFireAuthority": "Bool"
+  },
+  "when": "isFireDoor and ofProtectedStairwell and not onEntranceFloor and not (normallyOpen and hasAutomaticFireClosing and approvedAsOpenByFireAuthority)",
+  "requires": "not (normallyOpen and hasAutomaticFireClosing and approvedAsOpenByFireAuthority)",
+  "examples": [
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": false,
+        "hasAutomaticFireClosing": false,
+        "approvedAsOpenByFireAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": true,
+        "hasAutomaticFireClosing": true,
+        "approvedAsOpenByFireAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": true,
+        "hasAutomaticFireClosing": true,
+        "approvedAsOpenByFireAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": true,
+        "hasAutomaticFireClosing": false,
+        "approvedAsOpenByFireAuthority": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": false,
+        "hasAutomaticFireClosing": true,
+        "approvedAsOpenByFireAuthority": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": true,
+        "normallyOpen": false,
+        "hasAutomaticFireClosing": false,
+        "approvedAsOpenByFireAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFireDoor": false,
+        "ofProtectedStairwell": true,
+        "onEntranceFloor": false,
+        "normallyOpen": false,
+        "hasAutomaticFireClosing": false,
+        "approvedAsOpenByFireAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFireDoor": true,
+        "ofProtectedStairwell": false,
+        "onEntranceFloor": false,
+        "normallyOpen": false,
+        "hasAutomaticFireClosing": false,
+        "approvedAsOpenByFireAuthority": false
+      },
+      "supports": false
+    }
+  ]
+}
