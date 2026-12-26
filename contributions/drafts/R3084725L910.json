@@ -1,0 +1,117 @@
+{
+  "source": "R3084725L910:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "הנושה או אדם שהוא הרשה לכך יאמתו את העובדות המבססות את הודעת הקיזוז בתצהיר",
+  "effect": "The affidavit requirement of §134א(ב) is met when the creditor, or a person the creditor authorized, verifies by affidavit every fact that the setoff notice states as the basis of the setoff.",
+  "limits": "Models only §134א(ב). Assumes the notice is a setoff notice under §256 of the Law and that statedFacts counts the establishing facts listed under §134א(א)(1). Does not decide whether the affidavit is valid in form, how authorization must be shown, whether a lawyer or an officer of a corporate creditor counts, or whether the setoff right exists under §255. Does not cover the form, attachments under (ג) or filing under (ד). Reads the text as covering all stated facts, not only some. A failed test leaves other grounds open.",
+  "facts": {
+    "isSetoffNoticeUnderS256": "Bool",
+    "verifiedByAffidavit": "Bool",
+    "signerIsCreditor": "Bool",
+    "signerAuthorizedByCreditor": "Bool",
+    "statedFacts": "Nat",
+    "swornFacts": "Nat"
+  },
+  "when": "isSetoffNoticeUnderS256 and verifiedByAffidavit and (signerIsCreditor or signerAuthorizedByCreditor) and statedFacts > 0 and swornFacts == statedFacts",
+  "requires": "swornFacts > 0",
+  "examples": [
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 3,
+        "swornFacts": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": false,
+        "signerAuthorizedByCreditor": true,
+        "statedFacts": 2,
+        "swornFacts": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": true,
+        "statedFacts": 1,
+        "swornFacts": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": false,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 3,
+        "swornFacts": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": false,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 3,
+        "swornFacts": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 3,
+        "swornFacts": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": false,
+        "signerAuthorizedByCreditor": true,
+        "statedFacts": 4,
+        "swornFacts": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": false,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 3,
+        "swornFacts": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSetoffNoticeUnderS256": true,
+        "verifiedByAffidavit": true,
+        "signerIsCreditor": true,
+        "signerAuthorizedByCreditor": false,
+        "statedFacts": 0,
+        "swornFacts": 0
+      },
+      "supports": false
+    }
+  ]
+}
