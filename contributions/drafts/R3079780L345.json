@@ -1,0 +1,71 @@
+{
+  "source": "R3079780L345:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "תשלומים המשולמים לאומן בעבור הוצאות שיאפשרו לו לספק את צורכי הילד לפי סעיף קטן (א), אינם ניתנים להעברה, לשעבוד או לעיקול בכל דרך שהיא אף לשם תשלום מזונות.",
+  "effect": "Such a payment to a foster parent for the child's expenses cannot be transferred, pledged, or attached, even for alimony.",
+  "limits": "Covers only §46(ח)(1), payments under §46(א) for child-expense purposes. Does not cover §46(ג), (ד), (ו), or (ז) payments. The 30-day bank/postal extension in §46(ח)(2) is modeled as applying to bank or postal payments only. Treating direct payments as protected at any time is a reading of the text, which states no time limit for direct payments. Assumes the payment is actually a §46(א) payment; the draft does not decide which payer or amount qualifies. The text states no exception to the bar, but the Act's other provisions were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "paidForChildExpenses": "Bool",
+    "paidDirectly": "Bool",
+    "daysSincePaid": "Nat"
+  },
+  "when": "paidForChildExpenses and (paidDirectly or daysSincePaid <= 30)",
+  "requires": "paidForChildExpenses",
+  "examples": [
+    {
+      "input": {
+        "paidForChildExpenses": true,
+        "paidDirectly": true,
+        "daysSincePaid": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidForChildExpenses": true,
+        "paidDirectly": true,
+        "daysSincePaid": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidForChildExpenses": true,
+        "paidDirectly": false,
+        "daysSincePaid": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidForChildExpenses": true,
+        "paidDirectly": false,
+        "daysSincePaid": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidForChildExpenses": true,
+        "paidDirectly": false,
+        "daysSincePaid": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidForChildExpenses": false,
+        "paidDirectly": true,
+        "daysSincePaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidForChildExpenses": false,
+        "paidDirectly": false,
+        "daysSincePaid": 5
+      },
+      "supports": false
+    }
+  ]
+}
