@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L3155:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ד) המבקש טיפול בתביעה רשאי לחזור בו מההתקשרות בהסכם, בתוך שבעה ימי עבודה מהמועד שבו נמסר לו ההסכם בכתב, למעט אם עד המועד האמור הוגשה תביעה שבשל הגבלת מועדים לפי דין לא היה ניתן להגישה במועד מאוחר יותר; חזר בו המבקש מההתקשרות, לא יחויב בתשלום בשל כך, וסכום ששילם - יוחזר לו.",
+  "effect": "המבקש רשאי לחזור בו מההסכם.",
+  "limits": "נבדק רק סעיף קטן (ד). writtenAgreementDelivered מציין שההסכם נמסר בכתב למבקש הטיפול. workingDaysSinceDelivery הוא מספר ימי העבודה מאז, שבעה לכל היותר. claimAlreadyFiled מציין שעד המועד הזה הוגשה תביעה, ו-couldNotFileLater שבשל הגבלת מועדים לא היה ניתן להגישה מאוחר יותר; רק שניהם יחד שוללים את החזרה. השבת הכסף אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "writtenAgreementDelivered": "Bool",
+    "workingDaysSinceDelivery": "Nat",
+    "claimAlreadyFiled": "Bool",
+    "couldNotFileLater": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(writtenAgreementDelivered and workingDaysSinceDelivery <= 7 and not (claimAlreadyFiled and couldNotFileLater)) and not otherArrangement",
+  "requires": "writtenAgreementDelivered",
+  "examples": [
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": false,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 8,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 6,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": true,
+        "couldNotFileLater": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": true,
+        "couldNotFileLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenAgreementDelivered": true,
+        "workingDaysSinceDelivery": 7,
+        "claimAlreadyFiled": false,
+        "couldNotFileLater": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

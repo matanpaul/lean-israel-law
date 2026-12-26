@@ -1,0 +1,172 @@
+{
+  "source": "R3103918L3131:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(3) יתרת התשלום המגיעה לפי [[סעיף 315ב(א)]] בעד טיפול בתביעה לקצבה חודשית, ככל שנותרה, תיגבה בתשלומים חודשיים שכל אחד מהם לא יעלה על סכום השווה ל־25% מהקצבה המשולמת באותו חודש; התשלום שמותר לגבות כאמור לא ישתנה אף אם יחול שינוי בסכום הקצבה לאחר מועד התשלום שהוקדם.",
+  "effect": "התשלום החודשי שנגבה עולה על התקרה.",
+  "limits": "נבדקת רק פסקה (3) שבסעיף קטן (ב). advanceAgreedInWriting מציין שהצדדים הסכימו בכתב, בעת ההתקשרות, על הקדמת הגבייה, ושנגבית יתרת תשלום בעד טיפול בתביעה לקצבה חודשית. chargedShekels הוא התשלום באותו חודש. התקרה היא 25% מהקצבה, ולכן ארבע פעמים התשלום לא יעלו עליה. capAlreadyFixed מציין שהתשלום המותר כבר נקבע ושהקצבה השתנתה, אם השתנתה, לאחר מועד התשלום שהוקדם; אז, לפי הסיפה, התקרה מחושבת לפי fixingPensionShekels, הקצבה שלפיה נקבעה, ושינוי מאוחר אינו משנה אותה. אחרת היא מחושבת לפי currentPensionShekels, הקצבה המשולמת באותו חודש. התשלומים לפי פסקאות (1) ו-(2) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "advanceAgreedInWriting": "Bool",
+    "chargedShekels": "Nat",
+    "capAlreadyFixed": "Bool",
+    "fixingPensionShekels": "Nat",
+    "currentPensionShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(advanceAgreedInWriting and ((capAlreadyFixed and chargedShekels * 4 > fixingPensionShekels) or (not capAlreadyFixed and chargedShekels * 4 > currentPensionShekels))) and not otherArrangement",
+  "requires": "advanceAgreedInWriting",
+  "examples": [
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1000,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 999,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1002,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4003,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4004,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4005,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 750,
+        "capAlreadyFixed": false,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 751,
+        "capAlreadyFixed": false,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 750,
+        "capAlreadyFixed": false,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 2999,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 750,
+        "capAlreadyFixed": false,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1000,
+        "capAlreadyFixed": false,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": false,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advanceAgreedInWriting": true,
+        "chargedShekels": 1001,
+        "capAlreadyFixed": true,
+        "fixingPensionShekels": 4000,
+        "currentPensionShekels": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

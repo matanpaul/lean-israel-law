@@ -1,0 +1,133 @@
+{
+  "source": "R3103918L3108:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א)(1) חלק הגמלה לעניין גמלה שהיא קצבה חודשית יהיה סכום הקצבה שמשולמת לפי החלטת הזכאות לתובע, כל עוד החלטת הזכאות לא שונתה, ולגבי קצבה שהוונה - סכום הקצבה החודשית שעל בסיסה חושב ההיוון, והכול לתקופה שבעדה התובע זכאי לתשלום הגמלה לפי החלטת הזכאות, אך לא יותר מ־60 חודשים.",
+  "effect": "מספר החודשים הנבדק נכון לחישוב חלק הגמלה.",
+  "limits": "נבדק רק סעיף קטן (א), פסקה (1). monthlyPension מציין גמלה שהיא קצבה חודשית, כשהחלטת הזכאות לא שונתה. entitledMonths הוא מספר החודשים שבעדם התובע זכאי לפי ההחלטה, ו-countedMonths מספר החודשים הנבדק, שאינו עולה על 60. התקופות הנוספות לפי פסקה (2), הסכומים שאינם מובאים בחשבון ומענקים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "monthlyPension": "Bool",
+    "entitledMonths": "Nat",
+    "countedMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(monthlyPension and ((entitledMonths <= 60 and countedMonths == entitledMonths) or (entitledMonths > 60 and countedMonths == 60))) and not otherArrangement",
+  "requires": "monthlyPension",
+  "examples": [
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 48,
+        "countedMonths": 48,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyPension": false,
+        "entitledMonths": 48,
+        "countedMonths": 48,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 48,
+        "countedMonths": 49,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 48,
+        "countedMonths": 47,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 48,
+        "countedMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 59,
+        "countedMonths": 59,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 59,
+        "countedMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 60,
+        "countedMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 61,
+        "countedMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 61,
+        "countedMonths": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 61,
+        "countedMonths": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 62,
+        "countedMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyPension": true,
+        "entitledMonths": 48,
+        "countedMonths": 48,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
