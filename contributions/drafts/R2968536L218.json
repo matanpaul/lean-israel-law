@@ -2,16 +2,17 @@
   "source": "R2968536L218:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
   "quote": "(א) חבר המינהלה שאינו עובד המדינה, עובד גוף מתוקצב, עובד גוף נתמך או עובד בגוף שאותו הוא מייצג במינהלה, זכאי לקבל מהקרן גמול בעבור השתתפות בישיבות המינהלה, לפי הוראות סעיף קטן (ג), ובלבד שאינו זכאי לקבל, ממקור אחר, תמורה בעבור ההשתתפות.",
   "effect": "חבר המינהלה זכאי לגמול מהקרן.",
-  "limits": "נבדק רק סעיף קטן (א). committeeMember מציין חבר מינהלה. attendedMeeting מציין השתתפות בישיבה. excludedEmployee מציין עובד המדינה, עובד גוף מתוקצב או נתמך או עובד בגוף שהחבר מייצג במינהלה. paidElsewhere מציין זכאות לתמורה ממקור אחר בעבור ההשתתפות. שיעור הגמול והתנאים שבתקנות והחזר הוצאות אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). committeeMember מציין חבר מינהלה. attendedMeeting מציין השתתפות בישיבה. excludedEmployee מציין עובד המדינה, עובד גוף מתוקצב או נתמך או עובד בגוף שהחבר מייצג במינהלה. paidElsewhere מציין זכאות לתמורה ממקור אחר בעבור ההשתתפות. prescribedRulesMet מציין שמתקיימים הכללים והתנאים לתשלום גמול שקבע שר האוצר לפי סעיף קטן (ג), שהזכאות כפופה להם; תוכנם נקבע בתקנות ונבדק מחוץ למודל. שיעור הגמול והחזר הוצאות לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "committeeMember": "Bool",
     "attendedMeeting": "Bool",
     "excludedEmployee": "Bool",
     "paidElsewhere": "Bool",
+    "prescribedRulesMet": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(committeeMember and attendedMeeting and not excludedEmployee and not paidElsewhere) and not otherArrangement",
-  "requires": "committeeMember",
+  "when": "(committeeMember and attendedMeeting and not excludedEmployee and not paidElsewhere and prescribedRulesMet) and not otherArrangement",
+  "requires": "committeeMember and prescribedRulesMet",
   "examples": [
     {
       "input": {
@@ -19,9 +20,21 @@
         "attendedMeeting": true,
         "excludedEmployee": false,
         "paidElsewhere": false,
+        "prescribedRulesMet": true,
         "otherArrangement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "attendedMeeting": true,
+        "excludedEmployee": false,
+        "paidElsewhere": false,
+        "prescribedRulesMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -29,6 +42,7 @@
         "attendedMeeting": true,
         "excludedEmployee": false,
         "paidElsewhere": false,
+        "prescribedRulesMet": true,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +53,7 @@
         "attendedMeeting": false,
         "excludedEmployee": false,
         "paidElsewhere": false,
+        "prescribedRulesMet": true,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +64,7 @@
         "attendedMeeting": true,
         "excludedEmployee": true,
         "paidElsewhere": false,
+        "prescribedRulesMet": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +75,7 @@
         "attendedMeeting": true,
         "excludedEmployee": false,
         "paidElsewhere": true,
+        "prescribedRulesMet": true,
         "otherArrangement": false
       },
       "supports": false
@@ -69,6 +86,7 @@
         "attendedMeeting": true,
         "excludedEmployee": false,
         "paidElsewhere": false,
+        "prescribedRulesMet": true,
         "otherArrangement": true
       },
       "supports": false
