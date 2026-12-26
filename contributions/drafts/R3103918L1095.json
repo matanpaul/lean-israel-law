@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L1095:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "היה נכה העבודה, בתוקף זכותו לפי [[סעיף 86]], במקום שבו נותנים לו אכסון וכלכלה, רשאי המוסד להקטין בשיעור שנקבע את הקצבה שהוא זכאי לה בעד הזמן שבו הוא נמצא באותו מקום, ובלבד שהניכוי לא יעלה על הוצאות כלכלתו שם.",
+  "effect": "The institution may deduct from the pension for the stay an amount up to the cost of his board there.",
+  "limits": "Models only the cap on the deduction relative to the cost of board at that place. The rate of reduction ('בשיעור שנקבע') is set elsewhere and is not modeled. Assumes the worker is entitled under section 86 and that the place provides both accommodation and board. Does not determine how the cost of board is measured or proven, nor whether accommodation costs are included in the cap. Does not address the period outside the stay. Assumes no other provision of the Act modifies the pension in the same period. A failed test leaves other grounds open.",
+  "facts": {
+    "lodgingAndBoardProvided": "Bool",
+    "disabilityPensionUnder86": "Bool",
+    "deduction": "Nat",
+    "boardCost": "Nat"
+  },
+  "when": "lodgingAndBoardProvided and disabilityPensionUnder86 and deduction <= boardCost",
+  "requires": "disabilityPensionUnder86",
+  "examples": [
+    {
+      "input": {
+        "lodgingAndBoardProvided": true,
+        "disabilityPensionUnder86": true,
+        "deduction": 300,
+        "boardCost": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": true,
+        "disabilityPensionUnder86": true,
+        "deduction": 500,
+        "boardCost": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": true,
+        "disabilityPensionUnder86": true,
+        "deduction": 600,
+        "boardCost": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": false,
+        "disabilityPensionUnder86": true,
+        "deduction": 200,
+        "boardCost": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": true,
+        "disabilityPensionUnder86": false,
+        "deduction": 200,
+        "boardCost": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": true,
+        "disabilityPensionUnder86": true,
+        "deduction": 0,
+        "boardCost": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingAndBoardProvided": false,
+        "disabilityPensionUnder86": false,
+        "deduction": 0,
+        "boardCost": 0
+      },
+      "supports": false
+    }
+  ]
+}
