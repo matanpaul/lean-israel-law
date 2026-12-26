@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L5091:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בשטר שערכו לא יעלה על מכפלת תעריף הנסיעה בעשר",
+  "effect": "Under regulation 434(b), a driver and conductor must carry a passenger who offers the fare with a banknote worth no more than ten times the fare.",
+  "limits": "The general duty in (a) and its exceptions are not encoded. Amounts in shekels. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "passengerOffersBanknote": "Bool",
+    "noteValue": "Nat",
+    "fare": "Nat",
+    "refusedCarriage": "Bool"
+  },
+  "when": "passengerOffersBanknote and noteValue <= fare * 10 and refusedCarriage",
+  "requires": "passengerOffersBanknote",
+  "examples": [
+    {
+      "input": {
+        "passengerOffersBanknote": true,
+        "noteValue": 10,
+        "fare": 1,
+        "refusedCarriage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passengerOffersBanknote": true,
+        "noteValue": 11,
+        "fare": 1,
+        "refusedCarriage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerOffersBanknote": true,
+        "noteValue": 9,
+        "fare": 1,
+        "refusedCarriage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passengerOffersBanknote": true,
+        "noteValue": 10,
+        "fare": 1,
+        "refusedCarriage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerOffersBanknote": false,
+        "noteValue": 5,
+        "fare": 1,
+        "refusedCarriage": true
+      },
+      "supports": false
+    }
+  ]
+}
