@@ -1,0 +1,79 @@
+{
+  "source": "R3099001L169:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "קיום המועצה המאסדרת, סמכויותיה ותוקף החלטותיה לא ייפגעו בשל הפסקת כהונתו של חבר מחברי המועצה המאסדרת או מחמת ליקוי במינויו או בהמשך כהונתו, ובלבד שמכהנים בה רוב חבריה.",
+  "effect": "The regulatory council's decisions stay valid despite a member's removal from office or a defect in a member's appointment or continued tenure, provided a majority of its members still serve.",
+  "limits": "Covers only the two listed defects: cessation of a member's tenure, and a defect in appointment or continued tenure. Does not address defects of other kinds. 'Majority of its members' is read as more than half of the council's total seats; the statute does not say whether the base is statutory seats or currently filled seats, so the draft uses statutory seats. The rule preserves existence, powers and validity of decisions but does not decide whether the defective member's own votes count. Decision-making rules in §8ז (quorum of three including the chair and a designated member, majority of participating voters) still apply separately and are not tested here. The rule does not cover liability or consequences for the defective member. Test examples are fictional and do not model real council compositions. A failed test or a different reading of 'defect' leaves other grounds open.",
+  "facts": {
+    "defectOrRemoval": "Bool",
+    "membersServing": "Nat",
+    "seatsTotal": "Nat"
+  },
+  "when": "defectOrRemoval and membersServing <= seatsTotal and membersServing * 2 > seatsTotal",
+  "requires": "membersServing > 0",
+  "examples": [
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 4,
+        "seatsTotal": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 3,
+        "seatsTotal": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 4,
+        "seatsTotal": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 3,
+        "seatsTotal": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defectOrRemoval": false,
+        "membersServing": 4,
+        "seatsTotal": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 0,
+        "seatsTotal": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 5,
+        "seatsTotal": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defectOrRemoval": true,
+        "membersServing": 2,
+        "seatsTotal": 2
+      },
+      "supports": true
+    }
+  ]
+}
