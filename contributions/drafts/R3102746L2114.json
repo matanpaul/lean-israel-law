@@ -1,0 +1,106 @@
+{
+  "source": "R3102746L2114:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אלא אם כן נתקיימו במבקש כל אלה",
+  "effect": "This applicant does not meet the §189(ב) conditions for a reg. 182 licence, so that licence may not be issued.",
+  "limits": "Models only the four conditions of §189(ב) as a necessary-condition gate. Treats 'resident' as תושב ישראל and 'age' as full years, with 19 required (מלאו לו תשע עשרה שנים). Counts the prior-licence period in whole years, which is a simplification of 'שנה לפחות שקדמה להגשת הבקשה'. Omits regulation 181(1) and 182 themselves, the course and exam content, and the medical-certificate standard, which are all taken as given facts. Omits §189(ח), which lets the licensing authority count time held on a national licence, so the years figure could be higher in practice. Omits any other regulation that may add conditions or exemptions. A failed test leaves other grounds open.",
+  "facts": {
+    "applicationFor182": "Bool",
+    "resident": "Bool",
+    "age": "Nat",
+    "yearsLicence181": "Nat",
+    "heavyCourseAndExam": "Bool",
+    "medicalCertificate": "Bool"
+  },
+  "when": "applicationFor182 and (not resident or age < 19 or yearsLicence181 < 1 or not heavyCourseAndExam or not medicalCertificate)",
+  "requires": "applicationFor182",
+  "examples": [
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 19,
+        "yearsLicence181": 1,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 18,
+        "yearsLicence181": 2,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 25,
+        "yearsLicence181": 0,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFor182": false,
+        "resident": false,
+        "age": 18,
+        "yearsLicence181": 0,
+        "heavyCourseAndExam": false,
+        "medicalCertificate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 30,
+        "yearsLicence181": 3,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": false,
+        "age": 30,
+        "yearsLicence181": 3,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 25,
+        "yearsLicence181": 3,
+        "heavyCourseAndExam": false,
+        "medicalCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFor182": true,
+        "resident": true,
+        "age": 25,
+        "yearsLicence181": 3,
+        "heavyCourseAndExam": true,
+        "medicalCertificate": true
+      },
+      "supports": false
+    }
+  ]
+}
