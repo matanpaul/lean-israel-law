@@ -1,0 +1,115 @@
+{
+  "source": "R3099035L1397:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "לגבי חייב שהוא יחיד - כל נכס של היחיד במועד מתן הצו לפתיחת הליכים, כל נכס שיוקנה לו עד למתן צו לשיקום כלכלי",
+  "effect": "An asset vested in an individual debtor after the order opening proceedings and before any economic rehabilitation order is included in the insolvency estate (kupat ha-neshiya).",
+  "limits": "Covers only the after-acquired asset limb of §216(2). It omits assets the individual had at the time of the opening order, assets included under the rehabilitation order, and the corporation branch in §216(1). Whether something is an asset, whether and when it vested in the debtor, and whether it is excluded under §217 are external judgments. Other statutory exclusions or special provisions are not modelled. Times are ordinal values on one common timeline, and the order time is ignored if no rehabilitation order was given. An asset vesting at exactly the time of the rehabilitation order is left unsupported, because the reading of \"עד למתן\" at that boundary is not resolved here. A failed test does not mean the asset is outside the estate.",
+  "facts": {
+    "debtorIsIndividual": "Bool",
+    "openingOrderGiven": "Bool",
+    "openingOrderTime": "Nat",
+    "assetVestedTime": "Nat",
+    "rehabOrderGiven": "Bool",
+    "rehabOrderTime": "Nat",
+    "excludedUnderSection217": "Bool"
+  },
+  "when": "debtorIsIndividual and openingOrderGiven and not excludedUnderSection217 and assetVestedTime > openingOrderTime and (not rehabOrderGiven or assetVestedTime < rehabOrderTime)",
+  "requires": "debtorIsIndividual and openingOrderGiven and assetVestedTime > openingOrderTime",
+  "examples": [
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 20,
+        "rehabOrderGiven": false,
+        "rehabOrderTime": 0,
+        "excludedUnderSection217": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 20,
+        "rehabOrderGiven": true,
+        "rehabOrderTime": 30,
+        "excludedUnderSection217": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 40,
+        "rehabOrderGiven": true,
+        "rehabOrderTime": 30,
+        "excludedUnderSection217": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 30,
+        "rehabOrderGiven": true,
+        "rehabOrderTime": 30,
+        "excludedUnderSection217": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 5,
+        "rehabOrderGiven": false,
+        "rehabOrderTime": 0,
+        "excludedUnderSection217": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 20,
+        "rehabOrderGiven": false,
+        "rehabOrderTime": 0,
+        "excludedUnderSection217": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": false,
+        "openingOrderGiven": true,
+        "openingOrderTime": 10,
+        "assetVestedTime": 20,
+        "rehabOrderGiven": false,
+        "rehabOrderTime": 0,
+        "excludedUnderSection217": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "openingOrderGiven": false,
+        "openingOrderTime": 10,
+        "assetVestedTime": 20,
+        "rehabOrderGiven": false,
+        "rehabOrderTime": 0,
+        "excludedUnderSection217": false
+      },
+      "supports": false
+    }
+  ]
+}
