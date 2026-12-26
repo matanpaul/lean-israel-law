@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L1009:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מותר להפעיל מנוע של אוטובוס בזמן חניה למשך 10 דקות לפני העלאת הנוסעים",
+  "effect": "Under regulation 72A, a parked bus may not run its engine before boarding except to fill the air system, for the last ten minutes before boarding, or outside built up areas.",
+  "limits": "Built up area test is one fact. Minutes until boarding. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "parkedBusEngineRunning": "Bool",
+    "fillingAirSystem": "Bool",
+    "minutesBeforeBoarding": "Nat",
+    "outsideBuiltUpArea": "Bool"
+  },
+  "when": "parkedBusEngineRunning and not fillingAirSystem and minutesBeforeBoarding > 10 and not outsideBuiltUpArea",
+  "requires": "parkedBusEngineRunning",
+  "examples": [
+    {
+      "input": {
+        "parkedBusEngineRunning": true,
+        "fillingAirSystem": false,
+        "minutesBeforeBoarding": 11,
+        "outsideBuiltUpArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parkedBusEngineRunning": true,
+        "fillingAirSystem": false,
+        "minutesBeforeBoarding": 10,
+        "outsideBuiltUpArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parkedBusEngineRunning": true,
+        "fillingAirSystem": false,
+        "minutesBeforeBoarding": 9,
+        "outsideBuiltUpArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parkedBusEngineRunning": true,
+        "fillingAirSystem": true,
+        "minutesBeforeBoarding": 11,
+        "outsideBuiltUpArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parkedBusEngineRunning": true,
+        "fillingAirSystem": false,
+        "minutesBeforeBoarding": 11,
+        "outsideBuiltUpArea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parkedBusEngineRunning": false,
+        "fillingAirSystem": false,
+        "minutesBeforeBoarding": 11,
+        "outsideBuiltUpArea": false
+      },
+      "supports": false
+    }
+  ]
+}

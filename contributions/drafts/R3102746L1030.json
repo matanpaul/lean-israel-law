@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L1030:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "במרחק של לא יותר מארבעים ס\"מ מהם",
+  "effect": "Under regulation 75, a vehicle stopped or parked on a carriageway must be parallel to the edge with the near wheels no more than forty centimetres from it, unless angle parking is permitted and marked.",
+  "limits": "Distance in centimetres. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "stoppedOnCarriageway": "Bool",
+    "parallelToEdge": "Bool",
+    "wheelDistanceCm": "Nat",
+    "markedAngleParking": "Bool"
+  },
+  "when": "stoppedOnCarriageway and (not parallelToEdge or wheelDistanceCm > 40) and not markedAngleParking",
+  "requires": "stoppedOnCarriageway",
+  "examples": [
+    {
+      "input": {
+        "stoppedOnCarriageway": true,
+        "parallelToEdge": false,
+        "wheelDistanceCm": 10,
+        "markedAngleParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoppedOnCarriageway": true,
+        "parallelToEdge": true,
+        "wheelDistanceCm": 41,
+        "markedAngleParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoppedOnCarriageway": true,
+        "parallelToEdge": true,
+        "wheelDistanceCm": 40,
+        "markedAngleParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedOnCarriageway": true,
+        "parallelToEdge": true,
+        "wheelDistanceCm": 39,
+        "markedAngleParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedOnCarriageway": true,
+        "parallelToEdge": false,
+        "wheelDistanceCm": 10,
+        "markedAngleParking": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedOnCarriageway": false,
+        "parallelToEdge": false,
+        "wheelDistanceCm": 41,
+        "markedAngleParking": false
+      },
+      "supports": false
+    }
+  ]
+}
