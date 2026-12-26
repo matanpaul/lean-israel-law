@@ -1,0 +1,137 @@
+{
+  "source": "R3099041L5209:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי לעשות כן רק בהתאם להוראות התכנית לשימור",
+  "effect": "The owner or holder of a site designated for preservation may make a change or a use only if it follows the preservation plan.",
+  "limits": "Covers subsection (א) only. Assumes the plan has provisions that cover the site. Does not grant a building permit under section 145 or any other approval. Subsection (ב) says a change is an act that needs a section 145 permit; an internal change counts only if the plan says so expressly. Other plan limits, such as height or building lines, are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "ownerOrHolder": "Bool",
+    "siteDesignated": "Bool",
+    "planProvisionsExist": "Bool",
+    "changeAsDefined": "Bool",
+    "usePlanned": "Bool",
+    "planPermitsUse": "Bool",
+    "addedAreaSqm": "Nat",
+    "planMaxAddedAreaSqm": "Nat"
+  },
+  "when": "ownerOrHolder and siteDesignated and planProvisionsExist and (changeAsDefined or usePlanned) and planPermitsUse and addedAreaSqm <= planMaxAddedAreaSqm",
+  "requires": "planPermitsUse and addedAreaSqm <= planMaxAddedAreaSqm",
+  "examples": [
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": true,
+        "usePlanned": false,
+        "planPermitsUse": true,
+        "addedAreaSqm": 20,
+        "planMaxAddedAreaSqm": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": true,
+        "usePlanned": false,
+        "planPermitsUse": true,
+        "addedAreaSqm": 30,
+        "planMaxAddedAreaSqm": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": true,
+        "usePlanned": false,
+        "planPermitsUse": true,
+        "addedAreaSqm": 31,
+        "planMaxAddedAreaSqm": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": false,
+        "usePlanned": true,
+        "planPermitsUse": true,
+        "addedAreaSqm": 0,
+        "planMaxAddedAreaSqm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": false,
+        "usePlanned": true,
+        "planPermitsUse": false,
+        "addedAreaSqm": 0,
+        "planMaxAddedAreaSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": false,
+        "usePlanned": false,
+        "planPermitsUse": true,
+        "addedAreaSqm": 0,
+        "planMaxAddedAreaSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": false,
+        "planProvisionsExist": true,
+        "changeAsDefined": true,
+        "usePlanned": true,
+        "planPermitsUse": true,
+        "addedAreaSqm": 10,
+        "planMaxAddedAreaSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOrHolder": false,
+        "siteDesignated": true,
+        "planProvisionsExist": true,
+        "changeAsDefined": true,
+        "usePlanned": true,
+        "planPermitsUse": true,
+        "addedAreaSqm": 10,
+        "planMaxAddedAreaSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOrHolder": true,
+        "siteDesignated": true,
+        "planProvisionsExist": false,
+        "changeAsDefined": true,
+        "usePlanned": true,
+        "planPermitsUse": true,
+        "addedAreaSqm": 10,
+        "planMaxAddedAreaSqm": 50
+      },
+      "supports": false
+    }
+  ]
+}
