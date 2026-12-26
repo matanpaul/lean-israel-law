@@ -1,0 +1,127 @@
+{
+  "source": "R3098661L1725:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "על ידי הכפלת מספר האנשים המרבי שבעבורם מיועדת דרך המוצא, המתקבל מחישוב התפוסה לפי [[* $ לתוספת|פרט 3.2.12.1]], במקדם הרוחב הנקוב בטור ב' או ג' בטבלה",
+  "effect": "The free width of this stair, ramp or level path is below the minimum calculated by the §3.2.12.4 width factor for the 'all other uses' row (row 5).",
+  "limits": "Covers only row 5. All hospital departments are excluded, a cautious simplification, so hospital departments outside rows 1-3 are not decided. High-hazard areas (row 4) are excluded, and classifying an area as storing, selling, processing or making hazardous material is an external judgment. The maximum number of persons is taken from the occupancy calculation under §3.2.12.1, which is not formalized. Stairs take column B. Ramps and level passages take column C up to an 8% slope and column B above it. Doors and other egress components are not decided, although the table's columns may be read to cover them. Width is the free width in whole centimetres and slope is in tenths of a percent, so finer measurements need external rounding. A false result does not mean the width is compliant: other minimum widths, such as the corridor table in §3.2.12.5, may require more. Assumes the Second Schedule applies to the building; transitional provisions and exemptions are not modelled.",
+  "facts": {
+    "hospitalDepartment": "Bool",
+    "hazardousMaterialArea": "Bool",
+    "isStair": "Bool",
+    "isRampOrLevelPath": "Bool",
+    "slopeTenthsPercent": "Nat",
+    "maxOccupants": "Nat",
+    "freeWidthCm": "Nat"
+  },
+  "when": "not hospitalDepartment and not hazardousMaterialArea and (((isStair or (isRampOrLevelPath and slopeTenthsPercent > 80)) and freeWidthCm * 10 < maxOccupants * 8) or (not isStair and isRampOrLevelPath and slopeTenthsPercent <= 80 and freeWidthCm * 2 < maxOccupants))",
+  "requires": "freeWidthCm < maxOccupants",
+  "examples": [
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": true,
+        "isRampOrLevelPath": false,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 100,
+        "freeWidthCm": 79
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": true,
+        "isRampOrLevelPath": false,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 100,
+        "freeWidthCm": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": false,
+        "isRampOrLevelPath": true,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 200,
+        "freeWidthCm": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": false,
+        "isRampOrLevelPath": true,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 200,
+        "freeWidthCm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": false,
+        "isRampOrLevelPath": true,
+        "slopeTenthsPercent": 80,
+        "maxOccupants": 200,
+        "freeWidthCm": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": false,
+        "isRampOrLevelPath": true,
+        "slopeTenthsPercent": 81,
+        "maxOccupants": 200,
+        "freeWidthCm": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hospitalDepartment": true,
+        "hazardousMaterialArea": false,
+        "isStair": true,
+        "isRampOrLevelPath": false,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 100,
+        "freeWidthCm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": true,
+        "isStair": true,
+        "isRampOrLevelPath": false,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 100,
+        "freeWidthCm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hospitalDepartment": false,
+        "hazardousMaterialArea": false,
+        "isStair": false,
+        "isRampOrLevelPath": false,
+        "slopeTenthsPercent": 0,
+        "maxOccupants": 200,
+        "freeWidthCm": 50
+      },
+      "supports": false
+    }
+  ]
+}
