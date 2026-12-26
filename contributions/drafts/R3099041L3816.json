@@ -1,0 +1,202 @@
+{
+  "source": "R3099041L3816:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי מי שנתן את הצו לצוות על מי שניתן לו הצו, למעט על מי שעובדים בשירותם של הגורמים המנויים [[בסעיף 243(ו)]], על סגירת הבניין או המקום ([[בפרק זה]] – צו לסגירת בניין או מקום), לתקופה שלא תעלה על 60 ימים, ובלבד שלא חלפה שנה מיום מתן הצו המינהלי להפסקת שימוש.",
+  "effect": "The person who gave the administrative stop-use order has the power under §220 to order its recipient to close the building or place for the proposed period.",
+  "limits": "This is a power, not a duty, and its discretionary exercise and general administrative-law constraints are not modelled. Whether use continues contrary to a valid administrative stop-use order is an external input that assumes such an order was given. The exclusion is read as covering persons who work in the service of the bodies listed in §243(f); that list is not formalized. Whether a year has passed is an input, so date counting is not modelled; the law does not spell out here whether the year is tested only at issuance, and this draft tests it at issuance. A positive whole number of days is assumed for the period. The report facts follow §220(b); the inspector's appointment, the truth of the report and the quality of the examination are not modelled. The required content of the closure order under §220(c) and §219(d), service, performance within 21 days under §220(d), enforcement and deduction of days under §220(e), cancellation and stay proceedings are omitted. A result of false means only that this rule does not support the power; it says nothing about other powers.",
+  "facts": {
+    "useContinuesContraryToAdminStopUseOrder": "Bool",
+    "issuerGaveStopUseOrder": "Bool",
+    "addresseeReceivedStopUseOrder": "Bool",
+    "addresseeWorksForSection243fBody": "Bool",
+    "closureDays": "Nat",
+    "yearPassedSinceStopUseOrder": "Bool",
+    "inspectorWrittenReportGivenToIssuer": "Bool",
+    "reportStatesUseContinuesContraryToOrder": "Bool",
+    "reportStatesContinuingUseDetails": "Bool",
+    "reportStatesYearNotPassed": "Bool"
+  },
+  "when": "useContinuesContraryToAdminStopUseOrder and issuerGaveStopUseOrder and addresseeReceivedStopUseOrder and not addresseeWorksForSection243fBody and closureDays > 0 and closureDays <= 60 and not yearPassedSinceStopUseOrder and inspectorWrittenReportGivenToIssuer and reportStatesUseContinuesContraryToOrder and reportStatesContinuingUseDetails and reportStatesYearNotPassed",
+  "requires": "useContinuesContraryToAdminStopUseOrder and not yearPassedSinceStopUseOrder and inspectorWrittenReportGivenToIssuer and closureDays <= 60",
+  "examples": [
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 60,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 1,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 61,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": false,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": false,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": false,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": true,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": true,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": false,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": false,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": false,
+        "reportStatesYearNotPassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useContinuesContraryToAdminStopUseOrder": true,
+        "issuerGaveStopUseOrder": true,
+        "addresseeReceivedStopUseOrder": true,
+        "addresseeWorksForSection243fBody": false,
+        "closureDays": 30,
+        "yearPassedSinceStopUseOrder": false,
+        "inspectorWrittenReportGivenToIssuer": true,
+        "reportStatesUseContinuesContraryToOrder": true,
+        "reportStatesContinuingUseDetails": true,
+        "reportStatesYearNotPassed": false
+      },
+      "supports": false
+    }
+  ]
+}
