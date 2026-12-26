@@ -1,0 +1,71 @@
+{
+  "source": "R2931572L85:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "בעד תקופה העולה על 6 חודשים שבתכוף לפני הגשת התביעה",
+  "effect": "For a child with a listed special disability, retroactive benefit beyond 6 months before the claim is not payable.",
+  "limits": "Covers only the 6-month cap for a child with a special disability listed in paragraph (1) of the second schedule. The 12-month cap for other children in paragraph (2) is omitted. Assumes the insurer made the finding under 5(b) that the conditions were met in the earlier period. Does not model the restriction in 5(c) on advancing the payment date, which can only narrow the period further. Treats whole months as the unit for retroMonths; the text does not settle partial months. Does not decide whether a disability is listed in the second schedule; that is taken as an input. A failed test leaves other grounds open.",
+  "facts": {
+    "retroFindingMade": "Bool",
+    "specialDisability": "Bool",
+    "retroMonths": "Nat"
+  },
+  "when": "retroFindingMade and specialDisability and retroMonths > 6",
+  "requires": "retroFindingMade",
+  "examples": [
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": true,
+        "retroMonths": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": true,
+        "retroMonths": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": true,
+        "retroMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": true,
+        "retroMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": false,
+        "retroMonths": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retroFindingMade": true,
+        "specialDisability": false,
+        "retroMonths": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retroFindingMade": false,
+        "specialDisability": true,
+        "retroMonths": 8
+      },
+      "supports": false
+    }
+  ]
+}
