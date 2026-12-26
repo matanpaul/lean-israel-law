@@ -1,0 +1,115 @@
+{
+  "source": "R3099041L443:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שני חברים לפחות של הועדה המחוזית רשאים, תוך שבעה ימים מיום קבלת החלטתה של ועדת המשנה לידיהם, לדרוש בכתב שיתקיים במליאת הועדה המחוזית דיון בענין שלגביו התקבלה בועדת המשנה החלטה, בנימוק שהחלטתה של ועדת המשנה פגומה מבחינה משפטית או תכנונית; הדרישה תכלול את פרטי הנימוקים; נתקבלה דרישה כאמור, תקיים הועדה המחוזית דיון בענין והחלטתה תהיה סופית.",
+  "effect": "The district committee must hold a discussion, in its plenum, of the matter decided by its subcommittee.",
+  "limits": "States one sufficient condition under §11ד only. A false result does not exclude a plenum discussion on another legal basis. Whether the people demanding are members of the district committee and whether the decision is by its subcommittee are inputs. The day count is the number of days after the day the decision reached the demanding members (0 is the day of receipt). It assumes the day of receipt is not counted, and ignores any extension for a last day that falls on a rest day under general interpretation rules. It assumes one receipt date for all counted members. If members received the decision on different dates, only members still within their own seven days should be counted, and the input must reflect that. Whether the stated grounds are sufficiently detailed is an external judgment. The actual merits of the alleged legal or planning defect are not required or assessed. The finality of the plenum decision, any later appeal or judicial review, and the effect of a pending demand on the subcommittee decision (see §11ה) are not modeled.",
+  "facts": {
+    "districtSubcommitteeDecision": "Bool",
+    "demandingMembers": "Nat",
+    "daysAfterReceipt": "Nat",
+    "demandInWriting": "Bool",
+    "allegesLegalDefect": "Bool",
+    "allegesPlanningDefect": "Bool",
+    "includesReasonDetails": "Bool"
+  },
+  "when": "districtSubcommitteeDecision and demandingMembers >= 2 and daysAfterReceipt <= 7 and demandInWriting and (allegesLegalDefect or allegesPlanningDefect) and includesReasonDetails",
+  "requires": "demandingMembers >= 2 and demandInWriting",
+  "examples": [
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 2,
+        "daysAfterReceipt": 7,
+        "demandInWriting": true,
+        "allegesLegalDefect": true,
+        "allegesPlanningDefect": false,
+        "includesReasonDetails": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 3,
+        "daysAfterReceipt": 0,
+        "demandInWriting": true,
+        "allegesLegalDefect": false,
+        "allegesPlanningDefect": true,
+        "includesReasonDetails": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 1,
+        "daysAfterReceipt": 2,
+        "demandInWriting": true,
+        "allegesLegalDefect": true,
+        "allegesPlanningDefect": true,
+        "includesReasonDetails": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 2,
+        "daysAfterReceipt": 8,
+        "demandInWriting": true,
+        "allegesLegalDefect": true,
+        "allegesPlanningDefect": false,
+        "includesReasonDetails": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 2,
+        "daysAfterReceipt": 3,
+        "demandInWriting": false,
+        "allegesLegalDefect": true,
+        "allegesPlanningDefect": false,
+        "includesReasonDetails": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 2,
+        "daysAfterReceipt": 3,
+        "demandInWriting": true,
+        "allegesLegalDefect": false,
+        "allegesPlanningDefect": false,
+        "includesReasonDetails": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "demandingMembers": 4,
+        "daysAfterReceipt": 3,
+        "demandInWriting": true,
+        "allegesLegalDefect": false,
+        "allegesPlanningDefect": true,
+        "includesReasonDetails": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": false,
+        "demandingMembers": 2,
+        "daysAfterReceipt": 3,
+        "demandInWriting": true,
+        "allegesLegalDefect": true,
+        "allegesPlanningDefect": false,
+        "includesReasonDetails": true
+      },
+      "supports": false
+    }
+  ]
+}
