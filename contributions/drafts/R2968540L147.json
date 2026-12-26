@@ -1,0 +1,63 @@
+{
+  "source": "R2968540L147:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "לא שולם העיצום הכספי במועד, ייתוספו עליו לתקופת הפיגור ריבית שקלית ודמי פיגורים.",
+  "effect": "Shekel interest and arrears fees are added to a financial sanction that was not paid by its due date.",
+  "limits": "Covers only subsection (א). The due date (מועד) is not defined in this passage and is taken as given. The interest rate, the arrears fee amounts and how they are computed are not stated here. Subsection (ב) on collection under the Tax Collection Ordinance is out of scope. Assumes the sanction was validly imposed. Treatment of partial payment is unresolved. An amount of zero is treated as no sanction for the boundary example.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "paidByDueDate": "Bool",
+    "amountDue": "Nat"
+  },
+  "when": "sanctionImposed and not paidByDueDate and amountDue > 0",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidByDueDate": false,
+        "amountDue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidByDueDate": true,
+        "amountDue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidByDueDate": false,
+        "amountDue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidByDueDate": false,
+        "amountDue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidByDueDate": false,
+        "amountDue": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidByDueDate": true,
+        "amountDue": 0
+      },
+      "supports": false
+    }
+  ]
+}
