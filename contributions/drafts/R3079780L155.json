@@ -1,0 +1,262 @@
+{
+  "source": "R3079780L155:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "(א) רישיון אומנה יינתן למבקש שהתקבלה בעניינו חוות דעת בדבר הערכת כשירות המעידה על התאמתו לתפקיד, ולאחר שעבר הכנה והכשרה, ובלבד שמתקיימים בו תנאים אלה:\n:: (1) הוא תושב ישראל;\n:: (2) מלאו לו 25 שנים;\n:: (3) הוא יודע קרוא וכתוב ובעל השכלה של 10 שנות לימוד לפחות;\n:: (4) אין לו, או לכל אדם המתגורר עמו, לקות, מגבלה או מחלה שיש בהן כדי לפגוע ביכולתו לשמש אומן או לפגוע בילד בצורה כלשהי;\n:: (5) הוא וכל אדם המתגורר עמו אינם מכורים לסמים או לאלכוהול;\n:: (6) הוא בעל הכנסה קבועה, ואם מדובר בבני זוג - אחד מהם לפחות בעל הכנסה כאמור;\n:: (7) יש בביתו מקום הולם שיש בו כדי לאפשר את התפתחותו התקינה של ילד ואת מימוש זכויותיו לפי חוק זה;\n:: (8) ילדו לא הוכרז קטין נזקק כמשמעותו [[בסעיף 2 לחוק הנוער]] או שבמועד הגשת בקשתו לרישיון אומנה חלפו שבע שנים לפחות מתום הכרזה כאמור;\n:: (9) אין לו אפוטרופוס.",
+  "effect": "המבקש אינו עומד בתנאי סעיף 24(א) לרישיון אומנה רגיל.",
+  "limits": "נבדק רק סעיף קטן (א). applicant מציין מבקש רישיון אומנה. suitabilityAndTraining מציין חוות דעת חיובית על כשירותו והשלמת הכנה והכשרה. resident תושב ישראל; ageYears גילו בשנים מלאות, 25 לפחות; literateTenYears קריאה, כתיבה ו-10 שנות לימוד לפחות; healthClear ו-noAddiction היעדר מגבלה פוגעת והיעדר התמכרות, אצלו ואצל כל המתגוררים עמו; regularIncome הכנסה קבועה, גם של אחד מבני הזוג; suitableHome מקום הולם; childHistoryClear שילדו לא הוכרז נזקק, או שחלפו שבע שנים; hasGuardian שיש לו אפוטרופוס. רישיון חריג לפי סעיף 25 אפשרי במקרים מסוימים ואינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "applicant": "Bool",
+    "suitabilityAndTraining": "Bool",
+    "resident": "Bool",
+    "ageYears": "Nat",
+    "literateTenYears": "Bool",
+    "healthClear": "Bool",
+    "noAddiction": "Bool",
+    "regularIncome": "Bool",
+    "suitableHome": "Bool",
+    "childHistoryClear": "Bool",
+    "hasGuardian": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(applicant and (not suitabilityAndTraining or not resident or ageYears < 25 or not literateTenYears or not healthClear or not noAddiction or not regularIncome or not suitableHome or not childHistoryClear or hasGuardian)) and not otherArrangement",
+  "requires": "applicant",
+  "examples": [
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 24,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": false,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 24,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 26,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": false,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": false,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": false,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": false,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": false,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": false,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": false,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 25,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": false,
+        "hasGuardian": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicant": true,
+        "suitabilityAndTraining": true,
+        "resident": true,
+        "ageYears": 24,
+        "literateTenYears": true,
+        "healthClear": true,
+        "noAddiction": true,
+        "regularIncome": true,
+        "suitableHome": true,
+        "childHistoryClear": true,
+        "hasGuardian": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

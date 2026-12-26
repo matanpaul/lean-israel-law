@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L2108:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "אין בהוראות [[סעיף 225א]] כדי למנוע מזכאי המקבל גמלה לפי [[הסעיף האמור]] לקבל גם שירותי סיעוד כאמור [[בסעיף 225(ב)]], כפי שקבע המוסד בהתאם להוראות [[סעיף 225(א1)]], למעט שירותי סיעוד הניתנים בידי עובד זר.",
+  "effect": "A cash benefit under §225א does not bar receiving care services under §225(ב) that are not provided by a foreign worker and that the institute approved.",
+  "limits": "Covers only the rule in §225ב(א) that §225א does not prevent the cash-benefit recipient from also receiving approved care services, excluding services by a foreign worker. Approval is modeled as a Bool standing for the institute's determination under §225(א1); the criteria for that determination are not modeled. 'Foreign worker' is defined by reference to the Foreign Workers Law and is modeled as a Bool. The benefit reduction in §225ב(ב) (deducting the value of services and cutting the remainder by 20%) is omitted and does not affect the supports result. Eligibility conditions for the §225א cash benefit and for §225(ב) services are assumed, not checked. Based on the Wikisource consolidated text at oldid 3103918, not the official Reshumot publication. Unresolved: whether the exception's wording covers services shared between a foreign worker and another provider is not modeled.",
+  "facts": {
+    "cashBenefitGranted": "Bool",
+    "careServicesApproved": "Bool",
+    "careByForeignWorker": "Bool"
+  },
+  "when": "cashBenefitGranted and careServicesApproved and not careByForeignWorker",
+  "requires": "cashBenefitGranted or careServicesApproved",
+  "examples": [
+    {
+      "input": {
+        "cashBenefitGranted": true,
+        "careServicesApproved": true,
+        "careByForeignWorker": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cashBenefitGranted": true,
+        "careServicesApproved": true,
+        "careByForeignWorker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitGranted": true,
+        "careServicesApproved": false,
+        "careByForeignWorker": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitGranted": false,
+        "careServicesApproved": true,
+        "careByForeignWorker": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitGranted": true,
+        "careServicesApproved": false,
+        "careByForeignWorker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitGranted": false,
+        "careServicesApproved": false,
+        "careByForeignWorker": false
+      },
+      "supports": false
+    }
+  ]
+}

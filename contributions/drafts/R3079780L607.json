@@ -1,0 +1,106 @@
+{
+  "source": "R3079780L607:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "בחירת בית הספר, גן הילדים, מעון יום, מעון יום שיקומי או מסגרת חינוכית אחרת, שבהם ילמד הילד, ואולם בחירת בית הספר או גן הילדים תהיה כפופה, ככל האפשר, לבחירת הורה הילד בהתחשב באורח חייו ודרכו החינוכית, בסוג מוסדות החינוך כלהלן: ממלכתי, ממלכתי–דתי, מוכר שאינו רשמי, מוסד במעמד פטור או מוסד חינוך תרבותי–ייחודי; לא בחר הורה הילד בסוג מוסד חינוך, תיעשה הבחירה בידי האומן באישור מנחה האומנה שמונה לילד, בהתחשב באורח החיים ובדרך החינוכית שבהם גדל הילד עד השמתו;",
+  "effect": "בחירת בית הספר או גן הילדים היא בסמכות האומן.",
+  "limits": "schoolChoice מציין בחירת בית ספר או גן ילדים לילד; מעון יום ומסגרת אחרת אינם נבדקים. parentChoseType מציין שההורה בחר סוג מוסד, ו-matchesParentType שהבחירה תואמת אותו; הפרט דורש זאת ככל האפשר, וחריגה נבחנת מחוץ למודל. בהיעדר בחירה נדרשים guideApproved, אישור מנחה האומנה, ו-lifestyleConsidered, התחשבות באורח החיים והדרך החינוכית. הגבלת סמכות האומן לפי סעיף 43(ב), התנגדות הורה וחובת היידוע הן הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "schoolChoice": "Bool",
+    "parentChoseType": "Bool",
+    "matchesParentType": "Bool",
+    "guideApproved": "Bool",
+    "lifestyleConsidered": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(schoolChoice and ((parentChoseType and matchesParentType) or (not parentChoseType and guideApproved and lifestyleConsidered))) and not otherArrangement",
+  "requires": "schoolChoice",
+  "examples": [
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": true,
+        "matchesParentType": true,
+        "guideApproved": false,
+        "lifestyleConsidered": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolChoice": false,
+        "parentChoseType": true,
+        "matchesParentType": true,
+        "guideApproved": false,
+        "lifestyleConsidered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": true,
+        "matchesParentType": false,
+        "guideApproved": false,
+        "lifestyleConsidered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": false,
+        "matchesParentType": true,
+        "guideApproved": true,
+        "lifestyleConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": false,
+        "matchesParentType": true,
+        "guideApproved": true,
+        "lifestyleConsidered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": false,
+        "matchesParentType": true,
+        "guideApproved": false,
+        "lifestyleConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": true,
+        "matchesParentType": false,
+        "guideApproved": true,
+        "lifestyleConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolChoice": true,
+        "parentChoseType": true,
+        "matchesParentType": true,
+        "guideApproved": false,
+        "lifestyleConsidered": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "source": "R2970208L223:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "ועדה שהוקמה לשם בדיקת תלונה של מטופל או של נציגו או לשם בדיקת אירוע חריג הנוגע למתן טיפול רפואי, על ידי כל אחד מאלה:\n:: (1) מנהל מוסד רפואי לגבי טיפול רפואי שניתן במסגרת אותו מוסד;\n:: (2) מנהל קופת חולים לגבי טיפול רפואי שניתן במוסד ממוסדות קופת החולים;\n:: (3) המנהל הכללי או מי שהוא הסמיך",
+  "effect": "Tests whether a committee is an inquiry committee under section 21(a): one set up to examine a patient's or representative's complaint, or an exceptional event in medical care, by a listed appointer for care within that appointer's reach.",
+  "limits": "All facts concern one committee and the one complaint or event it was set up to examine. setUpByMedicalInstitutionDirector means the director, or substitute, of a medical institution (a hospital, or a clinic where at least five therapists give care) set it up; for the army, police and Prison Service this includes the chief medical officer, with that force's medical service as the institution (section 27(a)(1) and (2)). careGivenWithinThatInstitution means the care concerned was given within that same institution. setUpBySickFundDirector and careGivenAtThatFundsInstitution are tied to the same sick fund. setUpByDirectorGeneralOrAuthorisee means the Director General of the Ministry of Health, or a person he authorised for this, set it up; the text states no limit on where the care was given. concernsMedicalCare means the matter relates to the giving of medical care; asking this of complaints as well as of exceptional events is a reading. Whether an event is exceptional (חריג) and who is a representative are outside judgments. setUpDay is the day the committee was set up and commencementDay the day the Law started (three months after publication, section 36), both day numbers on one count; the publication date is not in the source, so the caller supplies it, and earlier committees are not claimed. Not modelled: the separate quality and control committee of section 22, and the delivery, confidentiality and court-order rules of subsections (b) to (e). A false result claims nothing.",
+  "facts": {
+    "toExaminePatientOrRepresentativeComplaint": "Bool",
+    "toExamineExceptionalEvent": "Bool",
+    "concernsMedicalCare": "Bool",
+    "setUpByMedicalInstitutionDirector": "Bool",
+    "careGivenWithinThatInstitution": "Bool",
+    "setUpBySickFundDirector": "Bool",
+    "careGivenAtThatFundsInstitution": "Bool",
+    "setUpByDirectorGeneralOrAuthorisee": "Bool",
+    "setUpDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "(toExaminePatientOrRepresentativeComplaint or toExamineExceptionalEvent) and concernsMedicalCare and ((setUpByMedicalInstitutionDirector and careGivenWithinThatInstitution) or (setUpBySickFundDirector and careGivenAtThatFundsInstitution) or setUpByDirectorGeneralOrAuthorisee) and setUpDay >= commencementDay",
+  "requires": "setUpByMedicalInstitutionDirector or setUpBySickFundDirector or setUpByDirectorGeneralOrAuthorisee",
+  "examples": [
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": false,
+        "toExamineExceptionalEvent": true,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": false,
+        "careGivenWithinThatInstitution": false,
+        "setUpBySickFundDirector": true,
+        "careGivenAtThatFundsInstitution": true,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": false,
+        "careGivenWithinThatInstitution": false,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": true,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": false,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": false,
+        "toExamineExceptionalEvent": true,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": false,
+        "careGivenWithinThatInstitution": false,
+        "setUpBySickFundDirector": true,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": false,
+        "toExamineExceptionalEvent": true,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": false,
+        "careGivenWithinThatInstitution": false,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": true,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": false,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": false,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": false,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 90,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toExaminePatientOrRepresentativeComplaint": true,
+        "toExamineExceptionalEvent": false,
+        "concernsMedicalCare": true,
+        "setUpByMedicalInstitutionDirector": true,
+        "careGivenWithinThatInstitution": true,
+        "setUpBySickFundDirector": false,
+        "careGivenAtThatFundsInstitution": false,
+        "setUpByDirectorGeneralOrAuthorisee": false,
+        "setUpDay": 89,
+        "commencementDay": 90
+      },
+      "supports": false
+    }
+  ]
+}

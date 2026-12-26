@@ -1,0 +1,279 @@
+{
+  "source": "R3082725L257:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": ": (א) מקים או מפעיל שבכוונתו לבצע פעולה מהפעולות המנויות [[בסעיף 14ב(א)]], יפרסם באתר האינטרנט שלו, 30 ימים לפחות לפני מועד ביצוע הפעולה, פרטים אלה:\n:: (1) סוג הפעולה שבכוונתו לבצע;\n:: (2) העיתוי המשוער לביצוע הפעולה;\n:: (3) כתובת המקרקעין שבהם בכוונתו לבצע את הפעולה, ואם אין למקרקעין כתובת - פרטים אחרים המאפשרים לאתרם.",
+  "effect": "Tests whether a builder's or operator's website publication about one planned action listed in §14ב(a) meets §14יב(a): the listed particulars appear on its own website at least 30 days before the action is performed.",
+  "limits": "All facts concern one builder or operator (מקים או מפעיל as §14א defines them), one action it intended to perform on one property, and one publication about that action. wordingInForceForThatAction: §14יב as worded in the pinned source applied to that action; it came with Amendment 8, which the note in §14יא(ו) dates to 16.11.2014, and transition provisions are not in the source. publicationDay is the day on which all the listed particulars first appeared together on that actor's own website, and actionDay is the first day the action was actually performed; both are whole calendar days numbered from one day zero. effectiveLeadDays is the number of days before actionDay by which publication had to appear: 30, or more where a rest day or another counting rule moves the last publication day earlier, which is decided outside this rule. The content facts concern that publication. statesOtherLocatingDetails means other particulars that allow the property to be located, and counts only where the property has no address. How precise the particulars must be is judged outside. The mailing-list duty in §14יב(b) is not tested. §14ח allows entry for an urgent light or significant action although conditions of the Siman were not met; whether an urgent action is excused from publication is left open, and this rule never concludes that the duty was broken. A true result does not make the entry lawful: the consent, non-objection and other conditions of §§14ג to 14ז are separate. Metro executing companies under §14יג1 are not tested. A false result does not establish that anyone broke the law.",
+  "facts": {
+    "wordingInForceForThatAction": "Bool",
+    "actorIsBuilderOrOperator": "Bool",
+    "actionListedIn14bA": "Bool",
+    "publishedOnOwnWebsite": "Bool",
+    "statesActionType": "Bool",
+    "statesEstimatedTiming": "Bool",
+    "propertyHasAddress": "Bool",
+    "statesPropertyAddress": "Bool",
+    "statesOtherLocatingDetails": "Bool",
+    "publicationDay": "Nat",
+    "actionDay": "Nat",
+    "effectiveLeadDays": "Nat"
+  },
+  "when": "wordingInForceForThatAction and actorIsBuilderOrOperator and actionListedIn14bA and publishedOnOwnWebsite and statesActionType and statesEstimatedTiming and ((propertyHasAddress and statesPropertyAddress) or (not propertyHasAddress and statesOtherLocatingDetails)) and effectiveLeadDays >= 30 and publicationDay + effectiveLeadDays <= actionDay",
+  "requires": "publicationDay + 30 <= actionDay",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 71,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 10,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 71,
+        "actionDay": 100,
+        "effectiveLeadDays": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 69,
+        "actionDay": 100,
+        "effectiveLeadDays": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 68,
+        "actionDay": 100,
+        "effectiveLeadDays": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": false,
+        "statesPropertyAddress": false,
+        "statesOtherLocatingDetails": true,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": false,
+        "statesOtherLocatingDetails": true,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": false,
+        "statesPropertyAddress": false,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": false,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": false,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": false,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": false,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": true,
+        "actorIsBuilderOrOperator": false,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForThatAction": false,
+        "actorIsBuilderOrOperator": true,
+        "actionListedIn14bA": true,
+        "publishedOnOwnWebsite": true,
+        "statesActionType": true,
+        "statesEstimatedTiming": true,
+        "propertyHasAddress": true,
+        "statesPropertyAddress": true,
+        "statesOtherLocatingDetails": false,
+        "publicationDay": 70,
+        "actionDay": 100,
+        "effectiveLeadDays": 30
+      },
+      "supports": false
+    }
+  ]
+}

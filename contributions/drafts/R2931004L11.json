@@ -1,0 +1,263 @@
+{
+  "source": "R2931004L11:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "לגבי מי שמלאו לו 18 שנים - לקות מוטורית או נוירולוגית שבשלה מוגבלת יכולת התנועה והניידות שקבע השר בתקנות לפי [[סעיף 39(א)(1)]] או שמתקיים בה אחד מאלה:\n:::: (1) היא תסמונת נוירולוגית או לקות במערכת הלוקומוטורית, שנקבעה לגביה, לפי [[סימן ד' לפרק ט' לחוק הביטוח הלאומי]], נכות רפואית צמיתה בשיעור של 40% לפחות;\n:::: (2) היא לקות שאדם זכאי בשלה לקצבת שירותים מיוחדים לפי [[סעיף 206 לחוק הביטוח הלאומי]] או להטבה לפי הסכם לעניין גמלת ניידות שנערך לפי [[סעיף 9 לחוק האמור]];",
+  "effect": "Tests whether the impairment of a person who has reached 18 is a motor disability, and so a disability, under section 1. The general disability threshold must be met together with one of the three routes in paragraph (4)(b).",
+  "limits": "Only the adult motor branch; false says nothing about the under-18 branch, the other disability types or a type added by order. It does not decide residency, recognition under chapter E or entitlement to services, and does not affect persons deemed zakai under section 44(a). Reads the limit on movement and mobility in the opening words as applying to all three routes. The pinned source does not include the Minister's regulations or the National Insurance determinations. Facts, all about the same person and impairment: monthsFromPublication is completed months from the day this Law was published to the day of the assessment (commencement is 18 months, section 42; the publication date is not in the source); ageYears is completed years of age on that day; ongoingOrExpected is whether the disability is continuing or expected to continue; limitedMainLifeAreas counts main life areas in which the person's function is significantly limited because of it; motorOrNeuroImpairment and limitsMovementAndMobility are the opening words of (4)(b); recognitionRestricted is whether a restriction on recognition set in regulations under section 39(a)(1) applies (treated here as excluding it); setInRegulations is whether the Minister's regulations set this impairment; neuroSyndromeOrLocomotor is the route (1) category; permanentDisabilityPercent is the permanent medical disability, in percent, determined for this impairment under chapter 9, part D of the National Insurance Law (0 if none); allowanceOrMobilityBenefit is whether the person is entitled, because of this impairment, to the section 206 special services allowance or a benefit under the mobility agreement.",
+  "facts": {
+    "monthsFromPublication": "Nat",
+    "ageYears": "Nat",
+    "ongoingOrExpected": "Bool",
+    "limitedMainLifeAreas": "Nat",
+    "motorOrNeuroImpairment": "Bool",
+    "limitsMovementAndMobility": "Bool",
+    "recognitionRestricted": "Bool",
+    "setInRegulations": "Bool",
+    "neuroSyndromeOrLocomotor": "Bool",
+    "permanentDisabilityPercent": "Nat",
+    "allowanceOrMobilityBenefit": "Bool"
+  },
+  "when": "monthsFromPublication >= 18 and ageYears >= 18 and ongoingOrExpected and limitedMainLifeAreas >= 1 and motorOrNeuroImpairment and limitsMovementAndMobility and not recognitionRestricted and (setInRegulations or (neuroSyndromeOrLocomotor and permanentDisabilityPercent >= 40) or allowanceOrMobilityBenefit)",
+  "requires": "ageYears >= 18 and ongoingOrExpected and limitedMainLifeAreas >= 1 and limitsMovementAndMobility",
+  "examples": [
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 39,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 39,
+        "allowanceOrMobilityBenefit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": true,
+        "neuroSyndromeOrLocomotor": false,
+        "permanentDisabilityPercent": 0,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": false,
+        "permanentDisabilityPercent": 60,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": false,
+        "permanentDisabilityPercent": 0,
+        "allowanceOrMobilityBenefit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 18,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 17,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 18,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 17,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": false,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 0,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": false,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": false,
+        "recognitionRestricted": false,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 30,
+        "ageYears": 30,
+        "ongoingOrExpected": true,
+        "limitedMainLifeAreas": 1,
+        "motorOrNeuroImpairment": true,
+        "limitsMovementAndMobility": true,
+        "recognitionRestricted": true,
+        "setInRegulations": false,
+        "neuroSyndromeOrLocomotor": true,
+        "permanentDisabilityPercent": 40,
+        "allowanceOrMobilityBenefit": false
+      },
+      "supports": false
+    }
+  ]
+}

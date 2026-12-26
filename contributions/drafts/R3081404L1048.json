@@ -1,0 +1,245 @@
+{
+  "source": "R3081404L1048:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "בדיקת עמידות לנגיף HIV לטיפול תרופתי - לנשאי הנגיף HIV וחולי איידס במצבים האלה:\n:: (1) במטופלים שבהם נכשל טיפול \"קוקטיל\" התרופות המקובל כעבור שלושה חודשים של טיפול, או שנצפתה בהם עליה מחודשת בעומס נגיפי אחרי ירידה ראשונית;\n:: (2) בנשים הרות נשאיות הנגיף HIV;\n:: (3) בחולי AIDS ונשאי HIV לפני תחילת טיפול (נאיביים לטיפול).",
+  "effect": "Tests whether an HIV drug-resistance test for an insured HIV carrier or AIDS patient is within item 3(14) of the health basket: after the accepted drug cocktail failed at three months or later, after viral load rose again, during pregnancy, or before treatment starts.",
+  "limits": "All facts concern one patient and one requested test on one date. insured means a resident entitled under this law. hivCarrierOrAidsPatient describes this patient, and resistanceTest means the requested test checks HIV resistance to drug treatment. cocktailFailed means the accepted drug cocktail has failed in this patient, and cocktailMonths is the completed months of that treatment, counted from the day it started, when the failure was found. The three months are read as attaching to failure only. viralLoadRoseAgain means a renewed rise in this treated patient's viral load was observed after an initial fall. pregnantWoman means the patient is a pregnant woman. beforeAnyTreatment means the patient has not begun drug treatment for HIV. How failure and viral load are measured is a clinical judgment. wordingInForce means the quoted wording applied on the test date; the staged text does not date it. medicalJudgmentSupports and inIsrael reflect section 3(d); its standards of quality, time, distance and funding are not decided. generalBarApplies means one of these applies to this person for this service on that date: another enactment entitles the person to it (section 3(a)); regular military service, other than compulsory service without pay (section 55(a)); section 58 denies the person services; or section 3A(e)(1) denies them for a period before a late residency application, whose refunds are not modelled. Repeat tests, payment, provider and other laboratory entries are not decided. A false result leaves other grounds open.",
+  "facts": {
+    "insured": "Bool",
+    "hivCarrierOrAidsPatient": "Bool",
+    "resistanceTest": "Bool",
+    "cocktailFailed": "Bool",
+    "cocktailMonths": "Nat",
+    "viralLoadRoseAgain": "Bool",
+    "pregnantWoman": "Bool",
+    "beforeAnyTreatment": "Bool",
+    "wordingInForce": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "inIsrael": "Bool",
+    "generalBarApplies": "Bool"
+  },
+  "when": "insured and hivCarrierOrAidsPatient and resistanceTest and ((cocktailFailed and cocktailMonths >= 3) or viralLoadRoseAgain or pregnantWoman or beforeAnyTreatment) and wordingInForce and medicalJudgmentSupports and inIsrael and not generalBarApplies",
+  "requires": "hivCarrierOrAidsPatient and ((cocktailFailed and cocktailMonths >= 3) or viralLoadRoseAgain or pregnantWoman or beforeAnyTreatment)",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 2,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": false,
+        "cocktailMonths": 12,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": false,
+        "cocktailMonths": 2,
+        "viralLoadRoseAgain": true,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": false,
+        "cocktailMonths": 0,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": true,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": false,
+        "cocktailMonths": 0,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": true,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": false,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": false,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": false,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": false,
+        "inIsrael": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": false,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "hivCarrierOrAidsPatient": true,
+        "resistanceTest": true,
+        "cocktailFailed": true,
+        "cocktailMonths": 3,
+        "viralLoadRoseAgain": false,
+        "pregnantWoman": false,
+        "beforeAnyTreatment": false,
+        "wordingInForce": true,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "generalBarApplies": true
+      },
+      "supports": false
+    }
+  ]
+}

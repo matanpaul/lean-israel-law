@@ -1,0 +1,79 @@
+{
+  "source": "R2965464L119:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "לא התקבל תלמיד למוסד חינוך ממלכתי משלב, יודיע על כך הרשם להורים בתוך שבוע מיום שהוגשה הבקשה לפי תקנת משנה (א), וההורים חייבים לרשום אותו בבית ספר אחר, לפי תקנות אלה.",
+  "effect": "The parents must register the child at another school under these regulations.",
+  "limits": "Covers only subsection (ג): a child not admitted to a shelav school after an application under (א), with the registrar's notice given within seven days of the application date. Assumes the application was filed under (א). Does not model the registrar's discretion in (ב), cases where no notice is given, or late notices. 'Within a week' is read as seven days from the application date. Does not fix the deadline for the parents' registration or identify which other school applies; those come from the rest of these regulations. Other rules (such as §5 or exemptions) were not checked. The Hebrew 'שבוע' is read as seven days.",
+  "facts": {
+    "applicationFiled": "Bool",
+    "admitted": "Bool",
+    "noticeGiven": "Bool",
+    "noticeDays": "Nat"
+  },
+  "when": "applicationFiled and not admitted and noticeGiven and noticeDays <= 7",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": false,
+        "noticeGiven": true,
+        "noticeDays": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": false,
+        "noticeGiven": true,
+        "noticeDays": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": true,
+        "noticeGiven": true,
+        "noticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": false,
+        "admitted": false,
+        "noticeGiven": true,
+        "noticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": false,
+        "noticeGiven": false,
+        "noticeDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": false,
+        "noticeGiven": true,
+        "noticeDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "admitted": false,
+        "noticeGiven": false,
+        "noticeDays": 5
+      },
+      "supports": false
+    }
+  ]
+}

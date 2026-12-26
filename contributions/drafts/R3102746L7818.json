@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L7818:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הציוד המפורט [[פרט ב|בסעיפים ב']] [[פרט ג|ו-ג']] הוא לשימוש רק במקרה של פיגוע או תאונה ואם נעשה בו שימוש כאמור, יושלם מיד לכמות שפורטה כאמור וייסגר שוב באופן הרמטי.",
+  "effect": "הציוד המיוחד שימש או הוחזר שלא כנדרש.",
+  "limits": "specialEquipment מציין הציוד שבפרטים ב' ו-ג', שנעשה בו שימוש. usedInAttack ו-usedInAccident מציינים שימוש במקרה פיגוע או תאונה; די באחד. refilledAtOnce מציין השלמה מיידית לכמות שנקבעה, ו-resealed סגירה הרמטית מחדש; שניהם נדרשים. ציוד שלא נעשה בו שימוש אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "specialEquipment": "Bool",
+    "usedInAttack": "Bool",
+    "usedInAccident": "Bool",
+    "refilledAtOnce": "Bool",
+    "resealed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(specialEquipment and not ((usedInAttack or usedInAccident) and refilledAtOnce and resealed)) and not otherArrangement",
+  "requires": "specialEquipment",
+  "examples": [
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": true,
+        "usedInAccident": false,
+        "refilledAtOnce": false,
+        "resealed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialEquipment": false,
+        "usedInAttack": true,
+        "usedInAccident": false,
+        "refilledAtOnce": false,
+        "resealed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": true,
+        "usedInAccident": false,
+        "refilledAtOnce": true,
+        "resealed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": true,
+        "usedInAccident": false,
+        "refilledAtOnce": true,
+        "resealed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": false,
+        "usedInAccident": false,
+        "refilledAtOnce": true,
+        "resealed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": false,
+        "usedInAccident": true,
+        "refilledAtOnce": true,
+        "resealed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialEquipment": true,
+        "usedInAttack": true,
+        "usedInAccident": false,
+        "refilledAtOnce": false,
+        "resealed": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

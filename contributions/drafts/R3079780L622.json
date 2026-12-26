@@ -1,0 +1,313 @@
+{
+  "source": "R3079780L622:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "מתן הסכמה לטיפול פסיכיאטרי או לאשפוז פסיכיאטרי",
+  "effect": "Tests whether a foster parent has no authority under this law to consent to psychiatric treatment or psychiatric hospitalisation of the foster child. Taking a psychiatric drug on the recommendation that item 3א of the First Schedule requires is left out.",
+  "limits": "All inputs concern one person, one child and one proposed consent on one day. The quoted item only names a matter; the lack of authority comes from section 43(ו), which applies to the matters in the Second Schedule. holdsFosterLicence: this person holds a foster licence under the law, including one deemed held under section 92. lawfullyReceivedThisChild: this same person lawfully received this child into his care for foster care (section 2, אומן). consentToPsychiatricHospitalisation: the consent is to this child's psychiatric hospitalisation. consentToPsychiatricTreatment: the consent is to psychiatric treatment of this child; whether something is psychiatric treatment is an external judgment, and a psychiatric examination or psychological treatment (item 3 of the First Schedule) is not by itself counted. treatmentIsOnlyDrugForPsychiatricDiagnosis: that treatment consists only of taking a drug given because of a psychiatric diagnosis. drugRecommendedAsItem3ARequires: a specialist in psychiatry or in child and adolescent psychiatry, or a doctor specialising in one of these fields within that specialisation, recommended that drug. When both are true, item 3א applies to the drug and this rule claims nothing about it; neither input removes a consent to hospitalisation. appointedChildsGuardian: this person was appointed this child's guardian; section 43(ח) then gives him a guardian's rights and duties, subject to the appointment order or court decision, and the rule claims nothing. An appointment only as guardian for a legal proceeding under section 43(ה)(2) is not counted. otherProvisionGivesPower: another law, or a court direction (for example in confidential foster care under section 34(ג)), gives this person power over this consent; section 43(ו) leaves other law on these matters untouched. orphanOfBothParentsFromHostileAct: the care is that of an orphan of both parents who died from a hostile act as section 88 describes; the rule claims nothing for such care, whenever it began. placedWithOwnParentForParentingSkills: this is a placement that section 89 excludes, of a child with his parent in a family setting to teach or assess parenting skills. Emergency foster care: section 63(א)(2) gives such a foster parent authority over item 1 of the First Schedule, and this draft reads that item as not reaching the matters item 5 names. consentDayYmd is the calendar date, written YYYYMMDD, on which the consent would be given. wordingStartDayYmd is the first date, written YYYYMMDD, from which section 43(ו) and item 5 applied in the wording staged here; item 5 and item 3א of the First Schedule are tagged as added or amended in תשפ\"ו-2 and section 43 in תשפ\"ד-2, the date must be one from which all of them applied, and their commencement days are not in the source. The rule also claims nothing if that date is put before 6.12.2016, the day the law commenced. A false result is no finding that the foster parent may consent. A true result does not say who may consent, whether treatment or hospitalisation may take place without consent under other law, or what the foster mentor must do under section 43(ז).",
+  "facts": {
+    "holdsFosterLicence": "Bool",
+    "lawfullyReceivedThisChild": "Bool",
+    "consentToPsychiatricHospitalisation": "Bool",
+    "consentToPsychiatricTreatment": "Bool",
+    "treatmentIsOnlyDrugForPsychiatricDiagnosis": "Bool",
+    "drugRecommendedAsItem3ARequires": "Bool",
+    "appointedChildsGuardian": "Bool",
+    "otherProvisionGivesPower": "Bool",
+    "orphanOfBothParentsFromHostileAct": "Bool",
+    "placedWithOwnParentForParentingSkills": "Bool",
+    "consentDayYmd": "Nat",
+    "wordingStartDayYmd": "Nat"
+  },
+  "when": "holdsFosterLicence and lawfullyReceivedThisChild and (consentToPsychiatricHospitalisation or (consentToPsychiatricTreatment and not (treatmentIsOnlyDrugForPsychiatricDiagnosis and drugRecommendedAsItem3ARequires))) and not appointedChildsGuardian and not otherProvisionGivesPower and not orphanOfBothParentsFromHostileAct and not placedWithOwnParentForParentingSkills and wordingStartDayYmd >= 20161206 and consentDayYmd >= wordingStartDayYmd",
+  "requires": "(consentToPsychiatricHospitalisation or consentToPsychiatricTreatment) and not appointedChildsGuardian and consentDayYmd >= 20161206",
+  "examples": [
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": false,
+        "consentToPsychiatricTreatment": true,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": false,
+        "consentToPsychiatricTreatment": true,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": true,
+        "drugRecommendedAsItem3ARequires": true,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": false,
+        "consentToPsychiatricTreatment": true,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": true,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": false,
+        "consentToPsychiatricTreatment": true,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": true,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": true,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": true,
+        "drugRecommendedAsItem3ARequires": true,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": false,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": true,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": true,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": true,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": false,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": false,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260610,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260301,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20260228,
+        "wordingStartDayYmd": 20260301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161206,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "consentToPsychiatricHospitalisation": true,
+        "consentToPsychiatricTreatment": false,
+        "treatmentIsOnlyDrugForPsychiatricDiagnosis": false,
+        "drugRecommendedAsItem3ARequires": false,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161205,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    }
+  ]
+}

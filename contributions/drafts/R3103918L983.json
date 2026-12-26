@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L983:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(2) היה הנפגע עובד עצמאי, לא ישולמו לו דמי פגיעה בעד תקופת הזכאות הראשונה.",
+  "effect": "לא ישולמו לעובד העצמאי דמי פגיעה בעד היום הנבדק.",
+  "limits": "נבדק רק עובד עצמאי לפי סעיף קטן (ב)(2). selfEmployedInjured מציין שהנפגע היה עובד עצמאי. entitlementDay הוא המספר הסידורי של היום מבין הימים שבעדם הנפגע זכאי לדמי פגיעה לפי הפרק, החל מ-1; תקופת הזכאות הראשונה היא 12 הימים הראשונים. הערך 0 מציין יום שאינו יום זכאות, והכלל אינו מכריע לגביו. ההחזר שמעביד משלם למוסד אינו נבדק. מי שהוא גם עובד וגם עצמאי טעון בדיקה נפרדת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "selfEmployedInjured": "Bool",
+    "entitlementDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(selfEmployedInjured and entitlementDay >= 1 and entitlementDay <= 12) and not otherArrangement",
+  "requires": "selfEmployedInjured",
+  "examples": [
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfEmployedInjured": false,
+        "entitlementDay": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 11,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 14,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfEmployedInjured": true,
+        "entitlementDay": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

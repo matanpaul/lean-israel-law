@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L303:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא ינהג אדם ברכב אלא אם כן נמצאים אתו כל אלה:\n:: (1) אחד לפחות מאמצעי הזיהוי המפורטים להלן:\n::: (א) תעודת זהות שניתנה לפי [[חוק מרשם האוכלוסין, התשכ\"ה-1965]];\n::: (ב) דרכון ישראלי תקף שניתן לפי [[חוק הדרכונים, התשי\"ב-1952]];\n::: (ג) רישיון נהיגה תקף שניתן לפי [[הפקודה]], הכולל את תמונת בעל הרישיון;\n::: (ד) לגבי מי שמתקיימים בו התנאים הקבועים [[בתקנה 567]] [[או 567א]] - רישיון נהיגה זר כהגדרתו [[בתקנה 562]];\n:: (2) תעודת ביטוח כמשמעותה [[בפקודת ביטוח רכב מנועי [נוסח חדש], התש\"ל-1970]];\n:: (3) כל תעודה שניתנה על פי דין לגבי נהיגתו של אותו אדם או לגבי הרכב שבו הוא נוהג;\n:: (4) רשימת תנאים שניתנה על פי דין לגבי נהיגתו של אותו אדם או לגבי הרכב שבו הוא נוהג;",
+  "effect": "אסור לנהוג ברכב בלי המסמכים החסרים.",
+  "limits": "נבדקת רק תקנת משנה (א). drivesVehicle מציין נהיגה ברכב. identification מציין שנמצא עם הנהג אחד מאמצעי הזיהוי שבפסקה (1). insuranceCertificate מציין תעודת ביטוח. otherCertificates ו-conditionsList מציינים שנמצאים עמו כל תעודה וכל רשימת תנאים שניתנו לפי דין; אם לא ניתנה כזאת, העובדה נכונה. הצגת המסמכים בתוך חמישה ימים לפי תקנת משנה (ב) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "drivesVehicle": "Bool",
+    "identification": "Bool",
+    "insuranceCertificate": "Bool",
+    "otherCertificates": "Bool",
+    "conditionsList": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(drivesVehicle and not (identification and insuranceCertificate and otherCertificates and conditionsList)) and not otherArrangement",
+  "requires": "drivesVehicle",
+  "examples": [
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": false,
+        "insuranceCertificate": true,
+        "otherCertificates": true,
+        "conditionsList": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": false,
+        "identification": false,
+        "insuranceCertificate": true,
+        "otherCertificates": true,
+        "conditionsList": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": true,
+        "insuranceCertificate": true,
+        "otherCertificates": true,
+        "conditionsList": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": true,
+        "insuranceCertificate": false,
+        "otherCertificates": true,
+        "conditionsList": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": true,
+        "insuranceCertificate": true,
+        "otherCertificates": false,
+        "conditionsList": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": true,
+        "insuranceCertificate": true,
+        "otherCertificates": true,
+        "conditionsList": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "identification": false,
+        "insuranceCertificate": true,
+        "otherCertificates": true,
+        "conditionsList": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

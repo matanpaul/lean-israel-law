@@ -1,0 +1,151 @@
+{
+  "source": "R2933962L432:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "עובד המדינה בעל תואר אקדמי מוכר על ידי המועצה להשכלה גבוהה בתחום טיפול בגיל הרך או בתחום החינוך ובעל ניסיון של חמש שנים לפחות בתחום כאמור, שימנה השר.",
+  "effect": "Tests whether a person appointed to the appeals committee meets what section 56(a)(3) asks of its state-employee member.",
+  "limits": "All facts concern one person and that person's appointment to the seat in section 56(a)(3). appointmentDay is the day the appointment is made, a valid calendar date written YYYYMMDD; only appointments from 1 September 2019, the commencement day in section 74, are claimed. The other facts are as they stand on that day. appointedByMinisterOfEducation: the appointment is made by the Minister of Education, who is the Minister under section 2. recognisedDegreeInEarlyChildhoodCare and recognisedDegreeInEducation: the person holds an academic degree in that field recognised by the Council for Higher Education. Each experience fact counts the person's completed whole years of experience in that field. Only experience in a field in which the person holds such a degree is counted. Whether a degree in one field with experience in the other, or years added across the two fields, is enough is left open. Not modelled: the chair and academic seats, whether the committee as a whole is properly constituted, and any appointment, disqualification, term or conflict-of-interest rule of the Administrative Tribunals Law that section 56(b) applies. A false result does not say that an appointment is invalid.",
+  "facts": {
+    "appointmentDay": "Nat",
+    "appointedByMinisterOfEducation": "Bool",
+    "stateEmployee": "Bool",
+    "recognisedDegreeInEarlyChildhoodCare": "Bool",
+    "recognisedDegreeInEducation": "Bool",
+    "yearsExperienceInEarlyChildhoodCare": "Nat",
+    "yearsExperienceInEducation": "Nat"
+  },
+  "when": "appointmentDay >= 20190901 and appointedByMinisterOfEducation and stateEmployee and (recognisedDegreeInEarlyChildhoodCare and yearsExperienceInEarlyChildhoodCare >= 5 or recognisedDegreeInEducation and yearsExperienceInEducation >= 5)",
+  "requires": "stateEmployee and (yearsExperienceInEarlyChildhoodCare >= 5 or yearsExperienceInEducation >= 5)",
+  "examples": [
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 5,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 4,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": false,
+        "recognisedDegreeInEducation": true,
+        "yearsExperienceInEarlyChildhoodCare": 0,
+        "yearsExperienceInEducation": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": false,
+        "recognisedDegreeInEducation": true,
+        "yearsExperienceInEarlyChildhoodCare": 0,
+        "yearsExperienceInEducation": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": false,
+        "recognisedDegreeInEducation": true,
+        "yearsExperienceInEarlyChildhoodCare": 8,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 0,
+        "yearsExperienceInEducation": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": false,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 10,
+        "yearsExperienceInEducation": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": false,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 5,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20200301,
+        "appointedByMinisterOfEducation": false,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 5,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20190831,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 5,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 20190901,
+        "appointedByMinisterOfEducation": true,
+        "stateEmployee": true,
+        "recognisedDegreeInEarlyChildhoodCare": true,
+        "recognisedDegreeInEducation": false,
+        "yearsExperienceInEarlyChildhoodCare": 5,
+        "yearsExperienceInEducation": 0
+      },
+      "supports": true
+    }
+  ]
+}

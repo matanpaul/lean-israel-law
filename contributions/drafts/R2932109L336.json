@@ -1,0 +1,117 @@
+{
+  "source": "R2932109L336:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "מפעיל מעון לא יסגור את המעון אלא אם כן הודיע על כך בכתב לממונה שישה חודשים לפחות לפני תום שנת הלימודים או לפני המועד שנועד לסגירת המעון, לפי המוקדם.",
+  "effect": "אסור למפעיל לסגור את המעון.",
+  "limits": "operatorCloses מציין מפעיל שמבקש לסגור מעון יום שיקומי. writtenNotice מציין הודעה בכתב לממונה. monthsBeforeYearEnd ו-monthsBeforeClosing הם מספרי החודשים המלאים מההודעה ועד תום שנת הלימודים ועד המועד שנועד לסגירה. ההודעה נדרשת שישה חודשים לפני המוקדם, ולכן שני המספרים צריכים להיות שישה לפחות. סגירה בצו של רשות אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "operatorCloses": "Bool",
+    "writtenNotice": "Bool",
+    "monthsBeforeYearEnd": "Nat",
+    "monthsBeforeClosing": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(operatorCloses and (not writtenNotice or monthsBeforeYearEnd < 6 or monthsBeforeClosing < 6)) and not otherArrangement",
+  "requires": "operatorCloses",
+  "examples": [
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 5,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorCloses": false,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 5,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 6,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 7,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 4,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 8,
+        "monthsBeforeClosing": 5,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 8,
+        "monthsBeforeClosing": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 8,
+        "monthsBeforeClosing": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": false,
+        "monthsBeforeYearEnd": 8,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorCloses": true,
+        "writtenNotice": true,
+        "monthsBeforeYearEnd": 5,
+        "monthsBeforeClosing": 8,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

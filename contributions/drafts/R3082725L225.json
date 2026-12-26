@@ -1,0 +1,189 @@
+{
+  "source": "R3082725L225:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": ": (א) השר רשאי להסמיך, מבין עובדי המשרד, עובדים שיהיו רשאים להשתמש בכוח סביר לשם כניסה למקרקעין לשם ביצוע הפעולות כאמור בסעיף קטן (ב); לא יוסמך עובד כאמור אלא כן מתקיימים בו כל אלה:\n:: (1) משטרת ישראל הודיעה, לא יאוחר משלושה חודשים מיום קבלת פרטי העובד, כי היא אינה מתנגדת למינויו מטעמים של ביטחון הציבור, לרבות בשל עברו הפלילי;\n:: (2) הוא עומד בתנאי כשירות נוספים כפי שהורה השר, בהתייעצות עם השר לביטחון הפנים;\n:: (3) הוא קיבל הכשרה מתאימה בתחום הסמכויות שיהיו נתונות לו לפי סעיף זה כפי שהורה השר, בהסכמת השר לביטחון הפנים.",
+  "effect": "Tests whether a Ministry employee meets all the preconditions in §14ט(a) for the Minister to authorise him to use reasonable force to enter property.",
+  "limits": "All facts concern one employee and one authorisation. isMinistryEmployee: he is an employee of the Ministry (המשרד as §1 defines it). policeNotifiedNoObjection: the Israel Police notified that it does not object to appointing that employee on public-security grounds, including his criminal record. detailsReceivedDay (police received his details), policeNoticeDay (police gave that notice), policeLastDay and authorisationDay are whole calendar days numbered from one day zero. policeLastDay is the effective last day of the three months counted from detailsReceivedDay: at least 89 days after it, the shortest span of three calendar months, and later where the calendar or a rest day requires, which is decided outside. A notice given after policeLastDay is treated as not meeting §14ט(a)(1); whether it could still serve is left open. meetsMinisterQualifications: he meets the further qualification conditions the Minister directed after consulting the Minister of Public Security. receivedTraining: he received suitable training in the powers under §14ט, as the Minister directed with that Minister's consent. Both are judged as of authorisationDay, and the police notice must have been given by that day and not before the police received the details. A true result does not authorise anyone: the Minister has discretion. The power to enter and use force under §14ט(b) to (d), including the refusal, the finding of need, the warning, the court order for a dwelling, tag, uniform, certificate and the limit on injurious force, is not tested. The section came with Amendment 8, so there is no separate commencement input. A false result does not decide whether an authorisation already given is void.",
+  "facts": {
+    "isMinistryEmployee": "Bool",
+    "policeNotifiedNoObjection": "Bool",
+    "meetsMinisterQualifications": "Bool",
+    "receivedTraining": "Bool",
+    "detailsReceivedDay": "Nat",
+    "policeNoticeDay": "Nat",
+    "policeLastDay": "Nat",
+    "authorisationDay": "Nat"
+  },
+  "when": "isMinistryEmployee and policeNotifiedNoObjection and detailsReceivedDay <= policeNoticeDay and policeLastDay >= detailsReceivedDay + 89 and policeNoticeDay <= policeLastDay and policeNoticeDay <= authorisationDay and meetsMinisterQualifications and receivedTraining",
+  "requires": "policeNotifiedNoObjection and meetsMinisterQualifications and receivedTraining and policeNoticeDay <= policeLastDay",
+  "examples": [
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 99,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 100,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 100,
+        "policeLastDay": 100,
+        "authorisationDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 98,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 10,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 9,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": false,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": false,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": false,
+        "receivedTraining": true,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinistryEmployee": true,
+        "policeNotifiedNoObjection": true,
+        "meetsMinisterQualifications": true,
+        "receivedTraining": false,
+        "detailsReceivedDay": 10,
+        "policeNoticeDay": 50,
+        "policeLastDay": 99,
+        "authorisationDay": 120
+      },
+      "supports": false
+    }
+  ]
+}

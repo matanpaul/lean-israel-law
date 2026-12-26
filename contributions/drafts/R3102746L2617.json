@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L2617:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ילמד אדם נהיגה ברכב מנועי על ידי נהיגת הרכב בדרך אלא לאחר שמלאו לו",
+  "effect": "A learner under 16 may not learn to drive a motor vehicle on the road.",
+  "limits": "Covers only the under-16 bar in the lead clause of §221(א). The quote omits the age clause, which is on the next line of the source: '(1) שש עשרה שנים'. Assumes ages are completed whole years. Models the tractor exception in §221(ד) as written: a candidate for a §179 licence may learn tractor driving at 15, and only at 15. Does not model the 16-year motorcycle and mobile-machine rules, the 17- and 16.5-year exceptions in §221(ב), the 18-year rule in §221(א)(2), or the §221(ג) test-age rules. Does not check whether a tractor counts as a motor vehicle under the definitions in the regulations. Does not model the Israeli-residence rule in §221א, which applies separately. A failed test leaves other grounds open.",
+  "facts": {
+    "drivingOnRoad": "Bool",
+    "ageYears": "Nat",
+    "tractorPermit": "Bool"
+  },
+  "when": "drivingOnRoad and ageYears < 16 and not (tractorPermit and ageYears == 15)",
+  "requires": "drivingOnRoad",
+  "examples": [
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 15,
+        "tractorPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 16,
+        "tractorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 15,
+        "tractorPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 14,
+        "tractorPermit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingOnRoad": false,
+        "ageYears": 15,
+        "tractorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 17,
+        "tractorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingOnRoad": true,
+        "ageYears": 10,
+        "tractorPermit": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L1791:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לגבי מהירות העולה ביותר מ-30 קמ\"ש מעל למהירות המרבית המותרת בדרך עירונית ולגבי מהירות העולה ביותר מ-40 קמ\"ש מעל המהירות המרבית המותרת בדרך שאינה דרך עירונית ובדרך מהירה",
+  "effect": "An offence under regulation 54(a)(1)-(4) with speed more than 30 km/h above the permitted maximum on an urban road, or more than 40 km/h above it on a non-urban or expressway road, falls under this clause of schedule 2.",
+  "limits": "Covers only the classification in this clause of schedule 2 (the clause the passage names as falling under sections 38 and 39). It does not state the legal consequence of that classification, which sits in sections 38-39 and is outside this passage. Regulation 54(a)(1)-(4) of the traffic regulations is not in the pinned source, so its text and scope are assumed as cited. Treats 'non-urban and expressway' as one 40 km/h threshold, following the wording, which lists them together. Assumes excessKmh is a whole number of km/h above the maximum permitted for that road. Does not cover regulation 54(a)(5) or (h) and does not cover the separate speed item in schedule 4 (6). Assumes the offence is established. Amendment dates in the source line are not checked against the current consolidated text.",
+  "facts": {
+    "regulation54Offence": "Bool",
+    "urbanRoad": "Bool",
+    "excessKmh": "Nat"
+  },
+  "when": "regulation54Offence and ((urbanRoad and excessKmh > 30) or (not urbanRoad and excessKmh > 40))",
+  "requires": "regulation54Offence and excessKmh > 0",
+  "examples": [
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": true,
+        "excessKmh": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": true,
+        "excessKmh": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": false,
+        "excessKmh": 41
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": false,
+        "excessKmh": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": false,
+        "excessKmh": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulation54Offence": false,
+        "urbanRoad": true,
+        "excessKmh": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": true,
+        "excessKmh": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulation54Offence": true,
+        "urbanRoad": false,
+        "excessKmh": 50
+      },
+      "supports": true
+    }
+  ]
+}

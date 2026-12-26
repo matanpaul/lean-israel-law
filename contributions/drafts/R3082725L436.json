@@ -1,0 +1,187 @@
+{
+  "source": "R3082725L436:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "הוראות [[סעיפים 46כב(א), (ב), (ה) ו-(ו)]], [[46כג]] [[ו-46כד]] יחולו לעניין רישיון לנהיגת רכבת ארצית, בשינויים המחויבים, ולעניין [[סעיף 46כב]] - גם בשינויים אלה:",
+  "effect": "Tests whether §46כב(e), applied to national-train licences by §23ו, bars the Administrator from suspending or disqualifying such a licence on a proposed day when the only ground is that a §23ד condition ceased to be met, or that the holder broke a licence term or a provision binding him under the Ordinance.",
+  "limits": "All facts concern one licence, its holder, one proposed step and one condition or breach. sectionAppliesOnDecisionDay: §23ו is in force and no transition provision excludes this case; the commencement of the 2017 amendment is not stated in this source. restsOnlyOnLapsedConditionOrBreach: the step rests only on §46כב(a)(3), read with §23ד, or (a)(4), read with the Ordinance; a step that also rests on another ground is not tested. complianceIsImpossible: the lapsed condition or broken term or provision cannot be met. administratorRequiredCompliance: the Administrator required this holder to meet that same condition or provision within a period he set. lastDayOfSetPeriod, complianceDay and decisionDay are whole calendar days counted from one shared day zero; lastDayOfSetPeriod is the effective last day of the set period, worked out outside this rule. complianceDay is the day the holder first met the requirement and is ignored when holderComplied is false. A delegate under §46כח, applied by §23ה(b), counts as the Administrator. The rule does not test whether the ground exists, the hearing, the written reasons or the three-month ceiling on a suspension for a set time. Restriction, refusal to renew and the other grounds are outside it, as are §46כב(b) and (f), §46כג and §46כד as applied. A false result gives no power to suspend or disqualify; in particular, whether a ground remains after late compliance is left open.",
+  "facts": {
+    "sectionAppliesOnDecisionDay": "Bool",
+    "licenceIsForNationalTrain": "Bool",
+    "stepIsSuspensionOrDisqualification": "Bool",
+    "restsOnlyOnLapsedConditionOrBreach": "Bool",
+    "complianceIsImpossible": "Bool",
+    "administratorRequiredCompliance": "Bool",
+    "holderComplied": "Bool",
+    "lastDayOfSetPeriod": "Nat",
+    "complianceDay": "Nat",
+    "decisionDay": "Nat"
+  },
+  "when": "sectionAppliesOnDecisionDay and licenceIsForNationalTrain and stepIsSuspensionOrDisqualification and restsOnlyOnLapsedConditionOrBreach and not complianceIsImpossible and not (administratorRequiredCompliance and decisionDay > lastDayOfSetPeriod and (not holderComplied or complianceDay > lastDayOfSetPeriod))",
+  "requires": "stepIsSuspensionOrDisqualification and restsOnlyOnLapsedConditionOrBreach and not complianceIsImpossible",
+  "examples": [
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 0,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": true,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": true,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": true,
+        "holderComplied": true,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 30,
+        "decisionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": true,
+        "holderComplied": true,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 31,
+        "decisionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": true,
+        "holderComplied": true,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 10,
+        "decisionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": true,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 0,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": false,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": false,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "licenceIsForNationalTrain": false,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": false,
+        "licenceIsForNationalTrain": true,
+        "stepIsSuspensionOrDisqualification": true,
+        "restsOnlyOnLapsedConditionOrBreach": true,
+        "complianceIsImpossible": false,
+        "administratorRequiredCompliance": false,
+        "holderComplied": false,
+        "lastDayOfSetPeriod": 30,
+        "complianceDay": 0,
+        "decisionDay": 40
+      },
+      "supports": false
+    }
+  ]
+}

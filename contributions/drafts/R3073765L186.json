@@ -1,0 +1,87 @@
+{
+  "source": "R3073765L186:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "הועבר נכס, שהיה בבעלותו או בחכירתו של התובע גימלה או של בן זוגו, לאדם אחר ללא תמורה או בתמורה סמלית, יראו את הנכס כשייך למעביר הנכס -\n: (1) אם הנכס הועבר תוך חמש שנים שלפני מועד הגשת התביעה לגימלה;\n: (2) אם הנכס הועבר לילדו, כל עוד הוא ילד הנמצא בהחזקתו, אף אם חלפו יותר מחמש השנים האמורות בפסקה (1).",
+  "effect": "יראו את הנכס כשייך למי שהעביר אותו.",
+  "limits": "belongedToClaimant מציין נכס שהיה בבעלות או בחכירה של התובע או של בן זוגו והועבר לאחר. withoutRealPayment מציין העברה ללא תמורה או בתמורה סמלית. monthsBeforeClaim הוא מספר החודשים מההעברה ועד הגשת התביעה, 60 לכל היותר. toChildInCustody מציין העברה לילדו של המעביר, כל עוד הוא ילד הנמצא בהחזקתו; אז אין מגבלת זמן. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "belongedToClaimant": "Bool",
+    "withoutRealPayment": "Bool",
+    "monthsBeforeClaim": "Nat",
+    "toChildInCustody": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(belongedToClaimant and withoutRealPayment and (monthsBeforeClaim <= 60 or toChildInCustody)) and not otherArrangement",
+  "requires": "belongedToClaimant",
+  "examples": [
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 60,
+        "toChildInCustody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "belongedToClaimant": false,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 60,
+        "toChildInCustody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": false,
+        "monthsBeforeClaim": 60,
+        "toChildInCustody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 61,
+        "toChildInCustody": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 59,
+        "toChildInCustody": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 61,
+        "toChildInCustody": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "belongedToClaimant": true,
+        "withoutRealPayment": true,
+        "monthsBeforeClaim": 60,
+        "toChildInCustody": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

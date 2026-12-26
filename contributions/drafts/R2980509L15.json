@@ -1,0 +1,88 @@
+{
+  "source": "R2980509L15:b8b44637ff3bf5fc2f6d2ff48c5bef96972f77a62f7ced53543bbc9e6e5f2a43",
+  "quote": "זכאי למענק לפי [[#174|סעיף 127טז1(ב) לחוק]], ישולם לו מענק בסכום המתקבל מהכפלת מחצית השיעור לחייל, כפי שהשיעור בתוקף ביום התשלום, ב-138 פחות מספר ימי האבטלה שבעדם קיבל דמי אבטלה ב-11 החדשים שקדמו בתכוף לתחילת העבודה המועדפת המזכה במענק לראשונה.",
+  "effect": "זהו מספר הימים שבו מכפילים את מחצית השיעור לחייל לחישוב המענק המלא.",
+  "limits": "entitledToGrant מציין זכאי למענק לפי סעיף החוק שהתקנה מפנה אליו. grantDays הוא מספר הימים הנבדק. unemploymentDaysPaid הוא מספר ימי האבטלה שבעדם קיבל דמי אבטלה ב-11 החודשים שקדמו בתכוף לתחילת העבודה המועדפת המזכה לראשונה. התקנה מחסרת אותו מ-138, ולכן הסכום של השניים צריך להיות 138. מצב של יותר מ-138 ימים אינו מוסדר כאן. שיעור החייל וסכום המענק אינם מחושבים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledToGrant": "Bool",
+    "grantDays": "Nat",
+    "unemploymentDaysPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledToGrant and grantDays + unemploymentDaysPaid == 138) and not otherArrangement",
+  "requires": "entitledToGrant",
+  "examples": [
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 100,
+        "unemploymentDaysPaid": 38,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToGrant": false,
+        "grantDays": 100,
+        "unemploymentDaysPaid": 38,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 101,
+        "unemploymentDaysPaid": 38,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 99,
+        "unemploymentDaysPaid": 38,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 100,
+        "unemploymentDaysPaid": 39,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 100,
+        "unemploymentDaysPaid": 37,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 138,
+        "unemploymentDaysPaid": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToGrant": true,
+        "grantDays": 100,
+        "unemploymentDaysPaid": 38,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R3099001L571:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) בלי לגרוע מהוראות [[חוק החברות הממשלתיות]], שר האוצר, באישור הממשלה, רשאי למנות חברה ממשלתית או חברת בת ממשלתית, אשר תסייע לרשות המסים במילוי התפקידים כמפורט להלן ([[בסימן זה]] - החברה הממונה), ובלבד שהחברה הממונה לא תפעיל סמכות הכרוכה בהפעלה של שיקול הדעת שניתן למנהל רשות המסים או לפקיד שומה לפי דין:\n:: (1) תפעול והחזקה של מערכת ממוחשבת לפי [[סעיף 44]];\n:: (2) תכנון, הקמה, תפעול והחזקה של מערכת הגבייה כאמור [[בסעיף 56]] בעבור רשות המסים, לרבות הפקה ומסירה של הודעות לפי [[סימן זה]];\n:: (3) תכנון, הקמה ותפעול של מוקד שירות לקוחות לעניין גביית היטל מימון המטרו.",
+  "effect": "שר האוצר רשאי למנות את החברה לתפקיד.",
+  "limits": "נבדק רק סעיף קטן (א). governmentApproved מציין אישור של הממשלה. governmentCompany ו-governmentSubsidiary מציינים חברה ממשלתית או חברת בת ממשלתית; די באחת. listedTask מציין שהתפקיד הוא סיוע לרשות המסים באחד מהעניינים שבפסקאות (1) עד (3). needsTaxDiscretion מציין שהוא כרוך בהפעלת שיקול הדעת של מנהל הרשות או פקיד שומה; אז אסור למסור אותו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "governmentApproved": "Bool",
+    "governmentCompany": "Bool",
+    "governmentSubsidiary": "Bool",
+    "listedTask": "Bool",
+    "needsTaxDiscretion": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(governmentApproved and (governmentCompany or governmentSubsidiary) and listedTask and not needsTaxDiscretion) and not otherArrangement",
+  "requires": "governmentApproved",
+  "examples": [
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "listedTask": true,
+        "needsTaxDiscretion": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentApproved": false,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "listedTask": true,
+        "needsTaxDiscretion": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": false,
+        "listedTask": true,
+        "needsTaxDiscretion": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "listedTask": false,
+        "needsTaxDiscretion": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "listedTask": true,
+        "needsTaxDiscretion": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": true,
+        "listedTask": true,
+        "needsTaxDiscretion": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentApproved": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "listedTask": true,
+        "needsTaxDiscretion": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

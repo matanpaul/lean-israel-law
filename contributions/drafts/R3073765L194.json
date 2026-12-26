@@ -1,0 +1,55 @@
+{
+  "source": "R3073765L194:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "הכנסת החולה העולה על סכום השווה לשכר הממוצע",
+  "effect": "Only the sick relative's income above the average wage is attached to the caregiver's income.",
+  "limits": "Covers only §13(1): the caregiver did not share a household with the sick relative immediately before starting care, and the sick relative has no spouse. Assumes the caregiver is entitled under regulation 3(a)(3), which the facts take as given and do not compute. Does not model the 150% average-wage threshold for a sick relative with a spouse, nor §13(2) (shared household, enlarged benefit amount under the law's Annex 2). Does not compute the average wage or the attached amount itself. Reads 'בתכוף לפני' as the period immediately before care began, without a fixed time window. Reads 'לא ניהל עמו משק-בית משותף' as no shared household, without analysing its boundary cases. Does not model the sick relative's income definition or the §12 deductions. A failed test leaves other grounds open.",
+  "facts": {
+    "caregiverUnderReg3": "Bool",
+    "sharedHouseholdBeforeCare": "Bool",
+    "sickHasSpouse": "Bool"
+  },
+  "when": "caregiverUnderReg3 and not sharedHouseholdBeforeCare and not sickHasSpouse",
+  "requires": "caregiverUnderReg3",
+  "examples": [
+    {
+      "input": {
+        "caregiverUnderReg3": true,
+        "sharedHouseholdBeforeCare": false,
+        "sickHasSpouse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caregiverUnderReg3": true,
+        "sharedHouseholdBeforeCare": true,
+        "sickHasSpouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caregiverUnderReg3": true,
+        "sharedHouseholdBeforeCare": false,
+        "sickHasSpouse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caregiverUnderReg3": false,
+        "sharedHouseholdBeforeCare": false,
+        "sickHasSpouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caregiverUnderReg3": true,
+        "sharedHouseholdBeforeCare": true,
+        "sickHasSpouse": true
+      },
+      "supports": false
+    }
+  ]
+}

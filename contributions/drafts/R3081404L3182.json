@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L3182:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "בדיקה תקופתית, זוג צילומי נשך במסגרת בדיקה, הסרת אבנית, ארבעה מפגשים ראשונים להתאמת תותבות והסרת נקודות לחץ - בלא השתתפות עצמית",
+  "effect": "Item 17(7) sets no self-participation charge for this dental treatment of an insured who has turned 72. The treatment is a periodic examination, the bitewing pair taken within it, scaling, or one of the first four denture-fitting and pressure-point visits.",
+  "limits": "All facts concern one treated person and one treatment. ageYears is completed years on the treatment day. insured means entitled under this law to this service that day: not outside it under §3(a) or §55(a) and not in a §58 waiting period. wordingInForce is supplied; the source does not give the commencement day of the 2022 amendment. withinEntitlement means item 31 of part one gives this treatment to this person that day, within its frequency, count and time limits. registered means the §32ה dental registration; whether §32ה reaches item 31 care is open, so an unregistered person is left undecided. fundOtherPayment means the fund or dental corporation has an approved payment for this treatment that differs from the schedule (§8(א1)). priorFittingVisits counts all earlier denture-fitting and pressure-point visits of this person under item 31, for any denture; whether the four restart with a new denture is open. False does not mean that a charge is due.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "insured": "Bool",
+    "ageYears": "Nat",
+    "registered": "Bool",
+    "withinEntitlement": "Bool",
+    "fundOtherPayment": "Bool",
+    "periodicExam": "Bool",
+    "bitewingPairInExam": "Bool",
+    "scaling": "Bool",
+    "dentureFittingVisit": "Bool",
+    "priorFittingVisits": "Nat"
+  },
+  "when": "wordingInForce and insured and ageYears >= 72 and registered and withinEntitlement and not fundOtherPayment and (periodicExam or bitewingPairInExam or scaling or (dentureFittingVisit and priorFittingVisits < 4))",
+  "requires": "ageYears >= 72 and not fundOtherPayment",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 71,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 80,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": true,
+        "bitewingPairInExam": false,
+        "scaling": false,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": true,
+        "scaling": false,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": false,
+        "dentureFittingVisit": true,
+        "priorFittingVisits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": false,
+        "dentureFittingVisit": true,
+        "priorFittingVisits": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": false,
+        "dentureFittingVisit": true,
+        "priorFittingVisits": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": false,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": true,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": false,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": false,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": false,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "insured": true,
+        "ageYears": 72,
+        "registered": true,
+        "withinEntitlement": true,
+        "fundOtherPayment": false,
+        "periodicExam": false,
+        "bitewingPairInExam": false,
+        "scaling": true,
+        "dentureFittingVisit": false,
+        "priorFittingVisits": 0
+      },
+      "supports": false
+    }
+  ]
+}

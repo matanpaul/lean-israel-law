@@ -1,0 +1,61 @@
+{
+  "source": "R3024225L36:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית של קטין טעונה אישור אם היתה טעונה אישור אילו נעשתה בידי נציגו; ואין תוקף לפעולה כל עוד לא קיבלה אישור כאמור; בסעיף זה, \"אישור\" - אישור בית המשפט, ולעניין פעולה לפי [[סעיפים 20]], [[23(א) סיפה]] [[או 47]] - אישור לפי הוראות [[סעיף 74א]].",
+  "effect": "לפעולת הקטין אין תוקף כל עוד לא אושרה.",
+  "limits": "minorsLegalAct מציין פעולה משפטית של קטין. approvalNeededIfByRepresentative מציין שהפעולה הייתה טעונה אישור אילו נעשתה בידי נציגו; זה נקבע לפי סעיפים אחרים בחוק. approvalGranted מציין שהתקבל האישור הנדרש: אישור בית המשפט, או אישור לפי סעיף 74א בפעולות לפי סעיפים 20, 23(א) סיפה או 47. הסכמת הנציג לבדה אינה תחליף לאישור. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "minorsLegalAct": "Bool",
+    "approvalNeededIfByRepresentative": "Bool",
+    "approvalGranted": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(minorsLegalAct and approvalNeededIfByRepresentative and not approvalGranted) and not otherArrangement",
+  "requires": "minorsLegalAct and approvalNeededIfByRepresentative",
+  "examples": [
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "approvalNeededIfByRepresentative": true,
+        "approvalGranted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsLegalAct": false,
+        "approvalNeededIfByRepresentative": true,
+        "approvalGranted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "approvalNeededIfByRepresentative": false,
+        "approvalGranted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "approvalNeededIfByRepresentative": true,
+        "approvalGranted": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "approvalNeededIfByRepresentative": true,
+        "approvalGranted": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

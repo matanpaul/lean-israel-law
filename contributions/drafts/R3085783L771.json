@@ -1,0 +1,95 @@
+{
+  "source": "R3085783L771:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "משווק רכב יתקשר עם הקונה בהסכם בכתב למכירת רכב, שיכלול את כל אלה: מפרט טכני של הרכב, מקום ייצור הרכב – אם הוא יבואן מסחרי, מחיר הרכב, תנאי מכירת הרכב ומועד הספקתו, ואם ניתנת אחריות לרכב מטעם יצרן הרכב או סוכן מורשה – תקופת האחריות והיקפה; העתק מההסכם יימסר לקונה עם חתימתו.",
+  "effect": "המכירה אינה עומדת בדרישות ההסכם בכתב.",
+  "limits": "vehicleMarketer מציין משווק רכב. saleAgreed מציין שהוא התקשר עם קונה למכירת רכב. writtenAgreement מציין הסכם בכתב. allItemsIncluded מציין שנכללו כל הפרטים שבסעיף; מקום הייצור נדרש רק מיבואן מסחרי, ופרטי אחריות רק אם ניתנה אחריות. copyDeliveredOnSigning מציין שהעתק נמסר לקונה עם החתימה. תוצאת ההפרה על תוקף המכירה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleMarketer": "Bool",
+    "saleAgreed": "Bool",
+    "writtenAgreement": "Bool",
+    "allItemsIncluded": "Bool",
+    "copyDeliveredOnSigning": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleMarketer and saleAgreed and (not writtenAgreement or not allItemsIncluded or not copyDeliveredOnSigning)) and not otherArrangement",
+  "requires": "vehicleMarketer and saleAgreed",
+  "examples": [
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": true,
+        "writtenAgreement": false,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": false,
+        "saleAgreed": true,
+        "writtenAgreement": false,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": false,
+        "writtenAgreement": false,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": true,
+        "writtenAgreement": true,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": true,
+        "writtenAgreement": true,
+        "allItemsIncluded": false,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": true,
+        "writtenAgreement": true,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "saleAgreed": true,
+        "writtenAgreement": false,
+        "allItemsIncluded": true,
+        "copyDeliveredOnSigning": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

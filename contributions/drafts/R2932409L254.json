@@ -1,0 +1,217 @@
+{
+  "source": "R2932409L254:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "מחלה מהמחלות המפורטות [[בטור 1 לתוספת השניה]] שחלה בה מבוטח שלגביו נקבעה אותה מחלה כמחלת מקצוע, בהיותו מועבד בעבודה, במקצוע או בתהליך ייצור כמפורט לצדה [[תוספת שניה|בטור 2]] או בתוך שנה לאחר שחדל להיות מועבד כאמור, היא בחזקת מחלה שבה חלה המבוטח עקב עבודתו, כל עוד לא הוכח ההיפך.",
+  "effect": "A disease listed in column 1 of the Second Schedule is presumed to have been contracted because of the insured's work when it is determined as an occupational disease for that insured, who contracted it while employed in the work listed beside it in column 2 or within one year after ceasing that work. The presumption holds only while the contrary has not been proven.",
+  "limits": "Tests only the presumption of regulation 46, not entitlement to any benefit, the notice duty and its consequences under regulation 12, or any other claim condition. A false result does not say the disease is not work related. All facts concern one insured person, one disease and one period of the listed work. The listing fact means this disease is one in column 1, read with the schedule definition of poisoning. The contrary fact means it has been proven that this insured did not contract this disease because of the work. The determination fact rests on regulation 44 (Part A, all insured) or regulation 45 (Part B, insured employed in the listed work). The employment fact means employment in the work, occupation or production process of column 2 beside this disease, meeting any condition written there, such as years of exposure or noise level; self-employment is not claimed. Dates are calendar days written yyyymmdd and must be real dates: column3 is the date printed in column 3 beside the disease, onset the day the insured contracted it (a medical judgment), workStart the first day of that period of employment, lastWorkDay its last day (ignored when the work has not ceased). The year is counted from the last day in that work and runs through the same calendar date one year later. Whether the presumption reaches a disease contracted before the column 3 date is open and is not claimed. Part B item 4 prints 3.4.34, which predates these 1954 regulations; no column 3 date before 1 April 1954 is accepted, so the printed date of that item gives no support until a reviewer settles it. Whether the regulations and their schedule are in force on a given day is not shown in the staged text.",
+  "facts": {
+    "diseaseListedInColumn1": "Bool",
+    "determinedForThisInsured": "Bool",
+    "column3Yyyymmdd": "Nat",
+    "onsetYyyymmdd": "Nat",
+    "employedInColumn2Work": "Bool",
+    "workStartYyyymmdd": "Nat",
+    "ceasedThatWork": "Bool",
+    "lastWorkDayYyyymmdd": "Nat",
+    "contraryProven": "Bool"
+  },
+  "when": "diseaseListedInColumn1 and determinedForThisInsured and column3Yyyymmdd >= 19540401 and onsetYyyymmdd >= column3Yyyymmdd and employedInColumn2Work and onsetYyyymmdd >= workStartYyyymmdd and (not ceasedThatWork or onsetYyyymmdd <= lastWorkDayYyyymmdd + 10000) and not contraryProven",
+  "requires": "not contraryProven and (not ceasedThatWork or onsetYyyymmdd <= lastWorkDayYyyymmdd + 10000)",
+  "examples": [
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": false,
+        "lastWorkDayYyyymmdd": 0,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19890615,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19890614,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": false,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": false,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": false,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19900615,
+        "ceasedThatWork": false,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540402,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19900616,
+        "ceasedThatWork": false,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19850101,
+        "onsetYyyymmdd": 19850101,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19800101,
+        "ceasedThatWork": false,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19850101,
+        "onsetYyyymmdd": 19841231,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19800101,
+        "ceasedThatWork": false,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19540401,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "diseaseListedInColumn1": true,
+        "determinedForThisInsured": true,
+        "column3Yyyymmdd": 19340403,
+        "onsetYyyymmdd": 19900615,
+        "employedInColumn2Work": true,
+        "workStartYyyymmdd": 19850101,
+        "ceasedThatWork": true,
+        "lastWorkDayYyyymmdd": 19900101,
+        "contraryProven": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "source": "R3103918L2347:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מי שהיה מבוטח כעובד מבוטח או כעובדת מבוטחת (((עד שנת 2016, יותר מעשר שנים; בשנת 2017, יותר מתשע שנים; בשנת 2018, יותר מארבע שנים; בשנת 2019 ואילך, [ללא התנאי]))) לפני היום שבו הגיעה לו לראשונה קצבת אזרח ותיק, יוגדלו הקצבה, והתוספת כאמור [[בסעיף 247א]], ב-2% לכל שנת ביטוח (((עד שנת 2016, שלמעלה מעשר שנות הביטוח הראשונות; בשנת 2017, שלמעלה מתשע שנות הביטוח הראשונות; בשנת 2018, שלמעלה מארבע שנות הביטוח הראשונות; בשנת 2019 ואילך, [ללא התנאי]))) שבעדה שולמו דמי הביטוח, אך לא תוגדל מכוח סעיף זה ביותר מ-50%.",
+  "effect": "שיעור תוספת הוותק הוא השיעור הנבדק.",
+  "limits": "insuredAsWorker מציין מי שהיה מבוטח כעובד או כעובדת לפני שהגיעה לו לראשונה קצבת אזרח ותיק. insuranceYears הוא מספר שנות הביטוח שבעדן שולמו דמי ביטוח, ו-increasePercent השיעור הנבדק באחוזים: 2 לכל שנה ולא יותר מ-50. הנוסח הנבדק הוא זה שחל משנת 2019, ללא התנאי של שנים ראשונות; תקופות קודמות אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredAsWorker": "Bool",
+    "insuranceYears": "Nat",
+    "increasePercent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredAsWorker and ((insuranceYears <= 25 and increasePercent == insuranceYears + insuranceYears) or (insuranceYears > 25 and increasePercent == 50))) and not otherArrangement",
+  "requires": "insuredAsWorker",
+  "examples": [
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 20,
+        "increasePercent": 40,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAsWorker": false,
+        "insuranceYears": 20,
+        "increasePercent": 40,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 20,
+        "increasePercent": 41,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 20,
+        "increasePercent": 39,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 24,
+        "increasePercent": 48,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 24,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 25,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 26,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 26,
+        "increasePercent": 52,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 26,
+        "increasePercent": 49,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 26,
+        "increasePercent": 51,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 27,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAsWorker": true,
+        "insuranceYears": 20,
+        "increasePercent": 40,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

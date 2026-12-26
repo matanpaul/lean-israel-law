@@ -1,0 +1,23 @@
+{
+  "source": "R2932409L248:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "מחלה מהמחלות המפורטות [[בטור 1 לחלק א' לתוספת השניה]] היא מתאריך שצויין [[חלק א' לתוספת השניה|בטור 3]] מחלת מקצוע לגבי כל המבוטחים.",
+  "effect": "Tests whether a disease in Part A of the Second Schedule counts as an occupational disease for an insured person who fell ill with it on or after the column 3 date of its row. No particular kind of work is required.",
+  "limits": "All facts concern one insured person, one disease and its row in Part A. Both dates are calendar dates written as YYYYMMDD (valid dates assumed): columnThreeDate is the date printed in column 3 of that row, and illnessOnsetDate is the day the person fell ill with the disease. Whether the disease is one listed in column 1 is decided outside the rule, reading poisoning as the Schedule defines it, including disease or complication from exposure to the listed substance. The rule rejects a column 3 date earlier than 1.4.54, the earliest printed in Part A, but does not match the date to its row. The work named in column 2 is not a condition under reg 44. Whether an illness that began before the column 3 date counts once that date has passed is open and not established here. Work causation, including reg 46's presumption, and entitlement to benefit are not modelled. The regulations state no commencement date.",
+  "facts": {
+    "personIsInsured": "Bool",
+    "diseaseListedInPartAColumn1": "Bool",
+    "columnThreeDate": "Nat",
+    "illnessOnsetDate": "Nat"
+  },
+  "when": "personIsInsured and diseaseListedInPartAColumn1 and columnThreeDate >= 19540401 and illnessOnsetDate >= columnThreeDate",
+  "requires": "diseaseListedInPartAColumn1 and illnessOnsetDate >= columnThreeDate",
+  "examples": [
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19540402, "illnessOnsetDate": 19600715}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19850101, "illnessOnsetDate": 19850101}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19850101, "illnessOnsetDate": 19841231}, "supports": false},
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": false, "columnThreeDate": 19741001, "illnessOnsetDate": 19800101}, "supports": false},
+    {"input": {"personIsInsured": false, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19741001, "illnessOnsetDate": 19800101}, "supports": false},
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19540401, "illnessOnsetDate": 19540401}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartAColumn1": true, "columnThreeDate": 19540331, "illnessOnsetDate": 19800101}, "supports": false}
+  ]
+}

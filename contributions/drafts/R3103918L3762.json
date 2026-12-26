@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L3762:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) שולמו למוסד דמי ביטוח לפי חוק זה או כספים לפי חוק אחר ביתר (להלן - תשלום יתר), יחולו הוראות אלה:\n:: (1) תשלום היתר יוחזר בתוך 12 חודשים מיום שהומצאו למוסד כל הנתונים הנדרשים לצורך ביצוע ההחזר, בצירוף תוספת לפי שיעור עליית המדד שפורסם לאחרונה לפני היום שבו הוחזר תשלום היתר לעומת המדד שפורסם לאחרונה לפני היום שבו שולם תשלום היתר;\n:: (2) לא הוחזר תשלום היתר לאחר שחלפו 12 חודשים מהיום שבו הומצאו למוסד כל הנתונים כאמור בפסקה (1), יוחזר תשלום היתר בצירוף תוספת הצמדה כאמור בפסקה (1), ובעד החודש ה-13 ואילך - גם בתוספת ריבית בשיעור של 1% לשנה;",
+  "effect": "על תשלום היתר נוספת ריבית בעד החודש הנבדק.",
+  "limits": "נבדקת רק פסקה (2) של סעיף קטן (א). overpaid מציין ששולמו למוסד כספים ביתר. allDataProvided מציין שהומצאו לו כל הנתונים הדרושים להחזר. returned מציין שההחזר נעשה לפני החודש הנבדק. monthNumber הוא מספר החודש מאז המצאת הנתונים; הריבית מתחילה בחודש ה-13. עודף מקדמות לפי פסקה (3), ההצמדה והקיזוז לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "overpaid": "Bool",
+    "allDataProvided": "Bool",
+    "returned": "Bool",
+    "monthNumber": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(overpaid and allDataProvided and not returned and monthNumber >= 13) and not otherArrangement",
+  "requires": "overpaid",
+  "examples": [
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": true,
+        "returned": false,
+        "monthNumber": 13,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "overpaid": false,
+        "allDataProvided": true,
+        "returned": false,
+        "monthNumber": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": false,
+        "returned": false,
+        "monthNumber": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": true,
+        "returned": true,
+        "monthNumber": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": true,
+        "returned": false,
+        "monthNumber": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": true,
+        "returned": false,
+        "monthNumber": 14,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "overpaid": true,
+        "allDataProvided": true,
+        "returned": false,
+        "monthNumber": 13,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

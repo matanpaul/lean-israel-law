@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2565:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) עובד הזכאי לתגמול גם כעובד עצמאי, לא יעלה סכום התגמול ליום, שישולם לו, על התגמול המרבי לעובד עצמאי.",
+  "effect": "סכום התגמול ליום עולה על המותר.",
+  "limits": "נבדק רק סעיף קטן (ב). employeeAndSelfEmployed מציין עובד הזכאי לתגמול גם כעובד עצמאי. totalDailyAgorot הוא סכום התגמול ליום שישולם לו, ו-selfEmployedMaximumAgorot התגמול המרבי לעובד עצמאי, שניהם באגורות. לפי קריאה זו התקרה חלה על הסכום הכולל בשני המעמדות. תקופת הפסקה בעיסוק לפי (א) ושיעור מוגדל אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "employeeAndSelfEmployed": "Bool",
+    "totalDailyAgorot": "Nat",
+    "selfEmployedMaximumAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(employeeAndSelfEmployed and totalDailyAgorot > selfEmployedMaximumAgorot) and not otherArrangement",
+  "requires": "employeeAndSelfEmployed",
+  "examples": [
+    {
+      "input": {
+        "employeeAndSelfEmployed": true,
+        "totalDailyAgorot": 160001,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeAndSelfEmployed": false,
+        "totalDailyAgorot": 160001,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeAndSelfEmployed": true,
+        "totalDailyAgorot": 160000,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeAndSelfEmployed": true,
+        "totalDailyAgorot": 159999,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeAndSelfEmployed": true,
+        "totalDailyAgorot": 160002,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeAndSelfEmployed": true,
+        "totalDailyAgorot": 160001,
+        "selfEmployedMaximumAgorot": 160000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

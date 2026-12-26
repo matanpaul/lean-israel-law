@@ -1,0 +1,87 @@
+{
+  "source": "R3102686L306:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(ב) אם מחוץ לשטחו של בית חולים קיים נמצאים מקומות חניה לציבור המגיע אליו, או תחנות תחבורה ציבורית, המשרתות את הציבור שמגיע לבית החולים, יפנה בית החולים למי שאחראים לדרך ממקומות החניה ולדרך מתחנות התחבורה הציבורית, עד לכניסה לבית החולים, בדרישה כי ידאגו שדרכים אלה יהיו גם נגישות לאדם עם מוגבלות; הפנייה תבוצע בתוך 60 ימים מיום התחילה.",
+  "effect": "בית החולים לא פנה במועד לאחראים לדרכים.",
+  "limits": "נבדק רק פרט משנה (ב). existingHospital מציין בית חולים קיים. outsideParkingOrStations מציין שמחוץ לשטחו יש מקומות חניה לציבור או תחנות תחבורה ציבורית המשרתות אותו. requestSent מציין שבית החולים פנה לאחראים לדרכים בדרישה להנגישן. daysSinceStart הוא מספר הימים מיום התחילה, עד 60. ביצוע ההנגשה בידי אחרים אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "existingHospital": "Bool",
+    "outsideParkingOrStations": "Bool",
+    "daysSinceStart": "Nat",
+    "requestSent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(existingHospital and outsideParkingOrStations and daysSinceStart > 60 and not requestSent) and not otherArrangement",
+  "requires": "existingHospital",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": false,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 61,
+        "requestSent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 59,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 60,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "outsideParkingOrStations": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

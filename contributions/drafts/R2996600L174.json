@@ -1,0 +1,151 @@
+{
+  "source": "R2996600L174:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": ": רשאי בית משפט לבטל צו אימוץ על סמך נסיבות שלא היו ידועות או לא היו קיימות בשעת מתן הצו, אם נוכח שמן הראוי לעשות כן ושטובת המאומץ מחייבת זאת; הוראות סעיף זה אינן באות לגרוע מסמכות בית המשפט לבטל צוויו לפי כל דין אחר.",
+  "effect": "Tests whether section 19 lets the court cancel an adoption order on the basis of one circumstance that was not known or did not exist when the order was given.",
+  "limits": "All facts concern one adoption order, one circumstance relied on and one cancellation. adoptionOrderUnderThisLaw: it is an adoption order given under this Law, not an interim order (section 18) or a declaration (section 13); whether section 19 reaches an earlier order covered by section 31 or a foreign judgment counted under section 28לו is left open, so mark it false for those. circumstanceExistedThen and circumstanceKnownThen are about the moment the adoption order was given. The words are alternative, so a circumstance that did not yet exist qualifies even if it was expected. The text does not say to whom it must have been unknown; mark circumstanceKnownThen true where it was known to the court or to anyone taking part, so that the draft claims nothing in the doubtful case. cancellationProper: the court is satisfied that it is appropriate to cancel. adopteeBenefitRequiresIt: the court is satisfied that the adoptee's benefit requires it, which is more than allowing it. reportDay is the day the court received a written report on the matter from a social worker under the Adoption Law, as section 22 asks before any order under this Law, and cancellationDay the day of the cancellation order, both as whole calendar days numbered from one common day zero, with events on day 1 or later; reportDay is 0 where no report was received. A report on the day of the order is left open. The power is discretionary. Jurisdiction (sections 26 to 28), who may apply, procedure and the result of cancellation (section 20) are not tested. The section states no time limit and no age limit and the draft tests none. A false result does not exclude cancelling an order under any other law, which section 19 expressly preserves.",
+  "facts": {
+    "adoptionOrderUnderThisLaw": "Bool",
+    "circumstanceExistedThen": "Bool",
+    "circumstanceKnownThen": "Bool",
+    "cancellationProper": "Bool",
+    "adopteeBenefitRequiresIt": "Bool",
+    "reportDay": "Nat",
+    "cancellationDay": "Nat"
+  },
+  "when": "adoptionOrderUnderThisLaw and (not circumstanceExistedThen or not circumstanceKnownThen) and cancellationProper and adopteeBenefitRequiresIt and reportDay > 0 and reportDay < cancellationDay",
+  "requires": "(not circumstanceExistedThen or not circumstanceKnownThen) and adopteeBenefitRequiresIt",
+  "examples": [
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": false,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": false,
+        "circumstanceKnownThen": true,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": true,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": false,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": false,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": false,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44990,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 0,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 44999,
+        "cancellationDay": 45000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 45000,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderUnderThisLaw": true,
+        "circumstanceExistedThen": true,
+        "circumstanceKnownThen": false,
+        "cancellationProper": true,
+        "adopteeBenefitRequiresIt": true,
+        "reportDay": 45001,
+        "cancellationDay": 45000
+      },
+      "supports": false
+    }
+  ]
+}

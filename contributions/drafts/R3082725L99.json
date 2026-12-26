@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L99:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יבנה אדם בנין על מקרקעין הסמוכים למסילה תוך חמישים מטר מציר המסילה בלי רשות המנהל.",
+  "effect": "Erecting this building without the Administrator's permission breaches the §11(a) prohibition.",
+  "limits": "Distance is measured from the track axis in whole metres. Reads 'within fifty metres' as inclusive of 50 m; a strict reading would change the boundary case. 'Adjacent to the track' (הסמוכים למסילה) is not defined in this section and is taken as a fact input. Covers only the prohibition in §11(a) and the Administrator's permission; does not model the Administrator's discretion to refuse under §11(b), the penalty and removal duties in §11(c), or any other exception or definition (such as 'building', 'person', or a permit given under conditions) found elsewhere in the Ordinance or in the Penal Law. A failed test leaves other grounds open.",
+  "facts": {
+    "buildingErected": "Bool",
+    "nearTrack": "Bool",
+    "distanceM": "Nat",
+    "permitGranted": "Bool"
+  },
+  "when": "buildingErected and nearTrack and distanceM <= 50 and not permitGranted",
+  "requires": "buildingErected",
+  "examples": [
+    {
+      "input": {
+        "buildingErected": true,
+        "nearTrack": true,
+        "distanceM": 30,
+        "permitGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingErected": true,
+        "nearTrack": true,
+        "distanceM": 50,
+        "permitGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingErected": true,
+        "nearTrack": true,
+        "distanceM": 51,
+        "permitGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingErected": true,
+        "nearTrack": true,
+        "distanceM": 30,
+        "permitGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingErected": false,
+        "nearTrack": true,
+        "distanceM": 30,
+        "permitGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingErected": true,
+        "nearTrack": false,
+        "distanceM": 30,
+        "permitGranted": false
+      },
+      "supports": false
+    }
+  ]
+}

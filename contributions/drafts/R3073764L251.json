@@ -1,0 +1,295 @@
+{
+  "source": "R3073764L251:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "לא תשולם לזכאי שיצא את ישראל גמלה בעד חודש קלנדרי אם שהה מחוץ לישראל בכל הימים שבאותו חודש",
+  "effect": "Tests whether the benefit for one calendar month is not to be paid because the recipient, who left Israel, was outside Israel on every day of that month. The medical treatment exception of subsection (d)(1) removes this bar.",
+  "limits": "All inputs concern one recipient, one absence and one calendar month. Subsection (a) does not cover a recipient who, or whose spouse, has reached retirement age (enter false for the spouse if there is none, and true if the age was reached by the end of that month); subsection (c1) governs them. daysInThatCalendarMonth and daysOfThatMonthOutsideIsrael count days of that month (28 to 31); days actually spent outside are meant, and whether the departure and return days count is open. lastDayOfThatMonth and assessmentDay are day numbers on one common count from any fixed start. The exception needs both: entitlement for the month before the departure month, and either the recipient's own need for treatment abroad, or entitlement under sections 2(a)(7) and 2(c) because most time is given to caring for a sick son, daughter, spouse or parent and accompanying that relative, who needs such treatment. Treatment abroad means only health services under section 11 of the National Health Insurance Law. Under subsection (d)(2) excepted payment follows the Minister's rules, conditions and period, so the exception does not itself establish payment. The departure and return months (subsections (b) and (c)), the spouse remaining in Israel (subsection (e)) and the 183-day deeming rule (subsection (f)) are not modelled. Commencement of amendments is not in the source; the current wording is tested. A false result does not mean the month is payable.",
+  "facts": {
+    "recipientLeftIsrael": "Bool",
+    "recipientReachedRetirementAge": "Bool",
+    "spouseReachedRetirementAge": "Bool",
+    "daysInThatCalendarMonth": "Nat",
+    "daysOfThatMonthOutsideIsrael": "Nat",
+    "lastDayOfThatMonth": "Nat",
+    "assessmentDay": "Nat",
+    "entitledForMonthBeforeDepartureMonth": "Bool",
+    "needsSection11TreatmentAbroad": "Bool",
+    "entitledAsMainCarerOfSickChildSpouseOrParent": "Bool",
+    "accompaniesThatRelativeForSection11TreatmentAbroad": "Bool"
+  },
+  "when": "recipientLeftIsrael and not recipientReachedRetirementAge and not spouseReachedRetirementAge and daysInThatCalendarMonth >= 28 and daysInThatCalendarMonth <= 31 and daysOfThatMonthOutsideIsrael == daysInThatCalendarMonth and assessmentDay > lastDayOfThatMonth and not (entitledForMonthBeforeDepartureMonth and (needsSection11TreatmentAbroad or (entitledAsMainCarerOfSickChildSpouseOrParent and accompaniesThatRelativeForSection11TreatmentAbroad)))",
+  "requires": "recipientLeftIsrael and daysOfThatMonthOutsideIsrael >= 28 and assessmentDay > lastDayOfThatMonth",
+  "examples": [
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 29,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 28,
+        "daysOfThatMonthOutsideIsrael": 28,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 31,
+        "daysOfThatMonthOutsideIsrael": 31,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 27,
+        "daysOfThatMonthOutsideIsrael": 27,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 32,
+        "daysOfThatMonthOutsideIsrael": 32,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 100,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": false,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": true,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": true,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": true,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": true,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": true,
+        "needsSection11TreatmentAbroad": true,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": true,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": true,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": true,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": false,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": true,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": true,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientLeftIsrael": true,
+        "recipientReachedRetirementAge": false,
+        "spouseReachedRetirementAge": false,
+        "daysInThatCalendarMonth": 30,
+        "daysOfThatMonthOutsideIsrael": 30,
+        "lastDayOfThatMonth": 100,
+        "assessmentDay": 101,
+        "entitledForMonthBeforeDepartureMonth": false,
+        "needsSection11TreatmentAbroad": false,
+        "entitledAsMainCarerOfSickChildSpouseOrParent": true,
+        "accompaniesThatRelativeForSection11TreatmentAbroad": true
+      },
+      "supports": true
+    }
+  ]
+}

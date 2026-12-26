@@ -1,0 +1,117 @@
+{
+  "source": "R2967323L38:0a016c79f3a8947c79c9df56478d80f4ad1585e41536fa24d041434c44bd61fd",
+  "quote": "(א) החלטה בדבר הרחקת תלמיד ממוסד חינוך לצמיתות והעברתו למוסד אחר תינתן רק לאחר שניתנה לתלמיד ולהוריו הזדמנות להשמיע את טענותיהם; לענין סעיף זה, יראו מתן הזדמנות לתלמיד ולהוריו להשמיע את טענותיהם, אם הוזמנו פעמיים כדין ולא הופיעו; השר באישור הועדה יתקין תקנות לענין זה.",
+  "effect": "אין לתת את ההחלטה על הרחקת התלמיד לצמיתות.",
+  "limits": "נבדק רק סעיף קטן (א), על זכות הטיעון. coveredSchool מציין מוסד שסעיף 6 חל עליו: מוסד רשמי, או מוסד מוכר שהשר החיל עליו את הסעיף. permanentRemoval מציין הרחקה לצמיתות והעברה למוסד אחר. opportunityGiven מציין שניתנה לתלמיד ולהוריו הזדמנות להשמיע את טענותיהם. summonsCount הוא מספר ההזמנות כדין, ו-failedToAppear מציין שלא הופיעו; שתי הזמנות כאלה בלי הופעה נחשבות מתן הזדמנות. ההנמקה, הערר וההרחקה לאלתר אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "coveredSchool": "Bool",
+    "permanentRemoval": "Bool",
+    "opportunityGiven": "Bool",
+    "summonsCount": "Nat",
+    "failedToAppear": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(coveredSchool and permanentRemoval and not opportunityGiven and not (summonsCount >= 2 and failedToAppear)) and not otherArrangement",
+  "requires": "coveredSchool and permanentRemoval and not opportunityGiven",
+  "examples": [
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 1,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredSchool": false,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 1,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": false,
+        "opportunityGiven": false,
+        "summonsCount": 1,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": true,
+        "summonsCount": 1,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 2,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 3,
+        "failedToAppear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 0,
+        "failedToAppear": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 2,
+        "failedToAppear": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredSchool": true,
+        "permanentRemoval": true,
+        "opportunityGiven": false,
+        "summonsCount": 1,
+        "failedToAppear": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

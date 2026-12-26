@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L1736:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הגמלה לפי [[פרק זה]] תשולם רק לגבי חובות בעד שכר עבודה או פיצויי פיטורים או לקופת גמל שפקיד התביעות קיבל את תביעתם לפי הדין החל עליו.",
+  "effect": "The benefit under this chapter is payable for this debt.",
+  "limits": "Reads sub-section (ב) only. The debt categories (wages, severance, pension-fund contributions) are collapsed into one Bool, so the rule does not separate them. Assumes the claimant's entitlement under this chapter comes from other sections (sub-section (א) and the rest of the chapter), which this passage does not state; claimantEntitled is an external input that this passage does not define, and it gates the effect. 'Accepted by the claims officer' is treated as a yes/no fact; the passage does not say what happens when a claim is partly accepted or later reopened. Does not address the deductions in §190, the subrogation in §192, or the repealed §189(ג). A failed test leaves other grounds open.",
+  "facts": {
+    "debtIsWageSeveranceOrFund": "Bool",
+    "claimAcceptedByClaimsOfficer": "Bool",
+    "claimantEntitled": "Bool"
+  },
+  "when": "debtIsWageSeveranceOrFund and claimAcceptedByClaimsOfficer and claimantEntitled",
+  "requires": "claimantEntitled",
+  "examples": [
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": true,
+        "claimAcceptedByClaimsOfficer": true,
+        "claimantEntitled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": true,
+        "claimAcceptedByClaimsOfficer": false,
+        "claimantEntitled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": false,
+        "claimAcceptedByClaimsOfficer": true,
+        "claimantEntitled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": true,
+        "claimAcceptedByClaimsOfficer": true,
+        "claimantEntitled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": false,
+        "claimAcceptedByClaimsOfficer": false,
+        "claimantEntitled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtIsWageSeveranceOrFund": true,
+        "claimAcceptedByClaimsOfficer": false,
+        "claimantEntitled": false
+      },
+      "supports": false
+    }
+  ]
+}
