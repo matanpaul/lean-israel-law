@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L2622:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "המעביד יעביר לעובד את יתרת התגמול",
+  "effect": "The employer must pay the employee the surplus of the transferred benefit over the counted advance on the benefit.",
+  "limits": "Only the obligation in §280(b) is formalized here, not the timing rule in §280(ג). The 'counted advance' fact must already exclude amounts paid for work, or amounts that would have been paid had the employee kept working, as §280(ב) requires. The employee-status fact relies on the reference to §276(א), which is not in this passage and was not checked. Amounts are assumed to be whole shekels. §281 (offset of contribution debts against amounts owed to the employer) is not modeled. The rule gives no obligation when the surplus is zero or negative. Whether the remainder is taxed or otherwise treated as wages is outside this passage.",
+  "facts": {
+    "employeeUnder276a": "Bool",
+    "benefitTransferred": "Nat",
+    "countedAdvance": "Nat"
+  },
+  "when": "employeeUnder276a and benefitTransferred > countedAdvance",
+  "requires": "benefitTransferred > 0",
+  "examples": [
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 1000,
+        "countedAdvance": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 600,
+        "countedAdvance": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 500,
+        "countedAdvance": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeUnder276a": false,
+        "benefitTransferred": 1000,
+        "countedAdvance": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 1000,
+        "countedAdvance": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 0,
+        "countedAdvance": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 1200,
+        "countedAdvance": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeUnder276a": true,
+        "benefitTransferred": 1000,
+        "countedAdvance": 1000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "source": "R3081404L654:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(א)(1) נתקיים בקופת חולים אחד מאלה:\n::: (א) לקופה גרעון בפועל בשנה הקודמת וגרעון מתוכנן לשנה השוטפת בשיעור של 5% או יותר, או שלקופה גרעון בפועל בשיעור האמור במשך שתי שנות תקציב רצופות; שיעורו של הגרעון ייקבע ביחס לתקבולי הקופה ממקורות המימון המפורטים [[בסעיף 13]], לאותה שנה; לענין סעיף זה, \"גרעון\" - עודף הוצאות, לרבות הוצאות עקב תשלומי ריבית, על הכנסות, בצירוף חריגה מתקציב הפיתוח המאושר;\n::: (ב) הקופה הפרה הוראה שניתנה לפי [[סעיף 32(א1)]];\n::: רשאים שר הבריאות ושר האוצר למנות לקופה חשב מלווה לאחר שנתנו לה הזדמנות להשמיע את טענותיה.",
+  "effect": "Section 37א(א)(1): the Health and Finance Ministers may appoint an accompanying accountant to a health fund, after hearing it, if it violated an instruction under section 32(א1) or met the 5% deficit test. That test is an actual deficit last year together with a planned deficit this year, or actual deficits in two consecutive budget years, each of 5% or more.",
+  "limits": "All facts concern one fund and one proposed appointment. appointmentYear is the year of the appointment and is the current year; prev figures are for the year before it and prior figures for the year before that. The section was added by an amendment of 5757 (1996-1997) and the source gives no commencement or transition date, so appointments before 1998 are outside the rule. Deficits and receipts are whole amounts in one unit, for example thousands of new shekels; do not round in a way that moves a ratio across 5%. A deficit is the excess of expenses, including interest payments, over revenue, plus the overrun of the approved development budget; a year without one is 0. Receipts are the same year's receipts from the funding sources in s.13 (for the current year, the expected figure). prevDeficit and priorDeficit are actual and planDeficit is planned. The first route is read as needing both the previous actual and the current planned deficit to reach 5%; the reading that any previous actual deficit is enough is not adopted. For two consecutive years only the two years before the appointment year are tested. violatedInstruction32a1 means the fund breached an instruction given under s.32(א1) about development spending or agreements. fundOrDentalCorporation means a recognised health fund, or a dedicated dental corporation read in through s.32ו; how the s.13 ratio works for such a corporation is not tested. bothMinistersAppoint means the Health and Finance Ministers make the appointment together. fundWasHeard means the fund was first given a chance to present its arguments. The power is discretionary. Further conditions set under (א)(2), publication under (ב) and the term and powers in ss.37ב and 37ג are not tested. A false result does not show that no accountant may be appointed: s.37(ג)(2) and (ה1)(1ג) give other routes.",
+  "facts": {
+    "appointmentYear": "Nat",
+    "fundOrDentalCorporation": "Bool",
+    "bothMinistersAppoint": "Bool",
+    "fundWasHeard": "Bool",
+    "violatedInstruction32a1": "Bool",
+    "prevDeficit": "Nat",
+    "prevReceipts": "Nat",
+    "planDeficit": "Nat",
+    "planReceipts": "Nat",
+    "priorDeficit": "Nat",
+    "priorReceipts": "Nat"
+  },
+  "when": "appointmentYear >= 1998 and fundOrDentalCorporation and bothMinistersAppoint and fundWasHeard and (violatedInstruction32a1 or (prevReceipts > 0 and prevDeficit * 20 >= prevReceipts and ((planReceipts > 0 and planDeficit * 20 >= planReceipts) or (priorReceipts > 0 and priorDeficit * 20 >= priorReceipts))))",
+  "requires": "fundWasHeard and bothMinistersAppoint and (violatedInstruction32a1 or prevDeficit * 20 >= prevReceipts)",
+  "examples": [
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 49999,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 49999,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 1000000,
+        "priorDeficit": 50000,
+        "priorReceipts": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 1000000,
+        "priorDeficit": 49999,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 40000,
+        "prevReceipts": 1000000,
+        "planDeficit": 60000,
+        "planReceipts": 1000000,
+        "priorDeficit": 60000,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 2000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 1000000,
+        "priorDeficit": 50000,
+        "priorReceipts": 2000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": true,
+        "prevDeficit": 0,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 0,
+        "prevReceipts": 0,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 0,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 0,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": false,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": false,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 2026,
+        "fundOrDentalCorporation": false,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentYear": 1998,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentYear": 1997,
+        "fundOrDentalCorporation": true,
+        "bothMinistersAppoint": true,
+        "fundWasHeard": true,
+        "violatedInstruction32a1": false,
+        "prevDeficit": 50000,
+        "prevReceipts": 1000000,
+        "planDeficit": 50000,
+        "planReceipts": 1000000,
+        "priorDeficit": 0,
+        "priorReceipts": 1000000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R3085783L647:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "לא ימונה לחבר מועצה מי שהורשע בעבירה פלילית שמפאת מהותה, חומרתה או נסיבותיה אין הוא ראוי לכהן כחבר המועצה או מי שהוגש נגדו כתב אישום בעבירה כאמור וטרם ניתן פסק דין סופי בעניינו.",
+  "effect": "אסור למנות את האדם לחבר המועצה.",
+  "limits": "candidate מציין מועמד לחברות במועצה המייעצת לייבוא רכב ולשיווקו. convicted מציין הרשעה בעבירה פלילית. pendingIndictment מציין שהוגש כתב אישום בעבירה פלילית, ו-finalJudgment שכבר ניתן בו פסק דין סופי. unfitDueToOffence מציין שמפאת מהות העבירה, חומרתה או נסיבותיה האדם אינו ראוי לתפקיד או לעיסוק; הקביעה נעשית מחוץ למודל. תנאי הכשירות החיוביים לפי סעיף 60 אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "candidate": "Bool",
+    "convicted": "Bool",
+    "pendingIndictment": "Bool",
+    "finalJudgment": "Bool",
+    "unfitDueToOffence": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(candidate and unfitDueToOffence and (convicted or (pendingIndictment and not finalJudgment))) and not otherArrangement",
+  "requires": "candidate",
+  "examples": [
+    {
+      "input": {
+        "candidate": true,
+        "convicted": true,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": false,
+        "convicted": true,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convicted": true,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convicted": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convicted": false,
+        "pendingIndictment": true,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convicted": false,
+        "pendingIndictment": true,
+        "finalJudgment": true,
+        "unfitDueToOffence": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidate": true,
+        "convicted": true,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

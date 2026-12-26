@@ -1,0 +1,87 @@
+{
+  "source": "R2931572L98:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "(א) חלפו 6 חודשים לפחות מיום שניתנה ההחלטה שלפיה משתלמת גמלה לפי תקנות אלה:\n:: (1) המוסד רשאי לבדוק מחדש את הזכאות לגמלה ואת שיעורה;\n:: (2) המוסד יבדוק ויקבע מחדש את הזכאות לגמלה ואת שיעורה, אם הגיש הזכאי לגמלה בקשה לבדיקה מחדש והמציא אישור מרופא כי חלה החמרה במצבו של הילד.",
+  "effect": "המוסד חייב לבדוק ולקבוע מחדש את הזכאות לגמלה ואת שיעורה.",
+  "limits": "נבדקת רק פסקה (2) של תקנת משנה (א). benefitPayable מציין שמשתלמת גמלה לפי התקנות. fullMonthsSinceDecision הוא מספר החודשים המלאים מיום ההחלטה שלפיה היא משתלמת; נדרשים שישה לפחות. recipientRequested מציין שהזכאי הגיש בקשה לבדיקה מחדש. doctorConfirmedWorsening מציין אישור רופא שחלה החמרה במצב הילד. בדיקה ביוזמת המוסד, עובדות חדשות לפי (ב) ומועד התחילה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitPayable": "Bool",
+    "fullMonthsSinceDecision": "Nat",
+    "recipientRequested": "Bool",
+    "doctorConfirmedWorsening": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitPayable and fullMonthsSinceDecision >= 6 and recipientRequested and doctorConfirmedWorsening) and not otherArrangement",
+  "requires": "benefitPayable",
+  "examples": [
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 6,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPayable": false,
+        "fullMonthsSinceDecision": 6,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 6,
+        "recipientRequested": false,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 6,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 5,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 7,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPayable": true,
+        "fullMonthsSinceDecision": 6,
+        "recipientRequested": true,
+        "doctorConfirmedWorsening": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

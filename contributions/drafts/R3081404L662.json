@@ -1,0 +1,228 @@
+{
+  "source": "R3081404L662:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "רשאי להאריך את תקופת מינויו, ובלבד שמשך המינוי הכולל לא יעלה על שנתיים.\n: (ב) על אף הוראות סעיף קטן (א), רשאי מי שמינה את החשב המלווה להאריך את מינויו לתקופה שיקבע, ובלבד שהארכה לפי סעיף זה תיעשה לאחר עיון בממצאיה של ועדה בודקת שמונתה לענין זה.",
+  "effect": "Section 37B(a)-(b): an extension that takes a health fund's accompanying accountant's total appointment past two years is not allowed unless it is made after examining the findings of an inquiry committee appointed for that matter.",
+  "limits": "All facts concern one accountant's appointment and one extension of it. Days are whole calendar days counted from the first day of the appointment, which is day 1. extensionDay is the day the extension was made. newEndDay is the last day of the appointment as extended, so it measures the total period. twoYearEndDay is the last day of the first two years, at least 730 on this count. committeeForThisExtension means an inquiry committee was appointed for the matter of this extension. examinationDay is the day the appointer examined that committee's findings, 0 if not examined; examination on the day of the extension is left undecided. An accountant appointed under s.37(c)(2) has a term tied to the committee's work, and how s.37B applies to him through s.37(g1) is left open. Whether the words 'under this section' in s.37B(b) also require committee findings for an extension within two years is not decided; the rule claims nothing there. wordingInForce means s.37B as staged applied on extensionDay. Who may extend, a fresh appointment instead of an extension, the effect of an unauthorised extension on acts already done and extension to a dental corporation through s.32F are not tested. A false result does not show that the extension is valid.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "accompanyingAccountant": "Bool",
+    "appointedUnder37c2": "Bool",
+    "extensionDay": "Nat",
+    "newEndDay": "Nat",
+    "twoYearEndDay": "Nat",
+    "committeeForThisExtension": "Bool",
+    "examinationDay": "Nat"
+  },
+  "when": "wordingInForce and accompanyingAccountant and not appointedUnder37c2 and extensionDay >= 1 and twoYearEndDay >= 730 and newEndDay > twoYearEndDay and (not committeeForThisExtension or examinationDay == 0 or examinationDay > extensionDay)",
+  "requires": "newEndDay > 730",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 730,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 731,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 731,
+        "twoYearEndDay": 731,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 730,
+        "twoYearEndDay": 729,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 300,
+        "newEndDay": 700,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": true,
+        "examinationDay": 690
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": true,
+        "examinationDay": 700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": true,
+        "examinationDay": 701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": true,
+        "examinationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 690
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 1,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 0,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": true,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "accompanyingAccountant": false,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "accompanyingAccountant": true,
+        "appointedUnder37c2": false,
+        "extensionDay": 700,
+        "newEndDay": 1095,
+        "twoYearEndDay": 730,
+        "committeeForThisExtension": false,
+        "examinationDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

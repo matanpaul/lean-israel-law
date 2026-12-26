@@ -1,0 +1,71 @@
+{
+  "source": "R2968536L103:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "הוא הדין לענין סכום ששילם הנתבע לתובע כתשלום תכוף, והעולה על הסכום שנפסק לטובתו בתביעה העיקרית.",
+  "effect": "The defendant is entitled to a refund in respect of interim payments made to the plaintiff that exceed the amount awarded to the plaintiff in the main claim.",
+  "limits": "Covers only the excess limb at the end of subsection (a). The other limbs (the circumstances of section 5B(b), and dismissal of the main claim) are not modelled as separate grounds. Reads 'לטובתו' as the amount awarded in the plaintiff's favour, and reads 'הוא הדין' as carrying over the refund entitlement of the opening of subsection (a). Assumes the payments were interim payments under this Law, made by this defendant to this plaintiff, and that both amounts are totals in the same whole monetary units on a comparable basis. Whether the main claim has been decided is an external input; appeals and finality are not addressed. The model does not decide from whom the refund is due (plaintiff, the person liable for the damage, or the Fund), how they are ordered or chosen, or the refundable sum. Interest under subsection (d), the Fund's recourse under (b) and the duty to assist under (c) are omitted. A failed test does not exclude a refund on another ground.",
+  "facts": {
+    "mainClaimDecided": "Bool",
+    "interimPaidByDefendant": "Nat",
+    "awardedInMainClaim": "Nat"
+  },
+  "when": "mainClaimDecided and interimPaidByDefendant > awardedInMainClaim",
+  "requires": "interimPaidByDefendant > 0",
+  "examples": [
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 50000,
+        "awardedInMainClaim": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 30000,
+        "awardedInMainClaim": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 30001,
+        "awardedInMainClaim": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 20000,
+        "awardedInMainClaim": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainClaimDecided": false,
+        "interimPaidByDefendant": 50000,
+        "awardedInMainClaim": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 10000,
+        "awardedInMainClaim": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainClaimDecided": true,
+        "interimPaidByDefendant": 0,
+        "awardedInMainClaim": 0
+      },
+      "supports": false
+    }
+  ]
+}

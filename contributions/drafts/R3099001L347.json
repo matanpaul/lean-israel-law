@@ -1,0 +1,106 @@
+{
+  "source": "R3099001L347:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) מס השבחת המטרו ישולם לא יאוחר מהמועד שהחייב בו מימש זכות במקרקעין שלגביהם חל המס, ורשאי החייב לשלם מקדמות על חשבונו עוד לפני קביעת שומת ההשבחה.",
+  "effect": "החייב במס השבחת המטרו איחר בתשלומו.",
+  "limits": "נבדק רק סעיף קטן (א). metroTaxDue מציין חבות במס השבחת המטרו לגבי המקרקעין. rightRealized מציין שהחייב מימש בהם זכות. testedDay ו-realizationDay הם היום הנבדק ויום המימוש, באותו מניין; תשלום ביום המימוש עצמו הוא במועד. fullyPaid מציין שהמס שולם עד היום הנבדק, כולל מקדמות. מימוש חלקי לפי (ב) ודחייה או ערובה הם הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "metroTaxDue": "Bool",
+    "rightRealized": "Bool",
+    "fullyPaid": "Bool",
+    "testedDay": "Nat",
+    "realizationDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(metroTaxDue and rightRealized and not fullyPaid and testedDay > realizationDay) and not otherArrangement",
+  "requires": "metroTaxDue",
+  "examples": [
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 101,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroTaxDue": false,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 101,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": false,
+        "fullyPaid": false,
+        "testedDay": 101,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": true,
+        "testedDay": 101,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 100,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 99,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 102,
+        "realizationDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroTaxDue": true,
+        "rightRealized": true,
+        "fullyPaid": false,
+        "testedDay": 101,
+        "realizationDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

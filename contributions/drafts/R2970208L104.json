@@ -1,0 +1,215 @@
+{
+  "source": "R2970208L104:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "על אף הוראות סעיף קטן (ב), רשאי המטפל להימנע ממסירת מידע רפואי מסויים למטופל, הנוגע למצבו הרפואי, אם אישרה ועדת אתיקה כי מסירתו עלולה לגרום נזק חמור לבריאותו הגופנית או הנפשית של המטופל",
+  "effect": "Tests whether a caregiver may refrain from giving a patient a particular item of medical information about the patient's condition, despite section 13(b), because an ethics committee first confirmed by more votes for than against that giving it may seriously harm the patient's physical or mental health.",
+  "limits": "Models s.13(d) with the tie rule in s.24(b1)(1): equal votes count as no approval. All facts concern one caregiver, one patient, one item of information and one committee decision. actorIsPatientsCaregiver: the one withholding is a caregiver (s.2) who would otherwise give this patient the information for consent. informationConcernsPatientsCondition: the item is medical information about this patient's medical condition. committeeSatValidly: an ethics committee appointed under s.24, sitting validly, decided whether giving this item may cause serious harm to this patient's physical or mental health; quorum and procedure are set outside the pinned source. approvingVotes and opposingVotes count the members voting for and against confirming that risk; a committee has six members (s.24(a)). approvalDay, withholdingDay and wordingStartDay are whole days counted from the day this Law was first published (day 0): the day of the committee's decision, the day the item is withheld, and the first day the Law applied after the three months of s.36. The source gives no publication date. A wordingStartDay below 90 is rejected, because the Law could not apply before three months from publication had passed. Section 24 carries a later amendment note; its tie rule is applied to every accepted day, which only narrows what is claimed. A decision and a withholding on the same day are accepted; their order within the day is not tested. Approval by the District Court acting for a committee that cannot be convened urgently (s.24(c)) is not modelled, so the rule claims nothing there. The permission reaches only that item: the rest of the information and informed consent are still required, and access to the medical record is governed separately by s.18. A false result does not decide whether another rule allows withholding.",
+  "facts": {
+    "actorIsPatientsCaregiver": "Bool",
+    "informationConcernsPatientsCondition": "Bool",
+    "committeeSatValidly": "Bool",
+    "approvingVotes": "Nat",
+    "opposingVotes": "Nat",
+    "approvalDay": "Nat",
+    "withholdingDay": "Nat",
+    "wordingStartDay": "Nat"
+  },
+  "when": "actorIsPatientsCaregiver and informationConcernsPatientsCondition and committeeSatValidly and approvingVotes > opposingVotes and approvingVotes + opposingVotes <= 6 and wordingStartDay >= 90 and approvalDay >= wordingStartDay and withholdingDay >= approvalDay",
+  "requires": "approvingVotes > opposingVotes",
+  "examples": [
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 3,
+        "opposingVotes": 3,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 2,
+        "opposingVotes": 4,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 3,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 6,
+        "opposingVotes": 0,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 3,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": false,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": false,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": false,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1001,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 1000,
+        "withholdingDay": 999,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 93,
+        "withholdingDay": 93,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 92,
+        "withholdingDay": 100,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 90,
+        "withholdingDay": 90,
+        "wordingStartDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPatientsCaregiver": true,
+        "informationConcernsPatientsCondition": true,
+        "committeeSatValidly": true,
+        "approvingVotes": 4,
+        "opposingVotes": 2,
+        "approvalDay": 89,
+        "withholdingDay": 89,
+        "wordingStartDay": 89
+      },
+      "supports": false
+    }
+  ]
+}

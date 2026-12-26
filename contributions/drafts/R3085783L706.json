@@ -1,0 +1,77 @@
+{
+  "source": "R3085783L706:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מתווך בייבוא אישי ימסור למייבא רכב בייבוא אישי, לפני חתימת ההסכם לרכישת הרכב, מידע בכתב לגבי הרכב שהוא תיווך בייבואו, בעניינים אלה:\n: (1) מספר הבעלים הקודמים של הרכב, לרבות בעל הרכב שממנו נרכש הרכב, וסוג פעילותם אם ישנו, ובכלל זה אם מדובר בתאגיד שעיסוקו החכרת רכב או השכרתו;\n: (2) הגורם שממנו נרכש הרכב ומענו, אם אינו הבעלים של הרכב כאמור בפסקה (1);\n: (3) מספר הקילומטרים של כלל נסיעות הרכב ממועד ייצורו;\n: (4) שנת הייצור של הרכב ומועד רישומו לראשונה במדינת חוץ;\n: (5) מצבו המכני של הרכב לרבות נזק בטיחותי, כהגדרתו לפי [[פקודת התעבורה]], שנגרם לרכב;\n: (6) תקלות בטיחות סדרתיות, אם ישנן;\n: (7) תקופת האחריות לרכב והיקפה, אם ניתנה אחריות על ידי יצרן הרכב.",
+  "effect": "המתווך לא מילא את חובת מסירת המידע למייבא.",
+  "limits": "personalImportBroker מציין מתווך בייבוא אישי שתיווך בייבוא הרכב. purchaseAgreementSigned מציין שכבר נחתם הסכם לרכישת הרכב. writtenInfoBefore מציין שהמידע נמסר למייבא בכתב לפני החתימה. allRelevantItems מציין שהמידע כלל את כל הפרטים שבפסקאות (1) עד (7) שרלוונטיים לרכב; פרט המותנה בקיומו, כמו תקלה סדרתית או אחריות יצרן, נדרש רק אם הוא קיים. נכונות המידע אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "personalImportBroker": "Bool",
+    "purchaseAgreementSigned": "Bool",
+    "writtenInfoBefore": "Bool",
+    "allRelevantItems": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(personalImportBroker and purchaseAgreementSigned and (not writtenInfoBefore or not allRelevantItems)) and not otherArrangement",
+  "requires": "personalImportBroker and purchaseAgreementSigned",
+  "examples": [
+    {
+      "input": {
+        "personalImportBroker": true,
+        "purchaseAgreementSigned": true,
+        "writtenInfoBefore": false,
+        "allRelevantItems": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalImportBroker": false,
+        "purchaseAgreementSigned": true,
+        "writtenInfoBefore": false,
+        "allRelevantItems": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "purchaseAgreementSigned": false,
+        "writtenInfoBefore": false,
+        "allRelevantItems": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "purchaseAgreementSigned": true,
+        "writtenInfoBefore": true,
+        "allRelevantItems": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "purchaseAgreementSigned": true,
+        "writtenInfoBefore": true,
+        "allRelevantItems": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "purchaseAgreementSigned": true,
+        "writtenInfoBefore": false,
+        "allRelevantItems": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

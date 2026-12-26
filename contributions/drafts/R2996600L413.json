@@ -1,0 +1,106 @@
+{
+  "source": "R2996600L413:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "מי שאומץ לפי צו של בית משפט או בית דין דתי לפני תחילתו של חוק זה, רואים אותו כאילו אומץ לפי חוק זה.",
+  "effect": "A person adopted under an order of a court or religious court given before this law took effect is treated as adopted under this law.",
+  "limits": "All facts are about one person and the one order under which that person was adopted. adoptedUnderOrder: the person was actually adopted under that order; a candidate for adoption or a person under an interim order only is not. courtOrReligiousCourtOrder: a court or a religious court gave the order. orderFromOutsideIsrael: the order came from a court or tribunal outside Israel; the text does not say whether such an order counts, so the draft claims nothing for it. orderCancelled: the order has been cancelled at any time; the section does not speak of cancellation, so the draft claims nothing for a cancelled order. orderDay is the day the order was given and commencementDay is the day this law took effect, both as whole days counted from 1 January 1900 (day 0). The source gives no commencement date (it records only that the Knesset passed the law on 20 May 1981), so the reader must supply it from the official publication. An order given on the commencement day itself is not 'before' it. The draft does not check that the order was valid when given, and does not model what follows from being treated as adopted (for example sections 16, 29 and 30). A false result leaves other grounds open.",
+  "facts": {
+    "adoptedUnderOrder": "Bool",
+    "courtOrReligiousCourtOrder": "Bool",
+    "orderFromOutsideIsrael": "Bool",
+    "orderCancelled": "Bool",
+    "orderDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "adoptedUnderOrder and courtOrReligiousCourtOrder and not orderFromOutsideIsrael and not orderCancelled and orderDay < commencementDay",
+  "requires": "courtOrReligiousCourtOrder and orderDay < commencementDay",
+  "examples": [
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29000,
+        "commencementDay": 29800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29799,
+        "commencementDay": 29800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29800,
+        "commencementDay": 29800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29801,
+        "commencementDay": 29800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": false,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29000,
+        "commencementDay": 29800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": false,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": false,
+        "orderDay": 29000,
+        "commencementDay": 29800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": true,
+        "orderCancelled": false,
+        "orderDay": 29000,
+        "commencementDay": 29800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptedUnderOrder": true,
+        "courtOrReligiousCourtOrder": true,
+        "orderFromOutsideIsrael": false,
+        "orderCancelled": true,
+        "orderDay": 29000,
+        "commencementDay": 29800
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3079192L249:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "לעניין חפץ שבוצעה בו הפרת תעבורה או שעשוי לשמש ראיה בהליך משפטי בשל הפרת תעבורה",
+  "effect": "Tests whether section 27(2) supports a police officer's use of the seizure power in section 32 of the Criminal Procedure (Arrest and Search) Ordinance on an object, for enforcing traffic violations under this Law. The object must be one in which a traffic violation was committed, or one that may serve as evidence in a legal proceeding for a traffic violation.",
+  "limits": "All facts concern one police officer, one object, one violation and one seizure. violationOutsideThisLaw means this Law does not apply to that violation: it is not a traffic violation as section 1 defines it (not listed in the First Schedule, or one that caused or was connected with a road accident in which a person was hurt or property damaged), it was committed before its section 47(c) phase began, or section 48(a) keeps it under the old law. actorIsPoliceOfficer is about the person seizing; an inspector who is not a police officer is not covered by this section. seizureIsForEnforcingThisLaw is the purpose stated in the opening words. violationCommittedInObject (committed in or with the object) and objectMayBeEvidenceForViolation are the two statutory alternatives; expected future use of the object for a violation is not one of them. ordinanceSection32ConditionsMet means the other conditions of section 32 of that Ordinance, with the necessary changes, hold for this seizure; they are not in this source and are judged outside the model. Sections 33 to 42 of the Ordinance, which also apply to the seized object, the arrest powers of item (1), the Traffic Ordinance powers of item (3) and the powers of inspectors under sections 28 and 29 are not tested. A false result does not say the object may not be seized under another power.",
+  "facts": {
+    "actorIsPoliceOfficer": "Bool",
+    "seizureIsForEnforcingThisLaw": "Bool",
+    "violationOutsideThisLaw": "Bool",
+    "violationCommittedInObject": "Bool",
+    "objectMayBeEvidenceForViolation": "Bool",
+    "ordinanceSection32ConditionsMet": "Bool"
+  },
+  "when": "actorIsPoliceOfficer and seizureIsForEnforcingThisLaw and not violationOutsideThisLaw and (violationCommittedInObject or objectMayBeEvidenceForViolation) and ordinanceSection32ConditionsMet",
+  "requires": "actorIsPoliceOfficer and (violationCommittedInObject or objectMayBeEvidenceForViolation)",
+  "examples": [
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": false,
+        "objectMayBeEvidenceForViolation": true,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": true,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": false,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": false,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": false,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": true,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsPoliceOfficer": true,
+        "seizureIsForEnforcingThisLaw": true,
+        "violationOutsideThisLaw": false,
+        "violationCommittedInObject": true,
+        "objectMayBeEvidenceForViolation": false,
+        "ordinanceSection32ConditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}

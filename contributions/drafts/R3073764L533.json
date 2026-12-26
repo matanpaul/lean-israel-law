@@ -1,0 +1,61 @@
+{
+  "source": "R3073764L533:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "היות מקבל הגמלה בעל אזרחות זרה או שינוי לעניין אזרחות כאמור.",
+  "effect": "הפרט נמנה עם הפרטים המשפיעים על הזכאות או על שיעורה.",
+  "limits": "citizenshipInfo מציין שהפרט עוסק באזרחות של מקבל הגמלה. foreignCitizen מציין שהוא בעל אזרחות זרה, ו-changed שינוי לעניין אזרחות כזאת; די באחד. השפעת האזרחות על הזכאות עצמה אינה נבדקת. הרשימה היא לעניין סעיף 20ב(ב) לחוק הבטחת הכנסה. חובת הדיווח, המועד והסנקציה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "citizenshipInfo": "Bool",
+    "foreignCitizen": "Bool",
+    "changed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(citizenshipInfo and (foreignCitizen or changed)) and not otherArrangement",
+  "requires": "citizenshipInfo",
+  "examples": [
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "citizenshipInfo": false,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": false,
+        "changed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": false,
+        "changed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "citizenshipInfo": true,
+        "foreignCitizen": true,
+        "changed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

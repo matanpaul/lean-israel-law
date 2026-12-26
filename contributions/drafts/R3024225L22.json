@@ -1,0 +1,77 @@
+{
+  "source": "R3024225L22:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית של קטין טעונה הסכמת נציגו; ההסכמה יכולה להינתן מראש או למפרע לפעולה מסויימת או לסוג מסויים של פעולות. יכול נציגו של קטין לבטל הסכמתו לפעולה כל עוד לא נעשתה הפעולה.",
+  "effect": "נציגו של הקטין יכול לבטל את הסכמתו לפעולה.",
+  "limits": "נבדק רק המשפט השני, על ביטול הסכמה. minorsLegalAct מציין פעולה משפטית של קטין. representativeConsented מציין שנציגו נתן הסכמה לפעולה או לסוג הפעולות. revokedByRepresentative מציין שהנציג הוא שמבקש לבטל אותה. actAlreadyDone מציין שהפעולה כבר נעשתה; אז אי אפשר עוד לבטל את ההסכמה לפי הסעיף. תוקפה של פעולה בלי הסכמה מוסדר בסעיפים 5 עד 7. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "minorsLegalAct": "Bool",
+    "representativeConsented": "Bool",
+    "revokedByRepresentative": "Bool",
+    "actAlreadyDone": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(minorsLegalAct and representativeConsented and revokedByRepresentative and not actAlreadyDone) and not otherArrangement",
+  "requires": "minorsLegalAct and representativeConsented",
+  "examples": [
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "representativeConsented": true,
+        "revokedByRepresentative": true,
+        "actAlreadyDone": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsLegalAct": false,
+        "representativeConsented": true,
+        "revokedByRepresentative": true,
+        "actAlreadyDone": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "representativeConsented": false,
+        "revokedByRepresentative": true,
+        "actAlreadyDone": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "representativeConsented": true,
+        "revokedByRepresentative": false,
+        "actAlreadyDone": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "representativeConsented": true,
+        "revokedByRepresentative": true,
+        "actAlreadyDone": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "representativeConsented": true,
+        "revokedByRepresentative": true,
+        "actAlreadyDone": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

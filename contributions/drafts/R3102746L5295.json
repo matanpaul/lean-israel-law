@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L5295:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "באוטובוס יותקנו מוטות אחיזה לנוסעים, באופן שנוסע בעמידה יוכל להיאחז בהם או ברצועות שעליהם בשעת הנסיעה.",
+  "effect": "האוטובוס אינו עומד בדרישת מוטות האחיזה.",
+  "limits": "bus מציין אוטובוס. barsInstalled מציין שהותקנו בו מוטות אחיזה לנוסעים. standingPassengerCanHold מציין שנוסע בעמידה יכול להיאחז בשעת הנסיעה במוטות או ברצועות שעליהם. נדרשים שני התנאים. התקנה אינה קובעת מספר, גובה או מרחק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "bus": "Bool",
+    "barsInstalled": "Bool",
+    "standingPassengerCanHold": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(bus and (not barsInstalled or not standingPassengerCanHold)) and not otherArrangement",
+  "requires": "bus",
+  "examples": [
+    {
+      "input": {
+        "bus": true,
+        "barsInstalled": true,
+        "standingPassengerCanHold": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": false,
+        "barsInstalled": true,
+        "standingPassengerCanHold": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "barsInstalled": true,
+        "standingPassengerCanHold": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "barsInstalled": false,
+        "standingPassengerCanHold": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": true,
+        "barsInstalled": true,
+        "standingPassengerCanHold": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

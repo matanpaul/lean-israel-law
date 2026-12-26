@@ -1,0 +1,63 @@
+{
+  "source": "R2970208L195:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטופל זכאי לקבל מהמטפל או מהמוסד הרפואי מידע רפואי מהרשומה הרפואית, לרבות העתקה, המתייחסת אליו.",
+  "effect": "The patient is entitled to receive, from the treating physician or institution, medical information from the medical record that concerns him.",
+  "limits": "Models only the entitlement in subsection (a) and the physician's exception in subsection (c), as a Bool input meaning the physician has decided to withhold under (c). Does not model whether the ethics committee confirmed or reversed that decision under (d), or the committee's hearing under (e), so a withholding decision is treated as blocking the entitlement. Assumes the information is in the medical record as defined elsewhere in the law, which is not modeled. Does not model who is asking, minors, guardians, or third-party privacy, and does not model format, timing, or fees. Subsection (b), which limits what staff members may disclose, is not modeled. Other laws may also restrict access and are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "infoInRecord": "Bool",
+    "infoConcernsPatient": "Bool",
+    "physicianWithheld": "Bool"
+  },
+  "when": "infoInRecord and infoConcernsPatient and not physicianWithheld",
+  "requires": "infoInRecord",
+  "examples": [
+    {
+      "input": {
+        "infoInRecord": true,
+        "infoConcernsPatient": true,
+        "physicianWithheld": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infoInRecord": false,
+        "infoConcernsPatient": true,
+        "physicianWithheld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoInRecord": true,
+        "infoConcernsPatient": false,
+        "physicianWithheld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoInRecord": true,
+        "infoConcernsPatient": true,
+        "physicianWithheld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoInRecord": false,
+        "infoConcernsPatient": false,
+        "physicianWithheld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoInRecord": true,
+        "infoConcernsPatient": false,
+        "physicianWithheld": true
+      },
+      "supports": false
+    }
+  ]
+}

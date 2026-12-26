@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2010:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "השעות שבין 22:00 עד 06:00 למחרת, למעט בימי מנוחה",
+  "effect": "A clock hour from 22:00 through 05:59 counts as night hours for this chapter when its day is not a rest day.",
+  "limits": "Definition only. It creates no entitlement by itself and applies to 'this chapter' (סימן א', פרק י') of the consolidated National Insurance Law. The term is used in the definition of 'שווי בכסף של יחידת שירות'. Rest days (ימי מנוחה) are defined separately as days on a calendar the Institute publishes on its website, and the draft takes that calendar as an external input. The text does not say which calendar day a window crossing midnight belongs to; the draft treats the hour as belonging to the day on which it falls, and this is unresolved for the 00:00-05:59 hours. Time is modelled in whole clock hours: 22:00 is included and 06:00 is excluded, and sub-hour boundaries are not modelled. Based on the 1995 consolidated text with amendments listed in the header (last amended תשע\"ט-2); later amendments are not checked. A failed test leaves other readings open.",
+  "facts": {
+    "hourOfDay": "Nat",
+    "restDay": "Bool"
+  },
+  "when": "(hourOfDay >= 22 or hourOfDay < 6) and not restDay",
+  "requires": "not restDay",
+  "examples": [
+    {
+      "input": {
+        "hourOfDay": 22,
+        "restDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourOfDay": 23,
+        "restDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourOfDay": 0,
+        "restDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourOfDay": 5,
+        "restDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourOfDay": 6,
+        "restDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourOfDay": 21,
+        "restDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourOfDay": 23,
+        "restDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourOfDay": 12,
+        "restDay": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "source": "R3103918L3207:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ז) לא יהיה אדם זכאי לדמי אבטלה בעד התקופה שבה הוא זכאי לאחד מאלה:\n:: (1) דמי לידה המשתלמים לפי [[פרק ג']];\n:: (2) דמי פגיעה המשתלמים לפי [[פרק ה']];\n:: (3) תגמול לפי [[פרק י\"ב]];\n:: (4) דמי חופשה לפי [[חוק חופשה שנתית]] או לפי הסכם קיבוצי או חוזה עבודה, בין ששולמו ובין שלא שולמו;\n:: (4א) דמי הסתגלות מיוחדים;\n:: (4ב) לגבי מבוטח בחופשה ללא תשלום - ימי חופשה צבורים שהמבוטח זכאי להם, בין ששולם בעדם שכר ובין שלא שולם;\n:: (5) כל תשלום אחר שהשר, באישור ועדת העבודה והרווחה, קבע בצו כתשלום הבא כפיצוי על הפסד שכר ולפי התנאים שקבע בצו.",
+  "effect": "האדם אינו זכאי לדמי אבטלה בעד התקופה הנבדקת.",
+  "limits": "נבדק רק סעיף קטן (ז). unemploymentClaimed מציין שנבדקים דמי אבטלה. כל עובדה אחרת מציינת זכאות בעד אותה תקופה: maternityBenefit דמי לידה; injuryBenefit דמי פגיעה; reserveBenefit תגמול מילואים; vacationPay דמי חופשה, גם אם לא שולמו; specialAdjustment דמי הסתגלות מיוחדים; accruedLeaveOnUnpaid ימי חופשה צבורים של מבוטח בחופשה ללא תשלום; orderedCompensation תשלום שנקבע בצו. די באחת. תוצאה שלילית אינה מוכיחה זכאות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "unemploymentClaimed": "Bool",
+    "maternityBenefit": "Bool",
+    "injuryBenefit": "Bool",
+    "reserveBenefit": "Bool",
+    "vacationPay": "Bool",
+    "specialAdjustment": "Bool",
+    "accruedLeaveOnUnpaid": "Bool",
+    "orderedCompensation": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(unemploymentClaimed and (maternityBenefit or injuryBenefit or reserveBenefit or vacationPay or specialAdjustment or accruedLeaveOnUnpaid or orderedCompensation)) and not otherArrangement",
+  "requires": "unemploymentClaimed",
+  "examples": [
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": true,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": false,
+        "maternityBenefit": true,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": true,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": true,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": true,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": true,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": true,
+        "orderedCompensation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": false,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentClaimed": true,
+        "maternityBenefit": true,
+        "injuryBenefit": false,
+        "reserveBenefit": false,
+        "vacationPay": false,
+        "specialAdjustment": false,
+        "accruedLeaveOnUnpaid": false,
+        "orderedCompensation": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

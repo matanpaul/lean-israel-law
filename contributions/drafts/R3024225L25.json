@@ -1,0 +1,189 @@
+{
+  "source": "R3024225L25:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית של קטין שנעשתה שלא בהסכמת נציגו ניתנת לביטול -\n: (1) על ידי נציגו, ואם אין לקטין נציג - על ידי היועץ המשפטי לממשלה, תוך חודש ימים לאחר שנודע להם על הפעולה;\n: (2) אם לא נודע לנציג או ליועץ המשפטי לממשלה על הפעולה - על ידי הקטין, תוך חודש ימים לאחר שהיה לבגיר.",
+  "effect": "הפעולה ניתנת לביטול בידי המבקש לבטלה.",
+  "limits": "minorsActWithoutConsent מציין פעולה משפטית של קטין שנעשתה בלי הסכמת נציגו. protectedBySection6 מציין שסעיף 6 מונע את הביטול. byRepresentative מציין שהמבטל הוא הנציג; byAttorneyGeneral שהמבטל הוא היועץ המשפטי לממשלה, ו-hasRepresentative שיש לקטין נציג, ואז היועץ אינו המבטל. byFormerMinor מציין שהמבטל הוא הקטין שהיה לבגיר. othersKnew מציין שהפעולה נודעה לנציג או ליועץ. withinMonth מציין ביטול תוך חודש: מהיום שנודע לנציג או ליועץ, ולגבי הקטין מהיום שהיה לבגיר. פעולות שאין להן תוקף לפי סעיפים 6א ו-7 אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "minorsActWithoutConsent": "Bool",
+    "protectedBySection6": "Bool",
+    "byRepresentative": "Bool",
+    "byAttorneyGeneral": "Bool",
+    "hasRepresentative": "Bool",
+    "byFormerMinor": "Bool",
+    "othersKnew": "Bool",
+    "withinMonth": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(minorsActWithoutConsent and not protectedBySection6 and withinMonth and (byRepresentative or (byAttorneyGeneral and not hasRepresentative) or (byFormerMinor and not othersKnew))) and not otherArrangement",
+  "requires": "minorsActWithoutConsent and not protectedBySection6 and withinMonth",
+  "examples": [
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": true,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": false,
+        "protectedBySection6": false,
+        "byRepresentative": true,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": true,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": true,
+        "byRepresentative": true,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": true,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": false,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": false,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": true,
+        "hasRepresentative": false,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": true,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": false,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": true,
+        "othersKnew": false,
+        "withinMonth": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsActWithoutConsent": true,
+        "protectedBySection6": false,
+        "byRepresentative": true,
+        "byAttorneyGeneral": false,
+        "hasRepresentative": true,
+        "byFormerMinor": false,
+        "othersKnew": true,
+        "withinMonth": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

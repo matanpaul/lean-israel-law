@@ -1,0 +1,97 @@
+{
+  "source": "R3099001L855:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ה) פנתה המועצה המאסדרת, בהתאם לסמכותה לפי סעיף קטן (א), או חברה מבצעת לנותן אישור, בעניין עסק כאמור באותו סעיף קטן, ייתן נותן האישור את האישור המבוקש, ואם סירב למתן אישור כאמור - יעביר את תשובתו המנומקת לבקשה בתוך 21 ימים מיום הפנייה אליו; לא השיב נותן האישור לבקשה כאמור, יראו, בתום התקופה האמורה, כאילו נתן את האישור המבוקש בהתאם לפנייה.",
+  "effect": "רואים את נותן האישור כאילו נתן את האישור המבוקש.",
+  "limits": "נבדק רק סעיף קטן (ה). coveredBusiness מציין מרכז תחזוקה לרכבות, תחנה תת-קרקעית או מיתקן להקמת המטרו, כאמור ב-(א). requestToApprover מציין פנייה של המועצה המאסדרת או של חברה מבצעת לנותן אישור. answered מציין שעד היום הנבדק ניתן אישור או נמסר סירוב מנומק. daysSinceRequest הוא מספר הימים מהפנייה; המועד הוא 21. הרישיון עצמו וההתייעצות עם הרשות המקומית אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "coveredBusiness": "Bool",
+    "requestToApprover": "Bool",
+    "answered": "Bool",
+    "daysSinceRequest": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(coveredBusiness and requestToApprover and not answered and daysSinceRequest > 21) and not otherArrangement",
+  "requires": "coveredBusiness",
+  "examples": [
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 22,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredBusiness": false,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": false,
+        "answered": false,
+        "daysSinceRequest": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": true,
+        "daysSinceRequest": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 23,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredBusiness": true,
+        "requestToApprover": true,
+        "answered": false,
+        "daysSinceRequest": 22,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

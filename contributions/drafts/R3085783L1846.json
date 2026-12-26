@@ -1,0 +1,63 @@
+{
+  "source": "R3085783L1846:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מדידות ודגימות שהן או תוצאותיהן עשויות להיות מסווגות, יבוצעו ויישמרו במעבדות מסווגות שאישר המנהל, בהסכמת קצין בכיר, ובלבד שלא יהיה בכך כדי למנוע עריכת מדידה או נטילת דגימה.",
+  "effect": "A measurement or sample whose results may be classified must be performed in a classified lab approved by the Director.",
+  "limits": "Treats 'יבוצעו' ('shall be performed') as a mandatory requirement and 'עשויות להיות מסווגות' ('may be classified') as a real-world input that is true when the measurement or its results may be classified. Assumes the chapter's application to the state and security bodies (the chapter heading) applies to the case; the passage itself does not establish this. Reads the proviso ('provided that this does not prevent taking the measurement or sample') as a condition on the lab requirement, so the effect is not supported when the lab route would block the measurement. Does not define 'classified', 'senior officer' (קצין בכיר), or the Director's approval procedure, and does not address what happens when no approved classified lab exists. Omits section 234 (the Director's or staff member's security clearance) and other chapter rules on access to information. A failed test leaves other grounds open.",
+  "facts": {
+    "maybeClassified": "Bool",
+    "seniorOfficerConsent": "Bool",
+    "wouldPreventMeasurement": "Bool"
+  },
+  "when": "maybeClassified and seniorOfficerConsent and not wouldPreventMeasurement",
+  "requires": "maybeClassified",
+  "examples": [
+    {
+      "input": {
+        "maybeClassified": true,
+        "seniorOfficerConsent": true,
+        "wouldPreventMeasurement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "maybeClassified": false,
+        "seniorOfficerConsent": true,
+        "wouldPreventMeasurement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maybeClassified": true,
+        "seniorOfficerConsent": false,
+        "wouldPreventMeasurement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maybeClassified": true,
+        "seniorOfficerConsent": true,
+        "wouldPreventMeasurement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maybeClassified": false,
+        "seniorOfficerConsent": false,
+        "wouldPreventMeasurement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maybeClassified": true,
+        "seniorOfficerConsent": true,
+        "wouldPreventMeasurement": false
+      },
+      "supports": true
+    }
+  ]
+}

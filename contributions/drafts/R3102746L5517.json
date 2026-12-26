@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5517:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) נהג מונית יעזור לנוסע, במידת הצורך, בהכנסו למונית ובצאתו ממנה, בהטענת מטענו ובפריקתו.",
+  "effect": "נהג המונית לא מילא את חובתו לעזור לנוסע.",
+  "limits": "נבדקת רק תקנת משנה (א). taxiDriver מציין נהג מונית. passengerNeedsHelp מציין שיש צורך בעזרה. enteringOrLeaving מציין כניסה למונית או יציאה ממנה, ו-loadingOrUnloading הטענה או פריקה של מטען הנוסע. driverHelped מציין שהנהג עזר במידת הצורך. התקנות שהוחלו על נהגי מוניות לפי (ב) אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "taxiDriver": "Bool",
+    "passengerNeedsHelp": "Bool",
+    "enteringOrLeaving": "Bool",
+    "loadingOrUnloading": "Bool",
+    "driverHelped": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(taxiDriver and passengerNeedsHelp and (enteringOrLeaving or loadingOrUnloading) and not driverHelped) and not otherArrangement",
+  "requires": "taxiDriver and passengerNeedsHelp",
+  "examples": [
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloading": false,
+        "driverHelped": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiDriver": false,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloading": false,
+        "driverHelped": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": false,
+        "enteringOrLeaving": true,
+        "loadingOrUnloading": false,
+        "driverHelped": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": false,
+        "loadingOrUnloading": false,
+        "driverHelped": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloading": false,
+        "driverHelped": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": false,
+        "loadingOrUnloading": true,
+        "driverHelped": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiDriver": true,
+        "passengerNeedsHelp": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloading": false,
+        "driverHelped": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

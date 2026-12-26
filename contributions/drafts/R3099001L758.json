@@ -1,0 +1,88 @@
+{
+  "source": "R3099001L758:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לשם ביצוע פעולה לקידום מיזם המטרו, רשאית חברה מבצעת להתחבר בעצמה למערכת ביוב או למערכת תיעול עירונית, בלא קבלת אישור של גוף התשתית, בהתאם למתכונת שתקבע המועצה המאסדרת ובנסיבות שתקבע, ובלבד שהודיעה על כך לגוף התשתית 48 שעות לפחות לפני ההתחברות.",
+  "effect": "The executing company may connect to the sewage or drainage system without the infrastructure body's approval.",
+  "limits": "Covers only the waiver of the infrastructure body's approval. Other statutes, permits, technical standards and fees are not addressed. Assumes 'executing company' has the meaning given in the law's definitions, which this passage does not restate. The manner and circumstances are set by the regulatory council; if the council has set none that the connection meets, conformsToCouncilSettings is false and this rule gives no support. The passage does not say whether the notice must be in writing or what it must contain. Hours are taken as given; the text requires at least 48 hours before the connection. Interaction with section 82 (priority over any other law) and section 83(d) (consultation substitution) is not analyzed here. The text is the pinned revision and was amended in 5784; later changes are not checked.",
+  "facts": {
+    "metroAction": "Bool",
+    "executingCompany": "Bool",
+    "conformsToCouncilSettings": "Bool",
+    "noticeHours": "Nat"
+  },
+  "when": "metroAction and executingCompany and conformsToCouncilSettings and noticeHours >= 48",
+  "requires": "metroAction and executingCompany",
+  "examples": [
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 72
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroAction": false,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": false,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": false,
+        "noticeHours": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroAction": true,
+        "executingCompany": true,
+        "conformsToCouncilSettings": true,
+        "noticeHours": 49
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R3099001L813:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ב) רשות העתיקות תבצע פעולות שיש לבצען בהתאם להוראות מנהל רשות העתיקות בשטח העבודות להקמת המטרו, בהקדם האפשרי ולא יאוחר מתום התקופות כמפורט להלן, לפי העניין:\n:: (1) לעניין ביצוע חיתוך בדיקה או חפירת בדיקה בתחום שהגדירה המועצה המאסדרת - 21 ימים מיום פניית החברה המבצעת;\n:: (2) לעניין ביצוע חפירת הצלה בתחום שהגדירה המועצה המאסדרת - תקופה שקבעה המועצה המאסדרת שלא תעלה על 30 ימים מיום החלטתה;\n:: (3) לעניין כל פעולה אחרת - שבעה ימים מיום פניית חברה מבצעת; ואולם לעניין פיקוח, תחל הפעולה בתוך שבעה ימים מיום פניית החברה המבצעת ותסתיים במועד שיקבע מנהל רשות העתיקות או במועד סיום העבודות, לפי המוקדם.",
+  "effect": "רשות העתיקות איחרה בביצוע חיתוך הבדיקה או חפירת הבדיקה.",
+  "limits": "נבדקת רק פסקה (1) של סעיף קטן (ב). testCutOrDig מציין חיתוך בדיקה או חפירת בדיקה הנדרשים לפי הוראות מנהל רשות העתיקות בשטח העבודות להקמת המטרו. areaDefinedByCouncil מציין שהמועצה המאסדרת הגדירה את התחום. completed מציין שהפעולה בוצעה עד היום הנבדק. daysSinceApplication הוא מספר הימים מפניית החברה המבצעת; המועד הוא 21. חפירת הצלה, פיקוח ופעולות אחרות אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "testCutOrDig": "Bool",
+    "areaDefinedByCouncil": "Bool",
+    "completed": "Bool",
+    "daysSinceApplication": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(testCutOrDig and areaDefinedByCouncil and not completed and daysSinceApplication > 21) and not otherArrangement",
+  "requires": "testCutOrDig",
+  "examples": [
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 22,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testCutOrDig": false,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": false,
+        "completed": false,
+        "daysSinceApplication": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": true,
+        "daysSinceApplication": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 23,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testCutOrDig": true,
+        "areaDefinedByCouncil": true,
+        "completed": false,
+        "daysSinceApplication": 22,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L2465:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) אלמנה הזכאית למענק לפי [[סימן זה]] עקב נישואיה, זכותה לקצבה תפקע, ואולם אם חדלה להיות נשואה לפני תום עשר שנים מהיום שבו חזרה ונישאה, או שתוך תקופה זו החלו הליכי גירושין בינה לבין בן זוגה בפני בית דין או בית משפט, תהא זכאית מחדש לקצבה החל ביום שבו חדלה להיות נשואה כאמור, והמענק או שיעורו הראשון ששולם לה ייזקף על חשבון הקצבה, בכפוף להוראות אלה:",
+  "effect": "האלמנה זכאית מחדש לקצבה.",
+  "limits": "נבדק רק סעיף קטן (א). pensionEndedByRemarriage מציין שזכותה של האלמנה לקצבה פקעה עקב נישואיה. noLongerMarried מציין שחדלה להיות נשואה. fullYearsUntilEnd הוא מספר השנים המלאות מהנישואים ועד שחדלה להיות נשואה, והוא צריך להיות פחות מעשר. divorceStartedWithinTen מציין שהליכי גירושין החלו בתוך עשר השנים. זקיפת המענק לפי פסקאות (1) עד (4) ותקנות לפי (ב) אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "pensionEndedByRemarriage": "Bool",
+    "noLongerMarried": "Bool",
+    "fullYearsUntilEnd": "Nat",
+    "divorceStartedWithinTen": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(pensionEndedByRemarriage and noLongerMarried and (fullYearsUntilEnd < 10 or divorceStartedWithinTen)) and not otherArrangement",
+  "requires": "pensionEndedByRemarriage",
+  "examples": [
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 9,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": false,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 9,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": false,
+        "fullYearsUntilEnd": 9,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 10,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 11,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 8,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 10,
+        "divorceStartedWithinTen": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionEndedByRemarriage": true,
+        "noLongerMarried": true,
+        "fullYearsUntilEnd": 9,
+        "divorceStartedWithinTen": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

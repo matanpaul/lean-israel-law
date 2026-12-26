@@ -1,0 +1,97 @@
+{
+  "source": "R2980509L28:b8b44637ff3bf5fc2f6d2ff48c5bef96972f77a62f7ced53543bbc9e6e5f2a43",
+  "quote": "(ב) שולם לזכאי מענק חלקי ולאחר מכן שוב עבד בעבודה מועדפת תקופה המזכה אותו במענק חלקי לפי [[תקנה 4(1)]], ישולם לו מענק חלקי חדש בעד תקופת עבודתו הנוספת שיחושב לפי תקנת משנה (א), ובלבד שמספר ימי העבודה שבעדם ישולמו המענקים לאותו זכאי לא יעלה על 150 בסך הכל.",
+  "effect": "יש לשלם לזכאי מענק חלקי חדש בעד מספר הימים הנבדק.",
+  "limits": "נבדקת רק תקנת משנה (ב). partialGrantPaid מציין שכבר שולם לו מענק חלקי. newPeriodQualifies מציין שלאחר מכן עבד שוב בעבודה מועדפת תקופה שמזכה לפי תקנה 4(1). earlierPaidDays הוא מספר ימי העבודה שבעדם כבר שולמו מענקים, ו-newPaidDays מספר ימי העבודה בתקופה הנוספת שבעדם מבוקש התשלום; הסכום לא יעלה על 150. סכום המענק לפי (א) אינו מחושב. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "partialGrantPaid": "Bool",
+    "newPeriodQualifies": "Bool",
+    "earlierPaidDays": "Nat",
+    "newPaidDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(partialGrantPaid and newPeriodQualifies and earlierPaidDays + newPaidDays <= 150) and not otherArrangement",
+  "requires": "partialGrantPaid",
+  "examples": [
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 100,
+        "newPaidDays": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partialGrantPaid": false,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 100,
+        "newPaidDays": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": false,
+        "earlierPaidDays": 100,
+        "newPaidDays": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 100,
+        "newPaidDays": 51,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 100,
+        "newPaidDays": 49,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 101,
+        "newPaidDays": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 99,
+        "newPaidDays": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partialGrantPaid": true,
+        "newPeriodQualifies": true,
+        "earlierPaidDays": 100,
+        "newPaidDays": 50,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

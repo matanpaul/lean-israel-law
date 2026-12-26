@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L2115:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) זכאי לגמלת סיעוד בכסף לפי [[סעיף 225א]], המעסיק עובד זר, רשאי לבקש מהמוסד לנכות סכום השווה לשיעור ההפרשה כשהוא מוכפל בשכר המינימום, לחודש, כמשמעותו [[בחוק שכר מינימום]], והמוסד יעבירו בשם הזכאי לחשבון הבנק; זכאי כאמור רשאי לבקש מהמוסד להפסיק את הניכוי.",
+  "effect": "על המוסד לנכות את הסכום ולהעבירו לחשבון הבנק.",
+  "limits": "נבדק רק סעיף קטן (ב). cashBenefit מציין זכאי לגמלת סיעוד בכסף לפי סעיף 225א. employsForeignWorker מציין שהוא מעסיק עובד זר. deductionRequested מציין שביקש מהמוסד לנכות את ההפרשה, ו-stopRequested שביקש אחר כך להפסיק. שיעור ההפרשה, הסכום וקדימות שירותי סיעוד לפי סעיף קטן (ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "cashBenefit": "Bool",
+    "employsForeignWorker": "Bool",
+    "deductionRequested": "Bool",
+    "stopRequested": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(cashBenefit and employsForeignWorker and deductionRequested and not stopRequested) and not otherArrangement",
+  "requires": "cashBenefit",
+  "examples": [
+    {
+      "input": {
+        "cashBenefit": true,
+        "employsForeignWorker": true,
+        "deductionRequested": true,
+        "stopRequested": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cashBenefit": false,
+        "employsForeignWorker": true,
+        "deductionRequested": true,
+        "stopRequested": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefit": true,
+        "employsForeignWorker": false,
+        "deductionRequested": true,
+        "stopRequested": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefit": true,
+        "employsForeignWorker": true,
+        "deductionRequested": false,
+        "stopRequested": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefit": true,
+        "employsForeignWorker": true,
+        "deductionRequested": true,
+        "stopRequested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefit": true,
+        "employsForeignWorker": true,
+        "deductionRequested": true,
+        "stopRequested": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

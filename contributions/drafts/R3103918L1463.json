@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L1463:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לא ישולמו דמי אבטלה למובטל בחודש פלוני אם קיבל דמי אבטלה בעד מספר ימים כלהלן באותו חודש ובאחד עשר החודשים שקדמו בתכוף לאותו חודש",
+  "effect": "Benefits are not payable for this month to a claimant aged 45 or over who received 175 or more benefit days in the 12-month window.",
+  "limits": "Reads 'כלהלן' as a threshold reached at 175 days (at least 175), not only above it. The window is the current month plus the 11 preceding months, counting days of benefit actually paid. Age is assumed measured in the month in question. Models only the age-45 route of paragraph (1); the route of age 35 with three dependents (§247) is omitted, so a claimant who qualifies only by that route is not covered. Excludes women to whom paragraphs (1ב) or (1ג) apply (17-month window, 300-day cap), which is modeled as a separate fact. Excludes special insured persons (24-month reduction rule). Omits the 138, 100, 70, 67 and 50-day caps for other categories, the 30-day reduction for refusing suitable work in subsection (א1), and any regulatory extension of periods under subsection (ב). Does not model the §158 definition of insured or the §171א limits. A failed test leaves other grounds open.",
+  "facts": {
+    "age": "Nat",
+    "daysInWindow": "Nat",
+    "specialInsured": "Bool",
+    "womanSpecialRule": "Bool"
+  },
+  "when": "age >= 45 and daysInWindow >= 175 and not specialInsured and not womanSpecialRule",
+  "requires": "daysInWindow > 0",
+  "examples": [
+    {
+      "input": {
+        "age": 46,
+        "daysInWindow": 175,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 46,
+        "daysInWindow": 174,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 45,
+        "daysInWindow": 175,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 44,
+        "daysInWindow": 175,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 46,
+        "daysInWindow": 175,
+        "specialInsured": true,
+        "womanSpecialRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 46,
+        "daysInWindow": 175,
+        "specialInsured": false,
+        "womanSpecialRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 60,
+        "daysInWindow": 300,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 46,
+        "daysInWindow": 0,
+        "specialInsured": false,
+        "womanSpecialRule": false
+      },
+      "supports": false
+    }
+  ]
+}

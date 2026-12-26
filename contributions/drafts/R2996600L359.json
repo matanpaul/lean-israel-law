@@ -1,0 +1,189 @@
+{
+  "source": "R2996600L359:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(א) השרים רשאים לאסור, בצו, אימוץ ממדינת חוץ מסוימת.\n: (ב) אין לפעול באימוץ בין־ארצי ממדינה זו כל עוד הצו בתוקפו.",
+  "effect": "Tests whether §28ל(ב) bars a step that advances an intercountry adoption from a foreign country, because on the day of the step the ministers' order under §28ל(א) prohibiting adoption from that country is in force.",
+  "limits": "All inputs concern one order, one child and one step. orderMadeByMinisters: the Minister of Labour and Welfare and the Minister of Justice (the ministers of §28ג) made an order under §28ל(א) prohibiting adoption from a particular foreign country. orderNamesChildsCountry: that is the country this child is from. stepAdvancesAdoption: the step advances this child's intercountry adoption; the test claims nothing about protective measures for the child (§28כא). stepDay, orderFirstDay, orderEndDay and handoverDay are whole calendar days numbered from one common day zero. orderFirstDay is the first day the order is in force. orderEndDay is the first day it is no longer in force and is ignored unless orderEnded. handoverDay is the day this child was handed to the applicant and is ignored unless childHandedOver. The section has no transition clause, so for a child handed over before the order was in force the test claims neither that later steps are barred nor that they are allowed. The text names no actor, so none is tested. The order's validity and publication, the offence under §33(ב) with its mental element, and other grounds that bar the same step are not tested.",
+  "facts": {
+    "orderMadeByMinisters": "Bool",
+    "orderNamesChildsCountry": "Bool",
+    "stepAdvancesAdoption": "Bool",
+    "stepDay": "Nat",
+    "orderFirstDay": "Nat",
+    "orderEnded": "Bool",
+    "orderEndDay": "Nat",
+    "childHandedOver": "Bool",
+    "handoverDay": "Nat"
+  },
+  "when": "orderMadeByMinisters and orderNamesChildsCountry and stepAdvancesAdoption and stepDay >= orderFirstDay and (not orderEnded or stepDay < orderEndDay) and not (childHandedOver and handoverDay < orderFirstDay)",
+  "requires": "orderMadeByMinisters and orderNamesChildsCountry and stepDay >= orderFirstDay and (not orderEnded or stepDay < orderEndDay)",
+  "examples": [
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 100,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 99,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 199,
+        "orderFirstDay": 100,
+        "orderEnded": true,
+        "orderEndDay": 200,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 200,
+        "orderFirstDay": 100,
+        "orderEnded": true,
+        "orderEndDay": 200,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 120,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": false,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": false,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": false,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": true,
+        "handoverDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": true,
+        "handoverDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderMadeByMinisters": true,
+        "orderNamesChildsCountry": true,
+        "stepAdvancesAdoption": true,
+        "stepDay": 150,
+        "orderFirstDay": 100,
+        "orderEnded": false,
+        "orderEndDay": 0,
+        "childHandedOver": false,
+        "handoverDay": 50
+      },
+      "supports": true
+    }
+  ]
+}

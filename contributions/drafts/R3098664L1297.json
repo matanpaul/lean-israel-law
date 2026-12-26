@@ -1,0 +1,97 @@
+{
+  "source": "R3098664L1297:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "אין בהגשת ערעור לפי סעיף קטן (א) כדי לעכב את ביצוע ההחלטה, אלא אם כן הסכים לכך הממונה או שבית המשפט הורה על כך.",
+  "effect": "Filing an appeal does not by itself stay execution of the Commissioner's decision.",
+  "limits": "Covers only the rule that filing an appeal under section 26כז(א) does not by itself stay execution. Assumes the appealed decision is a final Commissioner decision under chapter 9 and that appealDays is counted from delivery of the decision to the violator. The passage does not say how the 45 days are counted or whether they can be extended. It does not decide whether the Commissioner's agreement must be in writing or how the court orders a stay. Omits the refund rule in subsection (ג) and its interest, the criminal-liability rule in section 26כט, and the publication rule in section 26כח. A failed test leaves other grounds open.",
+  "facts": {
+    "finalDecision": "Bool",
+    "appealFiled": "Bool",
+    "appealDays": "Nat",
+    "commissionerAgreed": "Bool",
+    "courtOrdered": "Bool"
+  },
+  "when": "finalDecision and appealFiled and appealDays <= 45 and not commissionerAgreed and not courtOrdered",
+  "requires": "finalDecision and appealFiled",
+  "examples": [
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 30,
+        "commissionerAgreed": false,
+        "courtOrdered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 30,
+        "commissionerAgreed": true,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 30,
+        "commissionerAgreed": false,
+        "courtOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 45,
+        "commissionerAgreed": false,
+        "courtOrdered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 46,
+        "commissionerAgreed": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDecision": false,
+        "appealFiled": true,
+        "appealDays": 10,
+        "commissionerAgreed": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": false,
+        "appealDays": 10,
+        "commissionerAgreed": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDecision": true,
+        "appealFiled": true,
+        "appealDays": 20,
+        "commissionerAgreed": true,
+        "courtOrdered": true
+      },
+      "supports": false
+    }
+  ]
+}

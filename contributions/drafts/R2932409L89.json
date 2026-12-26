@@ -1,0 +1,33 @@
+{
+  "source": "R2932409L89:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "לא נמסרה הודעה בהתאם לתקנות אלה, רשאי המוסד לשלול את הזכות לגימלה על פי המלצת ועדת התביעות.",
+  "effect": "Tests whether the Institute may deny the right to benefit because a notice of a notifiable work injury was not delivered as these regulations require, including as soon as possible. The claims committee must have recommended the denial.",
+  "limits": "All facts concern one insured person, one work injury, one benefit and one decision of the Institute. wordingInForceOnRelevantDays: the wording of regulations 8 to 12 relied on was in force on the days that matter; the source states no commencement date and regulations 8 and 11 were amended. insuredUnderPartB: the injured person was insured under Part B of the Law. diedFromInjury, requiresMedicalTreatment and daysUnableToWork (number of days the person lost the ability to work because of this injury) follow regulation 8; at least three days is read as qualifying only the loss of ability to work. conformingNoticeDelivered: a notice meeting these regulations in form and content reached the Institute, from the injured, a dependant or anyone else; this covers the form, the employer's confirmation, a medical certificate where regulation 11 or 11א requires one and the special routes of regulations 31 and 43, and whether a particular defect counts is judged outside. Days are whole day numbers on one common count: noticeDay is the day that notice was delivered (ignored if none), latestAsSoonAsPossibleDay the last day that, judged for this case, still counts as as soon as possible (no number of days is set), and decisionDay the day of the Institute's decision. A notice delivered after that last day is read as not delivered as required. claimsCommitteeRecommendedDenial: the claims committee recommended denying this right to benefit. The power is permissive: a true result does not require denial. A false result does not decide other grounds for denying or delaying benefit.",
+  "facts": {
+    "wordingInForceOnRelevantDays": "Bool",
+    "insuredUnderPartB": "Bool",
+    "diedFromInjury": "Bool",
+    "requiresMedicalTreatment": "Bool",
+    "daysUnableToWork": "Nat",
+    "conformingNoticeDelivered": "Bool",
+    "noticeDay": "Nat",
+    "latestAsSoonAsPossibleDay": "Nat",
+    "decisionDay": "Nat",
+    "claimsCommitteeRecommendedDenial": "Bool"
+  },
+  "when": "wordingInForceOnRelevantDays and insuredUnderPartB and (diedFromInjury or requiresMedicalTreatment or daysUnableToWork >= 3) and claimsCommitteeRecommendedDenial and decisionDay > latestAsSoonAsPossibleDay and (not conformingNoticeDelivered or noticeDay > latestAsSoonAsPossibleDay)",
+  "requires": "claimsCommitteeRecommendedDenial and decisionDay > latestAsSoonAsPossibleDay and (not conformingNoticeDelivered or noticeDay > latestAsSoonAsPossibleDay)",
+  "examples": [
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": true},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": false, "daysUnableToWork": 3, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": true},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": false, "daysUnableToWork": 2, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": false},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": true, "requiresMedicalTreatment": false, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": true},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": true, "noticeDay": 110, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": false},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": true, "noticeDay": 111, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": true},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 110, "claimsCommitteeRecommendedDenial": true}, "supports": false},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 111, "claimsCommitteeRecommendedDenial": true}, "supports": true},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": false}, "supports": false},
+    {"input": {"wordingInForceOnRelevantDays": true, "insuredUnderPartB": false, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": false},
+    {"input": {"wordingInForceOnRelevantDays": false, "insuredUnderPartB": true, "diedFromInjury": false, "requiresMedicalTreatment": true, "daysUnableToWork": 0, "conformingNoticeDelivered": false, "noticeDay": 0, "latestAsSoonAsPossibleDay": 110, "decisionDay": 200, "claimsCommitteeRecommendedDenial": true}, "supports": false}
+  ]
+}

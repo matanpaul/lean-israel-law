@@ -1,0 +1,71 @@
+{
+  "source": "R2934082L176:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "ובלבד שמספר התשלומים לא יעלה על 12 תשלומים חודשיים",
+  "effect": "An installment plan for an administrative fine granted on the violator's request is within the 12-monthly-payment limit.",
+  "limits": "Covers only the cap on the number of monthly installments in §7טז(א). Does not model the supervisor's discretion based on the fine amount or other special circumstances, nor the requirement that the plan be a decision of the supervisor. Does not cover the default rule in §7טז(ב) (the plan is void on missed payment, and the balance becomes due), nor the collection rules in §7יז. Assumes an administrative fine (עיצום כספי) under this law exists. The rule sets a ceiling only; it does not state a minimum number of installments beyond at least one payment. The example set is fictional.",
+  "facts": {
+    "requestedByViolator": "Bool",
+    "supervisorGranted": "Bool",
+    "monthlyPayments": "Nat"
+  },
+  "when": "requestedByViolator and supervisorGranted and monthlyPayments >= 1 and monthlyPayments <= 12",
+  "requires": "monthlyPayments > 0",
+  "examples": [
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": true,
+        "monthlyPayments": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": true,
+        "monthlyPayments": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": true,
+        "monthlyPayments": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": true,
+        "monthlyPayments": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": false,
+        "supervisorGranted": true,
+        "monthlyPayments": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": false,
+        "monthlyPayments": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "supervisorGranted": true,
+        "monthlyPayments": 6
+      },
+      "supports": true
+    }
+  ]
+}

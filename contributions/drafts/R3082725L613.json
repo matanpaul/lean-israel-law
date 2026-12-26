@@ -1,0 +1,128 @@
+{
+  "source": "R3082725L613:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": ": (א) המניח עשב, קש או כל חומר לקיח אחד או הנותן שיצטברו, בין דרך צמיחה בין בדרך אחרת, תוך שמונה מטרים מגבול מסילה, דינו - הקנס הקבוע [[בסעיף 61(א)(1) לחוק העונשין]].\n: (ב) בעל מקרקעין או תופשם תוך התחום האמור, המרשה הנחה או הצטברות. של חומר לקיח על המקרקעין שלו או שביודעין לא הסיר חומר לקיח שהונח או שהצטבר עליהם, דינו - הקנס הקבוע [[בסעיף 61(א)(1) לחוק העונשין]].\n: (ג) סעיף זה לא יחול במקרה שהובא חומר לקיח למסילה בהתאם לתקנות מסילות הברזל.",
+  "effect": "Tests whether a person who placed flammable material, or let it gather, within eight metres of a railway boundary falls within §41(א). The stated penalty is the fine in Penal Law §61(א)(1).",
+  "limits": "All facts concern one person and one lot of material at one place. flammableMaterial: it is grass, straw or any other flammable material. placedIt: this person put it there. letItAccumulate: this person let it gather there, by growth or otherwise. outsideOrOnBoundary: the material lies on the railway boundary (גבול מסילה) or outside it; material inside the boundary is not claimed, as the words can be read either way. distanceCm is the shortest distance in centimetres from that boundary to the material; 800, which is eight metres, counts as within. Where the boundary runs (§2) is external. broughtUnderRegulations: this flammable material had been brought to the railway in accordance with the Railway Regulations (תקנות מסילות הברזל), the §41(ג) exception; which regulations and whether they were followed is external. The owner or occupier offence of §41(ב) is not modelled. Mental element, defences, conviction and the amount of the fine are not tested. §50 requires an indictment within one year after the event; whether one can still be filed is not tested. §55 bars punishing a person twice. §46ב applies the Ordinance to local railways with changes required by the line's features, which are not tested. Assumes the amendment named in the heading was in force at the time; its commencement date is not in this source. A false result does not mean the conduct is lawful under other provisions.",
+  "facts": {
+    "flammableMaterial": "Bool",
+    "placedIt": "Bool",
+    "letItAccumulate": "Bool",
+    "outsideOrOnBoundary": "Bool",
+    "distanceCm": "Nat",
+    "broughtUnderRegulations": "Bool"
+  },
+  "when": "flammableMaterial and (placedIt or letItAccumulate) and outsideOrOnBoundary and distanceCm <= 800 and not broughtUnderRegulations",
+  "requires": "distanceCm <= 800 and not broughtUnderRegulations",
+  "examples": [
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 800,
+        "broughtUnderRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 801,
+        "broughtUnderRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 0,
+        "broughtUnderRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": false,
+        "letItAccumulate": true,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": false,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": true,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flammableMaterial": false,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": false,
+        "distanceCm": 500,
+        "broughtUnderRegulations": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flammableMaterial": true,
+        "placedIt": true,
+        "letItAccumulate": false,
+        "outsideOrOnBoundary": true,
+        "distanceCm": 500,
+        "broughtUnderRegulations": true
+      },
+      "supports": false
+    }
+  ]
+}

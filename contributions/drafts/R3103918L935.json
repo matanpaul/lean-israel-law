@@ -1,0 +1,95 @@
+{
+  "source": "R3103918L935:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) פגיעה בעבודה מזכה את המבוטח לריפוי, להחלמה, לשיקום רפואי ולשיקום מקצועי, בהתאם להוראות [[סימן זה]].\n: (א1)(1) על אף האמור בסעיף קטן (א), תושב כהגדרתו [[בחוק ביטוח בריאות]], אינו זכאי לריפוי, להחלמה או לשיקום רפואי כאמור בסעיף קטן (א) לעניין שירותי הבריאות הכלולים [[בתוספת השנייה לחוק ביטוח בריאות]] או בצו לפי [[סעיף 8(ז) לחוק האמור]], ובלבד שהוא זכאי להם לפי [[אותו חוק]]; הוראת סעיף קטן זה לא תחול על נפגע פעולות איבה שזכותו לפי סעיף זה הוחלה מכוח [[חוק התגמולים לנפגעי פעולות איבה]].\n::: (((הוראת שעה מיום 2.7.2024 ועד יום 2.7.2027):)) על אף האמור בסעיף קטן (א), תושב כהגדרתו [[בחוק ביטוח בריאות]], אינו זכאי לריפוי, להחלמה או לשיקום רפואי כאמור בסעיף קטן (א) לעניין שירותי הבריאות הכלולים [[בתוספת השנייה לחוק ביטוח בריאות]] או בצו לפי [[סעיף 8(ז) לחוק האמור]], ובלבד שהוא זכאי להם לפי [[אותו חוק]]; הוראת סעיף קטן זה לא תחול על זכאות למכשירי שיקום וניידות המפורטים [[תוספת 2 חלק 1 פרט 32 לחוק ביטוח בריאות ממלכתי|בצו ביטוח בריאות ממלכתי (תיקון התוספות השנייה והשלישית לחוק), התשפ\"ג-2022]], ועל נפגע פעולות איבה שזכותו לפי סעיף זה הוחלה מכוח [[חוק התגמולים לנפגעי פעולות איבה]].\n:: (2) הזכאות לפי סעיף קטן (א), ממועד הפגיעה ואילך, לעניין שירותי בריאות שאינם כלולים [[חוק ביטוח בריאות|בתוספת השנייה]] או בצו, או לעניין שירותי בריאות החורגים מהמכסה הקבועה לשירותים הכלולים [[-|בתוספת השנייה]] או בצו, לא תיפגע בשל הוראות פסקה (1).",
+  "effect": "המבוטח זכאי לסוג הגמלה הנבדק לפי סעיף 86.",
+  "limits": "insured מציין מבוטח לפי פרק ה', ו-workInjury פגיעה בעבודה. medicalKind מציין ריפוי, החלמה או שיקום רפואי, ו-vocationalRehabilitation שיקום מקצועי. excludedByHealthLaw מציין שסעיף קטן (א1)(1) שולל את הזכאות לשירות הרפואי המסוים, כי הוא כלול בסל והמבוטח זכאי לו לפי חוק ביטוח בריאות, ואין חריג. הבדיקה הזו נעשית מחוץ למודל וכוללת את הוראת השעה לתקופה 2.7.2024 עד 2.7.2027. ההחרגה אינה נוגעת לשיקום מקצועי. היקף הגמלה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insured": "Bool",
+    "workInjury": "Bool",
+    "medicalKind": "Bool",
+    "vocationalRehabilitation": "Bool",
+    "excludedByHealthLaw": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insured and workInjury and (vocationalRehabilitation or (medicalKind and not excludedByHealthLaw))) and not otherArrangement",
+  "requires": "insured and workInjury",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "medicalKind": true,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": false,
+        "workInjury": true,
+        "medicalKind": true,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": false,
+        "medicalKind": true,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "medicalKind": false,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "medicalKind": true,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "medicalKind": false,
+        "vocationalRehabilitation": true,
+        "excludedByHealthLaw": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "medicalKind": true,
+        "vocationalRehabilitation": false,
+        "excludedByHealthLaw": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source": "R3081404L3179:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "ולא יותר מ-40 שקלים חדשים, במהלך ביקור אחד",
+  "effect": "A total copayment for one child's dental treatments under paragraphs (10) to (16) of item 30, during one visit, that is above the per-visit ceiling in force (printed as 40 NIS) is more than item 16 allows.",
+  "limits": "Amounts are agorot. visitChargeAgorot is the total copayment charged to this child for paragraphs (10)-(16) treatments during one visit; onlyParagraphs10to16 means that total holds no first aid (paragraph 9), anaesthesia (paragraph 17) or other service. ageYears is completed years on the visit day. ceilingAgorot is the per-visit ceiling in force for the child's fund or dental corporation that day: the printed 40 NIS as updated on 1 April under s.8(ח) or changed with approval under s.8(א1); below 4000 the rule claims nothing. entitledUnderLaw means the child was entitled to these basket services that day, in Israel (no s.58 waiting period, no entitlement under another enactment, and dental registration where s.32ה requires it). excludedSoldier is a regular-service soldier excluded by s.55 that day. A total at or below the ceiling is not cleared: the 20 NIS per treatment (once even over several visits) or an exemption such as a road-accident or work injury may make it excessive. The first-aid copayment and refunds are not modelled.",
+  "facts": {
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "ageYears": "Nat",
+    "onlyParagraphs10to16": "Bool",
+    "visitChargeAgorot": "Nat",
+    "ceilingAgorot": "Nat"
+  },
+  "when": "entitledUnderLaw and not excludedSoldier and ageYears < 18 and onlyParagraphs10to16 and ceilingAgorot >= 4000 and visitChargeAgorot > ceilingAgorot",
+  "requires": "visitChargeAgorot > 4000",
+  "examples": [
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 4001,
+        "ceilingAgorot": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 4000,
+        "ceilingAgorot": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 17,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 18,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": false,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 4500,
+        "ceilingAgorot": 4500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 4501,
+        "ceilingAgorot": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 3999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "ageYears": 10,
+        "onlyParagraphs10to16": true,
+        "visitChargeAgorot": 6000,
+        "ceilingAgorot": 4000
+      },
+      "supports": false
+    }
+  ]
+}

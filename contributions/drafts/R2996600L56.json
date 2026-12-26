@@ -1,0 +1,79 @@
+{
+  "source": "R2996600L56:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(ב) לא תתקבל הסכמת הורה למסירת ילדו לאימוץ אלא לאחר שחלפו שבעה ימים מיום לידת הילד.\n: (ג) על אף האמור בסעיף קטן (ב), בית המשפט רשאי לאשר כי הסכמה של הורה תתקבל אף אם לא חלפו שבעה ימים מיום לידת הילד, אם מצא כי קבלתה רק בחלוף התקופה האמורה עלולה לסכן את חייו או את בריאותו של ההורה או של הילד; אישור בית המשפט לפי סעיף קטן זה יינתן לפני קבלת ההסכמה ויכול שיינתן בלא נוכחות ההורה.",
+  "effect": "אין לקבל עדיין את הסכמת ההורה למסירת הילד לאימוץ.",
+  "limits": "נבדקים סעיפים קטנים (ב) ו-(ג). parentConsentOffered מציין שהורה מבקש לתת הסכמה למסירת ילדו לאימוץ. daysSinceBirth הוא מספר הימים שחלפו מיום לידת הילד, כשיום הלידה אינו נספר; נדרש שחלפו שבעה. courtApprovedEarly מציין שבית המשפט אישר מראש קבלה מוקדמת, כי המתנה עלולה לסכן את החיים או הבריאות של ההורה או של הילד. שבעה ימים שחלפו אינם מספיקים לבדם: נדרשת גם הסכמה מדעת לפי (א). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "parentConsentOffered": "Bool",
+    "daysSinceBirth": "Nat",
+    "courtApprovedEarly": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(parentConsentOffered and daysSinceBirth < 7 and not courtApprovedEarly) and not otherArrangement",
+  "requires": "parentConsentOffered and not courtApprovedEarly",
+  "examples": [
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 6,
+        "courtApprovedEarly": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentOffered": false,
+        "daysSinceBirth": 6,
+        "courtApprovedEarly": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 6,
+        "courtApprovedEarly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 7,
+        "courtApprovedEarly": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 8,
+        "courtApprovedEarly": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 5,
+        "courtApprovedEarly": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentOffered": true,
+        "daysSinceBirth": 6,
+        "courtApprovedEarly": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

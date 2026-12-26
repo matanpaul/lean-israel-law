@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L1000:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטח שמעבידו משלם דמי ביטוח מופחתים על פי [[סעיף 343]] לא ישולמו לו דמי פגיעה בקשר לפגיעה בעבודה, אך הוא זכאי לתמורת דמי פגיעה ממעבידו.",
+  "effect": "המוסד לא ישלם דמי פגיעה, והמבוטח זכאי לתמורתם מהמעביד.",
+  "limits": "insuredWorkInjury מציין מבוטח שנפגע בעבודה. employerPaysReducedContributions מציין שמעבידו משלם דמי ביטוח מופחתים על פי סעיף 343. otherwiseEligible מציין שמתקיימים במבוטח שאר התנאים לדמי פגיעה, כי התמורה באה במקומם. סכום התמורה, מועד תשלומה ואכיפתה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredWorkInjury": "Bool",
+    "employerPaysReducedContributions": "Bool",
+    "otherwiseEligible": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredWorkInjury and employerPaysReducedContributions and otherwiseEligible) and not otherArrangement",
+  "requires": "insuredWorkInjury and employerPaysReducedContributions",
+  "examples": [
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "employerPaysReducedContributions": true,
+        "otherwiseEligible": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredWorkInjury": false,
+        "employerPaysReducedContributions": true,
+        "otherwiseEligible": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "employerPaysReducedContributions": false,
+        "otherwiseEligible": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "employerPaysReducedContributions": true,
+        "otherwiseEligible": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "employerPaysReducedContributions": true,
+        "otherwiseEligible": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
