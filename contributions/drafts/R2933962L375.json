@@ -1,0 +1,56 @@
+{
+  "source": "R2933962L375:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "העיצום הכספי המפר ישלם את העיצום הכספי בתוך 30 ימים מיום מסירת דרישת התשלום כאמור [[בסעיף 41]]",
+  "effect": "A payment made within 30 days after delivery of the payment demand is timely.",
+  "limits": "Counts the 30 days from delivery of the payment demand under §41; the excerpt does not define delivery or the counting convention for the delivery day, weekends or holidays. §41 itself is not in the excerpt, so the demand's content and its delivery rules are assumed. Does not cover extensions, installment arrangements, or late-payment interest and enforcement (§46 and §47). A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "paymentDay": "Nat"
+  },
+  "when": "demandDelivered and paymentDay <= 30",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentDay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "paymentDay": 10
+      },
+      "supports": false
+    }
+  ]
+}
