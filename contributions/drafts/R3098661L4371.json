@@ -1,0 +1,128 @@
+{
+  "source": "R3098661L4371:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "החישוב לרוחב הכולל של כל דרכי המוצא בעבור אצטדיון ומיתקן ספורט פתוח, היכולים לכלול קירוי חלקי או מלא, המכיל את סך המושבים המצוינים בטור א' בטבלה 3.9.37.2 ב' יהיה מכפלת הערכים בטור א' במקדמי הרוחב בטור ב' בטבלה.",
+  "effect": "For an open stadium or sports facility with 2,000 or more seats, the total clear width of the non-stair egress components (passage, ramp, opening or door) meets the Table 3.9.37.2 B per-seat minimum.",
+  "limits": "The coefficient 0.254×C cm per seat comes from Table 3.9.37.2 B, and C = 1 (ramp slope up to 10%) or 1.10 (steeper) from paragraphs (d)(7)-(8); neither is in the quoted sentence. Passages, openings and doors that are not ramps are entered with slope 0 and are assumed to take C = 1. Stairs (coefficient 0.300×A×B) are not covered. Whether the facility is an open stadium or sports facility (which may be partly or fully roofed), and whether the seats are in a row-seated area (בשטח משורת), are external judgments. Width is the combined net clear width in whole cm and slope is in whole permille, so finer measurements must be rounded conservatively by the user. A single slope is assumed for all the counted components; mixed slopes are not modelled. Other requirements on egress (minimum width of each component, number and distribution of exits, smoke control, other sections) are omitted. A false result does not establish a violation, since other provisions or approved alternatives are not modelled.",
+  "facts": {
+    "openStadiumOrSportsFacility": "Bool",
+    "nonStairEgressComponents": "Bool",
+    "rowSeatedArea": "Bool",
+    "seats": "Nat",
+    "rampSlopePermille": "Nat",
+    "totalClearWidthCm": "Nat"
+  },
+  "when": "openStadiumOrSportsFacility and nonStairEgressComponents and rowSeatedArea and seats >= 2000 and ((rampSlopePermille <= 100 and totalClearWidthCm * 1000 >= seats * 254) or (rampSlopePermille > 100 and totalClearWidthCm * 10000 >= seats * 2794))",
+  "requires": "seats >= 2000 and totalClearWidthCm * 1000 >= seats * 254",
+  "examples": [
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 508
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 507
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 1999,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 100,
+        "totalClearWidthCm": 508
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 101,
+        "totalClearWidthCm": 558
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 101,
+        "totalClearWidthCm": 559
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": false,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": false,
+        "rowSeatedArea": true,
+        "seats": 2000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": false,
+        "seats": 2000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openStadiumOrSportsFacility": true,
+        "nonStairEgressComponents": true,
+        "rowSeatedArea": true,
+        "seats": 10000,
+        "rampSlopePermille": 0,
+        "totalClearWidthCm": 2540
+      },
+      "supports": true
+    }
+  ]
+}
