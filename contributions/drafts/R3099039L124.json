@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L124:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רשות הרישוי לא תיתן רישיון נהיגה לאדם שהורשע, בפסק דין סופי, בעבירה לפי [[פקודת הסמים]], כל עוד לא חלפה שנה ממועד הרשעתו כאמור",
+  "effect": "The licensing authority may not grant this applicant a driving licence.",
+  "limits": "Covers only the one-year bar in §11א(א) for a final conviction under the Dangerous Drugs Ordinance (פקודת הסמים המסוכנים). Assumes the offence is one defined under that ordinance and the conviction is final, meaning no appeal remains. Assumes months are counted whole from the conviction date and that the bar is tested when the licence would be granted. Omits the court's power to order otherwise on special circumstances (court relief is modelled as a single Bool, not its standard). Omits the exemptions in §11א(ב) beyond the two modelled here: renewal of a licence previously held and a court disqualification under §37א of the Dangerous Drugs Ordinance. Does not address other grounds for refusal under the Ordinance, §11, §12 or §12א, or the 'new driver' rules. A failed test leaves other grounds open.",
+  "facts": {
+    "convictionFinal": "Bool",
+    "drugOrdinanceOffence": "Bool",
+    "monthsSinceConviction": "Nat",
+    "courtRelief": "Bool",
+    "renewalOfHeldLicense": "Bool",
+    "disqualifiedUnder37A": "Bool"
+  },
+  "when": "convictionFinal and drugOrdinanceOffence and monthsSinceConviction < 12 and not courtRelief and not renewalOfHeldLicense and not disqualifiedUnder37A",
+  "requires": "monthsSinceConviction < 12",
+  "examples": [
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 6,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 11,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 12,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 6,
+        "courtRelief": true,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 6,
+        "courtRelief": false,
+        "renewalOfHeldLicense": true,
+        "disqualifiedUnder37A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 6,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionFinal": false,
+        "drugOrdinanceOffence": true,
+        "monthsSinceConviction": 6,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionFinal": true,
+        "drugOrdinanceOffence": false,
+        "monthsSinceConviction": 3,
+        "courtRelief": false,
+        "renewalOfHeldLicense": false,
+        "disqualifiedUnder37A": false
+      },
+      "supports": false
+    }
+  ]
+}
