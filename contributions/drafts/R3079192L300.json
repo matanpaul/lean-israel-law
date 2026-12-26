@@ -1,0 +1,79 @@
+{
+  "source": "R3079192L300:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "משטרת ישראל תמסור מידע ממרשם התעבורה המינהלי לגופים ולבעלי התפקידים המנויים [[בתוספת השלישית]], לשם מילוי תפקידיהם ובהתאם לתנאים הקבועים [[בתוספת האמורה]], אם נקבעו.",
+  "effect": "The police must release registry information to this listed requester for its duties.",
+  "limits": "Only subsection (א) is covered. The contents of the Third Schedule are not in the passage, so whether a given body is listed is an external fact. The schedule's conditions (the conditionsSet and conditionsMet facts) are not known and are modelled only as a yes/no flag. The rule does not define what counts as a function (תפקיד) or how the police verify that a request is for those duties. It does not address the form or timing of release. Subsection (ב), which lets the minister amend the schedule by order, is omitted and can change the list. Section 31 (secrecy and use limits) and section 34 (deletion of entries, including the bar on disclosing deleted entries in subsection (ד)) are not modelled and may restrict release. The rule is read as a mandatory duty (תמסור). A failed test leaves other grounds open.",
+  "facts": {
+    "requesterListed": "Bool",
+    "forDuties": "Bool",
+    "conditionsSet": "Bool",
+    "conditionsMet": "Bool"
+  },
+  "when": "requesterListed and forDuties and (not conditionsSet or conditionsMet)",
+  "requires": "requesterListed",
+  "examples": [
+    {
+      "input": {
+        "requesterListed": true,
+        "forDuties": true,
+        "conditionsSet": false,
+        "conditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterListed": true,
+        "forDuties": false,
+        "conditionsSet": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterListed": false,
+        "forDuties": true,
+        "conditionsSet": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterListed": true,
+        "forDuties": true,
+        "conditionsSet": true,
+        "conditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterListed": true,
+        "forDuties": true,
+        "conditionsSet": true,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterListed": true,
+        "forDuties": false,
+        "conditionsSet": true,
+        "conditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterListed": false,
+        "forDuties": false,
+        "conditionsSet": false,
+        "conditionsMet": true
+      },
+      "supports": false
+    }
+  ]
+}
