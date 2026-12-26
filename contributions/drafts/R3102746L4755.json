@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L4755:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ולא פחות מ-50 מ\"מ ממרכז הסרן או הצמד האחורי לכיוון החלק הקדמי",
+  "effect": "The fifth wheel placement satisfies the 50 mm minimum forward offset of this section.",
+  "limits": "Models only the 50 mm minimum forward offset from the rear axle center or rear tandem pair center, for a towing vehicle without a self-loading crane. Not modeled: the ISO 1726 positioning standard in Part A of the Second Schedule (the regulation requires it for all towers, so a compliant offset alone does not prove full compliance); the stability and no-movement requirement in clause (a); the fifth wheel type and Part C dimensions in clause (d); and the neck and pin geometry. The crane-tower exemption is read as applying only to the 50 mm clause, with ISO 1726 still governing. The 'towing vehicle' term is assumed to match the regulation's definition. forwardOffsetMm is a Nat, so a fifth wheel at or behind the reference center is entered as 0. Clause (b) is repealed and excluded. A failed test leaves other grounds open.",
+  "facts": {
+    "towingVehicle": "Bool",
+    "selfLoadingCrane": "Bool",
+    "forwardOffsetMm": "Nat"
+  },
+  "when": "towingVehicle and not selfLoadingCrane and forwardOffsetMm >= 50",
+  "requires": "towingVehicle",
+  "examples": [
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": false,
+        "forwardOffsetMm": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": false,
+        "forwardOffsetMm": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": false,
+        "forwardOffsetMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": false,
+        "forwardOffsetMm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": true,
+        "forwardOffsetMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towingVehicle": true,
+        "selfLoadingCrane": true,
+        "forwardOffsetMm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "towingVehicle": false,
+        "selfLoadingCrane": false,
+        "forwardOffsetMm": 120
+      },
+      "supports": false
+    }
+  ]
+}
