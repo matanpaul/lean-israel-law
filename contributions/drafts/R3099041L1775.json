@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L1775:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי מוסד תכנון שהפקיד תכנית, לאשר מתן היתר על פי תכנית שהפקיד אף אם אינו בהתאם לתכנית בת תוקף, אם נתקיימו שניים אלה",
+  "effect": "Under section 97א(א), the depositing institution may approve a permit under its deposited plan against the plan in force only if the plan in force was approved before 1 January 1950 and either no objection was filed by the end of the deposit period or the permit cannot affect the decision on one that was.",
+  "limits": "Assumes the permit matches the deposited plan. Other permit conditions are left out. Whether a permit affects an objection decision is a legal judgment.",
+  "facts": {
+    "institutionDepositedPlan": "Bool",
+    "oldPlanApprovedBefore1950": "Bool",
+    "depositPeriodEnded": "Bool",
+    "objectionFiled": "Bool",
+    "affectsObjectionDecision": "Bool"
+  },
+  "when": "institutionDepositedPlan and oldPlanApprovedBefore1950 and ((depositPeriodEnded and not objectionFiled) or (objectionFiled and not affectsObjectionDecision))",
+  "requires": "oldPlanApprovedBefore1950",
+  "examples": [
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": true,
+        "objectionFiled": false,
+        "affectsObjectionDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": true,
+        "objectionFiled": true,
+        "affectsObjectionDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": false,
+        "objectionFiled": true,
+        "affectsObjectionDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": true,
+        "objectionFiled": true,
+        "affectsObjectionDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": false,
+        "objectionFiled": false,
+        "affectsObjectionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": false,
+        "depositPeriodEnded": true,
+        "objectionFiled": false,
+        "affectsObjectionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": false,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": true,
+        "objectionFiled": false,
+        "affectsObjectionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionDepositedPlan": true,
+        "oldPlanApprovedBefore1950": true,
+        "depositPeriodEnded": false,
+        "objectionFiled": false,
+        "affectsObjectionDecision": true
+      },
+      "supports": false
+    }
+  ]
+}
