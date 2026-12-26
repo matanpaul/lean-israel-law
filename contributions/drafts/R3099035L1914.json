@@ -1,0 +1,70 @@
+{
+  "source": "R3099035L1914:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "(א) הוגשה לבית המשפט בקשת הכרה בהליך זר, יכיר בית המשפט בהליך זר כהליך זר עיקרי או כהליך זר משני, אם שוכנע כי מתקיימים כל אלה:\n:: (1) ההליך הוא הליך זר עיקרי או הליך זר משני;\n:: (2) מגיש בקשת ההכרה הוא בעל תפקיד זר.",
+  "effect": "The court is to recognize the foreign proceeding, as either a foreign main or a foreign secondary proceeding.",
+  "limits": "The court's being persuaded is an external judicial finding taken as input, not derived from evidence. The meanings of foreign proceeding, main proceeding, secondary proceeding and foreign representative are external and not modelled. The model does not decide which of the two classifications applies. Section 301(b) (reliance on documents filed under section 300(b)) and section 301(c) (deciding as early as possible) are omitted. Filing requirements under section 300 and any exception or ground for refusal in other provisions, such as public policy, were not examined and are not modelled. The consequences of recognition (sections 302-303) and interim relief (section 304) are omitted. A false result means only that this passage does not support recognition; it does not state that recognition is prohibited.",
+  "facts": {
+    "recognitionApplicationFiled": "Bool",
+    "courtPersuadedForeignMainProceeding": "Bool",
+    "courtPersuadedForeignSecondaryProceeding": "Bool",
+    "courtPersuadedApplicantIsForeignRepresentative": "Bool"
+  },
+  "when": "recognitionApplicationFiled and (courtPersuadedForeignMainProceeding or courtPersuadedForeignSecondaryProceeding) and courtPersuadedApplicantIsForeignRepresentative",
+  "requires": "recognitionApplicationFiled and courtPersuadedApplicantIsForeignRepresentative",
+  "examples": [
+    {
+      "input": {
+        "recognitionApplicationFiled": true,
+        "courtPersuadedForeignMainProceeding": true,
+        "courtPersuadedForeignSecondaryProceeding": false,
+        "courtPersuadedApplicantIsForeignRepresentative": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognitionApplicationFiled": true,
+        "courtPersuadedForeignMainProceeding": false,
+        "courtPersuadedForeignSecondaryProceeding": true,
+        "courtPersuadedApplicantIsForeignRepresentative": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognitionApplicationFiled": true,
+        "courtPersuadedForeignMainProceeding": false,
+        "courtPersuadedForeignSecondaryProceeding": false,
+        "courtPersuadedApplicantIsForeignRepresentative": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognitionApplicationFiled": true,
+        "courtPersuadedForeignMainProceeding": true,
+        "courtPersuadedForeignSecondaryProceeding": false,
+        "courtPersuadedApplicantIsForeignRepresentative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognitionApplicationFiled": true,
+        "courtPersuadedForeignMainProceeding": false,
+        "courtPersuadedForeignSecondaryProceeding": true,
+        "courtPersuadedApplicantIsForeignRepresentative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognitionApplicationFiled": false,
+        "courtPersuadedForeignMainProceeding": true,
+        "courtPersuadedForeignSecondaryProceeding": false,
+        "courtPersuadedApplicantIsForeignRepresentative": true
+      },
+      "supports": false
+    }
+  ]
+}
