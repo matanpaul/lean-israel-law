@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L421:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רשות תימרור מקומית רשאית להתנות חניה בתשלום בדרך אף אם אבני השפה לא סומנו לסירוגין בצבע כחול",
+  "effect": "The local traffic authority may make parking on this road payable without blue curb marking when the curb stones are shaped stone and the required payment signs are placed.",
+  "limits": "Covers only the clause for paid parking on a road where curb stones are not marked blue, and only the shaped-stone case in paragraph (a)(1). The quote is the power clause. The condition itself is on the next line of the source, which is not in the quote. Paragraph (b) says the exemption from blue marking in the (a)(1) case applies only if the authority places signs 626 or 627, signs 439 or S-51, and sign 629 with payment information, with no more than 60 metres between signs or payment stations. The fact requiredSignsPlaced compresses all of that into one Bool. I read paragraph (b) as a condition on the (a)(1) power, which is an interpretive reading. Not covered: paragraph (a)(2) (payment station beside every space) and (a)(3) (road works with sign 901). Does not address whether a shaped-stone curb needs any further description. Does not cover payment-station definitions, payment hours, or any other traffic rule. Based on the Wikisource revision pinned in the source hash, not the official Reshumot text. Amendments after that revision are not checked.",
+  "facts": {
+    "localAuthority": "Bool",
+    "curbStonesExist": "Bool",
+    "shapedStoneCurb": "Bool",
+    "requiredSignsPlaced": "Bool"
+  },
+  "when": "localAuthority and curbStonesExist and shapedStoneCurb and requiredSignsPlaced",
+  "requires": "curbStonesExist",
+  "examples": [
+    {
+      "input": {
+        "localAuthority": true,
+        "curbStonesExist": true,
+        "shapedStoneCurb": true,
+        "requiredSignsPlaced": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthority": false,
+        "curbStonesExist": true,
+        "shapedStoneCurb": true,
+        "requiredSignsPlaced": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "curbStonesExist": true,
+        "shapedStoneCurb": false,
+        "requiredSignsPlaced": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "curbStonesExist": true,
+        "shapedStoneCurb": true,
+        "requiredSignsPlaced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "curbStonesExist": false,
+        "shapedStoneCurb": false,
+        "requiredSignsPlaced": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": false,
+        "curbStonesExist": false,
+        "shapedStoneCurb": false,
+        "requiredSignsPlaced": false
+      },
+      "supports": false
+    }
+  ]
+}
