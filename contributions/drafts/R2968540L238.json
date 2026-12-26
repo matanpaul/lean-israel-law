@@ -1,0 +1,79 @@
+{
+  "source": "R2968540L238:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "כל דבר בחוזה ביטוח מפני חבות כלפי צד שלישי, הבא, במישרין או בעקיפין, לבטל את החוזה, או לשנות זכויותיהם של הצדדים לפיו, אם יקרה אחד המקרים האמורים",
+  "effect": "A policy term that cancels the contract or changes the parties' rights because a section 29 or 30 event occurred has no effect.",
+  "limits": "Covers only third-party liability insurance contracts under this Ordinance. The events in sections 29 and 30 are defined in those sections, which are not in this passage; the draft treats them as one input fact. Section 38 excludes a voluntary company dissolution made only for restructuring or merger, and cases under section 9(1), (2) and (4) of the Severance Pay Ordinance 1947; the draft models these as one excludedCase fact without splitting them. The draft does not decide whether an event actually occurred. Assumes the term is in the contract and is not a separate valid rule. Does not analyse the 'indirectly' (בעקיפין) wording beyond taking it as covered. Does not address section 32 or 37 consequences. A failed test leaves other grounds open.",
+  "facts": {
+    "thirdPartyLiabilityPolicy": "Bool",
+    "termCancelsOrAltersRights": "Bool",
+    "insolvencyEventOccurred": "Bool",
+    "excludedCase": "Bool"
+  },
+  "when": "thirdPartyLiabilityPolicy and termCancelsOrAltersRights and insolvencyEventOccurred and not excludedCase",
+  "requires": "thirdPartyLiabilityPolicy",
+  "examples": [
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": true,
+        "insolvencyEventOccurred": true,
+        "excludedCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": true,
+        "insolvencyEventOccurred": false,
+        "excludedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": false,
+        "insolvencyEventOccurred": true,
+        "excludedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": false,
+        "termCancelsOrAltersRights": true,
+        "insolvencyEventOccurred": true,
+        "excludedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": true,
+        "insolvencyEventOccurred": true,
+        "excludedCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": false,
+        "insolvencyEventOccurred": false,
+        "excludedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyLiabilityPolicy": true,
+        "termCancelsOrAltersRights": true,
+        "insolvencyEventOccurred": false,
+        "excludedCase": true
+      },
+      "supports": false
+    }
+  ]
+}
