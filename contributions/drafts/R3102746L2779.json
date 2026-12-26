@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L2779:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוא בוגר בית ספר להכשרה מקצועית למורים מוסמכים לנהיגה אשר אושר על ידי רשות הרישוי ובהתאם לתכנית לימודים שאושרה על ידיה",
+  "effect": "The ordinary driving-instructor license is refused for lack of approved-school graduation.",
+  "limits": "Models only the general license under §248(א)(1). Tractor applications (§248(ב)) and theoretical-instruction permits or licenses (§248(ג)) follow other tracks and are excluded by the drivingLicenseApplication fact. The exemptionGranted fact is an input for the discretionary exemption in §250(א), which is a separate rule and not modeled here. Assumes the applicant has no other missing condition from §248(א)(2) or (4), since those are not tested. Whether a school was approved and whether its curriculum was approved are treated as one fact, approvedSchoolGraduate. A failed test leaves other grounds open.",
+  "facts": {
+    "drivingLicenseApplication": "Bool",
+    "approvedSchoolGraduate": "Bool",
+    "exemptionGranted": "Bool"
+  },
+  "when": "drivingLicenseApplication and not approvedSchoolGraduate and not exemptionGranted",
+  "requires": "drivingLicenseApplication",
+  "examples": [
+    {
+      "input": {
+        "drivingLicenseApplication": true,
+        "approvedSchoolGraduate": false,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingLicenseApplication": true,
+        "approvedSchoolGraduate": true,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingLicenseApplication": true,
+        "approvedSchoolGraduate": false,
+        "exemptionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingLicenseApplication": true,
+        "approvedSchoolGraduate": true,
+        "exemptionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingLicenseApplication": false,
+        "approvedSchoolGraduate": false,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingLicenseApplication": false,
+        "approvedSchoolGraduate": true,
+        "exemptionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
