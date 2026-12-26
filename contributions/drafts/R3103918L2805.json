@@ -1,0 +1,55 @@
+{
+  "source": "R3103918L2805:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ולגבי חטוף או נעדר שהוא הורה לילד - סך של 9,503 שקלים חדשים, והכול כשהוא מחולק ב-30",
+  "effect": "Sets the statutory minimum daily compensation for a parent hostage or missing person at 9,503 NIS divided by 30.",
+  "limits": "Covers only the defined minimum amount (התגמול המזערי) for a hostage or missing person who is a parent. Does not compute the actual daily amount, which under §295י3 can be higher based on earlier income. Assumes the amounts are the current figures; §295י6 may update them. The term 'הורה לילד' (parent of a child) is not defined in this line and is treated as an input. 'חטוף או נעדר' is incorporated by reference from §295י (סימן א') and is not reproduced here; the 18 March 2024 status condition is taken from this line. §295י4 excludes soldiers and certain security-force members; the fact isSoldierOrSecurityForce models that exclusion, but the exact statutory definitions are external. The division by 30 is stated in the effect text and not evaluated by the formula. A failed test leaves other grounds open.",
+  "facts": {
+    "hostageOrMissingOn18March2024": "Bool",
+    "isParentOfChild": "Bool",
+    "isSoldierOrSecurityForce": "Bool"
+  },
+  "when": "hostageOrMissingOn18March2024 and isParentOfChild and not isSoldierOrSecurityForce",
+  "requires": "hostageOrMissingOn18March2024 and not isSoldierOrSecurityForce",
+  "examples": [
+    {
+      "input": {
+        "hostageOrMissingOn18March2024": true,
+        "isParentOfChild": true,
+        "isSoldierOrSecurityForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hostageOrMissingOn18March2024": true,
+        "isParentOfChild": false,
+        "isSoldierOrSecurityForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hostageOrMissingOn18March2024": false,
+        "isParentOfChild": true,
+        "isSoldierOrSecurityForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hostageOrMissingOn18March2024": true,
+        "isParentOfChild": true,
+        "isSoldierOrSecurityForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hostageOrMissingOn18March2024": false,
+        "isParentOfChild": false,
+        "isSoldierOrSecurityForce": false
+      },
+      "supports": false
+    }
+  ]
+}
