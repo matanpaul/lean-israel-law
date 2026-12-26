@@ -1,0 +1,71 @@
+{
+  "source": "R2932109L66:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "החלטת השרים בבקשה תינתן לא יאוחר מ-90 ימים מיום הגשתה או מיום קבלת המסמך האחרון הנדרש לפי תקנות אלה, לפי המאוחר מביניהם.",
+  "effect": "A ministers' decision made within 90 days of the later of the filing date and the last required document date is timely under §4(c).",
+  "limits": "Assumes the request is a licence or renewal request under §4(a) and that the day counts are calendar days measured from the stated dates. Assumes the decision is the joint decision of both ministers under §4(b). Does not decide whether the 90-day limit is mandatory or what follows if it is missed. Does not determine when the last required document was received; the day counts are taken as given. The rule uses the later of the two dates, so the window is open if either count is 90 or less. Does not cover the temporary licence in §5(c) or any other deadline.",
+  "facts": {
+    "licenceRequest": "Bool",
+    "filingToDecisionDays": "Nat",
+    "lastDocToDecisionDays": "Nat"
+  },
+  "when": "licenceRequest and (filingToDecisionDays <= 90 or lastDocToDecisionDays <= 90)",
+  "requires": "licenceRequest",
+  "examples": [
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 90,
+        "lastDocToDecisionDays": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 91,
+        "lastDocToDecisionDays": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 120,
+        "lastDocToDecisionDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 60,
+        "lastDocToDecisionDays": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 200,
+        "lastDocToDecisionDays": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequest": false,
+        "filingToDecisionDays": 10,
+        "lastDocToDecisionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequest": true,
+        "filingToDecisionDays": 0,
+        "lastDocToDecisionDays": 0
+      },
+      "supports": true
+    }
+  ]
+}
