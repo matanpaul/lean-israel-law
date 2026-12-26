@@ -1,0 +1,87 @@
+{
+  "source": "R3085783L530:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "יבואן ישיר ייתן שירותי תחזוקה לכל רכב מתוצר שהוא מייבא",
+  "effect": "The direct importer must provide maintenance services for this vehicle.",
+  "limits": "Models only clause (א), for one vehicle at a time. The maintenance content and timing are defined by the rules under §41(א)(5), which are not in this passage and are not modeled. ownMakerVehicle is my reading of 'מתוצר' (vehicle of the manufacturer's production that the importer represents); this is an unverified interpretation. The mobile-machine header is simplified: underTemporaryOrder is a Bool standing in for 'imported under the temporary order within four years from 19.8.2025'; the date arithmetic is not modeled. The header's sentence on non-mobile vehicles is not modeled beyond the carve-out. Indirect importers (§47(ב)) and small importers (§47(ג)) are out of scope. A failed test would leave the other grounds open.",
+  "facts": {
+    "directImporter": "Bool",
+    "vehicleImported": "Bool",
+    "ownMakerVehicle": "Bool",
+    "isMobileMachine": "Bool",
+    "underTemporaryOrder": "Bool"
+  },
+  "when": "directImporter and vehicleImported and ownMakerVehicle and ((not isMobileMachine) or underTemporaryOrder)",
+  "requires": "vehicleImported",
+  "examples": [
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": true,
+        "ownMakerVehicle": true,
+        "isMobileMachine": false,
+        "underTemporaryOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporter": false,
+        "vehicleImported": true,
+        "ownMakerVehicle": true,
+        "isMobileMachine": false,
+        "underTemporaryOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": false,
+        "ownMakerVehicle": true,
+        "isMobileMachine": false,
+        "underTemporaryOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": true,
+        "ownMakerVehicle": false,
+        "isMobileMachine": false,
+        "underTemporaryOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": true,
+        "ownMakerVehicle": true,
+        "isMobileMachine": true,
+        "underTemporaryOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": true,
+        "ownMakerVehicle": true,
+        "isMobileMachine": true,
+        "underTemporaryOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporter": true,
+        "vehicleImported": true,
+        "ownMakerVehicle": true,
+        "isMobileMachine": false,
+        "underTemporaryOrder": true
+      },
+      "supports": true
+    }
+  ]
+}
