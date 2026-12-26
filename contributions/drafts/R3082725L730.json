@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L730:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יפעיל אדם, בעצמו או באמצעות אחר, מסילת ברזל מקומית, אלא אם כן ניתן לו היתר הפעלה מאת המנהל לגבי אותה מסילת ברזל מקומית או שהוא מפעיל את מסילת הברזל המקומית מטעם מי שניתן לו היתר הפעלה כאמור, ובהתאם לתנאים ולמגבלות שנקבעו בהיתר ההפעלה.",
+  "effect": "Operating this local railway satisfies the permit requirement of this section.",
+  "limits": "Covers only the permit requirement in the operating prohibition. Assumes the railway is a local railway as defined in the chapter (definition not checked here). Treats ownPermitForRailway as a permit issued by the Director for this specific railway, and operatesForPermitHolder as acting for a holder of such a permit; it does not check that the holder's permit is still valid at the time. Does not cover permit validity periods (§46ה), transfer or pledge limits (§46ו), issuance conditions (§46ז), or the Director's power to set conditions (§46ח). Does not test whether the operator's conditions compliance is actually met; that is an input. Does not address penalties or other offences. The reading of 'operates on behalf of' (מטעם) is assumed to mean an operating agent or contractor for the holder. Examples are fictional.",
+  "facts": {
+    "isLocalRailway": "Bool",
+    "ownPermitForRailway": "Bool",
+    "operatesForPermitHolder": "Bool",
+    "withinPermitConditions": "Bool"
+  },
+  "when": "isLocalRailway and (ownPermitForRailway or operatesForPermitHolder) and withinPermitConditions",
+  "requires": "isLocalRailway",
+  "examples": [
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": true,
+        "operatesForPermitHolder": false,
+        "withinPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": false,
+        "operatesForPermitHolder": true,
+        "withinPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": false,
+        "operatesForPermitHolder": false,
+        "withinPermitConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": true,
+        "operatesForPermitHolder": false,
+        "withinPermitConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": false,
+        "operatesForPermitHolder": true,
+        "withinPermitConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalRailway": false,
+        "ownPermitForRailway": true,
+        "operatesForPermitHolder": false,
+        "withinPermitConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalRailway": true,
+        "ownPermitForRailway": true,
+        "operatesForPermitHolder": true,
+        "withinPermitConditions": true
+      },
+      "supports": true
+    }
+  ]
+}
