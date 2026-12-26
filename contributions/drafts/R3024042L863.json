@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L863:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": ": (ב) לא נמסרה חוות הדעת במועד האמור [[בתקנה 108]], תדון הוועדה המקומית בבקשה ותיתן את החלטתה בתוך 90 ימים ממועד קליטת הבקשה כאמור [[בתקנה 107]].",
+  "effect": "כשחוות דעת המהנדס לא נמסרה במועד תקנה 108, החלטת הוועדה המקומית בבקשה להקלה או לשימוש חורג ניתנה בתוך 90 הימים מקליטת הבקשה.",
+  "limits": "הכלל בוחן רק את מועד ההחלטה בתקנת משנה (ב), לפי מספר ימים שלם מיום הקליטה. אינו קובע אם הקליטה נעשתה, כולל קליטה מכוח תקנה 107(ג), ואינו מכריע אם חוות הדעת ניתנה במועד לפי תקנה 108. אינו בוחן את מועד 45 הימים בתקנת משנה (א) כשיש התנגדות, את חובת ההחלטה המנומקת והמשלוח בתקנת משנה (ג), דרך ספירת הימים, עצירת מניין או תוצאת איחור. נותר פתוח אם תקנת משנה (ב) חלה גם כשלא הוגשה התנגדות. כשהכלל אינו נתמך, ייתכן שהוראה אחרת חלה.",
+  "facts": {
+    "reliefOrNonconformingUseRequest": "Bool",
+    "intakeCompleted": "Bool",
+    "engineerOpinionOnTime": "Bool",
+    "daysFromIntakeToDecision": "Nat"
+  },
+  "when": "reliefOrNonconformingUseRequest and intakeCompleted and not engineerOpinionOnTime and daysFromIntakeToDecision <= 90",
+  "requires": "daysFromIntakeToDecision <= 90",
+  "examples": [
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 89
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": true,
+        "daysFromIntakeToDecision": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": true,
+        "daysFromIntakeToDecision": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": false,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": false,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefOrNonconformingUseRequest": true,
+        "intakeCompleted": true,
+        "engineerOpinionOnTime": false,
+        "daysFromIntakeToDecision": 0
+      },
+      "supports": true
+    }
+  ]
+}
