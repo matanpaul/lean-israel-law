@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L3314:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(2) למונית - בתום שתים עשרה שנים משנת ייצורה",
+  "effect": "A taxi whose age since its manufacturing year has reached twelve years cannot be newly registered or have its licence renewed.",
+  "limits": "Source: subparagraph (א)(2) of §281, pinned line 3317. The clause says 'בתום שתים עשרה שנים משנת ייצורה', which is read here as age >= 12 years counted as the licensing year minus the manufacturing year. The exact boundary (whether year 12 itself is covered) is an interpretive choice and is not settled by the text alone. Assumes 'למונית' means a taxi as defined in the regulations and that the registration or renewal request is the event being judged. Subparagraph (ב) allows a six-month licence for a taxi at ten years if a certificate is shown, so ages 10 and 11 are not decided by this rule, and the interaction with the twelve-year bar is not modelled. Does not address private cars, ambulances, buses, or the other vehicle classes in (א)(1) and (א)(3)-(7). Does not address subparagraph (ג) renewal lapse rules or subparagraph (ד) exemptions. A failed test leaves other grounds open.",
+  "facts": {
+    "isTaxi": "Bool",
+    "yearsSinceManufacture": "Nat"
+  },
+  "when": "isTaxi and yearsSinceManufacture >= 12",
+  "requires": "isTaxi",
+  "examples": [
+    {
+      "input": {
+        "isTaxi": true,
+        "yearsSinceManufacture": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "yearsSinceManufacture": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "yearsSinceManufacture": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "yearsSinceManufacture": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": true,
+        "yearsSinceManufacture": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": false,
+        "yearsSinceManufacture": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxi": false,
+        "yearsSinceManufacture": 15
+      },
+      "supports": false
+    }
+  ]
+}
