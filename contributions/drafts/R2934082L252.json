@@ -1,0 +1,117 @@
+{
+  "source": "R2934082L252:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "(ב) שר המשפטים, בהסכמת השר ובהתייעצות עם השר לביטחון הפנים, ובאישור הוועדה, רשאי להתקין תקנות בעניינים אלה:\n:: (1) אופן התקנת מצלמות במעונות יום לפעוטות והפעלתן;\n:: (2) סוג המצלמות שיותקנו, וכן שימוש בטכנולוגיות המצמצמות פגיעה בפרטיות, לרבות הוראות מעבר לגבי מצלמות שהיו מותקנות במעון יום לפעוטות במועד שבו חלה חובת התקנתן;\n:: (3) הוראות לעניין שמירת הצילומים ואבטחתם, לרבות לעניין אבטחת המידע, הגנת הסייבר, סיסמאות, גישה למידע ושיבוש מידע; תקנות לפי פסקה זו טעונות גם התייעצות עם מערך הסייבר הלאומי;\n:: (4) התקופה שבה יישמרו הצילומים, שלא תעלה על 90 ימים ולא תפחת מ-30 ימים.",
+  "effect": "שר המשפטים רשאי לקבוע את תקופת שמירת הצילומים.",
+  "limits": "נבדק רק סעיף קטן (ב), לעניין פסקה (4). ministerConsented מציין הסכמה של השר הממונה. securityMinisterConsulted מציין התייעצות עם השר לביטחון הפנים. committeeApproved מציין אישור של הוועדה. retentionDays היא התקופה שנקבעת לשמירת הצילומים, בין 30 ל-90 ימים כולל. התקנות לפי פסקאות (1) עד (3), והתייעצות עם מערך הסייבר, אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "ministerConsented": "Bool",
+    "securityMinisterConsulted": "Bool",
+    "committeeApproved": "Bool",
+    "retentionDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(ministerConsented and securityMinisterConsulted and committeeApproved and retentionDays >= 30 and retentionDays <= 90) and not otherArrangement",
+  "requires": "ministerConsented",
+  "examples": [
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerConsented": false,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": false,
+        "committeeApproved": true,
+        "retentionDays": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": false,
+        "retentionDays": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 91,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 89,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerConsented": true,
+        "securityMinisterConsulted": true,
+        "committeeApproved": true,
+        "retentionDays": 90,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

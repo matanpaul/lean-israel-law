@@ -1,0 +1,296 @@
+{
+  "source": "R3081404L1391:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "אפרזיס של LDL‏ (LOW DENSITY LIPOPROTEIN) לחולים עם היפרכולסטרולמיה משפחתית ובהתקיים אחד מאלה:\n::: (א) החולה הוא הומוזיגוט למחלה, עם ערכי LDL גבוהים מ-‎500 mg/dl;\n::: (ב) החולה הוא הטרוזיגוט למחלה, בלא עדות למחלת לב כלילית אשר למרות טיפול תרופתי מרבי נותר עם ערכי LDL הגבוהים מ-‎300 mg/dl;\n::: (ג) החולה הוא הטרוזיגוט למחלה, עם מחלת לב כלילית אשר למרות טיפול תרופתי מרבי נותר עם ערכי LDL הגבוהים מ-‎mg/dl 200.",
+  "effect": "Tests whether LDL apheresis for an insured with familial hypercholesterolaemia is within item 6(b)(11) of the health basket: LDL above 500 mg/dl for a homozygote, or for a heterozygote despite maximal drug treatment above 300 with no evidence of coronary heart disease or above 200 with that disease.",
+  "limits": "All facts concern one patient and one requested apheresis. insured means a resident entitled under this law. familialHypercholesterolaemia, homozygous and heterozygous describe this patient's disease. ldlMgDl is the patient's LDL level relied on for this request, in whole mg/dl, with a fraction rounded down. onMaximalDrugTreatment means that level remains despite maximal drug treatment; the text states this only for heterozygotes. noCoronaryEvidence means there is no evidence of coronary heart disease, and coronaryDisease that the patient has it; where there is some evidence but no established disease, set both false, and the rule claims nothing for a heterozygote. Diagnosis, genotype, what counts as maximal treatment and when LDL is measured are clinical judgments. wordingInForce means the quoted wording applied on that date; the staged text does not date it. section3dMet means this treatment is given in Israel and medical judgment supports it (section 3(d)); the standards of quality, time, distance and funding there are not decided. generalBarApplies means one of these applies to this person for this service on that date: another enactment entitles the person to it (section 3(a)); regular military service, other than compulsory service without pay (section 55(a)); section 58 denies the person services; or section 3A(e)(1) denies them for a period before a late residency application, whose refunds are not modelled. Frequency, duration, payment and provider are not decided. A false result leaves other grounds open.",
+  "facts": {
+    "insured": "Bool",
+    "ldlApheresis": "Bool",
+    "familialHypercholesterolaemia": "Bool",
+    "homozygous": "Bool",
+    "heterozygous": "Bool",
+    "noCoronaryEvidence": "Bool",
+    "coronaryDisease": "Bool",
+    "onMaximalDrugTreatment": "Bool",
+    "ldlMgDl": "Nat",
+    "wordingInForce": "Bool",
+    "section3dMet": "Bool",
+    "generalBarApplies": "Bool"
+  },
+  "when": "insured and ldlApheresis and familialHypercholesterolaemia and ((homozygous and ldlMgDl > 500) or (heterozygous and onMaximalDrugTreatment and ((noCoronaryEvidence and ldlMgDl > 300) or (coronaryDisease and ldlMgDl > 200)))) and wordingInForce and section3dMet and not generalBarApplies",
+  "requires": "familialHypercholesterolaemia and (homozygous or heterozygous) and ldlMgDl > 200",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 300,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": false,
+        "coronaryDisease": true,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 201,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": false,
+        "coronaryDisease": true,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 200,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": false,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 400,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": false,
+        "ldlMgDl": 400,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": false,
+        "coronaryDisease": true,
+        "onMaximalDrugTreatment": false,
+        "ldlMgDl": 400,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": true,
+        "heterozygous": false,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": false,
+        "ldlMgDl": 501,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": true,
+        "heterozygous": false,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 500,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": false,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 600,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": false,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": false,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": false,
+        "section3dMet": true,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": false,
+        "generalBarApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "ldlApheresis": true,
+        "familialHypercholesterolaemia": true,
+        "homozygous": false,
+        "heterozygous": true,
+        "noCoronaryEvidence": true,
+        "coronaryDisease": false,
+        "onMaximalDrugTreatment": true,
+        "ldlMgDl": 301,
+        "wordingInForce": true,
+        "section3dMet": true,
+        "generalBarApplies": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source": "R3081404L307:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(ג) המוסד ינכה, מהסכומים שגבה כדמי ביטוח בריאות, את ההוצאות שהיו לו בקשר למילוי תפקידיו לפי חוק זה, בשיעורים ולפי דרכי חישוב שיקבעו שר העבודה והרווחה ושר האוצר, ובלבד שסך כל הוצאות המוסד שינוכו כאמור, לא יעלה על חצי אחוז מהסכומים שגבה כדמי ביטוח בריאות.",
+  "effect": "Section 15(c): the National Insurance Institute deducts from the health insurance fees it collected its expenses for its functions under this Law, at rates and by methods set by the two ministers, and the total deducted may not exceed half of one percent of those fees. The rule tests whether a total deduction meets these conditions.",
+  "limits": "All facts concern one total deduction and the health insurance fees collected for the same accounting period. The section does not name that period, so choosing it is external. totalExpensesDeducted is the whole amount of the Institute's expenses deducted for the period, including every part of this deduction, in whole new shekels rounded up. healthFeesCollected is the sum the Institute collected as health insurance fees for that period, in whole new shekels rounded down. deductedFromHealthFees means the Institute takes the deduction from those sums. expensesForThisLaw means everything deducted is expense the Institute had in connection with its functions under this Law. ratesSetByBothMinisters means the deduction follows the rates and calculation methods set by the Minister of Labour and Welfare and the Minister of Finance; reading the former as the current holder of that office is assumed. A zero deduction is left outside the rule. wordingInForce means s.15(c) as staged applied to that period. The published regulations, their own rates, collection itself and other deductions from the fees, such as those in ss.3a and 19, are not tested. A false result does not say what amount may be deducted.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "deductedFromHealthFees": "Bool",
+    "expensesForThisLaw": "Bool",
+    "ratesSetByBothMinisters": "Bool",
+    "totalExpensesDeducted": "Nat",
+    "healthFeesCollected": "Nat"
+  },
+  "when": "wordingInForce and deductedFromHealthFees and expensesForThisLaw and ratesSetByBothMinisters and totalExpensesDeducted > 0 and totalExpensesDeducted * 200 <= healthFeesCollected",
+  "requires": "totalExpensesDeducted * 200 <= healthFeesCollected",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 4000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 5000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 5001,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 4,
+        "healthFeesCollected": 999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 5,
+        "healthFeesCollected": 999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 0,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": false,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 4000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": false,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 4000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": false,
+        "totalExpensesDeducted": 4000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "deductedFromHealthFees": true,
+        "expensesForThisLaw": true,
+        "ratesSetByBothMinisters": true,
+        "totalExpensesDeducted": 4000,
+        "healthFeesCollected": 1000000
+      },
+      "supports": false
+    }
+  ]
+}

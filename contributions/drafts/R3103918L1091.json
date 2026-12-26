@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L1091:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטח כאמור שנפגע בעבודה לאחר שמלאו לו 18 שנים אך טרם מלאו לו 21 שנים, תוגדל קצבת הנכות המשתלמת לו בעת הגיעו לגיל 21 שנים, כפי שנקבע.",
+  "effect": "The disability benefit of an insured injured at age 18 or older but under 21 is increased when he reaches age 21.",
+  "limits": "Covers only subsection (ב) of §115, not subsection (א) for injuries before age 18. The amount of the increase is left to 'כפי שנקבע' and is not stated here. Assumes a disability benefit is being paid (benefitPaid). The phrase 'מבוטח כאמור' may carry over the §3 exclusion for unpaid workers from (א); this is not modelled and the examples assume no such exclusion. injuryAge is age in full years at the injury. The text does not say what happens if the benefit started after age 21; this is not modelled. Timing and rate caps are set elsewhere. A failed test leaves other grounds open.",
+  "facts": {
+    "injuryAge": "Nat",
+    "reachedAge21": "Bool",
+    "benefitPaid": "Bool"
+  },
+  "when": "injuryAge >= 18 and injuryAge < 21 and reachedAge21 and benefitPaid",
+  "requires": "benefitPaid",
+  "examples": [
+    {
+      "input": {
+        "injuryAge": 19,
+        "reachedAge21": true,
+        "benefitPaid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryAge": 18,
+        "reachedAge21": true,
+        "benefitPaid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryAge": 20,
+        "reachedAge21": false,
+        "benefitPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAge": 21,
+        "reachedAge21": true,
+        "benefitPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAge": 17,
+        "reachedAge21": true,
+        "benefitPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAge": 19,
+        "reachedAge21": true,
+        "benefitPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAge": 20,
+        "reachedAge21": true,
+        "benefitPaid": false
+      },
+      "supports": false
+    }
+  ]
+}

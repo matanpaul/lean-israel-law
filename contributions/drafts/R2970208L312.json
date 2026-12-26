@@ -1,0 +1,95 @@
+{
+  "source": "R2970208L312:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "השר ממונה על ביצוע חוק זה והוא רשאי להתקין תקנות בכל הנוגע לביצועו ובכלל זה -\n: (1) דרכי העברת מטופל למוסד רפואי מתאים, כאמור [[בסעיפים 11]] [[ו-12]];\n: (2) פרטים שיש לרשמם ברשומה רפואית;\n: (3) באישור ועדת הבריאות של הכנסת - תשלום מרבי תמורת מסירת העתק של רשומה רפואית לסוגיה או חלקים ממנה, או עיון בה או בחלקים ממנה;",
+  "effect": "Tests whether a regulation capping the payment for a copy of a medical record, or for inspecting it, falls within the s.32(3) power. It does when the Minister of Health made it, under the present wording, with the approval of the Knesset Health Committee.",
+  "limits": "Sufficient test of item (3) only. All facts are about one regulation. madeByHealthMinister: the Minister of Health (השר, s.2) made it. capsCopyPayment: it sets a maximum payment (not only a fixed or minimum charge) for providing a copy of a medical record of any type, or of parts of it. capsInspectionPayment: it sets such a maximum for inspecting the record or parts of it. healthCommitteeApproved: the Knesset Health Committee approved this regulation before it was made; whether a later approval is enough, or another or renamed committee counts, is left open. regulationDay and currentWordingDay are day numbers on one common calendar: the day this regulation was made, and the day the wording of s.32 that names the Health Committee (amendment tagged תשפ\"ג) took effect, which the source does not give. Regulations made before that day, including the 2019 ones in the editorial note, are not assessed. The power is discretionary (רשאי): no duty to make regulations is claimed. Not modelled: the general implementation power and items (1), (2), (4) and (5), for which this section names no committee approval; publication, content and validity of the cap. A false result only means this rule does not establish the power.",
+  "facts": {
+    "madeByHealthMinister": "Bool",
+    "capsCopyPayment": "Bool",
+    "capsInspectionPayment": "Bool",
+    "healthCommitteeApproved": "Bool",
+    "regulationDay": "Nat",
+    "currentWordingDay": "Nat"
+  },
+  "when": "madeByHealthMinister and (capsCopyPayment or capsInspectionPayment) and healthCommitteeApproved and regulationDay >= currentWordingDay",
+  "requires": "healthCommitteeApproved and regulationDay >= currentWordingDay",
+  "examples": [
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": true,
+        "capsInspectionPayment": false,
+        "healthCommitteeApproved": true,
+        "regulationDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": false,
+        "capsInspectionPayment": true,
+        "healthCommitteeApproved": true,
+        "regulationDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": true,
+        "capsInspectionPayment": true,
+        "healthCommitteeApproved": true,
+        "regulationDay": 100,
+        "currentWordingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": true,
+        "capsInspectionPayment": true,
+        "healthCommitteeApproved": true,
+        "regulationDay": 99,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": true,
+        "capsInspectionPayment": true,
+        "healthCommitteeApproved": false,
+        "regulationDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": false,
+        "capsCopyPayment": true,
+        "capsInspectionPayment": true,
+        "healthCommitteeApproved": true,
+        "regulationDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "capsCopyPayment": false,
+        "capsInspectionPayment": false,
+        "healthCommitteeApproved": true,
+        "regulationDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

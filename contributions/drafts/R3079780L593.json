@@ -1,0 +1,117 @@
+{
+  "source": "R3079780L593:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "(א) הממונה על רישוי אומנה, בהתייעצות עם המפקח הארצי על האומנה, רשאי, לבקשת קרוב משפחה שהחזיק ילד בביתו ולא הוכר כמשפחה אומנת ערב פרסומו של חוק זה, לתת לקרוב המשפחה כאמור רישיון אומנה לתקופה שלא תעלה על 18 חודשים מיום התחילה (בסעיף זה - תקופת המעבר), גם אם לא עמד בכל התנאים המנויים בחוק זה, ובלבד שהבקשה הוגשה בתוך שישה חודשים מיום התחילה, ולא מתקיים במבקש התנאי [[שבסעיף 24(ב)]]; תמה תקופת המעבר, יהיה רשאי הממונה על רישוי אומנה להאריך, בדרך האמורה, רישיון לקרוב משפחה כאמור רק לגבי ילד שמלאו לו 14 שנים ושהה בבית קרוב המשפחה כאמור במשך 30 חודשים לפחות, אם מצא כי הדבר נדרש לטובת הילד ומחמת נסיבות הקשורות בילד.",
+  "effect": "אפשר לתת לקרוב המשפחה רישיון אומנה זמני.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק הרישיון הראשון. relativeHeldChild מציין קרוב משפחה שהחזיק ילד בביתו ולא הוכר כמשפחה אומנת ערב פרסום החוק. consultedSupervisor מציין התייעצות עם המפקח הארצי. requestMonth הוא החודש מיום התחילה שבו הוגשה הבקשה, עד 6. licenceMonths הוא מספר החודשים מיום התחילה שבהם יחול הרישיון, עד 18. disqualified מציין שמתקיים בו התנאי שבסעיף 24(ב). זו סמכות ולא חובה, והארכה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "relativeHeldChild": "Bool",
+    "consultedSupervisor": "Bool",
+    "requestMonth": "Nat",
+    "licenceMonths": "Nat",
+    "disqualified": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(relativeHeldChild and consultedSupervisor and requestMonth <= 6 and licenceMonths <= 18 and not disqualified) and not otherArrangement",
+  "requires": "relativeHeldChild",
+  "examples": [
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relativeHeldChild": false,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": false,
+        "requestMonth": 6,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 18,
+        "disqualified": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 7,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 5,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 19,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 17,
+        "disqualified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relativeHeldChild": true,
+        "consultedSupervisor": true,
+        "requestMonth": 6,
+        "licenceMonths": 18,
+        "disqualified": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

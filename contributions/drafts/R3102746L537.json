@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L537:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג רכב ישתמש ככל האפשר בצדו הימני הקיצוני של הכביש",
+  "effect": "A vehicle driver must keep to the far-right edge of the road as far as possible.",
+  "limits": "Applies only to roads without a lane designated for this vehicle type. Where such a lane exists, the rule points to the far-right edge of that lane, which this draft does not model. The 'as far as possible' standard is not defined in the passage and is treated here as a plain factual input (rightEdgeSafe). The rule applies equally to one-way roads, per the words 'אף בכביש חד-סטרי', but no separate fact is needed for that. Subject to 'הכל בכפוף להוראות חלק זה': any more specific rule in this Part or a traffic sign is folded into specialRuleApplies, which is a catch-all. Cyclist rules in the preceding regulation are not modeled. Whether 'vehicle driver' covers every vehicle type is assumed, not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "vehicleDriver": "Bool",
+    "specialRuleApplies": "Bool",
+    "rightEdgeSafe": "Bool"
+  },
+  "when": "vehicleDriver and not specialRuleApplies and rightEdgeSafe",
+  "requires": "vehicleDriver",
+  "examples": [
+    {
+      "input": {
+        "vehicleDriver": true,
+        "specialRuleApplies": false,
+        "rightEdgeSafe": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleDriver": true,
+        "specialRuleApplies": false,
+        "rightEdgeSafe": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleDriver": false,
+        "specialRuleApplies": false,
+        "rightEdgeSafe": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleDriver": true,
+        "specialRuleApplies": true,
+        "rightEdgeSafe": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleDriver": true,
+        "specialRuleApplies": true,
+        "rightEdgeSafe": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleDriver": false,
+        "specialRuleApplies": true,
+        "rightEdgeSafe": false
+      },
+      "supports": false
+    }
+  ]
+}

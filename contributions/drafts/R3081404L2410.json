@@ -1,0 +1,263 @@
+{
+  "source": "R3081404L2410:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "קיים סיכון של 25% עד 50% למחלה מונוגנית חמורה במיוחד",
+  "effect": "Item 21א(a)(3)(a) entitles a couple carrying a disease mutation to preimplantation genetic diagnosis where a laboratory test diagnoses carriership, the disease can be detected in the embryo and the risk of this especially severe monogenic disease is 25% to 50%. A genetic counsellor must recommend it, and the entitlement is limited to two pregnancies that ended in birth.",
+  "limits": "All disease facts concern one couple and one monogenic disease. diseaseRiskPercent is the risk of that disease for this couple's child in whole percent, a fraction rounded away from the 25 to 50 range; above 50 the rule claims nothing. diseaseEspeciallySevere means it causes death at a young age, or much morbidity and suffering without possibility of cure. earlierPgdBirths counts earlier pregnancies, not children, of either partner that were reached with diagnosis under item 21א and ended in birth; counting those under other paragraphs may be stricter than the text. Other births are not counted. entitledUnderLaw means the treated patient is entitled to these basket services that day, in Israel, with no s.58 waiting period and no entitlement under another enactment. excludedSoldier is that patient being a regular-service soldier outside the law under s.55. medicalJudgmentSupports reflects s.3(d). wordingInForce is supplied; the text does not date its amendments. A woman without a partner, the balanced-chromosome route (3)(b) and paragraphs (1), (2) and (4) are not tested, so a false result does not rule out cover. The in-vitro fertilisation itself (item 6, with s.58(d)(3)) is not decided.",
+  "facts": {
+    "coupleCarriesMutation": "Bool",
+    "carrierLabTestExists": "Bool",
+    "detectableInEmbryo": "Bool",
+    "diseaseRiskPercent": "Nat",
+    "diseaseEspeciallySevere": "Bool",
+    "earlierPgdBirths": "Nat",
+    "counsellorRecommends": "Bool",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "coupleCarriesMutation and carrierLabTestExists and detectableInEmbryo and diseaseRiskPercent >= 25 and diseaseRiskPercent <= 50 and diseaseEspeciallySevere and earlierPgdBirths < 2 and counsellorRecommends and entitledUnderLaw and not excludedSoldier and medicalJudgmentSupports and wordingInForce",
+  "requires": "diseaseRiskPercent >= 25 and earlierPgdBirths < 2 and counsellorRecommends",
+  "examples": [
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 50,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 1,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 24,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 51,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 2,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 3,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": false,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": false,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": false,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": false,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleCarriesMutation": true,
+        "carrierLabTestExists": true,
+        "detectableInEmbryo": true,
+        "diseaseRiskPercent": 25,
+        "diseaseEspeciallySevere": true,
+        "earlierPgdBirths": 0,
+        "counsellorRecommends": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

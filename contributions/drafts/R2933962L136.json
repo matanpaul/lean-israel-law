@@ -1,0 +1,77 @@
+{
+  "source": "R2933962L136:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(א) רישיון הפעלה, לרבות זכות מהזכויות המוקנות בו, אינו ניתן להעברה, אלא אם כן ניתן לכך אישור מראש ובכתב מאת הממונה ובתנאים שקבע.\n: (ב) העברת השליטה בתאגיד שהוא בעל רישיון הפעלה טעונה אישור מראש ובכתב מאת הממונה, ורשאי הממונה לקבוע כי העברה כאמור טעונה רישיון חדש.",
+  "effect": "ההעברה טעונה אישור של הממונה, והאישור הנדרש חסר.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). transfersLicence מציין העברה של רישיון הפעלה או של זכות המוקנית בו. transfersCorporateControl מציין העברת שליטה בתאגיד שהוא בעל רישיון הפעלה. די באחת. priorApproval מציין אישור של הממונה שניתן מראש, ו-writtenApproval שהוא בכתב; שניהם נדרשים. קיום תנאי האישור, הצורך ברישיון חדש והתנאים שנקבעו לפי (א) עד (ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "transfersLicence": "Bool",
+    "transfersCorporateControl": "Bool",
+    "priorApproval": "Bool",
+    "writtenApproval": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((transfersLicence or transfersCorporateControl) and (not priorApproval or not writtenApproval)) and not otherArrangement",
+  "requires": "transfersLicence or transfersCorporateControl",
+  "examples": [
+    {
+      "input": {
+        "transfersLicence": true,
+        "transfersCorporateControl": false,
+        "priorApproval": false,
+        "writtenApproval": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transfersLicence": false,
+        "transfersCorporateControl": false,
+        "priorApproval": false,
+        "writtenApproval": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transfersLicence": true,
+        "transfersCorporateControl": false,
+        "priorApproval": true,
+        "writtenApproval": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transfersLicence": false,
+        "transfersCorporateControl": true,
+        "priorApproval": false,
+        "writtenApproval": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transfersLicence": true,
+        "transfersCorporateControl": false,
+        "priorApproval": true,
+        "writtenApproval": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transfersLicence": true,
+        "transfersCorporateControl": false,
+        "priorApproval": false,
+        "writtenApproval": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

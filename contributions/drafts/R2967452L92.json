@@ -1,0 +1,117 @@
+{
+  "source": "R2967452L92:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "(3) הוועדה תזמין את הורי התלמיד ואת התלמיד ותאפשר להם או למי מטעמם להשמיע את טיעוניהם, ולהגיש מסמכים וחוות דעת מטעמם, וכן תמסור להם, לא יאוחר מ-14 ימים לפני הדיון בוועדה, כל מסמך הנמצא בידיה ועשוי לשמש אותה לשם דיוניה או קבלת החלטתה.",
+  "effect": "הוועדה הפרה את חובת מסירת המסמך להורים ולתלמיד.",
+  "limits": "נבדקת רק פסקה (3) של סעיף קטן (ב). studentHearing מציין דיון של ועדת זכאות ואפיון בעניינו של תלמיד. relevantDocument מציין מסמך שבידי הוועדה ועשוי לשמש אותה. delivered מציין שנמסר, ו-daysBeforeHearing כמה ימים לפני הדיון; נדרשים 14 לפחות. withheldForDanger מציין החלטה מנומקת לפי (ג1) שלא למסור אותו בשל סכנה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "studentHearing": "Bool",
+    "relevantDocument": "Bool",
+    "delivered": "Bool",
+    "daysBeforeHearing": "Nat",
+    "withheldForDanger": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(studentHearing and relevantDocument and not withheldForDanger and (not delivered or daysBeforeHearing < 14)) and not otherArrangement",
+  "requires": "studentHearing",
+  "examples": [
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 13,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "studentHearing": false,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 13,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": false,
+        "delivered": true,
+        "daysBeforeHearing": 13,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 13,
+        "withheldForDanger": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 14,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 15,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 12,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": false,
+        "daysBeforeHearing": 14,
+        "withheldForDanger": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "studentHearing": true,
+        "relevantDocument": true,
+        "delivered": true,
+        "daysBeforeHearing": 13,
+        "withheldForDanger": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

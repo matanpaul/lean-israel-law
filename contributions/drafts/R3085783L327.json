@@ -1,0 +1,117 @@
+{
+  "source": "R3085783L327:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "בעל רישיון לייצור רכב ושיווקו לא ייצר רכב אלא במפעל ייצור שאישר המנהל, ולא ישווק רכב אלא אם כן הוא יוצר במפעל כאמור, והכול בהתאם להוראות שקבע השר לפי [[סעיף 20(2)]].",
+  "effect": "הייצור או השיווק הנבדק אסור לבעל הרישיון.",
+  "limits": "licensedManufacturer מציין בעל רישיון לייצור רכב ושיווקו. producing מציין שהוא מייצר רכב, ו-inApprovedPlant שהייצור נעשה במפעל שאישר המנהל ולפי הוראות השר. marketing מציין שהוא משווק רכב, ו-vehicleFromApprovedPlant שאותו רכב יוצר במפעל כאמור. די בהפרה באחד משני המסלולים. ייצור בלי רישיון ופטורים לפי סעיף 30 אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "licensedManufacturer": "Bool",
+    "producing": "Bool",
+    "inApprovedPlant": "Bool",
+    "marketing": "Bool",
+    "vehicleFromApprovedPlant": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(licensedManufacturer and ((producing and not inApprovedPlant) or (marketing and not vehicleFromApprovedPlant))) and not otherArrangement",
+  "requires": "licensedManufacturer",
+  "examples": [
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": true,
+        "inApprovedPlant": false,
+        "marketing": false,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": false,
+        "producing": true,
+        "inApprovedPlant": false,
+        "marketing": false,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": false,
+        "inApprovedPlant": false,
+        "marketing": false,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": true,
+        "inApprovedPlant": true,
+        "marketing": false,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": false,
+        "inApprovedPlant": false,
+        "marketing": true,
+        "vehicleFromApprovedPlant": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": false,
+        "inApprovedPlant": false,
+        "marketing": true,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": false,
+        "inApprovedPlant": false,
+        "marketing": false,
+        "vehicleFromApprovedPlant": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": true,
+        "inApprovedPlant": true,
+        "marketing": true,
+        "vehicleFromApprovedPlant": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManufacturer": true,
+        "producing": true,
+        "inApprovedPlant": false,
+        "marketing": false,
+        "vehicleFromApprovedPlant": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

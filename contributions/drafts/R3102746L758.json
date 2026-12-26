@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L758:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג רכב לא יעקוף בכביש רכב אחר, בין שהוא באותו נתיב נסיעה ובין אם לאו, אלא מצדו השמאלי.",
+  "effect": "Overtaking on the right is not permitted here, and no exception in §47(b) applies.",
+  "limits": "Models §47(a) and the four exceptions in §47(b)(1), (3) and (4) directly. §47(b)(2) is simplified into one fact, duringLeftTurnToMultiLaneRoad, which assumes the other vehicle is mid-turn into a one-way or multi-lane road. The officer must judge whether the turn is still in progress. Not modeled: §47(c) (queued traffic not treated as overtaking), §47(d) (clear-road requirement), §47(e)-(h) (prohibited overtaking zones, multi-lane rules, bus and heavy vehicle exemptions), and traffic-sign overrides. The when clause does not check whether the overtaking is lawful under those rules, so a true result is only a narrow finding about the right-side exceptions. Assumes overtakenIsVehicle reflects the §1 definition of vehicle, which is not checked here. Amendment history and any later version of the regulations are not checked.",
+  "facts": {
+    "overtakesOnRight": "Bool",
+    "overtakenIsVehicle": "Bool",
+    "otherInLeftTurnOnlyLane": "Bool",
+    "otherTurningLeftWithSignal": "Bool",
+    "duringLeftTurnToMultiLaneRoad": "Bool",
+    "inPublicTransitLane": "Bool",
+    "inRightTurnOnlyLane": "Bool"
+  },
+  "when": "overtakesOnRight and overtakenIsVehicle and not otherInLeftTurnOnlyLane and not otherTurningLeftWithSignal and not duringLeftTurnToMultiLaneRoad and not inPublicTransitLane and not inRightTurnOnlyLane",
+  "requires": "overtakenIsVehicle",
+  "examples": [
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": true,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": true,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": true,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": true,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": false,
+        "overtakenIsVehicle": true,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "overtakesOnRight": true,
+        "overtakenIsVehicle": false,
+        "otherInLeftTurnOnlyLane": false,
+        "otherTurningLeftWithSignal": false,
+        "duringLeftTurnToMultiLaneRoad": false,
+        "inPublicTransitLane": false,
+        "inRightTurnOnlyLane": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R2953051L143:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "יושב ראש המועצה או ממלא מקומו הקבוע שמתקיימים לגביו התנאים שנקבעו לפי סעיף קטן (ב), זכאי לקבל מהמועצה גמול סביר בשיעור שלא יעלה על השיעור המרבי שנקבע לפי אותו סעיף קטן.",
+  "effect": "Tests whether compensation at a given rate falls within what section 21א(a) entitles the council chair or permanent deputy chair to receive from the council: the conditions set under section 21א(b) are met for that person, and the rate is reasonable and not above the maximum set there.",
+  "limits": "Models only section 21א(a) for one person and one period or meeting. A true result means this rate is within the entitlement, not that the person is owed exactly this amount or the maximum. chairOrPermanentDeputy: the person is the council chair or the permanent deputy chair appointed under section 13(a); another member standing in temporarily is not covered. conditionsMet: conditions were set under section 21א(b) by the Minister with the Finance Minister's consent and are met for this person. The 2018 regulations named in the source note are not read. consideredRateAgorot and maximumRateAgorot are amounts in agorot on the same basis (for example per month or per meeting, as the rules fix): the rate being considered, and the maximum set under section 21א(b) that applies to it; if the rules express a rate in another way, the reviewer converts both to the same money basis. rateReasonable: compensation at the considered rate is reasonable, an external judgment. wordingInForce: this wording, tagged as a 2017 (תשע״ז) amendment, applied to that period or meeting; its commencement date is not in the source. Publication of a notice in Reshumot under section 21א(d) is not treated as a condition of entitlement. The exclusion of section 21 pay and expenses in section 21א(c) is not modelled here.",
+  "facts": {
+    "chairOrPermanentDeputy": "Bool",
+    "conditionsMet": "Bool",
+    "consideredRateAgorot": "Nat",
+    "maximumRateAgorot": "Nat",
+    "rateReasonable": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "wordingInForce and chairOrPermanentDeputy and conditionsMet and rateReasonable and consideredRateAgorot <= maximumRateAgorot",
+  "requires": "consideredRateAgorot <= maximumRateAgorot",
+  "examples": [
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500001,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 300000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 700000,
+        "maximumRateAgorot": 900000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 400000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": false,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": false,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairOrPermanentDeputy": true,
+        "conditionsMet": true,
+        "consideredRateAgorot": 500000,
+        "maximumRateAgorot": 500000,
+        "rateReasonable": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

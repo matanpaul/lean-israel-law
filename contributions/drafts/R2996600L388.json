@@ -1,0 +1,128 @@
+{
+  "source": "R2996600L388:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "לא תותר כניסה לישראל של ילד למטרת אימוץ בין־ארצי, אלא אם כן התקיימו הוראות חוק זה.",
+  "effect": "Tests whether section 28לח forbids permitting a child's entry into Israel for intercountry adoption because provisions of this law have not been met.",
+  "limits": "All facts concern one child and one decision whether to permit that child's entry into Israel. entryForIntercountryAdoption: the entry is for the adoption of this child from a foreign state (section 28א). childAlreadyHandedOver: this child has been handed to an Israeli resident for adoption; handoverDay is the day of that handover, ignored if there was none, and commencementDay the day this law commenced for this provision, both as day numbers on one calendar. A child handed over before commencementDay is in the category of section 28לט, and the rule claims nothing for such a child. banOrderInForce: an order under section 28ל(א) banning adoption from this child's state is in force, so section 28ל(ב) forbids acting in such an adoption. otherProvisionsMet: every other provision of this law that applies to this child's adoption and must be met by the time of entry is met. The section does not list them, so identifying them is left to the person supplying the fact. A false result does not mean that entry must be permitted: the Interior Minister's approval and conditions (sections 28טו and 28טז) and other law are not tested. Assumes the section was in force on the day of the decision; the source gives no commencement date.",
+  "facts": {
+    "entryForIntercountryAdoption": "Bool",
+    "childAlreadyHandedOver": "Bool",
+    "handoverDay": "Nat",
+    "commencementDay": "Nat",
+    "banOrderInForce": "Bool",
+    "otherProvisionsMet": "Bool"
+  },
+  "when": "entryForIntercountryAdoption and not (childAlreadyHandedOver and handoverDay < commencementDay) and (banOrderInForce or not otherProvisionsMet)",
+  "requires": "entryForIntercountryAdoption and (banOrderInForce or not otherProvisionsMet)",
+  "examples": [
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": true,
+        "otherProvisionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": true,
+        "otherProvisionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": false,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": false,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 0,
+        "commencementDay": 10000,
+        "banOrderInForce": true,
+        "otherProvisionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": true,
+        "handoverDay": 9999,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": true,
+        "handoverDay": 9999,
+        "commencementDay": 10000,
+        "banOrderInForce": true,
+        "otherProvisionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": true,
+        "handoverDay": 10000,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryForIntercountryAdoption": true,
+        "childAlreadyHandedOver": false,
+        "handoverDay": 9999,
+        "commencementDay": 10000,
+        "banOrderInForce": false,
+        "otherProvisionsMet": false
+      },
+      "supports": true
+    }
+  ]
+}

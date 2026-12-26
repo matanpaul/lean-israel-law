@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L7168:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) חומרי הריפוד והציפויים למושבים יתאימו לאחד מתקנים אלה:\n:: (1) FMVSS 302;\n:: (2) מפמ\"כ 373.\n:: הערה: בדיקת החומר תיעשה לפי תקן ISO 3795 כאשר מהירות הבעירה של החומר לא תעלה על 100 מ\"מ לדקה.",
+  "effect": "חומרי הריפוד או הציפוי אינם עומדים בדרישות.",
+  "limits": "נבדק רק פרט משנה (ב). seatMaterial מציין חומר ריפוד או ציפוי למושב. fmvss302 ו-mpmc373 מציינים התאמה לתקן FMVSS 302 או למפמ\"כ 373; די באחד. burnMmPerMinute היא מהירות הבעירה בבדיקה לפי ISO 3795, עד 100 מ\"מ לדקה. חוזק המושב ומשענת הראש אינם נבדקים. הבדיקה אם המוצר מתאים לתקן מסוים נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "seatMaterial": "Bool",
+    "fmvss302": "Bool",
+    "mpmc373": "Bool",
+    "burnMmPerMinute": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(seatMaterial and (not (fmvss302 or mpmc373) or burnMmPerMinute > 100)) and not otherArrangement",
+  "requires": "seatMaterial",
+  "examples": [
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": false,
+        "mpmc373": false,
+        "burnMmPerMinute": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatMaterial": false,
+        "fmvss302": false,
+        "mpmc373": false,
+        "burnMmPerMinute": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": true,
+        "mpmc373": false,
+        "burnMmPerMinute": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": false,
+        "mpmc373": true,
+        "burnMmPerMinute": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": true,
+        "mpmc373": false,
+        "burnMmPerMinute": 101,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": true,
+        "mpmc373": false,
+        "burnMmPerMinute": 99,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatMaterial": true,
+        "fmvss302": false,
+        "mpmc373": false,
+        "burnMmPerMinute": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

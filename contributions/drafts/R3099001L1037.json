@@ -1,0 +1,175 @@
+{
+  "source": "R3099001L1037:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) על אף ההוראות לפי [[חוק למניעת מפגעים]], יראו רעש שמקורו בפעולה של חברה מבצעת לקידום מיזם המטרו כרעש חזק או בלתי סביר לעניין [[סעיף 2 לחוק למניעת מפגעים]], אם מתקיימים לגביו שני אלה:\n:: (1) הוא מפריע לאדם הנמצא בקרבת מקום או לעוברים ושבים;\n:: (2) מפלס הרעש עולה על הגבוה מאלה:\n::: (א) בשעות היום - מפלס הרעש המרבי לפי [[חוק למניעת מפגעים]] בתוספת 25db;\n::: (ב) בכל שעות היממה - מפלס הרעש המרבי לפי [[חוק למניעת מפגעים]] בתוספת 20db, ולעניין מיגון אקוסטי במבנה - בתוספת שיעור היעילות של המיגון האקוסטי במבנה;\n::: (ג) מפלס רעש שווה ערך לפי [[חוק למניעת מפגעים]] - בהתחשב בתרומת רעש הרקע בתוספת 5db; לעניין זה, תרומת רעש הרקע תיקבע באמצעות מדידות כאמור בהוראות לפי [[חוק למניעת מפגעים]] על בסיס ממוצע לרבע שעה.",
+  "effect": "הרעש נחשב חזק או בלתי סביר.",
+  "limits": "נבדק רק סעיף קטן (א). projectNoise מציין רעש מפעולה של חברה מבצעת לקידום המיזם. disturbsNearby ו-disturbsPassersby מציינים הפרעה לאדם בקרבת מקום או לעוברים ושבים. noiseDb הוא המפלס שנמדד. dayLimitDb, anyHourLimitDb ו-equivalentLimitDb הם הספים שבפסקאות משנה (א) עד (ג), לאחר התוספות; הראשון חל רק ב-daytime. חריגה נבדקת מול הגבוה מהם. ההקלות שבסעיף קטן (ג) הן הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "projectNoise": "Bool",
+    "disturbsNearby": "Bool",
+    "disturbsPassersby": "Bool",
+    "daytime": "Bool",
+    "noiseDb": "Nat",
+    "dayLimitDb": "Nat",
+    "anyHourLimitDb": "Nat",
+    "equivalentLimitDb": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(projectNoise and (disturbsNearby or disturbsPassersby) and (not daytime or noiseDb > dayLimitDb) and noiseDb > anyHourLimitDb and noiseDb > equivalentLimitDb) and not otherArrangement",
+  "requires": "projectNoise",
+  "examples": [
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": true,
+        "noiseDb": 86,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "projectNoise": false,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": true,
+        "noiseDb": 86,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": false,
+        "disturbsPassersby": false,
+        "daytime": true,
+        "noiseDb": 86,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": false,
+        "disturbsPassersby": true,
+        "daytime": true,
+        "noiseDb": 86,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": true,
+        "noiseDb": 85,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": false,
+        "noiseDb": 85,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": false,
+        "noiseDb": 80,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": false,
+        "noiseDb": 81,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": false,
+        "noiseDb": 80,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 70,
+        "equivalentLimitDb": 80,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": false,
+        "noiseDb": 81,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 70,
+        "equivalentLimitDb": 80,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "projectNoise": true,
+        "disturbsNearby": true,
+        "disturbsPassersby": false,
+        "daytime": true,
+        "noiseDb": 86,
+        "dayLimitDb": 85,
+        "anyHourLimitDb": 80,
+        "equivalentLimitDb": 75,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

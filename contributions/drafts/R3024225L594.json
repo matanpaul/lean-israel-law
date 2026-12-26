@@ -1,0 +1,262 @@
+{
+  "source": "R3024225L594:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "בפעולה משפטית בין האדם לבין האפוטרופוס שמונה לו או קרוביו של האפוטרופוס, זולת מתנות הניתנות לאותו אדם, ובפעולה משפטית בין שניים שמונה להם אותו אפוטרופוס, אין האפוטרופוס מוסמך לייצג אדם שהוא מונה כאפוטרופסו (([צ\"ל: מבלי שבית המשפט או אפוטרופוס אחר שנתמנה למטרה זו אישרן מראש])).",
+  "effect": "Tests whether an appointed guardian lacked authority to represent the person in a legal act with the guardian, a relative of the guardian or another person under the same guardian. A gift to the represented person and an act approved in advance are left out.",
+  "limits": "All facts concern one guardian, one person the guardian would represent and one legal act. The pinned text is defective: an editorial note says words allowing prior approval by the court, or by another guardian appointed for this purpose, should appear, and whether they are enacted is open. The bar is claimed only where no such prior approval was given, which holds under either reading. approvalDay and actDay are day numbers on one calendar: the day the approval was given and the day the act was made. An approval on an earlier day or on the day of the act is treated as possibly prior. approvalDay has no effect without an approval. A later approval is not a prior one; whether a later court approval under section 44 validates the act is not tested. Approval by anyone else is not counted. A relative is only a spouse, parent, child, sibling, grandparent or grandchild of the guardian (section 80). otherPartyIsSameGuardiansWard means a second person for whom the same guardian was appointed. actIsGiftToPerson means a gift given to the represented person; a gift from that person to the guardian or a relative is not left out. The gift exception is printed in the first limb only, and whether it reaches a gift between two such persons is open, so the rule claims nothing for the recipient. Whether something is a legal act or a gift is a legal judgment. israeliLawGovernsPerson means section 77 makes Israeli law, as the law of the person's domicile, apply. barWouldImpairMarriageLaw means that applying the bar to this act would impair marriage and divorce law, which this Law leaves untouched (section 79). Third-party protection, liability and parents as natural guardians are not tested. Where a religious court has jurisdiction, court means that court (section 79). The source gives no commencement or transition for the 2016 amendment, so whether this wording governs the act is supplied. A false result does not mean the guardian is authorised.",
+  "facts": {
+    "currentWordingGovernsAct": "Bool",
+    "israeliLawGovernsPerson": "Bool",
+    "appointedGuardianOfPerson": "Bool",
+    "legalAct": "Bool",
+    "otherPartyIsThatGuardian": "Bool",
+    "otherPartyIsGuardiansRelative": "Bool",
+    "otherPartyIsSameGuardiansWard": "Bool",
+    "actIsGiftToPerson": "Bool",
+    "approvedByCourtOrPurposeGuardian": "Bool",
+    "approvalDay": "Nat",
+    "actDay": "Nat",
+    "barWouldImpairMarriageLaw": "Bool"
+  },
+  "when": "currentWordingGovernsAct and israeliLawGovernsPerson and appointedGuardianOfPerson and legalAct and (otherPartyIsThatGuardian or otherPartyIsGuardiansRelative or otherPartyIsSameGuardiansWard) and not actIsGiftToPerson and (not approvedByCourtOrPurposeGuardian or approvalDay > actDay) and not barWouldImpairMarriageLaw",
+  "requires": "appointedGuardianOfPerson and legalAct and not actIsGiftToPerson and (otherPartyIsThatGuardian or otherPartyIsGuardiansRelative or otherPartyIsSameGuardiansWard)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": false,
+        "otherPartyIsGuardiansRelative": true,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": false,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": true,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": false,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": true,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": false,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": true,
+        "actIsGiftToPerson": true,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": true,
+        "approvalDay": 99,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": true,
+        "approvalDay": 100,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": true,
+        "approvalDay": 101,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": false,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": false,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": true,
+        "israeliLawGovernsPerson": false,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGovernsAct": false,
+        "israeliLawGovernsPerson": true,
+        "appointedGuardianOfPerson": true,
+        "legalAct": true,
+        "otherPartyIsThatGuardian": true,
+        "otherPartyIsGuardiansRelative": false,
+        "otherPartyIsSameGuardiansWard": false,
+        "actIsGiftToPerson": false,
+        "approvedByCourtOrPurposeGuardian": false,
+        "approvalDay": 0,
+        "actDay": 100,
+        "barWouldImpairMarriageLaw": false
+      },
+      "supports": false
+    }
+  ]
+}

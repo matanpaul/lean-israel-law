@@ -1,0 +1,77 @@
+{
+  "source": "R3073764L532:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "כתובת המגורים של מקבל הגמלה בישראל או שינוי בכתובת כאמור או מעבר לכתובת מגורים אחרת מחוץ לישראל.",
+  "effect": "הפרט נמנה עם הפרטים המשפיעים על הזכאות או על שיעורה.",
+  "limits": "residenceInfo מציין שהפרט עוסק במקום המגורים של מקבל הגמלה. addressInIsrael מציין כתובת מגורים בישראל, addressChanged שינוי בכתובת כזאת, ו-movedAbroad מעבר לכתובת מגורים מחוץ לישראל; די באחד. השאלה אם אדם הוא תושב ישראל אינה נבדקת. הרשימה היא לעניין סעיף 20ב(ב) לחוק הבטחת הכנסה. חובת הדיווח, המועד והסנקציה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "residenceInfo": "Bool",
+    "addressInIsrael": "Bool",
+    "addressChanged": "Bool",
+    "movedAbroad": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(residenceInfo and (addressInIsrael or addressChanged or movedAbroad)) and not otherArrangement",
+  "requires": "residenceInfo",
+  "examples": [
+    {
+      "input": {
+        "residenceInfo": true,
+        "addressInIsrael": true,
+        "addressChanged": false,
+        "movedAbroad": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residenceInfo": false,
+        "addressInIsrael": true,
+        "addressChanged": false,
+        "movedAbroad": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residenceInfo": true,
+        "addressInIsrael": false,
+        "addressChanged": false,
+        "movedAbroad": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residenceInfo": true,
+        "addressInIsrael": false,
+        "addressChanged": true,
+        "movedAbroad": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residenceInfo": true,
+        "addressInIsrael": false,
+        "addressChanged": false,
+        "movedAbroad": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residenceInfo": true,
+        "addressInIsrael": true,
+        "addressChanged": false,
+        "movedAbroad": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

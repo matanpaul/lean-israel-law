@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L3156:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) שולמה האגרה אחרי מועד פקיעת תקפו של הרשיון יהיה שיעורה כשיעור האגרה שהוא בתוקף ביום התשלום או כשיעור שהיה בתוקף ביום פקיעת תוקפו של הרישיון, בצירוף הפרשי הצמדה, לפי הגבוה מביניהם; לעניין תקנת משנה זו, יחושבו הפרשי הצמדה לפי שיעור השינוי בין מדד המחירים לצרכן שמפרסמת הלשכה המרכזית לסטטיסטיקה (להלן - המדד) הידוע ביום התשלום, לעומת המדד שהיה ידוע ביום פקיעת תוקפו של הרישיון, כשהוא מעוגל לשקל החדש השלם הקרוב.",
+  "effect": "האגרה ששולמה נמוכה מהשיעור הנדרש.",
+  "limits": "נבדקת רק תקנת משנה (ב). paidAfterExpiry מציין תשלום אחרי פקיעת הרישיון. feePaid הוא הסכום ששולם, rateAtPayment השיעור בתוקף ביום התשלום, ו-indexedExpiryRate השיעור ביום הפקיעה בצירוף הפרשי הצמדה, הכול בשקלים שלמים. נדרש הגבוה מביניהם, ולכן די שהסכום נמוך מאחד מהם. חישוב ההצמדה והעיגול נעשה מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paidAfterExpiry": "Bool",
+    "feePaid": "Nat",
+    "rateAtPayment": "Nat",
+    "indexedExpiryRate": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(paidAfterExpiry and (feePaid < rateAtPayment or feePaid < indexedExpiryRate)) and not otherArrangement",
+  "requires": "paidAfterExpiry",
+  "examples": [
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1000,
+        "rateAtPayment": 1001,
+        "indexedExpiryRate": 990,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidAfterExpiry": false,
+        "feePaid": 1000,
+        "rateAtPayment": 1001,
+        "indexedExpiryRate": 990,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1001,
+        "rateAtPayment": 1001,
+        "indexedExpiryRate": 990,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1002,
+        "rateAtPayment": 1001,
+        "indexedExpiryRate": 990,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1000,
+        "rateAtPayment": 990,
+        "indexedExpiryRate": 1001,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1000,
+        "rateAtPayment": 990,
+        "indexedExpiryRate": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1000,
+        "rateAtPayment": 1000,
+        "indexedExpiryRate": 990,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidAfterExpiry": true,
+        "feePaid": 1000,
+        "rateAtPayment": 1001,
+        "indexedExpiryRate": 990,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

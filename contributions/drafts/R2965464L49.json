@@ -1,0 +1,217 @@
+{
+  "source": "R2965464L49:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "(א) הרישום לגן ילדים ולבית ספר במקום שאין בו בית ספר, ייערך על-ידי רשמים שיתמנו על-ידי רשות החינוך המקומית, לא יאוחר משלושה שבועות לפני התחלת הרישום.",
+  "effect": "Tests whether one person's appointment as a registrar, for kindergarten registration or for school registration in a place with no school, meets regulation 3(א) to (ג): appointed in time by the local education authority, suitable, with the required languages and holding a letter of appointment.",
+  "limits": "All facts concern one registrar, one appointment and one registration. forKindergartenOrNoSchool means the appointment is for registration to a kindergarten, or to a school in a place that has no school. Registration to an existing school is made by its principal under regulation 3(ו), and nothing is claimed about it. appointedByAuthority means appointed by the local education authority; regulation 1 gives this power to the director of its education department, and the position where there is none is not tested. nonJewishLocality means the registrar serves in a non-Jewish locality, where Arabic is required in addition to Hebrew. Days are day numbers on one calendar count. registrationStartDay is the day registration starts; whether that is the opening of the regulation 5 period or the first registration day under regulation 6 is open and left to the caller. lastAppointmentDay is the effective last day that is three weeks before that start, as the caller determines it, including any rest-day effect; nothing is claimed if it is fewer than 21 days before the start. appointmentDay is read with appointedByAuthority. Suitability and command of a language are judgments supplied as input. The number of registrars needed (ב), subordination to the chief registrar (ד), the two registrars with one religious (ה), use of regulation 3 in other settings and amendment commencement dates are not tested. A false result does not say what follows for the registration.",
+  "facts": {
+    "forKindergartenOrNoSchool": "Bool",
+    "appointedByAuthority": "Bool",
+    "registrarSuitable": "Bool",
+    "mastersHebrew": "Bool",
+    "nonJewishLocality": "Bool",
+    "mastersArabic": "Bool",
+    "hasAppointmentLetter": "Bool",
+    "appointmentDay": "Nat",
+    "lastAppointmentDay": "Nat",
+    "registrationStartDay": "Nat"
+  },
+  "when": "forKindergartenOrNoSchool and appointedByAuthority and registrarSuitable and mastersHebrew and (not nonJewishLocality or mastersArabic) and hasAppointmentLetter and lastAppointmentDay + 21 <= registrationStartDay and appointmentDay <= lastAppointmentDay",
+  "requires": "forKindergartenOrNoSchool and appointmentDay + 21 <= registrationStartDay",
+  "examples": [
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": false,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": false,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": false,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": false,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": true,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": true,
+        "mastersArabic": true,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": false,
+        "nonJewishLocality": true,
+        "mastersArabic": true,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": false,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 170,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 171,
+        "lastAppointmentDay": 170,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 179,
+        "registrationStartDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forKindergartenOrNoSchool": true,
+        "appointedByAuthority": true,
+        "registrarSuitable": true,
+        "mastersHebrew": true,
+        "nonJewishLocality": false,
+        "mastersArabic": false,
+        "hasAppointmentLetter": true,
+        "appointmentDay": 150,
+        "lastAppointmentDay": 180,
+        "registrationStartDay": 200
+      },
+      "supports": false
+    }
+  ]
+}

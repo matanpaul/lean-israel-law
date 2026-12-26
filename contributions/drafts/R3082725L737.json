@@ -1,0 +1,231 @@
+{
+  "source": "R3082725L737:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "היתר הפעלה אינו ניתן להעברה, לשעבוד או לעיקול, אלא אם כן ניתן לכך אישור מראש ובכתב מאת המנהל ובתנאים שקבע.",
+  "effect": "Tests whether section 46ו(a) bars this transfer, pledge or attachment of a local-railway operation permit because it lacks the Administrator's prior written approval or does not meet the conditions the Administrator set.",
+  "limits": "All facts concern one operation permit, one act and one approval of that act. onOrAfterAmendment6: the act is on or after the section 59 commencement day of Amendment No. 6 (2011), whose date is not in this source. isOperationPermit: what is transferred, pledged or attached is a permit to operate a local railway (section 46). isTransfer, isPledge and isAttachment are the three kinds of act the subsection names; whether another arrangement amounts to one of them is an outside judgment. approvedByAdministrator: the Administrator approved this act. approvalInWriting: that approval is in writing. approvalDay is the day the written approval was given and actDay the day of the act, as day numbers on one calendar; approvalDay is ignored when there is no written approval by the Administrator. An approval dated the same day as the act is not claimed to be late, because the order within a day is left open. meetsSetConditions: the act meets every condition the Administrator set for the approval, or none was set; it is ignored without an approval. preservedLawAllowsAct: an outside finding that another law, preserved by section 58, allows this act without such approval; whether section 58 can ever displace this bar is unresolved, so the rule then claims nothing. For an existing franchisee, section 60(5) directs how an approval of a pledge is given; it is not treated here as removing the need for one, and the State's approval of a financing agreement is not treated as the Administrator's approval. Transfer of control in a corporation that holds a permit (subsection (b)), the legal consequences of a barred act and any offence are not tested. A false result does not mean the act is valid or permitted.",
+  "facts": {
+    "onOrAfterAmendment6": "Bool",
+    "isOperationPermit": "Bool",
+    "isTransfer": "Bool",
+    "isPledge": "Bool",
+    "isAttachment": "Bool",
+    "approvedByAdministrator": "Bool",
+    "approvalInWriting": "Bool",
+    "approvalDay": "Nat",
+    "actDay": "Nat",
+    "meetsSetConditions": "Bool",
+    "preservedLawAllowsAct": "Bool"
+  },
+  "when": "onOrAfterAmendment6 and isOperationPermit and (isTransfer or isPledge or isAttachment) and not preservedLawAllowsAct and (not approvedByAdministrator or not approvalInWriting or approvalDay > actDay or not meetsSetConditions)",
+  "requires": "isOperationPermit and (isTransfer or isPledge or isAttachment) and not (approvedByAdministrator and approvalInWriting and approvalDay < actDay and meetsSetConditions)",
+  "examples": [
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": false,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": true,
+        "approvalDay": 11,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": true,
+        "approvalDay": 10,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": false,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": false,
+        "isPledge": true,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": false,
+        "isPledge": false,
+        "isAttachment": true,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": false,
+        "isPledge": true,
+        "isAttachment": false,
+        "approvedByAdministrator": true,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": false,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": false,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": false,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment6": true,
+        "isOperationPermit": true,
+        "isTransfer": true,
+        "isPledge": false,
+        "isAttachment": false,
+        "approvedByAdministrator": false,
+        "approvalInWriting": true,
+        "approvalDay": 9,
+        "actDay": 10,
+        "meetsSetConditions": true,
+        "preservedLawAllowsAct": true
+      },
+      "supports": false
+    }
+  ]
+}

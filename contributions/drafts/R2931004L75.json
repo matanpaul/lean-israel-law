@@ -1,0 +1,176 @@
+{
+  "source": "R2931004L75:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "(א) השר יקבע מדרג של רמות תמיכה שזכאים זקוקים להן, ואת היקף שירותי הרווחה לפי כל אחד מהתחומים המנויים [[בתוספת]] לפי המדרג.\n: (ב) בקביעת המדרג של רמות התמיכה יובאו בחשבון טווח היכולות של הזכאים והיקף הסיוע הנדרש להם.\n: (ג) בקביעת המדרג של רמות התמיכה יתייחס השר גם לריבוי מוגבלויות או שילוב של מוגבלות עם ליקוי או מחלה אחרים.",
+  "effect": "Tests whether what the Minister determined has the content section 6 requires: a graded scale of the support levels eligible persons need, a scope of welfare services by that scale for every area in the Schedule, and the required considerations in setting the scale.",
+  "limits": "Sufficient condition about content only. A true result does not show that the determination was validly made or is in force: regulations under §39(א)(2) and (3), the Finance Minister's consent for scope regulations, Knesset committee approval and prior consultations under §39(ד) are not tested, nor is the §42 date for first regulations. A false result only means that this rule does not establish that §6 was met. All facts concern one determination, taken as a whole even if it is spread over several provisions. madeByMinister means made by the Minister of Welfare and Social Security; delegation is not tested. setsGradedSupportScale means it sets ranked levels of support that eligible persons (זכאים) need. scheduleAreas is the number of service areas listed in the Schedule at the time, counting any addition or removal by order under §5(ב). areasWithScopeByScale is how many of those same areas have the scope of welfare services set for every level of that scale. weighedRangeOfAbilities and weighedExtentOfAssistanceNeeded mean that, in setting the scale, the range of eligible persons' abilities and the extent of the help they require were taken into account (§6(ב)). The last two facts mean that, in setting the scale, the Minister addressed multiple disabilities, and a disability combined with another impairment or illness (§6(ג)). The text joins these two with 'or'; the rule takes the stricter reading and requires both, leaving open whether addressing one is enough. How well each matter was weighed is an outside judgment. Fictional inputs only.",
+  "facts": {
+    "madeByMinister": "Bool",
+    "setsGradedSupportScale": "Bool",
+    "scheduleAreas": "Nat",
+    "areasWithScopeByScale": "Nat",
+    "weighedRangeOfAbilities": "Bool",
+    "weighedExtentOfAssistanceNeeded": "Bool",
+    "addressedMultipleDisabilities": "Bool",
+    "addressedDisabilityWithOtherCondition": "Bool"
+  },
+  "when": "madeByMinister and setsGradedSupportScale and scheduleAreas > 0 and areasWithScopeByScale == scheduleAreas and weighedRangeOfAbilities and weighedExtentOfAssistanceNeeded and addressedMultipleDisabilities and addressedDisabilityWithOtherCondition",
+  "requires": "areasWithScopeByScale == scheduleAreas and weighedRangeOfAbilities and weighedExtentOfAssistanceNeeded",
+  "examples": [
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 10,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 12,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 10,
+        "areasWithScopeByScale": 10,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 12,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 0,
+        "areasWithScopeByScale": 0,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": false,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": false,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": false,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": false,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": false,
+        "addressedDisabilityWithOtherCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByMinister": true,
+        "setsGradedSupportScale": true,
+        "scheduleAreas": 11,
+        "areasWithScopeByScale": 11,
+        "weighedRangeOfAbilities": true,
+        "weighedExtentOfAssistanceNeeded": true,
+        "addressedMultipleDisabilities": true,
+        "addressedDisabilityWithOtherCondition": false
+      },
+      "supports": false
+    }
+  ]
+}

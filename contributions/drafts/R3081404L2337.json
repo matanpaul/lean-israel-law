@@ -1,0 +1,232 @@
+{
+  "source": "R3081404L2337:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "בעבור ילדים מבוטחים שלא מלאו להם 18 שנים, עם חירשות דו-צדדית אשר אינה ניתנת לשיקום באמצעות מכשירי שמיעה",
+  "effect": "Item 18(c)(5) includes an inner-ear implant for an insured under 18 with bilateral deafness that hearing aids cannot rehabilitate. It also includes one for an insured who has turned 18 and is newly deafened, or is hearing-impaired and whose hearing has deteriorated.",
+  "limits": "All facts concern one insured and one implant. ageYears is completed years on the day the implant is decided; the text does not say at which stage age is measured. In the adult route \"whose hearing deteriorated\" is read to qualify the hearing-impaired and not the newly deafened. No bilateral or hearing-aid condition is printed for that route, so those two facts are ignored there; clinical suitability is left to medicalJudgmentSupports, which reflects s.3(d). entitledUnderLaw means the insured is entitled to these basket services that day, in Israel, with no s.58 waiting period and no entitlement under another enactment. excludedSoldier is a regular-service soldier outside the law under s.55. wordingInForce is supplied; the text does not date its amendments. Care of worn external parts, one-sided and asymmetric deafness under paragraphs (6) and (6א) and processor upgrades under (7) are not tested, so a false result does not rule out cover.",
+  "facts": {
+    "ageYears": "Nat",
+    "bilateralDeafness": "Bool",
+    "hearingAidsCanRehabilitate": "Bool",
+    "newlyDeafened": "Bool",
+    "hearingImpaired": "Bool",
+    "hearingDeteriorated": "Bool",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "entitledUnderLaw and not excludedSoldier and medicalJudgmentSupports and wordingInForce and ((ageYears < 18 and bilateralDeafness and not hearingAidsCanRehabilitate) or (ageYears >= 18 and (newlyDeafened or (hearingImpaired and hearingDeteriorated))))",
+  "requires": "(ageYears < 18 and bilateralDeafness) or (ageYears >= 18 and (newlyDeafened or hearingDeteriorated))",
+  "examples": [
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 3,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": true,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": true,
+        "hearingImpaired": true,
+        "hearingDeteriorated": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": true,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": true,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 50,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": true,
+        "hearingDeteriorated": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 50,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": true,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 50,
+        "bilateralDeafness": false,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 30,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": true,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "bilateralDeafness": true,
+        "hearingAidsCanRehabilitate": false,
+        "newlyDeafened": false,
+        "hearingImpaired": false,
+        "hearingDeteriorated": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "source": "R3073764L56:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "תנאי נוסף לזכאות לגימלה הוא שהתובע היה תושב ישראל עשרים וארבעה חדשים רצופים לפני הגשת תביעתו, אולם תנאי זה לא יחול על מי שמקבל קיצבה לפי [[+|פרק ה׳]] או [[פרק י״א לחוק הביטוח]].",
+  "effect": "The additional residence condition of section 2(ב) does not stand in the way of a claim when the claimant had been an Israeli resident without a break for at least 24 months up to the day the claim was filed. It also does not stand in the way when the claimant receives a pension under Chapter 5 or Chapter 11 of the National Insurance Law, or is a child covered by section 2(ד)(1).",
+  "limits": "Tests only this one condition, not entitlement. The age and ground requirements of section 2(א), sections 3, 3א, 3ג and 4, the vehicle and income rules and other provisions still apply. All facts concern one claimant and one claim. Both dates are calendar days written yyyymmdd and must be real dates. claimFiled is the day the claim was filed; claims filed before 1 January 1982, when the Law commenced under section 32, are outside this rule. residentUnbrokenSince is the first day of the claimant's residence in Israel that ran without a break up to the filing day; if no such period runs up to filing, enter the filing day. The 24 months are read as the two calendar years immediately before the filing day; whether an earlier 24 month period followed by a break would count is open and is not claimed. Who is a resident, including a resident of Israel in the Area, and whether an absence broke residence are external judgments. A pension fact means the claimant is receiving that pension at the time of the claim; a one-off grant is not counted. The child fact means the claimant is a child resident in Israel to whom paragraph (1) of the First Schedule applies with all its conditions and rules. Regulations, including any under section 2(ג), and other enactments may open a route without this condition and are not in the staged text, so a false result is not a finding that the claim fails. Commencement dates of later amendments are not reproduced in the staged text.",
+  "facts": {
+    "claimFiledYyyymmdd": "Nat",
+    "residentUnbrokenSinceYyyymmdd": "Nat",
+    "claimantReceivesNiiChapter5Pension": "Bool",
+    "claimantReceivesNiiChapter11Pension": "Bool",
+    "claimantIsChildUnderScheduleItem1": "Bool"
+  },
+  "when": "claimFiledYyyymmdd >= 19820101 and (residentUnbrokenSinceYyyymmdd + 20000 <= claimFiledYyyymmdd or claimantReceivesNiiChapter5Pension or claimantReceivesNiiChapter11Pension or claimantIsChildUnderScheduleItem1)",
+  "requires": "residentUnbrokenSinceYyyymmdd + 20000 <= claimFiledYyyymmdd or claimantReceivesNiiChapter5Pension or claimantReceivesNiiChapter11Pension or claimantIsChildUnderScheduleItem1",
+  "examples": [
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20230301,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20230302,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20100101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20250101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20250101,
+        "claimantReceivesNiiChapter5Pension": true,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20250101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": true,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20250101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 20250301,
+        "residentUnbrokenSinceYyyymmdd": 20250301,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 19820101,
+        "residentUnbrokenSinceYyyymmdd": 19700101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 19811231,
+        "residentUnbrokenSinceYyyymmdd": 19700101,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": false,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiledYyyymmdd": 19811231,
+        "residentUnbrokenSinceYyyymmdd": 19811231,
+        "claimantReceivesNiiChapter5Pension": false,
+        "claimantReceivesNiiChapter11Pension": true,
+        "claimantIsChildUnderScheduleItem1": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L3550:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יאושר רישום שינוי בעלות ברכב, שצוין ברישיונו כרכב לימוד נהיגה, אלא בהיתר מאת רשות הרישוי ולא יינתן היתר כאמור אלא אם כן נרשם הרכב ברישיון בית ספר בהתאם [[לתקנה 225]]; לעניין תקנה זו, ובלי לגרוע מן האמור [[בתקנות 283 עד 284א]], יראו שינוי בפרטי החוכר כאמור [[בתקנה 225(א)(2)]], כרישום שינוי בעלות ברכב.",
+  "effect": "Under §287A, registration of the ownership change (including a change treated as one) must not be approved because there is no permit from the licensing authority.",
+  "limits": "Models only the bar for a missing permit. The condition for granting a permit (the vehicle being registered in a driving school's licence under reg. 225) is not modelled, nor is the effect of a permit issued without meeting it. A false result does not mean the registration must be approved: regs. 283-284A and other requirements may still block it. Whether the vehicle's licence marks it as a driving-instruction vehicle, whether a lessee-details change falls within reg. 225(a)(2), and whether a valid permit covers this change are external inputs. The deeming of a lessee change as an ownership change is applied only for this regulation.",
+  "facts": {
+    "licenceMarksDrivingInstructionVehicle": "Bool",
+    "ownershipChangeRegistrationRequested": "Bool",
+    "lesseeDetailsChangeUnderReg225a2Requested": "Bool",
+    "licensingAuthorityPermitGiven": "Bool"
+  },
+  "when": "licenceMarksDrivingInstructionVehicle and (ownershipChangeRegistrationRequested or lesseeDetailsChangeUnderReg225a2Requested) and not licensingAuthorityPermitGiven",
+  "requires": "licenceMarksDrivingInstructionVehicle and not licensingAuthorityPermitGiven",
+  "examples": [
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": true,
+        "lesseeDetailsChangeUnderReg225a2Requested": false,
+        "licensingAuthorityPermitGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": true,
+        "lesseeDetailsChangeUnderReg225a2Requested": false,
+        "licensingAuthorityPermitGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": false,
+        "lesseeDetailsChangeUnderReg225a2Requested": true,
+        "licensingAuthorityPermitGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": false,
+        "lesseeDetailsChangeUnderReg225a2Requested": true,
+        "licensingAuthorityPermitGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": false,
+        "ownershipChangeRegistrationRequested": true,
+        "lesseeDetailsChangeUnderReg225a2Requested": false,
+        "licensingAuthorityPermitGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": false,
+        "lesseeDetailsChangeUnderReg225a2Requested": false,
+        "licensingAuthorityPermitGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceMarksDrivingInstructionVehicle": true,
+        "ownershipChangeRegistrationRequested": true,
+        "lesseeDetailsChangeUnderReg225a2Requested": true,
+        "licensingAuthorityPermitGiven": false
+      },
+      "supports": true
+    }
+  ]
+}

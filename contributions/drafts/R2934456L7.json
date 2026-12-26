@@ -1,0 +1,70 @@
+{
+  "source": "R2934456L7:8b64f48011418ac75738f80125c1c4919b2bad21c51a9d67e7d818fd331e5d74",
+  "quote": "\"תעריפי התחבורה הציבורית\" - תעריפי הנסיעה בתחבורה הציבורית הקבועים בצווי התעריפים, כולל מס ערך מוסף",
+  "effect": "Tests whether an amount is a public transport tariff as this Law defines it: a fare for travel in public transport, fixed in one of the two tariff orders, taken including VAT.",
+  "limits": "All facts concern one amount. fixedInRailOrder refers to the Rail Travel Fees Order 2008 and fixedInBusAndLocalRailOrder to the Bus Service Lines and Local Rail Travel Prices Order 2003, each as updated from time to time; one of them is enough. amountIncludesVat means the figure examined includes VAT, so a figure before VAT is not the defined tariff. The orders' contents and the meaning of public transport are not in this source and are taken as given. The other definitions in section 1 are not modelled. Being a defined tariff does not by itself change any fare or payment.",
+  "facts": {
+    "travelFareInPublicTransport": "Bool",
+    "fixedInRailOrder": "Bool",
+    "fixedInBusAndLocalRailOrder": "Bool",
+    "amountIncludesVat": "Bool"
+  },
+  "when": "travelFareInPublicTransport and (fixedInRailOrder or fixedInBusAndLocalRailOrder) and amountIncludesVat",
+  "requires": "fixedInRailOrder or fixedInBusAndLocalRailOrder",
+  "examples": [
+    {
+      "input": {
+        "travelFareInPublicTransport": true,
+        "fixedInRailOrder": false,
+        "fixedInBusAndLocalRailOrder": true,
+        "amountIncludesVat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "travelFareInPublicTransport": true,
+        "fixedInRailOrder": true,
+        "fixedInBusAndLocalRailOrder": false,
+        "amountIncludesVat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "travelFareInPublicTransport": true,
+        "fixedInRailOrder": true,
+        "fixedInBusAndLocalRailOrder": true,
+        "amountIncludesVat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "travelFareInPublicTransport": true,
+        "fixedInRailOrder": false,
+        "fixedInBusAndLocalRailOrder": false,
+        "amountIncludesVat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "travelFareInPublicTransport": false,
+        "fixedInRailOrder": false,
+        "fixedInBusAndLocalRailOrder": true,
+        "amountIncludesVat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "travelFareInPublicTransport": true,
+        "fixedInRailOrder": false,
+        "fixedInBusAndLocalRailOrder": true,
+        "amountIncludesVat": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "source": "R3081404L692:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "לא המציאה הקופה למשרד הבריאות נתונים שנדרשו לפי סעיף קטן (א), וחלפו 60 ימים מיום הדרישה, רשאי שר הבריאות, לאחר שנתן לקופה הזדמנות להשמיע את טענותיה, להורות למוסד לעכב כספים המגיעים לקופת החולים לפי חוק זה.",
+  "effect": "Section 40(b)(2): if a health fund has not given the Health Ministry data demanded under s.40(a) and 60 days have passed since the demand, the Health Minister may, after giving the fund a chance to be heard, instruct the National Insurance Institute to withhold money due to that fund under this Law.",
+  "limits": "All facts concern one health fund, one demand by the Health Ministry and one instruction by the Health Minister. Days are whole days counted from the day of the demand, which is day 0. instructionDay is the day the Minister gives the instruction. periodLastDay is the last day of the 60-day period, at least 60 and later if it moves past a rest day; it is supplied, not computed. dataNeededForMinistryFunctions means the data demanded are needed for the Ministry's functions under this Law (s.40(a)). allDataDelivered means the fund has given the Ministry everything demanded; deliveryDay is the day the last of it arrived and is ignored when allDataDelivered is false. Treating a partial delivery as a failure to deliver is an assumption. Whether the power survives a late delivery made before the instruction is open, so the rule claims nothing then, including delivery on the instruction day. heardBeforeInstruction means the fund was given a chance to present its arguments before the instruction, whether or not it used it. moneyDueUnderThisLaw means the money to be held back is due to this fund under this Law. wordingInForce means this wording of s.40 applied. Support means only that the power is open: whether to use it, the sum, how long it is held, its release and proportionality are not decided. The Institute's own route in (b)(1), designated dental corporations (s.32F), delegation of the Minister's power and the offence in s.47(a)(7) are not tested.",
+  "facts": {
+    "isHealthFund": "Bool",
+    "ministryDemandedData": "Bool",
+    "dataNeededForMinistryFunctions": "Bool",
+    "allDataDelivered": "Bool",
+    "deliveryDay": "Nat",
+    "periodLastDay": "Nat",
+    "instructionDay": "Nat",
+    "heardBeforeInstruction": "Bool",
+    "moneyDueUnderThisLaw": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "isHealthFund and ministryDemandedData and dataNeededForMinistryFunctions and periodLastDay >= 60 and instructionDay > periodLastDay and (not allDataDelivered or deliveryDay > instructionDay) and heardBeforeInstruction and moneyDueUnderThisLaw and wordingInForce",
+  "requires": "instructionDay > 60 and heardBeforeInstruction",
+  "examples": [
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 61,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 60,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 61,
+        "instructionDay": 61,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 61,
+        "instructionDay": 62,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 59,
+        "instructionDay": 60,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": true,
+        "deliveryDay": 30,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": true,
+        "deliveryDay": 75,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": true,
+        "deliveryDay": 90,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": true,
+        "deliveryDay": 91,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHealthFund": false,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": false,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": false,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": false,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHealthFund": true,
+        "ministryDemandedData": true,
+        "dataNeededForMinistryFunctions": true,
+        "allDataDelivered": false,
+        "deliveryDay": 0,
+        "periodLastDay": 60,
+        "instructionDay": 90,
+        "heardBeforeInstruction": true,
+        "moneyDueUnderThisLaw": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "source": "R2996600L337:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(ג) הרשות המרכזית תהא רשאית למנות מפקח, אשר יהיה מוסמך, בהתקיים חשד סביר להפרת הוראה מהוראות חוק זה הנוגעת לפעילות העמותה המוכרת, או לשם פיקוח על ביצוע הוראות חוק זה, להיכנס למשרדי העמותה המוכרת ולדרוש מידע או מסמכים הנוגעים לענין ממי שהוא סבור שהם מצויים בידיו ועל אותו אדם למסרם לו; מסמכים שנתפסו כאמור יוחזרו לעמותה בתוך שלושים ימים מיום תפיסתם.",
+  "effect": "Tests whether a document that an inspector seized under §28כו(ג) is overdue for return to the recognised association: the thirty-day period from its seizure has ended and it was not returned within it.",
+  "limits": "All inputs concern one seized document and one recognised association. seizedByInspector: an inspector appointed by the central authority under subsection (ג) seized this document; whether the seizure was within the inspector's powers is not tested. seizureDay, lastReturnDay, returnDay, observationDay and transferDutyDay are whole calendar days numbered from one common day zero. lastReturnDay is the effective last day of the thirty days counted from the seizure day, so at least seizureDay plus 30, and later if a rule outside this source moves it. returnDay is the day the document went back to the association and is ignored unless returned. observationDay is the day the position is checked; it must be after lastReturnDay. transferDutyArose: the association stopped its intercountry activity, or its recognition was cancelled or suspended, so that §28כז(ב) has it pass its documents to the central authority; transferDutyDay is the first such day. The text does not say whether a seized document still goes back then, so the test claims nothing if that day is on or before lastReturnDay. Copies, partial return, who must answer for the delay, remedies and the offence under §33(ב) are not tested.",
+  "facts": {
+    "seizedByInspector": "Bool",
+    "seizureDay": "Nat",
+    "lastReturnDay": "Nat",
+    "returned": "Bool",
+    "returnDay": "Nat",
+    "observationDay": "Nat",
+    "transferDutyArose": "Bool",
+    "transferDutyDay": "Nat"
+  },
+  "when": "seizedByInspector and lastReturnDay >= seizureDay + 30 and observationDay > lastReturnDay and (not returned or returnDay > lastReturnDay) and not (transferDutyArose and transferDutyDay <= lastReturnDay)",
+  "requires": "observationDay > seizureDay + 30",
+  "examples": [
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 131,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 130,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": true,
+        "returnDay": 130,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": true,
+        "returnDay": 131,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": true,
+        "returnDay": 105,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 110,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 129,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 132,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 132,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 132,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 133,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 132,
+        "returned": true,
+        "returnDay": 132,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": false,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": true,
+        "transferDutyDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": true,
+        "transferDutyDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": true,
+        "transferDutyDay": 131
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedByInspector": true,
+        "seizureDay": 100,
+        "lastReturnDay": 130,
+        "returned": false,
+        "returnDay": 0,
+        "observationDay": 140,
+        "transferDutyArose": false,
+        "transferDutyDay": 110
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "source": "R3102746L6403:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) אגרה בעד רישיון לאופנוע, לתלת-אופנוע, ואופנוע עם רכב צדי היא:\n:: {|\n! width=\"200px\" | כשתפוסת גלילי המנוע בסמ\"ק !! width=\"200px\" | בשקלים חדשים {{ש}} כשהרישיון ניתן לתקופה של שנה\n|-\n| עד 50 || 52\n|-\n| מ-51 עד 150 || 194\n|-\n| 151 ומעלה || 357\n|}",
+  "effect": "הסכום ששולם נמוך מהאגרה הקבועה בפרט.",
+  "limits": "נבדק רק פרט משנה (א). motorcycleLicence מציין רישיון לשנה לאופנוע, לתלת-אופנוע או לאופנוע עם רכב צדי. engineCc הוא תפוסת הגלילים בסמ\"ק: עד 50 האגרה 52 שקלים, מ-51 עד 150 היא 194, ומ-151 ומעלה 357. אופנוע חשמלי לפי פרט משנה (ב) אינו נבדק. amountPaid הוא הסכום ששולם בשקלים. הסכום הוא זה שבנוסח המובא; עדכון שנתי לפי תקנה 15א הוא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "motorcycleLicence": "Bool",
+    "engineCc": "Nat",
+    "amountPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(motorcycleLicence and ((engineCc <= 50 and amountPaid < 52) or (engineCc > 50 and engineCc <= 150 and amountPaid < 194) or (engineCc > 150 and amountPaid < 357))) and not otherArrangement",
+  "requires": "motorcycleLicence",
+  "examples": [
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 50,
+        "amountPaid": 51,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": false,
+        "engineCc": 50,
+        "amountPaid": 51,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 50,
+        "amountPaid": 52,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 50,
+        "amountPaid": 53,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 49,
+        "amountPaid": 52,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 51,
+        "amountPaid": 52,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 51,
+        "amountPaid": 193,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 51,
+        "amountPaid": 194,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 51,
+        "amountPaid": 195,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 150,
+        "amountPaid": 193,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 150,
+        "amountPaid": 194,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 149,
+        "amountPaid": 194,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 151,
+        "amountPaid": 194,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 151,
+        "amountPaid": 356,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 151,
+        "amountPaid": 357,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 151,
+        "amountPaid": 358,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorcycleLicence": true,
+        "engineCc": 50,
+        "amountPaid": 51,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

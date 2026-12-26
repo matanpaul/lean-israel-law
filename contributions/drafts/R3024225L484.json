@@ -1,0 +1,313 @@
+{
+  "source": "R3024225L484:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "בקשה למינוי אפוטרופוס לאדם יכול שתוגש בידי בן זוגו או קרובו או בידי היועץ המשפטי לממשלה או בא כוחו.",
+  "effect": "Tests whether a particular applicant may file, under §33(ב), an application to appoint a guardian for a person: the person's spouse or relative, the Attorney General or the Attorney General's representative. A parent whose guardianship of the person was removed, while the person is still a minor, must also attach the prima facie evidence of both matters named in §27א1(ב).",
+  "limits": "All facts concern one applicant, one person for whom a guardian is sought and one application. Relative follows the closed list in §80: spouse, father, mother, son, daughter, brother, sister, grandparent and grandchild. Whether a partner without marriage or a half, step or adoptive relation counts is left to whoever sets the facts. personsAgeAtFiling is that person's age in completed years on the day of filing (§§3, 11 and 12); a minor is under 18. applicantsGuardianshipOfPersonWasRemoved means a parent's guardianship of this person was removed under §27 or §27א, including temporarily, and the court has not disapplied the removal under §27א(ה); a mere limitation is not removal. The two evidence facts say what was attached; the court decides whether it suffices to hear the application. Only who may file is tested, not whether any ground in §33(א) exists, the further conditions of §33א, or whether a guardian should be appointed. The list is not read as exclusive: §§33ב, 68(א) and 69 give other ways to bring a matter before the court. Where a religious court is competent, §79 reads it for the court. Assumes the current text, including §27א1 added in 5785, applies on the filing day; commencement provisions of the amendments are not in the pinned source. False does not mean the matter cannot reach the court.",
+  "facts": {
+    "applicantIsSpouse": "Bool",
+    "applicantIsParent": "Bool",
+    "applicantIsChild": "Bool",
+    "applicantIsSibling": "Bool",
+    "applicantIsGrandparent": "Bool",
+    "applicantIsGrandchild": "Bool",
+    "applicantIsAttorneyGeneral": "Bool",
+    "applicantIsAttorneyGeneralsRepresentative": "Bool",
+    "applicantsGuardianshipOfPersonWasRemoved": "Bool",
+    "personsAgeAtFiling": "Nat",
+    "attachedEvidenceThatHearingIsForMinorsGood": "Bool",
+    "attachedEvidenceOfChangedCircumstances": "Bool"
+  },
+  "when": "(applicantIsSpouse or applicantIsParent or applicantIsChild or applicantIsSibling or applicantIsGrandparent or applicantIsGrandchild or applicantIsAttorneyGeneral or applicantIsAttorneyGeneralsRepresentative) and (not applicantsGuardianshipOfPersonWasRemoved or personsAgeAtFiling >= 18 or (attachedEvidenceThatHearingIsForMinorsGood and attachedEvidenceOfChangedCircumstances))",
+  "requires": "(applicantIsSpouse or applicantIsParent or applicantIsChild or applicantIsSibling or applicantIsGrandparent or applicantIsGrandchild or applicantIsAttorneyGeneral or applicantIsAttorneyGeneralsRepresentative)",
+  "examples": [
+    {
+      "input": {
+        "applicantIsSpouse": true,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": true,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": true,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": true,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": true,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": true,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": true,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 10,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 10,
+        "attachedEvidenceThatHearingIsForMinorsGood": true,
+        "attachedEvidenceOfChangedCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 10,
+        "attachedEvidenceThatHearingIsForMinorsGood": true,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 10,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 17,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": true,
+        "personsAgeAtFiling": 18,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": false,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 40,
+        "attachedEvidenceThatHearingIsForMinorsGood": true,
+        "attachedEvidenceOfChangedCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsSpouse": false,
+        "applicantIsParent": true,
+        "applicantIsChild": false,
+        "applicantIsSibling": false,
+        "applicantIsGrandparent": false,
+        "applicantIsGrandchild": false,
+        "applicantIsAttorneyGeneral": false,
+        "applicantIsAttorneyGeneralsRepresentative": false,
+        "applicantsGuardianshipOfPersonWasRemoved": false,
+        "personsAgeAtFiling": 17,
+        "attachedEvidenceThatHearingIsForMinorsGood": false,
+        "attachedEvidenceOfChangedCircumstances": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L2592:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א)(1) מי שבתכוף לפני שירותו במילואים היה עובד וברבע השנה שקדם לשירותו עבד לפחות 75 ימים אצל מעביד אחד או במקום עבודה אחד, או מי ששכרו משתלם על בסיס של חודש או יותר, ישלם לו מעבידו תשלום על חשבון התגמול, בסכום השכר שהיה משולם לעובד אילולא שירת במילואים והוסיף לעבוד.",
+  "effect": "המעביד חייב לשלם לעובד תשלום על חשבון התגמול.",
+  "limits": "נבדק רק סעיף קטן (א), פסקה (1). wasEmployee מציין מי שהיה עובד בתכוף לפני שירותו במילואים. daysAtOneEmployer הוא מספר ימי עבודתו ברבע השנה שקדם לשירות אצל מעביד אחד או במקום עבודה אחד, כולל הימים שמונה (ג); נדרשים 75. monthlyWageBasis מציין שכר המשתלם על בסיס חודש או יותר. directPayment מציין מקרה שהשר קבע לפי (ד) שהמוסד ישלם בו במישרין. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "wasEmployee": "Bool",
+    "daysAtOneEmployer": "Nat",
+    "monthlyWageBasis": "Bool",
+    "directPayment": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(wasEmployee and (daysAtOneEmployer >= 75 or monthlyWageBasis) and not directPayment) and not otherArrangement",
+  "requires": "wasEmployee",
+  "examples": [
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 75,
+        "monthlyWageBasis": false,
+        "directPayment": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasEmployee": false,
+        "daysAtOneEmployer": 75,
+        "monthlyWageBasis": false,
+        "directPayment": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 75,
+        "monthlyWageBasis": false,
+        "directPayment": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 74,
+        "monthlyWageBasis": false,
+        "directPayment": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 76,
+        "monthlyWageBasis": false,
+        "directPayment": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 74,
+        "monthlyWageBasis": true,
+        "directPayment": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasEmployee": true,
+        "daysAtOneEmployer": 75,
+        "monthlyWageBasis": false,
+        "directPayment": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

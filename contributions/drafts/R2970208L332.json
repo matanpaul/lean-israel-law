@@ -1,0 +1,139 @@
+{
+  "source": "R2970208L332:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "צינתורים של כלי דם",
+  "effect": "Tests whether a patient's informed consent to catheterisation of blood vessels, given after this Law commenced, must take the section 14(b) written form: a written document that includes a summary of the explanation given to the patient.",
+  "limits": "All facts concern one patient and one proposed treatment. treatmentIsBloodVesselCatheterisation means that treatment is a catheterisation of a blood vessel; the item is not confined to the heart, and catheterisation of something other than a blood vessel (for example a urinary catheter) is outside it. The law does not say whether inserting an ordinary intravenous line counts; that classification is left to the input. A false result concerns only this item. onPatientsInformedConsent means it is to be given on the patient's own informed consent, not without consent under section 15. medicalEmergency means a medical emergency as defined in section 2; section 14(d) then allows oral consent, documented in writing as soon as possible. preventedFromWrittenConsent means the patient is prevented from consenting in writing; section 14(c) then requires two witnesses and a written record soon after. Those two alternative forms are not tested here, and a false result does not mean that consent is unnecessary or that any form will do. Whether the consent is informed (section 13) and whether a particular document is adequate are not tested. Consent by an attorney, guardian or temporary decision maker, and the section 16א rule on a parent's consent, are not modelled. Duties under other laws are preserved (section 29(1)). consentDay and threeMonthsLastDay are whole days counted from the day this Law was published (day 0), a date the pinned source does not give. consentDay is the day this patient gives, or is to give, the consent to this treatment. threeMonthsLastDay is the last day of the three months from publication of this Law (section 36), worked out by the caller on the calendar; a value below 89 is rejected. A consent on or before that day is outside the rule, and the source states no transition rule for such a consent when treatment follows commencement. Only original commencement is tested. Section 14 and the First Schedule carry a תשע\"ו amendment note, and the Minister may change the Schedule (section 31), but the pinned source gives no commencement dates for amendments, so for a consent after commencement the rule assumes this wording of section 14(b) and of this item applies on consentDay.",
+  "facts": {
+    "consentDay": "Nat",
+    "threeMonthsLastDay": "Nat",
+    "treatmentIsBloodVesselCatheterisation": "Bool",
+    "onPatientsInformedConsent": "Bool",
+    "medicalEmergency": "Bool",
+    "preventedFromWrittenConsent": "Bool"
+  },
+  "when": "threeMonthsLastDay >= 89 and consentDay > threeMonthsLastDay and treatmentIsBloodVesselCatheterisation and onPatientsInformedConsent and not medicalEmergency and not preventedFromWrittenConsent",
+  "requires": "threeMonthsLastDay >= 89 and consentDay > threeMonthsLastDay and treatmentIsBloodVesselCatheterisation and not medicalEmergency",
+  "examples": [
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": false,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": true,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": false,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": true,
+        "preventedFromWrittenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 30,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 92,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDay": 93,
+        "threeMonthsLastDay": 92,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentDay": 90,
+        "threeMonthsLastDay": 89,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentDay": 1000,
+        "threeMonthsLastDay": 88,
+        "treatmentIsBloodVesselCatheterisation": true,
+        "onPatientsInformedConsent": true,
+        "medicalEmergency": false,
+        "preventedFromWrittenConsent": false
+      },
+      "supports": false
+    }
+  ]
+}

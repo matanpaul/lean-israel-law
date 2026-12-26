@@ -1,0 +1,139 @@
+{
+  "source": "R3081404L369:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "המוסד ינכה מהסכומים שגבה כדמי ביטוח בריאות את הסכום הכולל של העלויות שקבע שר הבריאות בעד שירותים רפואיים לכל המבוטחים הלוקים במחלות קשות; הניכוי האמור והעברת הסכום שנוכה למשרד הבריאות יהיו במועדים ובדרך שיקבע שר הבריאות בהסכמת שר העבודה והרווחה.",
+  "effect": "Tests whether, after the last day set for a deduction under section 19(b), the National Insurance Institute has deducted from the health insurance contributions it collected less than the total cost set for all insured with serious illnesses.",
+  "limits": "All facts concern one deduction period and the sums for it. dueDay is the last day on which that period's deduction had to be made under the times set by the Minister of Health with the consent of the Minister of Labour and Welfare, including any postponement under section 16(c); checkDay is the day the position is looked at. Both are valid dates written YYYYMMDD. The rule claims nothing where dueDay is before 1 January 1995, when the Law commenced (section 71). costsSet means that for this period the Minister of Health had set the list of serious illnesses and, with the consent of the Minister of Finance, the cost of services for an insured with such an illness (section 19(a)). setTotal is the total of those costs for all insured with listed illnesses for the period, counted as the regulations provide; the regulations are not read here. collected is what the Institute had collected as health insurance contributions and could deduct from for the period, and deducted is what it has deducted from them on this account for the period up to checkDay. All three sums are in whole shekels. Where collected is below setTotal the rule claims nothing. A full but late deduction is not caught. The transfer to the Ministry of Health and the Ministry's transfers to the funds under section 19(c) are not tested. False does not show that the Institute complied.",
+  "facts": {
+    "dueDay": "Nat",
+    "checkDay": "Nat",
+    "costsSet": "Bool",
+    "setTotal": "Nat",
+    "collected": "Nat",
+    "deducted": "Nat"
+  },
+  "when": "costsSet and dueDay >= 19950101 and checkDay > dueDay and collected >= setTotal and deducted < setTotal",
+  "requires": "checkDay > dueDay and deducted < setTotal",
+  "examples": [
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 49999999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 50000001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260315,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260314,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 50000000,
+        "deducted": 40000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 49999999,
+        "deducted": 40000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 20260315,
+        "checkDay": 20260316,
+        "costsSet": false,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDay": 19950101,
+        "checkDay": 19950102,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDay": 19941231,
+        "checkDay": 19950102,
+        "costsSet": true,
+        "setTotal": 50000000,
+        "collected": 900000000,
+        "deducted": 40000000
+      },
+      "supports": false
+    }
+  ]
+}

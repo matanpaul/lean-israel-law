@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L5941:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב הרשום באזור לפי סעיף 38 לתוספת 1 בנספח iii להסכם הביניים, פטור מחובת רישום רכב ומחובת רישיון רכב לפי [[סעיף 2 לפקודה]], ובלבד שיש לו רישיון רכב תקף שניתן לו באזור ומותקנות ברכב שתי לוחיות המציגות את מספר הרישום של הרכב כפי שנקבע באזור ואם הרכב גורר אחריו גרור - גם לוחית המציגה את מספר הרישום של הרכב מאחורי הגרור.",
+  "effect": "A vehicle meeting the area-registration, licence and plate conditions is exempt from the Israeli vehicle registration and vehicle licence obligations under section 2 of the Ordinance.",
+  "limits": "Covers only the exemption from registration and licence duty under section 2 of the Ordinance, as the rule states. Treats 'registered in the Area under section 38 of Appendix III' and 'a valid licence issued in the Area' as given inputs; does not check the Interim Agreement itself. Reads 'שתי לוחיות' (two plates) as exactly two. The trailer-plate condition applies only when a trailer is towed, per the 'if' clause. Does not model whether plate numbers match the Area registration, nor the incorporation of section 569 document rules through section 578ד. Other obligations outside this rule are not addressed.",
+  "facts": {
+    "registeredInArea": "Bool",
+    "validAreaLicense": "Bool",
+    "plates": "Nat",
+    "towingTrailer": "Bool",
+    "trailerPlate": "Bool"
+  },
+  "when": "registeredInArea and validAreaLicense and plates == 2 and (not towingTrailer or trailerPlate)",
+  "requires": "registeredInArea",
+  "examples": [
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 2,
+        "towingTrailer": false,
+        "trailerPlate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredInArea": false,
+        "validAreaLicense": true,
+        "plates": 2,
+        "towingTrailer": false,
+        "trailerPlate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": false,
+        "plates": 2,
+        "towingTrailer": false,
+        "trailerPlate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 1,
+        "towingTrailer": false,
+        "trailerPlate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 3,
+        "towingTrailer": false,
+        "trailerPlate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 2,
+        "towingTrailer": true,
+        "trailerPlate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 2,
+        "towingTrailer": true,
+        "trailerPlate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredInArea": true,
+        "validAreaLicense": true,
+        "plates": 2,
+        "towingTrailer": false,
+        "trailerPlate": true
+      },
+      "supports": true
+    }
+  ]
+}

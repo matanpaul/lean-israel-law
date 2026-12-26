@@ -1,0 +1,88 @@
+{
+  "source": "R3102746L3328:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב אספנות לא ינוע בדרך בשעות 07.00 ועד 09.00 בימים א' עד ה' שאינם חלים בחג או במועד.",
+  "effect": "Driving this collector vehicle on the road is prohibited at this time.",
+  "limits": "Covers only subsection (ג) of §281א. Assumes the vehicle is a collector vehicle as defined elsewhere in the regulations. Reads 'ימים א' עד ה'' as Sunday through Thursday, and 'שאינם חלים בחג או במועד' as excluding holidays and Moed days, without checking the Jewish calendar. Reads the times 07.00 and 09.00 as clock times in local time, with 09.00 excluded (the window is 07:00 up to but not including 09:00); if 'עד' is read inclusively, the boundary example at 540 minutes would flip. Does not address the separate permit rules in (א), the plate rule in (ב), exemptions or emergencies, or any other traffic or licensing rule. A failed test leaves other grounds open.",
+  "facts": {
+    "isCollectorVehicle": "Bool",
+    "weekdaySunThu": "Bool",
+    "holidayOrMoed": "Bool",
+    "minutesOfDay": "Nat"
+  },
+  "when": "isCollectorVehicle and weekdaySunThu and not holidayOrMoed and minutesOfDay >= 420 and minutesOfDay < 540",
+  "requires": "minutesOfDay < 1440",
+  "examples": [
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 420
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 539
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 540
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 419
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": false,
+        "holidayOrMoed": false,
+        "minutesOfDay": 480
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": true,
+        "minutesOfDay": 480
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCollectorVehicle": false,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 480
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCollectorVehicle": true,
+        "weekdaySunThu": true,
+        "holidayOrMoed": false,
+        "minutesOfDay": 1000
+      },
+      "supports": false
+    }
+  ]
+}

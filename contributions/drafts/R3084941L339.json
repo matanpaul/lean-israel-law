@@ -1,0 +1,117 @@
+{
+  "source": "R3084941L339:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "ניתן שירות ציבורי על ידי גוף ציבורי המנוי [[בפסקאות (1), (2), (5) ו-(7) בהגדרה \"גוף ציבורי\" שבסעיף 5 לחוק]], במקום ציבורי שבו יותר מקומה אחת, ומספר החדרים שבהם ניתן שירות לציבור עולה על עשרה, יספק נותן השירות הציבורי, לבקשת אדם עם מוגבלות אשר הוגשה זמן סביר מראש, מלווה מטעם נותן השירות לאדם עם המוגבלות, אשר יסייע לו בהתמצאות במקום ובהגעה לכל חלקי המקום הנדרשים לו לשם קבלת השירות ויתלווה אליו בכל זמן שהותו במקום.",
+  "effect": "נותן השירות חייב לספק לאדם מלווה.",
+  "limits": "listedPublicBody מציין גוף ציבורי המנוי בפסקאות שהתקנה מפנה אליהן. requestedByPerson מציין בקשה של אדם עם מוגבלות, ו-reasonableAdvance שהוגשה זמן סביר מראש. floors הוא מספר הקומות במקום, יותר מאחת. serviceRooms הוא מספר החדרים שבהם ניתן שירות לציבור, יותר מעשרה. היקף הסיוע של המלווה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "listedPublicBody": "Bool",
+    "requestedByPerson": "Bool",
+    "reasonableAdvance": "Bool",
+    "floors": "Nat",
+    "serviceRooms": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(listedPublicBody and requestedByPerson and reasonableAdvance and floors > 1 and serviceRooms > 10) and not otherArrangement",
+  "requires": "listedPublicBody",
+  "examples": [
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedPublicBody": false,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": false,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": false,
+        "floors": 2,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 0,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 1,
+        "serviceRooms": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 9,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPublicBody": true,
+        "requestedByPerson": true,
+        "reasonableAdvance": true,
+        "floors": 2,
+        "serviceRooms": 11,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

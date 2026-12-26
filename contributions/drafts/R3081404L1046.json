@@ -1,0 +1,262 @@
+{
+  "source": "R3081404L1046:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "אשפוז בבית חולים כללי - להתייעצות, אבחון וטיפול.",
+  "effect": "Tests whether one admission of an insured to a general hospital for consultation, diagnosis or treatment is within item 2 of the health basket.",
+  "limits": "All facts concern one patient and one admission. insured means a resident who is entitled under this law; section 7 makes this part of the schedule part of every insured's basket. generalHospital is for general hospitalization; do not mark it for psychiatric, rehabilitation or chronic nursing hospitalization, which have other entries. forConsultation, forDiagnosis and forTreatment are purposes of this admission. serviceYear is the calendar year of the admission. The law commenced on 1 January 1995, and the interim period of section 70, extended to 31 December 1998 by the notice the source records, let an existing fund keep its earlier terms, so the rule claims nothing before 1999. medicalJudgmentSupports and inIsrael reflect section 3(d); its standards of quality, time, distance and funding are not decided. otherLawEntitles means another enactment entitles this person to the same service (section 3(a)). regularSoldier follows section 55(a) and is false for compulsory service without pay. waitingPeriod means section 58 denies this person services on that date. barredBeforeResidencyApplication means the date falls in a period for which section 3A(e)(1) denies this person services before a late residency application; refunds under section 3A(e)(2)-(3) are not modelled. Payment, choice of hospital, prior approval, treatment abroad under section 11 and later basket orders under section 8 are not decided. A false result leaves other grounds open.",
+  "facts": {
+    "insured": "Bool",
+    "generalHospital": "Bool",
+    "forConsultation": "Bool",
+    "forDiagnosis": "Bool",
+    "forTreatment": "Bool",
+    "serviceYear": "Nat",
+    "medicalJudgmentSupports": "Bool",
+    "inIsrael": "Bool",
+    "otherLawEntitles": "Bool",
+    "regularSoldier": "Bool",
+    "waitingPeriod": "Bool",
+    "barredBeforeResidencyApplication": "Bool"
+  },
+  "when": "insured and generalHospital and (forConsultation or forDiagnosis or forTreatment) and serviceYear >= 1999 and medicalJudgmentSupports and inIsrael and not otherLawEntitles and not regularSoldier and not waitingPeriod and not barredBeforeResidencyApplication",
+  "requires": "generalHospital and (forConsultation or forDiagnosis or forTreatment) and serviceYear >= 1999",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": true,
+        "forDiagnosis": false,
+        "forTreatment": false,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": true,
+        "forTreatment": false,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": false,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": false,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 1999,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 1998,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": false,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": false,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": true,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": true,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "generalHospital": true,
+        "forConsultation": false,
+        "forDiagnosis": false,
+        "forTreatment": true,
+        "serviceYear": 2026,
+        "medicalJudgmentSupports": true,
+        "inIsrael": true,
+        "otherLawEntitles": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": true
+      },
+      "supports": false
+    }
+  ]
+}
