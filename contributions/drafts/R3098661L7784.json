@@ -1,0 +1,128 @@
+{
+  "source": "R3098661L7784:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מתכות שנעשה בהן שימוש בבריכת שחיה יהיו מוגנות בפני שיתוך.",
+  "effect": "A metal part that is used in a swimming pool within the scope of this item, and is not protected against corrosion, does not meet item 21.1.6.2.",
+  "limits": "Tests only the failing case: an unprotected metal part. A protected part is not declared compliant, because other rules may apply. What counts as protection against corrosion is an input. The text names no method, standard or deadline. Pool scope follows items 21.1.4.6 and 21.1.4.4. A non-private pool is treated as in scope. A private pool is in scope only when its depth is over 60 cm and its area is over 10 square metres. Area is in tenths of a square metre. Depth of exactly 60 cm, and area of exactly 10 square metres, are not decided by the text, so they fail the test. The text does not define a private pool or a part used in the pool. Those are inputs. Does not decide who is liable, any sanction, or whether the rule still applies to an old pool. A failed test leaves other grounds open.",
+  "facts": {
+    "partIsMetal": "Bool",
+    "partUsedInPool": "Bool",
+    "poolIsPrivate": "Bool",
+    "poolDepthCm": "Nat",
+    "poolAreaTenthsOfSqm": "Nat",
+    "protectedAgainstCorrosion": "Bool"
+  },
+  "when": "partIsMetal and partUsedInPool and not protectedAgainstCorrosion and (not poolIsPrivate or (poolDepthCm > 60 and poolAreaTenthsOfSqm > 100))",
+  "requires": "partIsMetal and partUsedInPool",
+  "examples": [
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": false,
+        "poolDepthCm": 120,
+        "poolAreaTenthsOfSqm": 2500,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": false,
+        "poolDepthCm": 120,
+        "poolAreaTenthsOfSqm": 2500,
+        "protectedAgainstCorrosion": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": false,
+        "partUsedInPool": true,
+        "poolIsPrivate": false,
+        "poolDepthCm": 120,
+        "poolAreaTenthsOfSqm": 2500,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": false,
+        "poolIsPrivate": false,
+        "poolDepthCm": 120,
+        "poolAreaTenthsOfSqm": 2500,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 61,
+        "poolAreaTenthsOfSqm": 101,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 60,
+        "poolAreaTenthsOfSqm": 150,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 100,
+        "poolAreaTenthsOfSqm": 100,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 100,
+        "poolAreaTenthsOfSqm": 101,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 40,
+        "poolAreaTenthsOfSqm": 80,
+        "protectedAgainstCorrosion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partIsMetal": true,
+        "partUsedInPool": true,
+        "poolIsPrivate": true,
+        "poolDepthCm": 150,
+        "poolAreaTenthsOfSqm": 400,
+        "protectedAgainstCorrosion": true
+      },
+      "supports": false
+    }
+  ]
+}
