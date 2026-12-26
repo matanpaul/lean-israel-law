@@ -1,0 +1,63 @@
+{
+  "source": "R3099039L240:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בסכום שלא יפחת, בכל עת, מ־225,000 שקלים חדשים",
+  "effect": "An applicant whose filed guarantee is below 225,000 NIS does not meet §14ח(ב)(8).",
+  "limits": "Covers only the guarantee floor in §14ח(ב)(8). The 10,000 NIS top-up per five taxis above 35 is not modeled; it only raises the floor, so it cannot rescue a guarantee already below 225,000. Assumes the filed instrument is an independent bank or third-party guarantee delivered to the Supervisor. Does not model whether the floor applies at all times as the 'בכל עת' wording requires, nor whether a shortfall cured later counts. Other cumulative conditions in §14ח(ב) are not modeled, and the Supervisor's discretion under §14ח(ב) is not modeled. NIS amounts are taken as stated in the current consolidated text (amended תשפ\"ו-2); indexation or later amendments are not checked. A pass on this test does not show the license may be granted.",
+  "facts": {
+    "guaranteeFiled": "Bool",
+    "guaranteeNis": "Nat"
+  },
+  "when": "guaranteeFiled and guaranteeNis < 225000",
+  "requires": "guaranteeFiled",
+  "examples": [
+    {
+      "input": {
+        "guaranteeFiled": true,
+        "guaranteeNis": 200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFiled": true,
+        "guaranteeNis": 225000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFiled": true,
+        "guaranteeNis": 224999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFiled": true,
+        "guaranteeNis": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFiled": false,
+        "guaranteeNis": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFiled": true,
+        "guaranteeNis": 300000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFiled": false,
+        "guaranteeNis": 0
+      },
+      "supports": false
+    }
+  ]
+}
