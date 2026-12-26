@@ -1,0 +1,56 @@
+{
+  "source": "R3102746L1313:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יגרור אדם יותר מגרור אחד, אלא לפי היתר מאת רשות הרישוי",
+  "effect": "Towing more than one trailer without a licensing-authority permit is prohibited.",
+  "limits": "Covers only subsection (ג) of §92. Assumes the person towing is the driver and that each trailer is a separate towed unit (גרור). Does not model §92(ד) on agricultural trailers, which adds its own rules. Does not apply §300 or §§371-379, which the section makes applicable to trailer towing separately and which are not modelled. Treats permitIssued as covering this exact combination; permit terms, conditions, validity, and expiry are not modelled. Does not model penalties or enforcement. Assumes §1 definitions apply, and does not check how the definition of 'trailer' applies to towed units in a train. A failed test leaves other grounds open.",
+  "facts": {
+    "trailersTowed": "Nat",
+    "permitIssued": "Bool"
+  },
+  "when": "trailersTowed > 1 and not permitIssued",
+  "requires": "trailersTowed > 0",
+  "examples": [
+    {
+      "input": {
+        "trailersTowed": 2,
+        "permitIssued": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trailersTowed": 2,
+        "permitIssued": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trailersTowed": 1,
+        "permitIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trailersTowed": 3,
+        "permitIssued": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trailersTowed": 0,
+        "permitIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trailersTowed": 3,
+        "permitIssued": true
+      },
+      "supports": false
+    }
+  ]
+}
