@@ -1,0 +1,79 @@
+{
+  "source": "R2935001L24:6410dddd582726ecad720e57f01bba0e4b9f8fd10aa2c48d16223d8340bfca10",
+  "quote": "תביעה לשיקום מקצועי תוגש לפי טופס שאפשר להשיגו בכל אחד מסניפי המוסד ותוך שנה מהתאריך בו נקבעה לראשונה דרגת נכותו של הנפגע שאינה לזמן מוגבל ושאינה דרגת נכות זמנית.",
+  "effect": "A claim on the prescribed form for a permanent disability degree is timely when filed within twelve months after the degree was first determined.",
+  "limits": "Covers only the first sentence of §4 (the filing deadline). The second sentence lets the institution grant rehabilitation to a late claim when the injured person kept working after the determination or special circumstances exist, at its discretion. That does not make a late claim timely, and it is not modeled, so the effect says nothing about late claims. 'Within one year' is modeled as monthsSinceFirstDetermination <= 12; exact day counting is not modeled. Assumes the first-determination date and the permanence of the degree are established facts. 'Not for a limited time and not temporary' is taken as a single Bool. 'Form obtainable at any branch' is treated as a filing-form condition; the model does not check where the form was obtained. The source is a Wikisource transcription of the 1956 regulations with an amendment note (1967); whether the pinned revision is current, and the rest of the regulations, were not checked.",
+  "facts": {
+    "degreeIsPermanent": "Bool",
+    "claimOnPrescribedForm": "Bool",
+    "monthsSinceFirstDetermination": "Nat"
+  },
+  "when": "degreeIsPermanent and claimOnPrescribedForm and monthsSinceFirstDetermination <= 12",
+  "requires": "claimOnPrescribedForm",
+  "examples": [
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeIsPermanent": false,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeIsPermanent": false,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": false,
+        "monthsSinceFirstDetermination": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeIsPermanent": true,
+        "claimOnPrescribedForm": true,
+        "monthsSinceFirstDetermination": 24
+      },
+      "supports": false
+    }
+  ]
+}
