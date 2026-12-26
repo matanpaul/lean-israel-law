@@ -1,0 +1,247 @@
+{
+  "source": "R3098664L168:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תובענות בשל הפרת הוראות [[פרק זה]], יכול שיוגשו בידי -\n: (1) עובד;\n: (2) ארגון העובדים היציג באותו מקום עבודה, ובאין ארגון עובדים כאמור, ארגון העובדים שהעובד חבר בו;\n: (3) ארגון העוסק בקידום זכויותיהם של אנשים עם מוגבלות, ובלבד שהעובד הסכים לכך;\n: (4) הנציבות, בין בשמה ובין בשם אדם מסוים, ובלבד שאם עילת התביעה היא הפליה או פגיעה בזכות של אדם מסוים - אותו אדם הסכים לכך.",
+  "effect": "הגורם רשאי להגיש את התובענה.",
+  "limits": "chapterBreachClaim מציין תובענה בשל הפרת הוראות הפרק. employee מציין עובד. representativeUnion מציין את ארגון העובדים היציג, ו-memberUnion ארגון שהעובד חבר בו; noRepresentativeUnion מציין שאין ארגון יציג. rightsOrganisation מציין ארגון העוסק בקידום זכויות אנשים עם מוגבלות, ו-employeeConsented הסכמת העובד. commission מציין את הנציבות. specificPersonClaim מציין עילה של פגיעה באדם מסוים, ו-personConsented את הסכמתו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "chapterBreachClaim": "Bool",
+    "employee": "Bool",
+    "representativeUnion": "Bool",
+    "memberUnion": "Bool",
+    "noRepresentativeUnion": "Bool",
+    "rightsOrganisation": "Bool",
+    "employeeConsented": "Bool",
+    "commission": "Bool",
+    "specificPersonClaim": "Bool",
+    "personConsented": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(chapterBreachClaim and (employee or representativeUnion or (memberUnion and noRepresentativeUnion) or (rightsOrganisation and employeeConsented) or (commission and (personConsented or not specificPersonClaim)))) and not otherArrangement",
+  "requires": "chapterBreachClaim",
+  "examples": [
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": true,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": false,
+        "employee": true,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": true,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": true,
+        "noRepresentativeUnion": true,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": true,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": true,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": true,
+        "employeeConsented": true,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": true,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": true,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": true,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": true,
+        "specificPersonClaim": true,
+        "personConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": false,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": true,
+        "specificPersonClaim": true,
+        "personConsented": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterBreachClaim": true,
+        "employee": true,
+        "representativeUnion": false,
+        "memberUnion": false,
+        "noRepresentativeUnion": false,
+        "rightsOrganisation": false,
+        "employeeConsented": false,
+        "commission": false,
+        "specificPersonClaim": false,
+        "personConsented": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

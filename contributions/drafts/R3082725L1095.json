@@ -1,0 +1,106 @@
+{
+  "source": "R3082725L1095:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יבנה אדם, לא יפעיל ולא יקיים מסילת ברזל מכספים פרטיים אלא אם הפקיד לפני כן תכנית לכך אצל המנהל ((הכללי)) של משרד התחבורה.",
+  "effect": "§47 forbids this person's building, operating or maintaining of a privately funded railway that is not local, because the person had not filed a plan for it beforehand.",
+  "limits": "All facts concern one person, one railway and one act. buildsRunsOrMaintains: the person builds, operates or maintains the railway on actDay. privateFunds: that activity is paid from private funds; how mixed public and private funding is classed is open. localRailway: the railway is local as §46 defines it; §46B(6) excludes such railways from §47. planFiled: this person filed a plan for this activity on this railway with the director the section names. The text reads המנהל ((הכללי)) של משרד התחבורה; whether that is the Ministry's Director General or the §2A Administrator is open, so a filing with either is recorded as filed. filingDay and actDay are day numbers on one calendar, counted from the same starting day; filingDay is ignored when planFiled is false. Time of day is not modelled, so a filing on actDay itself is not claimed as a breach. A plan filed after the activity began but before actDay is also not claimed as a breach, although 'beforehand' may mean before it began. The section asks for filing, not approval. A false result grants no permission: §48 and other law may still apply. Penalties and limitation periods are not modelled.",
+  "facts": {
+    "buildsRunsOrMaintains": "Bool",
+    "privateFunds": "Bool",
+    "localRailway": "Bool",
+    "planFiled": "Bool",
+    "filingDay": "Nat",
+    "actDay": "Nat"
+  },
+  "when": "buildsRunsOrMaintains and privateFunds and not localRailway and (not planFiled or filingDay > actDay)",
+  "requires": "privateFunds and not localRailway",
+  "examples": [
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": false,
+        "filingDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": true,
+        "filingDay": 30,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": true,
+        "filingDay": 99,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": true,
+        "filingDay": 100,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": true,
+        "filingDay": 101,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": true,
+        "localRailway": true,
+        "planFiled": false,
+        "filingDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": true,
+        "privateFunds": false,
+        "localRailway": false,
+        "planFiled": false,
+        "filingDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildsRunsOrMaintains": false,
+        "privateFunds": true,
+        "localRailway": false,
+        "planFiled": false,
+        "filingDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

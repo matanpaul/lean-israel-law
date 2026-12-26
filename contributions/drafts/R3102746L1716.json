@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L1716:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נתקלקל רכב בדרך, תוך כדי נסיעתו, קלקול קל המעכב את התחלת הנסיעה או המשכתה, מותר לתקנו במקום שאירע הקלקול, ובלבד שלא ייגרמו על ידי כך מטרד או אי-נוחות לעוברי דרך או במקום החניה הציבורי ושהרכב יישאר באותו מקום אך לזמן הדרוש לתיקונו ולא למעלה מעשרים וארבע שעות, ובלבד שמקום התיקון איננו קטע דרך הגובל עם מוסך או בית מלאכה לתיקון רכב.",
+  "effect": "Regulation 154(b) permits repairing the broken-down vehicle at the place where the fault occurred.",
+  "limits": "Models only the permission in 154(b). External judgments supplied as inputs: whether the fault is minor, whether it delays starting or continuing the journey, whether it arose on a road during the vehicle's journey, whether the repair causes nuisance or inconvenience to road users or in the public parking place, how long the repair needs, and whether the spot is a road segment bordering a garage or vehicle repair workshop. The time the vehicle stays is counted in whole minutes and compared with both the time needed and 24 hours (1440 minutes); it is the total stay, known or planned. It is unresolved how 154(b), which opens with a breakdown on a road, applies to a breakdown in a public parking place, although its nuisance proviso mentions one. Regulation 154(c) (the repairer's body must not protrude toward traffic unless there is no reasonable alternative), other regulations, signs, police instructions and the definitions of road and vehicle are not modelled. A false result does not by itself establish that a repair is prohibited.",
+  "facts": {
+    "brokeDownOnRoadDuringTrip": "Bool",
+    "faultIsMinor": "Bool",
+    "faultDelaysStartOrContinuation": "Bool",
+    "causesNuisanceOrInconvenience": "Bool",
+    "stayMinutes": "Nat",
+    "repairNeedsMinutes": "Nat",
+    "spotBordersGarageOrWorkshop": "Bool"
+  },
+  "when": "brokeDownOnRoadDuringTrip and faultIsMinor and faultDelaysStartOrContinuation and not causesNuisanceOrInconvenience and stayMinutes <= repairNeedsMinutes and stayMinutes <= 1440 and not spotBordersGarageOrWorkshop",
+  "requires": "stayMinutes <= 1440 and not spotBordersGarageOrWorkshop",
+  "examples": [
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 1440,
+        "repairNeedsMinutes": 1440,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 1441,
+        "repairNeedsMinutes": 2000,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 90,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": false,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": false,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": false,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": true,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "brokeDownOnRoadDuringTrip": true,
+        "faultIsMinor": true,
+        "faultDelaysStartOrContinuation": true,
+        "causesNuisanceOrInconvenience": false,
+        "stayMinutes": 30,
+        "repairNeedsMinutes": 30,
+        "spotBordersGarageOrWorkshop": true
+      },
+      "supports": false
+    }
+  ]
+}

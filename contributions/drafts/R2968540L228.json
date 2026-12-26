@@ -1,0 +1,71 @@
+{
+  "source": "R2968540L228:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "זכויותיו של המבוטח כלפי המבטח, לפי החוזה לגבי אותה חבות, יעברו ויוקנו, על אף האמור בכל דין, לצד השלישי שכלפיו נוצרה אותה חבות",
+  "effect": "When the insured is declared bankrupt or settles with creditors in bankruptcy proceedings, the insured's contractual rights against the insurer for an insured liability to a third party pass to that third party.",
+  "limits": "Models only trigger (1) of section 29: declaration of bankruptcy, or a settlement or arrangement with creditors in bankruptcy proceedings. Triggers (2) (company or cooperative under winding-up order, receiver or manager appointed, or floating-charge holders taking possession) and (3) (voluntary winding-up resolution) are not modeled. Assumes the liability is one the insured is insured against, whether it required coverage or was exempt under section 6 or the proviso to section 3; the exempt case is not separately tested. Assumes the third-party liability exists, but does not decide its amount or validity. Ordering does not matter: the liability may arise before or after the trigger, which is why no timing fact is used. The phrase 'despite any other law' is taken at face value and not tested against other statutes. Not modeled: section 30 (estate administration), section 31 (non-waivability), section 32 (mutual offset of obligations after transfer), section 33 (insurer-as-insured exclusion), and sections 34-35 (duty to disclose information). The effect is narrow: it states only the transfer of rights, not what the third party can recover. A failed test leaves other grounds open.",
+  "facts": {
+    "insuredBankrupt": "Bool",
+    "insuredAgainstLiability": "Bool",
+    "thirdPartyLiability": "Bool"
+  },
+  "when": "insuredBankrupt and insuredAgainstLiability and thirdPartyLiability",
+  "requires": "insuredBankrupt",
+  "examples": [
+    {
+      "input": {
+        "insuredBankrupt": true,
+        "insuredAgainstLiability": true,
+        "thirdPartyLiability": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredBankrupt": false,
+        "insuredAgainstLiability": true,
+        "thirdPartyLiability": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredBankrupt": true,
+        "insuredAgainstLiability": false,
+        "thirdPartyLiability": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredBankrupt": true,
+        "insuredAgainstLiability": true,
+        "thirdPartyLiability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredBankrupt": false,
+        "insuredAgainstLiability": false,
+        "thirdPartyLiability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredBankrupt": true,
+        "insuredAgainstLiability": false,
+        "thirdPartyLiability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredBankrupt": false,
+        "insuredAgainstLiability": true,
+        "thirdPartyLiability": false
+      },
+      "supports": false
+    }
+  ]
+}

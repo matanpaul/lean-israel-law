@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L4101:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מי שלא שילם ביודעין דמי ביטוח בעד עצמו כאמור בחוק זה, דינו - קנס.",
+  "effect": "A person who knowingly fails to pay their own insurance dues under this law is liable to a fine.",
+  "limits": "Reads 'ביודעין' as actual knowledge of non-payment; the passage does not define it, so constructive knowledge is not modeled. Assumes the person owes own dues under this law, which is defined elsewhere and not modeled beyond the owesOwnDues input. Does not cover employer dues (subsection ג), other duties (subsection ב), or the report duty (subsection ד1). Corporate liability under subsection ה is not modeled. The amount of the fine is set by section 61 of the Penal Law, which is not in this passage. Whether partial payment or a waiver counts as 'paid' is unresolved and is collapsed into the paidOwnDues bool. Defenses, procedure and venue (section 399: court of peace) are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "owesOwnDues": "Bool",
+    "paidOwnDues": "Bool",
+    "knewUnpaid": "Bool"
+  },
+  "when": "owesOwnDues and not paidOwnDues and knewUnpaid",
+  "requires": "owesOwnDues",
+  "examples": [
+    {
+      "input": {
+        "owesOwnDues": true,
+        "paidOwnDues": false,
+        "knewUnpaid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesOwnDues": true,
+        "paidOwnDues": false,
+        "knewUnpaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesOwnDues": true,
+        "paidOwnDues": true,
+        "knewUnpaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesOwnDues": false,
+        "paidOwnDues": false,
+        "knewUnpaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesOwnDues": true,
+        "paidOwnDues": true,
+        "knewUnpaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesOwnDues": false,
+        "paidOwnDues": false,
+        "knewUnpaid": false
+      },
+      "supports": false
+    }
+  ]
+}

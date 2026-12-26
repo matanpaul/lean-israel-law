@@ -1,0 +1,106 @@
+{
+  "source": "R3102746L3652:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "- \"הזדהות אלקטרונית\" - הזדהות ברמת ודאות גבוהה, תוך שימוש באמצעי אלקטרוני שהוא אחד מאלה:\n:: (1) אמצעי זיהוי אלקטרוני הכולל אימות רב-גורמים, ובו שני פרטי אימות לפחות;\n:: (2) אמצעי זיהוי אלקטרוני אחר שאישר השר בהודעה ברשומות, שההזדהות באמצעותו היא ברמת ודאות שלא תפחת מרמת הוודאות המושגת באמצעות האמצעי כאמור בפסקה (1);",
+  "effect": "האמצעי הוא הזדהות אלקטרונית לפי תקנה 299א.",
+  "limits": "נבדקת רק ההגדרה של הזדהות אלקטרונית. highCertainty מציין הזדהות ברמת ודאות גבוהה, ו-electronicMeans שימוש באמצעי אלקטרוני. multiFactor מציין אמצעי הכולל אימות רב-גורמים, ו-authenticationDetails את מספר פרטי האימות הייחודיים שבו; נדרשים שניים לפחות. ministerApproved מציין אמצעי אחר שהשר אישר בהודעה ברשומות ברמת ודאות שאינה פחותה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "highCertainty": "Bool",
+    "electronicMeans": "Bool",
+    "multiFactor": "Bool",
+    "authenticationDetails": "Nat",
+    "ministerApproved": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(highCertainty and electronicMeans and ((multiFactor and authenticationDetails >= 2) or ministerApproved)) and not otherArrangement",
+  "requires": "highCertainty and electronicMeans",
+  "examples": [
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": true,
+        "authenticationDetails": 2,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "highCertainty": false,
+        "electronicMeans": true,
+        "multiFactor": true,
+        "authenticationDetails": 2,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": false,
+        "multiFactor": true,
+        "authenticationDetails": 2,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": false,
+        "authenticationDetails": 2,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": true,
+        "authenticationDetails": 1,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": true,
+        "authenticationDetails": 3,
+        "ministerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": false,
+        "authenticationDetails": 0,
+        "ministerApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "highCertainty": true,
+        "electronicMeans": true,
+        "multiFactor": true,
+        "authenticationDetails": 2,
+        "ministerApproved": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

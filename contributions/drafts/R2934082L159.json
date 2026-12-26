@@ -1,0 +1,106 @@
+{
+  "source": "R2934082L159:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "(א) הממונה אינו רשאי להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים [[בפרק זה]], אלא אם כן התקיימו נסיבות ושיקולים כאמור בסעיף קטן (ב).\n: (ב) השר, בהסכמת שר המשפטים, רשאי לקבוע, בצו, נסיבות ושיקולים שבשלהם ניתן להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים [[בסעיף 7ז]] ובשיעורים שיקבע.",
+  "effect": "אסור לממונה להטיל את העיצום בסכום המופחת.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). sanctionShekels הוא הסכום שמבקשים להטיל, ו-statutoryShekels הסכום הקבוע בפרק להפרה. circumstancesInOrder מציין שהתקיימו נסיבות או שיקולים שהשר קבע בצו בהסכמת שר המשפטים. withinOrderRate מציין שההפחתה אינה עולה על השיעור שנקבע בצו. sanctionImposed מציין שהממונה מטיל עיצום כספי. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "sanctionShekels": "Nat",
+    "statutoryShekels": "Nat",
+    "circumstancesInOrder": "Bool",
+    "withinOrderRate": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(sanctionImposed and sanctionShekels < statutoryShekels and (not circumstancesInOrder or not withinOrderRate)) and not otherArrangement",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2249,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "sanctionShekels": 2249,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2249,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": true,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2250,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2251,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2248,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2249,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": true,
+        "withinOrderRate": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "sanctionShekels": 2249,
+        "statutoryShekels": 2250,
+        "circumstancesInOrder": false,
+        "withinOrderRate": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

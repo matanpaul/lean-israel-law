@@ -1,0 +1,189 @@
+{
+  "source": "R2931004L130:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "החלטת הגורם המכיר לפי [[סעיפים 14]], [[15]] [[ו-16]] תהיה מנומקת והוא ימסור אותה לזכאי או למבקש ההכרה, לנציגם או לגורם המטפל, בסמוך למועד קבלת ההחלטה.",
+  "effect": "Tests whether section 17 is met for one decision of the recognizing factor under section 14, 15 or 16: the decision is reasoned, and the recognizing factor delivered it to the person concerned, their representative or the treating factor close to the time it was made.",
+  "limits": "All inputs concern one decision in one person's matter. decisionUnder14to16: it is a decision of the recognizing factor (for intellectual developmental disability, also a diagnosis committee) under section 14, 15 or 16. reasoned: the decision states reasons; their adequacy is an external judgment. sentToPersonConcerned, sentToRepresentative and sentToTreatingFactor: the recognizing factor delivered the reasoned decision to the zakai or recognition applicant, to their representative (guardian or holder of a power of attorney), or to their treating factor as defined in section 1. The text joins these with 'or', so one recipient is enough here. Section 17 states no consent condition for delivery to the treating factor, unlike sections 10(a) and 13(a) for other steps; whether one applies is open, and no consent is tested. decisionDay is the day the decision was made, deliveryDay the day it was delivered and commencementDay the commencement day under section 42, all as day numbers on one calendar count. The law gives no number of days for 'close to'. latestCloseDay is a day number that a reviewer judges, for this case, to be the last day still close to decisionDay. Method and accessibility of delivery, the effect of a late or unreasoned delivery on the decision or on an appeal under section 20, and recognition decisions made before the commencement day are not tested.",
+  "facts": {
+    "decisionUnder14to16": "Bool",
+    "reasoned": "Bool",
+    "sentToPersonConcerned": "Bool",
+    "sentToRepresentative": "Bool",
+    "sentToTreatingFactor": "Bool",
+    "decisionDay": "Nat",
+    "deliveryDay": "Nat",
+    "latestCloseDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "decisionUnder14to16 and decisionDay >= commencementDay and reasoned and (sentToPersonConcerned or sentToRepresentative or sentToTreatingFactor) and deliveryDay >= decisionDay and deliveryDay <= latestCloseDay",
+  "requires": "reasoned and deliveryDay <= latestCloseDay and (sentToPersonConcerned or sentToRepresentative or sentToTreatingFactor)",
+  "examples": [
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": false,
+        "sentToRepresentative": true,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": false,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": true,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": false,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": false,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnder14to16": false,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 902,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 900,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 899,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 905,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 900,
+        "deliveryDay": 906,
+        "latestCloseDay": 905,
+        "commencementDay": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 600,
+        "deliveryDay": 601,
+        "latestCloseDay": 605,
+        "commencementDay": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnder14to16": true,
+        "reasoned": true,
+        "sentToPersonConcerned": true,
+        "sentToRepresentative": false,
+        "sentToTreatingFactor": false,
+        "decisionDay": 599,
+        "deliveryDay": 601,
+        "latestCloseDay": 605,
+        "commencementDay": 600
+      },
+      "supports": false
+    }
+  ]
+}

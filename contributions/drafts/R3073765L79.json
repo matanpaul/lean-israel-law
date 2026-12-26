@@ -1,0 +1,87 @@
+{
+  "source": "R3073765L79:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "זכאי שיצא את ישראל לצורך קבלת טיפול רפואי מחוץ לישראל, כהגדרתו [[בסעיף 14א(ד)(3) לחוק]], זכאי לתשלום גימלה לתקופה שאינה עולה על שישה חודשים, ובלבד שהמציא אישור של קופת חולים בדבר קבלת הטיפול הרפואי מחוץ לישראל.",
+  "effect": "A recipient who left Israel for medical treatment abroad is entitled to benefit payment for up to six months.",
+  "limits": "Assumes the person is already a recipient (zakai) under the law; isRecipient is an input, not derived here. The definition of medical treatment abroad in section 14A(4)(3) of the law is not reproduced; treatmentAbroadPerLaw is an input that assumes that definition is met. The health fund certificate is treated as a yes/no fact, without modelling its content, timing, or issuer. paymentMonths is the period of benefit claimed for the absence; the rule caps it at six months but does not say whether several absences add up, and this is left unresolved. The rule does not address the other conditions of section 2 or 3 of the law, the spouse rules in section 7, or any other exception. A failed test leaves other grounds open.",
+  "facts": {
+    "isRecipient": "Bool",
+    "leftIsraelForTreatment": "Bool",
+    "treatmentAbroadPerLaw": "Bool",
+    "healthFundCertificate": "Bool",
+    "paymentMonths": "Nat"
+  },
+  "when": "isRecipient and leftIsraelForTreatment and treatmentAbroadPerLaw and healthFundCertificate and paymentMonths <= 6",
+  "requires": "isRecipient",
+  "examples": [
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": true,
+        "paymentMonths": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": true,
+        "paymentMonths": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": true,
+        "paymentMonths": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": false,
+        "paymentMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": false,
+        "healthFundCertificate": true,
+        "paymentMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecipient": true,
+        "leftIsraelForTreatment": false,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": true,
+        "paymentMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecipient": false,
+        "leftIsraelForTreatment": true,
+        "treatmentAbroadPerLaw": true,
+        "healthFundCertificate": true,
+        "paymentMonths": 3
+      },
+      "supports": false
+    }
+  ]
+}

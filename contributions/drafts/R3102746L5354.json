@@ -1,0 +1,88 @@
+{
+  "source": "R3102746L5354:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "פקע רשיון או בוטל, חייב בעלו להחזירו לרשות תוך שבעה ימים מיום פקיעתו או ביטולו.",
+  "effect": "Failing to return the license within seven days of its expiry or cancellation breaches the owner's duty under this rule.",
+  "limits": "Applies to the pinned current text of §488 (amended per the heading). Does not define when a license counts as expired or cancelled, or how ownership (בעלו) is determined when records conflict. Does not state how the day count starts (whether the day of expiry counts); the examples assume whole days counted from expiry, with day 7 still within time. Assumes 'returned' means delivered to the authority (לרשות). States no sanction and does not address other consequences of breach, nor whether the authority may demand return earlier. Other license types and the rules in §489 and §490 are outside this draft. A failed test leaves other grounds open.",
+  "facts": {
+    "licenseEnded": "Bool",
+    "ownerOfLicense": "Bool",
+    "daysSinceEnd": "Nat",
+    "returned": "Bool"
+  },
+  "when": "licenseEnded and ownerOfLicense and not returned and daysSinceEnd > 7",
+  "requires": "licenseEnded and ownerOfLicense",
+  "examples": [
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 8,
+        "returned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 7,
+        "returned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 8,
+        "returned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": false,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 10,
+        "returned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": false,
+        "daysSinceEnd": 10,
+        "returned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 30,
+        "returned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 1,
+        "returned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "ownerOfLicense": true,
+        "daysSinceEnd": 0,
+        "returned": false
+      },
+      "supports": false
+    }
+  ]
+}

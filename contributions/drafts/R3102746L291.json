@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L291:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "החליטה הרשות על שינוי בתעודה שנתנה, לרבות התנאים וההגבלות שבה, תודיע על כך לבעליה. בעל תעודה שקיבל הודעה כאמור, חייב להמציא את התעודה תוך הזמן הנקוב בהודעה על מנת שהרשות תרשום בה את השינוי.",
+  "effect": "בעל התעודה איחר בהמצאת התעודה לרישום השינוי.",
+  "limits": "holderNotified מציין שבעל התעודה קיבל הודעה על שינוי בתעודה, בתנאיה או בהגבלותיה. daysAllowed הוא מספר הימים הנקוב בהודעה, ו-daysSinceNotice מספר הימים שחלפו מקבלתה. certificateDelivered מציין שהתעודה כבר הומצאה לרשות. שיקול הדעת של הרשות בשינוי עצמו אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "holderNotified": "Bool",
+    "daysAllowed": "Nat",
+    "daysSinceNotice": "Nat",
+    "certificateDelivered": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(holderNotified and daysSinceNotice > daysAllowed and not certificateDelivered) and not otherArrangement",
+  "requires": "holderNotified",
+  "examples": [
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 15,
+        "certificateDelivered": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderNotified": false,
+        "daysAllowed": 14,
+        "daysSinceNotice": 15,
+        "certificateDelivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 15,
+        "certificateDelivered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 14,
+        "certificateDelivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 13,
+        "certificateDelivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 16,
+        "certificateDelivered": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderNotified": true,
+        "daysAllowed": 14,
+        "daysSinceNotice": 15,
+        "certificateDelivered": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

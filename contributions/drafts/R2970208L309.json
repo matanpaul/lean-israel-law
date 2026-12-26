@@ -1,0 +1,77 @@
+{
+  "source": "R2970208L309:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "השר, באישור ועדת הבריאות של הכנסת, רשאי לשנות את [[התוספת הראשונה]].",
+  "effect": "Tests whether a change to the First Schedule falls within the s.31 power. It does when the Minister of Health made it, under the present wording, with the approval of the Knesset Health Committee.",
+  "limits": "Sufficient test only. All facts are about one change. madeByHealthMinister: the Minister of Health (השר, s.2) made it. changesFirstSchedule: it changes the First Schedule (the treatments that ss.14 and 15 refer to). The Second Schedule is changed under s.16א(ג) by a different procedure and is outside this rule. healthCommitteeApproved: the Knesset Health Committee approved this same change before it was made; whether a later approval is enough is left open. changeDay and currentWordingDay are day numbers on one common calendar: the day this change was made, and the day the wording that names the Health Committee (heading tagged תשע\"ו and תשפ\"ג) took effect, which the source does not give. Earlier changes are not assessed. The section names no form for the change, so form, publication, commencement and which treatments may be added or removed are not assessed. The power is discretionary (רשאי). A false result only means this rule does not establish the power.",
+  "facts": {
+    "madeByHealthMinister": "Bool",
+    "changesFirstSchedule": "Bool",
+    "healthCommitteeApproved": "Bool",
+    "changeDay": "Nat",
+    "currentWordingDay": "Nat"
+  },
+  "when": "madeByHealthMinister and changesFirstSchedule and healthCommitteeApproved and changeDay >= currentWordingDay",
+  "requires": "healthCommitteeApproved and changeDay >= currentWordingDay",
+  "examples": [
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "changesFirstSchedule": true,
+        "healthCommitteeApproved": true,
+        "changeDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "changesFirstSchedule": true,
+        "healthCommitteeApproved": true,
+        "changeDay": 100,
+        "currentWordingDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "changesFirstSchedule": true,
+        "healthCommitteeApproved": true,
+        "changeDay": 99,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "changesFirstSchedule": true,
+        "healthCommitteeApproved": false,
+        "changeDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": false,
+        "changesFirstSchedule": true,
+        "healthCommitteeApproved": true,
+        "changeDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByHealthMinister": true,
+        "changesFirstSchedule": false,
+        "healthCommitteeApproved": true,
+        "changeDay": 200,
+        "currentWordingDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

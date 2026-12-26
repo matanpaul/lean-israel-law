@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L1018:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטח שאירעה לו פגיעה בעבודה כעובד, הכנסותיו כעובד עצמאי לא יובאו בחשבון לצורך חישוב שכר עבודתו הרגיל לענין [[פרק זה]] אלא אם כן נתמלאו בו התנאים שהיו מזכים אותו לגמלה לפי [[פרק זה]] אילו נפגע בעבודתו כעובד עצמאי.",
+  "effect": "Self-employed income is excluded from the regular-wage calculation under this chapter.",
+  "limits": "Covers only subsection (א) of §99, not subsection (ב), which adds income in a different way. The exclusion applies only to an insured injured at work as an employee. The 'qualifies if injured as self-employed' test is treated as an external input and is not modeled; the rule does not define it. The rule says nothing about the benefit amount, only which income enters the regular-wage base. Assumes §98 defines the regular-wage calculation and that §100 regulations do not override this exclusion. Assumes the insured is both an employee and a self-employed person. A failed test leaves other grounds open.",
+  "facts": {
+    "injuredAsEmployee": "Bool",
+    "alsoSelfEmployed": "Bool",
+    "qualifiesIfInjuredAsSelf": "Bool"
+  },
+  "when": "injuredAsEmployee and alsoSelfEmployed and not qualifiesIfInjuredAsSelf",
+  "requires": "alsoSelfEmployed",
+  "examples": [
+    {
+      "input": {
+        "injuredAsEmployee": true,
+        "alsoSelfEmployed": true,
+        "qualifiesIfInjuredAsSelf": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredAsEmployee": true,
+        "alsoSelfEmployed": true,
+        "qualifiesIfInjuredAsSelf": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredAsEmployee": true,
+        "alsoSelfEmployed": false,
+        "qualifiesIfInjuredAsSelf": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredAsEmployee": false,
+        "alsoSelfEmployed": true,
+        "qualifiesIfInjuredAsSelf": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredAsEmployee": false,
+        "alsoSelfEmployed": true,
+        "qualifiesIfInjuredAsSelf": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredAsEmployee": false,
+        "alsoSelfEmployed": false,
+        "qualifiesIfInjuredAsSelf": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "source": "R2932409L251:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "מחלה ממחלות המפורטות [[בטור 1 לחלק ב' לתוספת השניה]] היא מתאריך שצויין [[חלק ב' לתוספת השניה|בטור 3]] מחלת מקצוע לגבי מבוטחים המועבדים בעבודה, במקצוע או בתהליך ייצור כמפורט לצד אותה מחלה [[חלק ב' לתוספת השניה|בטור 2]].",
+  "effect": "Tests whether a disease in Part B of the Second Schedule counts as an occupational disease for one insured person who fell ill with it on or after the column 3 date, while employed in the work that column 2 lists beside that disease.",
+  "limits": "All facts concern one insured person, one disease and one row of Part B. Both dates are calendar dates written as YYYYMMDD (valid dates assumed): columnThreeDate is the date printed in column 3 of that row, and illnessOnsetDate is the day the person fell ill with the disease. employedInSameRowColumn2Work means that on that day the person was employed in the work, profession or production process in column 2 of the same row, meeting every condition written there, such as a minimum duration, noise level or X-ray evidence. Whether the disease is the listed one, including under the Schedule's definition of poisoning, is decided outside the rule. A column 3 date earlier than 2.4.54 is not accepted, so nothing is established for row 4, printed as 3.4.34, which looks like an error. The rule does not match the date to its row. Not established here, and left open: an illness that began before the column 3 date or outside the time of the listed work, and whether self-employed insured count. Reg 46's separate presumption of work causation, including its one year after leaving the work, and entitlement to benefit are not modelled. The regulations state no commencement date.",
+  "facts": {
+    "personIsInsured": "Bool",
+    "diseaseListedInPartBColumn1": "Bool",
+    "employedInSameRowColumn2Work": "Bool",
+    "columnThreeDate": "Nat",
+    "illnessOnsetDate": "Nat"
+  },
+  "when": "personIsInsured and diseaseListedInPartBColumn1 and employedInSameRowColumn2Work and columnThreeDate >= 19540402 and illnessOnsetDate >= columnThreeDate",
+  "requires": "employedInSameRowColumn2Work and illnessOnsetDate >= columnThreeDate",
+  "examples": [
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19630401, "illnessOnsetDate": 19800510}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19910101, "illnessOnsetDate": 19910101}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19910101, "illnessOnsetDate": 19901231}, "supports": false},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": false, "columnThreeDate": 19850101, "illnessOnsetDate": 19900301}, "supports": false},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": false, "employedInSameRowColumn2Work": true, "columnThreeDate": 19850101, "illnessOnsetDate": 19900301}, "supports": false},
+    {"input": {"personIsInsured": false, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19850101, "illnessOnsetDate": 19900301}, "supports": false},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19540402, "illnessOnsetDate": 19540402}, "supports": true},
+    {"input": {"personIsInsured": true, "diseaseListedInPartBColumn1": true, "employedInSameRowColumn2Work": true, "columnThreeDate": 19340403, "illnessOnsetDate": 19900301}, "supports": false}
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "source": "R3079192L244:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "הסמכויות הנתונות לבית משפט מחוזי לפי [[סעיף 28(ד) ו-(ה) לחוק האמור]] יהיו נתונות לבית משפט שלום לענייני תעבורה, לבית משפט לעניינים מקומיים או לבית משפט שלום במקרים המפורטים [[בסעיף 24(ג) לחוק זה]]",
+  "effect": "Tests whether section 26 gives a particular court the powers that section 28(d) and (e) of the Administrative Tribunals Law give a District Court, in an appeal (ערר) under this Law. The court is the traffic magistrate court, except that for a fine imposed by a section 28 inspector it is the local affairs court for that local authority, or a magistrates court where there is no such local affairs court.",
+  "limits": "All facts concern one appeal (ערר), one fine, one power and one court, and the three court facts are alternatives. powerIsUnderTribunalsLawSection28dOr28e means the power asked for in that appeal is one that section 28(d) or (e) gives a District Court; what those provisions contain is not in this source. violationOutsideThisLaw means this Law does not apply to that violation: it is not a traffic violation as section 1 defines it (not listed in the First Schedule, or one that caused or was connected with a road accident in which a person was hurt or property damaged), it was committed before its section 47(c) phase began, or section 48(a) keeps it under the old law. fineImposedBySection28Inspector means the fine was imposed by a municipal inspector or local authority worker under section 28 of this Law. courtIsLocalAffairsCourtForThatAuthority means a local affairs court whose area of jurisdiction is within that local authority; localAffairsCourtExistsForThatAuthority says whether any such court exists and matters only for the magistrates court. Reading to be reviewed: the words on the cases in section 24(c) are read to attach to the local affairs court and the magistrates court, so the traffic magistrate court is not claimed in those cases. The rest of section 26, including which provisions of that law apply, the listed exclusions and the necessary adaptations, is not tested. A false result does not say that the court lacks the power.",
+  "facts": {
+    "powerIsUnderTribunalsLawSection28dOr28e": "Bool",
+    "violationOutsideThisLaw": "Bool",
+    "fineImposedBySection28Inspector": "Bool",
+    "localAffairsCourtExistsForThatAuthority": "Bool",
+    "courtIsTrafficMagistrateCourt": "Bool",
+    "courtIsLocalAffairsCourtForThatAuthority": "Bool",
+    "courtIsMagistrateCourt": "Bool"
+  },
+  "when": "powerIsUnderTribunalsLawSection28dOr28e and not violationOutsideThisLaw and ((not fineImposedBySection28Inspector and courtIsTrafficMagistrateCourt) or (fineImposedBySection28Inspector and courtIsLocalAffairsCourtForThatAuthority) or (fineImposedBySection28Inspector and not localAffairsCourtExistsForThatAuthority and courtIsMagistrateCourt))",
+  "requires": "powerIsUnderTribunalsLawSection28dOr28e and (fineImposedBySection28Inspector or courtIsTrafficMagistrateCourt)",
+  "examples": [
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": true,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": false,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": true,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": false,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": false,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": true,
+        "localAffairsCourtExistsForThatAuthority": false,
+        "courtIsTrafficMagistrateCourt": false,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": false,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": true,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": true,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "powerIsUnderTribunalsLawSection28dOr28e": true,
+        "violationOutsideThisLaw": false,
+        "fineImposedBySection28Inspector": false,
+        "localAffairsCourtExistsForThatAuthority": false,
+        "courtIsTrafficMagistrateCourt": true,
+        "courtIsLocalAffairsCourtForThatAuthority": false,
+        "courtIsMagistrateCourt": false
+      },
+      "supports": true
+    }
+  ]
+}

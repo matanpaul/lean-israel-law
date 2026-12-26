@@ -1,0 +1,95 @@
+{
+  "source": "R2965464L269:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "לא היה ברשות החינוך המקומית מוסד מקומי, יירשם התלמיד במוסד האזורי, או במשרד רשות החינוך המקומית ובטופס הרישום יצויין שהוא ילמד במוסד האזורי.",
+  "effect": "Tests whether a pupil whose authority has no local institution was registered as regulation 34 provides: at the regional institution, or at the authority's office with a note on the registration form that the pupil will study at the regional institution.",
+  "limits": "Chapter 5 only. All facts concern one pupil, the authority where that pupil lives (reg 1) and one regional institution, meaning one intended to serve two or more authorities (reg 1). authorityHasLocalInstitution means that authority has any local kindergarten or school; 'local institution' is not defined, and where one exists but has no suitable class reg 33 speaks instead. registrantWantsOtherEducation is the reg 35 case: the regional institution is a state one and the parent or youth wants state-religious education, or the reverse; reg 35 sets its own form note, so that case is left out. The note about studying at the regional institution is read as tied to office registration only. Regs 4(a) and 42 name the authority's office for some registrations; this rule follows reg 34's own choice of either place. A false result does not show a registration is invalid: website registration (reg 44א) is not tested. Amendment dates are not in the text.",
+  "facts": {
+    "regionalInstitutionServesAuthority": "Bool",
+    "authorityHasLocalInstitution": "Bool",
+    "registrantWantsOtherEducation": "Bool",
+    "registeredAtRegionalInstitution": "Bool",
+    "registeredAtAuthorityOffice": "Bool",
+    "formNotesStudyAtRegionalInstitution": "Bool"
+  },
+  "when": "regionalInstitutionServesAuthority and not authorityHasLocalInstitution and not registrantWantsOtherEducation and (registeredAtRegionalInstitution or registeredAtAuthorityOffice and formNotesStudyAtRegionalInstitution)",
+  "requires": "not authorityHasLocalInstitution and not registrantWantsOtherEducation",
+  "examples": [
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": true,
+        "formNotesStudyAtRegionalInstitution": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": true,
+        "formNotesStudyAtRegionalInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": true,
+        "registeredAtAuthorityOffice": false,
+        "formNotesStudyAtRegionalInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": false,
+        "formNotesStudyAtRegionalInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": true,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": true,
+        "formNotesStudyAtRegionalInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": true,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": true,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": true,
+        "formNotesStudyAtRegionalInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalInstitutionServesAuthority": false,
+        "authorityHasLocalInstitution": false,
+        "registrantWantsOtherEducation": false,
+        "registeredAtRegionalInstitution": false,
+        "registeredAtAuthorityOffice": true,
+        "formNotesStudyAtRegionalInstitution": true
+      },
+      "supports": false
+    }
+  ]
+}

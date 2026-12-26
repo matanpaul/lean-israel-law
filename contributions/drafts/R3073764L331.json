@@ -1,0 +1,107 @@
+{
+  "source": "R3073764L331:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "גימלה אינה ניתנת להעברה, לערבות או לעיקול בכל דרך שהיא; אף לא לשם תשלום מזונות המגיעים מהזכאי לגימלה לפי פסק דין של בית משפט או בית דין מוסמך",
+  "effect": "A transfer, use as a guarantee, or attachment of an income support benefit that has not yet been paid out is barred, in whatever way it is done. The text says this holds even for maintenance that the person entitled to the benefit owes under a court or religious court judgment.",
+  "limits": "Models only §23(ב). §23(א), which applies listed sections of the National Insurance Law and their regulations with necessary changes, is not tested. All facts concern one sum and one act. targetIsBenefitUnderThisLaw means the monthly income support benefit (גימלה as §1 defines it); heating and death grants and other payments under this law are not claimed either way. alreadyPaidOut means the money has been paid to or for the person entitled, for example into a bank account. The rule claims nothing about such money: §303(ב) of the National Insurance Law, listed through §23(א), extends protection to a benefit paid through a bank for thirty days, with a set-off exception for the bank, and whether and how that applies here is not modelled. The purpose of the act, including maintenance owed under a judgment, is not an input because the text says it opens no exception. Deductions, reductions, set-off and recovery made by the National Insurance Institute, and payment to another person on the recipient's behalf under §6(ג) or provisions applied by §23(א), are not the acts tested here. False means only that this rule does not establish a bar.",
+  "facts": {
+    "targetIsBenefitUnderThisLaw": "Bool",
+    "alreadyPaidOut": "Bool",
+    "actIsTransfer": "Bool",
+    "actIsGivingAsGuarantee": "Bool",
+    "actIsAttachment": "Bool"
+  },
+  "when": "targetIsBenefitUnderThisLaw and not alreadyPaidOut and (actIsTransfer or actIsGivingAsGuarantee or actIsAttachment)",
+  "requires": "targetIsBenefitUnderThisLaw and not alreadyPaidOut",
+  "examples": [
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": false,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": false,
+        "actIsTransfer": true,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": false,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": true,
+        "actIsAttachment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": false,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": false,
+        "alreadyPaidOut": false,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": false,
+        "alreadyPaidOut": false,
+        "actIsTransfer": true,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": false,
+        "alreadyPaidOut": false,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": true,
+        "actIsAttachment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": true,
+        "actIsTransfer": false,
+        "actIsGivingAsGuarantee": false,
+        "actIsAttachment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetIsBenefitUnderThisLaw": true,
+        "alreadyPaidOut": false,
+        "actIsTransfer": true,
+        "actIsGivingAsGuarantee": true,
+        "actIsAttachment": true
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R2965464L297:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "(3) 100 ילד מכל הגילים 6 עד 13 - לפתיחת מוסד;\n: (4) 80 ילד מכל הגילים 6 עד 13 - לפתיחת מוסד, אם הסעתם למוסד אחר כרוכה בהוצאות כספיות ניכרות, בבעיות בטחון וכיוצא באלה, או אם הישארותם במוסד הקיים תצריך כיתה נוספת;",
+  "effect": "The number of children meets the reg 40 minimum for opening an institution under reg 39: 100, or 80 if transporting them elsewhere involves the stated difficulties or their staying would require an additional class.",
+  "limits": "openingUnderReg39 means the institution is sought under reg 39, on parents' reg 38 notices, in an authority with only a state or only a state-religious school. childrenAges6to13 counts the children for whom that institution is sought, of ages 6 to 13 taken together. Reading the words as requiring every one of those ages to be represented is not adopted. The text states no date on which age is measured. transportCostSecurityOrLike is judged outside the rule: transporting these children to another institution involves considerable financial expense, security problems and the like. stayingRequiresAdditionalClass concerns their remaining in the existing institution. Meeting the minimum does not itself open an institution or oblige anyone to: reg 39 leaves that to the authority with the district director's approval. Items 1, 2 and 5 on classes are not modelled. Current force and commencement were not checked.",
+  "facts": {
+    "openingUnderReg39": "Bool",
+    "childrenAges6to13": "Nat",
+    "transportCostSecurityOrLike": "Bool",
+    "stayingRequiresAdditionalClass": "Bool"
+  },
+  "when": "openingUnderReg39 and (childrenAges6to13 >= 100 or (childrenAges6to13 >= 80 and (transportCostSecurityOrLike or stayingRequiresAdditionalClass)))",
+  "requires": "openingUnderReg39 and childrenAges6to13 >= 80",
+  "examples": [
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 100,
+        "transportCostSecurityOrLike": false,
+        "stayingRequiresAdditionalClass": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 99,
+        "transportCostSecurityOrLike": false,
+        "stayingRequiresAdditionalClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 80,
+        "transportCostSecurityOrLike": true,
+        "stayingRequiresAdditionalClass": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 80,
+        "transportCostSecurityOrLike": false,
+        "stayingRequiresAdditionalClass": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 80,
+        "transportCostSecurityOrLike": false,
+        "stayingRequiresAdditionalClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 79,
+        "transportCostSecurityOrLike": true,
+        "stayingRequiresAdditionalClass": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingUnderReg39": true,
+        "childrenAges6to13": 99,
+        "transportCostSecurityOrLike": true,
+        "stayingRequiresAdditionalClass": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingUnderReg39": false,
+        "childrenAges6to13": 120,
+        "transportCostSecurityOrLike": true,
+        "stayingRequiresAdditionalClass": true
+      },
+      "supports": false
+    }
+  ]
+}

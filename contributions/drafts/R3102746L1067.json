@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L1067:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ד) אדם המבצע הסעת תלמידים לא יחל בנסיעה אלא לאחר שווידא כי כל הילדים השלימו את ירידתם מהרכב והתרחקו מנתיב נסיעתו.",
+  "effect": "תחילת הנסיעה אסורה.",
+  "limits": "נבדקת רק תקנת משנה (ד). performsPupilTransport מציין אדם המבצע הסעת תלמידים, ו-startsDriving תחילת נסיעה. verifiedAllAlighted מציין שהנוהג וידא שכל הילדים השלימו את ירידתם, ו-verifiedAllClear שווידא שהתרחקו מנתיב הנסיעה. הבדיקה היא של הווידוא עצמו, ולא רק של מצב הילדים בפועל. סוג הרכב, השילוט, הפנסים, הדלתות והסריקה בסוף ההסעה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "performsPupilTransport": "Bool",
+    "startsDriving": "Bool",
+    "verifiedAllAlighted": "Bool",
+    "verifiedAllClear": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(performsPupilTransport and startsDriving and (not verifiedAllAlighted or not verifiedAllClear)) and not otherArrangement",
+  "requires": "performsPupilTransport and startsDriving",
+  "examples": [
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": true,
+        "verifiedAllAlighted": false,
+        "verifiedAllClear": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "performsPupilTransport": false,
+        "startsDriving": true,
+        "verifiedAllAlighted": false,
+        "verifiedAllClear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": false,
+        "verifiedAllAlighted": false,
+        "verifiedAllClear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": true,
+        "verifiedAllAlighted": true,
+        "verifiedAllClear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": true,
+        "verifiedAllAlighted": true,
+        "verifiedAllClear": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": true,
+        "verifiedAllAlighted": false,
+        "verifiedAllClear": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

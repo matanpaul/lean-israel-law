@@ -1,0 +1,79 @@
+{
+  "source": "R2953051L110:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "(א)(1) המנין החוקי בישיבות המועצה הוא שמונה חברים ובהם יושב ראש המועצה או ממלא מקומו.\n:: (2) משנפתחה הישיבה במנין חוקי, יהיה המשך הישיבה כדין בכל מספר נוכחים, ובלבד שבעת קבלת ההחלטות נכחו שישה חברים לפחות ובהם יושב ראש המועצה או ממלא מקומו.\n:: (3) לא היה מנין חוקי בעת שנפתחה ישיבת המועצה, רשאי יושב ראש המועצה לדחותה במחצית השעה; עברה מחצית השעה האמורה, תהיה הישיבה כדין בכל מספר של נוכחים, ואולם על קבלת ההחלטות יחולו הוראות פסקה (2).",
+  "effect": "המועצה אינה רשאית לקבל החלטה בהרכב הנוכחים.",
+  "limits": "נבדקת רק פסקה (2) של סעיף קטן (א), שלפי פסקה (3) חלה על קבלת החלטות גם אחרי דחייה של מחצית השעה. decisionProposed מציין שהמועצה עומדת לקבל החלטה. presentMembers הוא מספר החברים הנוכחים בעת ההחלטה, כולל היושב ראש או ממלא מקומו; נדרשים שישה. chairOrDeputyPresent מציין שאחד מהם נוכח. פתיחת הישיבה במניין של שמונה, והרוב הנדרש לפי (ב), אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "decisionProposed": "Bool",
+    "presentMembers": "Nat",
+    "chairOrDeputyPresent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(decisionProposed and (presentMembers < 6 or not chairOrDeputyPresent)) and not otherArrangement",
+  "requires": "decisionProposed",
+  "examples": [
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 5,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionProposed": false,
+        "presentMembers": 5,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 6,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 7,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 4,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 6,
+        "chairOrDeputyPresent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionProposed": true,
+        "presentMembers": 5,
+        "chairOrDeputyPresent": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

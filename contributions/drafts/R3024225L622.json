@@ -1,0 +1,189 @@
+{
+  "source": "R3024225L622:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "שכר האפוטרופוס שנקבע על ידי בית המשפט או אושר כאמור חל על האדם שמונה לו אפוטרופוס ורשאי האפוטרופוס לקבלו מנכסי אותו אדם.",
+  "effect": "Tests whether §56(a) lets a guardian take a particular sum as fee from the assets of the person for whom the guardian was appointed. It does where the fee was fixed by the court or approved under §74א, up to what that fee has made payable and the guardian has not yet received.",
+  "limits": "All facts concern one guardian, one person under guardianship and one fee decision. The three amounts are whole new shekels: feePayableSoFar is what the court's decision or the §74א approval has made payable to this guardian up to the day of taking, on its terms and any conditions, and feeAlreadyReceived is what the guardian has already received on that account. amountNowTaken is the sum now taken. guardianOfThisPersonWhenTaking means a court-appointed guardian of that person at the time of taking. feeFixedByCourt covers a competent religious court (§79); that the court saw reason in the circumstances is taken as part of its decision and is not reviewed. feeApprovedUnderSection74A means an approval actually given by the body that §74א allows to give it. The rules under subsection (b) on the size of fees, the §74א procedure, and appeals or changes under §74 are not tested. Collection after the guardianship has ended, which §63(b)(2) addresses for a property guardian, is not claimed. pinnedWordingGoverns states that the pinned text, including the 5784 amendment, governs this fee; commencement and transition provisions are not in the source. affectsMarriageOrDivorceLaw means that applying the section here would impair the law of marriage or divorce, which §79 rules out. False does not mean no fee is owed or can be obtained.",
+  "facts": {
+    "pinnedWordingGoverns": "Bool",
+    "guardianOfThisPersonWhenTaking": "Bool",
+    "feeFixedByCourt": "Bool",
+    "feeApprovedUnderSection74A": "Bool",
+    "takenFromThatPersonsAssets": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool",
+    "feePayableSoFar": "Nat",
+    "feeAlreadyReceived": "Nat",
+    "amountNowTaken": "Nat"
+  },
+  "when": "pinnedWordingGoverns and not affectsMarriageOrDivorceLaw and guardianOfThisPersonWhenTaking and (feeFixedByCourt or feeApprovedUnderSection74A) and takenFromThatPersonsAssets and amountNowTaken > 0 and feeAlreadyReceived + amountNowTaken <= feePayableSoFar",
+  "requires": "(feeFixedByCourt or feeApprovedUnderSection74A) and takenFromThatPersonsAssets and amountNowTaken <= feePayableSoFar",
+  "examples": [
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": false,
+        "feeApprovedUnderSection74A": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": false,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 400,
+        "amountNowTaken": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 400,
+        "amountNowTaken": 601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": false,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": false,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": true,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": false,
+        "guardianOfThisPersonWhenTaking": true,
+        "feeFixedByCourt": true,
+        "feeApprovedUnderSection74A": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "feePayableSoFar": 1000,
+        "feeAlreadyReceived": 0,
+        "amountNowTaken": 1000
+      },
+      "supports": false
+    }
+  ]
+}

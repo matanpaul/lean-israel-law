@@ -1,0 +1,263 @@
+{
+  "source": "R2965464L152:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "ראה הרשם שמתנהלת תעמולה כאמור בתקנת משנה (ב), ינקוט בכל האמצעים המתאימים כדי להפסיק את התעמולה. לא עלה הדבר בידו, או היה לו יסוד להניח כי התנהלה תעמולה בתקופה האסורה, יודיע על כך לרשם הראשי אשר יחליט אם להפסיק את הרישום.",
+  "effect": "Tests whether regulation 12(ג) requires a registrar to tell the chief registrar about propaganda, because he saw banned propaganda and did not manage to stop it, or had reason to assume that banned propaganda had been carried on.",
+  "limits": "Tests only this notice duty, not the ban in 12(ב), the penalty in regulation 45, the separate duty to use all suitable means to stop the propaganda, or what the chief registrar then decides. actorIsRegistrar: the person is a registrar, as regulation 1 defines it, of the registration concerned. The conduct facts describe one and the same conduct. registrarSawConduct: that registrar saw it while it was being carried on. conductIsRegistrationPropaganda: it is propaganda as 12א defines it (organised transport or walking of registrants, or persuasion by a listed means) in connection with registering pupils. conductInRegisteringArea: it is within the area of the local education authority where that registration is held. conductDayIsRegistrationDay: its day is a registration day set under 6(א). conductDayIsShabbat: its day is a Sabbath. conductDay, firstRegDay and lastRegDay are calendar day numbers on one scale; the last two are the first and last registration days of that registration, so a Sabbath counts when it is the day just before the first or falls between them. registrarStoppedConduct: he succeeded in stopping that conduct. groundToAssumeOtherBannedPropaganda: he had reason to assume that propaganda as 12(ב) describes, other than any he saw and stopped himself, was carried on in the banned period. The second limb could also be read to require notice of propaganda he stopped himself; the rule claims nothing from that alone. The current wording (amended 5721 and 5722) is assumed to be in force; no commencement date is given. Adaptations where regulation 12 is applied to other settings are not tested, and website registration (which 44ז links to 12(א) and 12א only) is outside this rule.",
+  "facts": {
+    "actorIsRegistrar": "Bool",
+    "registrarSawConduct": "Bool",
+    "conductIsRegistrationPropaganda": "Bool",
+    "conductInRegisteringArea": "Bool",
+    "conductDayIsRegistrationDay": "Bool",
+    "conductDayIsShabbat": "Bool",
+    "conductDay": "Nat",
+    "firstRegDay": "Nat",
+    "lastRegDay": "Nat",
+    "registrarStoppedConduct": "Bool",
+    "groundToAssumeOtherBannedPropaganda": "Bool"
+  },
+  "when": "actorIsRegistrar and (groundToAssumeOtherBannedPropaganda or (registrarSawConduct and conductIsRegistrationPropaganda and conductInRegisteringArea and (conductDayIsRegistrationDay or (conductDayIsShabbat and conductDay + 1 >= firstRegDay and conductDay < lastRegDay + 1)) and not registrarStoppedConduct))",
+  "requires": "actorIsRegistrar and (groundToAssumeOtherBannedPropaganda or not registrarStoppedConduct)",
+  "examples": [
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": true,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": false,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": false,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": false,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": false,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": true,
+        "conductDay": 100,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": true,
+        "conductDay": 99,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": true,
+        "conductDay": 107,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": true,
+        "conductDay": 114,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": true,
+        "conductDay": 111,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": false,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": false,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsRegistrar": true,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": true,
+        "groundToAssumeOtherBannedPropaganda": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsRegistrar": false,
+        "registrarSawConduct": true,
+        "conductIsRegistrationPropaganda": true,
+        "conductInRegisteringArea": true,
+        "conductDayIsRegistrationDay": true,
+        "conductDayIsShabbat": false,
+        "conductDay": 105,
+        "firstRegDay": 101,
+        "lastRegDay": 110,
+        "registrarStoppedConduct": false,
+        "groundToAssumeOtherBannedPropaganda": true
+      },
+      "supports": false
+    }
+  ]
+}

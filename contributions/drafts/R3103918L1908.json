@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L1908:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "פקיד תביעות רשאי לקבוע דרגת אי-כושר להשתכר לתקופה מוגבלת, כל עוד המצב הרפואי או התפקוד של הנכה אינם יציבים, או לתקופה הדרושה למתן שיקום מקצועי, או בנסיבות אחרות כפי שנקבע; תוקפה של כל קביעה זמנית תהיה לתקופה שאינה עולה על שנתיים.",
+  "effect": "פקיד התביעות רשאי לקבוע דרגה זמנית לתקופה הנבדקת.",
+  "limits": "temporaryDegree מציין קביעת דרגת אי-כושר להשתכר לתקופה מוגבלת בידי פקיד תביעות. conditionUnstable מציין שהמצב הרפואי או התפקודי אינו יציב, neededForRehabilitation שהתקופה דרושה לשיקום מקצועי, ו-otherPrescribedReason נסיבות אחרות שנקבעו; די באחד. periodMonths הוא אורך הקביעה הבודדת בחודשים, עד 24. קביעות חוזרות והשיעור אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "temporaryDegree": "Bool",
+    "conditionUnstable": "Bool",
+    "neededForRehabilitation": "Bool",
+    "otherPrescribedReason": "Bool",
+    "periodMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(temporaryDegree and (conditionUnstable or neededForRehabilitation or otherPrescribedReason) and periodMonths <= 24) and not otherArrangement",
+  "requires": "temporaryDegree",
+  "examples": [
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": true,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDegree": false,
+        "conditionUnstable": true,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": false,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": false,
+        "neededForRehabilitation": true,
+        "otherPrescribedReason": false,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": false,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": true,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": true,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 25,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": true,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 23,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDegree": true,
+        "conditionUnstable": true,
+        "neededForRehabilitation": false,
+        "otherPrescribedReason": false,
+        "periodMonths": 24,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L2861:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יינתן לאדם היתר הדרכה, ולא ידריך אדם, אם בשלוש השנים שקדמו להדרכה נפסל מהחזיק רשיון נהיגה, או הורשע על עבירת תעבורה או על עבירה אחרת הנובעת מנהיגת רכב ושגרמה לתאונת דרכים שבה נחבל אדם או ניזוק רכוש.",
+  "effect": "אין לתת לאדם היתר הדרכה, ואסור לו להדריך.",
+  "limits": "נבדקת רק תקנת משנה (א). seeksPermitOrGuides מציין מבקש היתר הדרכה או מי שמדריך. disqualifiedInThreeYears מציין שבשלוש השנים שקדמו להדרכה נפסל מהחזיק רישיון נהיגה. convictedInThreeYears מציין שבאותה תקופה הורשע בעבירת תעבורה או בעבירה אחרת הנובעת מנהיגת רכב, ו-offenceCausedAccident שהעבירה גרמה לתאונת דרכים שבה נחבל אדם או ניזוק רכוש. הנוסח אינו ברור אם דרישת התאונה חלה גם על עבירת תעבורה רגילה; הכלל דורש אותה בשני המקרים. הוותק בסוג הרכב לפי (ב) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "seeksPermitOrGuides": "Bool",
+    "disqualifiedInThreeYears": "Bool",
+    "convictedInThreeYears": "Bool",
+    "offenceCausedAccident": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(seeksPermitOrGuides and (disqualifiedInThreeYears or (convictedInThreeYears and offenceCausedAccident))) and not otherArrangement",
+  "requires": "seeksPermitOrGuides",
+  "examples": [
+    {
+      "input": {
+        "seeksPermitOrGuides": true,
+        "disqualifiedInThreeYears": false,
+        "convictedInThreeYears": true,
+        "offenceCausedAccident": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksPermitOrGuides": false,
+        "disqualifiedInThreeYears": false,
+        "convictedInThreeYears": true,
+        "offenceCausedAccident": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksPermitOrGuides": true,
+        "disqualifiedInThreeYears": false,
+        "convictedInThreeYears": false,
+        "offenceCausedAccident": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksPermitOrGuides": true,
+        "disqualifiedInThreeYears": false,
+        "convictedInThreeYears": true,
+        "offenceCausedAccident": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksPermitOrGuides": true,
+        "disqualifiedInThreeYears": true,
+        "convictedInThreeYears": false,
+        "offenceCausedAccident": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksPermitOrGuides": true,
+        "disqualifiedInThreeYears": false,
+        "convictedInThreeYears": true,
+        "offenceCausedAccident": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

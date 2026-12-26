@@ -1,0 +1,259 @@
+{
+  "source": "R2932409L177:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "מועדי תשלום דמי ביטוח בעד מבוטח כאמור בתקנת משנה (א) הם -\n:: 15 באפריל - בעד החדשים ינואר–מרס;\n:: 15 ביולי - בעד החדשים אפריל–יוני;\n:: 15 באוקטובר - בעד החדשים יולי–ספטמבר;\n:: 15 בינואר - בעד החדשים אוקטובר–דצמבר.",
+  "effect": "Tests whether the work-injury insurance contributions for one calendar quarter, for one insured covered by regulation 28A, were not paid in full by that quarter's payment date, looked at after the date has passed. The regulation's dates are 15 April, 15 July, 15 October and, for October to December, 15 January.",
+  "limits": "Tests only lateness against the dates of regulation 28A(b) and claims no consequence of it: no linkage, interest, fine, collection step or loss of benefit. A false result does not say that payment was timely or that nothing is owed. Not tested: the amount (regulation 27), the notice itself (regulation 28), who the deemed employer is (regulation 26) and any later law that changes payment dates. All facts concern one insured, the person regarded as that insured's employer and one calendar quarter. The category is the one cited as section 16(a)(2) to (6) of the law; section numbers cited in this instrument appear to come from different versions of the law. Regulation 28 excludes an insured mentioned in regulation 27(b) or (d): a volunteer firefighter, an insured at a training or rehabilitation place under regulation 25(2)(b), and an insured under regulation 26(1a) or (1b). quarterYear is the calendar year of the quarter's months and quarter runs from 1 (January to March) to 4 (October to December). The January date for quarter 4 is read as the January following that quarter. insured16a2To6 and insured27bOr27d describe this insured. asOfDayYmd is the day looked at. Days are real calendar dates written yyyymmdd. dueDayYmd is the last day on which payment for this quarter was still on time, after any rest-day shift or lawful extension established outside this source; a day before the regulation's date gives no support, and whether a later day is justified is not checked. paidInFull means the whole contributions for this insured and quarter have been paid, and paidDayYmd is the day that payment was completed; it is ignored when they have not been paid. The regulation carries a 5725 amendment note and the staged text shows no commencement date, so whether this wording applies to the quarter is asked as a fact.",
+  "facts": {
+    "wordingApplies": "Bool",
+    "insured16a2To6": "Bool",
+    "insured27bOr27d": "Bool",
+    "quarterYear": "Nat",
+    "quarter": "Nat",
+    "dueDayYmd": "Nat",
+    "paidInFull": "Bool",
+    "paidDayYmd": "Nat",
+    "asOfDayYmd": "Nat"
+  },
+  "when": "wordingApplies and insured16a2To6 and not insured27bOr27d and quarter >= 1 and quarter <= 4 and dueDayYmd >= quarterYear * 10000 + quarter * 300 + 115 and (quarter < 4 or dueDayYmd >= quarterYear * 10000 + 10115) and asOfDayYmd > dueDayYmd and (not paidInFull or paidDayYmd > dueDayYmd)",
+  "requires": "not insured27bOr27d and asOfDayYmd > quarterYear * 10000 + 415 and (not paidInFull or paidDayYmd > quarterYear * 10000 + 415)",
+  "examples": [
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700416
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700415
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": true,
+        "paidDayYmd": 19700415,
+        "asOfDayYmd": 19700601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": true,
+        "paidDayYmd": 19700416,
+        "asOfDayYmd": 19700601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700417,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700417
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700414,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700420
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 2,
+        "dueDayYmd": 19700715,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700716
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 2,
+        "dueDayYmd": 19700714,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700716
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 3,
+        "dueDayYmd": 19701015,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19701016
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 3,
+        "dueDayYmd": 19701014,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19701016
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 4,
+        "dueDayYmd": 19710115,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19710116
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 4,
+        "dueDayYmd": 19710114,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19710116
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 0,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700416
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 5,
+        "dueDayYmd": 19710120,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19710121
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": true,
+        "insured27bOr27d": true,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700416
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": true,
+        "insured16a2To6": false,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700416
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingApplies": false,
+        "insured16a2To6": true,
+        "insured27bOr27d": false,
+        "quarterYear": 1970,
+        "quarter": 1,
+        "dueDayYmd": 19700415,
+        "paidInFull": false,
+        "paidDayYmd": 0,
+        "asOfDayYmd": 19700416
+      },
+      "supports": false
+    }
+  ]
+}

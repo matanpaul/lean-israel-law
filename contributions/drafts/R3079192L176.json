@@ -1,0 +1,381 @@
+{
+  "source": "R3079192L176:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "הכהונה תיפסק בתום שלושה חודשים מהגשת כתב ההתפטרות, אלא אם כן קבע ראש בית הדין לתעבורה או המנהל הכללי של משרד המשפטים, לפי העניין, מועד מוקדם יותר.",
+  "effect": "Tests whether section 17(a) supports that, by observationDay, a member or the head of the transport tribunal has left office before the end of the term because of a resignation letter. The office ends at the end of three months from the letter, or on an earlier day fixed by the tribunal head (for a member) or by the Director General of the Justice Ministry (for the head).",
+  "limits": "Sufficient condition only; a false result does not say the person is still in office, since the term may have run out (section 16) or the person may have been removed (section 17(b)-(c)). All facts concern one person, one office and one resignation letter. isTribunalHead decides the route: the head must give the letter to the Director General, any other member (including a deputy head) to the tribunal head. All days are day numbers on one running calendar count. lawStartDay is the day the Law starts under section 47(a) (an editorial note gives 8.2.2026); nothing is claimed for a letter submitted before it. threeMonthsEndDay is the last day of the three months counted from the day the letter was submitted, computed by the caller under the general rules on periods; the model only rejects a value less than 88 days after submission. The office counts as ended from the day after that day, or after the fixed earlier day. A fixed day before the submission day is not counted, since whether a date can be set retroactively is left open. termLastDay is the last day of that person's term; a resignation that would take effect on or after it is not claimed. The text says nothing on withdrawing a letter, and the model assumes it was not withdrawn. Whether a head's resignation also ends membership is not addressed.",
+  "facts": {
+    "isTribunalHead": "Bool",
+    "isTribunalMember": "Bool",
+    "letterToTribunalHead": "Bool",
+    "letterToDirectorGeneral": "Bool",
+    "headFixedEarlierDay": "Bool",
+    "dgFixedEarlierDay": "Bool",
+    "lawStartDay": "Nat",
+    "letterDay": "Nat",
+    "fixedEarlierDay": "Nat",
+    "threeMonthsEndDay": "Nat",
+    "termLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "letterDay >= lawStartDay and threeMonthsEndDay >= letterDay + 88 and ((isTribunalHead and letterToDirectorGeneral) or (not isTribunalHead and isTribunalMember and letterToTribunalHead)) and ((threeMonthsEndDay < termLastDay and observationDay > threeMonthsEndDay) or (((isTribunalHead and dgFixedEarlierDay) or (not isTribunalHead and headFixedEarlierDay)) and fixedEarlierDay >= letterDay and fixedEarlierDay < threeMonthsEndDay and fixedEarlierDay < termLastDay and observationDay > fixedEarlierDay))",
+  "requires": "observationDay > letterDay and ((isTribunalHead and letterToDirectorGeneral) or (not isTribunalHead and letterToTribunalHead))",
+  "examples": [
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 290
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": true,
+        "isTribunalMember": false,
+        "letterToTribunalHead": false,
+        "letterToDirectorGeneral": true,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": true,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": false,
+        "letterToDirectorGeneral": true,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": false,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 231
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": true,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": true,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": true,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": true,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 231
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": true,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": true,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 150,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 200,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 201
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 320,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 290,
+        "observationDay": 291
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 250,
+        "observationDay": 240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": true,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 230,
+        "threeMonthsEndDay": 290,
+        "termLastDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 99,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 189,
+        "termLastDay": 2000,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 100,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 190,
+        "termLastDay": 2000,
+        "observationDay": 191
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 288,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTribunalHead": false,
+        "isTribunalMember": true,
+        "letterToTribunalHead": true,
+        "letterToDirectorGeneral": false,
+        "headFixedEarlierDay": false,
+        "dgFixedEarlierDay": false,
+        "lawStartDay": 100,
+        "letterDay": 200,
+        "fixedEarlierDay": 0,
+        "threeMonthsEndDay": 287,
+        "termLastDay": 2000,
+        "observationDay": 291
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3099001L387:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא יחולו על המגרש הוראות [[סעיפים 18]] [[ו-19]], ובלבד שהגדלת השטח האמור לא עלתה על 200 מ\"ר",
+  "effect": "Sections 18 and 19 do not apply to the plot.",
+  "limits": "Assumes the plot is part of betterment land (מקרקעין מושבחים) as defined elsewhere in the Act, and that the plan is a betterment plan or a plan in a Pinui-Binui compound. The 10% threshold is read as a percentage of the total permitted built area before the plan(s); the base is not defined in this section, so this reading is an assumption. The 200 sq m cap is cumulative across all plans, per the second clause ('לעניין סעיף זה, אחת היא אם אושרה הגדלת השטח האמור בתכנית אחת או במספר תכניות'). The draft models the cumulative sum as increaseSqm. The definitions of 'תכנית משביחה' and 'מתחם פינוי ובינוי' are not reproduced here. The draft does not model the rest of the betterment levy regime, sections 28 and 29, or any other exemption. The text reflects the amendment marked תיקון: תשפ\"ד in the pinned revision. A failed test leaves other grounds open.",
+  "facts": {
+    "approvedPlan": "Bool",
+    "plotIsBetterment": "Bool",
+    "increasePercent": "Nat",
+    "increaseSqm": "Nat"
+  },
+  "when": "approvedPlan and plotIsBetterment and increasePercent > 0 and increasePercent < 10 and increaseSqm <= 200",
+  "requires": "increasePercent > 0",
+  "examples": [
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 9,
+        "increaseSqm": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 10,
+        "increaseSqm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 5,
+        "increaseSqm": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 3,
+        "increaseSqm": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": false,
+        "increasePercent": 5,
+        "increaseSqm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": false,
+        "plotIsBetterment": true,
+        "increasePercent": 5,
+        "increaseSqm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 0,
+        "increaseSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedPlan": true,
+        "plotIsBetterment": true,
+        "increasePercent": 4,
+        "increaseSqm": 120
+      },
+      "supports": true
+    }
+  ]
+}

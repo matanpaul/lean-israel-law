@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L540:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) בעל נכס החייב בתשלום היטל מימון המטרו בשנת מס מסוימת, ישלם את ההיטל כאמור במועד שבו הוא חייב לשלם את מס ההכנסה החל על הכנסתו החייבת באותה שנת מס.",
+  "effect": "בעל הנכס איחר בתשלום היטל מימון המטרו.",
+  "limits": "נבדק רק סעיף קטן (א). levyOwed מציין שבעל הנכס חייב בהיטל בשנת המס הנבדקת. levyPaid מציין שהוא שולם עד היום הנבדק. testedDay הוא היום הנבדק, ו-incomeTaxDueDay המועד שבו הוא חייב לשלם את מס ההכנסה על הכנסתו באותה שנה, באותו מניין; המועד נקבע מחוץ למודל. מקדמות, גבייה, ריבית ודחיות אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "levyOwed": "Bool",
+    "levyPaid": "Bool",
+    "testedDay": "Nat",
+    "incomeTaxDueDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(levyOwed and not levyPaid and testedDay > incomeTaxDueDay) and not otherArrangement",
+  "requires": "levyOwed",
+  "examples": [
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": false,
+        "testedDay": 101,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyOwed": false,
+        "levyPaid": false,
+        "testedDay": 101,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": true,
+        "testedDay": 101,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": false,
+        "testedDay": 100,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": false,
+        "testedDay": 99,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": false,
+        "testedDay": 102,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyOwed": true,
+        "levyPaid": false,
+        "testedDay": 101,
+        "incomeTaxDueDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

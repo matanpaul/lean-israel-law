@@ -1,0 +1,263 @@
+{
+  "source": "R2996600L184:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "לא יתן בית משפט צו לפי חוק זה אלא לאחר שקיבל תסקיר בכתב מאת עובד סוציאלי לפי חוק האימוץ",
+  "effect": "Tests whether a court is barred by section 22 from giving an order under this law on a given day because it has not first received a written report from a social worker under the adoption law. The exceptions of sections 28כ(ב), 28לט(ב) and 39 lift the bar.",
+  "limits": "All facts concern one order by one court in one proceeding about one child. orderUnderThisLaw: it is an order (צו) under this law, such as an adoption order or an interim order (section 18); a declaration under section 13, a court approval and a permission are not counted, because the text does not settle whether they are orders. reportReceived: the court received a report about this matter. reportInWriting and reportByAdoptionLawWorker: that report is in writing and was made by a social worker under the adoption law (the term set in section 6). reportDay is the day the court received it and orderDay the day of the order, both whole days counted from 1 January 1900 (day 0); reportDay is ignored if no report was received. The order of events within one day is unknown, so a report or opinion received on the day of the order raises no bar here. proceedingUnderSection28lt: the order is in a proceeding under section 28לט, where section 22 does not apply. intercountryOrderUnderSection28k: it is an adoption order for a foreign child under section 28כ(א). associationOpinionReceived: the court received the written opinion of the recognised association about this child and applicant, which section 28כ(ב) accepts in place of the report; opinionDay is the day of receipt, in the same day count. departsUnderSection39: the court gives this order under the transitional power of section 39, departing from section 22; whether that power exists is supplied by the reader. A religious court acting under section 27 counts as a court. The report's contents, and sections 3 to 6 of the 1955 welfare procedure law that apply to it with changes, are not tested. The source states no commencement date; the text of this revision is applied to an order given while it is in force. A false result does not mean the order may be given.",
+  "facts": {
+    "orderUnderThisLaw": "Bool",
+    "reportReceived": "Bool",
+    "reportInWriting": "Bool",
+    "reportByAdoptionLawWorker": "Bool",
+    "reportDay": "Nat",
+    "orderDay": "Nat",
+    "proceedingUnderSection28lt": "Bool",
+    "intercountryOrderUnderSection28k": "Bool",
+    "associationOpinionReceived": "Bool",
+    "opinionDay": "Nat",
+    "departsUnderSection39": "Bool"
+  },
+  "when": "orderUnderThisLaw and not proceedingUnderSection28lt and not departsUnderSection39 and not (intercountryOrderUnderSection28k and associationOpinionReceived and opinionDay <= orderDay) and not (reportReceived and reportInWriting and reportByAdoptionLawWorker and reportDay <= orderDay)",
+  "requires": "orderUnderThisLaw and not (reportReceived and reportInWriting and reportByAdoptionLawWorker and reportDay <= orderDay)",
+  "examples": [
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45001,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45002,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": false,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": false,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": false,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": true,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": true,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": true,
+        "associationOpinionReceived": true,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": true,
+        "associationOpinionReceived": true,
+        "opinionDay": 45001,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": true,
+        "associationOpinionReceived": true,
+        "opinionDay": 45002,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": true,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": true,
+        "associationOpinionReceived": false,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderThisLaw": true,
+        "reportReceived": false,
+        "reportInWriting": true,
+        "reportByAdoptionLawWorker": true,
+        "reportDay": 45000,
+        "orderDay": 45001,
+        "proceedingUnderSection28lt": false,
+        "intercountryOrderUnderSection28k": false,
+        "associationOpinionReceived": true,
+        "opinionDay": 45000,
+        "departsUnderSection39": false
+      },
+      "supports": true
+    }
+  ]
+}

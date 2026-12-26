@@ -1,0 +1,79 @@
+{
+  "source": "R3081404L3118:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "טיפול של צוות רב מקצועי יינתן תמורת השתתפות עצמית של המבוטח בסך 23 שקלים חדשים לטיפול",
+  "effect": "The insured's self-participation for this multidisciplinary-team treatment is 23 new shekels per treatment.",
+  "limits": "Applies only to children on the autism spectrum referred under section 20(a)(7) of the first part of this schedule; the referral is a Bool here and its own rules are not modeled. 'Multidisciplinary team' is not defined in the passage, so the Bool is taken at face value. The 3-hours-per-week figure is read as the scope bound for this draft (weeklyHours from 1 to 3); the text does not clearly say whether it is a cap or a fixed amount, so this reading is unresolved. The sentence listing the professions (physiotherapist, psychologist, social worker, speech therapist, occupational therapist) is treated as describing fund participation, not as a requirement for the co-payment; this is also unresolved. The fund's share above the co-payment, the fund's rate ceiling, and general §1 rules are omitted. The 23 NIS amount may be changed by later amendments; the pinned revision is the only version checked. A failed test leaves other grounds open.",
+  "facts": {
+    "autisticChild": "Bool",
+    "multidisciplinaryTeam": "Bool",
+    "referredUnder20a7": "Bool",
+    "weeklyHours": "Nat"
+  },
+  "when": "autisticChild and multidisciplinaryTeam and referredUnder20a7 and weeklyHours >= 1 and weeklyHours <= 3",
+  "requires": "weeklyHours >= 1",
+  "examples": [
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": true,
+        "weeklyHours": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": true,
+        "weeklyHours": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": true,
+        "weeklyHours": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": true,
+        "weeklyHours": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "autisticChild": false,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": true,
+        "weeklyHours": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": false,
+        "referredUnder20a7": true,
+        "weeklyHours": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "autisticChild": true,
+        "multidisciplinaryTeam": true,
+        "referredUnder20a7": false,
+        "weeklyHours": 2
+      },
+      "supports": false
+    }
+  ]
+}

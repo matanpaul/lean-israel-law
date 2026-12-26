@@ -1,0 +1,245 @@
+{
+  "source": "R3082725L524:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "אם מחמת טיב התפקיד היו הסירוב, הזניחה או המילוי שלא כשורה מסכנים את בטיחותו של נוסע או של אדם אחר הנמצא במסילה כדין, דינו של פקיד הרכבת - מאסר שנתיים.",
+  "effect": "Tests whether a railway clerk's refusal to perform, abandonment or improper performance of the role was, because of the nature of the role, endangering safety as §27(ב) describes. The stated penalty for the clerk is two years' imprisonment.",
+  "limits": "All facts are about one clerk and one instance of that clerk's conduct. actDay and amendment6StartDay are day numbers on one calendar: the day of the conduct, and the commencement day of Amendment 6 (תשע\"א-2), which the section heading cites. Its commencement was postponed by order and the date is not in this source, so it is supplied; conduct before that day is not decided. isRailwayClerk: the person was then a train clerk (פקיד רכבת) authorised as §1 describes, and the conduct concerns that role. refusedRole, abandonedRole and performedRoleImproperly are the three kinds of conduct named. endangeredPassenger and endangeredOtherLawfullyOnRailway: that conduct was endangering the safety of a passenger (נוסע, §1), or of another person who was lawfully on the railway; actual harm is not required. Whether כדין also qualifies the passenger is left open, so enter false for a passenger whose presence was unlawful. dangerFromNatureOfRole: the danger arose because of the nature of the role. servedLocalRailway, heldLocalTrainLicence and intoxicatedWhileServing describe the same clerk at the time of the conduct. §46ב(3) keeps §27 from applying to a local-railway clerk who also holds a local-train driving licence and was intoxicated on duty. Whether that removes only the intoxication case or all of §27 for such a clerk is open, so this rule claims nothing for him. The fine under §27(א) is not tested, nor are other local-railway changes under §46ב, the mental element, defences, double punishment (§55), conviction or sentence. The one-year limit in §50 does not cover indictments under this section. A false result does not mean the conduct was lawful.",
+  "facts": {
+    "actDay": "Nat",
+    "amendment6StartDay": "Nat",
+    "isRailwayClerk": "Bool",
+    "refusedRole": "Bool",
+    "abandonedRole": "Bool",
+    "performedRoleImproperly": "Bool",
+    "endangeredPassenger": "Bool",
+    "endangeredOtherLawfullyOnRailway": "Bool",
+    "dangerFromNatureOfRole": "Bool",
+    "servedLocalRailway": "Bool",
+    "heldLocalTrainLicence": "Bool",
+    "intoxicatedWhileServing": "Bool"
+  },
+  "when": "actDay >= amendment6StartDay and isRailwayClerk and (refusedRole or abandonedRole or performedRoleImproperly) and (endangeredPassenger or endangeredOtherLawfullyOnRailway) and dangerFromNatureOfRole and not (servedLocalRailway and heldLocalTrainLicence and intoxicatedWhileServing)",
+  "requires": "(refusedRole or abandonedRole or performedRoleImproperly) and (endangeredPassenger or endangeredOtherLawfullyOnRailway) and dangerFromNatureOfRole",
+  "examples": [
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": false,
+        "abandonedRole": true,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": false,
+        "endangeredOtherLawfullyOnRailway": true,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": false,
+        "abandonedRole": false,
+        "performedRoleImproperly": true,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": false,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": false,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": false,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": false,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": true,
+        "heldLocalTrainLicence": true,
+        "intoxicatedWhileServing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": true,
+        "heldLocalTrainLicence": true,
+        "intoxicatedWhileServing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": true,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 150,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": true,
+        "intoxicatedWhileServing": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 100,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDay": 99,
+        "amendment6StartDay": 100,
+        "isRailwayClerk": true,
+        "refusedRole": true,
+        "abandonedRole": false,
+        "performedRoleImproperly": false,
+        "endangeredPassenger": true,
+        "endangeredOtherLawfullyOnRailway": false,
+        "dangerFromNatureOfRole": true,
+        "servedLocalRailway": false,
+        "heldLocalTrainLicence": false,
+        "intoxicatedWhileServing": false
+      },
+      "supports": false
+    }
+  ]
+}

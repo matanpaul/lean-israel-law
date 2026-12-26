@@ -1,0 +1,61 @@
+{
+  "source": "R3099039L1870:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "1. פעולת כל רכב לפני התאונה ובעת התאונה.\n: 2. פעולות גורמים אחרים לפני התאונה ובמהלכה (כגון: הולכי רגל, רכב חונה, בעלי חיים).",
+  "effect": "חסר פרט במידע שמסרה המשטרה על התאונה.",
+  "limits": "reportableAccident מציין תאונת דרכים שסעיף 83(א) חל עליה, שבה נהרג אדם או נחבל חבלה של ממש. vehicleActionsGiven מציין שנמסרה פעולת כל רכב לפני התאונה ובעת התאונה. otherFactorsGiven מציין שנמסרו פעולות של גורמים אחרים, כגון הולכי רגל, רכב חונה או בעלי חיים. פרט שאינו מצוי בידי המשטרה אותה עת נחשב כאן כאילו נמסר, לפי סעיף 83(א)(1). מועד המסירה והשלמת מידע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reportableAccident": "Bool",
+    "vehicleActionsGiven": "Bool",
+    "otherFactorsGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reportableAccident and not (vehicleActionsGiven and otherFactorsGiven)) and not otherArrangement",
+  "requires": "reportableAccident",
+  "examples": [
+    {
+      "input": {
+        "reportableAccident": true,
+        "vehicleActionsGiven": false,
+        "otherFactorsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": false,
+        "vehicleActionsGiven": false,
+        "otherFactorsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "vehicleActionsGiven": true,
+        "otherFactorsGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "vehicleActionsGiven": true,
+        "otherFactorsGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "vehicleActionsGiven": false,
+        "otherFactorsGiven": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

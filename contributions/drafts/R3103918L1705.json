@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L1705:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "על אף הוראות [[סעיפים 183]] [[ו-184]], הגמלה, שתשולם לפי [[פרק זה]] לחבר אגודה שיתופית",
+  "effect": "Sections 183 and 184 do not set the benefit for this kibbutz member.",
+  "limits": "Covers only the carve-out opening §185(b) ('notwithstanding sections 183 and 184'). Does not state the benefit amount (monthly income times years of membership after age 18, capped at eight times the basic amount). That product needs two inputs multiplied, which the when syntax does not allow, and the income definition depends on §344(A)(1), which is not in the passage. Membership is tested on the order date under §182(4), which is also not in the passage. Assumes 'at least seven years' means completed years and that membershipYears counts membership up to the order date. The deemed-employee fact comes from §3 and is taken as given. §185(c) keeps other chapter rules in force with modifications, so this says nothing about them. A failed test leaves other grounds open.",
+  "facts": {
+    "kibbutzMemberOnOrderDate": "Bool",
+    "deemedEmployee": "Bool",
+    "membershipYears": "Nat"
+  },
+  "when": "kibbutzMemberOnOrderDate and deemedEmployee and membershipYears >= 7",
+  "requires": "membershipYears >= 7",
+  "examples": [
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": true,
+        "deemedEmployee": true,
+        "membershipYears": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": true,
+        "deemedEmployee": true,
+        "membershipYears": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": true,
+        "deemedEmployee": true,
+        "membershipYears": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": true,
+        "deemedEmployee": false,
+        "membershipYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": false,
+        "deemedEmployee": true,
+        "membershipYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": true,
+        "deemedEmployee": true,
+        "membershipYears": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "kibbutzMemberOnOrderDate": false,
+        "deemedEmployee": false,
+        "membershipYears": 0
+      },
+      "supports": false
+    }
+  ]
+}

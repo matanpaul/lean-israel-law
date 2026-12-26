@@ -1,0 +1,79 @@
+{
+  "source": "R3102686L624:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "השיפוע האורכי של כבש שיותקן לאחר יום התחילה במרפאה קיימת לא יעלה על 8%",
+  "effect": "A ramp installed after the start date in an existing clinic meets the 8% longitudinal slope limit when its slope is at most 8%.",
+  "limits": "Covers only clause (2) of §4: a ramp installed after the start date in an existing clinic. It does not cover ramps that existed before the start date, which fall under clause (1) (8%, or up to 10% for up to 5 metres under the exemptions in §10 of the existing-building regulations). Ignores the soft wording 'and as far as possible, not above 6%' (וככל האפשר). Does not define 'יום התחילה' or 'מרפאה קיימת' and assumes they carry their meaning from the regulations. Assumes the slope is measured longitudinally and expressed as a whole percent; fractional slopes are not modelled. Relies on the Wikisource transcription, not the official Reshumot text. Does not address the other ramp requirements in §4 or in the tables of the existing-building regulations, such as width or handrails.",
+  "facts": {
+    "rampInstalledAfterStart": "Bool",
+    "clinicExisting": "Bool",
+    "slopePercent": "Nat"
+  },
+  "when": "rampInstalledAfterStart and clinicExisting and slopePercent <= 8",
+  "requires": "clinicExisting",
+  "examples": [
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": true,
+        "slopePercent": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": true,
+        "slopePercent": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": true,
+        "slopePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": true,
+        "slopePercent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": true,
+        "slopePercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": false,
+        "clinicExisting": true,
+        "slopePercent": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": false,
+        "clinicExisting": true,
+        "slopePercent": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rampInstalledAfterStart": true,
+        "clinicExisting": false,
+        "slopePercent": 8
+      },
+      "supports": false
+    }
+  ]
+}

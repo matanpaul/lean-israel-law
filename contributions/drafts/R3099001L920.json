@@ -1,0 +1,79 @@
+{
+  "source": "R3099001L920:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא ניתן לשנות תוכנית מהתוכניות המנויות [[בתוספת הראשונה]] אלא באחת מאלה:",
+  "effect": "A change to a metro plan listed in the first schedule is an exception permitted by §100 when it is made through a national infrastructure plan or national master plan that contains provisions changing the metro plan.",
+  "limits": "Covers only the exception in §100 for metro plans listed in the first schedule. It does not establish that any particular change is lawful, because other laws, approval steps and the status of the plan (deposited or approved) are not addressed. The Hebrew phrases 'כמשמעותה בחוק התכנון והבנייה' are assumed to match the Planning and Building Law definitions, which are not checked here. The route in §103, where the minister changes the first schedule on the steering committee's recommendation, is a separate mechanism and is not modelled. The editorial note on the 2026 regulations is not part of the rule and is ignored. The rule does not say what follows from a change made by other means, so the draft does not decide that. Modelled as a single sufficient condition; a failed test leaves other grounds open.",
+  "facts": {
+    "listedMetroPlan": "Bool",
+    "metroChangeInPlan": "Bool",
+    "nationalInfraPlan": "Bool",
+    "nationalMasterPlan": "Bool"
+  },
+  "when": "listedMetroPlan and metroChangeInPlan and (nationalInfraPlan or nationalMasterPlan)",
+  "requires": "metroChangeInPlan",
+  "examples": [
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": true,
+        "nationalInfraPlan": true,
+        "nationalMasterPlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": true,
+        "nationalInfraPlan": false,
+        "nationalMasterPlan": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": true,
+        "nationalInfraPlan": true,
+        "nationalMasterPlan": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": true,
+        "nationalInfraPlan": false,
+        "nationalMasterPlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": false,
+        "nationalInfraPlan": true,
+        "nationalMasterPlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedMetroPlan": false,
+        "metroChangeInPlan": true,
+        "nationalInfraPlan": true,
+        "nationalMasterPlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedMetroPlan": true,
+        "metroChangeInPlan": false,
+        "nationalInfraPlan": false,
+        "nationalMasterPlan": false
+      },
+      "supports": false
+    }
+  ]
+}

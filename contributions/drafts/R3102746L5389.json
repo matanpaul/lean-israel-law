@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5389:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מונית שניתן עליה רשיון לנסיעת שירות, מותר להסיע בה -\n: (1) נסיעת שירות בקו השירות שנקבע ברשיון ההסעה;\n: (2) (((נמחקה);))\n: (3) נסיעה מיוחדת;",
+  "effect": "הנסיעה מותרת לפי הרישיון לנסיעת שירות.",
+  "limits": "serviceTripLicence מציין מונית שניתן עליה רישיון לנסיעת שירות. serviceTrip מציין נסיעת שירות, ו-onLicensedLine שהיא בקו שנקבע ברישיון; שניהם נדרשים. specialTrip מציין נסיעה מיוחדת. approvedTour מציין סיור תיירים שעומד בתנאי תקנה 492(3). די באחד מסוגי הנסיעה. תנאי הרישיון לקו עצמו אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "serviceTripLicence": "Bool",
+    "serviceTrip": "Bool",
+    "onLicensedLine": "Bool",
+    "specialTrip": "Bool",
+    "approvedTour": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(serviceTripLicence and ((serviceTrip and onLicensedLine) or specialTrip or approvedTour)) and not otherArrangement",
+  "requires": "serviceTripLicence",
+  "examples": [
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": true,
+        "onLicensedLine": true,
+        "specialTrip": false,
+        "approvedTour": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceTripLicence": false,
+        "serviceTrip": true,
+        "onLicensedLine": true,
+        "specialTrip": false,
+        "approvedTour": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": false,
+        "onLicensedLine": true,
+        "specialTrip": false,
+        "approvedTour": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": true,
+        "onLicensedLine": false,
+        "specialTrip": false,
+        "approvedTour": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": false,
+        "onLicensedLine": true,
+        "specialTrip": true,
+        "approvedTour": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": false,
+        "onLicensedLine": true,
+        "specialTrip": false,
+        "approvedTour": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceTripLicence": true,
+        "serviceTrip": true,
+        "onLicensedLine": true,
+        "specialTrip": false,
+        "approvedTour": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

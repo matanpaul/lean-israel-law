@@ -1,0 +1,63 @@
+{
+  "source": "R3024225L515:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "(2) תאגיד;",
+  "effect": "A corporation is an eligible category for appointment as the single guardian.",
+  "limits": "Covers only the category list in §34(א)(2). It does not decide appointment: the court chooses the guardian under §35(א) and weighs the person's welfare and wishes. The ministerConditionsMet fact stands for the conditions the Minister sets under §34(ב) with Welfare Minister consultation and Knesset Constitution Committee approval. Those conditions are not in this passage, so the input is external and assumed. §34(א) allows only one guardian, so guardianCount must be 1 here. A court that appoints a corporation may designate an individual to act for it (§34(א) final sentence); that is not modeled. §33 standing and §35 priority rules are omitted. A failed test does not rule out other grounds.",
+  "facts": {
+    "isCorporation": "Bool",
+    "ministerConditionsMet": "Bool",
+    "guardianCount": "Nat"
+  },
+  "when": "isCorporation and ministerConditionsMet and guardianCount == 1",
+  "requires": "guardianCount >= 1",
+  "examples": [
+    {
+      "input": {
+        "isCorporation": true,
+        "ministerConditionsMet": true,
+        "guardianCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": false,
+        "ministerConditionsMet": true,
+        "guardianCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "ministerConditionsMet": false,
+        "guardianCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "ministerConditionsMet": true,
+        "guardianCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "ministerConditionsMet": true,
+        "guardianCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "ministerConditionsMet": false,
+        "guardianCount": 3
+      },
+      "supports": false
+    }
+  ]
+}
