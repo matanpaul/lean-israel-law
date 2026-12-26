@@ -1,0 +1,63 @@
+{
+  "source": "R3085783L1712:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "המפר ישלם את העיצום הכספי בתוך 45 ימים מיום מסירת דרישת התשלום",
+  "effect": "Payment of the sanction made within 45 days after delivery of the payment demand is on time.",
+  "limits": "Only the payment deadline is covered. The 45 days run from delivery of the payment demand under §206, whose delivery rules are not in this passage, so the delivery date is assumed to be established. The text does not say how days are counted (calendar days are assumed; no weekend or holiday rule is given). Assumes the sanction was validly imposed. An appeal under §214 does not suspend payment unless the administrator agrees or the court orders it (§214(b)), so an appeal alone does not change this deadline. Late payment triggers linkage and interest under §211, which this rule does not address. Partial payment is not addressed, and the facts model only full payment. A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "paidInFull": "Bool",
+    "daysElapsed": "Nat"
+  },
+  "when": "demandDelivered and paidInFull and daysElapsed <= 45",
+  "requires": "paidInFull",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "paidInFull": true,
+        "daysElapsed": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paidInFull": true,
+        "daysElapsed": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paidInFull": true,
+        "daysElapsed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "paidInFull": true,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paidInFull": false,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paidInFull": true,
+        "daysElapsed": 200
+      },
+      "supports": false
+    }
+  ]
+}
