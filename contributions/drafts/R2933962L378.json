@@ -1,0 +1,63 @@
+{
+  "source": "R2933962L378:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "לא שילם המפר עיצום כספי במועד, ייווספו עליו, לתקופת הפיגור, ריבית שקלית ודמי פיגורים, עד לתשלומו",
+  "effect": "Shekel interest and arrears fees are added to a monetary sanction that the violator did not pay on time.",
+  "limits": "Assumes the sanction was imposed under this law and the violator owes it. 'On time' is read as the §45 deadline (30 days from service of the payment demand under §41), so the rule needs a served demand; this is an interpretive assumption. The rule does not compute the interest rate or the fee amounts, which come from the Interest and Linkage Law (חוק פסיקת ריבית והצמדה) and are not reproduced here. Partial payments, cancelled or reduced sanctions, and the collection rules of §47 and the 1995 collection law are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionOwed": "Bool",
+    "demandServed": "Bool",
+    "paidOnTime": "Bool"
+  },
+  "when": "sanctionOwed and demandServed and not paidOnTime",
+  "requires": "demandServed",
+  "examples": [
+    {
+      "input": {
+        "sanctionOwed": true,
+        "demandServed": true,
+        "paidOnTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionOwed": true,
+        "demandServed": true,
+        "paidOnTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionOwed": false,
+        "demandServed": true,
+        "paidOnTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionOwed": true,
+        "demandServed": false,
+        "paidOnTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionOwed": true,
+        "demandServed": true,
+        "paidOnTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionOwed": true,
+        "demandServed": false,
+        "paidOnTime": true
+      },
+      "supports": false
+    }
+  ]
+}
