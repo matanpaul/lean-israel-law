@@ -1,0 +1,70 @@
+{
+  "source": "R2933962L370:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "העיצום הכספי יהיה לפי סכומו המעודכן ביום מסירת דרישת התשלום",
+  "effect": "The fine is fixed at its updated amount on the day the payment demand is delivered.",
+  "limits": "Applies only to a violator who raised arguments before the commissioner under section 40. A violator who did not raise them is measured on the day the notice of intention to charge is delivered, which this draft does not cover. Also excluded: the petition branch, where a suspended payment is measured on the decision day. The passage does not say whether a suspended petition overrides the non-raised branch, so the draft excludes petition cases entirely. Assumes the amount is one of the sums in section 37 or the Second Schedule, which section 44(b) updates each 1 January by the consumer price index, rounded to a multiple of 10 NIS. The regulation under footnote 368 can reduce amounts under section 37(b), and that interaction is not modeled. Sections 40, 41 and 52 are outside the passage, so the meaning of 'delivery' and the 'notice of intention' day are taken from elsewhere. The draft does not compute the amount itself. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentDemandDelivered": "Bool",
+    "raisedArgumentsUnder40": "Bool",
+    "petitionSuspendedPayment": "Bool",
+    "fixedInSection37OrSchedule": "Bool"
+  },
+  "when": "paymentDemandDelivered and fixedInSection37OrSchedule and raisedArgumentsUnder40 and not petitionSuspendedPayment",
+  "requires": "fixedInSection37OrSchedule",
+  "examples": [
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "raisedArgumentsUnder40": true,
+        "petitionSuspendedPayment": false,
+        "fixedInSection37OrSchedule": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": false,
+        "raisedArgumentsUnder40": true,
+        "petitionSuspendedPayment": false,
+        "fixedInSection37OrSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "raisedArgumentsUnder40": false,
+        "petitionSuspendedPayment": false,
+        "fixedInSection37OrSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "raisedArgumentsUnder40": true,
+        "petitionSuspendedPayment": true,
+        "fixedInSection37OrSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "raisedArgumentsUnder40": true,
+        "petitionSuspendedPayment": false,
+        "fixedInSection37OrSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "raisedArgumentsUnder40": false,
+        "petitionSuspendedPayment": true,
+        "fixedInSection37OrSchedule": true
+      },
+      "supports": false
+    }
+  ]
+}
