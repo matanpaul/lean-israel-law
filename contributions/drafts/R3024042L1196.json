@@ -1,0 +1,127 @@
+{
+  "source": "R3024042L1196:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "כל עוד לא התמנה מורשה להיתר חדש לפי תקנה זו, רואים את העבודה שבוצעה אחרי תחילת ההתפטרות של המורשה להיתר הקודם כעבודה שבוצעה שלא לפי היתר, אפילו בוצעה לפי שאר תנאי ההיתר.",
+  "effect": "Work performed after the licensing agent's post-permit resignation has taken effect, while no new agent has been appointed, is treated as work performed not in accordance with a permit.",
+  "limits": "Covers only the resignation route; termination for incapacity or dismissal by the permit holder (subsection (f), applied with necessary changes) is not modelled. Assumes construction work was in fact performed under a permit handled by a licensing agent, and that the other permit conditions do not matter to this effect. daysFromDeliveryToWork counts whole days from delivery of the resignation notice to the permit holder until the work. Only work more than 7 days after delivery is covered; whether work on the seventh day itself is already after commencement is left unresolved, as are the rules for counting days. Treats notice to both the permit holder and the licensing authority as needed for the resignation; the text does not say when the notice to the authority must be given or whether its absence defeats the resignation. A new appointment is read as requiring an eligible person, a notice to the licensing authority before the work, and the new agent's consent notice attached to it; eligibility is an external judgment. Does not address penalties, enforcement or other consequences of work without a permit. A false result does not mean the work was lawful.",
+  "facts": {
+    "resignedAfterPermit": "Bool",
+    "noticeToPermitHolder": "Bool",
+    "noticeToLicensingAuthority": "Bool",
+    "daysFromDeliveryToWork": "Nat",
+    "appointmentNoticeSentBeforeWork": "Bool",
+    "replacementEligible": "Bool",
+    "replacementConsentAttached": "Bool"
+  },
+  "when": "resignedAfterPermit and noticeToPermitHolder and noticeToLicensingAuthority and daysFromDeliveryToWork > 7 and not (appointmentNoticeSentBeforeWork and replacementEligible and replacementConsentAttached)",
+  "requires": "resignedAfterPermit and noticeToPermitHolder and daysFromDeliveryToWork > 7",
+  "examples": [
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 8,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 3,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": true,
+        "replacementEligible": true,
+        "replacementConsentAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": true,
+        "replacementEligible": true,
+        "replacementConsentAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": true,
+        "replacementEligible": false,
+        "replacementConsentAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": false,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignedAfterPermit": true,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": false,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignedAfterPermit": false,
+        "noticeToPermitHolder": true,
+        "noticeToLicensingAuthority": true,
+        "daysFromDeliveryToWork": 10,
+        "appointmentNoticeSentBeforeWork": false,
+        "replacementEligible": false,
+        "replacementConsentAttached": false
+      },
+      "supports": false
+    }
+  ]
+}
