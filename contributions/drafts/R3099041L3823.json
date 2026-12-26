@@ -1,0 +1,150 @@
+{
+  "source": "R3099041L3823:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ראה מנהל היחידה הארצית לאכיפה, יושב ראש ועדה מקומית או מהנדס הוועדה, על יסוד תצהיר שהגיש לו מפקח כאמור בסעיף קטן (ב), כי בוצעה עבודה אסורה, רשאי הוא לצוות בכתב על הריסת העבודה האסורה ([[בפרק זה]] – צו הריסה מינהלי), ובלבד שבמועד הגשת התצהיר לא הסתיימה העבודה האסורה או שלא חלפו יותר משישה חודשים מיום שהסתיימה, ולעניין עבודה אסורה לגבי בית מגורים – בית המגורים לא אוכלס או שלא חלפו יותר מ־30 ימים מהיום שאוכלס",
+  "effect": "The official may order in writing, under §221, the administrative demolition of the prohibited work.",
+  "limits": "One sufficient condition only; a failed test does not show that the power is absent. For a residential house the model conservatively requires both the general completion limit and the occupancy limit. The text can also be read as making the occupancy limit replace the general one, and this is not resolved. Both time limits are measured at the date the affidavit is submitted. monthsSinceCompletionStarted counts months since completion with any part month rounded up, so more than six months gives 7 or more; it is ignored if the work is not completed. daysSinceOccupancy is ignored if the house is unoccupied or the building is not a residential house. Whether work is prohibited, completed, or a house occupied are external judgments. signedInspectorAffidavit means an affidavit signed by an inspector, submitted to this official, with the details of the prohibited work and the statement that, on the inspector's check, the time limits had not passed. The consultation duty under §225, the required contents of the order (§221(c)), provisions on stopping prohibited use, partly lawful buildings (§221(d)), service, execution (§222), cancellation and stay proceedings, and general administrative law (including discretion and proportionality) are not modelled. The effect does not mean the order is valid or may be executed.",
+  "facts": {
+    "listedOfficial": "Bool",
+    "signedInspectorAffidavit": "Bool",
+    "foundProhibitedWorkOnAffidavit": "Bool",
+    "workCompleted": "Bool",
+    "monthsSinceCompletionStarted": "Nat",
+    "residentialHouse": "Bool",
+    "houseOccupied": "Bool",
+    "daysSinceOccupancy": "Nat"
+  },
+  "when": "listedOfficial and signedInspectorAffidavit and foundProhibitedWorkOnAffidavit and (not workCompleted or monthsSinceCompletionStarted <= 6) and (not residentialHouse or not houseOccupied or daysSinceOccupancy <= 30)",
+  "requires": "listedOfficial and signedInspectorAffidavit and foundProhibitedWorkOnAffidavit",
+  "examples": [
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": false,
+        "monthsSinceCompletionStarted": 0,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": true,
+        "monthsSinceCompletionStarted": 6,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": true,
+        "monthsSinceCompletionStarted": 7,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": true,
+        "monthsSinceCompletionStarted": 2,
+        "residentialHouse": true,
+        "houseOccupied": true,
+        "daysSinceOccupancy": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": true,
+        "monthsSinceCompletionStarted": 2,
+        "residentialHouse": true,
+        "houseOccupied": true,
+        "daysSinceOccupancy": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": true,
+        "monthsSinceCompletionStarted": 3,
+        "residentialHouse": true,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": false,
+        "monthsSinceCompletionStarted": 0,
+        "residentialHouse": true,
+        "houseOccupied": true,
+        "daysSinceOccupancy": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOfficial": false,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": false,
+        "monthsSinceCompletionStarted": 0,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": false,
+        "foundProhibitedWorkOnAffidavit": true,
+        "workCompleted": false,
+        "monthsSinceCompletionStarted": 0,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOfficial": true,
+        "signedInspectorAffidavit": true,
+        "foundProhibitedWorkOnAffidavit": false,
+        "workCompleted": false,
+        "monthsSinceCompletionStarted": 0,
+        "residentialHouse": false,
+        "houseOccupied": false,
+        "daysSinceOccupancy": 0
+      },
+      "supports": false
+    }
+  ]
+}
