@@ -1,0 +1,169 @@
+{
+  "source": "R3098661L4018:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רוחב הגישה למעבר בין שורות המושבים לא יפחת מ-40 סנטימטרים בעבור 25 מושבים; רוחב זה יגדל ב-0.8 סנטימטר לכל מושב מעבר ל-25 מושבים; אין חובה שהרוחב יעלה על 56 סנטימטר",
+  "effect": "For a seat row served by an aisle or opening at both ends, this passage supports that the measured aisle width meets the minimum of subsection (ג). The minimum is 400 mm up to 25 seats. It grows by 8 mm per seat above 25. It never exceeds 560 mm.",
+  "limits": "Covers only subsection (ג). Assumes the row has at most 100 seats and the width is measured as item 3.9.19.1 says. Subsection (ד) removes smoke-protected assembly places (מהתמ\"ע), which item 3.9.37.3 governs. One-end rows fall under subsection (ה), which uses 1.5 cm per seat beyond 13. The (ב) exemption for rows of up to 4 seats is not modelled. A false result leaves other rules open. It does not decide the legal duty to build a row.",
+  "facts": {
+    "bothEndsServed": "Bool",
+    "smokeProtectedAssembly": "Bool",
+    "seats": "Nat",
+    "aisleMm": "Nat"
+  },
+  "when": "bothEndsServed and not smokeProtectedAssembly and seats > 0 and seats <= 100 and aisleMm >= 400 and (aisleMm >= 560 or aisleMm >= seats * 8 + 200)",
+  "requires": "aisleMm >= 400",
+  "examples": [
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 25,
+        "aisleMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 25,
+        "aisleMm": 399
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 10,
+        "aisleMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 26,
+        "aisleMm": 408
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 26,
+        "aisleMm": 407
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 30,
+        "aisleMm": 440
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 30,
+        "aisleMm": 439
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 45,
+        "aisleMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 45,
+        "aisleMm": 559
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 60,
+        "aisleMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 60,
+        "aisleMm": 550
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 100,
+        "aisleMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 101,
+        "aisleMm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": true,
+        "seats": 30,
+        "aisleMm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": false,
+        "smokeProtectedAssembly": false,
+        "seats": 30,
+        "aisleMm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": false,
+        "smokeProtectedAssembly": false,
+        "seats": 20,
+        "aisleMm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bothEndsServed": true,
+        "smokeProtectedAssembly": false,
+        "seats": 0,
+        "aisleMm": 400
+      },
+      "supports": false
+    }
+  ]
+}
