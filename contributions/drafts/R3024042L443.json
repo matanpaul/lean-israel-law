@@ -1,0 +1,88 @@
+{
+  "source": "R3024042L443:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "הודיע מכון בקרה כי בקרת התכן נמצאה לא תקינה, רשאי עורך הבקשה לעדכן את רשות הרישוי כי בכוונתו להגיש בקשה מתוקנת למכון הבקרה, ורשאי הוא להגיש הודעה כאמור כל עוד החלטת רשות הרישוי",
+  "effect": "The person who prepared the permit request may tell the licensing authority that he intends to submit a corrected request to the control institute, if the institute reported a design review that was not in order and the authority's approval decision is still in force.",
+  "limits": "Models §51(ב) only. Covers the permission to give notice, not the later correction or its result. Reads 'the decision' as the approval decision under §42 and uses the three-year validity in §46(א) counted from receipt, so fewer than 36 completed months is certainly in force. Exactly 36 months and later are left open. Renewal or extension of validity, including the temporary provision in §46(ו), is not modeled. A form for the notice, a refusal decision and other grounds for a corrected request are not modeled. 'Not in order' is taken from the institute's own report. The permission is optional and creates no duty.",
+  "facts": {
+    "personIsRequestEditor": "Bool",
+    "instituteReportedReviewNotInOrder": "Bool",
+    "authorityApprovedRequest": "Bool",
+    "completedMonthsSinceDecisionReceived": "Nat"
+  },
+  "when": "personIsRequestEditor and instituteReportedReviewNotInOrder and authorityApprovedRequest and completedMonthsSinceDecisionReceived < 36",
+  "requires": "authorityApprovedRequest and completedMonthsSinceDecisionReceived < 36",
+  "examples": [
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 41
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": false,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRequestEditor": false,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": true,
+        "completedMonthsSinceDecisionReceived": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRequestEditor": true,
+        "instituteReportedReviewNotInOrder": true,
+        "authorityApprovedRequest": false,
+        "completedMonthsSinceDecisionReceived": 4
+      },
+      "supports": false
+    }
+  ]
+}
