@@ -1,0 +1,63 @@
+{
+  "source": "R2932109L295:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "דוח רפואי, מעודכן אחת לשנה לפחות",
+  "effect": "A disabled toddler's personal file satisfies the medical-report requirement when it holds a medical report updated within the last 12 months.",
+  "limits": "Reads 'updated at least once a year' as a maximum of 12 months since the last update. Assumes the file is the one required by §32(a) and that the child has a disability as the regulation defines it. Does not model who must keep the file, how the report date is measured, or what follows a failure. §32(a)(1)-(10) and §32(b)-(c) are not modelled. Assumes the pinned revision (תיקון תשע\"ד) is current.",
+  "facts": {
+    "childHasDisability": "Bool",
+    "reportInFile": "Bool",
+    "medicalReportMonthsOld": "Nat"
+  },
+  "when": "childHasDisability and reportInFile and medicalReportMonthsOld <= 12",
+  "requires": "reportInFile",
+  "examples": [
+    {
+      "input": {
+        "childHasDisability": true,
+        "reportInFile": true,
+        "medicalReportMonthsOld": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childHasDisability": true,
+        "reportInFile": true,
+        "medicalReportMonthsOld": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childHasDisability": true,
+        "reportInFile": true,
+        "medicalReportMonthsOld": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childHasDisability": true,
+        "reportInFile": false,
+        "medicalReportMonthsOld": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childHasDisability": false,
+        "reportInFile": true,
+        "medicalReportMonthsOld": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childHasDisability": true,
+        "reportInFile": true,
+        "medicalReportMonthsOld": 24
+      },
+      "supports": false
+    }
+  ]
+}
