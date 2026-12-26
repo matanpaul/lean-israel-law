@@ -1,0 +1,63 @@
+{
+  "source": "R3024042L407:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "תוקפה של החלטה לאשר בקשה להיתר הוא שלוש שנים מיום שהתקבלה",
+  "effect": "A decision to approve a permit request is still valid under this rule while fewer than 36 full months have passed since the day it was received.",
+  "limits": "Counts full months from the day of receipt. Whether the last day of the third year still counts is not decided, so 36 months or more leaves the question open. Ignores the temporary renewal in subsection (f), extensions under other laws and revocation. Reads the start of the period as the receipt of the decision, not the issue of the permit. Assumes these regulations apply and are in force.",
+  "facts": {
+    "decisionApprovesPermitRequest": "Bool",
+    "monthsSinceReceived": "Nat"
+  },
+  "when": "decisionApprovesPermitRequest and monthsSinceReceived < 36",
+  "requires": "monthsSinceReceived <= 35",
+  "examples": [
+    {
+      "input": {
+        "decisionApprovesPermitRequest": true,
+        "monthsSinceReceived": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": true,
+        "monthsSinceReceived": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": true,
+        "monthsSinceReceived": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": true,
+        "monthsSinceReceived": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": true,
+        "monthsSinceReceived": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": false,
+        "monthsSinceReceived": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionApprovesPermitRequest": false,
+        "monthsSinceReceived": 0
+      },
+      "supports": false
+    }
+  ]
+}
