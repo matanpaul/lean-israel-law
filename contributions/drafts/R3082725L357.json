@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L357:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "נדרש אדם לשלם סכום המגיע בעד הובלת חבילות ולא שילם, רשאי מפעיל מסילת ברזל ארצית לעכב אותן, כולן או מקצתן, ולמכור מהן במכירה פומבית כדי כיסוי הסכום האמור והוצאות העיכוב והמכירה, ובלבד שהודיע על כך לאותו אדם זמן סביר מראש.",
+  "effect": "The national railway operator may withhold and sell the packages for unpaid freight under this subsection.",
+  "limits": "Covers only subsection (א). Subsection (ב), which covers packages already removed from the railway, is not modeled, and packagesHeld is false for those cases. Subsections (ג) (return of surplus sale proceeds and unsold packages) and (ד) (the operator's right to sue for the amount) are not modeled. 'Reasonable advance notice' (זמן סביר מראש) is treated as a Bool the user supplies; the passage does not define it. 'National railway operator' (מפעיל מסילת ברזל ארצית) is taken as given; its definition is not checked here. The quote does not name the debtor explicitly; the sale is assumed to reach that person's packages. The rule is a permission, not an obligation. Whether a sale is valid against third-party claims, and any public-auction procedural rules, are outside this text. A failed test leaves other grounds open.",
+  "facts": {
+    "freightOwed": "Bool",
+    "nationalOperator": "Bool",
+    "noticeGiven": "Bool",
+    "packagesHeld": "Bool"
+  },
+  "when": "freightOwed and nationalOperator and noticeGiven and packagesHeld",
+  "requires": "packagesHeld",
+  "examples": [
+    {
+      "input": {
+        "freightOwed": true,
+        "nationalOperator": true,
+        "noticeGiven": true,
+        "packagesHeld": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "freightOwed": true,
+        "nationalOperator": false,
+        "noticeGiven": true,
+        "packagesHeld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "freightOwed": true,
+        "nationalOperator": true,
+        "noticeGiven": false,
+        "packagesHeld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "freightOwed": false,
+        "nationalOperator": true,
+        "noticeGiven": true,
+        "packagesHeld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "freightOwed": true,
+        "nationalOperator": true,
+        "noticeGiven": true,
+        "packagesHeld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "freightOwed": false,
+        "nationalOperator": false,
+        "noticeGiven": false,
+        "packagesHeld": false
+      },
+      "supports": false
+    }
+  ]
+}
