@@ -1,0 +1,115 @@
+{
+  "source": "R3099001L320:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "בעל מקרקעין מושבחים ישלם מס בשיעור של 32% מההשבחה",
+  "effect": "The owner of upgraded land owes metro tax at 32% of the betterment.",
+  "limits": "Assumes the land is in an impact zone affected by an upgrading plan, and that the betterment (השבחה) is positive as assessed under §19(ב). Excludes three cases: pinui-binui land (§19(ד)), a building-permit route where the request was filed by the deadline (§19(א1)), and a case where the Minister has issued a notice under §19(א2) extending the lower rate (26%). Owner exclusion is limited to Israel Land Authority, the Development Authority and the Keren Kayemet, per §19(ג). Ignores the 40% betterment levy under §18 and how the tax interacts with it, the payment routing, the transitional rule in §19(ו) for plans filed before the 2024 amendment, and any later amendment or regulation not in the pinned revision. Relief or deviation as a source of betterment is abstracted into upgradingPlanInImpactZone.",
+  "facts": {
+    "upgradingPlanInImpactZone": "Bool",
+    "bettermentPositive": "Bool",
+    "ownerExcluded": "Bool",
+    "pinuiBinui": "Bool",
+    "buildingPermitRoute": "Bool",
+    "permitByDeadline": "Bool",
+    "ministerNoticeIssued": "Bool"
+  },
+  "when": "upgradingPlanInImpactZone and bettermentPositive and not ownerExcluded and not pinuiBinui and not (buildingPermitRoute and (permitByDeadline or ministerNoticeIssued))",
+  "requires": "bettermentPositive",
+  "examples": [
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": false,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": true,
+        "pinuiBinui": false,
+        "buildingPermitRoute": false,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": true,
+        "buildingPermitRoute": false,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": true,
+        "permitByDeadline": true,
+        "ministerNoticeIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": true,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": true,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": false,
+        "bettermentPositive": true,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": false,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "upgradingPlanInImpactZone": true,
+        "bettermentPositive": false,
+        "ownerExcluded": false,
+        "pinuiBinui": false,
+        "buildingPermitRoute": false,
+        "permitByDeadline": false,
+        "ministerNoticeIssued": false
+      },
+      "supports": false
+    }
+  ]
+}
