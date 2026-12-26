@@ -1,0 +1,71 @@
+{
+  "source": "R3098661L6813:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יותקנו שלושה מובלים תת-קרקעיים לפחות בקוטר אשר לא יפחת מ-50 מילימטרים",
+  "effect": "The minimum number and diameter of underground conduits required by item 10.04(1) is met for the run from the property boundary to the building communication cabinet.",
+  "limits": "Covers only item (1) of item 10.04. It does not establish compliance with item 10.04 as a whole: entry into and termination at the bottom of the building communication cabinet (item (2)), pull ropes in empty conduits (item (3)) and the referenced Electricity Regulations (conduits and wiring, 2002) are not modelled. Whether item 10.04 applies to the building or project, including transitional provisions, is an external judgment. The text does not say whether the diameter is inner or outer, so the measurement convention is assumed. thirdLargestDiameterMm is the diameter in whole millimetres of the third-largest underground conduit on the run, so a value of at least 50 means at least three conduits meet the minimum. Enter 0 when there are fewer than three conduits. Additional smaller conduits are read as not defeating the requirement. A conduit is assumed to count only if it covers the whole run. A false result means only that this draft does not support the conclusion.",
+  "facts": {
+    "runFromBoundaryToBuildingCabinet": "Bool",
+    "undergroundConduitCount": "Nat",
+    "thirdLargestDiameterMm": "Nat"
+  },
+  "when": "runFromBoundaryToBuildingCabinet and undergroundConduitCount >= 3 and thirdLargestDiameterMm >= 50",
+  "requires": "undergroundConduitCount >= 3",
+  "examples": [
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 3,
+        "thirdLargestDiameterMm": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 5,
+        "thirdLargestDiameterMm": 63
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 2,
+        "thirdLargestDiameterMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 3,
+        "thirdLargestDiameterMm": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 4,
+        "thirdLargestDiameterMm": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": false,
+        "undergroundConduitCount": 3,
+        "thirdLargestDiameterMm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "runFromBoundaryToBuildingCabinet": true,
+        "undergroundConduitCount": 0,
+        "thirdLargestDiameterMm": 0
+      },
+      "supports": false
+    }
+  ]
+}
