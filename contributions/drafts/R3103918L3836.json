@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L3836:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ולפני הרישום או אחרי מועד התשלום ולפני סילוק הפיגורים קרה לעובד מקרה המזכה לגמלה, רשאי פקיד גבייה ראשי, בכיר, שהמינהלה הסמיכה לעניין סעיף זה (בסעיף זה - פקיד גבייה ראשי) לחייב את המעסיק בסכום השווה לגמלאות בכסף ששילם המוסד",
+  "effect": "The chief collection officer may charge the employer for the benefits paid, when the employer was unregistered or had overdue contributions at the time of the entitling event.",
+  "limits": "Covers only the permissive power in subsection (א) to charge the employer for cash benefits paid. Does not model the cap in table 11 (column B and column A), the in-kind valuation under subsection (ב), the notice of intent under (א2), the 45-day objection and final demand under (ג) to (ג4), the exclusion in (א1) for cases where the Institute holds a claim under section 328, the exclusion in (ד) for work injuries and arrears older than five years, or the recovery rules in (ה). Treats 'unregistered at the event' and 'contributions overdue and unpaid at the event' as the two defaults the text describes; the exact boundary of 'overdue' (due date versus grace periods) is not modeled and is taken as a real-world input. Assumes benefits paid is a non-negative amount in NIS. The effect says 'may', so it does not establish that the officer will charge. A failed test leaves the other conditions of §369 and the cap open.",
+  "facts": {
+    "entitlingEvent": "Bool",
+    "registeredAtEvent": "Bool",
+    "dueOutstandingAtEvent": "Bool",
+    "benefitsPaid": "Nat"
+  },
+  "when": "entitlingEvent and (not registeredAtEvent or dueOutstandingAtEvent) and benefitsPaid > 0",
+  "requires": "benefitsPaid > 0",
+  "examples": [
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": false,
+        "dueOutstandingAtEvent": false,
+        "benefitsPaid": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": true,
+        "dueOutstandingAtEvent": true,
+        "benefitsPaid": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": true,
+        "dueOutstandingAtEvent": false,
+        "benefitsPaid": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitlingEvent": false,
+        "registeredAtEvent": false,
+        "dueOutstandingAtEvent": true,
+        "benefitsPaid": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": false,
+        "dueOutstandingAtEvent": false,
+        "benefitsPaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": true,
+        "dueOutstandingAtEvent": false,
+        "benefitsPaid": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitlingEvent": true,
+        "registeredAtEvent": false,
+        "dueOutstandingAtEvent": true,
+        "benefitsPaid": 1
+      },
+      "supports": true
+    }
+  ]
+}
