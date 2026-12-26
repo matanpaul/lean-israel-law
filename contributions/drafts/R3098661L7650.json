@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L7650:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "באתר בריכת שחיה יותקנו אמצעים מתאימים למניעת כניסת אנשים לאתר בשעות שהוא לא פתוח לציבור",
+  "effect": "A swimming pool site must have installed measures that prevent people from entering it during the hours it is closed to the public.",
+  "limits": "Models only the duty to install entry-prevention measures. It does not test whether a given fence, lock or guard is 'appropriate'. The text does not define 'אתר בריכת שחיה' or 'פתוח לציבור'. Assumes Part כ\"א of the second schedule applies to the permit. A private pool (a special pool intended for no more than four housing or guest units, per §21.1.1.1) is outside this Part under §21.1.4.6, which has its own rule on uncontrolled entry. That separate rule is not modeled here. Hours are a daily figure. Seasonal opening, a 24-hour site, local-committee permissions and other special pools are not decided. A false result means only that this passage alone does not establish the duty.",
+  "facts": {
+    "isPoolSite": "Bool",
+    "privateUseOnly": "Bool",
+    "unitsServed": "Nat",
+    "publicOpenHoursPerDay": "Nat"
+  },
+  "when": "isPoolSite and publicOpenHoursPerDay < 24 and not (privateUseOnly and unitsServed <= 4)",
+  "requires": "not (privateUseOnly and unitsServed <= 4)",
+  "examples": [
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": false,
+        "unitsServed": 0,
+        "publicOpenHoursPerDay": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": false,
+        "unitsServed": 0,
+        "publicOpenHoursPerDay": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": false,
+        "unitsServed": 0,
+        "publicOpenHoursPerDay": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": false,
+        "unitsServed": 0,
+        "publicOpenHoursPerDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": true,
+        "unitsServed": 4,
+        "publicOpenHoursPerDay": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": true,
+        "unitsServed": 5,
+        "publicOpenHoursPerDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": true,
+        "unitsServed": 1,
+        "publicOpenHoursPerDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoolSite": false,
+        "privateUseOnly": false,
+        "unitsServed": 0,
+        "publicOpenHoursPerDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": false,
+        "unitsServed": 3,
+        "publicOpenHoursPerDay": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPoolSite": true,
+        "privateUseOnly": true,
+        "unitsServed": 120,
+        "publicOpenHoursPerDay": 16
+      },
+      "supports": true
+    }
+  ]
+}
