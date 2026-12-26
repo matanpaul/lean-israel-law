@@ -1,0 +1,97 @@
+{
+  "source": "R3084725L394:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "ולא יאוחר מ-72 שעות לפני מועד האסיפה",
+  "effect": "The trustee meets the outer 72-hour limit for notice of a different voting power.",
+  "limits": "Covers only the outer limit in reg. 59ו(ד). The duty to give notice as close as possible to the decision is not modeled. A decision made less than 72 hours before the meeting is not resolved. Counting of hours and the way of delivery are not modeled. The creditor's right to ask the court under reg. 59ז and the court's own orders are separate. A failed test leaves other grounds open.",
+  "facts": {
+    "votingPowerDiffersFromClaim": "Bool",
+    "noticeDelivered": "Bool",
+    "noticeHoursBeforeMeeting": "Nat",
+    "decisionHoursBeforeMeeting": "Nat"
+  },
+  "when": "votingPowerDiffersFromClaim and noticeDelivered and noticeHoursBeforeMeeting >= 72 and noticeHoursBeforeMeeting <= decisionHoursBeforeMeeting",
+  "requires": "decisionHoursBeforeMeeting >= 72",
+  "examples": [
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 96,
+        "decisionHoursBeforeMeeting": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 72,
+        "decisionHoursBeforeMeeting": 72
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 71,
+        "decisionHoursBeforeMeeting": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 60,
+        "decisionHoursBeforeMeeting": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": false,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 100,
+        "decisionHoursBeforeMeeting": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": false,
+        "noticeHoursBeforeMeeting": 0,
+        "decisionHoursBeforeMeeting": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 73,
+        "decisionHoursBeforeMeeting": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 0,
+        "decisionHoursBeforeMeeting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingPowerDiffersFromClaim": true,
+        "noticeDelivered": true,
+        "noticeHoursBeforeMeeting": 80,
+        "decisionHoursBeforeMeeting": 72
+      },
+      "supports": false
+    }
+  ]
+}
