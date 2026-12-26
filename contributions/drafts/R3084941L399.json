@@ -1,0 +1,97 @@
+{
+  "source": "R3084941L399:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "חייב בהנגשת תוכני וידיאו יבצע בתכנים אלה התאמות נגישות לפי דרישות תקן נגישות האינטרנט",
+  "effect": "The liable party must caption this prerecorded video content.",
+  "limits": "Models only the captioning duty in §35D(b)(1). 'Liable' is modeled as a public authority or an entity whose average turnover exceeds 5,000,000 NIS; the 3-year validity of a low-turnover test result is not modeled. 'Edits or produces' is a boolean input that covers both self-production and content commissioned exclusively and per instructions. The WCAG 1.2.2 Captions (Prerecorded) standard is external and its text is not checked here. Exception §35D(c)(1) (recordings of a conference, discussion or lecture may use an equivalent transcript or protocol) is modeled as an exclusion, so the rule does not support the effect for those recordings. Not modeled: §35D(b)(2) alternative text for service information, §35D(c)(2) platform-parity duty, §35F exemptions (including the accessibility officer's technical-reason exemption), and any turnover-test procedure. 'Conference, discussion or lecture' is not defined in the passage and is taken as a given fact. A failed test leaves other grounds open.",
+  "facts": {
+    "isPublicAuthority": "Bool",
+    "averageTurnoverNIS": "Nat",
+    "editsOrProducesVideo": "Bool",
+    "isPrerecordedVideo": "Bool",
+    "isConferenceRecording": "Bool"
+  },
+  "when": "(isPublicAuthority or averageTurnoverNIS > 5000000) and editsOrProducesVideo and isPrerecordedVideo and not isConferenceRecording",
+  "requires": "isPrerecordedVideo",
+  "examples": [
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "averageTurnoverNIS": 0,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": false,
+        "averageTurnoverNIS": 6000000,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicAuthority": false,
+        "averageTurnoverNIS": 5000000,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": false,
+        "averageTurnoverNIS": 4000000,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "averageTurnoverNIS": 0,
+        "editsOrProducesVideo": false,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "averageTurnoverNIS": 0,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": false,
+        "isConferenceRecording": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": true,
+        "averageTurnoverNIS": 0,
+        "editsOrProducesVideo": true,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicAuthority": false,
+        "averageTurnoverNIS": 6000000,
+        "editsOrProducesVideo": false,
+        "isPrerecordedVideo": true,
+        "isConferenceRecording": false
+      },
+      "supports": false
+    }
+  ]
+}
