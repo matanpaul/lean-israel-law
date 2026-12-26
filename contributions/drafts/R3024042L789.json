@@ -1,0 +1,217 @@
+{
+  "source": "R3024042L789:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא השלים בעל ההיתר את הפרטים והתנאים, כולם או חלקם, במועד הנקוב בתעודת הגמר, תהיה רשות הרישוי רשאית לחלט את הערבות, כולה או חלקה, ולהשתמש בתמורתה לצורך השלמת הפרטים והתנאים כאמור ולכיסוי הוצאותיה בהשלמתם, ובלבד שתיתן לבעל ההיתר הודעה מוקדמת של ארבעה עשר ימים על כוונתה לחלט את הערבות",
+  "effect": "Supports the licensing authority's power (not a duty) to forfeit all or part of the bank guarantee given under regulation 100. This applies when some details or conditions were not completed by the date in the completion certificate and the authority gave the permit holder at least 14 days' prior notice of its intent to forfeit.",
+  "limits": "Models only the power to forfeit, not the use of the proceeds, the refund of any surplus under §101(ב), or any cap tied to completion costs and expenses. The rule is conservative on counting: it supports the effect only when the forfeiture day is later than the notice day plus 14. Forfeiture on exactly the 14th day after the notice day is left open because the text does not say how the 14 days are counted or whether they are calendar days. Notice form, delivery proof and content are not modeled; notice is a single yes/no fact. The text does not say whether the notice may be sent before the completion date, so the literal reading is followed and no order is required. Whether details or conditions were really left unfinished, and whether they were fixed later but before forfeiture, are not decided. Guarantee validity, expiry, proportionality of a partial forfeiture, administrative discretion, a hearing and any court challenge are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "guaranteeFurnishedUnderReg100": "Bool",
+    "actorIsLicensingAuthority": "Bool",
+    "unfinishedItemsAtDeadline": "Nat",
+    "certificateDeadlineDay": "Nat",
+    "noticeOfIntentToForfeitGiven": "Bool",
+    "noticeDay": "Nat",
+    "forfeitureDay": "Nat",
+    "guaranteeAmountNis": "Nat",
+    "forfeitedAmountNis": "Nat"
+  },
+  "when": "guaranteeFurnishedUnderReg100 and actorIsLicensingAuthority and unfinishedItemsAtDeadline > 0 and forfeitureDay > certificateDeadlineDay and noticeOfIntentToForfeitGiven and noticeDay + 14 < forfeitureDay and forfeitedAmountNis > 0 and forfeitedAmountNis <= guaranteeAmountNis",
+  "requires": "noticeOfIntentToForfeitGiven and noticeDay + 14 <= forfeitureDay",
+  "examples": [
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 1,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 105,
+        "forfeitureDay": 125,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 3,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 125,
+        "guaranteeAmountNis": 25000,
+        "forfeitedAmountNis": 25000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 3,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 124,
+        "guaranteeAmountNis": 25000,
+        "forfeitedAmountNis": 25000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 3,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 123,
+        "guaranteeAmountNis": 25000,
+        "forfeitedAmountNis": 25000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": false,
+        "noticeDay": 0,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 0,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 70,
+        "forfeitureDay": 95,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 80,
+        "forfeitureDay": 100,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 80,
+        "forfeitureDay": 110,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 45000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": true,
+        "actorIsLicensingAuthority": false,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 40000,
+        "forfeitedAmountNis": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteeFurnishedUnderReg100": false,
+        "actorIsLicensingAuthority": true,
+        "unfinishedItemsAtDeadline": 2,
+        "certificateDeadlineDay": 100,
+        "noticeOfIntentToForfeitGiven": true,
+        "noticeDay": 110,
+        "forfeitureDay": 130,
+        "guaranteeAmountNis": 0,
+        "forfeitedAmountNis": 0
+      },
+      "supports": false
+    }
+  ]
+}
