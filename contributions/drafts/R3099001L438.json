@@ -1,0 +1,56 @@
+{
+  "source": "R3099001L438:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "מקרקעין הכלולים בתוכנית הנמצאים מחוץ למתחם השפעה, ובלבד שמעל 80% משטח התוכנית נמצא במתחם השפעה",
+  "effect": "A unification and division plan in an influence zone meets the land-composition requirement of section 34(a) when more than 80% of the plan area lies inside the influence zone.",
+  "limits": "Models only the threshold test in section 34(a)(2) as a sufficient condition. Assumes the plan is a unification and division plan inside an influence zone (section 34 applies) and that zoneSharePct is the percentage of plan area inside the zone, measured by the definitions in other sections; the percentage is capped at 100 in the rule. Reads clause (1) as requiring all plan land to be inside the zone; under that reading a wholly-inside plan has 100% and is captured by the test. If clause (1) is read as requiring only some land inside, the rule supports more cases than modeled here, so the draft is conservative. Section 34(b) lets the planning body deviate from section 34(a) in exceptional cases with recorded special reasons; this exception is not modeled, so a plan at 80% or below may still be approved through it. The draft does not decide whether the plan is approved, only whether the land-composition condition is met. Other requirements of the Metro law and the Planning and Building Law are omitted. A failed test leaves the (b) exception and other grounds open.",
+  "facts": {
+    "unificationPlanInZone": "Bool",
+    "zoneSharePct": "Nat"
+  },
+  "when": "unificationPlanInZone and zoneSharePct > 80 and zoneSharePct <= 100",
+  "requires": "unificationPlanInZone and zoneSharePct <= 100",
+  "examples": [
+    {
+      "input": {
+        "unificationPlanInZone": true,
+        "zoneSharePct": 81
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unificationPlanInZone": true,
+        "zoneSharePct": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unificationPlanInZone": true,
+        "zoneSharePct": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unificationPlanInZone": true,
+        "zoneSharePct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unificationPlanInZone": true,
+        "zoneSharePct": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unificationPlanInZone": false,
+        "zoneSharePct": 90
+      },
+      "supports": false
+    }
+  ]
+}
