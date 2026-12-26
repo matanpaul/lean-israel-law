@@ -1,0 +1,79 @@
+{
+  "source": "R2992506L96:77d98cea33f0bcb8b0f7225c0a84f4ae5add79b60b93495ff1f71cc4129fda00",
+  "quote": "אם השר יחליט על התמיכה ובמידה שיחליט",
+  "effect": "State budget support for an unofficial recognized institution is limited to what the minister has decided, both as to whether and as to how much.",
+  "limits": "Assumes the minister's decision on support is in force. Units for supportDecided and supportGiven are not fixed by the passage; any single consistent unit works. Reads 'to the extent decided' as a ceiling. Zero decided extent is treated as supported at zero. Does not model the recognition conditions the minister sets by regulation under the first clause, the local authority rules in section 11A, or the terrorism-based stop in section 11B, which can override support. Assumes institutionUnofficial is a fact about the institution's status. A failed test leaves other grounds open.",
+  "facts": {
+    "institutionUnofficial": "Bool",
+    "ministerDecidedSupport": "Bool",
+    "supportDecided": "Nat",
+    "supportGiven": "Nat"
+  },
+  "when": "institutionUnofficial and ministerDecidedSupport and supportGiven <= supportDecided",
+  "requires": "institutionUnofficial",
+  "examples": [
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": true,
+        "supportDecided": 60,
+        "supportGiven": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": true,
+        "supportDecided": 60,
+        "supportGiven": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": true,
+        "supportDecided": 60,
+        "supportGiven": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": false,
+        "supportDecided": 0,
+        "supportGiven": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionUnofficial": false,
+        "ministerDecidedSupport": true,
+        "supportDecided": 60,
+        "supportGiven": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": true,
+        "supportDecided": 0,
+        "supportGiven": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionUnofficial": true,
+        "ministerDecidedSupport": false,
+        "supportDecided": 0,
+        "supportGiven": 30
+      },
+      "supports": false
+    }
+  ]
+}
