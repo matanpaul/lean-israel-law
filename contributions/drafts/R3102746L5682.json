@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L5682:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מבקש יצרף לבקשה את המסמכים הבאים לאימותה:",
+  "effect": "Attaching the three documents in §531(א)(1)–(3) satisfies the attachment requirement of §531(א).",
+  "limits": "Covers only the base attachment requirement in §531(א) and its items (1)–(3): residence confirmation from the Interior Ministry, consent to the taxi committee receiving criminal record details, and proof of the fee under section 14ב(ג) of the Ordinance. Does not cover §531(ב) (additional documents for applicants who met §529), §531(ב)(6) (foreign taxi work), the form requirement in §530, or whether the application is otherwise eligible. §532(א) bars the committee from adjudicating an application not filed as required under §530 and §531, so this effect is one input to that bar, not a sufficient condition for a licence. §532(ב) lets the committee accept further documents only with its consent, which is not modelled. The fee amount, the content of the consent, and the referenced statutes (criminal records law, Ordinance sections 14ב and 14ד) are outside the passage and are treated as opaque booleans. Amendment history is ignored. The 'applicationFiled' fact is an assumed precondition that the attachments belong to a filed application.",
+  "facts": {
+    "applicationFiled": "Bool",
+    "residenceConfirmation": "Bool",
+    "criminalRecordConsent": "Bool",
+    "feeReceipt": "Bool"
+  },
+  "when": "applicationFiled and residenceConfirmation and criminalRecordConsent and feeReceipt",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "applicationFiled": true,
+        "residenceConfirmation": true,
+        "criminalRecordConsent": true,
+        "feeReceipt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "residenceConfirmation": false,
+        "criminalRecordConsent": true,
+        "feeReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "residenceConfirmation": true,
+        "criminalRecordConsent": false,
+        "feeReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "residenceConfirmation": true,
+        "criminalRecordConsent": true,
+        "feeReceipt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": false,
+        "residenceConfirmation": true,
+        "criminalRecordConsent": true,
+        "feeReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "residenceConfirmation": false,
+        "criminalRecordConsent": false,
+        "feeReceipt": false
+      },
+      "supports": false
+    }
+  ]
+}
