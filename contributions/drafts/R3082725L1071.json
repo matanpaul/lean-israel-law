@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L1071:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "דינו - מאסר שלוש שנים",
+  "effect": "Such operation is punishable by three years' imprisonment.",
+  "limits": "Applies only to subsection (א), first clause. The rule's condition 'contrary to the provisions of section 46d' is not in this passage; breachesSection46d is an input that must be determined from section 46d itself, which is not modeled here. The passage does not define 'local railway' or 'operates', so operatesLocalRailway is an assumed input. Operating through another person (באמצעות אחר) is assumed to count as operating. Permit holding is modeled as lacksPermit, which assumes no permit is held by the operator or by a person on whose behalf the operator acts. The conjunction with section 46d is read as attaching to the whole clause (no permit or breach of conditions, then breach of 46d); a narrower reading is possible and unresolved. The alternative fine (double the fine under section 61(a)(4) of the Penal Law) is omitted, so the effect says only that imprisonment of three years is the stated penalty. General criminal-law principles (intent, defenses, the Penal Law) are not modeled. Subsections (ב) through (ה), the officer liability rule in 46מו, and the amendment history are out of scope. Pinned to the Wikisource revision 3082725 only.",
+  "facts": {
+    "operatesLocalRailway": "Bool",
+    "lacksPermit": "Bool",
+    "breachesPermitConditions": "Bool",
+    "breachesSection46d": "Bool"
+  },
+  "when": "operatesLocalRailway and (lacksPermit or breachesPermitConditions) and breachesSection46d",
+  "requires": "operatesLocalRailway",
+  "examples": [
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": true,
+        "breachesPermitConditions": false,
+        "breachesSection46d": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": false,
+        "breachesPermitConditions": true,
+        "breachesSection46d": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": true,
+        "breachesPermitConditions": true,
+        "breachesSection46d": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": false,
+        "breachesPermitConditions": false,
+        "breachesSection46d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": true,
+        "breachesPermitConditions": false,
+        "breachesSection46d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesLocalRailway": true,
+        "lacksPermit": false,
+        "breachesPermitConditions": true,
+        "breachesSection46d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatesLocalRailway": false,
+        "lacksPermit": true,
+        "breachesPermitConditions": false,
+        "breachesSection46d": true
+      },
+      "supports": false
+    }
+  ]
+}
