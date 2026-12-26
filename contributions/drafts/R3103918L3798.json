@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L3798:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "בפיגור העולה על 36 חודשים - לא תינתן גמלה לא בכסף ולא בעין",
+  "effect": "No benefit is paid in full when the counted arrears exceed 36 months.",
+  "limits": "Covers only sub-section (a)(3) for an insured person with at most 10 years of insurance. Assumes the benefit-triggering event occurred while a contribution debt existed (the 'kayam' condition). The counted arrears are assumed to exclude periods under (d) (contributions due within the 90 days before the event) and (e) (arrears not exceeding 15% of the average wage on the event date); the fact countedArrearsMonths must already reflect those exclusions. Sub-section (b) exclusions are reduced to one Bool (benefitExcluded), which does not enumerate the listed benefits. Sub-section (c) extensions for more than 10 insured years are omitted: the 36-month threshold rises by 2 months per year above 10, capped at 60, so the rule is silent when insuredYears exceeds 10. The 12-month and 18-month tiers (quarter and half reductions) are not modeled. Reads 'העולה על' as strictly greater than. Does not address how months are counted or how the debt is proven.",
+  "facts": {
+    "eventHadDebt": "Bool",
+    "benefitExcluded": "Bool",
+    "insuredYears": "Nat",
+    "countedArrearsMonths": "Nat"
+  },
+  "when": "eventHadDebt and not benefitExcluded and insuredYears <= 10 and countedArrearsMonths > 36",
+  "requires": "countedArrearsMonths > 12",
+  "examples": [
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 5,
+        "countedArrearsMonths": 37
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 5,
+        "countedArrearsMonths": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": true,
+        "insuredYears": 5,
+        "countedArrearsMonths": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventHadDebt": false,
+        "benefitExcluded": false,
+        "insuredYears": 5,
+        "countedArrearsMonths": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 10,
+        "countedArrearsMonths": 37
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 11,
+        "countedArrearsMonths": 37
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 5,
+        "countedArrearsMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventHadDebt": true,
+        "benefitExcluded": false,
+        "insuredYears": 8,
+        "countedArrearsMonths": 60
+      },
+      "supports": true
+    }
+  ]
+}
