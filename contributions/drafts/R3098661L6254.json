@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L6254:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בכל בניין ציבורי יהיו בתי שימוש נגישים אשר יימנו בכלל מספר בתי השימוש הנדרשים בהל\"ת",
+  "effect": "Accessible toilets in a public building count toward the toilet total required by the Sanitation Instructions (הל\"ת). They are not an extra amount on top of that total.",
+  "limits": "Covers only the counting of accessible toilets. Does not decide the required total, which is in the הל\"ת outside this corpus. Does not decide how many accessible toilets are needed (§8.141-8.144). Does not decide whether a toilet is accessible (ת\"י 1918 part 3.1, §8.140(ב)). Does not decide whether a building is public. The section sits in the chapter on a new public building, so existing buildings are left open. The rule on extra toilets beyond the required total is not modeled. A false result means only that this passage does not establish the effect.",
+  "facts": {
+    "publicBuilding": "Bool",
+    "requiredByHalat": "Nat",
+    "regularToilets": "Nat",
+    "accessibleToilets": "Nat"
+  },
+  "when": "publicBuilding and accessibleToilets > 0 and regularToilets + accessibleToilets >= requiredByHalat",
+  "requires": "regularToilets + accessibleToilets >= requiredByHalat",
+  "examples": [
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 4,
+        "regularToilets": 3,
+        "accessibleToilets": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 4,
+        "regularToilets": 2,
+        "accessibleToilets": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 6,
+        "regularToilets": 4,
+        "accessibleToilets": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 1,
+        "regularToilets": 0,
+        "accessibleToilets": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 4,
+        "regularToilets": 4,
+        "accessibleToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "requiredByHalat": 8,
+        "regularToilets": 8,
+        "accessibleToilets": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": false,
+        "requiredByHalat": 4,
+        "regularToilets": 3,
+        "accessibleToilets": 1
+      },
+      "supports": false
+    }
+  ]
+}
