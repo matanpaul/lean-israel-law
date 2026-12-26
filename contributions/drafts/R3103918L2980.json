@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L2980:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ה) על אף האמור בסעיף זה [[ובסעיף 281]], המוסד לא יקזז כנגד התגמול לפי [[פרק י\"ב]] סכום כמפורט בפסקאות משנה (א) עד (ג) שבסעיף קטן (ב)(1), אלא אם כן הסכים לכך הזכאי לתגמול.",
+  "effect": "אין לקזז את החוב מתגמול המילואים בלי הסכמת הזכאי.",
+  "limits": "נבדק רק סעיף קטן (ה). reservistBenefit מציין תגמול למשרתים במילואים לפי פרק י\"ב. setoffByInstitute מציין שהמוסד מבקש לקזז. contributionsAdvanceOrOverpayment מציין שהחוב הוא דמי ביטוח, מקדמה, או סכום ששולם בטעות או שלא כדין, לפי פסקאות משנה (א) עד (ג) של סעיף קטן (ב)(1). beneficiaryAgreed מציין שהזכאי לתגמול הסכים. קיזוז מגמלאות אחרות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reservistBenefit": "Bool",
+    "setoffByInstitute": "Bool",
+    "contributionsAdvanceOrOverpayment": "Bool",
+    "beneficiaryAgreed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reservistBenefit and setoffByInstitute and contributionsAdvanceOrOverpayment and not beneficiaryAgreed) and not otherArrangement",
+  "requires": "reservistBenefit and setoffByInstitute",
+  "examples": [
+    {
+      "input": {
+        "reservistBenefit": true,
+        "setoffByInstitute": true,
+        "contributionsAdvanceOrOverpayment": true,
+        "beneficiaryAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reservistBenefit": false,
+        "setoffByInstitute": true,
+        "contributionsAdvanceOrOverpayment": true,
+        "beneficiaryAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservistBenefit": true,
+        "setoffByInstitute": false,
+        "contributionsAdvanceOrOverpayment": true,
+        "beneficiaryAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservistBenefit": true,
+        "setoffByInstitute": true,
+        "contributionsAdvanceOrOverpayment": false,
+        "beneficiaryAgreed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservistBenefit": true,
+        "setoffByInstitute": true,
+        "contributionsAdvanceOrOverpayment": true,
+        "beneficiaryAgreed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reservistBenefit": true,
+        "setoffByInstitute": true,
+        "contributionsAdvanceOrOverpayment": true,
+        "beneficiaryAgreed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

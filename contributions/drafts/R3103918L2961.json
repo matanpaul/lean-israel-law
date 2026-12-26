@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L2961:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א)(1) נפטר אדם שהיתה משתלמת לו קצבת אזרח ותיק, קצבת שאירים, קצבה [[פרקים ה']], [[י\"ג]] [[או י\"ג1]] בשל נכות שדרגתה 50% לפחות, קצבת תלויים לפי [[פרקים ה']], [[י\"ג]] [[או י\"ג1]] או קצבת נכות לפי [[פרק ט']], או הענקה לפי [[פרק י\"ז]] הניתנת במקום הקצבאות האמורות (בסעיף קטן זה - המנוח), ישולם למי שהיה בן זוגו בשעת מותו, ובאין בן זוג - לילדו כהגדרתו [[בסעיף 238]], מענק בסכום השווה לסכום הבסיסי.",
+  "effect": "יש לשלם למבקש מענק פטירה בסכום הבסיסי.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק פסקה (1). qualifyingPension מציין שלנפטר השתלמה אחת הקצבאות או ההענקות שבפסקה, למשל קצבת אזרח ותיק או קצבת שאירים; בנכות מעבודה נדרשת דרגה של 50% לפחות. claimantWasSpouse מציין שהמבקש היה בן זוגו בשעת המוות. spouseExists מציין שיש בן זוג כזה, ואז ילד אינו מקבל; claimantIsChild מציין ילד כהגדרתו בסעיף 238. choseOtherGrant מציין שהמבקש בחר במענק לפי סעיף 15 לחוק הבטחת הכנסה, לפי (ה). תשלום למי שהקים מצבה ומענק מוגדל לפי (ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "qualifyingPension": "Bool",
+    "claimantWasSpouse": "Bool",
+    "spouseExists": "Bool",
+    "claimantIsChild": "Bool",
+    "choseOtherGrant": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(qualifyingPension and (claimantWasSpouse or (claimantIsChild and not spouseExists)) and not choseOtherGrant) and not otherArrangement",
+  "requires": "qualifyingPension and not choseOtherGrant",
+  "examples": [
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": true,
+        "spouseExists": true,
+        "claimantIsChild": false,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingPension": false,
+        "claimantWasSpouse": true,
+        "spouseExists": true,
+        "claimantIsChild": false,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": false,
+        "spouseExists": true,
+        "claimantIsChild": false,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": true,
+        "spouseExists": true,
+        "claimantIsChild": false,
+        "choseOtherGrant": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": false,
+        "spouseExists": false,
+        "claimantIsChild": true,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": false,
+        "spouseExists": true,
+        "claimantIsChild": true,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": false,
+        "spouseExists": false,
+        "claimantIsChild": false,
+        "choseOtherGrant": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPension": true,
+        "claimantWasSpouse": true,
+        "spouseExists": true,
+        "claimantIsChild": false,
+        "choseOtherGrant": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
