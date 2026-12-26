@@ -1,0 +1,71 @@
+{
+  "source": "R2932354L88:66a895aad38957c48f55fa8559785be6a940a0b8df386be44a7e39c19356ba93",
+  "quote": "נמשכת ההכשרה תקופה העולה על 3 חדשים, ימציא הזכאי, מדי 3 חדשים, אישור ממקום ההכשרה, שהוא משתתף בלימודי ההכשרה באופן סדיר",
+  "effect": "A regular-attendance certificate from the training place is due every 3 months.",
+  "limits": "Covers only claimants entitled under §2(ב) who are in training. The first certificate (under §8(א)(3) and that §2(ב)(2) conditions are met) is referenced but not reproduced, so it is not modelled. 'Regularly' (באופן סדיר) is undefined here and is treated as an external judgment. The 3-month cadence is read as starting from the claim or the last certificate; the fact certificateDue is an assumed input that encodes when a 3-month mark falls. 'Exceeds 3 months' is read as strictly more than 3. The passage gives no consequence for late or missing certificates, so this draft does not model entitlement loss. The definition of the training place is in other sections and is not used.",
+  "facts": {
+    "claimUnder2b": "Bool",
+    "trainingMonths": "Nat",
+    "certificateDue": "Bool"
+  },
+  "when": "claimUnder2b and trainingMonths > 3 and certificateDue",
+  "requires": "trainingMonths > 0",
+  "examples": [
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 4,
+        "certificateDue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 3,
+        "certificateDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 4,
+        "certificateDue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnder2b": false,
+        "trainingMonths": 6,
+        "certificateDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 2,
+        "certificateDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 12,
+        "certificateDue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnder2b": true,
+        "trainingMonths": 9,
+        "certificateDue": false
+      },
+      "supports": false
+    }
+  ]
+}
