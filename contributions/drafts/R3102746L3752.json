@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L3752:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא תחדש רשות הרישוי רישיון רכב שנמסרה לבעליו הודעה כאמור [[בסעיף 50 לחוק רישוי שירותים]], אם חלפו יותר משישה חודשים מיום שנמסרה לו ההודעה והוא לא תוקן בהתאם להנחיות יצרן הרכב, ובלבד שרשות הרישוי הודיעה על כך בכתב לבעל הרכב 45 ימים לפחות לפני תאריך חידוש הרישיון.",
+  "effect": "The licensing authority shall not renew this vehicle licence on the stated ground.",
+  "limits": "Covers only the renewal prohibition in 306א(ב). Subsection (א) is deleted in the source and is not modelled. The transfer ban in 306א(ג) is not modelled. Assumes the section 50 notice under the Licensing Services Law was validly delivered; the rule does not verify that. Months are whole integers; fractional months and the exact start day are not modelled. The 45-day written-notice proviso is read as a condition on applicability (\"ובלבד\" = provided that), and writtenNoticeDays counts days before the renewal date. Repair is true only when made per the manufacturer's instructions; the rule does not verify the repair. The rule says nothing about exceptions, appeals or discretion beyond this. A false result does not show the licence must be renewed, because other grounds for refusal may apply.",
+  "facts": {
+    "renewalRequested": "Bool",
+    "noticeDelivered": "Bool",
+    "monthsSinceNotice": "Nat",
+    "repairedPerManufacturer": "Bool",
+    "writtenNoticeDays": "Nat"
+  },
+  "when": "renewalRequested and noticeDelivered and monthsSinceNotice > 6 and not repairedPerManufacturer and writtenNoticeDays >= 45",
+  "requires": "noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 7,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 6,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 7,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 8,
+        "repairedPerManufacturer": true,
+        "writtenNoticeDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": false,
+        "monthsSinceNotice": 8,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 8,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 12,
+        "repairedPerManufacturer": false,
+        "writtenNoticeDays": 90
+      },
+      "supports": true
+    }
+  ]
+}
