@@ -1,0 +1,71 @@
+{
+  "source": "R3073764L200:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "סכום השווה ל־13% מהשכר הממוצע – מתגמול וכן מהכנסתו של כל עובד או עובד עצמאי",
+  "effect": "The §12(א)(1) deduction for a single claimant is 13% of the average wage.",
+  "limits": "Covers only the first-tier deduction in §12(א)(1) for a claimant who has no spouse and no child in custody. Omitted: the 17% rate for a claimant with a spouse or child, the §12(א)(2) and (א)(3) deductions, and the §12(ב) caps. 'יחיד' is assumed to mean no spouse and no child in custody; its definition is not in this section. 'שכר ממוצע' (average wage) is defined outside this passage, so the effect is stated as a percentage of it. The eligibleGroup fact stands for the §12(א) scope: a benefit under §5(a)(2)(ב) is paid, or the claimant is a reduced-capacity employee entitled to a benefit. The passage does not fix that scope in full, so it is an input here. Survivor and dependent pensions are taken from the passage's 'שלא משתלמות' condition; their definition comes from the National Insurance Law. Assumes §5 applies to the income computation and no other rule overrides it. §12א (under age 55) is a separate section and is not covered. Source wording comes from wiki-marked text; the quote is copied from the plain-text segment.",
+  "facts": {
+    "eligibleGroup": "Bool",
+    "survivorOrDependentPaid": "Bool",
+    "spouseOrChild": "Bool"
+  },
+  "when": "eligibleGroup and not survivorOrDependentPaid and not spouseOrChild",
+  "requires": "eligibleGroup",
+  "examples": [
+    {
+      "input": {
+        "eligibleGroup": true,
+        "survivorOrDependentPaid": false,
+        "spouseOrChild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleGroup": true,
+        "survivorOrDependentPaid": false,
+        "spouseOrChild": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleGroup": true,
+        "survivorOrDependentPaid": true,
+        "spouseOrChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleGroup": false,
+        "survivorOrDependentPaid": false,
+        "spouseOrChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleGroup": true,
+        "survivorOrDependentPaid": true,
+        "spouseOrChild": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleGroup": false,
+        "survivorOrDependentPaid": true,
+        "spouseOrChild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleGroup": true,
+        "survivorOrDependentPaid": false,
+        "spouseOrChild": false
+      },
+      "supports": true
+    }
+  ]
+}
