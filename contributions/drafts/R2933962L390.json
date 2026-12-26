@@ -1,0 +1,217 @@
+{
+  "source": "R2933962L390:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "נמסרה למפר התראה מינהלית, רשאי הוא לפנות לממונה בכתב, בתוך 30 ימים, בבקשה לבטל את ההתראה בשל אחד מטעמים אלה:\n:: (1) המפר לא ביצע את ההפרה;\n:: (2) המעשה שביצע המפר, המפורט בהתראה, אינו מהווה הפרה.",
+  "effect": "Tests whether a violator's written request to the officer to cancel an administrative warning is within section 49(a): it rests on one of the two listed grounds and is made within 30 days, counted here from the day the warning was delivered.",
+  "limits": "All facts concern one violator, one administrative warning delivered to that violator under Chapter 7, Sign B, and one request about it. The officer is the sanctions officer of section 36. The text says within 30 days without naming the starting day; counting from delivery of the warning is a reading. warningDay, requestDay and lastRequestDay are day numbers on one shared count: the day the warning was delivered, the day the violator made the request to the officer, and the effective last day of the 30 days, worked out by the caller (rest days and any extension included) and at least warningDay + 30. A request dated before delivery is not claimed. The two grounds are what the request asserts, not proven facts: that the violator did not commit the violation, or that the act detailed in the warning is not a violation. A request resting only on other grounds is not claimed. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so chapter7InForceOnWarningDay is an input. dayCareExcludedBySection61: the day care concerned falls within section 61(a) or (b); the rule then claims nothing, and how a warning given about such a place is challenged is left open. Not modelled: whether the officer cancels or rejects and the written reasoned decision (49(b)), a petition under section 52 and the effect of an indictment (section 54). A true result does not mean that the warning will be cancelled.",
+  "facts": {
+    "chapter7InForceOnWarningDay": "Bool",
+    "dayCareExcludedBySection61": "Bool",
+    "warningDeliveredToViolator": "Bool",
+    "violatorAskedOfficerInWritingToCancelThatWarning": "Bool",
+    "claimsViolatorDidNotCommitViolation": "Bool",
+    "claimsDetailedActIsNotViolation": "Bool",
+    "warningDay": "Nat",
+    "requestDay": "Nat",
+    "lastRequestDay": "Nat"
+  },
+  "when": "chapter7InForceOnWarningDay and not dayCareExcludedBySection61 and warningDeliveredToViolator and violatorAskedOfficerInWritingToCancelThatWarning and (claimsViolatorDidNotCommitViolation or claimsDetailedActIsNotViolation) and requestDay >= warningDay and lastRequestDay >= warningDay + 30 and requestDay <= lastRequestDay",
+  "requires": "(claimsViolatorDidNotCommitViolation or claimsDetailedActIsNotViolation) and requestDay <= lastRequestDay",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": false,
+        "claimsDetailedActIsNotViolation": true,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": true,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": false,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 130,
+        "lastRequestDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 131,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 132,
+        "lastRequestDay": 132
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 100,
+        "lastRequestDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 99,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": false,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": true,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": false,
+        "violatorAskedOfficerInWritingToCancelThatWarning": true,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolator": true,
+        "violatorAskedOfficerInWritingToCancelThatWarning": false,
+        "claimsViolatorDidNotCommitViolation": true,
+        "claimsDetailedActIsNotViolation": false,
+        "warningDay": 100,
+        "requestDay": 110,
+        "lastRequestDay": 130
+      },
+      "supports": false
+    }
+  ]
+}

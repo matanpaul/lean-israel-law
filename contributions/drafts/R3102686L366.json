@@ -1,0 +1,87 @@
+{
+  "source": "R3102686L366:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "באזור להעלאת נוסעים ולהורדתם יתקיימו הוראות ת\"י 1918 חלק 2 סעיף 2.8; על אף האמור, היה קיים אזור להעלאת נוסעים ולהורדתם ערב יום התחילה, יתקיימו בו הוראות [[פרט 2.3 תוספת הראשונה לתקנות נגישות בניין קיים|טור ג' שלצד פרט משנה (3) בטבלת הביצוע בתקנות נגישות בניין קיים]].",
+  "effect": "אזור ההורדה וההעלאה אינו עומד בדרישות החלות עליו.",
+  "limits": "passengerZone מציין אזור להעלאת נוסעים ולהורדתם בבית חולים קיים. existedBeforeStart מציין שהאזור היה קיים ערב יום התחילה. tableRulesMet מציין קיום טור ג' שלצד פרט משנה (3) בטבלת הביצוע, החל על אזור כזה. standardMet מציין קיום ת\"י 1918 חלק 2 סעיף 2.8, החל על אזור חדש. תוכן התקן והטבלה נבחן מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "passengerZone": "Bool",
+    "existedBeforeStart": "Bool",
+    "tableRulesMet": "Bool",
+    "standardMet": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(passengerZone and ((existedBeforeStart and not tableRulesMet) or (not existedBeforeStart and not standardMet))) and not otherArrangement",
+  "requires": "passengerZone",
+  "examples": [
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": true,
+        "tableRulesMet": false,
+        "standardMet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passengerZone": false,
+        "existedBeforeStart": true,
+        "tableRulesMet": false,
+        "standardMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": true,
+        "tableRulesMet": true,
+        "standardMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": false,
+        "tableRulesMet": false,
+        "standardMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": false,
+        "tableRulesMet": true,
+        "standardMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": true,
+        "tableRulesMet": true,
+        "standardMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passengerZone": true,
+        "existedBeforeStart": true,
+        "tableRulesMet": false,
+        "standardMet": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

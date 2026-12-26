@@ -1,0 +1,77 @@
+{
+  "source": "R2969253L8:4e9b41b6885abbaabfed2849c15e022b25153336d65b94e3df8ae22f6241ea8e",
+  "quote": "הוא אינו נשוי ואין אדם הידוע בציבור כבן זוגו",
+  "effect": "A person who meets the chapeau and is unmarried with no known cohabiting partner is a single parent (הורה עצמאי) under paragraph (1).",
+  "limits": "Covers only paragraph (1) of the definition of הורה עצמאי in §1. The chapeau is modelled as facts: resident of Israel (תושב ישראל, not defined here), a child held in custody and living with him, and a child under 18. 'ילד' is incorporated by reference to the National Insurance Act §1, which is not included, so the child definition is simplified to under 18. 'ידוע בציבור כבן זוג' (cohabitant known to the public) is taken as a plain Bool; its legal test is not included. Paragraphs (2) and (3) are omitted, so a married person may still qualify under them; the examples show paragraph (1) alone gives no support to married persons. The rule does not say which other laws or benefits use the term. The examples are fictional and expected outcomes are read from the Hebrew text. No Z3 or CI check has been run.",
+  "facts": {
+    "residentOfIsrael": "Bool",
+    "childInCustodyWithHim": "Bool",
+    "childUnder18": "Bool",
+    "married": "Bool",
+    "cohabitant": "Bool"
+  },
+  "when": "residentOfIsrael and childInCustodyWithHim and childUnder18 and not married and not cohabitant",
+  "requires": "residentOfIsrael and childUnder18",
+  "examples": [
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "childInCustodyWithHim": true,
+        "childUnder18": true,
+        "married": false,
+        "cohabitant": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "childInCustodyWithHim": true,
+        "childUnder18": true,
+        "married": true,
+        "cohabitant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "childInCustodyWithHim": true,
+        "childUnder18": true,
+        "married": false,
+        "cohabitant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": false,
+        "childInCustodyWithHim": true,
+        "childUnder18": true,
+        "married": false,
+        "cohabitant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "childInCustodyWithHim": true,
+        "childUnder18": false,
+        "married": false,
+        "cohabitant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "childInCustodyWithHim": false,
+        "childUnder18": true,
+        "married": false,
+        "cohabitant": false
+      },
+      "supports": false
+    }
+  ]
+}

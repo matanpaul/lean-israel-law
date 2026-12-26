@@ -1,0 +1,70 @@
+{
+  "source": "R2968536L74:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "(א) עברו 60 ימים מיום שהוגשה לחייב דרישה לתשלום לפי [[סעיף 5]] והדורש לא קיבלו, רשאי הוא להגיש לבית המשפט בקשה לתשלום תכוף, אף בנפרד מהתביעה ליתר הפיצויים בשל אותה תאונת דרכים (להלן - התביעה העיקרית).",
+  "effect": "הדורש רשאי להגיש לבית המשפט בקשה לתשלום תכוף.",
+  "limits": "נבדק רק סעיף קטן (א). demandServed מציין שהוגשה לחייב דרישה לתשלום לפי סעיף 5. daysSinceDemand הוא מספר הימים מיום הגשתה, כשיום ההגשה אינו נספר; הנוסח דורש שעברו 60 ימים, והכלל נזהר ודורש יותר מ-60. paymentReceived מציין שהדורש קיבל את התשלום. אפשר להגיש את הבקשה גם בנפרד מהתביעה העיקרית. בית המשפט המוסמך לפי (ב), הזכאות לפיצויים וסיכויי הבקשה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "demandServed": "Bool",
+    "daysSinceDemand": "Nat",
+    "paymentReceived": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(demandServed and daysSinceDemand > 60 and not paymentReceived) and not otherArrangement",
+  "requires": "demandServed and not paymentReceived",
+  "examples": [
+    {
+      "input": {
+        "demandServed": true,
+        "daysSinceDemand": 61,
+        "paymentReceived": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandServed": false,
+        "daysSinceDemand": 61,
+        "paymentReceived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "daysSinceDemand": 61,
+        "paymentReceived": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "daysSinceDemand": 60,
+        "paymentReceived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "daysSinceDemand": 62,
+        "paymentReceived": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandServed": true,
+        "daysSinceDemand": 61,
+        "paymentReceived": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

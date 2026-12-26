@@ -1,0 +1,364 @@
+{
+  "source": "R3081404L2265:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "הטיפול מיועד לחולים הסובלים מקרטוקונוס או מקרטאקטזיה המראים התקדמות מהירה, ושהתקיים בהם אחד מאלה, במהלך 12 החודשים שקדמו לתחילת הטיפול:",
+  "effect": "Item 17(d)(10) includes corneal cross-linking for a patient with keratoconus or keratectasia showing rapid progression who, in the 12 months before treatment starts, had a 1 diopter rise in cylinder or in K max, or a fall of more than one line in visual acuity.",
+  "limits": "All facts concern one eye of one patient and one planned treatment. The two examination facts are the days before the treatment start of the earlier and later examinations of that eye between which the change relied on was measured. Both must fall within priorYearDays, the number of days in the 12 months before the start (365 or 366), and before the start day, so a change from an older baseline is not claimed. Rises are in hundredths of a diopter, with \"of 1 diopter\" read as at least 1; the fall is in tenths of a chart line. rapidProgression is a separate medical finding and is not inferred from the numbers. entitledUnderLaw means the patient is entitled to these basket services that day, in Israel, with no s.58 waiting period and no entitlement under another enactment. excludedSoldier is a regular-service soldier outside the law under s.55. medicalJudgmentSupports reflects s.3(d). wordingInForce is supplied; the text does not date its amendments. A false result does not rule out cover under a fund plan or another law.",
+  "facts": {
+    "keratoconusOrKeratectasia": "Bool",
+    "rapidProgression": "Bool",
+    "priorYearDays": "Nat",
+    "firstExamDaysBefore": "Nat",
+    "lastExamDaysBefore": "Nat",
+    "cylinderRiseCentiD": "Nat",
+    "kMaxRiseCentiD": "Nat",
+    "acuityFallTenthLines": "Nat",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "medicalJudgmentSupports": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "keratoconusOrKeratectasia and rapidProgression and priorYearDays >= 365 and priorYearDays <= 366 and firstExamDaysBefore <= priorYearDays and lastExamDaysBefore < firstExamDaysBefore and lastExamDaysBefore > 0 and (cylinderRiseCentiD >= 100 or kMaxRiseCentiD >= 100 or acuityFallTenthLines > 10) and entitledUnderLaw and not excludedSoldier and medicalJudgmentSupports and wordingInForce",
+  "requires": "rapidProgression and firstExamDaysBefore <= 366 and (cylinderRiseCentiD >= 100 or kMaxRiseCentiD >= 100 or acuityFallTenthLines > 10)",
+  "examples": [
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 99,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 0,
+        "kMaxRiseCentiD": 100,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 0,
+        "kMaxRiseCentiD": 99,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 0,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 11,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 0,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 10,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": false,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": false,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 365,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 366,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 366,
+        "firstExamDaysBefore": 366,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 367,
+        "firstExamDaysBefore": 300,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 364,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 0,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 20,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 20,
+        "lastExamDaysBefore": 200,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keratoconusOrKeratectasia": true,
+        "rapidProgression": true,
+        "priorYearDays": 365,
+        "firstExamDaysBefore": 200,
+        "lastExamDaysBefore": 20,
+        "cylinderRiseCentiD": 100,
+        "kMaxRiseCentiD": 0,
+        "acuityFallTenthLines": 0,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "medicalJudgmentSupports": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

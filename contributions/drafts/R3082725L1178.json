@@ -1,0 +1,87 @@
+{
+  "source": "R3082725L1178:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "\"בעל זיכיון קיים\" - מי שהיה, ערב יום התחילה, בעל זיכיון להפעלת מסילת ברזל מקומית לפי [[סעיף 46א(א)]]",
+  "effect": "For Chapter F, a person who on the day before Amendment No. 6 commenced held a franchise under section 46א(א) to operate a local railway is an 'existing franchisee' (בעל זיכיון קיים).",
+  "limits": "Tests only the first definition in section 59; the definitions of the amending law and of the commencement day, and the consequences that section 60 attaches to an existing franchisee, are not modelled. All facts are about one person and one franchise; assess each franchise separately. termReadForChapterF means the term is being read in Chapter F (sections 59-60), because the definition is stated for that chapter only. operatingFranchiseUnder46aA means the franchise was granted under section 46א(א) and covers operating a local railway. A franchise only to build does not count. Whether a franchise only to manage counts is left open, so enter false for it. A government company engaged under section 46א(ד) does not hold a franchise under section 46א(א) on that basis. firstDayHeld, lastDayHeld and commencementDay are day numbers on one calendar. firstDayHeld and lastDayHeld are the first and last day of one continuous period in which this person held this franchise; for a franchise still held, enter the day of assessment as lastDayHeld. commencementDay is the day Amendment No. 6 (2011) commenced. The source cites an order postponing that commencement but does not give the date, so it is taken as an input. 'Eve of the commencement day' is read as the calendar day immediately before it. A false result only means this rule does not establish that the person is an existing franchisee.",
+  "facts": {
+    "termReadForChapterF": "Bool",
+    "operatingFranchiseUnder46aA": "Bool",
+    "firstDayHeld": "Nat",
+    "lastDayHeld": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "termReadForChapterF and operatingFranchiseUnder46aA and firstDayHeld < commencementDay and lastDayHeld + 1 >= commencementDay",
+  "requires": "firstDayHeld < commencementDay and lastDayHeld + 1 >= commencementDay",
+  "examples": [
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 100,
+        "lastDayHeld": 500,
+        "commencementDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 199,
+        "lastDayHeld": 500,
+        "commencementDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 200,
+        "lastDayHeld": 500,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 100,
+        "lastDayHeld": 199,
+        "commencementDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 100,
+        "lastDayHeld": 198,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForChapterF": true,
+        "operatingFranchiseUnder46aA": false,
+        "firstDayHeld": 100,
+        "lastDayHeld": 500,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForChapterF": false,
+        "operatingFranchiseUnder46aA": true,
+        "firstDayHeld": 100,
+        "lastDayHeld": 500,
+        "commencementDay": 200
+      },
+      "supports": false
+    }
+  ]
+}

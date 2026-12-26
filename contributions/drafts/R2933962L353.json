@@ -1,0 +1,203 @@
+{
+  "source": "R2933962L353:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(ד) לא טען המפר את טענותיו לפי הוראות [[סעיף 40]], בתוך התקופה האמורה [[באותו סעיף]], יראו את ההודעה על כוונת חיוב, בתום אותה תקופה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "Tests whether the notice of intent to charge is treated, once the arguing period has ended, as a payment demand delivered to the violator at that time, because the violator did not argue within the period.",
+  "limits": "All facts concern one violator, one violation and one notice. noticeDelivered: a written notice of intent to charge under section 39 about this violation was delivered to this violator. argumentsFiled: this violator filed written arguments with the sanctions commissioner under section 40 about this notice, at any time. Days are counted from delivery of the notice (day 0): argumentsFiledDay is the filing day (ignored if nothing was filed), daysSinceNotice is the day the question is asked, and argumentsLastDay is the effective last day for arguing, at least 30, including any extension of up to 30 more days by the commissioner (section 40) and any rest-day shift, which are worked out outside the model. violationDay is the date (YYYYMMDD) of the violation, or its first day if it continued. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so the user supplies it as chapterSevenStartDay (a date as YYYYMMDD, counted as inside the chapter) and the example values are invented. The rule claims nothing for earlier violations. excludedBySection61: the day care concerned falls within section 61(a) or (b). sanctionBarred: an indictment was filed against this violator for this violation (section 54(c)), or a monetary sanction under another law was already imposed for the same act (section 51). The validity of the notice is assumed. The rule does not fix the calendar date of the deemed delivery, the amount (section 44(a)), the time to pay (section 45) or whether a petition lies against a deemed demand.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "violationDay": "Nat",
+    "chapterSevenStartDay": "Nat",
+    "excludedBySection61": "Bool",
+    "sanctionBarred": "Bool",
+    "argumentsFiled": "Bool",
+    "argumentsFiledDay": "Nat",
+    "argumentsLastDay": "Nat",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeDelivered and violationDay >= chapterSevenStartDay and not excludedBySection61 and not sanctionBarred and argumentsLastDay >= 30 and daysSinceNotice > argumentsLastDay and (not argumentsFiled or argumentsFiledDay > argumentsLastDay)",
+  "requires": "daysSinceNotice > 30 and (not argumentsFiled or argumentsFiledDay > 30)",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": true,
+        "argumentsFiledDay": 30,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": true,
+        "argumentsFiledDay": 31,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 10,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": true,
+        "argumentsFiledDay": 45,
+        "argumentsLastDay": 60,
+        "daysSinceNotice": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 45,
+        "daysSinceNotice": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 29,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20230101,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20221231,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": true,
+        "sanctionBarred": false,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "violationDay": 20250301,
+        "chapterSevenStartDay": 20230101,
+        "excludedBySection61": false,
+        "sanctionBarred": true,
+        "argumentsFiled": false,
+        "argumentsFiledDay": 0,
+        "argumentsLastDay": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    }
+  ]
+}

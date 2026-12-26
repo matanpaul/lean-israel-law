@@ -1,0 +1,87 @@
+{
+  "source": "R2967452L207:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "(א) על החלטת הצוות הרב-מקצועי רשאי תלמיד או הורה להגיש השגה לוועדת זכאות ואפיון, בתוך 21 ימים מיום שקיבל את החלטת הצוות בכתב; ועדת זכאות ואפיון רשאית לקבל את ההשגה, להחזיר את העניין לצוות הרב-מקצועי לדיון נוסף, עם הוראות או בלעדיהן או לדחות את ההשגה.",
+  "effect": "מותר להגיש את ההשגה לוועדת זכאות ואפיון.",
+  "limits": "נבדק רק סעיף קטן (א). teamDecision מציין החלטה של הצוות הרב-מקצועי. byStudent ו-byParent מציינים שהמשיג הוא התלמיד או הורה; די באחד. daysSinceWrittenDecision הוא מספר הימים מיום שקיבל את ההחלטה בכתב, עד 21; כל עוד לא נמסרה החלטה בכתב, המניין אינו מתחיל והמצב אינו נבדק. תוצאת ההשגה והמועד להכרעה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "teamDecision": "Bool",
+    "byStudent": "Bool",
+    "byParent": "Bool",
+    "daysSinceWrittenDecision": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(teamDecision and (byStudent or byParent) and daysSinceWrittenDecision <= 21) and not otherArrangement",
+  "requires": "teamDecision",
+  "examples": [
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": false,
+        "byParent": true,
+        "daysSinceWrittenDecision": 21,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "teamDecision": false,
+        "byStudent": false,
+        "byParent": true,
+        "daysSinceWrittenDecision": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": false,
+        "byParent": false,
+        "daysSinceWrittenDecision": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": false,
+        "byParent": true,
+        "daysSinceWrittenDecision": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": false,
+        "byParent": true,
+        "daysSinceWrittenDecision": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": true,
+        "byParent": false,
+        "daysSinceWrittenDecision": 21,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "teamDecision": true,
+        "byStudent": false,
+        "byParent": true,
+        "daysSinceWrittenDecision": 21,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

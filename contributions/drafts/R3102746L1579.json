@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L1579:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ירכב אדם על אופניים בזמן תאורה אלא אם -\n: (1) מאיר בהם פנס קבוע מלפנים המפיץ אור לבן הנראה לעין במזג אוויר נאה ממרחק של 150 מטר לפחות מלפני הרכב;\n: (2) מאיר בהם פנס קבוע המפיץ אור אדום מאחורי האופניים;\n: (3) יש מחזירי אור בצבע צהוב על דוושות האופניים.",
+  "effect": "הרכיבה על האופניים בזמן תאורה אסורה.",
+  "limits": "ridesBicycle מציין רכיבה על אופניים. lightingTime מציין זמן תאורה כהגדרתו בתקנה 1: לילה, או זמן אחר שבו הראות לקויה. fixedWhiteFrontLampLit מציין פנס קבוע מאיר מלפנים באור לבן, ו-frontLampVisibleMetres את המרחק, במטרים שלמים ומעוגל כלפי מטה, שממנו האור נראה במזג אוויר נאה; נדרשים 150 לפחות. fixedRedRearLampLit מציין פנס קבוע מאיר באור אדום מאחור; לגביו הנוסח אינו קובע מרחק. yellowPedalReflectors מציין מחזירי אור צהובים על הדוושות. די שאחת הדרישות לא התקיימה. תקנה 122ב(ד) מחילה את התקנה על גלגינוע בשינויים המחויבים, וההחלה הזאת אינה נבדקת. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "ridesBicycle": "Bool",
+    "lightingTime": "Bool",
+    "fixedWhiteFrontLampLit": "Bool",
+    "frontLampVisibleMetres": "Nat",
+    "fixedRedRearLampLit": "Bool",
+    "yellowPedalReflectors": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "ridesBicycle and lightingTime and (not fixedWhiteFrontLampLit or frontLampVisibleMetres < 150 or not fixedRedRearLampLit or not yellowPedalReflectors) and not otherArrangement",
+  "requires": "ridesBicycle and lightingTime",
+  "examples": [
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 149,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ridesBicycle": false,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 149,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": false,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 149,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 150,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": false,
+        "frontLampVisibleMetres": 150,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 150,
+        "fixedRedRearLampLit": false,
+        "yellowPedalReflectors": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 150,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ridesBicycle": true,
+        "lightingTime": true,
+        "fixedWhiteFrontLampLit": true,
+        "frontLampVisibleMetres": 149,
+        "fixedRedRearLampLit": true,
+        "yellowPedalReflectors": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

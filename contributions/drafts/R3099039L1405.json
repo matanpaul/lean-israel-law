@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L1405:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יחולו על תאגיד או על מעביד בשל תשלום קנס על עבירת תעבורה, אלא אם כן היא עבירה לפי [[סעיפים 64 עד 67]] או שהיא עבירה הנכללת [[בתוספת הראשונה]] או [[התוספת השניה]].",
+  "effect": "The Penal Law §252A bar on paying another's fine does not reach a corporation or employer paying a traffic fine, unless the offence is under §§64–67 or listed in the first or second schedule.",
+  "limits": "Only the carve-out in §69ג is formalized. The text of §252A of the Penal Law (the general bar on paying a fine imposed on another) is not in the passage and is not checked; the effect assumes the bar exists as the section heading ('סייג לתשלום קנס שהוטל על הזולת') indicates. 'Corporation' and 'employer' are not defined here and are treated as given facts. The contents of the first and second schedules (התוספות) are not in the passage; offenceInSchedules must be determined from them. 'Traffic offence' is taken to mean an offence under the Traffic Ordinance (פקודת התעבורה); this is an external reading. Whether §§64–67 are the only other exceptions, and whether the section affects anything beyond the penal-law bar, is not checked. Amendment history and later changes to the schedules are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "payerIsCorporateOrEmployer": "Bool",
+    "fineForTrafficOffence": "Bool",
+    "fineImposedOnOther": "Bool",
+    "offenceUnder64to67": "Bool",
+    "offenceInSchedules": "Bool"
+  },
+  "when": "payerIsCorporateOrEmployer and fineForTrafficOffence and fineImposedOnOther and not offenceUnder64to67 and not offenceInSchedules",
+  "requires": "fineImposedOnOther",
+  "examples": [
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": true,
+        "offenceInSchedules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": true,
+        "offenceInSchedules": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": false,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": false,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": false,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsCorporateOrEmployer": true,
+        "fineForTrafficOffence": true,
+        "fineImposedOnOther": true,
+        "offenceUnder64to67": false,
+        "offenceInSchedules": false
+      },
+      "supports": true
+    }
+  ]
+}

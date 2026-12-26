@@ -1,0 +1,117 @@
+{
+  "source": "R2970208L97:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מצא הרופא הבודק כי המטופל זקוק לטיפול רפואי שאינו סובל דיחוי, יתן לו את הטיפול הרפואי; ואולם, אם אין אפשרות לתת לו את הטיפול הרפואי באותו מקום, יַפְנה רופא חדר המיון את המטופל למוסד רפואי מתאים, ויבטיח במידת יכולתו את העברתו לאותו מוסד רפואי",
+  "effect": "Tests whether the emergency room doctor must refer a patient who came to the emergency room to a suitable medical institution and, as far as able, secure the transfer there, because urgent treatment the examining doctor found necessary cannot be given in that place.",
+  "limits": "Models only the referral limb of s.12(b). All facts concern one patient, one place and one visit. placeIsEmergencyRoom: the place meets the s.2 definition (meant for urgent medical care, staffed by at least one doctor and recognised by the Director General as an emergency room). patientCameToThatRoom: this patient turned to that room, as in s.12(a). examiningDoctorFoundUrgentNeed: a doctor who examined this patient on that visit found that the patient needs medical treatment that cannot bear delay. treatmentCanBeGivenThere: it is possible to give this patient that treatment in that same place; when it is, the section requires giving it there, subject to the consent rules of chapter 4, and this rule does not test that duty. visitDay and wordingStartDay are whole days counted from the day this Law was first published (day 0): the day of the visit, and the first day the Law applied after the three months of s.36. The source gives no publication date. A wordingStartDay below 90 is rejected, because the Law could not apply before three months from publication had passed. Which institution is suitable, how far the doctor is able to secure the transfer, the patient's agreement to being moved, the means of transfer set by regulations (s.32(1)), the manager's arrangements (s.12(c)) and the right to examination in s.12(a) are not tested. A false result does not mean that no treatment or referral is owed under this Law or another.",
+  "facts": {
+    "placeIsEmergencyRoom": "Bool",
+    "patientCameToThatRoom": "Bool",
+    "examiningDoctorFoundUrgentNeed": "Bool",
+    "treatmentCanBeGivenThere": "Bool",
+    "visitDay": "Nat",
+    "wordingStartDay": "Nat"
+  },
+  "when": "placeIsEmergencyRoom and patientCameToThatRoom and examiningDoctorFoundUrgentNeed and not treatmentCanBeGivenThere and wordingStartDay >= 90 and visitDay >= wordingStartDay",
+  "requires": "examiningDoctorFoundUrgentNeed and not treatmentCanBeGivenThere",
+  "examples": [
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": true,
+        "visitDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": false,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": false,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": false,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 1000,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 93,
+        "wordingStartDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 92,
+        "wordingStartDay": 93
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 90,
+        "wordingStartDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeIsEmergencyRoom": true,
+        "patientCameToThatRoom": true,
+        "examiningDoctorFoundUrgentNeed": true,
+        "treatmentCanBeGivenThere": false,
+        "visitDay": 89,
+        "wordingStartDay": 89
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3102686L518:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "יימצא שטח חופשי לסיבוב כיסא גלגלים לפי ת\"י 1918 חלק 1 סעיף 2.7.4",
+  "effect": "Such a room must contain a free wheelchair turning area under ת\"י 1918 part 1 §2.7.4.",
+  "limits": "Covers only the turning-area requirement in §25(2), not the whole section or the other paragraphs (1), (3), (4). Assumes the room is a special-accessibility examination or treatment room under §25 and that the hospital is an existing one (the definition of 'בית חולים קיים' comes from elsewhere and is not checked). Assumes 'wheelchairTransferNeeded' means a transfer from a wheelchair to another surface for examination or treatment. The ministryExempt fact follows one reading: the Health Ministry exemption for dedicated rooms in the first clause of §25 is taken to remove the whole obligation. The text is ambiguous on whether it reaches the turning-area duty. The 170 cm circle is qualified by 'במידת האפשר' and is not modelled here, and ת\"י 1918 part 1 is not reproduced, so the size of the turning area is not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "inExistingHospital": "Bool",
+    "specialAccessRoom": "Bool",
+    "wheelchairTransferNeeded": "Bool",
+    "ministryExempt": "Bool"
+  },
+  "when": "inExistingHospital and specialAccessRoom and wheelchairTransferNeeded and not ministryExempt",
+  "requires": "specialAccessRoom",
+  "examples": [
+    {
+      "input": {
+        "inExistingHospital": true,
+        "specialAccessRoom": true,
+        "wheelchairTransferNeeded": true,
+        "ministryExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inExistingHospital": false,
+        "specialAccessRoom": true,
+        "wheelchairTransferNeeded": true,
+        "ministryExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExistingHospital": true,
+        "specialAccessRoom": false,
+        "wheelchairTransferNeeded": true,
+        "ministryExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExistingHospital": true,
+        "specialAccessRoom": true,
+        "wheelchairTransferNeeded": false,
+        "ministryExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExistingHospital": true,
+        "specialAccessRoom": true,
+        "wheelchairTransferNeeded": true,
+        "ministryExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExistingHospital": true,
+        "specialAccessRoom": true,
+        "wheelchairTransferNeeded": false,
+        "ministryExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inExistingHospital": false,
+        "specialAccessRoom": false,
+        "wheelchairTransferNeeded": false,
+        "ministryExempt": false
+      },
+      "supports": false
+    }
+  ]
+}

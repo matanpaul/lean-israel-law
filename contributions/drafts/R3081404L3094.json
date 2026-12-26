@@ -1,0 +1,296 @@
+{
+  "source": "R3081404L3094:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "בעד הסעה לבית חולים, בניידת טיפול נמרץ או באמבולנס, של מבוטח שלפי רשומות קופת החולים אובחן עם מחלה או הפרעה נפשית קשה, לשם קבלת שירות במחלקה לרפואה דחופה או בחדר מיון, ובכלל זה מיון בבית חולים פסיכיאטרי, שהסתיים ללא אשפוז, למעט ההסעה הראשונה באותה שנה קלנדרית, יקבל המבוטח החזר של 80% מההוצאה, עד לסכום השווה ל-80% מהאגרה הקבועה [[בתקנות אגרות הסעת חירום באמבולנס]], לעניין הסעה שאינה במימון מלא או חלקי של קופת החולים.",
+  "effect": "For a repeat ambulance ride to an emergency department that ended without admission, an insured recorded with a listed severe mental illness is owed at least the tested refund when it is no more than 80% of the expense and no more than 80% of the regulated ambulance fee.",
+  "limits": "Covers only paragraph ו. listedIllness means the fund's records show schizophrenia, bipolar disorder or schizoaffective disorder, the definition given for this schedule in part 1 item 28(6). insured is the person carried. ambulanceRide is transport to hospital in Israel by ambulance or mobile intensive care unit, not taxi; forEmergencyCare means its purpose was service in an emergency department or emergency room, psychiatric hospitals included; admitted refers to that same ride. earlierRides counts this insured's earlier rides in the same calendar year that also met that description; counting other ambulance rides too is an open reading. fundFinanced means the fund paid all or part of this ride; the closing words may instead only identify which fee sets the cap. expenseAgorot is what was spent on this ride, feeAgorot the fee set for it in the emergency ambulance fee regulations and refundAgorot the refund tested, all in agorot; rounding is not decided. excluded means s.3(א) entitlement under another enactment, a soldier in regular service (s.55(א)) or a waiting period (s.58). printedTerms means this wording was in force on the ride day (the staged text does not date it) and no approved fund terms under s.8 differ. No receipt condition is written in this paragraph; proof of the expense is not tested. Being narrower, ו is read as prevailing over the general ambulance paragraphs ב and ג for these riders. Other paragraphs or injury exemptions may give a different or larger refund, so a failed test does not deny one.",
+  "facts": {
+    "insured": "Bool",
+    "excluded": "Bool",
+    "printedTerms": "Bool",
+    "listedIllness": "Bool",
+    "ambulanceRide": "Bool",
+    "forEmergencyCare": "Bool",
+    "admitted": "Bool",
+    "earlierRides": "Nat",
+    "fundFinanced": "Bool",
+    "expenseAgorot": "Nat",
+    "feeAgorot": "Nat",
+    "refundAgorot": "Nat"
+  },
+  "when": "insured and not excluded and printedTerms and listedIllness and ambulanceRide and forEmergencyCare and not admitted and earlierRides >= 1 and not fundFinanced and refundAgorot > 0 and refundAgorot * 5 <= expenseAgorot * 4 and refundAgorot * 5 <= feeAgorot * 4",
+  "requires": "not admitted and earlierRides >= 1 and refundAgorot < expenseAgorot",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 80000,
+        "feeAgorot": 60000,
+        "refundAgorot": 48000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 80000,
+        "feeAgorot": 60000,
+        "refundAgorot": 48001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 0,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 3,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": true,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": false,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": false,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": false,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": true,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": false,
+        "excluded": false,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": true,
+        "printedTerms": true,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "excluded": false,
+        "printedTerms": false,
+        "listedIllness": true,
+        "ambulanceRide": true,
+        "forEmergencyCare": true,
+        "admitted": false,
+        "earlierRides": 1,
+        "fundFinanced": false,
+        "expenseAgorot": 50000,
+        "feeAgorot": 60000,
+        "refundAgorot": 40000
+      },
+      "supports": false
+    }
+  ]
+}

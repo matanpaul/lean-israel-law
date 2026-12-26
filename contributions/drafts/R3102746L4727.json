@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L4727:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יפעיל אדם דופן הרמה הידראולית ברכב מסוג N2 ו-N3 אלא אם כן מותקנים עליה פנסים כאמור בתקנת משנה (א) ובטרם ידליקם.",
+  "effect": "Operating the rear hydraulic lift platform is prohibited when the vehicle is class N2 or N3 and the required lamps are not installed.",
+  "limits": "Covers only the prohibition in subsection (ב), not the lamp specifications in subsection (א) (orange colour, 100 m visibility, placement within 20 cm of the platform edges). The lampsInstalled fact assumes the installed lamps meet subsection (א); the rule does not model that check. The 'lit before operating' timing requirement is omitted, so the rule supports prohibition from missing lamps alone. N2 and N3 are used as given in the text; their definitions are in general regulations outside this section and are not checked here. 'operating' is a simplification of the Hebrew 'יפעיל'. No penalty, enforcement or defences are modelled. Other lighting or platform rules are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "isN2orN3": "Bool",
+    "rearPlatform": "Bool",
+    "operating": "Bool",
+    "lampsInstalled": "Bool"
+  },
+  "when": "isN2orN3 and rearPlatform and operating and not lampsInstalled",
+  "requires": "rearPlatform",
+  "examples": [
+    {
+      "input": {
+        "isN2orN3": true,
+        "rearPlatform": true,
+        "operating": true,
+        "lampsInstalled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isN2orN3": true,
+        "rearPlatform": true,
+        "operating": true,
+        "lampsInstalled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isN2orN3": true,
+        "rearPlatform": true,
+        "operating": false,
+        "lampsInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isN2orN3": true,
+        "rearPlatform": false,
+        "operating": true,
+        "lampsInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isN2orN3": false,
+        "rearPlatform": true,
+        "operating": true,
+        "lampsInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isN2orN3": true,
+        "rearPlatform": true,
+        "operating": true,
+        "lampsInstalled": false
+      },
+      "supports": true
+    }
+  ]
+}

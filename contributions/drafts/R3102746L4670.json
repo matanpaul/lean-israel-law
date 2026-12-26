@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L4670:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) רשות הרישוי רשאית לפטור רכב מסחרי, אוטובוס, גרור או נתמך שמשקלם הכולל המותר עולה על 10,000 ק\"ג ורכב עבודה המופעלים, מנוהלים או רשומים על שם מפעל כהגדרתו [[בתקנה 579]], מחובת הימצאות מגבה וגלגל חילוף כאמור [[בתקנה 365]], אם הוכיח בעל הרכב או מחזיקו כי נתקיימו לגביו אלה:\n:: (1) קיים לגבי הרכב הסכם בכתב להנחת דעתה של רשות הרישוי, לקבלת שירות להחלפת גלגלי הרכב ברחבי הארץ;\n:: (2) ברכב מצוי אמצעי קשר להזמנת השירות כאמור בפסקה (1).",
+  "effect": "רשות הרישוי רשאית לפטור את הרכב ממגבה וגלגל חילוף.",
+  "limits": "נבדקת רק תקנת משנה (א). eligibleVehicle מציין רכב מהסוגים והמשקל שבתקנת המשנה. enterpriseVehicle מציין שמפעל כהגדרתו בתקנה 579 מפעיל או מנהל אותו, או שהוא רשום על שמו. serviceAgreement מציין הסכם בכתב, להנחת דעת הרשות, להחלפת גלגלים ברחבי הארץ. communicationDevice מציין אמצעי קשר ברכב להזמנת השירות. זו סמכות ולא חובה, ונשיאת הודעת הפטור אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "eligibleVehicle": "Bool",
+    "enterpriseVehicle": "Bool",
+    "serviceAgreement": "Bool",
+    "communicationDevice": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(eligibleVehicle and enterpriseVehicle and serviceAgreement and communicationDevice) and not otherArrangement",
+  "requires": "eligibleVehicle",
+  "examples": [
+    {
+      "input": {
+        "eligibleVehicle": true,
+        "enterpriseVehicle": true,
+        "serviceAgreement": true,
+        "communicationDevice": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleVehicle": false,
+        "enterpriseVehicle": true,
+        "serviceAgreement": true,
+        "communicationDevice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleVehicle": true,
+        "enterpriseVehicle": false,
+        "serviceAgreement": true,
+        "communicationDevice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleVehicle": true,
+        "enterpriseVehicle": true,
+        "serviceAgreement": false,
+        "communicationDevice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleVehicle": true,
+        "enterpriseVehicle": true,
+        "serviceAgreement": true,
+        "communicationDevice": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleVehicle": true,
+        "enterpriseVehicle": true,
+        "serviceAgreement": true,
+        "communicationDevice": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

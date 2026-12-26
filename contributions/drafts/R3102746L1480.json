@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L1480:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יחצה אדם מסילת ברזל במפגש אלא לאחר שבדק שאין רכבת מתקרבת ונוכח שאפשר לחצות את המסילה בבטיחות.\n: (ב) בנסיבות האמורות [[בתקנה 56(א)]] לא יחצה אדם מסילת ברזל ולא יתקדם מעבר למחסום או לגדר שליד המסילה ובאין גדר או מחסום - לא יותר מאשר ששה מטרים לפני פס המסילה הקרוב.\n: (ג) לא יעבור אדם דרך מחסום של מפגש, מסביב לו, מעליו או מתחתיו בשעה שהוא סגור או תוך כדי סגירתו.",
+  "effect": "חציית מסילת הברזל במפגש אסורה.",
+  "limits": "crossesAtLevelCrossing מציין אדם החוצה מסילת ברזל במפגש. checkedNoTrain מציין שבדק שאין רכבת מתקרבת, ו-satisfiedSafeToCross שנוכח שאפשר לחצות בבטיחות; שניהם נדרשים לפי (א). trainOrWarningCircumstances מציין אחת מהנסיבות שבתקנה 56(א)(1), (3) או (4): רכבת מתקרבת, אות אזהרה על התקרבותה או מחסום חוסם או נע; אז החצייה אסורה לפי (ב). barrierClosedOrClosing מציין מעבר דרך מחסום סגור או בתהליך סגירה, סביבו, מעליו או מתחתיו, לפי (ג). שאלה פתוחה: תקנה 56(א)(2) מונה גם תמרור עצירה לפני המפגש; קריאה מילולית הייתה אוסרת שם על כל חצייה, ולכן הנסיבה הזאת לבדה אינה נבדקת. התקדמות אל המסילה בלי לחצות אותה אינה נבדקת. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "crossesAtLevelCrossing": "Bool",
+    "checkedNoTrain": "Bool",
+    "satisfiedSafeToCross": "Bool",
+    "trainOrWarningCircumstances": "Bool",
+    "barrierClosedOrClosing": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "crossesAtLevelCrossing and (not checkedNoTrain or not satisfiedSafeToCross or trainOrWarningCircumstances or barrierClosedOrClosing) and not otherArrangement",
+  "requires": "crossesAtLevelCrossing and not otherArrangement",
+  "examples": [
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": false,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": false,
+        "checkedNoTrain": false,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": true,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": true,
+        "satisfiedSafeToCross": false,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": true,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": true,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": true,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "crossesAtLevelCrossing": true,
+        "checkedNoTrain": false,
+        "satisfiedSafeToCross": true,
+        "trainOrWarningCircumstances": false,
+        "barrierClosedOrClosing": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

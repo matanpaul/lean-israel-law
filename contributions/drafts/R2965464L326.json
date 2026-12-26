@@ -1,0 +1,217 @@
+{
+  "source": "R2965464L326:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "נוסף על דרכי הרישום המפורטות בתקנות אלה, רשאית רשות חינוך מקומית לקיים רישום באתר האינטרנט שלה, אם קיבלה היתר לכך מאת המנהל הכללי של משרד החינוך, או מי שהוא הסמיך לצורך כך (להלן - רישום באתר האינטרנט).",
+  "effect": "Tests whether a local education authority may take a registration on its own website on a given day: it first received a permit for this from the Director General of the Ministry of Education, or from a person the Director General authorised to give it, and the chapter's limits on excluded registrations, zones and period are met.",
+  "limits": "All facts concern one local education authority, its website and one registration. The two permit facts mean a permit to hold website registration, received by this authority and covering this registration; permitReceivedDay is the day it was received. The four day numbers are on one running day count (a larger number is later). shevatFirstDay is 1 Shevat of the year before the school year concerned, and periodLastDay is the effective last day of the regulation 5 period, including any lawful extension; the rule claims nothing if it is less than 19 days after 1 Shevat. Whether the statutory last day is 20 or 21 Shevat is not decided. contraryToRegistrationZones means the registration departs from the zones set under regulation 7 (regulation 44C). governedByExcludedChapter means the registration falls under chapter 3 (pupils who are difficult to educate or have a disability), 4 (experimental school), 6 (super-regional institution), 7 (only a state or only a state-religious school) or 8 (no school in the authority). Regulation 44I speaks of schools; whether it also reaches kindergartens is open, and the rule claims nothing in that case. The duties that go with website registration (44D to 44F, 44H and the regulations listed in 44G) and the priority of other registration (44J) are not tested. Assumes the permit was not withdrawn and the chapter, added by a 5767 amendment, is in force; the source gives no commencement date.",
+  "facts": {
+    "websiteIsAuthoritysOwn": "Bool",
+    "permitFromDirectorGeneral": "Bool",
+    "permitFromAuthorisedDelegate": "Bool",
+    "permitReceivedDay": "Nat",
+    "registrationDay": "Nat",
+    "shevatFirstDay": "Nat",
+    "periodLastDay": "Nat",
+    "contraryToRegistrationZones": "Bool",
+    "governedByExcludedChapter": "Bool"
+  },
+  "when": "websiteIsAuthoritysOwn and (permitFromDirectorGeneral or permitFromAuthorisedDelegate) and permitReceivedDay <= registrationDay and periodLastDay >= shevatFirstDay + 19 and registrationDay >= shevatFirstDay and registrationDay <= periodLastDay and not contraryToRegistrationZones and not governedByExcludedChapter",
+  "requires": "permitFromDirectorGeneral or permitFromAuthorisedDelegate",
+  "examples": [
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": false,
+        "permitFromAuthorisedDelegate": true,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": false,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": false,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 1005,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 1006,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1000,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 999,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1019,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1020,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1021,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1021,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1018,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": true,
+        "governedByExcludedChapter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteIsAuthoritysOwn": true,
+        "permitFromDirectorGeneral": true,
+        "permitFromAuthorisedDelegate": false,
+        "permitReceivedDay": 990,
+        "registrationDay": 1005,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "contraryToRegistrationZones": false,
+        "governedByExcludedChapter": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L2933:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) היה הזכאי לגמלה, או האדם שבעדו היא משתלמת, חבר קיבוץ שיתופי או קיבוץ מתחדש תשולם הגמלה, לפי בקשתו, לידי מזכירות הקיבוץ השיתופי או הקיבוץ המתחדש, לפי הענין.",
+  "effect": "יש לשלם את הגמלה לידי מזכירות הקיבוץ.",
+  "limits": "נבדק רק סעיף קטן (א). memberIsBeneficiary מציין שהחבר הוא הזכאי לגמלה, ו-paidInRespectOfMember שהגמלה משתלמת בעדו; די באחת. kibbutzOfCoveredKind מציין חברות בקיבוץ שיתופי או בקיבוץ מתחדש. requested מציין שהתשלום לקיבוץ מבוקש כנדרש; הנוסח אינו מבהיר מי מבין השניים צריך לבקש כשהזכאי ומי שבעדו משולמת הגמלה הם אנשים שונים. הורה או ילד של חבר שנפטר, לפי (ב), אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "memberIsBeneficiary": "Bool",
+    "paidInRespectOfMember": "Bool",
+    "kibbutzOfCoveredKind": "Bool",
+    "requested": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((memberIsBeneficiary or paidInRespectOfMember) and kibbutzOfCoveredKind and requested) and not otherArrangement",
+  "requires": "kibbutzOfCoveredKind and requested",
+  "examples": [
+    {
+      "input": {
+        "memberIsBeneficiary": true,
+        "paidInRespectOfMember": false,
+        "kibbutzOfCoveredKind": true,
+        "requested": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberIsBeneficiary": false,
+        "paidInRespectOfMember": false,
+        "kibbutzOfCoveredKind": true,
+        "requested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberIsBeneficiary": true,
+        "paidInRespectOfMember": false,
+        "kibbutzOfCoveredKind": false,
+        "requested": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberIsBeneficiary": true,
+        "paidInRespectOfMember": false,
+        "kibbutzOfCoveredKind": true,
+        "requested": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberIsBeneficiary": false,
+        "paidInRespectOfMember": true,
+        "kibbutzOfCoveredKind": true,
+        "requested": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberIsBeneficiary": true,
+        "paidInRespectOfMember": false,
+        "kibbutzOfCoveredKind": true,
+        "requested": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

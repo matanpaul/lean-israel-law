@@ -1,0 +1,87 @@
+{
+  "source": "R3099039L419:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יפעיל אדם רכב מנועי, בדרך, באמצעות מערכת לנהיגה עצמאית, אלא אם כן בידו היתר הפעלה לגבי אותו רכב, ובהתאם לתנאיו ולהוראות לפי פקודה זו.",
+  "effect": "Operating a motor vehicle on the road through an autonomous driving system, without an operating permit for that vehicle or an exemption under subsection (ג), is prohibited.",
+  "limits": "Covers only the operative prohibition in subsection (א). Subsection (ב) (contracting with a non-permit holder) and the penalty provisions are not modeled. 'permitHeld' is taken to mean a permit for this specific vehicle that the operator complies with, including its conditions and the Ordinance's orders; those conditions are not modeled separately. 'exemptedUnderC' is an input standing for an exemption under subsection (ג) (no passengers, Chief Inspector exemption, and the licensed-person and condition requirements of (ג)(1)-(2)); the internal requirements of (ג) are not checked. The Ordinance's definitions of 'motor vehicle', 'road' (דרך) and 'autonomous driving system' are not modeled and are taken as given facts. Whether a parked vehicle counts as operated 'on the road' is unresolved here. The effect states a prohibition, not criminal liability or the sanction.",
+  "facts": {
+    "isMotorVehicle": "Bool",
+    "onRoad": "Bool",
+    "autonomousSystem": "Bool",
+    "permitHeld": "Bool",
+    "exemptedUnderC": "Bool"
+  },
+  "when": "isMotorVehicle and onRoad and autonomousSystem and not permitHeld and not exemptedUnderC",
+  "requires": "isMotorVehicle",
+  "examples": [
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": true,
+        "autonomousSystem": true,
+        "permitHeld": false,
+        "exemptedUnderC": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": true,
+        "autonomousSystem": true,
+        "permitHeld": true,
+        "exemptedUnderC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": true,
+        "autonomousSystem": true,
+        "permitHeld": false,
+        "exemptedUnderC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": false,
+        "autonomousSystem": true,
+        "permitHeld": false,
+        "exemptedUnderC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": true,
+        "autonomousSystem": false,
+        "permitHeld": false,
+        "exemptedUnderC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "onRoad": true,
+        "autonomousSystem": true,
+        "permitHeld": false,
+        "exemptedUnderC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "onRoad": true,
+        "autonomousSystem": true,
+        "permitHeld": true,
+        "exemptedUnderC": true
+      },
+      "supports": false
+    }
+  ]
+}

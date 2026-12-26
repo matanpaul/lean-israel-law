@@ -1,0 +1,71 @@
+{
+  "source": "R3081404L93:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "יוגשו באופן בלעדי לבנק הדואר או לגוף אחר שיקבע שר הבריאות",
+  "effect": "A filing under §§4 or 5 made to any body other than the Postal Bank or a Minister-designated body is not a filing under §4א.",
+  "limits": "Based only on the base wording at line 94. Line 95 is a conditional wording that applies from the effective date of the Postal Law amendment until 31.12.2026 and replaces the Postal Bank with a subsidiary company; that version is not modeled, and the draft does not establish which wording is in force on a given date. Assumes the request concerns registration, transfer, or cancellation of a transfer notice under §§4 or 5. Treats 'exclusively' as saying other channels are not the statutory channel; the passage states no consequence for a non-compliant filing, so the effect is limited to classification. Does not verify whether a Minister-designated body exists or was validly designated; the toDesignatedBody fact is taken as given. Ignores fee-setting rules and the transfer-period rules in §5.",
+  "facts": {
+    "filingUnder45": "Bool",
+    "toPostalBank": "Bool",
+    "toDesignatedBody": "Bool"
+  },
+  "when": "filingUnder45 and not toPostalBank and not toDesignatedBody",
+  "requires": "filingUnder45",
+  "examples": [
+    {
+      "input": {
+        "filingUnder45": true,
+        "toPostalBank": false,
+        "toDesignatedBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingUnder45": true,
+        "toPostalBank": true,
+        "toDesignatedBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingUnder45": true,
+        "toPostalBank": false,
+        "toDesignatedBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingUnder45": false,
+        "toPostalBank": false,
+        "toDesignatedBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingUnder45": true,
+        "toPostalBank": true,
+        "toDesignatedBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingUnder45": true,
+        "toPostalBank": false,
+        "toDesignatedBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingUnder45": false,
+        "toPostalBank": true,
+        "toDesignatedBody": false
+      },
+      "supports": false
+    }
+  ]
+}

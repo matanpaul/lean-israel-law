@@ -2,7 +2,7 @@
   "source": "R2996634L80:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
   "quote": "בתביעה הנגררת להרשעה בפלילים בעבירות מין לפי [[סימן ה' בפרק י' לחוק העונשין]] או בתביעה שהגיש הנפגע נגד מי שביצע מעשה המהווה עבירת מין בשל עבירות מין שנעברו כלפיו לפי [[סימן ה' בפרק י' לחוק העונשין|סימן ה' האמור]] או בתביעה לפי [[חוק למניעת הטרדה מינית, התשנ\"ח-1998]], תשולם אגרה לפי [[תוספת פרט 2א|פרט 2א]] [[תוספת פרט 9א|או 9א שבתוספת]], לפי העניין.",
   "effect": "In a magistrate or district court, the fee is set under schedule item 2א or 9א, as applicable, for a claim attached to a criminal conviction for sexual offences under Chapter 10, Article 5 of the Penal Law; for a victim's claim against a person who did an act constituting such an offence, for Article 5 offences committed against the victim; or for a claim under the Prevention of Sexual Harassment Law, unless the filer or matter is exempt from the fee or another relief in the same proceeding carries a higher item.",
-  "limits": "The three routes are read as alternatives. The attached claim is read as the one under section 77 of the Courts Law, as regulation 5(א) describes it; a separate later suit that only comes after a conviction is not that route. The victim's route does not require a prior conviction. Whether an act is an offence under Chapter 10, Article 5, whether a claim is attached under section 77, and whether a claim is under the harassment law are decided outside the model. Items 2א and 9א appear only under the magistrate and district court headings, so a claim in another forum, such as a harassment claim in a labour court, is outside this rule. A victim's claim against a third party, such as an employer or institution, is not supported by the second route. Whether claims by relatives or an estate count as the victim's claim is unresolved; they are treated here as not brought by the victim. feeExempt means a full exemption under regulations 14, 19 or 20, for example a party represented by the legal aid office (19(א)(7)); a partial exemption under 14(ג) does not change the item. otherReliefCarriesHigherFee records that another relief in the same proceeding carries a higher item, so 2(ב) charges only that one; whether an order sought inside a 5א claim counts as such a separate relief is unresolved. Both are judged outside the model. Choosing between items 2א and 9א (by court) and amounts are not modeled.",
+  "limits": "The three routes are read as alternatives. The attached claim is read as the one under section 77 of the Courts Law, as regulation 5(א) describes it; a separate later suit that only comes after a conviction is not that route. The victim's route does not require a prior conviction. Whether an act is an offence under Chapter 10, Article 5, whether a claim is attached under section 77, and whether a claim is under the harassment law are decided outside the model. Items 2א and 9א appear only under the magistrate and district court headings, so a claim in another forum, such as a harassment claim in a labour court, is outside this rule. A victim's claim against a third party, such as an employer or institution, is not supported by the second route. Whether claims by relatives or an estate count as the victim's claim is unresolved; they are treated here as not brought by the victim. feeExempt means a full exemption under regulations 14, 19 or 20, for example a party represented by the legal aid office (19(א)(7)); a partial exemption under 14(ג) does not change the item. otherReliefCarriesHigherFee records that another relief in the same proceeding carries a higher item, so 2(ב) charges only that one; whether an order sought inside a 5א claim counts as such a separate relief is unresolved. Both are judged outside the model. Regulation 5א speaks only of a claim (תביעה): proceedingIsClaim is false for an appeal, a request for leave to appeal or another application, even one arising from these claims. Choosing between items 2א and 9א (by court) and amounts are not modeled.",
   "facts": {
     "magistrateOrDistrictCourt": "Bool",
     "section77ClaimAttachedToArticle5Conviction": "Bool",
@@ -11,9 +11,10 @@
     "forArticle5OffencesAgainstVictim": "Bool",
     "underSexualHarassmentLaw": "Bool",
     "feeExempt": "Bool",
-    "otherReliefCarriesHigherFee": "Bool"
+    "otherReliefCarriesHigherFee": "Bool",
+    "proceedingIsClaim": "Bool"
   },
-  "when": "(magistrateOrDistrictCourt and (section77ClaimAttachedToArticle5Conviction or (broughtByVictim and againstPersonWhoDidOffendingAct and forArticle5OffencesAgainstVictim) or underSexualHarassmentLaw)) and not feeExempt and not otherReliefCarriesHigherFee",
+  "when": "(magistrateOrDistrictCourt and (section77ClaimAttachedToArticle5Conviction or (broughtByVictim and againstPersonWhoDidOffendingAct and forArticle5OffencesAgainstVictim) or underSexualHarassmentLaw)) and not feeExempt and not otherReliefCarriesHigherFee and proceedingIsClaim",
   "requires": "magistrateOrDistrictCourt and (section77ClaimAttachedToArticle5Conviction or underSexualHarassmentLaw or againstPersonWhoDidOffendingAct)",
   "examples": [
     {
@@ -25,7 +26,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": true
     },
@@ -38,7 +40,8 @@
         "forArticle5OffencesAgainstVictim": true,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": true
     },
@@ -51,7 +54,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": true,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": true
     },
@@ -64,7 +68,8 @@
         "forArticle5OffencesAgainstVictim": true,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -77,7 +82,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -90,7 +96,8 @@
         "forArticle5OffencesAgainstVictim": true,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -103,7 +110,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -116,7 +124,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": true,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -129,7 +138,8 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": false,
         "feeExempt": true,
-        "otherReliefCarriesHigherFee": false
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": true
       },
       "supports": false
     },
@@ -142,7 +152,22 @@
         "forArticle5OffencesAgainstVictim": false,
         "underSexualHarassmentLaw": false,
         "feeExempt": false,
-        "otherReliefCarriesHigherFee": true
+        "otherReliefCarriesHigherFee": true,
+        "proceedingIsClaim": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistrateOrDistrictCourt": true,
+        "section77ClaimAttachedToArticle5Conviction": false,
+        "broughtByVictim": false,
+        "againstPersonWhoDidOffendingAct": false,
+        "forArticle5OffencesAgainstVictim": false,
+        "underSexualHarassmentLaw": true,
+        "feeExempt": false,
+        "otherReliefCarriesHigherFee": false,
+        "proceedingIsClaim": false
       },
       "supports": false
     }

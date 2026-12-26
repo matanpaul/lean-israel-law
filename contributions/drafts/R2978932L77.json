@@ -1,0 +1,87 @@
+{
+  "source": "R2978932L77:fa38c428f1224985204a0899777605ef156c9bc0dc09437e6b82dfc6d18e0e4b",
+  "quote": "הסתיים חוזה הזכיון, בשל הפרה או בשל סיבה אחרת, קודם לסיום התקופה הקבועה בו, יפעלו השר ושר האוצר, באישור הממשלה, למתן זכיון לבעל זכיון חדש, ליתרת התקופה; עד לבחירת בעל זכיון חדש, ולא יאוחר משלוש שנים מן המועד שבו הסתיים כאמור חוזה הזכיון, תהיה הממשלה רשאית לגבות אגרה ודמי גביה, בשיעורים ובתנאים שלפיהם היה רשאי בעל הזכיון לגבותה.",
+  "effect": "הממשלה רשאית לגבות את האגרה.",
+  "limits": "contractEndedEarly מציין שחוזה הזיכיון הסתיים לפני תום תקופתו, בשל הפרה או סיבה אחרת. newConcessionaireChosen מציין שכבר נבחר בעל זיכיון חדש. monthsSinceEnd הוא מספר החודשים מסיום החוזה ועד היום הנבדק, 36 לכל היותר. sameRatesAndTerms מציין שהגבייה היא בשיעורים ובתנאים שחלו על בעל הזיכיון. החובה לפעול למתן זיכיון חדש אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "contractEndedEarly": "Bool",
+    "newConcessionaireChosen": "Bool",
+    "monthsSinceEnd": "Nat",
+    "sameRatesAndTerms": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(contractEndedEarly and not newConcessionaireChosen and monthsSinceEnd <= 36 and sameRatesAndTerms) and not otherArrangement",
+  "requires": "contractEndedEarly",
+  "examples": [
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 36,
+        "sameRatesAndTerms": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractEndedEarly": false,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 36,
+        "sameRatesAndTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 36,
+        "sameRatesAndTerms": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": true,
+        "monthsSinceEnd": 36,
+        "sameRatesAndTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 37,
+        "sameRatesAndTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 35,
+        "sameRatesAndTerms": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractEndedEarly": true,
+        "newConcessionaireChosen": false,
+        "monthsSinceEnd": 36,
+        "sameRatesAndTerms": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

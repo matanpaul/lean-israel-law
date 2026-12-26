@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L3187:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ג) פקעה מחמת פטירה זכותו של מי ששולמה לו קצבה או תוספת קצבה המשולמות לפי [[פרקים ה']], [[ט']] [[או י\"א]], ישולמו הקצבה או תוספת הקצבה עד תום החודש שבו פקעה הזכות; ואולם אם קיימת בעד אותו חודש, מכוחו של הנפטר, גם זכות לקצבת תלויים לפי [[פרק ה']] או לקצבת שאירים לפי [[פרק י\"א]], תשולם לזכאי לקצבת התלויים או לקצבת השאירים כאמור, הגמלה הגבוהה מבין אלה:\n:: (1) קצבת התלויים או קצבת השאירים האמורות, לפי הענין;\n:: (2) הקצבה או תוספת הקצבה שיש לשלמן עד תום החודש שבו פקעה הזכות, לפי סעיף קטן זה.",
+  "effect": "הקצבה משולמת גם בעד היום הנבדק שלאחר הפטירה.",
+  "limits": "נבדק רק סעיף קטן (ג). pensionUnderListedChapters מציין קצבה או תוספת ששולמה לפי פרקים ה', ט' או י\"א. endedByDeath מציין שהזכות פקעה מחמת פטירה. testedDay הוא יום שלאחר הפטירה, ו-lastDayOfMonth היום האחרון בחודש הפקיעה, שניהם באותו מניין. survivorBenefitSameMonth מציין שקיימת בעד אותו חודש גם זכות לקצבת תלויים או שאירים; אז משולמת הגבוהה, וההשוואה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "pensionUnderListedChapters": "Bool",
+    "endedByDeath": "Bool",
+    "testedDay": "Nat",
+    "lastDayOfMonth": "Nat",
+    "survivorBenefitSameMonth": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(pensionUnderListedChapters and endedByDeath and testedDay <= lastDayOfMonth and not survivorBenefitSameMonth) and not otherArrangement",
+  "requires": "pensionUnderListedChapters",
+  "examples": [
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 31,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": false,
+        "endedByDeath": true,
+        "testedDay": 31,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": false,
+        "testedDay": 31,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 31,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 32,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 33,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 30,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionUnderListedChapters": true,
+        "endedByDeath": true,
+        "testedDay": 31,
+        "lastDayOfMonth": 31,
+        "survivorBenefitSameMonth": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

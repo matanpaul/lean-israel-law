@@ -1,0 +1,127 @@
+{
+  "source": "R2970208L88:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטפל, כל מי שעובד בפיקוחו של המטפל וכן כל עובד אחר של המוסד הרפואי ישמרו על כבודו ועל פרטיותו של המטופל בכל שלבי הטיפול הרפואי.",
+  "effect": "Tests whether a given person must preserve a patient's dignity and privacy at a given stage of that patient's medical care. It covers a treating therapist, someone working under that therapist's supervision and any other employee of the medical institution.",
+  "limits": "All facts concern one person, one patient and one occasion. duringPatientsCare: the occasion is a stage of the medical care of a patient (s.2: a sick person, or anyone asking for or receiving care); care includes diagnosis, preventive, psychological and nursing care. treatingTherapist: the person is a therapist (s.2: a listed profession or one the Director General recognised) who takes part in this patient's care. underThatTherapistsSupervision: the person works under the supervision of a therapist treating this patient. otherInstitutionEmployee: the person is any other employee, clinical or not, of the medical institution where this patient is cared for (s.2: a hospital, or a clinic where at least five therapists give care). securityMedicalBodyEmployee: the person is an employee of the IDF medical corps, police medical array or Prison Service medical department caring for this patient, which count as medical institutions for s.10 (s.27(a)(1)). Whether soldiers or others serving there without employment count as employees is left open. Whether a therapist with no part in this patient's care and no tie to the institution owes the duty is left open. conductDay and lawStartDay are day numbers on one common calendar: the day of the occasion, and the first day after the three months from the law's publication ended (s.36); the source does not give the publication date. The s.2 list of professions was amended over time; apply the definition in force on conductDay. The rule says who owes the duty, not what conduct breaches it or what remedy follows. The s.10(b) duty of the institution's director to set instructions is not modelled. A false result only means this rule does not establish the duty.",
+  "facts": {
+    "duringPatientsCare": "Bool",
+    "treatingTherapist": "Bool",
+    "underThatTherapistsSupervision": "Bool",
+    "otherInstitutionEmployee": "Bool",
+    "securityMedicalBodyEmployee": "Bool",
+    "conductDay": "Nat",
+    "lawStartDay": "Nat"
+  },
+  "when": "duringPatientsCare and (treatingTherapist or underThatTherapistsSupervision or otherInstitutionEmployee or securityMedicalBodyEmployee) and conductDay >= lawStartDay",
+  "requires": "duringPatientsCare and conductDay >= lawStartDay",
+  "examples": [
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": true,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": false,
+        "underThatTherapistsSupervision": true,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": false,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": true,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": false,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": true,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": false,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPatientsCare": false,
+        "treatingTherapist": true,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPatientsCare": false,
+        "treatingTherapist": false,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": true,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": true,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 100,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPatientsCare": true,
+        "treatingTherapist": true,
+        "underThatTherapistsSupervision": false,
+        "otherInstitutionEmployee": false,
+        "securityMedicalBodyEmployee": false,
+        "conductDay": 99,
+        "lawStartDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

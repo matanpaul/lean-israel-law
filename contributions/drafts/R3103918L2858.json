@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2858:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) כל תביעה לגמלת כסף, תוגש למוסד תוך שנים עשר חודשים מהיום שבו נוצרה עילת התביעה.",
+  "effect": "התביעה הוגשה אחרי המועד שבסעיף 296(א).",
+  "limits": "נבדק רק סעיף קטן (א). cashBenefitClaim מציין תביעה לגמלת כסף. filingDay ו-lastDay הם מספרי ימים רצופים מאותה נקודת מוצא: יום הגשת התביעה, והיום האחרון של שנים עשר החודשים מהיום שבו נוצרה עילת התביעה; חישוב היום נעשה מחוץ למודל. כשסעיף קטן (ג) קובע מועד הגשה רעיוני, יש להזין אותו. איחור אינו שולל בהכרח את הגמלה: סעיף קטן (ב) קובע אילו תקופות עדיין ישולמו, והוא אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "cashBenefitClaim": "Bool",
+    "filingDay": "Nat",
+    "lastDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(cashBenefitClaim and filingDay > lastDay) and not otherArrangement",
+  "requires": "cashBenefitClaim",
+  "examples": [
+    {
+      "input": {
+        "cashBenefitClaim": true,
+        "filingDay": 366,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cashBenefitClaim": false,
+        "filingDay": 366,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitClaim": true,
+        "filingDay": 365,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitClaim": true,
+        "filingDay": 364,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cashBenefitClaim": true,
+        "filingDay": 367,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cashBenefitClaim": true,
+        "filingDay": 366,
+        "lastDay": 365,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

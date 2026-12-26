@@ -1,0 +1,189 @@
+{
+  "source": "R3024225L619:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "ההוצאות הסבירות שהאפוטרופוס הוציא במילוי תפקידיו חלות על האדם שהוא אפוטרופסו, ורשאי האפוטרופוס להחזירן לעצמו מנכסי אותו אדם.",
+  "effect": "Tests whether §55 lets a guardian take a particular sum from the assets of the person under guardianship as repayment of an expense. It does for a reasonable expense the guardian incurred in performing the role, up to what the guardian paid on it and has not yet got back.",
+  "limits": "All facts concern one guardian, one person under guardianship and one expense. The three amounts are whole new shekels: guardianPaidOnExpense is what this guardian paid on the expense out of the guardian's own means, alreadyRepaid is what the guardian has already got back for it from any source, and amountNowTaken is the sum now taken. guardianOfThisPersonWhenTaking means a court-appointed guardian of that person at the time of taking. incurredByThisGuardianInPerformingRole means this guardian incurred the expense in performing the role for that person, and takenFromThatPersonsAssets means the sum now taken comes from that person's assets. expenseReasonable is an outside judgment about the whole expense; splitting a partly reasonable expense is not modelled. The section states no court or Administrator General approval for this repayment, but other rules are not tested: approval under §47 for an act used to raise the money, and any directions or regulations. Repayment after the guardianship has ended or the guardian has left office is not claimed (see §63). Parents and de facto guardians are not covered: §67 extends duties and liability, not this right. pinnedWordingGoverns states that the pinned text, as amended in 5776, governs the day of taking; the amendment's commencement and transition provisions are not in the source. affectsMarriageOrDivorceLaw means that applying the section here would impair the law of marriage or divorce, which §79 rules out. False does not mean the sum may not be recovered on another ground.",
+  "facts": {
+    "pinnedWordingGoverns": "Bool",
+    "guardianOfThisPersonWhenTaking": "Bool",
+    "incurredByThisGuardianInPerformingRole": "Bool",
+    "expenseReasonable": "Bool",
+    "takenFromThatPersonsAssets": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool",
+    "guardianPaidOnExpense": "Nat",
+    "alreadyRepaid": "Nat",
+    "amountNowTaken": "Nat"
+  },
+  "when": "pinnedWordingGoverns and not affectsMarriageOrDivorceLaw and guardianOfThisPersonWhenTaking and incurredByThisGuardianInPerformingRole and expenseReasonable and takenFromThatPersonsAssets and amountNowTaken > 0 and alreadyRepaid + amountNowTaken <= guardianPaidOnExpense",
+  "requires": "expenseReasonable and incurredByThisGuardianInPerformingRole and takenFromThatPersonsAssets and amountNowTaken <= guardianPaidOnExpense",
+  "examples": [
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 200,
+        "amountNowTaken": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 200,
+        "amountNowTaken": 301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": false,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": false,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": false,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": false,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": true,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": false,
+        "guardianOfThisPersonWhenTaking": true,
+        "incurredByThisGuardianInPerformingRole": true,
+        "expenseReasonable": true,
+        "takenFromThatPersonsAssets": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "guardianPaidOnExpense": 500,
+        "alreadyRepaid": 0,
+        "amountNowTaken": 500
+      },
+      "supports": false
+    }
+  ]
+}

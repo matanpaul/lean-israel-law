@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L1694:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינוע אדם ברכב שעשועים בכביש, אלא אם הכביש יוחד למשחקי ילדים בהתאם [[לתקנה 31]].",
+  "effect": "A person may not ride a playground vehicle on this roadway.",
+  "limits": "Covers only the roadway (כביש), not other roads such as those in subsection (ב). Assumes the designation exception under regulation 31 is captured by the single roadDesignatedForChildrenGames flag; regulation 31 itself is not checked. The definition of a playground vehicle (רכב שעשועים) is not in this passage and is taken as an input. Subsection (ב), which gives police powers to order a rider to stop and remove the vehicle, is a separate rule and is not modeled. Subsection (ג) is repealed and ignored. No age or other personal rule is modeled, since the passage says only 'אדם'.",
+  "facts": {
+    "personRidesIt": "Bool",
+    "playgroundVehicle": "Bool",
+    "onRoad": "Bool",
+    "roadDesignatedForChildrenGames": "Bool"
+  },
+  "when": "personRidesIt and playgroundVehicle and onRoad and not roadDesignatedForChildrenGames",
+  "requires": "personRidesIt and playgroundVehicle",
+  "examples": [
+    {
+      "input": {
+        "personRidesIt": true,
+        "playgroundVehicle": true,
+        "onRoad": true,
+        "roadDesignatedForChildrenGames": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personRidesIt": true,
+        "playgroundVehicle": true,
+        "onRoad": true,
+        "roadDesignatedForChildrenGames": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personRidesIt": true,
+        "playgroundVehicle": true,
+        "onRoad": false,
+        "roadDesignatedForChildrenGames": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personRidesIt": true,
+        "playgroundVehicle": false,
+        "onRoad": true,
+        "roadDesignatedForChildrenGames": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personRidesIt": false,
+        "playgroundVehicle": true,
+        "onRoad": true,
+        "roadDesignatedForChildrenGames": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personRidesIt": true,
+        "playgroundVehicle": true,
+        "onRoad": false,
+        "roadDesignatedForChildrenGames": true
+      },
+      "supports": false
+    }
+  ]
+}

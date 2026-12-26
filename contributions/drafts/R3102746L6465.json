@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L6465:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רכב של נכה לפי [[תקנה 272א]] היא 30 שקלים חדשים.",
+  "effect": "The fee for a disabled person's vehicle under regulation 272A is 30 new shekels.",
+  "limits": "Covers only the fee stated in this section. Does not decide who qualifies as a disabled person under regulation 272A, which is not in this passage. Assumes the fee is for a vehicle licence, as the phrase 'אגרה בעד רכב' implies. Other parts of this Part may override it with 'על אף' (notwithstanding) rules: §11א (reservist reduction, subject to a floor of 13 NIS), §11ב (medical vehicle owned by the Ministry of Defence for a person with a special disability rate), and §11ג (driving-instruction vehicles). The 'when' condition excludes these cases through otherSpecialRate, but the exclusion is a modelling choice and not checked against the full text of those sections. Does not address §10א proration for licences under one year, and does not address amendments after the dates in the history tag (תשמ\"ט-7 through תשע\"ו-8). A failed test leaves other grounds open.",
+  "facts": {
+    "licenseFeeForVehicle": "Bool",
+    "disabledOwnerUnder272A": "Bool",
+    "otherSpecialRate": "Bool"
+  },
+  "when": "disabledOwnerUnder272A and licenseFeeForVehicle and not otherSpecialRate",
+  "requires": "licenseFeeForVehicle",
+  "examples": [
+    {
+      "input": {
+        "licenseFeeForVehicle": true,
+        "disabledOwnerUnder272A": true,
+        "otherSpecialRate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseFeeForVehicle": true,
+        "disabledOwnerUnder272A": false,
+        "otherSpecialRate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseFeeForVehicle": false,
+        "disabledOwnerUnder272A": true,
+        "otherSpecialRate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseFeeForVehicle": true,
+        "disabledOwnerUnder272A": true,
+        "otherSpecialRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseFeeForVehicle": false,
+        "disabledOwnerUnder272A": false,
+        "otherSpecialRate": true
+      },
+      "supports": false
+    }
+  ]
+}

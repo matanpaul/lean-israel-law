@@ -1,0 +1,77 @@
+{
+  "source": "R3082725L1125:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "אחריותו של אדם לפי פקודה זו לא תגרע מאחריותו הפלילית בשל המעשה לפי כל הוראה בדיני העונשין, ובלבד שלא ייענש אדם פעמיים בשל עבירה אחת.",
+  "effect": "Tests the proviso in §55: a person already punished for an offence may not be punished a second time for that same offence, where one of the two punishments rests on this Ordinance and the other on a provision of the penal laws.",
+  "limits": "True means only that §55 bars the second punishment; false permits no punishment. All facts concern one person, one earlier punishment and one proposed punishment. punishmentAlreadyImposed: a punishment has actually been imposed; an open case, charge or conviction without punishment does not count. secondPunishmentOfSamePerson: the proposed punishment is of the person already punished, not of another person such as an officer of a punished corporation. forSameOneOffence: an external judgment that both punishments are for one offence (עבירה אחת); the same act alone is not enough, and whether one act meeting two offence definitions is one offence is left to that judgment. ordinanceAndOtherPenalLaw: one punishment rests on this Ordinance and the other on a penal-law provision outside it, in either order; two punishments both under the Ordinance are left open. What counts as punishment, including a §17 surcharge, and fares or compensation under §43, is judged outside. preservedLawRequiresSecond: an external finding that a law preserved by §58 requires the second punishment; whether §58 can ever displace this proviso is unresolved, so the rule then claims nothing. Not modeled: the first clause (liability under the Ordinance does not remove criminal liability for the act under other penal law), any bar on charging, trial or conviction, double-jeopardy rules in other laws, and commencement, which this text does not state.",
+  "facts": {
+    "punishmentAlreadyImposed": "Bool",
+    "secondPunishmentOfSamePerson": "Bool",
+    "forSameOneOffence": "Bool",
+    "ordinanceAndOtherPenalLaw": "Bool",
+    "preservedLawRequiresSecond": "Bool"
+  },
+  "when": "punishmentAlreadyImposed and secondPunishmentOfSamePerson and forSameOneOffence and ordinanceAndOtherPenalLaw and not preservedLawRequiresSecond",
+  "requires": "punishmentAlreadyImposed and secondPunishmentOfSamePerson and forSameOneOffence",
+  "examples": [
+    {
+      "input": {
+        "punishmentAlreadyImposed": true,
+        "secondPunishmentOfSamePerson": true,
+        "forSameOneOffence": true,
+        "ordinanceAndOtherPenalLaw": true,
+        "preservedLawRequiresSecond": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "punishmentAlreadyImposed": false,
+        "secondPunishmentOfSamePerson": true,
+        "forSameOneOffence": true,
+        "ordinanceAndOtherPenalLaw": true,
+        "preservedLawRequiresSecond": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "punishmentAlreadyImposed": true,
+        "secondPunishmentOfSamePerson": false,
+        "forSameOneOffence": true,
+        "ordinanceAndOtherPenalLaw": true,
+        "preservedLawRequiresSecond": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "punishmentAlreadyImposed": true,
+        "secondPunishmentOfSamePerson": true,
+        "forSameOneOffence": false,
+        "ordinanceAndOtherPenalLaw": true,
+        "preservedLawRequiresSecond": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "punishmentAlreadyImposed": true,
+        "secondPunishmentOfSamePerson": true,
+        "forSameOneOffence": true,
+        "ordinanceAndOtherPenalLaw": false,
+        "preservedLawRequiresSecond": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "punishmentAlreadyImposed": true,
+        "secondPunishmentOfSamePerson": true,
+        "forSameOneOffence": true,
+        "ordinanceAndOtherPenalLaw": true,
+        "preservedLawRequiresSecond": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R2931572L108:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "(א) נדחתה תביעה לגמלה לפי תקנות אלה, רשאי התובע להגיש תביעה חדשה, ובלבד שחלפו 6 חודשים מיום שבו נדחתה באחרונה תביעתו לגמלה; לתביעה חדשה כאמור יצרף התובע אישור רפואי בדבר החמרה שחלה במצבו של הילד.",
+  "effect": "התובע רשאי להגיש תביעה חדשה לגמלה.",
+  "limits": "נבדקת רק תקנת משנה (א). claimRejected מציין שתביעה לגמלה לפי התקנות נדחתה. fullMonthsSinceRejection הוא מספר החודשים המלאים מהדחייה האחרונה; נדרשים שישה. worseningCertificate מציין שצורף אישור רפואי בדבר החמרה במצב הילד. בדיקה מוקדמת בשל עובדות שלא היו ידועות לפי (ב), מועד התחילה והזכאות עצמה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimRejected": "Bool",
+    "fullMonthsSinceRejection": "Nat",
+    "worseningCertificate": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(claimRejected and fullMonthsSinceRejection >= 6 and worseningCertificate) and not otherArrangement",
+  "requires": "claimRejected",
+  "examples": [
+    {
+      "input": {
+        "claimRejected": true,
+        "fullMonthsSinceRejection": 6,
+        "worseningCertificate": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimRejected": false,
+        "fullMonthsSinceRejection": 6,
+        "worseningCertificate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRejected": true,
+        "fullMonthsSinceRejection": 6,
+        "worseningCertificate": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRejected": true,
+        "fullMonthsSinceRejection": 5,
+        "worseningCertificate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRejected": true,
+        "fullMonthsSinceRejection": 7,
+        "worseningCertificate": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimRejected": true,
+        "fullMonthsSinceRejection": 6,
+        "worseningCertificate": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

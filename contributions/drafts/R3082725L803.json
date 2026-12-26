@@ -1,0 +1,61 @@
+{
+  "source": "R3082725L803:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רישיון מנהל תפעול הוא אישי ואינו ניתן להעברה.",
+  "effect": "Tests whether section 46יד rules out a proposed transfer of an operations-manager licence, because the intended recipient is not the person who holds that licence.",
+  "limits": "All facts concern one licence and one proposed transfer. operationsManagerLicence means the licence is an operations-manager licence given under Sign 7 of Chapter 4A, and not another licence or permit. transferProposed means it is proposed to move that licence to the recipient. licenceHolderId is the person to whom the licence was given and recipientId the intended recipient; the two numbers are equal only when they denote the same person. The section states no approval route (unlike section 46ו(א) for an operating permit), so no consent of the Administrator, the permit holder or an employer is an input. Not tested: whether the recipient can get a licence of their own under section 46טו, the licence's term (section 46יג), limitation, suspension or cancellation (section 46טז), and the consequences of serving without a licence (sections 46יב(ב) and 46מה(ד)). The section heading cites the 2011 amendment, whose commencement day is not stated in this text. A false result only means this rule does not rule the step out; it permits nothing.",
+  "facts": {
+    "operationsManagerLicence": "Bool",
+    "transferProposed": "Bool",
+    "licenceHolderId": "Nat",
+    "recipientId": "Nat"
+  },
+  "when": "operationsManagerLicence and transferProposed and recipientId != licenceHolderId",
+  "requires": "recipientId != licenceHolderId",
+  "examples": [
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "transferProposed": true,
+        "licenceHolderId": 1,
+        "recipientId": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "transferProposed": true,
+        "licenceHolderId": 2,
+        "recipientId": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "transferProposed": true,
+        "licenceHolderId": 1,
+        "recipientId": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": false,
+        "transferProposed": true,
+        "licenceHolderId": 1,
+        "recipientId": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "transferProposed": false,
+        "licenceHolderId": 1,
+        "recipientId": 2
+      },
+      "supports": false
+    }
+  ]
+}

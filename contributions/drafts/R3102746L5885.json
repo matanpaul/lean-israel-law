@@ -1,0 +1,161 @@
+{
+  "source": "R3102746L5885:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג אדם רכב הרשום בארץ מוצאו ושאינו רשום לפי [[הפקודה]] אלא אם פוטר מחובת רישום ורשיון רכב לפי הוראות [[חלק זה]], ואם נתקיימו כל אלה:",
+  "effect": "Driving this vehicle under regulation 568 is not permitted.",
+  "limits": "Models only the cumulative conditions of regulation 568 as stated in the pinned source. Exemptions under regulations 572 and 573 and the Ordinance section 2 registration rule are not evaluated; the exemption is an input fact. The owner-or-spouse condition is modeled as a single Bool, and the two exceptions (reasonable excuse for absence, and a trip to repair the vehicle) are treated as external facts that the reader must establish. Whether the reasonable-excuse and repair-trip exceptions must be proven by the driver is not stated in the passage. The insurance requirement is an input fact; the content of the Ordinance insurance provisions is not modeled. Assumes the conditions are cumulative, as the words 'ואם נתקיימו כל אלה' indicate. Regulations 569 and 571 (display of documents and sign rules) are not modeled. A failed test does not show that a different rule forbids driving.",
+  "facts": {
+    "foreignRegistered": "Bool",
+    "registeredLocally": "Bool",
+    "exemptFromRegistration": "Bool",
+    "hasCertificate": "Bool",
+    "hasTaxLabel": "Bool",
+    "ownerOrSpouseAboard": "Bool",
+    "reasonableExcuse": "Bool",
+    "repairTrip": "Bool",
+    "insuranceMet": "Bool"
+  },
+  "when": "foreignRegistered and not registeredLocally and not exemptFromRegistration and (not hasCertificate or not hasTaxLabel or not (ownerOrSpouseAboard or reasonableExcuse or repairTrip) or not insuranceMet)",
+  "requires": "foreignRegistered and not registeredLocally",
+  "examples": [
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": true,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": false,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": true,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": false,
+        "ownerOrSpouseAboard": true,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": true,
+        "repairTrip": false,
+        "insuranceMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": false,
+        "repairTrip": true,
+        "insuranceMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": true,
+        "hasTaxLabel": true,
+        "ownerOrSpouseAboard": true,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": false,
+        "exemptFromRegistration": true,
+        "hasCertificate": false,
+        "hasTaxLabel": false,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignRegistered": true,
+        "registeredLocally": true,
+        "exemptFromRegistration": false,
+        "hasCertificate": false,
+        "hasTaxLabel": false,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignRegistered": false,
+        "registeredLocally": false,
+        "exemptFromRegistration": false,
+        "hasCertificate": false,
+        "hasTaxLabel": false,
+        "ownerOrSpouseAboard": false,
+        "reasonableExcuse": false,
+        "repairTrip": false,
+        "insuranceMet": false
+      },
+      "supports": false
+    }
+  ]
+}

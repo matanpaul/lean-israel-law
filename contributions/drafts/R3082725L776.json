@@ -1,0 +1,24 @@
+{
+  "source": "R3082725L776:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "בעל היתר הפעלה לא יעסיק, למטרת נהיגת רכבת מקומית, אלא מי שבידו רישיון לנהיגת רכבת מקומית לפי [[סימן ח']].",
+  "effect": "Tests whether §46י(ג) forbids this local-rail operating-permit holder from employing this person to drive a local train.",
+  "limits": "All facts concern one employer, one person and one time of employment. provisionInForce means §46י was in force then; this source does not give the commencement date of Amendment 6, so it is supplied. employerIsOperatingPermitHolder means the employer holds a local-rail operating permit (היתר הפעלה); subsection (ג) names only the holder, so an employer acting on the holder's behalf is not covered. employsPersonToDriveLocalTrain means that employer employs the person for the purpose of driving a local train as defined in §46. personHoldsLocalTrainLicence means the person holds a local-train driving licence given under siman 8; whether a suspended, disqualified or lapsed licence still counts is left to this input. personExemptFromLicenceDutyUnder46kaf means the person is exempt, for this driving, from the duty to hold such a licence under §46כ; an exemption only from a condition for getting a licence does not count. Whether an exemption under §46כ also lifts the ban in (ג) is open, so the rule claims nothing when it applies. Subsections (א), (ב) and (ד), the driver's own offence under §46מה(ב) and any consequence for the employer are not tested. A false result does not mean the employment is lawful.",
+  "facts": {
+    "provisionInForce": "Bool",
+    "employerIsOperatingPermitHolder": "Bool",
+    "employsPersonToDriveLocalTrain": "Bool",
+    "personHoldsLocalTrainLicence": "Bool",
+    "personExemptFromLicenceDutyUnder46kaf": "Bool"
+  },
+  "when": "provisionInForce and employerIsOperatingPermitHolder and employsPersonToDriveLocalTrain and not personHoldsLocalTrainLicence and not personExemptFromLicenceDutyUnder46kaf",
+  "requires": "employsPersonToDriveLocalTrain and not personHoldsLocalTrainLicence",
+  "examples": [
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": false, "personExemptFromLicenceDutyUnder46kaf": false}, "supports": true},
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": true, "personExemptFromLicenceDutyUnder46kaf": false}, "supports": false},
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": false, "personExemptFromLicenceDutyUnder46kaf": true}, "supports": false},
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": false, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": false, "personExemptFromLicenceDutyUnder46kaf": false}, "supports": false},
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": false, "personHoldsLocalTrainLicence": false, "personExemptFromLicenceDutyUnder46kaf": false}, "supports": false},
+    {"input": {"provisionInForce": false, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": false, "personExemptFromLicenceDutyUnder46kaf": false}, "supports": false},
+    {"input": {"provisionInForce": true, "employerIsOperatingPermitHolder": true, "employsPersonToDriveLocalTrain": true, "personHoldsLocalTrainLicence": true, "personExemptFromLicenceDutyUnder46kaf": true}, "supports": false}
+  ]
+}

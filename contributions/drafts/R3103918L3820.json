@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L3820:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הרכב חונה סמוך לחצריו של החייב",
+  "effect": "A chief collection officer may seize the debtor's car when it is parked in a public place near the debtor's premises, to enforce unpaid national insurance contributions.",
+  "limits": "Models only the sufficient ground in clause (1): the car is parked near the debtor's premises. Clause (2) (car not parked near the premises) is not modeled, including its prior registration, notice, and reasonable-effort requirements, and the disability-registration exclusion in its sub-clause (ג). Under the text's structure, that exclusion applies only to clause (2), so it is not modeled here. Assumes the debt is a contribution under §367(א) and that the car belongs to the debtor, as §367ב says ('רכב של חייב'). 'Near the premises' (סמוך) is not defined in the passage and is left as a plain Bool. Does not cover the procedures of §5(1) of the Collection Ordinance, the notice rules of §12ב, or the chief officer's appointment. Ownership and parking facts are taken as given. A failed test leaves other grounds open.",
+  "facts": {
+    "debtorOwesContributions": "Bool",
+    "carOwnedByDebtor": "Bool",
+    "carInPublicDomain": "Bool",
+    "carNearDebtorPremises": "Bool",
+    "chiefCollectionOfficer": "Bool"
+  },
+  "when": "debtorOwesContributions and carOwnedByDebtor and carInPublicDomain and carNearDebtorPremises and chiefCollectionOfficer",
+  "requires": "chiefCollectionOfficer",
+  "examples": [
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": true,
+        "chiefCollectionOfficer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": false,
+        "chiefCollectionOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorOwesContributions": false,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": true,
+        "chiefCollectionOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": false,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": true,
+        "chiefCollectionOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": false,
+        "carNearDebtorPremises": true,
+        "chiefCollectionOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": true,
+        "chiefCollectionOfficer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorOwesContributions": true,
+        "carOwnedByDebtor": true,
+        "carInPublicDomain": true,
+        "carNearDebtorPremises": false,
+        "chiefCollectionOfficer": false
+      },
+      "supports": false
+    }
+  ]
+}

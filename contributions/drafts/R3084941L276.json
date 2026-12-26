@@ -1,0 +1,87 @@
+{
+  "source": "R3084941L276:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(א) חייב המספק שירות שנדרשת בו החלפה או מדידה של בגדים כחלק מן השירות, כגון חנויות בגדים, מלתחות במכוני כושר ובריכות שחייה, יספק בכל אחד מן המפלסים שמובילה אליהם דרך נגישה במקום שניתן בו השירות, ושקיימים בהם תאי הלבשה, תא הלבשה אחד לפחות שיבוצעו בו התאמות הנגישות כאמור בת\"י 1918 חלק 3.2, בסעיף הדן בתאי הלבשה (2.7).\n: (ב) על אף האמור בתקנת משנה (א), היו במקום שבו ניתן השירות תאי מדידה או החלפה במפלסים שאין דרך נגישה שמובילה אליהם, יסופק לבקשת אדם עם מוגבלות מושב מותאם גם בתא מדידה או החלפה אחד לפחות במפלסים כאמור.\n: (ג) מתלים בתאי החלפה או מדידה יהיו בניגוד חזותי לסביבה.\n: (ד) על אף האמור בתקנת משנה (א), החייב בביצוע התאמות נגישות בתאי הלבשה פטור מביצוע הוראת תקנה זו בשירות ציבורי שניתן במקום ששטח השימוש בו על ידי הציבור, לרבות תאי ההלבשה, אינו עולה על 120 מטרים רבועים.",
+  "effect": "חסר תא הלבשה מותאם במפלס הנגיש.",
+  "limits": "נבדקות רק תקנות משנה (א) ו-(ד). clothingService מציין שירות שנדרשת בו החלפה או מדידה של בגדים. accessibleLevelWithRooms מציין מפלס שמובילה אליו דרך נגישה וקיימים בו תאי הלבשה. publicAreaSqm הוא השטח שבשימוש הציבור, כולל התאים, במ\"ר; עד 120 יש פטור. adaptedRoomExists מציין שבמפלס יש תא אחד לפחות שמתאים לתקן. מפלס בלא דרך נגישה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "clothingService": "Bool",
+    "accessibleLevelWithRooms": "Bool",
+    "publicAreaSqm": "Nat",
+    "adaptedRoomExists": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(clothingService and accessibleLevelWithRooms and publicAreaSqm > 120 and not adaptedRoomExists) and not otherArrangement",
+  "requires": "clothingService",
+  "examples": [
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 121,
+        "adaptedRoomExists": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "clothingService": false,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 121,
+        "adaptedRoomExists": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": false,
+        "publicAreaSqm": 121,
+        "adaptedRoomExists": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 121,
+        "adaptedRoomExists": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 119,
+        "adaptedRoomExists": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 120,
+        "adaptedRoomExists": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clothingService": true,
+        "accessibleLevelWithRooms": true,
+        "publicAreaSqm": 121,
+        "adaptedRoomExists": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
