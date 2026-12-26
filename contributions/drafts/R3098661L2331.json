@@ -1,0 +1,117 @@
+{
+  "source": "R3098661L2331:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "ספיקת המים לברז כיבוי אש בקוטר של 2 אינטשים, לא תפחת מ-250 ליטרים לדקה בלחץ שיורי שלא יפחת מ-1.4 בר",
+  "effect": "The water supply to this 2-inch or 3-inch building fire hydrant tap fails a numeric requirement of item 3.4.2.4.",
+  "limits": "Sufficient condition for failure only; a false result is not a finding of compliance. Assumes item 3.4.2.4 applies to the building and that the measurements are accurate and representative. flowLpmAtMinResidual is the flow from the tap, in liters per minute, at a residual pressure of 1.4 bar; a reading taken at another residual pressure must be converted by an external hydraulic judgment. staticDecibar is the static pressure in tenths of a bar (70 = 7 bar). The thresholds for 3-inch taps (450 l/min) and static pressure (7 bar) come from paragraphs (2) and (3), outside the quoted paragraph (1). Flow shortfalls are concluded only with one or two taps of the same type operating. Paragraph (4) says 'at least two taps', and this draft does not decide what it requires when three or more operate. A one-tap shortfall is treated as failure under paragraph (1) or (2). Paragraph (4) also requires the supply to be ensured with two taps operating, and passing a single-tap test does not show that. Other diameters, other items (including 3.4.2.5), the referenced standards and any approved alternatives are not modeled.",
+  "facts": {
+    "buildingHydrant": "Bool",
+    "diameterInches": "Nat",
+    "sameTypeTapsOperating": "Nat",
+    "flowLpmAtMinResidual": "Nat",
+    "staticDecibar": "Nat"
+  },
+  "when": "buildingHydrant and ((diameterInches == 2 and (staticDecibar > 70 or (sameTypeTapsOperating >= 1 and sameTypeTapsOperating <= 2 and flowLpmAtMinResidual < 250))) or (diameterInches == 3 and (staticDecibar > 70 or (sameTypeTapsOperating >= 1 and sameTypeTapsOperating <= 2 and flowLpmAtMinResidual < 450))))",
+  "requires": "buildingHydrant and (diameterInches == 2 or diameterInches == 3)",
+  "examples": [
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 249,
+        "staticDecibar": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 250,
+        "staticDecibar": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 3,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 449,
+        "staticDecibar": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 3,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 450,
+        "staticDecibar": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 0,
+        "flowLpmAtMinResidual": 0,
+        "staticDecibar": 71
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 3,
+        "sameTypeTapsOperating": 1,
+        "flowLpmAtMinResidual": 300,
+        "staticDecibar": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 3,
+        "flowLpmAtMinResidual": 200,
+        "staticDecibar": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 0,
+        "flowLpmAtMinResidual": 0,
+        "staticDecibar": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHydrant": false,
+        "diameterInches": 2,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 100,
+        "staticDecibar": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHydrant": true,
+        "diameterInches": 4,
+        "sameTypeTapsOperating": 2,
+        "flowLpmAtMinResidual": 100,
+        "staticDecibar": 80
+      },
+      "supports": false
+    }
+  ]
+}
