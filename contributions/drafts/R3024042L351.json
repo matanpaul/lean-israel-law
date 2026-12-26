@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L351:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "המהנדס יבדוק בתוך 45 ימים ממועד קליטת הבקשה להיתר",
+  "effect": "The engineer's spatial-control check of an accepted permit application meets the 45-day deadline.",
+  "limits": "Day numbers are consecutive calendar days on one count, for example days since 1 January, and may continue past a year end. Assumes the day of intake is day zero of the 45 days and that a check on the intake day is on time. The text does not say how days are counted. Interpretation Law day rules are not modelled. intakeDay is the day the application was accepted, by notice or by the deemed acceptance in §38(ד). A check done before intake does not count. If engineerChecked is false, checkDay is a placeholder and has no effect. The draft does not test which of the six conditions the engineer examined or how well. The draft does not state a result for a late or missing check. §42(ה) separately deems an application refused when the licensing authority does not decide within 45 days of intake. A failed test leaves other grounds open.",
+  "facts": {
+    "applicationAccepted": "Bool",
+    "engineerChecked": "Bool",
+    "intakeDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "applicationAccepted and engineerChecked and checkDay >= intakeDay and checkDay <= intakeDay + 45",
+  "requires": "checkDay <= intakeDay + 45",
+  "examples": [
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 107
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 108
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 62
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 350,
+        "checkDay": 395
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 350,
+        "checkDay": 396
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationAccepted": false,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": false,
+        "intakeDay": 62,
+        "checkDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationAccepted": true,
+        "engineerChecked": true,
+        "intakeDay": 62,
+        "checkDay": 200
+      },
+      "supports": false
+    }
+  ]
+}
