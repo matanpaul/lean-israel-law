@@ -1,0 +1,88 @@
+{
+  "source": "R3024042L993:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "רשאי מורשה להיתר להגיש בקשה להיתר ולתת היתר אף בלא מידע או הבהרות כאמור",
+  "effect": "If the engineer did not deliver the permit information of reg. 119יג(ב)(6)-(9) within the 45 days of reg. 119יג(א), the licensee for the permit may file the permit request and issue the permit without that information.",
+  "limits": "Models only the information limb of §(ב), not the clarification-request limb of reg. 119טו. Reads 'לא נמסר' as 'not delivered within 45 days from acceptance of the information request', from the heading 'אי-מסירת מידע במועד' and reg. 119יג(א). Day counting (Interpretation Law, holidays, tolling) is not modeled. Does not say what happens if the information arrives late but before the permit issues. Does not cancel the duty to file under any law or to comply with all enactments, plans and spatial guidelines. Does not decide whether an item in (6)-(9) applied to the parcel. Missing items (1)-(5) fall under §(א), where the licensee may not issue the permit, so this rule does not support the effect then.",
+  "facts": {
+    "viaLicensee": "Bool",
+    "coreInfoDelivered": "Bool",
+    "info6to9Delivered": "Bool",
+    "daysSinceAccepted": "Nat"
+  },
+  "when": "viaLicensee and coreInfoDelivered and not info6to9Delivered and daysSinceAccepted > 45",
+  "requires": "daysSinceAccepted > 45 and coreInfoDelivered",
+  "examples": [
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 46
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": true,
+        "daysSinceAccepted": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": false,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "viaLicensee": false,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "viaLicensee": true,
+        "coreInfoDelivered": true,
+        "info6to9Delivered": false,
+        "daysSinceAccepted": 0
+      },
+      "supports": false
+    }
+  ]
+}
