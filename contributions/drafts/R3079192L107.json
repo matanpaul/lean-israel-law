@@ -1,0 +1,79 @@
+{
+  "source": "R3079192L107:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "לא תומצא הודעה על החלטה להטיל קנס אם עברה שנה מיום ביצוע ההפרה וטרם נשלחה בשלה הודעה כאמור",
+  "effect": "Service of a fine-decision notice is barred under §6(a).",
+  "limits": "Covers only the first sentence of §6(a), for violations not recorded by camera. Treats 'one year' as 12 months and 'notice sent' as a notice already dispatched for this violation. The bar is excluded when the owner proved who drove or had the vehicle, because the same subsection then allows service on the driver within two years; the rule does not model that two-year limit, so the when-clause simply omits those cases. Omits §6(a) ending 'if two years have not passed', §6(b)(1) four-month bar for camera-recorded violations, §6(b)(2) rules, and §7 to §8 time limits. A failed test leaves other grounds open.",
+  "facts": {
+    "photoBased": "Bool",
+    "noticeSent": "Bool",
+    "monthsSinceViolation": "Nat",
+    "ownerProvedDriver": "Bool"
+  },
+  "when": "not photoBased and not noticeSent and monthsSinceViolation >= 12 and not ownerProvedDriver",
+  "requires": "monthsSinceViolation >= 12",
+  "examples": [
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": false,
+        "monthsSinceViolation": 12,
+        "ownerProvedDriver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": false,
+        "monthsSinceViolation": 11,
+        "ownerProvedDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": true,
+        "monthsSinceViolation": 15,
+        "ownerProvedDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": false,
+        "monthsSinceViolation": 13,
+        "ownerProvedDriver": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "photoBased": true,
+        "noticeSent": false,
+        "monthsSinceViolation": 13,
+        "ownerProvedDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": false,
+        "monthsSinceViolation": 0,
+        "ownerProvedDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "photoBased": false,
+        "noticeSent": false,
+        "monthsSinceViolation": 30,
+        "ownerProvedDriver": false
+      },
+      "supports": true
+    }
+  ]
+}
