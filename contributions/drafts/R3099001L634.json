@@ -1,0 +1,97 @@
+{
+  "source": "R3099001L634:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "ואם הייתה הקרקע בבעלות משותפת של כמה בעלי קרקע - הם רשאים לפעול יחד למימוש השטח המיועד לפיתוח, בהתקיים כל אלה:",
+  "effect": "Co-owners may act jointly to realize the development area under this section.",
+  "limits": "Covers only the joint-action entitlement in section 62(a) and its three listed conditions. Ownership share is read as the percentage of ownership rights held jointly (condition 1). incorporatedOrPartnership covers both a company under the Companies Law and a partnership under the Partnerships Ordinance (condition 2). offeredToAllOwners is read as an offer to all owners on identical terms to the group members, as condition 3 requires. offerWindowDays is read as the 60-day decision window in condition 3. The rule does not cover the sole-owner route in the first clause, the section 63 conditions (payment, costs, agreement) that must also be met before the development area is realized, the settlement arrangement for non-joining owners in 62(b), or the lessee rule in 62(c). Section 60 is overridden only as the text says, and the definitions in section 1 and the amendment history are assumed. Facts are treated as settled inputs. A failed test does not decide other grounds for realization.",
+  "facts": {
+    "ownershipShareOfRights": "Nat",
+    "incorporatedOrPartnership": "Bool",
+    "signatoryAuthorized": "Bool",
+    "offeredToAllOwners": "Bool",
+    "offerWindowDays": "Nat"
+  },
+  "when": "incorporatedOrPartnership and signatoryAuthorized and offeredToAllOwners and ownershipShareOfRights >= 50 and offerWindowDays >= 60",
+  "requires": "offerWindowDays >= 60",
+  "examples": [
+    {
+      "input": {
+        "ownershipShareOfRights": 50,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 49,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 100,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 75,
+        "incorporatedOrPartnership": false,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 75,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": false,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 75,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": false,
+        "offerWindowDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 80,
+        "incorporatedOrPartnership": true,
+        "signatoryAuthorized": true,
+        "offeredToAllOwners": true,
+        "offerWindowDays": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownershipShareOfRights": 100,
+        "incorporatedOrPartnership": false,
+        "signatoryAuthorized": false,
+        "offeredToAllOwners": false,
+        "offerWindowDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
