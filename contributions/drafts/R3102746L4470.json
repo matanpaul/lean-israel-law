@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L4470:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מהירות נסיעתו המרבית המובנית כפי שהגביל אותה היצרן או נציגו בעת ייצור הרכב אינה עולה על 50 קמ\"ש",
+  "effect": "A tractor whose manufacturer-set top speed is at most 50 km/h meets this registration condition.",
+  "limits": "Covers only clause (2) of 363ג(א). The chapeau 'unless' list is read as alternatives, which the text does not state explicitly. Other clauses and §364א safety-belt rules are not checked, so registration is not established overall. Assumes the vehicle is a tractor under §1, which is not checked. Assumes the manufacturer or its representative set a speed limit at production; a vehicle with no such limit is outside this rule. Treats the amendment note (תשע\"ד-7) as the current version. Ignores the licensing authority's discretion in 363ג(ב) and in clause (1). Ignores the exception at the end of clause (1), which concerns clause (1) only.",
+  "facts": {
+    "isTractor": "Bool",
+    "hasManufacturerLimit": "Bool",
+    "manufacturerSpeedLimitKmh": "Nat"
+  },
+  "when": "isTractor and hasManufacturerLimit and manufacturerSpeedLimitKmh <= 50",
+  "requires": "isTractor and hasManufacturerLimit",
+  "examples": [
+    {
+      "input": {
+        "isTractor": true,
+        "hasManufacturerLimit": true,
+        "manufacturerSpeedLimitKmh": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTractor": true,
+        "hasManufacturerLimit": true,
+        "manufacturerSpeedLimitKmh": 51
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTractor": true,
+        "hasManufacturerLimit": true,
+        "manufacturerSpeedLimitKmh": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTractor": false,
+        "hasManufacturerLimit": true,
+        "manufacturerSpeedLimitKmh": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTractor": true,
+        "hasManufacturerLimit": false,
+        "manufacturerSpeedLimitKmh": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTractor": true,
+        "hasManufacturerLimit": true,
+        "manufacturerSpeedLimitKmh": 0
+      },
+      "supports": true
+    }
+  ]
+}
