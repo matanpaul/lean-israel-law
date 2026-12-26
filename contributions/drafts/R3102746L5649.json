@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L5649:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ועדת המוניות לא תדון בבקשה שנתקבלה לאחר המועד הקובע",
+  "effect": "The committee does not hear an application received after the fixed date when the regs 520-521 conditions are not met.",
+  "limits": "Only subsection (א) is formalized; subsection (ב) and §525 are omitted. 'Fixed date' (המועד הקובע) is defined elsewhere and is treated as an input, not modeled. 'Received' is read as the application reaching the committee after that date. The regs 520 and 521 requirements are collapsed into one Bool and not checked. The committee's power to reconsider under §525 is not modeled. Assumes the application was filed at all.",
+  "facts": {
+    "applicationFiled": "Bool",
+    "receivedAfterDeadline": "Bool",
+    "meetsRegs520or521": "Bool"
+  },
+  "when": "applicationFiled and receivedAfterDeadline and not meetsRegs520or521",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "applicationFiled": true,
+        "receivedAfterDeadline": true,
+        "meetsRegs520or521": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "receivedAfterDeadline": true,
+        "meetsRegs520or521": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "receivedAfterDeadline": false,
+        "meetsRegs520or521": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": true,
+        "receivedAfterDeadline": false,
+        "meetsRegs520or521": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationFiled": false,
+        "receivedAfterDeadline": false,
+        "meetsRegs520or521": false
+      },
+      "supports": false
+    }
+  ]
+}
