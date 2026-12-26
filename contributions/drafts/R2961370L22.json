@@ -1,0 +1,106 @@
+{
+  "source": "R2961370L22:5425ed4069205454d8c960a628e86d48573bdd0e1826ee8c73b7174efd292f47",
+  "quote": "נכה רשאי להחנות את רכבו הנושא תג נכה (להלן – הרכב), במקום שאין החניה מותרת בו אם התקיימו כל אלה",
+  "effect": "A tagged disabled person's vehicle may park where parking is otherwise prohibited under section 2(a), when all four conditions hold and no section 3 exclusion applies.",
+  "limits": "Models only the four conditions of section 2(a) and one flag for the section 3 exclusions. Section 2(b), which extends the permit to a companion driving for the disabled person, is not modeled, so a false taggedVehicle value in that case is not a finding that parking is unlawful. The nine place categories in section 3 are collapsed into excludedBySection3 and their individual tests (for example reserved spots in 3(9), bus lanes in 3(4), hydrants in 3(6)) are not encoded. Words such as free, risk to passersby, and major traffic disruption are factual judgments supplied as inputs, not defined here. The draft does not decide whether a spot is a legal parking place, whether the tag is valid, or the fine rules in section 3A. Assumes the four conditions are cumulative, reading 'אם התקיימו כל אלה' as all of them. Uses the pinned revision 2961370 and its 2001 and 2018 amendment notes; no current consolidated text was checked. A failed test leaves other grounds open.",
+  "facts": {
+    "taggedVehicle": "Bool",
+    "noFreeDisabledSpotNearby": "Bool",
+    "noFreeOtherLegalSpotNearby": "Bool",
+    "safeAndNotBlockingWalkways": "Bool",
+    "noMajorTrafficDisruption": "Bool",
+    "excludedBySection3": "Bool"
+  },
+  "when": "taggedVehicle and noFreeDisabledSpotNearby and noFreeOtherLegalSpotNearby and safeAndNotBlockingWalkways and noMajorTrafficDisruption and not excludedBySection3",
+  "requires": "taggedVehicle",
+  "examples": [
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taggedVehicle": false,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": false,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": false,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": false,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": false,
+        "excludedBySection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": true,
+        "noFreeDisabledSpotNearby": true,
+        "noFreeOtherLegalSpotNearby": true,
+        "safeAndNotBlockingWalkways": true,
+        "noMajorTrafficDisruption": true,
+        "excludedBySection3": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taggedVehicle": false,
+        "noFreeDisabledSpotNearby": false,
+        "noFreeOtherLegalSpotNearby": false,
+        "safeAndNotBlockingWalkways": false,
+        "noMajorTrafficDisruption": false,
+        "excludedBySection3": true
+      },
+      "supports": false
+    }
+  ]
+}
