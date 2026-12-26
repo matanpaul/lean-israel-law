@@ -1,0 +1,87 @@
+{
+  "source": "R2967452L128:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "החלטת ועדת השגה תתקבל ברוב דעות חבריה המשתתפים בישיבה ובלבד שמספרם לא יפחת משלושה",
+  "effect": "A decision of the appeals committee is carried by a majority of its participating members.",
+  "limits": "Assumes the decision is made by an appeals committee under §13 (appeal of a §13(א) decision of an eligibility and characterization committee). Covers only the majority rule and the minimum of three participants. Does not cover ties (the chair's extra vote in the same subsection), so the clause supports nothing when votes are exactly split. 'Participating in the meeting' is read as members present and taking part; treatment of abstentions, proxies, and recusals is not stated and is not modeled. The Minister's power under §13(ד) of the preceding subsection (line 126) to set committee procedures is not modeled and could alter procedure. The 21-day deadlines and the final-decision rule in §13(ה) are not modeled.",
+  "facts": {
+    "appealCommittee": "Bool",
+    "participants": "Nat",
+    "votesFor": "Nat"
+  },
+  "when": "appealCommittee and participants >= 3 and votesFor * 2 > participants and votesFor <= participants",
+  "requires": "votesFor > 0",
+  "examples": [
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 3,
+        "votesFor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 2,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 3,
+        "votesFor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 4,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 5,
+        "votesFor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 4,
+        "votesFor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealCommittee": false,
+        "participants": 3,
+        "votesFor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 6,
+        "votesFor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealCommittee": true,
+        "participants": 3,
+        "votesFor": 0
+      },
+      "supports": false
+    }
+  ]
+}
