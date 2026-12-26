@@ -1,0 +1,202 @@
+{
+  "source": "R3098661L4896:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בידודם התרמי של אלמנטי המעטפת של בנינים שאינם בניני מגורים, בתי ספר, גני ילדים, בניני משרדים או בתי חולים, יתוכנן ויבוצע כך שיבטיח כי ההתנגדות התרמית האופיינית המזערית שלהם תהיה",
+  "effect": "The envelope element meets the numerical minimum characteristic thermal resistance of item 5.39(b), both as designed and as built.",
+  "limits": "Covers only item 5.39(b); the Israeli Standard 1045 requirements of 5.39(a) for residential buildings, schools, kindergartens, offices and hospitals are not modelled. Resistance is given in hundredths of m²·°C/W (30 = 0.3, 70 = 0.7), taken from the formula lines following the quoted sentence; values are assumed already measured or calculated and expressed as whole hundredths. How the characteristic minimal resistance is determined is an external engineering judgment. Whether a component is an envelope element, the building's use, and whether the site is a mountainous area, the Arava or the Beit She'an valley are external classifications that this passage does not define. Mixed-use buildings are not resolved: any listed use is treated as excluding the building from this rule, which is a modelling assumption. Meeting this minimum does not establish compliance with other requirements or entitlement to a permit. A false result does not by itself establish a violation. Applicability of this version to a particular permit application, including transitional provisions, is not checked.",
+  "facts": {
+    "isEnvelopeElement": "Bool",
+    "isResidentialBuilding": "Bool",
+    "isSchoolOrKindergarten": "Bool",
+    "isOfficeBuilding": "Bool",
+    "isHospital": "Bool",
+    "inMountainousArea": "Bool",
+    "inArava": "Bool",
+    "inBeitSheanValley": "Bool",
+    "designedResistanceHundredths": "Nat",
+    "builtResistanceHundredths": "Nat"
+  },
+  "when": "isEnvelopeElement and not isResidentialBuilding and not isSchoolOrKindergarten and not isOfficeBuilding and not isHospital and designedResistanceHundredths >= 30 and builtResistanceHundredths >= 30 and ((not inMountainousArea and not inArava and not inBeitSheanValley) or (designedResistanceHundredths >= 70 and builtResistanceHundredths >= 70))",
+  "requires": "isEnvelopeElement and designedResistanceHundredths >= 30 and builtResistanceHundredths >= 30",
+  "examples": [
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 30,
+        "builtResistanceHundredths": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 29,
+        "builtResistanceHundredths": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 30,
+        "builtResistanceHundredths": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 80,
+        "builtResistanceHundredths": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": true,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 80,
+        "builtResistanceHundredths": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": true,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 80,
+        "builtResistanceHundredths": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": true,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 80,
+        "builtResistanceHundredths": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": false,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 80,
+        "builtResistanceHundredths": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": true,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 69,
+        "builtResistanceHundredths": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": true,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 30,
+        "builtResistanceHundredths": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": false,
+        "inArava": false,
+        "inBeitSheanValley": true,
+        "designedResistanceHundredths": 30,
+        "builtResistanceHundredths": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEnvelopeElement": true,
+        "isResidentialBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "isOfficeBuilding": false,
+        "isHospital": false,
+        "inMountainousArea": true,
+        "inArava": false,
+        "inBeitSheanValley": false,
+        "designedResistanceHundredths": 70,
+        "builtResistanceHundredths": 70
+      },
+      "supports": true
+    }
+  ]
+}
