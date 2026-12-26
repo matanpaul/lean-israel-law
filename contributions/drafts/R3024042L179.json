@@ -1,0 +1,189 @@
+{
+  "source": "R3024042L179:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "ובלבד שהתקיימו כל אלה",
+  "effect": "A plan duty to consult a non-planning body is deemed met by the engineer's referral under reg. 16(e), if the plan sets no manner or rules, a reply came or the deadline passed, the referral said so, and permit information was delivered.",
+  "limits": "Models only the default 15-day reply period of reg. 16(f). Where more data was requested under reg. 16(g), the 30-day period of reg. 22(a) is not modeled, so a missed deadline alone does not support the effect. A mere request for more data is not counted as a reply. Assumes the engineer's referral and the permit information were valid and complete. 'The plan decided otherwise' in condition 2 is read as covered by the plan-sets-manner fact. Ignores the savings clause on the authority of an authorized controller at a control institute. A failed test leaves other grounds open.",
+  "facts": {
+    "planRequiresConsultation": "Bool",
+    "consulteeIsPlanningInstitution": "Bool",
+    "planSetsConsultationManner": "Bool",
+    "referralMadeUnderReg16e": "Bool",
+    "referralStatedDeemedConsultation": "Bool",
+    "responseGiven": "Bool",
+    "additionalDataRequested": "Bool",
+    "daysSinceReferral": "Nat",
+    "permitInfoDelivered": "Bool"
+  },
+  "when": "planRequiresConsultation and not consulteeIsPlanningInstitution and not planSetsConsultationManner and referralMadeUnderReg16e and referralStatedDeemedConsultation and permitInfoDelivered and (responseGiven or (not additionalDataRequested and daysSinceReferral > 15))",
+  "requires": "responseGiven or daysSinceReferral > 15",
+  "examples": [
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": false,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 16,
+        "permitInfoDelivered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": false,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 15,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 0,
+        "permitInfoDelivered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": true,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": true,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": false,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": false,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": false,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": false,
+        "daysSinceReferral": 10,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": false,
+        "additionalDataRequested": true,
+        "daysSinceReferral": 40,
+        "permitInfoDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planRequiresConsultation": true,
+        "consulteeIsPlanningInstitution": false,
+        "planSetsConsultationManner": false,
+        "referralMadeUnderReg16e": true,
+        "referralStatedDeemedConsultation": true,
+        "responseGiven": true,
+        "additionalDataRequested": true,
+        "daysSinceReferral": 40,
+        "permitInfoDelivered": true
+      },
+      "supports": true
+    }
+  ]
+}
