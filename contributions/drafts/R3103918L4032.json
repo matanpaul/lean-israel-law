@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L4032:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "המוסד רשאי, לפי שיקול דעתו מטעמי צדק, לתת הענקות לאדם בכסף ובעין על פי מבחנים וכללים ובשיעורים שנקבעו באישור ועדת העבודה והרווחה, כשתביעתו של האדם לגמלה במסגרת ענפי הביטוח אינה מזכה אותו בגלל אחת מאלה",
+  "effect": "The Institute may make a discretionary justice-based grant on a benefit claim that is barred by one of the listed grounds.",
+  "limits": "Permissive only: 'may' gives the Institute discretion and creates no entitlement for the claimant. The justice rationale and the Institute's discretion are not modeled and are assumed satisfied. The criteria, rates and grant rules come from standards approved by the Labor and Welfare Committee and from the 1975 regulations on justice grants cited in the footnote. Those rules are not in the passage, so approvedCriteria stands in for their existence. The four grounds are taken as given. The referenced sections (42, 50, 366, 77, 246, 253) are not formalized, so the draft does not decide whether each ground is met. The rule does not cover claims barred for other reasons, nor the amount or form of the grant. Assumes a benefit claim was filed. A failed test leaves other grounds open.",
+  "facts": {
+    "claimFiled": "Bool",
+    "approvedCriteria": "Bool",
+    "groundHospitalRefusal": "Bool",
+    "premiumArrears": "Bool",
+    "registrationMissed": "Bool",
+    "waitingPeriodIncomplete": "Bool"
+  },
+  "when": "claimFiled and approvedCriteria and (groundHospitalRefusal or premiumArrears or registrationMissed or waitingPeriodIncomplete)",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": true,
+        "premiumArrears": false,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": false,
+        "premiumArrears": true,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": false,
+        "premiumArrears": true,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": false,
+        "premiumArrears": false,
+        "registrationMissed": true,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": false,
+        "premiumArrears": false,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": false,
+        "premiumArrears": false,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": false,
+        "groundHospitalRefusal": true,
+        "premiumArrears": false,
+        "registrationMissed": false,
+        "waitingPeriodIncomplete": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "approvedCriteria": true,
+        "groundHospitalRefusal": true,
+        "premiumArrears": true,
+        "registrationMissed": true,
+        "waitingPeriodIncomplete": true
+      },
+      "supports": true
+    }
+  ]
+}
