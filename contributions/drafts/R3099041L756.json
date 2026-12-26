@@ -1,0 +1,63 @@
+{
+  "source": "R3099041L756:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "באין רשות מקומית או מהנדס רשות מקומית כאמור ימנה שר הבינוי והשיכון את המזכיר",
+  "effect": "The Minister of Construction and Housing is to appoint the secretary of the special committee.",
+  "limits": "Covers only the fallback appointment branch of §35, not the default rule that the engineer of the relevant local authority is the secretary. Which local authority is 'relevant', whether it exists, whether it has an engineer, and whether the body is a special committee are external judgments. The text does not resolve several relevant authorities, a temporary vacancy or absence of the engineer, or an acting engineer. Transfers of ministerial powers, delegation, appointment procedure, timing and eligibility of the appointee are not modeled. A false result does not show that the Minister lacks an appointment power under another provision.",
+  "facts": {
+    "isSpecialCommittee": "Bool",
+    "relevantLocalAuthorityExists": "Bool",
+    "relevantAuthorityHasEngineer": "Bool"
+  },
+  "when": "isSpecialCommittee and (not relevantLocalAuthorityExists or not relevantAuthorityHasEngineer)",
+  "requires": "not (relevantLocalAuthorityExists and relevantAuthorityHasEngineer)",
+  "examples": [
+    {
+      "input": {
+        "isSpecialCommittee": true,
+        "relevantLocalAuthorityExists": true,
+        "relevantAuthorityHasEngineer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialCommittee": true,
+        "relevantLocalAuthorityExists": true,
+        "relevantAuthorityHasEngineer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSpecialCommittee": true,
+        "relevantLocalAuthorityExists": false,
+        "relevantAuthorityHasEngineer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSpecialCommittee": false,
+        "relevantLocalAuthorityExists": true,
+        "relevantAuthorityHasEngineer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialCommittee": false,
+        "relevantLocalAuthorityExists": false,
+        "relevantAuthorityHasEngineer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialCommittee": false,
+        "relevantLocalAuthorityExists": true,
+        "relevantAuthorityHasEngineer": true
+      },
+      "supports": false
+    }
+  ]
+}
