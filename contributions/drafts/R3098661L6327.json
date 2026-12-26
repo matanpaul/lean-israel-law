@@ -1,0 +1,128 @@
+{
+  "source": "R3098661L6327:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבניין שיש בו תאי מקלחת ציבורית, יהיה לפחות תא מקלחת נגיש אחד לנשים ואחד לגברים",
+  "effect": "The shower requirement of item 8.156 is met: a new public building with public shower cells has at least one accessible shower cell for women and one for men.",
+  "limits": "Models only a new public building that has public shower cells for both women and men. Assumes Part ח'1 applies to the building and that no permit exception applies, such as item 8.43 or an addition under item 8.41. Assumes an accessible cell is also one of the counted shower cells. Whether the cells meet the section of ת\"י 1918 part 3.2 is an external finding. Item 8.150 allows a combined cell under item 8.157 in changing rooms. This draft does not model that alternative. A building with shower cells for one sex only, or with unisex cells only, is left open. A failed test leaves other grounds open.",
+  "facts": {
+    "newPublicBuilding": "Bool",
+    "showerCellsWomen": "Nat",
+    "showerCellsMen": "Nat",
+    "accessibleCellsWomen": "Nat",
+    "accessibleCellsMen": "Nat",
+    "accessibleCellsMeetStandard": "Bool"
+  },
+  "when": "newPublicBuilding and showerCellsWomen > 0 and showerCellsMen > 0 and accessibleCellsWomen > 0 and accessibleCellsMen > 0 and accessibleCellsWomen <= showerCellsWomen and accessibleCellsMen <= showerCellsMen and accessibleCellsMeetStandard",
+  "requires": "accessibleCellsWomen > 0 and accessibleCellsMen > 0 and accessibleCellsMeetStandard",
+  "examples": [
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 6,
+        "showerCellsMen": 4,
+        "accessibleCellsWomen": 1,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 1,
+        "showerCellsMen": 1,
+        "accessibleCellsWomen": 1,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 5,
+        "showerCellsMen": 5,
+        "accessibleCellsWomen": 2,
+        "accessibleCellsMen": 3,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 6,
+        "showerCellsMen": 4,
+        "accessibleCellsWomen": 0,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 6,
+        "showerCellsMen": 4,
+        "accessibleCellsWomen": 1,
+        "accessibleCellsMen": 0,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": false,
+        "showerCellsWomen": 6,
+        "showerCellsMen": 4,
+        "accessibleCellsWomen": 1,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 6,
+        "showerCellsMen": 4,
+        "accessibleCellsWomen": 1,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 0,
+        "showerCellsMen": 3,
+        "accessibleCellsWomen": 0,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 0,
+        "showerCellsMen": 0,
+        "accessibleCellsWomen": 0,
+        "accessibleCellsMen": 0,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "showerCellsWomen": 3,
+        "showerCellsMen": 3,
+        "accessibleCellsWomen": 4,
+        "accessibleCellsMen": 1,
+        "accessibleCellsMeetStandard": true
+      },
+      "supports": false
+    }
+  ]
+}
