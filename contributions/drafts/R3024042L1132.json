@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L1132:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "[[תקנות 82]], [[84 עד 87]], [[89(א) ו-(ב)]], [[90 עד 94]] יחולו על ביצוע ובקרת ביצוע של עבודה לפי היתר שנתן מורשה להיתר",
+  "effect": "The queried provision of Part H (regulation 82, 84-87, 89(a)-(b) or 90-94) applies to the execution or execution control of work under a permit given by a permit authorizer (morshe le-heter).",
+  "limits": "Models only incorporation by this section, not the content or conditions of the incorporated regulations. The instruction to read 'permit authorizer' wherever they say 'licensing authority' is not modeled. 'subsection' encodes 1 = (a), 2 = (b), 3 = (c), and 0 = no particular subsection; it matters only for regulation 89, where asking about the whole regulation is not supported. Inserted regulations with letter suffixes (such as a hypothetical 86A) within the ranges cannot be expressed by a number, and whether the ranges include them is left unresolved. Specific provisions of Part H1 may modify an incorporated regulation, for example §119מא applies notwithstanding regulation 87. Whether the permit was given by a permit authorizer and whether the matter concerns execution or execution control are external judgments. A false result does not mean the provision cannot apply on another basis.",
+  "facts": {
+    "permitGivenByAuthorizer": "Bool",
+    "concernsExecutionOrControl": "Bool",
+    "regulation": "Nat",
+    "subsection": "Nat"
+  },
+  "when": "permitGivenByAuthorizer and concernsExecutionOrControl and (regulation == 82 or (regulation >= 84 and regulation <= 87) or (regulation == 89 and (subsection == 1 or subsection == 2)) or (regulation >= 90 and regulation <= 94))",
+  "requires": "permitGivenByAuthorizer and concernsExecutionOrControl and regulation >= 82 and regulation <= 94",
+  "examples": [
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 82,
+        "subsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 83,
+        "subsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 87,
+        "subsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 88,
+        "subsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 89,
+        "subsection": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 89,
+        "subsection": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 94,
+        "subsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": true,
+        "regulation": 95,
+        "subsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": false,
+        "concernsExecutionOrControl": true,
+        "regulation": 84,
+        "subsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenByAuthorizer": true,
+        "concernsExecutionOrControl": false,
+        "regulation": 90,
+        "subsection": 0
+      },
+      "supports": false
+    }
+  ]
+}
