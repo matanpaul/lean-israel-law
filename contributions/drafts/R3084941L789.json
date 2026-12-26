@@ -1,0 +1,97 @@
+{
+  "source": "R3084941L789:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "לבקשת אדם עם מוגבלות, ילווה סיור במערכת עזר אלחוטית לשמיעה המותאמת לשירותי הדרכה",
+  "effect": "On a request by a person with disability, the guided tour must be accompanied by a wireless hearing-assistance system.",
+  "limits": "Covers only sub-paragraph (1)(א) of §66. Does not cover §66(1)(ב) to (ה), §66(2), §66(3), or the duties §66 imports from §§9, 10(א)-(ב), 11, 29, 31-34, which may impose separate obligations. Technical specifications of the system are not modeled. 'Public service provider' is assumed to be captured by guidedTourProvider; the definition is not checked. The §66(1) scope (tours offered to the general public by public authorities, companies, associations or other bodies) is modeled as offeredToGeneralPublic. §67 is treated as a separate passage read as in the scaffold: exemption when the tour area is 200 sq m or less (areaSqm) or when the provider runs fewer than 30 guided tours a year (toursPerYear). Assumes areaSqm is the total area where the tour takes place and toursPerYear counts all of the provider's guided tours, not per site. The request procedure and deadlines are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "guidedTourProvider": "Bool",
+    "offeredToGeneralPublic": "Bool",
+    "requestedByDisabledPerson": "Bool",
+    "areaSqm": "Nat",
+    "toursPerYear": "Nat"
+  },
+  "when": "guidedTourProvider and offeredToGeneralPublic and requestedByDisabledPerson and areaSqm > 200 and toursPerYear >= 30",
+  "requires": "guidedTourProvider and offeredToGeneralPublic",
+  "examples": [
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 500,
+        "toursPerYear": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": false,
+        "areaSqm": 500,
+        "toursPerYear": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 200,
+        "toursPerYear": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 201,
+        "toursPerYear": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 500,
+        "toursPerYear": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 500,
+        "toursPerYear": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidedTourProvider": true,
+        "offeredToGeneralPublic": false,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 500,
+        "toursPerYear": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidedTourProvider": false,
+        "offeredToGeneralPublic": true,
+        "requestedByDisabledPerson": true,
+        "areaSqm": 500,
+        "toursPerYear": 40
+      },
+      "supports": false
+    }
+  ]
+}
