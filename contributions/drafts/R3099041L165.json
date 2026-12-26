@@ -1,0 +1,150 @@
+{
+  "source": "R3099041L165:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי מי שמינה אותו למנות במקומו אדם אחר לאותה תקופה, ובלבד שממלא המקום יתמנה בדרך ובתנאים שנתמנה חבר המועצה שקדם לו",
+  "effect": "The person who appointed an absent or incapacitated National Council member may appoint a substitute for that same period, if the substitute is chosen in the original way and meets the original conditions.",
+  "limits": "Covers only appointed members and only the power to appoint a substitute. Members who sit by office have no appointer in this model, so it gives no result for them. Section 2(c) is separate. Whether the member is truly prevented, whether the absence is long enough to matter and what counts as the same way and conditions are inputs, not tested here. Reads the way and the conditions together. Reads the same period as a ceiling, so a shorter appointment passes. The section does not set a term or a notice date. Other rules may still apply. A failed test leaves other grounds open.",
+  "facts": {
+    "isNationalCouncilMember": "Bool",
+    "memberAbsent": "Bool",
+    "memberUnableToAct": "Bool",
+    "preventionDays": "Nat",
+    "substituteTermDays": "Nat",
+    "actorIsOriginalAppointer": "Bool",
+    "sameRouteFollowed": "Bool",
+    "sameQualificationsMet": "Bool"
+  },
+  "when": "isNationalCouncilMember and (memberAbsent or memberUnableToAct) and preventionDays > 0 and substituteTermDays > 0 and substituteTermDays <= preventionDays and actorIsOriginalAppointer and sameRouteFollowed and sameQualificationsMet",
+  "requires": "substituteTermDays <= preventionDays",
+  "examples": [
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": false,
+        "memberUnableToAct": true,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 45,
+        "substituteTermDays": 20,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 31,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": false,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": false,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": false,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": false,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 30,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 0,
+        "substituteTermDays": 0,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNationalCouncilMember": true,
+        "memberAbsent": true,
+        "memberUnableToAct": false,
+        "preventionDays": 30,
+        "substituteTermDays": 0,
+        "actorIsOriginalAppointer": true,
+        "sameRouteFollowed": true,
+        "sameQualificationsMet": true
+      },
+      "supports": false
+    }
+  ]
+}
