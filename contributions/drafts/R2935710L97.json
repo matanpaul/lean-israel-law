@@ -1,0 +1,87 @@
+{
+  "source": "R2935710L97:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "(ב) חוב חלוט שלא שולם, כולו או חלקו, בתוך 30 ימים מהמועד הקובע ועד לתום שלושה חודשים מהמועד הקובע, ייווספו עליו הפרשי הצמדה ומתום שלושה חודשים מהמועד הקובע ועד למועד התשלום בפועל יתווספו עליו ריבית שקלית ודמי פיגורים, ויחולו הוראות [[חוק פסיקת ריבית והצמדה]], בשינויים המחויבים.",
+  "effect": "נוספות על החוב ריבית שקלית ודמי פיגורים.",
+  "limits": "נבדק רק סעיף קטן (ב), ורק השלב שאחרי שלושה חודשים. finalDebt מציין חוב חלוט כהגדרתו. stillUnpaid מציין שהחוב, כולו או חלקו, לא שולם עד היום הנבדק. testedDay ו-threeMonthsEndDay הם מספרי ימים מאותה נקודת מוצא: היום הנבדק, והיום האחרון של שלושת החודשים מהמועד שבו נעשה החיוב חלוט. הפרשי ההצמדה בשלב הקודם וחישוב הסכומים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "finalDebt": "Bool",
+    "stillUnpaid": "Bool",
+    "testedDay": "Nat",
+    "threeMonthsEndDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(finalDebt and stillUnpaid and testedDay > threeMonthsEndDay) and not otherArrangement",
+  "requires": "finalDebt",
+  "examples": [
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": true,
+        "testedDay": 101,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDebt": false,
+        "stillUnpaid": true,
+        "testedDay": 101,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": false,
+        "testedDay": 101,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": true,
+        "testedDay": 100,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": true,
+        "testedDay": 99,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": true,
+        "testedDay": 102,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "stillUnpaid": true,
+        "testedDay": 101,
+        "threeMonthsEndDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R2935710L88:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "(א) בעל הזיכיון רשאי לדרוש מכל אחד מהמפורטים להלן, פיצוי והחזר הוצאות שנקבעו לכך לפי סעיף קטן (ב):\n:: (1) אדם שלא שילם חיוב שהוא חייב בתשלומו לפי חוק זה;\n:: (2) אדם שיצא מכבישי מנהרות הכרמל שלא ביציאה המיועדת לו כאמור [[בסעיף 7א(א)(2)]];\n:: (3) אדם שעשה מעשה שיש בו כדי למנוע את זיהוי החייב או את חיובו באגרה או שפגע במערכת גביית האגרה באופן אחר;\n:: (4) אדם שעוכבה יציאת רכבו מכבישי מנהרות הכרמל או שרכבו פונה מהם, לפי הוראות [[סעיף 12]].",
+  "effect": "בעל הזיכיון רשאי לדרוש מהאדם פיצוי והחזר הוצאות.",
+  "limits": "נבדק רק סעיף קטן (א). amountPrescribed מציין שהסכום הנדרש נקבע לפי (ב). unpaidCharge מציין חיוב שהאדם חייב בו ולא שילם, wrongExit יציאה שלא ביציאה המיועדת לו, obstructedIdentification מעשה שיש בו כדי למנוע זיהוי או חיוב או פגיעה במערכת הגבייה, ו-delayedOrRemoved עיכוב הרכב או פינויו לפי סעיף 12. די באחד. הסכומים עצמם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "amountPrescribed": "Bool",
+    "unpaidCharge": "Bool",
+    "wrongExit": "Bool",
+    "obstructedIdentification": "Bool",
+    "delayedOrRemoved": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(amountPrescribed and (unpaidCharge or wrongExit or obstructedIdentification or delayedOrRemoved)) and not otherArrangement",
+  "requires": "amountPrescribed",
+  "examples": [
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": true,
+        "wrongExit": false,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amountPrescribed": false,
+        "unpaidCharge": true,
+        "wrongExit": false,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": false,
+        "wrongExit": false,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": false,
+        "wrongExit": true,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": false,
+        "wrongExit": false,
+        "obstructedIdentification": true,
+        "delayedOrRemoved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": false,
+        "wrongExit": false,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amountPrescribed": true,
+        "unpaidCharge": true,
+        "wrongExit": false,
+        "obstructedIdentification": false,
+        "delayedOrRemoved": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
