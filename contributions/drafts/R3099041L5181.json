@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L5181:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יחול, על אף האמור [[בתוספת זו]] במקום היטל השבחה, ההסכם בדבר התשלומים מאת מינהל מקרקעי ישראל לרשויות המקומיות",
+  "effect": "The pre-1981 agreement on payments from the Israel Land Authority to local authorities applies in place of betterment levy.",
+  "limits": "Reads the condition on the perpetual lessee as limiting only the agricultural-lease branch. Unleased land has no lessee. Whether land is Israel land, whether a lease is for agricultural use only, whether the designation changed and whether the lease was amended or replaced are judgments made outside this model. The text does not say when the amendment must happen. A later amendment or a new lease is treated as ending the support. A perpetual lease for non-agricultural use is left outside the rule. The terms of the agreement are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "landIsIsraelLand": "Bool",
+    "perpetualLease": "Bool",
+    "agriculturalUseOnly": "Bool",
+    "designationChanged": "Bool",
+    "leaseAmendedOrReplaced": "Bool"
+  },
+  "when": "landIsIsraelLand and designationChanged and (not perpetualLease or (agriculturalUseOnly and not leaseAmendedOrReplaced))",
+  "requires": "not perpetualLease or agriculturalUseOnly",
+  "examples": [
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": false,
+        "agriculturalUseOnly": false,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": true,
+        "agriculturalUseOnly": true,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": true,
+        "agriculturalUseOnly": true,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": true,
+        "agriculturalUseOnly": true,
+        "designationChanged": false,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": true,
+        "agriculturalUseOnly": false,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsIsraelLand": false,
+        "perpetualLease": false,
+        "agriculturalUseOnly": false,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsIsraelLand": false,
+        "perpetualLease": true,
+        "agriculturalUseOnly": true,
+        "designationChanged": true,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsIsraelLand": true,
+        "perpetualLease": false,
+        "agriculturalUseOnly": false,
+        "designationChanged": false,
+        "leaseAmendedOrReplaced": false
+      },
+      "supports": false
+    }
+  ]
+}
