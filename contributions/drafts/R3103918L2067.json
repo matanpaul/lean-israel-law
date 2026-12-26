@@ -1,0 +1,139 @@
+{
+  "source": "R3103918L2067:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) על אף הוראות [[סעיף 224(ג)]], בתקופת הניסיון יהיה ניתן לבצע בדיקת תלות בידי רופא מומחה כהגדרתו [[בסעיף האמור]], במסגרת עבודתו במוסד רפואי בהתאם להוראות [[אותו סעיף]], לגבי מבוטח שמלאו לו 80 שנים וטרם מלאו לו 90 שנים, במסגרת תכנית ניסיונית ובהתקיים כל אלה:\n:: (1) המבוטח מתגורר באזור שקבע השר בצו; מספר האזורים שייקבעו כאמור לא יפחת משישה;\n::: ((פורסם [[צו הביטוח הלאומי (אזורי ניסוי לעניין סעיף 224א לחוק) (הוראת שעה), התשע\"ד-2013]].))\n:: (2) המבוטח בחר בכך שבדיקת התלות תיערך בידי רופא מומחה כאמור;\n:: (3) הבדיקה תיערך בביתו של המבוטח.",
+  "effect": "אפשר לבצע את בדיקת התלות בידי רופא מומחה בתכנית הניסיונית.",
+  "limits": "נבדק רק סעיף קטן (ב), הוראת שעה. duringPilot מציין שהבדיקה נעשית בתקופת הניסיון. ageYears הוא גיל המבוטח בשנים שלמות: 80 לפחות ופחות מ-90. inDesignatedArea מציין מגורים באזור שנקבע בצו. choseSpecialist מציין שבחר בבדיקה של רופא מומחה במסגרת עבודתו במוסד רפואי. examinedAtHome מציין שהבדיקה בביתו. תוצאת הבדיקה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "duringPilot": "Bool",
+    "ageYears": "Nat",
+    "inDesignatedArea": "Bool",
+    "choseSpecialist": "Bool",
+    "examinedAtHome": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(duringPilot and ageYears >= 80 and ageYears < 90 and inDesignatedArea and choseSpecialist and examinedAtHome) and not otherArrangement",
+  "requires": "duringPilot",
+  "examples": [
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 80,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPilot": false,
+        "ageYears": 80,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 80,
+        "inDesignatedArea": false,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 80,
+        "inDesignatedArea": true,
+        "choseSpecialist": false,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 80,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 79,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 81,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 89,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 90,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 91,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringPilot": true,
+        "ageYears": 80,
+        "inDesignatedArea": true,
+        "choseSpecialist": true,
+        "examinedAtHome": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "source": "R3103918L2079:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(2) כל עוד לא ביקר גורם מקצועי בביתו של מבוטח כאמור בפסקה (1), רשאי המבוטח לבחור לקבל לידיו כגמלה בכסף את שווין בכסף של עד ארבע יחידות שירות מכלל יחידות השירות שהוא זכאי להן.",
+  "effect": "המבוטח רשאי לקבל בכסף את שווי היחידות שביקש.",
+  "limits": "נבדקת רק פסקה (2) שבסעיף קטן (ה). eligibleLevel מציין זכאי לגמלת סיעוד לפי סעיף 224(א)(2) עד (6). professionalVisited מציין שגורם מקצועי כבר ביקר בביתו כאמור בפסקה (1). requestedUnits הוא מספר יחידות השירות שביקש לקבל בכסף, עד ארבע, ו-entitledUnits כלל היחידות שהוא זכאי להן. המסלול שלאחר הביקור אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "eligibleLevel": "Bool",
+    "professionalVisited": "Bool",
+    "requestedUnits": "Nat",
+    "entitledUnits": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(eligibleLevel and not professionalVisited and requestedUnits <= 4 and requestedUnits <= entitledUnits) and not otherArrangement",
+  "requires": "eligibleLevel",
+  "examples": [
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 4,
+        "entitledUnits": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleLevel": false,
+        "professionalVisited": false,
+        "requestedUnits": 4,
+        "entitledUnits": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": true,
+        "requestedUnits": 4,
+        "entitledUnits": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 5,
+        "entitledUnits": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 3,
+        "entitledUnits": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 4,
+        "entitledUnits": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 3,
+        "entitledUnits": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 2,
+        "entitledUnits": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleLevel": true,
+        "professionalVisited": false,
+        "requestedUnits": 4,
+        "entitledUnits": 10,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
