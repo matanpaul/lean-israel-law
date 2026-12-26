@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L4149:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "באוטובוס שמותקן בו מנוע דיזל ושמשקלו הכולל המותר 6,000 ק\"ג או יותר יותקן בלמנוע",
+  "effect": "Under regulation 330(e), a diesel bus with permitted total weight of 6,000 kg or more must have an engine brake.",
+  "limits": "Other bus braking duties in 330 are not encoded. Weight in kg. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "bus": "Bool",
+    "dieselEngine": "Bool",
+    "weightKg": "Nat",
+    "engineBrakeFitted": "Bool"
+  },
+  "when": "bus and dieselEngine and weightKg >= 6000 and not engineBrakeFitted",
+  "requires": "bus",
+  "examples": [
+    {
+      "input": {
+        "bus": true,
+        "dieselEngine": true,
+        "weightKg": 6000,
+        "engineBrakeFitted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": true,
+        "dieselEngine": true,
+        "weightKg": 5999,
+        "engineBrakeFitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "dieselEngine": true,
+        "weightKg": 6001,
+        "engineBrakeFitted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": false,
+        "dieselEngine": true,
+        "weightKg": 7000,
+        "engineBrakeFitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "dieselEngine": false,
+        "weightKg": 7000,
+        "engineBrakeFitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "dieselEngine": true,
+        "weightKg": 7000,
+        "engineBrakeFitted": true
+      },
+      "supports": false
+    }
+  ]
+}
