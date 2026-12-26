@@ -1,0 +1,117 @@
+{
+  "source": "R3020664L191:57f589871b276ba4e68f9da87f0d2b78f48a71561d0113d93447e78e24c42d31",
+  "quote": "(א) מנהל מוסד חינוך ידווח, על פי כללים שקבע השר, למי שהשר הסמיכו לענין זה מבין עובדי משרדו, ולמנהל ממחלקת חינוך ברשות המקומית שבתחומה מצוי מוסד החינוך, על אלה:\n:: (1) תלמיד הרשום במוסד החינוך שאינו לומד באופן סדיר כאמור [[בסעיף 4(ז)]];\n:: (2) תלמיד שהיה רשום במוסד החינוך בשנת הלימודים החולפת, ולא נרשם לשנת הלימודים הקרובה באותו מוסד חינוך.",
+  "effect": "מנהל מוסד החינוך חייב לדווח על התלמיד.",
+  "limits": "נבדק רק סעיף קטן (א). entitledStudent מציין תלמיד שזכאי לחינוך חינם לפי סעיף 6. enrolledNow מציין שהוא רשום במוסד, ו-notAttendingRegularly שאינו לומד באופן סדיר כאמור בסעיף 4(ז). enrolledLastYear מציין שהיה רשום במוסד בשנה החולפת, ו-registeredNextYear שנרשם לאותו מוסד לשנה הקרובה. הדיווח נמסר למי שהשר הסמיך ולמנהל מחלקת החינוך ברשות. המועד והאופן שבכללי השר אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledStudent": "Bool",
+    "enrolledNow": "Bool",
+    "notAttendingRegularly": "Bool",
+    "enrolledLastYear": "Bool",
+    "registeredNextYear": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledStudent and ((enrolledNow and notAttendingRegularly) or (enrolledLastYear and not registeredNextYear))) and not otherArrangement",
+  "requires": "entitledStudent",
+  "examples": [
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": true,
+        "enrolledLastYear": false,
+        "registeredNextYear": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledStudent": false,
+        "enrolledNow": true,
+        "notAttendingRegularly": true,
+        "enrolledLastYear": false,
+        "registeredNextYear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": false,
+        "notAttendingRegularly": true,
+        "enrolledLastYear": false,
+        "registeredNextYear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": false,
+        "enrolledLastYear": false,
+        "registeredNextYear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": false,
+        "enrolledLastYear": true,
+        "registeredNextYear": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": false,
+        "enrolledLastYear": true,
+        "registeredNextYear": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": false,
+        "enrolledLastYear": false,
+        "registeredNextYear": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": false,
+        "notAttendingRegularly": true,
+        "enrolledLastYear": true,
+        "registeredNextYear": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledStudent": true,
+        "enrolledNow": true,
+        "notAttendingRegularly": true,
+        "enrolledLastYear": false,
+        "registeredNextYear": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
