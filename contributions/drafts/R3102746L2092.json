@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L2092:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "במונית, ברכב סיור ובאוטובוס זעיר",
+  "effect": "A D1 licence permits driving a taxi, a patrol vehicle, or a minibus, except that a minibus with more than 16 seats besides the driver is not covered by this rule.",
+  "limits": "Covers only the first clause of §184(a)(2) (taxi, patrol vehicle, minibus). Excludes the proviso in §184(a)(2) on minibuses with more than 16 seats besides the driver. That proviso depends on a licence issued before 1 July 2010 and a practical test under §206, and it is not modelled. Excludes §184(a)(3) (vehicles under §180) and §184(a)(1) and (b), which are repealed. Assumes the holder is otherwise licensed under general rules (age, medical, and other conditions are not modelled). Does not define 'taxi', 'patrol vehicle' or 'minibus'; these are taken as given. A failed test leaves the proviso and other routes unresolved.",
+  "facts": {
+    "holdsD1": "Bool",
+    "vehicleTaxi": "Bool",
+    "vehiclePatrol": "Bool",
+    "vehicleMinibus": "Bool",
+    "minibusOver16Seats": "Bool"
+  },
+  "when": "holdsD1 and (vehicleTaxi or vehiclePatrol or (vehicleMinibus and not minibusOver16Seats))",
+  "requires": "vehicleTaxi or vehiclePatrol or vehicleMinibus",
+  "examples": [
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": true,
+        "vehiclePatrol": false,
+        "vehicleMinibus": false,
+        "minibusOver16Seats": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsD1": false,
+        "vehicleTaxi": true,
+        "vehiclePatrol": false,
+        "vehicleMinibus": false,
+        "minibusOver16Seats": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": false,
+        "vehiclePatrol": false,
+        "vehicleMinibus": false,
+        "minibusOver16Seats": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": false,
+        "vehiclePatrol": false,
+        "vehicleMinibus": true,
+        "minibusOver16Seats": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": false,
+        "vehiclePatrol": false,
+        "vehicleMinibus": true,
+        "minibusOver16Seats": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": false,
+        "vehiclePatrol": true,
+        "vehicleMinibus": true,
+        "minibusOver16Seats": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsD1": true,
+        "vehicleTaxi": false,
+        "vehiclePatrol": true,
+        "vehicleMinibus": false,
+        "minibusOver16Seats": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsD1": false,
+        "vehicleTaxi": false,
+        "vehiclePatrol": false,
+        "vehicleMinibus": true,
+        "minibusOver16Seats": false
+      },
+      "supports": false
+    }
+  ]
+}
