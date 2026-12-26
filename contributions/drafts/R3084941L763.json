@@ -1,0 +1,71 @@
+{
+  "source": "R3084941L763:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "חייב יהיה פטור מביצוע התאמות נגישות לפי [[סימן זה]] בתערוכות מתחלפות המוצגות לתקופה שאינה עולה על 6 חודשים",
+  "effect": "The obligor is exempt from the accessibility adjustments of this סימן י' for this temporary exhibition.",
+  "limits": "Applies only to a temporary exhibition displayed for at most 6 whole months; partial-month counting and the meaning of 'temporary' are not defined in the passage and are taken as given inputs. A run of zero months is not excluded by this draft and is not separately tested. The exemption is modeled only for the obligor's duties under this סימן י'; the cross-referenced regulation 61 duties and the §63(א) and §63(ב) exemptions are not modeled. The carve-out for recognized museums of groups A to C and for museums established by law is modeled as a single input fact; for those museums the passage says they must still comply, except regulation 61(2)(א) and (ג), and this draft gives no support for the full exemption in their case. Group membership and statutory establishment are external facts. Whether the obligor falls within the scope of the chapter is assumed, not checked. A failed test leaves other grounds, including §63(א) and §63(ב), open.",
+  "facts": {
+    "temporaryExhibition": "Bool",
+    "runMonths": "Nat",
+    "groupAOrStatutoryMuseum": "Bool"
+  },
+  "when": "temporaryExhibition and runMonths <= 6 and not groupAOrStatutoryMuseum",
+  "requires": "temporaryExhibition",
+  "examples": [
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 3,
+        "groupAOrStatutoryMuseum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 6,
+        "groupAOrStatutoryMuseum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 7,
+        "groupAOrStatutoryMuseum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 3,
+        "groupAOrStatutoryMuseum": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 12,
+        "groupAOrStatutoryMuseum": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryExhibition": false,
+        "runMonths": 3,
+        "groupAOrStatutoryMuseum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryExhibition": true,
+        "runMonths": 1,
+        "groupAOrStatutoryMuseum": false
+      },
+      "supports": true
+    }
+  ]
+}
