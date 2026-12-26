@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L4098:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רום המדרגה לא יעלה על 20 סנטימטרים; ואולם מקום שבו שיפוע יציע הקהל הסמוך למעבר המדורג מחייב זווית גדולה מ-8/11 בשל אילוצי ראיה, אפשר שגובה רום המדרגה יהיה גדול מ-20 סנטימטרים אך לא יעלה על 23 סנטימטרים",
+  "effect": "A riser height within the upper limit of paragraph (2) is allowed: at most 20 cm, or at most 23 cm when sightlines force a steeper tier.",
+  "limits": "Covers only the upper limit of paragraph (2), in millimetres. Does not test the 10 cm minimum or the uniformity rules in (1), (3) and (4). Telescopic seating is excluded: (1) allows up to 28 cm there and its relation to (2) is unresolved. The sightline fact is an outside judgment about the 8/11 angle, whose unit the text does not define. Does not decide whether a given aisle is a stepped aisle. A failed test leaves other grounds open.",
+  "facts": {
+    "steppedAisleInAudienceTier": "Bool",
+    "telescopicOrFoldingSeating": "Bool",
+    "sightlinesRequireAngleOver8Over11": "Bool",
+    "riserHeightMm": "Nat"
+  },
+  "when": "steppedAisleInAudienceTier and not telescopicOrFoldingSeating and (riserHeightMm <= 200 or (sightlinesRequireAngleOver8Over11 and riserHeightMm <= 230))",
+  "requires": "riserHeightMm <= 230",
+  "examples": [
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": true,
+        "riserHeightMm": 230
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": true,
+        "riserHeightMm": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": true,
+        "riserHeightMm": 215
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 215
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": true,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": false,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steppedAisleInAudienceTier": true,
+        "telescopicOrFoldingSeating": false,
+        "sightlinesRequireAngleOver8Over11": false,
+        "riserHeightMm": 90
+      },
+      "supports": true
+    }
+  ]
+}
