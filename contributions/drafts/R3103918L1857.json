@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L1857:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "זכאי לשיקום מקצועי אם נתמלאו בו אלה",
+  "effect": "The insured person is entitled to vocational rehabilitation.",
+  "limits": "The first clause of the section covers several alternative status routes (residence in Israel or pre-1948 Land of Israel residence, or an insured person who was a resident and disabled at age 18, or whose injury occurred as a minor worker). These are collapsed into one Bool, qualifyingStatus; the draft does not model them. disabilityPercent is the percentage set under the disability tests of section 118, taken as given. The draft treats the conditions in items (2) to (4) as Bool facts and does not define 'suitable other work', 'suitable for retraining', or the Minister's rules and approval under item (4). Sections 204 to 206 (rules for rehabilitation, age-related rules, and special services) and any Minister's regulations are not considered. The conjunction of all four listed conditions is read as required, which follows the wording 'if all of these are met'. The draft says nothing about payment amounts, duration, or whether rehabilitation is actually delivered. A failed test leaves other grounds open.",
+  "facts": {
+    "qualifyingStatus": "Bool",
+    "disabilityPercent": "Nat",
+    "cannotReturnToPriorWork": "Bool",
+    "needsRetraining": "Bool",
+    "rehabilitable": "Bool"
+  },
+  "when": "qualifyingStatus and disabilityPercent >= 20 and cannotReturnToPriorWork and needsRetraining and rehabilitable",
+  "requires": "disabilityPercent >= 20",
+  "examples": [
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 20,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": true,
+        "rehabilitable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 19,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": true,
+        "rehabilitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 75,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": true,
+        "rehabilitable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingStatus": false,
+        "disabilityPercent": 40,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": true,
+        "rehabilitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 40,
+        "cannotReturnToPriorWork": false,
+        "needsRetraining": true,
+        "rehabilitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 40,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": false,
+        "rehabilitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingStatus": true,
+        "disabilityPercent": 40,
+        "cannotReturnToPriorWork": true,
+        "needsRetraining": true,
+        "rehabilitable": false
+      },
+      "supports": false
+    }
+  ]
+}
