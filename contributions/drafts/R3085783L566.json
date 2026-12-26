@@ -1,0 +1,97 @@
+{
+  "source": "R3085783L566:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "המנהל יעביר ליבואן ישיר, אחת לשישה חודשים לפחות, את מספרי השלדה של כלי רכב מתוצר שהוא מייבא שיובאו לישראל",
+  "effect": "A transfer of chassis numbers from the administrator to the direct importer is due.",
+  "limits": "Assumes 'המנהל' and 'יבואן ישיר' carry their §1 definitions, which were not checked. Counts six months from the last transfer, but the text does not say when the first transfer is due or what counts as a transfer. Assumes monthsSinceLastTransfer is measured in whole months. Covers only chassis numbers of vehicles manufactured by the importer's own production that were imported to Israel. The minister's additional details and reporting method (with committee approval) are omitted. No sanction, enforcement, or data-protection rule is modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isAdministrator": "Bool",
+    "isDirectImporter": "Bool",
+    "vehicleMadeByImporter": "Bool",
+    "vehicleImportedToIsrael": "Bool",
+    "monthsSinceLastTransfer": "Nat"
+  },
+  "when": "isAdministrator and isDirectImporter and vehicleMadeByImporter and vehicleImportedToIsrael and monthsSinceLastTransfer >= 6",
+  "requires": "vehicleImportedToIsrael",
+  "examples": [
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator": false,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": false,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": false,
+        "vehicleImportedToIsrael": true,
+        "monthsSinceLastTransfer": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator": true,
+        "isDirectImporter": true,
+        "vehicleMadeByImporter": true,
+        "vehicleImportedToIsrael": false,
+        "monthsSinceLastTransfer": 7
+      },
+      "supports": false
+    }
+  ]
+}
