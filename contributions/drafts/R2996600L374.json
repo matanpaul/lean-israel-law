@@ -1,0 +1,262 @@
+{
+  "source": "R2996600L374:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "עמותה מוכרת תטפל בבקשות לאימוץ בין־ארצי של מבקשים שאין בידם היכולת הכלכלית לשלם לה עבור כל הוצאות האימוץ; השרים, לאחר התייעצות עם הועדה המייעצת, יקבעו את מספר הבקשות שיטופלו לפי סעיף זה ואת הכללים והמבחנים לאישורן.",
+  "effect": "Tests whether section 28לד supports a duty of a recognised association to handle one intercountry-adoption application from an applicant who cannot pay it all the adoption expenses, once the application is approved under the number, rules and tests the ministers set.",
+  "limits": "All facts concern one applicant, one application, one association and handlingDay, the day the duty is looked at. associationRecognised: the association is recognised on that day. residentApplication: an application to adopt a child from a foreign state, filed with this association by an Israeli resident as section 28ז(a) defines one, with the forms section 28ז(b) requires. cannotPayAllExpenses: the applicant lacks the financial ability to pay the association all the expenses of the adoption. approvedUnderSection: the application is approved for handling under this section, within the number of applications and by the rules and tests set by the Minister of Labour and Welfare and the Minister of Justice after consulting the advisory committee; it is false where these were not set. A reading under which the duty arises before such approval is left open, and the 2009 regulations noted in the source were not read. ownUnfitFinding: this association itself found the applicant unfit and that finding stands; section 28י(a) does not name this case, so nothing is claimed. otherUnfitFinding: another recognised association or the appeals committee (section 36א) determined the applicant unfit and that determination stands. findingDay is the day of the later such determination and twoYearsLastDay the last day of the two years counted from it, after any rest-day extension, both as day numbers on the same count as handlingDay; twoYearsLastDay is at least findingDay plus 730, handling is claimed only after it, and these days matter only when there is such a finding. noticeAwaitingAppeal: the central authority notified this association that the applicant is unfit and the appeals committee has not yet decided (section 28י(b)-(c)). countryBanned: an order under section 28ל against adoption from the country concerned is in force. The pinned source carries amendment notes but no commencement date, so whether this wording applied on handlingDay is asked as a fact. Fees, discounts, the outcome of the fitness check and the central authority acting under section 28ה(a) are not tested. A false result does not by itself say that the association may, or must, refuse or stop handling the application.",
+  "facts": {
+    "wordingInForceOnHandlingDay": "Bool",
+    "associationRecognised": "Bool",
+    "residentApplication": "Bool",
+    "cannotPayAllExpenses": "Bool",
+    "approvedUnderSection": "Bool",
+    "ownUnfitFinding": "Bool",
+    "otherUnfitFinding": "Bool",
+    "findingDay": "Nat",
+    "twoYearsLastDay": "Nat",
+    "handlingDay": "Nat",
+    "noticeAwaitingAppeal": "Bool",
+    "countryBanned": "Bool"
+  },
+  "when": "wordingInForceOnHandlingDay and associationRecognised and residentApplication and cannotPayAllExpenses and approvedUnderSection and not ownUnfitFinding and not noticeAwaitingAppeal and not countryBanned and (not otherUnfitFinding or (twoYearsLastDay >= findingDay + 730 and handlingDay > twoYearsLastDay))",
+  "requires": "cannotPayAllExpenses and approvedUnderSection and not countryBanned and (not otherUnfitFinding or handlingDay > findingDay + 730)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": false,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": false,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": false,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": false,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": false,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": true,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": true,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 2000,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": true,
+        "findingDay": 1000,
+        "twoYearsLastDay": 1730,
+        "handlingDay": 1730,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": true,
+        "findingDay": 1000,
+        "twoYearsLastDay": 1730,
+        "handlingDay": 1731,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": true,
+        "findingDay": 1000,
+        "twoYearsLastDay": 1732,
+        "handlingDay": 1731,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": true,
+        "findingDay": 1000,
+        "twoYearsLastDay": 1729,
+        "handlingDay": 1800,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnHandlingDay": true,
+        "associationRecognised": true,
+        "residentApplication": true,
+        "cannotPayAllExpenses": true,
+        "approvedUnderSection": true,
+        "ownUnfitFinding": false,
+        "otherUnfitFinding": false,
+        "findingDay": 0,
+        "twoYearsLastDay": 0,
+        "handlingDay": 1,
+        "noticeAwaitingAppeal": false,
+        "countryBanned": false
+      },
+      "supports": true
+    }
+  ]
+}

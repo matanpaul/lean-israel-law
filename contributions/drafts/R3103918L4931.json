@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L4931:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "או שינוי שחל בה, אם השינוי כאמור עולה על 9% מהסכום הבסיסי לגבי יחיד, או 13% מהסכום הבסיסי לגבי מי שיש עמו ילד או בן זוג",
+  "effect": "A change in the claimant's bank balance that exceeds the threshold is a reportable detail under item 1.",
+  "limits": "Covers only a change in the balance, not its existence (קיומה או אי-קיומה), which this passage also lists but this effect does not address. Assumes the claimant's account is at a financial institution as defined in the referenced Financial Assets Agreements law (not reproduced here), and that joint ownership with another person is already reflected in accountChanged. The thresholds are 9% of the basic amount for a single claimant and 13% for a claimant with a child or spouse; the Bool hasChildOrSpouse simplifies 'מי שיש עמו ילד או בן זוג'. The basic amount is defined in section 1 of the law, not in this passage, and is treated as a given amount in shekels. The test treats changeAmount as the absolute change in shekels and assumes the comparison is strict ('עולה על'). The passage does not say how changes are measured over time or whether decreases count the same as increases; these are unresolved. This passage does not state the reporting duty or any consequence of non-reporting; the effect concerns only classification as a reportable detail. The test was not run.",
+  "facts": {
+    "accountChanged": "Bool",
+    "changeAmount": "Nat",
+    "basicAmount": "Nat",
+    "hasChildOrSpouse": "Bool"
+  },
+  "when": "accountChanged and ((not hasChildOrSpouse and changeAmount * 100 > basicAmount * 9) or (hasChildOrSpouse and changeAmount * 100 > basicAmount * 13))",
+  "requires": "accountChanged",
+  "examples": [
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 950,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 900,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 1200,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 1400,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 1300,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountChanged": false,
+        "changeAmount": 5000,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountChanged": true,
+        "changeAmount": 0,
+        "basicAmount": 10000,
+        "hasChildOrSpouse": false
+      },
+      "supports": false
+    }
+  ]
+}

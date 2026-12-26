@@ -1,0 +1,127 @@
+{
+  "source": "R3081404L2501:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "התכשיר יינתן לטיפול בחולים הסובלים מאפילפסיה לאחר כישלון טיפולי בשלושה קווי טיפול קודמים, בתרופות אנטי-אפילפטיות",
+  "effect": "Item 24א(19) puts Ketocal, on a prescription of the treating doctor or a clinical dietitian, within the basket for an insured with epilepsy after treatment failure in three earlier lines of anti-epileptic drugs.",
+  "limits": "Reads sub-item (19) with the opening words of item 24א, which require the prescription; no other sub-item or preparation is tested. All facts concern one insured and one supply. The two prescribedBy facts say who prescribed this supply: the doctor treating this insured, or a clinical dietitian. failedDrugLines is the whole number of lines of anti-epileptic drug treatment that this insured tried, and that failed, before starting Ketocal; more than three is read as meeting the condition. What is a line or a failure is an outside medical judgment. The line sets no age. entitledUnderLaw means this insured is then entitled to basket services, supplied in Israel (no s.58 waiting period, no entitlement to this under another enactment). excludedSoldier means this insured is then a regular-service soldier excluded by s.55. A true result says nothing about price: item 14א of part B sets a payment and a monthly ceiling that are not tested. A false result leaves other grounds open. Medical judgment, quality, time and distance under s.3(ד), dose, duration, any copayment and later orders under s.8 that change the basket are not modelled. The text read is revision 3081404; when each amendment took effect is not checked.",
+  "facts": {
+    "hasEpilepsy": "Bool",
+    "preparationIsKetocal": "Bool",
+    "prescribedByTreatingDoctor": "Bool",
+    "prescribedByClinicalDietitian": "Bool",
+    "failedDrugLines": "Nat",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool"
+  },
+  "when": "hasEpilepsy and preparationIsKetocal and (prescribedByTreatingDoctor or prescribedByClinicalDietitian) and failedDrugLines >= 3 and entitledUnderLaw and not excludedSoldier",
+  "requires": "failedDrugLines >= 3 and (prescribedByTreatingDoctor or prescribedByClinicalDietitian)",
+  "examples": [
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 2,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 4,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": false,
+        "prescribedByClinicalDietitian": true,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": false,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasEpilepsy": false,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": false,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasEpilepsy": true,
+        "preparationIsKetocal": true,
+        "prescribedByTreatingDoctor": true,
+        "prescribedByClinicalDietitian": false,
+        "failedDrugLines": 3,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true
+      },
+      "supports": false
+    }
+  ]
+}

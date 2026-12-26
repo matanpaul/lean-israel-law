@@ -1,0 +1,77 @@
+{
+  "source": "R2931004L166:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "הודעה על מינוי מפקח לפי [[פרק זה]] תפורסם ברשומות.",
+  "effect": "A notice of this inspector's appointment still has to be published in Reshumot.",
+  "limits": "All inputs concern one appointment of one person. appointmentDay and commencementDay are whole day numbers on one common count from any fixed start. commencementDay is the day the Law took effect, 18 months after its publication (section 42); the source does not give that publication date. appointedAsInspector means the person was appointed as an inspector. underSupervisionChapter means the appointment is under chapter 8 of this Law, not under another law whose supervision powers section 26 keeps. noticeInReshumot means a notice about this very appointment has been published in Reshumot; publication elsewhere or about another appointment does not count. The text sets no deadline, so a true result does not show a breach. Whether the appointment is valid, whether it takes effect before publication, what the notice must contain and who must publish it are not addressed.",
+  "facts": {
+    "appointmentDay": "Nat",
+    "commencementDay": "Nat",
+    "appointedAsInspector": "Bool",
+    "underSupervisionChapter": "Bool",
+    "noticeInReshumot": "Bool"
+  },
+  "when": "appointmentDay >= commencementDay and appointedAsInspector and underSupervisionChapter and not noticeInReshumot",
+  "requires": "appointedAsInspector and underSupervisionChapter",
+  "examples": [
+    {
+      "input": {
+        "appointmentDay": 800,
+        "commencementDay": 700,
+        "appointedAsInspector": true,
+        "underSupervisionChapter": true,
+        "noticeInReshumot": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDay": 700,
+        "commencementDay": 700,
+        "appointedAsInspector": true,
+        "underSupervisionChapter": true,
+        "noticeInReshumot": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDay": 699,
+        "commencementDay": 700,
+        "appointedAsInspector": true,
+        "underSupervisionChapter": true,
+        "noticeInReshumot": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 800,
+        "commencementDay": 700,
+        "appointedAsInspector": true,
+        "underSupervisionChapter": true,
+        "noticeInReshumot": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 800,
+        "commencementDay": 700,
+        "appointedAsInspector": false,
+        "underSupervisionChapter": true,
+        "noticeInReshumot": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDay": 800,
+        "commencementDay": 700,
+        "appointedAsInspector": true,
+        "underSupervisionChapter": false,
+        "noticeInReshumot": false
+      },
+      "supports": false
+    }
+  ]
+}

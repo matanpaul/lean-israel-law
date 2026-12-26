@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L1127:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) משטרת ישראל תנהל מאגר מידע, שבו ייכללו הנתונים המפורטים בסעיף קטן (ב), לגבי כל אדם שהורשע בעבירת תעבורה או בעבירה לפי חוק אחר הכרוכה בנהיגה ברכב, ובית המשפט פסל אותו, בפסק דין אחד, מלהחזיק רישיון נהיגה לתקופה העולה על 60 ימים (בסעיף זה - פסילה).\n: (ב) מאגר המידע יכלול נתונים אלה:\n:: (1) שמו הפרטי של האדם, שם משפחתו ומספר הזהות שלו;\n:: (2) משך תקופת הפסילה, וכן מועדי תחילתה וסיומה המחושבים לפי הוראות הפקודה;\n:: (3) תנאים וסייגים לענין תחולת הפסילה, לרבות תנאים וסייגים לפי [[סעיפים 36א]] [[ו-41א]].\n: (ג) קבע בית המשפט כי הפסילה תהיה על תנאי לפי הוראות [[סעיף 36]], לא ייכללו במאגר המידע נתונים לגבי אותה פסילה, כל עוד לא הופעל התנאי.\n: (ד) בוטלה הפסילה או הסתיימה תקופת הפסילה, יימחק המידע המתייחס לאותה פסילה ממאגר המידע.",
+  "effect": "יש לכלול במאגר המידע את נתוני הפסילה.",
+  "limits": "נבדק רק סעיף קטן (א), עם הסייגים שב-(ג) ו-(ד). convictedOfDrivingOffence מציין הרשעה בעבירת תעבורה או בעבירה אחרת הכרוכה בנהיגה. disqualifiedDays הוא מספר ימי הפסילה שבית המשפט הטיל בפסק דין אחד; נדרשים יותר מ-60. suspendedNotActivated מציין פסילה על-תנאי שהתנאי בה לא הופעל. cancelledOrEnded מציין שהפסילה בוטלה או הסתיימה, ואז המידע נמחק. תוכן הנתונים ותיקונם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "convictedOfDrivingOffence": "Bool",
+    "disqualifiedDays": "Nat",
+    "suspendedNotActivated": "Bool",
+    "cancelledOrEnded": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(convictedOfDrivingOffence and disqualifiedDays > 60 and not suspendedNotActivated and not cancelledOrEnded) and not otherArrangement",
+  "requires": "convictedOfDrivingOffence",
+  "examples": [
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 61,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": false,
+        "disqualifiedDays": 61,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 61,
+        "suspendedNotActivated": true,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 61,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 60,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 59,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 62,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrivingOffence": true,
+        "disqualifiedDays": 61,
+        "suspendedNotActivated": false,
+        "cancelledOrEnded": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

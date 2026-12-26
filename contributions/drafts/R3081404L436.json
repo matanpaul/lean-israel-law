@@ -1,0 +1,367 @@
+{
+  "source": "R3081404L436:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "החליטה קופת חולים לסגור מרפאה או להפסיק התקשרות למתן שירות רפואי, לא תעשה כן, אלא לאחר שחלפו שלושה חודשים לפחות, מן המועד שבו מסרה על כך הודעה כמפורט להלן -",
+  "effect": "Section 23A(a): a health fund that decided to close a clinic, or to end an engagement for a medical service, may do so only after at least three months have passed from its notice to the Director General and to the insured concerned. The rule tests whether one closure or ending that was carried out came too early.",
+  "limits": "All facts concern one closure of one clinic, or one ending of one engagement, by one health fund. actionDay, directorNoticeDay, insuredNoticeDay and threeMonthDay are whole days on one shared count, starting at 1 on a day no later than any of them; 0 means the step has not happened. fundDecided means the fund itself decided on the step; a cessation it only learned of falls under s.23A(b), which is not tested. clinicClosure means closing a clinic, a building held by the fund where health services under this Law are given (s.29B(c)(1)). engagementEnding means ending an engagement for providing the service, including not renewing it. familyPediatricNurseOrLab and onlyOfItsKindInLocality follow the definition of medical service in s.23A(d): a service given by a family doctor, pediatrician, nurse or laboratory that is the only one of its kind given by the fund or on its behalf in the same locality. For a clinic closure they mean that such a service was given in that clinic; whether closing a clinic with no such service also requires notice and waiting is left open. actionDay is the day the clinic was actually closed or the engagement actually ended, not the day of the decision. directorNoticeDay is the day the fund gave the notice, for s.5B, to the Director General or a person he authorised. insuredNoticeDay is the day the notice had been given to every insured who received a medical service in that clinic or under that engagement in the half year before the notice; if there was no such insured, enter directorNoticeDay. threeMonthDay is the date three calendar months after the later notice day (the same day of the month, or the last day of a shorter month), which is 89 to 92 days after it; other values make the rule claim nothing. Whether the fund may act on threeMonthDay itself is left open, and a shift for a rest day is not tested. wordingInForce means s.23A as staged applied to this step; the commencement of the amendment that added it is not checked. The regulations under s.23A(c), including how and with what content notice is given, the right to move to another fund (s.5B) and any remedy are not tested. A false result does not show that the closure or ending was lawful.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "fundDecided": "Bool",
+    "clinicClosure": "Bool",
+    "engagementEnding": "Bool",
+    "familyPediatricNurseOrLab": "Bool",
+    "onlyOfItsKindInLocality": "Bool",
+    "actionDay": "Nat",
+    "directorNoticeDay": "Nat",
+    "insuredNoticeDay": "Nat",
+    "threeMonthDay": "Nat"
+  },
+  "when": "wordingInForce and fundDecided and (clinicClosure or engagementEnding) and familyPediatricNurseOrLab and onlyOfItsKindInLocality and actionDay >= 1 and (directorNoticeDay == 0 or insuredNoticeDay == 0 or (threeMonthDay >= directorNoticeDay + 89 and threeMonthDay >= insuredNoticeDay + 89 and (threeMonthDay <= directorNoticeDay + 92 or threeMonthDay <= insuredNoticeDay + 92) and actionDay < threeMonthDay))",
+  "requires": "fundDecided and onlyOfItsKindInLocality and actionDay >= 1",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4090,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4200,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": false,
+        "engagementEnding": true,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4050,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": false,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": false,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": false,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": false,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4089,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 0,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4500,
+        "directorNoticeDay": 0,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4090
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4500,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 0,
+        "threeMonthDay": 4090
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4100,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4030,
+        "threeMonthDay": 4120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4100,
+        "directorNoticeDay": 4030,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4088,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4089
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4050,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4088
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4091,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4092
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4050,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4093
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 1,
+        "directorNoticeDay": 0,
+        "insuredNoticeDay": 0,
+        "threeMonthDay": 4090
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4092,
+        "directorNoticeDay": 4001,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4093
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4092,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4001,
+        "threeMonthDay": 4093
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4050,
+        "directorNoticeDay": 4001,
+        "insuredNoticeDay": 4000,
+        "threeMonthDay": 4089
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "fundDecided": true,
+        "clinicClosure": true,
+        "engagementEnding": false,
+        "familyPediatricNurseOrLab": true,
+        "onlyOfItsKindInLocality": true,
+        "actionDay": 4050,
+        "directorNoticeDay": 4000,
+        "insuredNoticeDay": 4001,
+        "threeMonthDay": 4089
+      },
+      "supports": false
+    }
+  ]
+}

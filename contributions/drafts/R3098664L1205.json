@@ -1,0 +1,107 @@
+{
+  "source": "R3098664L1205:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 26ח]] רשאי לטעון את טענותיו בכתב לפני הממונה, לעניין הכוונה להטיל עליו עיצום כספי, סכומו או קיומו של פטור מביצוע התאמת נגישות מסוימת שהמפר קיבל או זכאי לו לפי חוק זה או לפי הוראות הנגישות שלפי [[חוק התכנון והבנייה]], בתוך 30 ימים ממועד מסירת ההודעה; הממונה רשאי להאריך את התקופה האמורה מטעמים מיוחדים שיירשמו.",
+  "effect": "הטיעון בכתב הוגש בתוך התקופה.",
+  "limits": "noticeDelivered מציין שנמסרה למפר הודעה על כוונת חיוב. writtenArguments מציין שהטענות הוגשו לממונה בכתב. daysSinceNotice הוא מספר הימים ממסירת ההודעה ועד ההגשה, והתקופה היא 30 ימים. extensionDays הוא מספר ימי ההארכה שנתן הממונה מטעמים מיוחדים שנרשמו, ואפס אם לא ניתנה. תוכן הטענות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "writtenArguments": "Bool",
+    "daysSinceNotice": "Nat",
+    "extensionDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(noticeDelivered and writtenArguments and daysSinceNotice <= 30 + extensionDays) and not otherArrangement",
+  "requires": "noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 30,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "writtenArguments": true,
+        "daysSinceNotice": 30,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": false,
+        "daysSinceNotice": 30,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 31,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 29,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 40,
+        "extensionDays": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 41,
+        "extensionDays": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 39,
+        "extensionDays": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenArguments": true,
+        "daysSinceNotice": 30,
+        "extensionDays": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L3168:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "שר התחבורה יפטור בעל רכב מאגרת רישום או מאגרת רישיון או יורה להחזיר לו אגרה כאמור ששילם, אם שוכנע כי הפטור או ההחזר מוצדקים בשל זכות לאגרה מופחתת שלא מומשה.",
+  "effect": "השר יפטור מהאגרה או יורה להחזירה.",
+  "limits": "vehicleOwner מציין בעל רכב. unusedReducedRight מציין זכות לאגרה מופחתת שלא מומשה, ו-ministerConvinced שהשר שוכנע שהפטור או ההחזר מוצדקים בשלה. registrationFee ו-licenceFee מציינים אגרת רישום או אגרת רישיון; די באחת. הבחירה בין פטור להחזר וגובה הסכום אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleOwner": "Bool",
+    "unusedReducedRight": "Bool",
+    "ministerConvinced": "Bool",
+    "registrationFee": "Bool",
+    "licenceFee": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleOwner and unusedReducedRight and ministerConvinced and (registrationFee or licenceFee)) and not otherArrangement",
+  "requires": "vehicleOwner",
+  "examples": [
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": true,
+        "ministerConvinced": true,
+        "registrationFee": true,
+        "licenceFee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleOwner": false,
+        "unusedReducedRight": true,
+        "ministerConvinced": true,
+        "registrationFee": true,
+        "licenceFee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": false,
+        "ministerConvinced": true,
+        "registrationFee": true,
+        "licenceFee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": true,
+        "ministerConvinced": false,
+        "registrationFee": true,
+        "licenceFee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": true,
+        "ministerConvinced": true,
+        "registrationFee": false,
+        "licenceFee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": true,
+        "ministerConvinced": true,
+        "registrationFee": false,
+        "licenceFee": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleOwner": true,
+        "unusedReducedRight": true,
+        "ministerConvinced": true,
+        "registrationFee": true,
+        "licenceFee": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

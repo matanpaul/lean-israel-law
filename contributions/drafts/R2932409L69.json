@@ -1,0 +1,87 @@
+{
+  "source": "R2932409L69:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "או מצבו מחייב טיפול רפואי או שאיבד את כשרו לעבודה שלושה ימים לפחות",
+  "effect": "This work injury falls within the notice duty of section 8.",
+  "limits": "Assumes the injury happened at work and the person was insured under Part B of the Law. The quote covers the death, medical-treatment, and three-day-incapacity triggers; the duty is stated as notice to the institute as soon as possible on the prescribed form. Not modeled: who must give notice (section 9), employer confirmation (section 10), medical certificate (section 11), and the sanction for non-notice (section 12), which is discretionary and not implied by the effect. The source does not define 'medical treatment' or how days of incapacity are counted, so the model takes the facts as given. Death is modeled as an independent trigger, which follows the text but still depends on the insured-person input. The wikitext link to Part B is not part of the quote. Amendment history (תיקון: תשי\"ט) is not checked against the current version. A failed test leaves other grounds open.",
+  "facts": {
+    "insured": "Bool",
+    "workInjury": "Bool",
+    "needsMedicalTreatment": "Bool",
+    "deathFromInjury": "Bool",
+    "daysUnableToWork": "Nat"
+  },
+  "when": "insured and workInjury and (deathFromInjury or needsMedicalTreatment or daysUnableToWork >= 3)",
+  "requires": "workInjury",
+  "examples": [
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "needsMedicalTreatment": true,
+        "deathFromInjury": false,
+        "daysUnableToWork": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "needsMedicalTreatment": false,
+        "deathFromInjury": false,
+        "daysUnableToWork": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "needsMedicalTreatment": false,
+        "deathFromInjury": false,
+        "daysUnableToWork": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "needsMedicalTreatment": false,
+        "deathFromInjury": true,
+        "daysUnableToWork": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insured": false,
+        "workInjury": true,
+        "needsMedicalTreatment": true,
+        "deathFromInjury": false,
+        "daysUnableToWork": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": false,
+        "needsMedicalTreatment": true,
+        "deathFromInjury": false,
+        "daysUnableToWork": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insured": true,
+        "workInjury": true,
+        "needsMedicalTreatment": false,
+        "deathFromInjury": false,
+        "daysUnableToWork": 0
+      },
+      "supports": false
+    }
+  ]
+}

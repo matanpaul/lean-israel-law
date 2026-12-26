@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L7391:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוכחת עמידת המערכת בדרישות המפורטות, תהיה באמצעות קבלת אישור מאחד מאלה:\n: (1) מעבדה מוסמכת;\n: (2) מעבדה לבדיקת רכב או חלקיו שהוסמכה ואושרה לפי דירקטיבה ‎2007/46/EC, על עדכוניה;\n: (3) יצרן הרכב, כי הוא מתקין את המערכת ברכבים שהוא מייצר בקו הייצור.",
+  "effect": "The approval received is a listed means of proving that the forward collision warning system meets the detailed requirements of item 29 of the Second Schedule.",
+  "limits": "Covers only the proof-by-approval clause of item 29. It does not decide whether the system actually meets electromagnetic compatibility, model adaptation, ECE 131 or EU 347/2012 requirements, or whether the system may be installed or the vehicle registered. Lab accreditation or authorization, the authenticity and validity of the approval, and its applicability to the specific system and vehicle are external judgments. It is assumed that a laboratory approval must address compliance with the detailed requirements. The words 'that it installs the system in vehicles it manufactures on the production line' are read as the required content of the vehicle manufacturer's approval only (item 3), with no separate compliance statement required from the manufacturer. Items 31 (and regulation 364H) set separate rules that are not modelled. A false result means only that this passage does not support the conclusion.",
+  "facts": {
+    "approvalReceived": "Bool",
+    "issuerIsAccreditedLab": "Bool",
+    "issuerIsDirectiveAuthorizedVehicleLab": "Bool",
+    "issuerIsVehicleManufacturer": "Bool",
+    "labApprovalCoversRequirements": "Bool",
+    "manufacturerStatesLineInstallation": "Bool"
+  },
+  "when": "approvalReceived and (((issuerIsAccreditedLab or issuerIsDirectiveAuthorizedVehicleLab) and labApprovalCoversRequirements) or (issuerIsVehicleManufacturer and manufacturerStatesLineInstallation))",
+  "requires": "approvalReceived and (issuerIsAccreditedLab or issuerIsDirectiveAuthorizedVehicleLab or issuerIsVehicleManufacturer)",
+  "examples": [
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": true,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": false,
+        "labApprovalCoversRequirements": true,
+        "manufacturerStatesLineInstallation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": false,
+        "issuerIsDirectiveAuthorizedVehicleLab": true,
+        "issuerIsVehicleManufacturer": false,
+        "labApprovalCoversRequirements": true,
+        "manufacturerStatesLineInstallation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": false,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": true,
+        "labApprovalCoversRequirements": false,
+        "manufacturerStatesLineInstallation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": false,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": true,
+        "labApprovalCoversRequirements": true,
+        "manufacturerStatesLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": true,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": false,
+        "labApprovalCoversRequirements": false,
+        "manufacturerStatesLineInstallation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalReceived": true,
+        "issuerIsAccreditedLab": false,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": false,
+        "labApprovalCoversRequirements": true,
+        "manufacturerStatesLineInstallation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalReceived": false,
+        "issuerIsAccreditedLab": true,
+        "issuerIsDirectiveAuthorizedVehicleLab": false,
+        "issuerIsVehicleManufacturer": false,
+        "labApprovalCoversRequirements": true,
+        "manufacturerStatesLineInstallation": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L6515:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "כפל רישיון רכב או כפל אישור - 12 שקלים חדשים",
+  "effect": "The base item-16 fee for a duplicate vehicle license or approval is 12 NIS.",
+  "limits": "States only the base fee in the 12 NIS line. Does not model the 32 NIS surcharge for branch-clerk service, the trade-license fee of 164 NIS, or the total payable. Assumes the request is a duplicate (כפל). The line says 'כפל אישור' generically, so whether it covers every approval named in the heading (including duplicate change-of-ownership approval) is unresolved; the vehicleLicenseOrApproval fact is read broadly and should be checked. Amounts are as of the pinned revision and may have changed. Does not address other fee items such as §15א or §19.",
+  "facts": {
+    "duplicateRequest": "Bool",
+    "vehicleLicenseOrApproval": "Bool",
+    "tradeLicense": "Bool"
+  },
+  "when": "duplicateRequest and vehicleLicenseOrApproval and not tradeLicense",
+  "requires": "duplicateRequest",
+  "examples": [
+    {
+      "input": {
+        "duplicateRequest": true,
+        "vehicleLicenseOrApproval": true,
+        "tradeLicense": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duplicateRequest": false,
+        "vehicleLicenseOrApproval": true,
+        "tradeLicense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duplicateRequest": true,
+        "vehicleLicenseOrApproval": false,
+        "tradeLicense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duplicateRequest": true,
+        "vehicleLicenseOrApproval": true,
+        "tradeLicense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duplicateRequest": true,
+        "vehicleLicenseOrApproval": false,
+        "tradeLicense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duplicateRequest": false,
+        "vehicleLicenseOrApproval": false,
+        "tradeLicense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duplicateRequest": true,
+        "vehicleLicenseOrApproval": true,
+        "tradeLicense": false
+      },
+      "supports": true
+    }
+  ]
+}

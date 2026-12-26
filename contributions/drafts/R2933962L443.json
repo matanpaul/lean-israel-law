@@ -1,0 +1,359 @@
+{
+  "source": "R2933962L443:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(1) מפעיל מעון יום לפעוטות שלא ניתן לגביו רישיון הפעלה או רישיון זמני, או בניגוד לתנאיו, בניגוד להוראות [[סעיף 4(א)]]",
+  "effect": "Tests whether a person's operation of a toddler day care on a given day is the conduct in section 57(1): operating it with neither an operating licence nor a temporary licence, or against the licence conditions, contrary to section 4(a).",
+  "limits": "Covers only the conduct in paragraph (1). The mental element, defences, the penalty (one year's imprisonment or the section 61(a)(2) Penal Law fine, double fine for a corporation), breach of a closure order under paragraph (2) and the effect of administrative sanction proceedings on indictment are not modelled. All facts concern one person, one day care and the day actDayYmd. Days are yyyymmdd; 20190901 is the commencement day in section 74. applicationDayYmd is the day the section 7 regulations began to apply to this day care: its section 75(b) application day, or, if none was set for it, the day the first section 7 regulations took effect. Whether section 4(a) already binds before that day, as section 76 suggests, is open because section 63 speaks of provisions not applying until then, so nothing is claimed for that time. operationStartDayYmd is the first day of this person's continuous operation of this day care up to actDayYmd. operatesToddlerDayCare means the person operates, alone or through another, a place meeting the section 2 definition. excludedBySection61 means section 61 takes it outside this Law. The licence facts mean a licence given to the operator for this day care and in force that day. holdsInitialApproval means a section 76 initial approval in force; nothing is claimed for its holder. permittedUnderSection17 means an approved section 17 permission covers the operation that day. everRequestedApprovalOrLicence means this person has at any time applied for an initial approval or an operating licence for this day care. For an operation that began before the application day, a missing licence is claimed only if no such request was ever made, because sections 76(e) and 77(a) may permit operation until a decision; a breach of conditions is claimed there only for an operating licence. A pending request is not a licence. A false result does not mean the operation is lawful.",
+  "facts": {
+    "actDayYmd": "Nat",
+    "applicationDayYmd": "Nat",
+    "operationStartDayYmd": "Nat",
+    "operatesToddlerDayCare": "Bool",
+    "excludedBySection61": "Bool",
+    "holdsOperatingLicence": "Bool",
+    "holdsTemporaryLicence": "Bool",
+    "contraryToLicenceConditions": "Bool",
+    "holdsInitialApproval": "Bool",
+    "permittedUnderSection17": "Bool",
+    "everRequestedApprovalOrLicence": "Bool"
+  },
+  "when": "applicationDayYmd >= 20190901 and actDayYmd >= applicationDayYmd and operatesToddlerDayCare and not excludedBySection61 and not holdsInitialApproval and not permittedUnderSection17 and ((not holdsOperatingLicence and not holdsTemporaryLicence and (operationStartDayYmd >= applicationDayYmd or not everRequestedApprovalOrLicence)) or (contraryToLicenceConditions and (holdsOperatingLicence or (holdsTemporaryLicence and operationStartDayYmd >= applicationDayYmd))))",
+  "requires": "actDayYmd >= 20190901 and operatesToddlerDayCare and (contraryToLicenceConditions or not (holdsOperatingLicence or holdsTemporaryLicence))",
+  "examples": [
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": true,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": true,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": true,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": true,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": true,
+        "contraryToLicenceConditions": true,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20200101,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": true,
+        "contraryToLicenceConditions": true,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20230901,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": true,
+        "contraryToLicenceConditions": true,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20200101,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": true,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": true,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20200101,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20200101,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20230901,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20230831,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": true,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": true,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": true,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": false,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20230901,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20230901,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20230831,
+        "applicationDayYmd": 20230901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20190901,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actDayYmd": 20240301,
+        "applicationDayYmd": 20190831,
+        "operationStartDayYmd": 20231001,
+        "operatesToddlerDayCare": true,
+        "excludedBySection61": false,
+        "holdsOperatingLicence": false,
+        "holdsTemporaryLicence": false,
+        "contraryToLicenceConditions": false,
+        "holdsInitialApproval": false,
+        "permittedUnderSection17": false,
+        "everRequestedApprovalOrLicence": true
+      },
+      "supports": false
+    }
+  ]
+}

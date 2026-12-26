@@ -1,0 +1,28 @@
+{
+  "source": "R3037792L92:bf79a0798284b2ce91aa1a3522eb8f8a08bcc280bb76d9fb8eb10a4e84dc070a",
+  "quote": "הרישום ללימודים יהיה תמורת דמי רישום אחידים שלא יעלו על 350 שקלים חדשים",
+  "effect": "Tests whether the registration fee an institution charges a candidate is more than section 10 allows because it is above the index-linked ceiling in force on the day of registration.",
+  "limits": "The ceiling is 350 new shekels in 2007 terms, linked to the consumer price index at times set in regulations. linkedCeilingAgorot is the linked ceiling, in agorot, in force on the registration day, and must be worked out outside this rule; the 2026 figure of 484 shekels is an editorial note and is not built in. registrationDay is the day the candidate applied to be admitted, written as a calendar date YYYYMMDD; days before 1 September 2007, when the Law commenced, are not claimed. chargedAgorot is the whole amount charged to that candidate as the price of that registration; whether a particular charge is part of that price is left to the fact. Only the ceiling is tested. The requirement that fees be uniform, including fees that differ between candidates or tracks and reductions, is not tested, nor is the duty to publish the amount. Section 10 applies under section 22ג to paragraph (2) arts institutions; a provision under section 24(ב)(2) that disapplies or changes section 10 for an arts institution blocks this rule. No refund or other remedy is claimed. False does not mean the fee is lawful.",
+  "facts": {
+    "chargedByInstitutionUnderThisLaw": "Bool",
+    "paymentIsFeeForCandidatesRegistration": "Bool",
+    "section10ChangedForItUnderSection24b2": "Bool",
+    "registrationDay": "Nat",
+    "chargedAgorot": "Nat",
+    "linkedCeilingAgorot": "Nat"
+  },
+  "when": "chargedByInstitutionUnderThisLaw and paymentIsFeeForCandidatesRegistration and not section10ChangedForItUnderSection24b2 and registrationDay >= 20070901 and chargedAgorot > linkedCeilingAgorot",
+  "requires": "registrationDay >= 20070901 and chargedAgorot > linkedCeilingAgorot",
+  "examples": [
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 48500, "linkedCeilingAgorot": 48400}, "supports": true},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 48400, "linkedCeilingAgorot": 48400}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 48401, "linkedCeilingAgorot": 48400}, "supports": true},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 40000, "linkedCeilingAgorot": 48400}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20070901, "chargedAgorot": 35100, "linkedCeilingAgorot": 35000}, "supports": true},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20070901, "chargedAgorot": 35000, "linkedCeilingAgorot": 35000}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20070831, "chargedAgorot": 35100, "linkedCeilingAgorot": 35000}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": false, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 48500, "linkedCeilingAgorot": 48400}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": false, "section10ChangedForItUnderSection24b2": false, "registrationDay": 20260301, "chargedAgorot": 48500, "linkedCeilingAgorot": 48400}, "supports": false},
+    {"input": {"chargedByInstitutionUnderThisLaw": true, "paymentIsFeeForCandidatesRegistration": true, "section10ChangedForItUnderSection24b2": true, "registrationDay": 20260301, "chargedAgorot": 48500, "linkedCeilingAgorot": 48400}, "supports": false}
+  ]
+}

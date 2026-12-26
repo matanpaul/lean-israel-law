@@ -1,0 +1,79 @@
+{
+  "source": "R3102686L525:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "רוחבו 80 ס\"מ ואורכו 180 ס\"מ, לפחות",
+  "effect": "The padded surface meets the minimum size in §26(1)(a).",
+  "limits": "Models only the minimum width and length of the padded surface in a required accessible changing station. The station requirement itself comes from §25(3), which is not in this passage, so stationRequired is an external input. The soft 90 cm width preference ('במידת האפשר') is not modeled. Exemptions under §6(b) are not modeled. Under §26(5), an exempted surface may be 80 by 120 cm, so a shorter surface may still be lawful and the rule does not decide that case. Sub-clauses (1)(b) to (d), (2) to (5) and the 'existing hospital' context are not evaluated. Pad thickness and the bed's type are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "stationRequired": "Bool",
+    "padded": "Bool",
+    "widthCm": "Nat",
+    "lengthCm": "Nat"
+  },
+  "when": "stationRequired and padded and widthCm >= 80 and lengthCm >= 180",
+  "requires": "padded",
+  "examples": [
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": true,
+        "widthCm": 80,
+        "lengthCm": 180
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": true,
+        "widthCm": 90,
+        "lengthCm": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": true,
+        "widthCm": 79,
+        "lengthCm": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": true,
+        "widthCm": 80,
+        "lengthCm": 179
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": true,
+        "widthCm": 80,
+        "lengthCm": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stationRequired": false,
+        "padded": true,
+        "widthCm": 90,
+        "lengthCm": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stationRequired": true,
+        "padded": false,
+        "widthCm": 90,
+        "lengthCm": 200
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "source": "R2933962L114:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "תוקפו של רישיון הפעלה שניתן למבקש לראשונה יהיה לשנה, ורשאי הממונה לחדש את תוקפו לתקופה נוספת של שנתיים, לאחר מכן לתקופה נוספת של שלוש שנים ולאחר מכן לתקופות נוספות שלא יעלו על ארבע שנים כל אחת; רישיון הפעלה שניתן למבקש לאחר שחלפה שנה או יותר מתום תקופת תוקפו של רישיון הפעלה קודם שניתן לו, יראו אותו לעניין סעיף זה כרישיון שניתן למבקש לראשונה.",
+  "effect": "תקופת הרישיון חורגת מהמותר בסעיף 10.",
+  "limits": "operatingLicence מציין רישיון הפעלה רגיל, ולא רישיון זמני. stage הוא שלב הרישיון: 1 לרישיון ראשון, 2 לחידוש הראשון, 3 לחידוש השני, 4 ומעלה לחידושים הבאים; רישיון שניתן שנה או יותר אחרי תום הקודם נחשב שוב ראשון. periodMonths היא התקופה בחודשים. נבדק רק הגבול העליון: 12 חודשים בשלב 1, 24 בשלב 2, 36 בשלב 3 ו-48 בכל שלב אחר כך. הערך 0 אינו שלב תקין והכלל אינו מכריע לגביו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "operatingLicence": "Bool",
+    "stage": "Nat",
+    "periodMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(operatingLicence and ((stage == 1 and periodMonths > 12) or (stage == 2 and periodMonths > 24) or (stage == 3 and periodMonths > 36) or (stage >= 4 and periodMonths > 48))) and not otherArrangement",
+  "requires": "operatingLicence and stage >= 1",
+  "examples": [
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 1,
+        "periodMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": false,
+        "stage": 1,
+        "periodMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 1,
+        "periodMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 1,
+        "periodMonths": 14,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 0,
+        "periodMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 0,
+        "periodMonths": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 2,
+        "periodMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 2,
+        "periodMonths": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 2,
+        "periodMonths": 26,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 3,
+        "periodMonths": 36,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 3,
+        "periodMonths": 37,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 3,
+        "periodMonths": 38,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 4,
+        "periodMonths": 48,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 4,
+        "periodMonths": 49,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 5,
+        "periodMonths": 48,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 5,
+        "periodMonths": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatingLicence": true,
+        "stage": 1,
+        "periodMonths": 13,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

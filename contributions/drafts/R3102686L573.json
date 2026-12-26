@@ -1,0 +1,55 @@
+{
+  "source": "R3102686L573:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בבית שימוש שמשרת חדר אשפוז שאינו חדר אשפוז מיוחד, יימצא מאחז יד קבוע בצורת L מצדה האחד של האסלה",
+  "effect": "A fixed L-shaped grab bar must be installed on one side of the toilet.",
+  "limits": "Assumes section 1 applies: an existing hospital and a toilet serving an inpatient room that is not a special inpatient room. Whether a room is special is taken as given in servesNonSpecialRoom and is not checked further. The grab bar dimensions, height and the referenced standard in sub-items (1) to (3) are not checked, so this effect is about presence only. Under sub-item (c)(1), a bar that existed before the start date is deemed compliant, so an older bar satisfies this effect even without the dimension check. The risk exemption in sub-item (c)(2) is modeled as riskPresent, but risk is undefined in the passage and its determination is left to the hospital. The permissive wording 'אפשר שלא' is read as an exemption from the duty. Shower bars under sub-item (b) and the hanger rule in sub-item (d) are out of scope. A failed test leaves other grounds open.",
+  "facts": {
+    "servesNonSpecialRoom": "Bool",
+    "riskPresent": "Bool",
+    "hasToilet": "Bool"
+  },
+  "when": "servesNonSpecialRoom and not riskPresent and hasToilet",
+  "requires": "hasToilet",
+  "examples": [
+    {
+      "input": {
+        "servesNonSpecialRoom": true,
+        "riskPresent": false,
+        "hasToilet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesNonSpecialRoom": false,
+        "riskPresent": false,
+        "hasToilet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesNonSpecialRoom": true,
+        "riskPresent": true,
+        "hasToilet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesNonSpecialRoom": true,
+        "riskPresent": false,
+        "hasToilet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesNonSpecialRoom": false,
+        "riskPresent": true,
+        "hasToilet": false
+      },
+      "supports": false
+    }
+  ]
+}

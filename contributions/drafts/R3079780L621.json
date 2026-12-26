@@ -1,0 +1,189 @@
+{
+  "source": "R3079780L621:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "מתן הסכמה לטיפול רפואי המנוי [[בתוספת הראשונה לחוק זכויות החולה]]",
+  "effect": "Tests whether a foster parent has no authority under this law to consent, for the foster child, to a medical treatment listed in the First Schedule to the Patient's Rights Law.",
+  "limits": "All inputs concern one person, one child and one proposed consent on one day. The quoted item only names a matter; the lack of authority comes from section 43(ו), which applies to the matters in the Second Schedule. holdsFosterLicence: this person holds a foster licence under the law, including one deemed held under section 92. lawfullyReceivedThisChild: this same person lawfully received this child into his care for foster care (section 2, אומן). treatmentInPatientRightsSchedule1: the consent is to a medical treatment for this child that the First Schedule to the Patient's Rights Law lists on that day; the list is in that law and is not modelled. appointedChildsGuardian: this person was appointed this child's guardian; section 43(ח) then gives him a guardian's rights and duties, subject to the appointment order or court decision, and the rule claims nothing. An appointment only as guardian for a legal proceeding under section 43(ה)(2) is not counted. otherProvisionGivesPower: another law, or a court direction (for example in confidential foster care under section 34(ג)), gives this person power over this consent; section 43(ו) leaves other law on these matters untouched. orphanOfBothParentsFromHostileAct: the care is that of an orphan of both parents who died from a hostile act as section 88 describes; the rule claims nothing for such care, whenever it began. placedWithOwnParentForParentingSkills: this is a placement that section 89 excludes, of a child with his parent in a family setting to teach or assess parenting skills. consentDayYmd is the calendar date, written YYYYMMDD, on which the consent would be given. wordingStartDayYmd is the first date, written YYYYMMDD, from which section 43(ו) and item 4 applied in the wording staged here; item 4 is tagged as amended in 5784 (תשפ\"ד) and section 43 in תשפ\"ד-2, and the commencement days of those amendments are not in the source. The rule also claims nothing if that date is put before 6.12.2016, the day the law commenced. A false result is no finding that the foster parent may consent. A true result does not say who may consent, whether treatment may be given without consent (for example in an emergency), or what the foster mentor must do under section 43(ז).",
+  "facts": {
+    "holdsFosterLicence": "Bool",
+    "lawfullyReceivedThisChild": "Bool",
+    "treatmentInPatientRightsSchedule1": "Bool",
+    "appointedChildsGuardian": "Bool",
+    "otherProvisionGivesPower": "Bool",
+    "orphanOfBothParentsFromHostileAct": "Bool",
+    "placedWithOwnParentForParentingSkills": "Bool",
+    "consentDayYmd": "Nat",
+    "wordingStartDayYmd": "Nat"
+  },
+  "when": "holdsFosterLicence and lawfullyReceivedThisChild and treatmentInPatientRightsSchedule1 and not appointedChildsGuardian and not otherProvisionGivesPower and not orphanOfBothParentsFromHostileAct and not placedWithOwnParentForParentingSkills and wordingStartDayYmd >= 20161206 and consentDayYmd >= wordingStartDayYmd",
+  "requires": "treatmentInPatientRightsSchedule1 and not appointedChildsGuardian and consentDayYmd >= 20161206",
+  "examples": [
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": false,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": true,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": true,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": true,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": false,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": false,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20250510,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20240301,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20240229,
+        "wordingStartDayYmd": 20240301,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161206,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsFosterLicence": true,
+        "lawfullyReceivedThisChild": true,
+        "treatmentInPatientRightsSchedule1": true,
+        "consentDayYmd": 20161206,
+        "wordingStartDayYmd": 20161205,
+        "appointedChildsGuardian": false,
+        "otherProvisionGivesPower": false,
+        "orphanOfBothParentsFromHostileAct": false,
+        "placedWithOwnParentForParentingSkills": false
+      },
+      "supports": false
+    }
+  ]
+}

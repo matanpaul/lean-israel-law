@@ -1,0 +1,189 @@
+{
+  "source": "R2933962L230:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "(א) השר רשאי לבטל הסמכה שנתן לבודק או למומחה או להתלותה לתקופה שיקבע, לאחר שנתן לבודק או למומחה הזדמנות לטעון את טענותיו, בהתקיים אחד מאלה:\n:: (1) ההסמכה ניתנה על יסוד מידע כוזב או שגוי;\n:: (2) חדל להתקיים תנאי מהתנאים למתן ההסמכה לפי [[סעיף 22(א)]];\n:: (3) הופר תנאי מתנאי ההסמכה או הופרה הוראה מההוראות לפי [[פרק זה]];\n:: (4) קיימות נסיבות מיוחדות שבשלהן הבודק או המומחה אינו ראוי להיות בודק או מומחה;\n:: (5) עבודת הבודק או המומחה אינה מבוצעת ברמה מקצועית נאותה.\n: (ב) השר לא יבטל הסמכה ולא יתלה אותה, לפי הוראות סעיף קטן (א)(2) או (3), אלא לאחר שדרש מהבודק או מהמומחה לקיים את התנאי או ההוראה שחדלו להתקיים או שהופרו כאמור באותו סעיף קטן, או לתקן את הטעון תיקון, באופן ובתוך המועד שהורה, והוא לא עשה כן; ביטול ההסמכה או התלייתה יכול שייעשו בלא דרישה כאמור אם לא ניתן לקיים את התנאי או ההוראה שחדלו להתקיים או שהופרו.",
+  "effect": "השר רשאי לבטל את ההסמכה או להתלותה.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). certificationHeld מציין בודק או מומחה בעל הסמכה. heard מציין שניתנה לו הזדמנות לטעון את טענותיו. falseInformation מציין אישור שניתן על יסוד מידע כוזב או שגוי; specialUnfitness נסיבות מיוחדות שבשלהן אינו ראוי; poorProfessionalLevel עבודה שאינה ברמה מקצועית נאותה. conditionFailedOrBreached מציין שחדל להתקיים תנאי, או שהופרו תנאי או הוראה, ואז נדרש גם אחד מאלה: demandIgnored, דרישה לתקן שלא מולאה במועד, או cannotComply, שלא ניתן לקיים את התנאי או ההוראה. זו סמכות שבשיקול דעת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "certificationHeld": "Bool",
+    "heard": "Bool",
+    "falseInformation": "Bool",
+    "specialUnfitness": "Bool",
+    "poorProfessionalLevel": "Bool",
+    "conditionFailedOrBreached": "Bool",
+    "demandIgnored": "Bool",
+    "cannotComply": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(certificationHeld and heard and (falseInformation or specialUnfitness or poorProfessionalLevel or (conditionFailedOrBreached and (demandIgnored or cannotComply)))) and not otherArrangement",
+  "requires": "certificationHeld and heard",
+  "examples": [
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": true,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificationHeld": false,
+        "heard": true,
+        "falseInformation": true,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": false,
+        "falseInformation": true,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": true,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": true,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": true,
+        "demandIgnored": true,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": true,
+        "demandIgnored": false,
+        "cannotComply": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": true,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": true,
+        "cannotComply": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": false,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificationHeld": true,
+        "heard": true,
+        "falseInformation": true,
+        "specialUnfitness": false,
+        "poorProfessionalLevel": false,
+        "conditionFailedOrBreached": false,
+        "demandIgnored": false,
+        "cannotComply": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

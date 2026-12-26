@@ -1,0 +1,95 @@
+{
+  "source": "R3085783L1413:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "ועדת המשמעת רשאית, נוסף על האמור [[בסעיפים 182]] [[ו־183]] –\n: (1) לחייב את הנקבל בתשלום הוצאות ההליכים למדינה או למתלונן בסכום שתורה ולא יעלה על סכום או שיעור שקבע שר המשפטים, אם שוכנעה שניהל את ההגנה שלו באופן טרדני או קנטרני;\n: (2) לחייב את המתלונן בתשלום הוצאות ההליכים למדינה או לנקבל בסכום שתורה ולא יעלה על סכום או שיעור שקבע שר המשפטים, אם זוכה הנקבל והוועדה מצאה שהתלונה הוגשה לשם קנטור או בלא יסוד;",
+  "effect": "ועדת המשמעת רשאית לחייב את המתלונן בסכום ההוצאות הנבדק.",
+  "limits": "נבדקת רק פסקה (2). respondentAcquitted מציין שהנקבל זוכה. complaintVexatious ו-complaintBaseless מציינים שהוועדה מצאה שהתלונה הוגשה לשם קנטור או בלא יסוד; די באחד. orderedShekels הוא סכום ההוצאות, ו-ministerCapShekels התקרה שקבע שר המשפטים, או תוצאת השיעור שקבע. אם לא נקבעה תקרה, הכלל אינו מכריע. חיוב הנקבל או המדינה לפי הפסקאות האחרות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "respondentAcquitted": "Bool",
+    "complaintVexatious": "Bool",
+    "complaintBaseless": "Bool",
+    "orderedShekels": "Nat",
+    "ministerCapShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(respondentAcquitted and (complaintVexatious or complaintBaseless) and orderedShekels <= ministerCapShekels) and not otherArrangement",
+  "requires": "respondentAcquitted",
+  "examples": [
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": true,
+        "complaintBaseless": false,
+        "orderedShekels": 1000,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "respondentAcquitted": false,
+        "complaintVexatious": true,
+        "complaintBaseless": false,
+        "orderedShekels": 1000,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": false,
+        "complaintBaseless": false,
+        "orderedShekels": 1000,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": false,
+        "complaintBaseless": true,
+        "orderedShekels": 1000,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": true,
+        "complaintBaseless": false,
+        "orderedShekels": 1001,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": true,
+        "complaintBaseless": false,
+        "orderedShekels": 999,
+        "ministerCapShekels": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "respondentAcquitted": true,
+        "complaintVexatious": true,
+        "complaintBaseless": false,
+        "orderedShekels": 1000,
+        "ministerCapShekels": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

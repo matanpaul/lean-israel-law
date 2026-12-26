@@ -1,0 +1,56 @@
+{
+  "source": "R2932109L102:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "וסת מים חמים יותקן למניעת כוויות ובו תרמוסטט חשמלי שיכוון לטמפרטורה שלא תעלה על 45 מעלות צלזיוס",
+  "effect": "An electric hot-water thermostat set to 45 degrees Celsius or lower meets the thermostat requirement of this clause.",
+  "limits": "Covers only the thermostat clause of §9(ב). Does not cover the separate duty to supply hot water during all operating hours. The clause ends with 'ובכפוף להוראות כל דין', so any other applicable law may impose stricter limits; this draft does not check them. Assumes the setpoint is a whole number of degrees Celsius; fractional readings are not modelled. Assumes the regulator is the thermostat itself and that 'electric' is established by the installed equipment. Does not verify that the thermostat is installed where it actually limits burns, and does not address the 'למניעת כוויות' purpose beyond the setpoint. A failed test leaves other grounds open.",
+  "facts": {
+    "electricThermostat": "Bool",
+    "setpointCelsius": "Nat"
+  },
+  "when": "electricThermostat and setpointCelsius <= 45",
+  "requires": "electricThermostat",
+  "examples": [
+    {
+      "input": {
+        "electricThermostat": true,
+        "setpointCelsius": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electricThermostat": true,
+        "setpointCelsius": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricThermostat": true,
+        "setpointCelsius": 38
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electricThermostat": false,
+        "setpointCelsius": 38
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricThermostat": false,
+        "setpointCelsius": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricThermostat": true,
+        "setpointCelsius": 60
+      },
+      "supports": false
+    }
+  ]
+}

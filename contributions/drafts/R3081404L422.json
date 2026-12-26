@@ -1,0 +1,189 @@
+{
+  "source": "R3081404L422:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "מידע שהועבר לקופת החולים לפי [[חוק ניוד מידע רפואי, התשפ\"ד-2024]], יוצג כאמור בסעיף קטן (א), ובלבד שהועבר למטרת הצגתו, והכול בהתאם לרשימת מקורות המידע המנוהלת לגבי המבוטח במערכת לניהול הרשאות הגישה כאמור [[בסעיף 17(ב) לחוק האמור]].",
+  "effect": "Section 21E: from 24 January 2028 a health fund must show an insured, digitally in the insured's personal area on the fund's website, medical information about the insured that was transferred to it under the Medical Information Mobility Law for display, in line with the insured's list of information sources. The rule tests whether one item must be shown.",
+  "limits": "All facts concern one body, one person and one item of information. testedDay is the day on which it is asked whether the item must be shown, written as yyyymmdd. The staged text applies s.21E from 24 January 2028; for earlier days the rule claims nothing, and a later change to that date is not checked. isHealthFund or isDentalCorporation: either is enough; a dedicated dental corporation is included through s.32F. insuredThere means the person is entitled to services under this Law and registered with that body. excludedSoldier means a soldier to whom s.55(a) says this Law does not apply on that day. medicalInfoAboutInsured means the item is medical information about that person. transferredUnderMobilityLaw means it was transferred to that body under the Medical Information Mobility Law, 2024, which was not read. transferredForDisplay means displaying it was a purpose of that transfer. accordsWithSourceList means showing it fits the list of information sources managed for this person in the access-permission management system (s.17(b) of that law). The date of the transfer is not limited: an item transferred before 24 January 2028 is treated the same on a later day. The rule states that the item must be shown and does not test whether the website service does so, how soon after transfer, or with what security. Information the body holds from its own records or received another way, and other rights of access to it, are not tested. A false result does not show that the information may be withheld.",
+  "facts": {
+    "testedDay": "Nat",
+    "isHealthFund": "Bool",
+    "isDentalCorporation": "Bool",
+    "insuredThere": "Bool",
+    "excludedSoldier": "Bool",
+    "medicalInfoAboutInsured": "Bool",
+    "transferredUnderMobilityLaw": "Bool",
+    "transferredForDisplay": "Bool",
+    "accordsWithSourceList": "Bool"
+  },
+  "when": "testedDay >= 20280124 and (isHealthFund or isDentalCorporation) and insuredThere and not excludedSoldier and medicalInfoAboutInsured and transferredUnderMobilityLaw and transferredForDisplay and accordsWithSourceList",
+  "requires": "testedDay >= 20280124 and transferredForDisplay and accordsWithSourceList",
+  "examples": [
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDay": 20280124,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDay": 20280123,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20261225,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": false,
+        "isDentalCorporation": true,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": false,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": false,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": true,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": false,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": false,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": false,
+        "accordsWithSourceList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDay": 20280301,
+        "isHealthFund": true,
+        "isDentalCorporation": false,
+        "insuredThere": true,
+        "excludedSoldier": false,
+        "medicalInfoAboutInsured": true,
+        "transferredUnderMobilityLaw": true,
+        "transferredForDisplay": true,
+        "accordsWithSourceList": false
+      },
+      "supports": false
+    }
+  ]
+}

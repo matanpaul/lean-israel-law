@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L321:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מקום שתקנות אלה מטילות על אדם חובה למסור הודעה או לעשות פעולה, תימסר ההודעה או תיעשה הפעולה תוך 15 יום, זולת אם יש בתקנות אלה הוראה מפורשת אחרת.",
+  "effect": "האדם איחר במסירת ההודעה או בביצוע הפעולה.",
+  "limits": "dutyUnderRegulations מציין חובה לפי תקנות התעבורה למסור הודעה או לעשות פעולה. expressDeadline מציין שבתקנות יש הוראה מפורשת אחרת לגבי המועד. performed מציין שהחובה בוצעה. daysSinceDuty הוא מספר הימים מאז שנוצרה החובה; המועד הכללי הוא 15 ימים. תחילת המניין נקבעת מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "dutyUnderRegulations": "Bool",
+    "expressDeadline": "Bool",
+    "performed": "Bool",
+    "daysSinceDuty": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(dutyUnderRegulations and not expressDeadline and not performed and daysSinceDuty > 15) and not otherArrangement",
+  "requires": "dutyUnderRegulations",
+  "examples": [
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 16,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": false,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 16,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": true,
+        "performed": false,
+        "daysSinceDuty": 16,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": true,
+        "daysSinceDuty": 16,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 15,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 14,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 17,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyUnderRegulations": true,
+        "expressDeadline": false,
+        "performed": false,
+        "daysSinceDuty": 16,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

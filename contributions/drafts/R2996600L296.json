@@ -1,0 +1,199 @@
+{
+  "source": "R2996600L296:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(א) עמותה מוכרת שהסכימה למסירת ילד למבקש תהיה אפוטרופוס על הילד ויהיו לה, עד למתן צו אימוץ או עד להחלטה אחרת של בית המשפט, זכויות, חובות וסמכויות כשל הורה.",
+  "effect": "Tests whether a recognised association that consented to handing a child to the applicant is that child's guardian on a given day, with a parent's rights, duties and powers. The guardianship lasts until an adoption order is given or the court decides otherwise.",
+  "limits": "All facts concern one body, one child, one applicant and one day asked about; recognition and any ban order are taken as on that day. An interim order under section 18 is not counted as an adoption order; if it provides otherwise about the guardianship it goes in the court decision input. Days are Gregorian dates written as YYYYMMDD; 0 means there was no such consent, order, decision or judgment. The consent is the consent to the handover to the applicant, as in section 28טז(א); whether it was properly given, including the approval of entry and the limits in sections 28י and 28יז, is judged outside the rule. 'Another decision of the court' is read as a decision that provides otherwise about this guardianship; a wider reading, that any later decision ends it, is open. The rule claims nothing on or after the day of the order, decision or foreign judgment. The foreign judgment input is only for one that counts as an adoption under section 28לו, with its approval or finding. Ending the claim on such a judgment, and claiming nothing while a ban order under section 28ל is in force, are cautious readings that section 28יט does not state. Removal of the child under section 28כא does not by itself change the result. Subsection (b), on naming an office holder who performs the role, and any guardianship of the central authority acting under section 28ה(א) are not tested. A false result only means this rule does not establish the guardianship.",
+  "facts": {
+    "isRecognisedAssociation": "Bool",
+    "banOnChildsStateInForce": "Bool",
+    "handoverConsentDay": "Nat",
+    "askedDay": "Nat",
+    "adoptionOrderDay": "Nat",
+    "otherCourtDecisionDay": "Nat",
+    "countingForeignJudgmentDay": "Nat"
+  },
+  "when": "isRecognisedAssociation and not banOnChildsStateInForce and handoverConsentDay > 0 and askedDay >= handoverConsentDay and (adoptionOrderDay == 0 or askedDay < adoptionOrderDay) and (otherCourtDecisionDay == 0 or askedDay < otherCourtDecisionDay) and (countingForeignJudgmentDay == 0 or askedDay < countingForeignJudgmentDay)",
+  "requires": "askedDay >= handoverConsentDay and (adoptionOrderDay == 0 or askedDay < adoptionOrderDay)",
+  "examples": [
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240110,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240109,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 0,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 20240302,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 20240301,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 20240201,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 20240302,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 20240301,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 20240201,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 20240302
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 20240301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 20240201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": false,
+        "banOnChildsStateInForce": false,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRecognisedAssociation": true,
+        "banOnChildsStateInForce": true,
+        "handoverConsentDay": 20240110,
+        "askedDay": 20240301,
+        "adoptionOrderDay": 0,
+        "otherCourtDecisionDay": 0,
+        "countingForeignJudgmentDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

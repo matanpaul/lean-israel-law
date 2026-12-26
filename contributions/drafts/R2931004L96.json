@@ -1,0 +1,330 @@
+{
+  "source": "R2931004L96:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": ": (א) הגורם המאבחן ימסור למבקש הכרה, לזכאי, לנציגם או לגורם המטפל בכפוף להסכמתו של מבקש ההכרה או הזכאי או של נציגו, את תוצאות האבחון ואת תוצאות הערכת רמת התמיכה, אם נערכה.",
+  "effect": "Tests whether the diagnosing body's handover of a person's results is a delivery that section 10(a) names: the diagnosis results, plus the support-level assessment results if an assessment was made, given to that person, the person's representative, or the person's treating body with the required consent.",
+  "limits": "Sufficient condition only. A false result does not say the disclosure is forbidden (section 33, other law or a court order may allow it), and the rule does not say whether delivery to one recipient ends every duty toward the others. The section sets no time limit for delivery and none is tested. senderDiagnosedThisApplicantOrZakai means the sender is the diagnosing body that diagnosed this person, and the person is a recognition applicant or a zakai; under section 1 the diagnosing body includes a diagnosis committee for intellectual-developmental disability. The representative is this person's guardian or holder of a power of attorney under law, and the treating body is one that section 1 defines as such for this same person. The consent condition is read as attaching only to the treating body, not to delivery to the person or to the representative. Under section 34, when the person has a representative but is able to consent, the person's own consent is also needed; the draft then asks for both consents, a cautious reading, since the person's consent alone might be enough. A person unable to consent needs the representative's consent. Ability to consent is judged outside the model. deliveryDay and commencementDay are day numbers on one running count; commencementDay is the day the Law starts under section 42 (18 months from publication), supplied by the caller. A diagnosis applied for before commencement counts as a chapter D diagnosis under section 44(b), so handing over its results on or after commencement is tested the same way. Delivery before commencement is not covered.",
+  "facts": {
+    "deliveryDay": "Nat",
+    "commencementDay": "Nat",
+    "senderDiagnosedThisApplicantOrZakai": "Bool",
+    "diagnosisResultsDelivered": "Bool",
+    "supportAssessmentMade": "Bool",
+    "assessmentResultsDelivered": "Bool",
+    "recipientIsPersonOrTheirRepresentative": "Bool",
+    "recipientIsPersonsTreatingBody": "Bool",
+    "personHasRepresentative": "Bool",
+    "personAbleToConsent": "Bool",
+    "personConsented": "Bool",
+    "representativeConsented": "Bool"
+  },
+  "when": "deliveryDay >= commencementDay and senderDiagnosedThisApplicantOrZakai and diagnosisResultsDelivered and (not supportAssessmentMade or assessmentResultsDelivered) and (recipientIsPersonOrTheirRepresentative or (recipientIsPersonsTreatingBody and ((personAbleToConsent and personConsented and (not personHasRepresentative or representativeConsented)) or (not personAbleToConsent and personHasRepresentative and representativeConsented))))",
+  "requires": "senderDiagnosedThisApplicantOrZakai and diagnosisResultsDelivered and (not supportAssessmentMade or assessmentResultsDelivered) and deliveryDay >= commencementDay",
+  "examples": [
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": true,
+        "recipientIsPersonsTreatingBody": false,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": false,
+        "representativeConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": true,
+        "recipientIsPersonsTreatingBody": false,
+        "personHasRepresentative": true,
+        "personAbleToConsent": true,
+        "personConsented": false,
+        "representativeConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": false,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": false,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": true,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": true,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": true,
+        "personAbleToConsent": true,
+        "personConsented": false,
+        "representativeConsented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": true,
+        "personAbleToConsent": false,
+        "personConsented": false,
+        "representativeConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": true,
+        "personAbleToConsent": false,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": false,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": false,
+        "personConsented": false,
+        "representativeConsented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": false,
+        "assessmentResultsDelivered": false,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": false,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": false,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": false,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 99,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 101,
+        "commencementDay": 100,
+        "senderDiagnosedThisApplicantOrZakai": true,
+        "diagnosisResultsDelivered": true,
+        "supportAssessmentMade": true,
+        "assessmentResultsDelivered": true,
+        "recipientIsPersonOrTheirRepresentative": false,
+        "recipientIsPersonsTreatingBody": true,
+        "personHasRepresentative": false,
+        "personAbleToConsent": true,
+        "personConsented": true,
+        "representativeConsented": false
+      },
+      "supports": true
+    }
+  ]
+}

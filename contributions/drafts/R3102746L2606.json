@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L2606:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נציג של ארגון האומות המאוחדות או אדם המועסק בשליחות מטעם ארגון האומות המאוחדות, וכן פקיד המועסק על ידי ארגון האומות המאוחדות שהם אזרחי-חוץ ואינם עוסקים בכל עסק או מקצוע אחר, פטורים מתשלום אגרת רשיון נהיגה.",
+  "effect": "A UN-affiliated person who is a foreign citizen and has no other business or profession is exempt from the driving licence fee.",
+  "limits": "Covers only subsection (ב), the UN branch. Subsection (א) for diplomats and consular staff is not covered and needs reciprocity, which this draft does not model; the UN branch has no reciprocity condition. 'Unaffiliated' merges three categories (UN representative, person employed on a UN mission, UN employee) into one Bool, and the definitions of these categories are not checked. 'Foreign citizen' is read from 'אזרחי-חוץ' and 'other business' from 'עוסקים בכל עסק או מקצוע אחר' without resolving edge cases. Assumes the pinned Wikisource revision (oldid 3102746) reflects the current text; the amendment notes (תשמ\"א-3, תשמ\"ד-4) were not checked against the official record. Does not model any other fee rules or procedural conditions. A failed test leaves other grounds open.",
+  "facts": {
+    "unAffiliated": "Bool",
+    "foreignCitizen": "Bool",
+    "otherBusiness": "Bool"
+  },
+  "when": "unAffiliated and foreignCitizen and not otherBusiness",
+  "requires": "foreignCitizen",
+  "examples": [
+    {
+      "input": {
+        "unAffiliated": true,
+        "foreignCitizen": true,
+        "otherBusiness": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unAffiliated": true,
+        "foreignCitizen": true,
+        "otherBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unAffiliated": true,
+        "foreignCitizen": false,
+        "otherBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unAffiliated": false,
+        "foreignCitizen": true,
+        "otherBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unAffiliated": false,
+        "foreignCitizen": false,
+        "otherBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unAffiliated": true,
+        "foreignCitizen": false,
+        "otherBusiness": true
+      },
+      "supports": false
+    }
+  ]
+}

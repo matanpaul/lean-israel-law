@@ -1,0 +1,106 @@
+{
+  "source": "R3102746L5281:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מושב הנהג באוטובוס הפועל לפי רשיון קו יהיה גדור כדי למנוע הפרעה לנהג, או הסתרת שדה ראייתו בשעת הנסיעה וכן מגע בין הנהג ובין הנוסעים היושבים במושב שמאחוריו ועמידת נוסעים במרחק של פחות מ-10 ס\"מ ממושבו.",
+  "effect": "מושב הנהג אינו עומד בדרישת הגידור.",
+  "limits": "busUnderLineLicence מציין אוטובוס הפועל לפי רישיון קו. preventsDisturbance מציין שהגידור מונע הפרעה לנהג; preventsViewBlocking שהוא מונע הסתרה של שדה ראייתו בנסיעה; preventsRearContact שהוא מונע מגע בין הנהג לנוסעים היושבים במושב שמאחוריו. nearestStandingCm הוא המרחק הקטן ביותר ממושב הנהג, בסנטימטרים שלמים מעוגלים כלפי מטה, שבו הגידור מאפשר לנוסעים לעמוד; נדרשים 10 לפחות. כשאין גידור כלל, שלוש העובדות הראשונות שליליות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "busUnderLineLicence": "Bool",
+    "preventsDisturbance": "Bool",
+    "preventsViewBlocking": "Bool",
+    "preventsRearContact": "Bool",
+    "nearestStandingCm": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(busUnderLineLicence and (not preventsDisturbance or not preventsViewBlocking or not preventsRearContact or nearestStandingCm < 10)) and not otherArrangement",
+  "requires": "busUnderLineLicence",
+  "examples": [
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 9,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "busUnderLineLicence": false,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 9,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": false,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": false,
+        "preventsRearContact": true,
+        "nearestStandingCm": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": false,
+        "nearestStandingCm": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "busUnderLineLicence": true,
+        "preventsDisturbance": true,
+        "preventsViewBlocking": true,
+        "preventsRearContact": true,
+        "nearestStandingCm": 9,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

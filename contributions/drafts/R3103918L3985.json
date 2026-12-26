@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L3985:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "השר יקבע את שיטות העיגול של הסכומים שהמוסד מחשב, גובה או משלם לפי חוק זה, וכן לפי כל דין אחר, אם אין בו הוראה אחרת לאותו ענין; נקבע כי סכום כאמור יחולק, יהיה השר רשאי לקבוע גם את שיטות העיגול של המנה המתקבלת לאחר החלוקה.",
+  "effect": "השר מוסמך לקבוע את שיטת העיגול של הסכום.",
+  "limits": "institutionHandlesAmount מציין סכום שהמוסד מחשב, גובה או משלם. underThisLaw מציין שהדבר נעשה לפי חוק הביטוח הלאומי, ו-underOtherLaw לפי דין אחר. otherLawRounds מציין שבדין האחר יש הוראה אחרת לאותו עניין; היא מונעת את התוצאה רק במסלול של הדין האחר. עיגול של מנה לאחר חלוקה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "institutionHandlesAmount": "Bool",
+    "underThisLaw": "Bool",
+    "underOtherLaw": "Bool",
+    "otherLawRounds": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(institutionHandlesAmount and (underThisLaw or (underOtherLaw and not otherLawRounds))) and not otherArrangement",
+  "requires": "institutionHandlesAmount",
+  "examples": [
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": true,
+        "underOtherLaw": false,
+        "otherLawRounds": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": false,
+        "underThisLaw": true,
+        "underOtherLaw": false,
+        "otherLawRounds": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": false,
+        "underOtherLaw": false,
+        "otherLawRounds": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": false,
+        "underOtherLaw": true,
+        "otherLawRounds": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": false,
+        "underOtherLaw": true,
+        "otherLawRounds": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": true,
+        "underOtherLaw": false,
+        "otherLawRounds": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionHandlesAmount": true,
+        "underThisLaw": true,
+        "underOtherLaw": false,
+        "otherLawRounds": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

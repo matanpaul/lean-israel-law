@@ -1,0 +1,71 @@
+{
+  "source": "R3079780L176:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "יודיע על החלטתו למבקש בתוך 30 ימים מיום שקיבל את המלצת המפקח",
+  "effect": "A notice of the licensing decision sent to the applicant within 30 days of the licensing officer receiving the supervisor's recommendation is timely under §26(d).",
+  "limits": "Covers only the 30-day notice duty in §26(d). Does not decide whether a licence is granted, its conditions, or its validity. Assumes the recommendation's receipt date is known and provable; the text does not say how receipt is proved or how delivery to the applicant is measured. Does not address the consequence of missing the deadline, any extension, or the mentor's assessment and opinion under §26(a) to (c). The text says the officer 'will notify' and does not specify the form of notice. Special licences under §25 are not modeled. Assumes the licensing officer is the decision-maker named in §26(d).",
+  "facts": {
+    "recommendationReceived": "Bool",
+    "daysSinceRecommendation": "Nat",
+    "noticeSent": "Bool"
+  },
+  "when": "recommendationReceived and noticeSent and daysSinceRecommendation <= 30",
+  "requires": "recommendationReceived",
+  "examples": [
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 0,
+        "noticeSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 1,
+        "noticeSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 30,
+        "noticeSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 31,
+        "noticeSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 10,
+        "noticeSent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recommendationReceived": false,
+        "daysSinceRecommendation": 0,
+        "noticeSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recommendationReceived": true,
+        "daysSinceRecommendation": 45,
+        "noticeSent": false
+      },
+      "supports": false
+    }
+  ]
+}

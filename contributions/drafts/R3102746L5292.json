@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L5292:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "באוטובוס - פרט לאוטובוס המשמש בקו עירוני בלבד - יותקנו סורגי חבילות שהחלק הנמוך ביותר שלהם יהיה בגובה של 95 ס\"מ לפחות מעל פני המושבים.",
+  "effect": "האוטובוס אינו עומד בדרישת סורגי החבילות.",
+  "limits": "bus מציין אוטובוס. onlyUrbanLine מציין אוטובוס המשמש בקו עירוני בלבד, שהוחרג. racksInstalled מציין שהותקנו סורגי חבילות. lowestPartCm הוא הגובה של החלק הנמוך ביותר בהם מעל פני המושבים, בסנטימטרים שלמים מעוגלים כלפי מטה; נדרשים 95 לפחות. כשאין סורגים, הערך הזה אינו משפיע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "bus": "Bool",
+    "onlyUrbanLine": "Bool",
+    "racksInstalled": "Bool",
+    "lowestPartCm": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(bus and not onlyUrbanLine and (not racksInstalled or lowestPartCm < 95)) and not otherArrangement",
+  "requires": "bus and not onlyUrbanLine",
+  "examples": [
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": false,
+        "racksInstalled": true,
+        "lowestPartCm": 94,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": false,
+        "onlyUrbanLine": false,
+        "racksInstalled": true,
+        "lowestPartCm": 94,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": true,
+        "racksInstalled": true,
+        "lowestPartCm": 94,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": false,
+        "racksInstalled": true,
+        "lowestPartCm": 95,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": false,
+        "racksInstalled": true,
+        "lowestPartCm": 96,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": false,
+        "racksInstalled": false,
+        "lowestPartCm": 95,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": true,
+        "onlyUrbanLine": false,
+        "racksInstalled": true,
+        "lowestPartCm": 94,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

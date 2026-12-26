@@ -1,0 +1,137 @@
+{
+  "source": "R2933962L320:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "\"מעון קטן\" - מעון יום לפעוטות ששוהים בו פעוטות במספר כמפורט [[בתוספת הראשונה]], לפחות, ולא יותר מ-20 פעוטות",
+  "effect": "Tests whether a place counts as a small toddler day care for Chapter 7: at least the First Addendum number of toddlers stay there and no more than 20.",
+  "limits": "All facts concern one place on the day for which it is classified. usedOrMeantForDailyToddlerCare: it is used or meant as a daily place of education and care for toddlers (section 2). toddlersStaying: the number of persons staying there who are toddlers as section 2 defines them; the text does not say whether enrolment or attendance is counted, or how changes over time are treated. firstAddendumNumber: the number of toddlers set in the First Addendum on that day, seven in this revision; section 65(a) lets an order set only a smaller one, so a larger value or zero is not claimed. excludedBySection61: it falls within section 61(a) or (b). Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); the source does not state that day, so chapter7InForce is an input: Chapter 7 had started by the day of classification. Only the small class is tested, not the medium or large classes or the definition of the sanctions officer. The classification imposes no sanction by itself, and the second addendum or other law is not tested.",
+  "facts": {
+    "chapter7InForce": "Bool",
+    "excludedBySection61": "Bool",
+    "usedOrMeantForDailyToddlerCare": "Bool",
+    "firstAddendumNumber": "Nat",
+    "toddlersStaying": "Nat"
+  },
+  "when": "chapter7InForce and not excludedBySection61 and usedOrMeantForDailyToddlerCare and firstAddendumNumber >= 1 and firstAddendumNumber <= 7 and toddlersStaying >= firstAddendumNumber and toddlersStaying <= 20",
+  "requires": "toddlersStaying >= firstAddendumNumber and toddlersStaying <= 20",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 5,
+        "toddlersStaying": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 1,
+        "toddlersStaying": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 8,
+        "toddlersStaying": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 0,
+        "toddlersStaying": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": false,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": true,
+        "usedOrMeantForDailyToddlerCare": true,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "usedOrMeantForDailyToddlerCare": false,
+        "firstAddendumNumber": 7,
+        "toddlersStaying": 15
+      },
+      "supports": false
+    }
+  ]
+}

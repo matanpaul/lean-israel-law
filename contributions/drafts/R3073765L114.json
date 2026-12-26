@@ -1,0 +1,56 @@
+{
+  "source": "R3073765L114:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "לילד אחד - 25% מהשכר הממוצע פחות נקודת קיצבה",
+  "effect": "For a claimant under regulation 2 with exactly one child, the benefit rate is 25% of the average wage less one annuity point.",
+  "limits": "Assumes the claimant qualifies under regulation 2; eligibility rules are not in this passage. 'Average wage' and 'annuity point' are defined outside this passage and are not modeled, so the effect is a formula, not a computed amount. Does not cover the two-children or additional-child rates in (2) and (3), the enhanced or alimony adjustments in (א) (ג) and (ד) which the passage ties to other rules, the amount-setting rules in §9, or the indexation of amounts. Child-count and the definition of a child are taken as given and are not checked against §1 or §12 of the regulations.",
+  "facts": {
+    "underReg2": "Bool",
+    "childCount": "Nat"
+  },
+  "when": "underReg2 and childCount == 1",
+  "requires": "childCount >= 1",
+  "examples": [
+    {
+      "input": {
+        "underReg2": true,
+        "childCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underReg2": true,
+        "childCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underReg2": true,
+        "childCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underReg2": true,
+        "childCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underReg2": false,
+        "childCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underReg2": false,
+        "childCount": 2
+      },
+      "supports": false
+    }
+  ]
+}

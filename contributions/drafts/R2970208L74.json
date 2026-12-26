@@ -1,0 +1,215 @@
+{
+  "source": "R2970208L74:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטופל זכאי להשיג מיוזמתו דעה נוספת לענין הטיפול בו; המטפל והמוסד הרפואי יסייעו למטופל בכל הדרוש למימוש זכות זו.",
+  "effect": "Tests whether the therapist or medical institution treating a patient must give a particular piece of help that the patient needs in order to get, on the patient's own initiative, a second opinion about the patient's care.",
+  "limits": "All facts concern one patient, one second opinion, one party asked and one item of help. requesterIsPatient: the person is a patient (s.2). opinionOnOwnCare: the second opinion is about that patient's own care. onOwnInitiative: the patient seeks it on the patient's own initiative; whether s.7 also covers a second opinion started on someone else's initiative is left open. partyIsTreatingTherapist: the party asked is a therapist (s.2) treating this patient. partyIsTreatingInstitution: it is a medical institution treating this patient (s.2: a hospital, or a clinic where at least five therapists give care). partyIsSecurityMedicalBody: it is the IDF medical corps, police medical array or Prison Service medical department treating this patient, which count as medical institutions for s.7 (s.27(a)(1)). helpNeeded: the item of help is needed to exercise this right. helpIsPaymentWaiver: the help asked is paying for, or excusing payment for, medical services; this law exempts no patient from such payment (s.29(2)). helpBarredOtherwise: another law forbids this help (s.29(1)); or it is medical information withheld from the patient under s.18(c) by a therapist's decision that the ethics committee has not cancelled; or the patient is in custody and the help departs from the way of getting a second opinion that an order under s.27(a)(3)(a) sets. Such orders may not remove a custody patient's right to a second opinion. requestDay and lawStartDay are day numbers on one common calendar: the day the help is asked, and the first day after the three months from the law's publication ended (s.36); the source does not give the publication date. The rule does not decide who pays for or gives the second opinion, any time limit or any remedy. A false result only means this rule does not establish the duty to give this help.",
+  "facts": {
+    "requesterIsPatient": "Bool",
+    "opinionOnOwnCare": "Bool",
+    "onOwnInitiative": "Bool",
+    "partyIsTreatingTherapist": "Bool",
+    "partyIsTreatingInstitution": "Bool",
+    "partyIsSecurityMedicalBody": "Bool",
+    "helpNeeded": "Bool",
+    "helpIsPaymentWaiver": "Bool",
+    "helpBarredOtherwise": "Bool",
+    "requestDay": "Nat",
+    "lawStartDay": "Nat"
+  },
+  "when": "requesterIsPatient and opinionOnOwnCare and onOwnInitiative and (partyIsTreatingTherapist or partyIsTreatingInstitution or partyIsSecurityMedicalBody) and helpNeeded and not helpIsPaymentWaiver and not helpBarredOtherwise and requestDay >= lawStartDay",
+  "requires": "onOwnInitiative and helpNeeded and not helpIsPaymentWaiver",
+  "examples": [
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": false,
+        "partyIsTreatingInstitution": true,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": false,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": true,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": false,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": false,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": false,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": false,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": false,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": true,
+        "helpBarredOtherwise": false,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": true,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 100,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterIsPatient": true,
+        "opinionOnOwnCare": true,
+        "onOwnInitiative": true,
+        "partyIsTreatingTherapist": true,
+        "partyIsTreatingInstitution": false,
+        "partyIsSecurityMedicalBody": false,
+        "helpNeeded": true,
+        "helpIsPaymentWaiver": false,
+        "helpBarredOtherwise": false,
+        "requestDay": 99,
+        "lawStartDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

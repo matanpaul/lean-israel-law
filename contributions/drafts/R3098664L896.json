@@ -1,0 +1,56 @@
+{
+  "source": "R3098664L896:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הנציב ישיב לשאילתה בתוך 60 ימים מיום קבלתה",
+  "effect": "A reply to a query is timely when the Commissioner gives it within 60 days of receipt.",
+  "limits": "Counts days from receipt (מיום קבלתה). The passage does not say whether days are calendar or business days. It does not define what counts as a reply, so a non-substantive reply may still satisfy the rule under this draft. Assumes the query was filed under §19מד(א) and received by the Commissioner. Says nothing about consequences of lateness, extensions, or the fee rule in §19מד(ד). Models timeliness only, not whether the query is answerable under §19מד(ב).",
+  "facts": {
+    "queryReceived": "Bool",
+    "replyDays": "Nat"
+  },
+  "when": "queryReceived and replyDays <= 60",
+  "requires": "queryReceived",
+  "examples": [
+    {
+      "input": {
+        "queryReceived": true,
+        "replyDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "queryReceived": true,
+        "replyDays": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queryReceived": true,
+        "replyDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "queryReceived": true,
+        "replyDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queryReceived": false,
+        "replyDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queryReceived": false,
+        "replyDays": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3085783L1292:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ג) לא ימונה חבר המועצה לחבר ועדת המשמעת, בטרם חלפה שנה מתום כהונתו כחבר המועצה.",
+  "effect": "אסור למנות את האדם לחבר ועדת המשמעת.",
+  "limits": "נבדק רק סעיף קטן (ג). councilMemberOrFormer מציין מי שהוא או היה חבר המועצה המייעצת לעניין שמאי רכב. termEnded מציין שכהונתו שם הסתיימה. appointmentDay ו-yearCompletedDay הם מספרי ימים מאותה נקודת מוצא: יום המינוי, והיום הראשון שבו חלפה שנה מתום הכהונה. הרכב הוועדה וכשירות חבריה לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilMemberOrFormer": "Bool",
+    "termEnded": "Bool",
+    "appointmentDay": "Nat",
+    "yearCompletedDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilMemberOrFormer and (not termEnded or appointmentDay < yearCompletedDay)) and not otherArrangement",
+  "requires": "councilMemberOrFormer",
+  "examples": [
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": true,
+        "appointmentDay": 99,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": false,
+        "termEnded": true,
+        "appointmentDay": 99,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": true,
+        "appointmentDay": 100,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": true,
+        "appointmentDay": 101,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": true,
+        "appointmentDay": 98,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": false,
+        "appointmentDay": 100,
+        "yearCompletedDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMemberOrFormer": true,
+        "termEnded": true,
+        "appointmentDay": 99,
+        "yearCompletedDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

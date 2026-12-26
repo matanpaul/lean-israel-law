@@ -1,0 +1,88 @@
+{
+  "source": "R3082725L800:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "תוקפו של רישיון מנהל תפעול יהיה לתקופה של שמונה שנים.",
+  "effect": "Tests whether the term of an operations-manager licence has run out on a given day: the day is after the last day of that term, which is taken to be no earlier than the eighth anniversary of its first day.",
+  "limits": "All facts concern one person's licence and one term of it. operationsManagerLicence means an operations-manager licence under Sign 7 of Chapter 4A. Dates are valid Gregorian dates written as YYYYMMDD, so adding 80000 gives the same calendar day eight years later; counting by Gregorian years is assumed. termStartDate is the first day of validity under the latest grant or renewal that had started by checkedDate. lastValidDate is the last day of that same term, including any lawful extension, determined outside this rule. checkedDate is the day on which validity is examined. Whether the eight years end on the eighth anniversary or the day before is open, so nothing is claimed on or before the anniversary, and nothing is claimed when the supplied last day is earlier than the anniversary. Early end by suspension or cancellation under section 46טז, renewal conditions under section 46טו and licence restrictions are not tested: a false result does not mean the licence is in force. The section heading cites the 2011 amendment, whose commencement day is not stated in this text.",
+  "facts": {
+    "operationsManagerLicence": "Bool",
+    "termStartDate": "Nat",
+    "lastValidDate": "Nat",
+    "checkedDate": "Nat"
+  },
+  "when": "operationsManagerLicence and lastValidDate >= termStartDate + 80000 and checkedDate > lastValidDate",
+  "requires": "checkedDate > termStartDate + 80000",
+  "examples": [
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230301,
+        "checkedDate": 20230302
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230301,
+        "checkedDate": 20230301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230301,
+        "checkedDate": 20180101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230601,
+        "checkedDate": 20230602
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230601,
+        "checkedDate": 20230401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20150301,
+        "lastValidDate": 20200301,
+        "checkedDate": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": true,
+        "termStartDate": 20230302,
+        "lastValidDate": 20310302,
+        "checkedDate": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationsManagerLicence": false,
+        "termStartDate": 20150301,
+        "lastValidDate": 20230301,
+        "checkedDate": 20230302
+      },
+      "supports": false
+    }
+  ]
+}

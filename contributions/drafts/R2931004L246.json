@@ -1,0 +1,77 @@
+{
+  "source": "R2931004L246:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "שירות רווחה של מעון יום שיקומי שזכאי לקבל פעוט עם מוגבלות לפי [[חוק מעונות יום שיקומיים]], יינתן לפי [[חוק מעונות יום שיקומיים]] בלבד, ולא לפי חוק זה",
+  "effect": "Tests whether a rehabilitation day-care service that a toddler with a disability is entitled to under the Rehabilitation Day Care Law is outside this Law, to be given under that law only.",
+  "limits": "Sufficient condition for the exclusion. A false result only means this rule does not establish that the service is outside this Law. All facts concern one service and the one child who is to receive it. isRehabDayCareService means the welfare service of a rehabilitation day-care centre, not other services to the same child or family. childIsDisabledToddler means a 'toddler with a disability' as that term is defined in the Rehabilitation Day Care Law, and entitledUnderDayCareLaw means this child is entitled under that law to receive this service. That law is not in the source, so both are external determinations. serviceDay is the day the service is given and commencementDay is this Law's commencement day (§42: 18 months after publication; the source gives no publication date), both as day numbers counted from one common origin date. Before commencement this rule claims nothing. Not decided: the content of the entitlement under the Day Care Law, whether related services such as transport fall under that law or this one, and whether a child that law does not entitle may receive a day-care service under this Law. Fictional inputs only.",
+  "facts": {
+    "isRehabDayCareService": "Bool",
+    "childIsDisabledToddler": "Bool",
+    "entitledUnderDayCareLaw": "Bool",
+    "serviceDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "isRehabDayCareService and childIsDisabledToddler and entitledUnderDayCareLaw and serviceDay >= commencementDay",
+  "requires": "isRehabDayCareService and entitledUnderDayCareLaw",
+  "examples": [
+    {
+      "input": {
+        "isRehabDayCareService": true,
+        "childIsDisabledToddler": true,
+        "entitledUnderDayCareLaw": true,
+        "serviceDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRehabDayCareService": true,
+        "childIsDisabledToddler": true,
+        "entitledUnderDayCareLaw": true,
+        "serviceDay": 1000,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRehabDayCareService": true,
+        "childIsDisabledToddler": true,
+        "entitledUnderDayCareLaw": true,
+        "serviceDay": 999,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDayCareService": false,
+        "childIsDisabledToddler": true,
+        "entitledUnderDayCareLaw": true,
+        "serviceDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDayCareService": true,
+        "childIsDisabledToddler": false,
+        "entitledUnderDayCareLaw": true,
+        "serviceDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRehabDayCareService": true,
+        "childIsDisabledToddler": true,
+        "entitledUnderDayCareLaw": false,
+        "serviceDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "source": "R3085783L662:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ב) חבר מועצה יימנע מהשתתפות בדיון ומהצבעה בישיבות המועצה, אם הנושא הנדון עלול לגרום לו להימצא, במישרין או בעקיפין, במצב של ניגוד עניינים בין תפקידו כחבר המועצה לבין עניין אישי שלו או של קרובו או לבין תפקיד אחר שלו, בין בתמורה ובין שלא בתמורה; חבר המועצה לא יטפל במסגרת תפקידו במועצה בנושא כאמור גם מחוץ לישיבות המועצה.",
+  "effect": "על חבר המועצה להימנע מדיון, מהצבעה ומטיפול בנושא.",
+  "limits": "נבדק רק סעיף קטן (ב). councilMember מציין חבר במועצה. personalInterestConflict מציין שהנושא עלול לגרום, במישרין או בעקיפין, לניגוד בין תפקידו לבין עניין אישי שלו או של קרובו. otherRoleConflict מציין ניגוד כזה עם תפקיד אחר שלו, בתמורה או בלעדיה. די באחד. ניגוד תדיר שפוסל מכהונה לפי (א) וחובת ההודעה לפי (ג) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilMember": "Bool",
+    "personalInterestConflict": "Bool",
+    "otherRoleConflict": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilMember and (personalInterestConflict or otherRoleConflict)) and not otherArrangement",
+  "requires": "councilMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": false,
+        "otherRoleConflict": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": false,
+        "otherRoleConflict": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "personalInterestConflict": true,
+        "otherRoleConflict": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

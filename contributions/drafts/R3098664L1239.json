@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L1239:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(א) הממונה רשאי, לבקשת המפר, להחליט על פריסת התשלום של העיצום הכספי, בהתחשב בסכום העיצום הכספי שהוטל על המפר ובנסיבות מיוחדות אחרות המצדיקות פריסה כאמור, ובלבד שמספר התשלומים לא יעלה על 12 תשלומים חודשיים.",
+  "effect": "הממונה רשאי לאשר את פריסת התשלומים.",
+  "limits": "נבדק רק סעיף קטן (א). violatorRequested מציין שהמפר ביקש פריסה. specialCircumstances מציין שהממונה התחשב בסכום העיצום ומצא נסיבות מיוחדות שמצדיקות פריסה. monthlyInstalments הוא מספר התשלומים החודשיים, עד 12. זו סמכות ולא חובה. ביטול הפריסה בשל אי-תשלום אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "violatorRequested": "Bool",
+    "specialCircumstances": "Bool",
+    "monthlyInstalments": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(violatorRequested and specialCircumstances and monthlyInstalments <= 12) and not otherArrangement",
+  "requires": "violatorRequested",
+  "examples": [
+    {
+      "input": {
+        "violatorRequested": true,
+        "specialCircumstances": true,
+        "monthlyInstalments": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatorRequested": false,
+        "specialCircumstances": true,
+        "monthlyInstalments": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorRequested": true,
+        "specialCircumstances": false,
+        "monthlyInstalments": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorRequested": true,
+        "specialCircumstances": true,
+        "monthlyInstalments": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorRequested": true,
+        "specialCircumstances": true,
+        "monthlyInstalments": 11,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatorRequested": true,
+        "specialCircumstances": true,
+        "monthlyInstalments": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

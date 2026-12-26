@@ -1,0 +1,217 @@
+{
+  "source": "R3082725L204:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "ואולם לא יפונה בית מגורים אלא לאחר שהועמד שיכון חלוף סביר לבעל המקרקעין שהתגורר בו במועד החלטת הוועדה, או - אם הסכים בעל המקרקעין האמור לכך - לאחר ששולמו לו או לזכותו פיצויים כדי השגת שיכון חלוף סביר.",
+  "effect": "Tests whether the end of section 14ז(ז) forbids evacuating this dwelling on this day, because neither reasonable alternative housing nor, with the landholder's agreement, compensation for obtaining it was in place for the landholder who lived there.",
+  "limits": "All facts concern one dwelling, one evacuation and one landholder. committeeAllowedStrengthening: the evacuation is for a complex strengthening action that the committee under section 14ו decided to allow. isDwelling: the premises are a בית מגורים as section 14א defines it. landholderLivedThereAtDecision: that person is a landholder as section 14א defines and lived in the dwelling on the date of the committee's decision; where no landholder lived there the rule claims nothing, and it says nothing about other residents. housingProvided: reasonable alternative housing was made available to that landholder; whether it is reasonable is an outside judgment. landholderAgreedToCompensation: that landholder agreed to the compensation route instead. compensationPaid: compensation enough to obtain reasonable alternative housing was paid to that landholder or to their credit; sufficiency is an outside judgment. housingDay, paymentDay and evacuationDay are whole-day numbers on one calendar; housingDay and paymentDay are ignored when the matching fact is false. Housing or payment on the evacuation day itself is not claimed to be too late, because the order within a day is left open. Each further landholder who lived there must be tested separately. onOrAfterAmendment8: the evacuation is on or after 16.11.2014, the day the pinned text notes for the start of Amendment No. 8; its transition provisions are not in this source. The committee's conditions for approval, the evacuation period and its extensions, the amount of compensation for the evacuation period, defence-establishment approval under subsection (ח) and remedies are not tested. A false result does not mean that the evacuation is lawful.",
+  "facts": {
+    "onOrAfterAmendment8": "Bool",
+    "committeeAllowedStrengthening": "Bool",
+    "isDwelling": "Bool",
+    "landholderLivedThereAtDecision": "Bool",
+    "housingProvided": "Bool",
+    "housingDay": "Nat",
+    "landholderAgreedToCompensation": "Bool",
+    "compensationPaid": "Bool",
+    "paymentDay": "Nat",
+    "evacuationDay": "Nat"
+  },
+  "when": "onOrAfterAmendment8 and committeeAllowedStrengthening and isDwelling and landholderLivedThereAtDecision and not (housingProvided and housingDay <= evacuationDay) and not (landholderAgreedToCompensation and compensationPaid and paymentDay <= evacuationDay)",
+  "requires": "isDwelling and landholderLivedThereAtDecision and not (housingProvided and housingDay < evacuationDay)",
+  "examples": [
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": true,
+        "housingDay": 90,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": true,
+        "housingDay": 100,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": true,
+        "housingDay": 101,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": true,
+        "compensationPaid": true,
+        "paymentDay": 90,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": true,
+        "compensationPaid": true,
+        "paymentDay": 100,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": true,
+        "compensationPaid": true,
+        "paymentDay": 101,
+        "evacuationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": true,
+        "paymentDay": 90,
+        "evacuationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": true,
+        "compensationPaid": false,
+        "paymentDay": 90,
+        "evacuationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": false,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": false,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": true,
+        "committeeAllowedStrengthening": false,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onOrAfterAmendment8": false,
+        "committeeAllowedStrengthening": true,
+        "isDwelling": true,
+        "landholderLivedThereAtDecision": true,
+        "housingProvided": false,
+        "housingDay": 0,
+        "landholderAgreedToCompensation": false,
+        "compensationPaid": false,
+        "paymentDay": 0,
+        "evacuationDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L324:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ישנה אדם שאינו מוסמך לכך פרט בתעודה, על ידי כתיבה, שרטוט, מחיקה, טשטוש או הוספה או בכל אופן אחר ולא יחזיק תעודה ששונתה כאמור.",
+  "effect": "המעשה בתעודה אסור.",
+  "limits": "certificateUnderRegulations מציין תעודה לפי התקנות. altersEntry מציין שינוי של פרט בה בכתיבה, במחיקה, בטשטוש או באופן אחר, ו-authorisedToAlter שהמשנה מוסמך לכך. holdsAltered מציין החזקה של תעודה ששונתה בידי מי שאינו מוסמך. די במעשה אחד. ידיעת המחזיק על השינוי אינה מוזכרת בתקנה ואינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "certificateUnderRegulations": "Bool",
+    "altersEntry": "Bool",
+    "authorisedToAlter": "Bool",
+    "holdsAltered": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(certificateUnderRegulations and ((altersEntry and not authorisedToAlter) or holdsAltered)) and not otherArrangement",
+  "requires": "certificateUnderRegulations",
+  "examples": [
+    {
+      "input": {
+        "certificateUnderRegulations": true,
+        "altersEntry": true,
+        "authorisedToAlter": false,
+        "holdsAltered": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateUnderRegulations": false,
+        "altersEntry": true,
+        "authorisedToAlter": false,
+        "holdsAltered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateUnderRegulations": true,
+        "altersEntry": false,
+        "authorisedToAlter": false,
+        "holdsAltered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateUnderRegulations": true,
+        "altersEntry": true,
+        "authorisedToAlter": true,
+        "holdsAltered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateUnderRegulations": true,
+        "altersEntry": false,
+        "authorisedToAlter": false,
+        "holdsAltered": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateUnderRegulations": true,
+        "altersEntry": true,
+        "authorisedToAlter": false,
+        "holdsAltered": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

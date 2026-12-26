@@ -1,0 +1,107 @@
+{
+  "source": "R3085783L1426:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ד) החלטות ועדת המשמעת לא יועמדו לעיון הציבור כל עוד ניתן לערער עליהן, ואם הוגש ערעור – כל עוד לא תמו ההליכים בערעור, אלא אם כן החליט בית המשפט שלערעור אחרת.",
+  "effect": "אסור להעמיד את החלטת ועדת המשמעת לעיון הציבור.",
+  "limits": "נבדק רק סעיף קטן (ד). committeeDecision מציין החלטה של ועדת המשמעת. appealStillOpen מציין שעדיין ניתן לערער עליה. appealPending מציין שהוגש ערעור וההליכים בו לא תמו. courtAllowed מציין שבית המשפט שלערעור החליט אחרת; לפי קריאה זו החלטה כזו אפשרית רק לאחר שהוגש ערעור. פרסום פרטים מזהים לפי (א) עד (ג) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "committeeDecision": "Bool",
+    "appealStillOpen": "Bool",
+    "appealPending": "Bool",
+    "courtAllowed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(committeeDecision and ((appealStillOpen and not appealPending) or (appealPending and not courtAllowed))) and not otherArrangement",
+  "requires": "committeeDecision",
+  "examples": [
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": true,
+        "appealPending": false,
+        "courtAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeDecision": false,
+        "appealStillOpen": true,
+        "appealPending": false,
+        "courtAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": false,
+        "appealPending": false,
+        "courtAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": false,
+        "appealPending": true,
+        "courtAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": true,
+        "appealPending": true,
+        "courtAllowed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": true,
+        "appealPending": false,
+        "courtAllowed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": true,
+        "appealPending": true,
+        "courtAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": false,
+        "appealPending": true,
+        "courtAllowed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecision": true,
+        "appealStillOpen": true,
+        "appealPending": false,
+        "courtAllowed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source": "R2970208L58:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטופל זכאי לקבל טיפול רפואי נאות, הן מבחינת הרמה המקצועית והאיכות הרפואית, והן מבחינת יחסי האנוש.",
+  "effect": "Tests whether medical care a person received fell short of what section 5 entitles a patient to. It did if it was not proper in professional level, in medical quality or in human relations.",
+  "limits": "All facts concern one person and the same medical care. personReceivedMedicalCare: that person received medical care, which includes diagnosis, preventive medicine and psychological or nursing care, and so is a patient (section 2). careWasProperInProfessionalLevel, careWasProperInMedicalQuality and careWasProperInHumanRelations are outside judgments about that care, the last about the human relations shown to the person in it; the section names no standard for them. threeMonthsLastDay and careDay are whole days counted from the Law's publication day, which is day 0. threeMonthsLastDay is the last day of the three calendar months from publication, after which the Law commenced (section 36); the caller works it out on the calendar, and the rule rejects a value below 89. The pinned source does not give the publication date. careDay is the day the care was given. Care that was refused or never given (sections 3, 11 and 12) is not assessed. The rule does not establish negligence, an offence, a tort or any remedy, and does not say who is answerable. Duties under other laws are preserved (section 29(1)). A false result does not certify that the care was proper in law.",
+  "facts": {
+    "personReceivedMedicalCare": "Bool",
+    "careWasProperInProfessionalLevel": "Bool",
+    "careWasProperInMedicalQuality": "Bool",
+    "careWasProperInHumanRelations": "Bool",
+    "threeMonthsLastDay": "Nat",
+    "careDay": "Nat"
+  },
+  "when": "personReceivedMedicalCare and not (careWasProperInProfessionalLevel and careWasProperInMedicalQuality and careWasProperInHumanRelations) and threeMonthsLastDay >= 89 and careDay > threeMonthsLastDay",
+  "requires": "not (careWasProperInProfessionalLevel and careWasProperInMedicalQuality and careWasProperInHumanRelations) and careDay > threeMonthsLastDay",
+  "examples": [
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": true,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": false,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": true,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": false,
+        "careWasProperInHumanRelations": true,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": false,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": false,
+        "careWasProperInMedicalQuality": false,
+        "careWasProperInHumanRelations": false,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": false,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": false,
+        "threeMonthsLastDay": 92,
+        "careDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": false,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": true,
+        "threeMonthsLastDay": 92,
+        "careDay": 92
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": false,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": true,
+        "threeMonthsLastDay": 92,
+        "careDay": 93
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": false,
+        "threeMonthsLastDay": 89,
+        "careDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personReceivedMedicalCare": true,
+        "careWasProperInProfessionalLevel": true,
+        "careWasProperInMedicalQuality": true,
+        "careWasProperInHumanRelations": false,
+        "threeMonthsLastDay": 88,
+        "careDay": 500
+      },
+      "supports": false
+    }
+  ]
+}

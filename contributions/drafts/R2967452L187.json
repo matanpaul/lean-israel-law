@@ -1,0 +1,97 @@
+{
+  "source": "R2967452L187:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "(ד) החלטות הצוות הרב-מקצועי יתקבלו ברוב קולות; היו הקולות שקולים, יהיה ליושב ראש קול נוסף.",
+  "effect": "הצעת ההחלטה בצוות הרב-מקצועי התקבלה.",
+  "limits": "נבדק רק סעיף קטן (ד). lawfulVote מציין הצבעה כדין של צוות רב-מקצועי. votesFor ו-votesAgainst הם מספרי הקולות בעד ונגד, לפני הקול הנוסף; להורי התלמיד קול אחד בעניינים שבהם הם חברים. chairExtraFor מציין שבשוויון היושב ראש הפעיל את קולו הנוסף בעד. נמנעים אינם נספרים לפי קריאה זו. הרכב הצוות אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "lawfulVote": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat",
+    "chairExtraFor": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(lawfulVote and (votesFor > votesAgainst or (votesFor == votesAgainst and chairExtraFor))) and not otherArrangement",
+  "requires": "lawfulVote",
+  "examples": [
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulVote": false,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "chairExtraFor": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 1,
+        "votesAgainst": 2,
+        "chairExtraFor": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 4,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 1,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulVote": true,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "chairExtraFor": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

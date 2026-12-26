@@ -1,0 +1,63 @@
+{
+  "source": "R2968540L249:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "וכל דבר שבחוזה ביטוח הבא, במישרין או בעקיפין, לבטל את החוזה או לשנות זכויותיהם של הצדדים לפיו, אם תימסר ידיעה כאמור, או הבא לאסור או למנוע באופן אחר את מסירת הידיעה - אין לו תוקף",
+  "effect": "A contract term that bars disclosure to a third-party claimant, or cancels or changes the parties' rights because of such disclosure, has no effect.",
+  "limits": "The insolvency or liquidation cases in sections 29 and 30 are not in the pinned excerpt, so insolvencyCase is an external input whose content is not checked here. The rule's disclosure duty itself (on the insured, representative, trustee, liquidator, receiver, or holder of assets) is not formalized; only the voidness of blocking or penalizing contract terms is. The claimant must be one who asserts that the insured or company is liable to them; the draft does not check whether the claim is valid. The 'reasonably necessary' standard for the information is not modeled. Section 35 (insurer's duty) and section 36 (inspection and copies) are not analyzed. The Hebrew phrase אין לו תוקף is read as 'has no effect'; the draft does not decide whether the rest of the contract survives. Severability is not addressed. Whether the term voidness also applies when no disclosure has been demanded is not modeled and is not assumed by the test cases.",
+  "facts": {
+    "insolvencyCase": "Bool",
+    "claimantAsserts": "Bool",
+    "termBlocksDisclosure": "Bool"
+  },
+  "when": "insolvencyCase and claimantAsserts and termBlocksDisclosure",
+  "requires": "claimantAsserts",
+  "examples": [
+    {
+      "input": {
+        "insolvencyCase": true,
+        "claimantAsserts": true,
+        "termBlocksDisclosure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyCase": true,
+        "claimantAsserts": false,
+        "termBlocksDisclosure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyCase": false,
+        "claimantAsserts": true,
+        "termBlocksDisclosure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyCase": true,
+        "claimantAsserts": true,
+        "termBlocksDisclosure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyCase": false,
+        "claimantAsserts": false,
+        "termBlocksDisclosure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyCase": true,
+        "claimantAsserts": false,
+        "termBlocksDisclosure": false
+      },
+      "supports": false
+    }
+  ]
+}
