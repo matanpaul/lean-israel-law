@@ -2,15 +2,15 @@
   "source": "R3020664L213:57f589871b276ba4e68f9da87f0d2b78f48a71561d0113d93447e78e24c42d31",
   "quote": "(א) בלימודים בכיתת יסוד במוסד חינוך רשמי, שלומדים בה יותר מ-34 תלמידים בכיתה, יילמדו שעתיים לפחות מסך כל שעות הלימוד השבועיות של מיומנויות היסוד במסגרת לימודים שבה מספר התלמידים למורה אינו עולה על עשרים תלמידים.",
   "effect": "הלימודים בכיתה אינם עומדים בדרישת הלימוד בקבוצה קטנה.",
-  "limits": "נבדק רק סעיף קטן (א). foundationClass מציין כיתה א' או ב'. officialInstitution מציין מוסד חינוך רשמי. studentsInClass הוא מספר התלמידים בכיתה הזכאים לחינוך חינם; הסעיף חל מעל 34. smallGroupMinutes הוא מספר דקות הלימוד השבועיות במיומנויות הקריאה, הכתיבה והחשבון במסגרת של עד עשרים תלמידים למורה; נדרשות שעתיים, והמודל מונה שעה כ-60 דקות. אם שעת לימוד קצרה יותר, יש להמיר בהתאם. ההוראה לכיתה א' במוסד בעל ציון טיפוח לפי (א1) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). foundationClass מציין כיתה א' או ב'. officialInstitution מציין מוסד חינוך רשמי. studentsInClass הוא מספר התלמידים בכיתה הזכאים לחינוך חינם; הסעיף חל מעל 34. smallGroupHours הוא מספר שעות הלימוד השבועיות השלמות במיומנויות הקריאה, הכתיבה והחשבון שנלמדו במסגרת של עד עשרים תלמידים למורה; נדרשות שתיים. הספירה היא של שעות לימוד במערכת השעות ולא של דקות: שיעור שמוכר כשעת לימוד נספר כשעה אחת גם אם הוא קצר מ-60 דקות, ואין המרה מדקות. הסעיף אינו קובע את אורכה של שעת לימוד, והכרה בשיעור כשעה נקבעת מחוץ למודל. ההוראה לכיתה א' במוסד בעל ציון טיפוח לפי (א1) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "foundationClass": "Bool",
     "officialInstitution": "Bool",
     "studentsInClass": "Nat",
-    "smallGroupMinutes": "Nat",
+    "smallGroupHours": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(foundationClass and officialInstitution and studentsInClass > 34 and smallGroupMinutes < 120) and not otherArrangement",
+  "when": "(foundationClass and officialInstitution and studentsInClass > 34 and smallGroupHours < 2) and not otherArrangement",
   "requires": "foundationClass and officialInstitution",
   "examples": [
     {
@@ -18,17 +18,17 @@
         "foundationClass": true,
         "officialInstitution": true,
         "studentsInClass": 35,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 1,
         "otherArrangement": false
       },
       "supports": true
     },
     {
       "input": {
-        "foundationClass": false,
+        "foundationClass": true,
         "officialInstitution": true,
         "studentsInClass": 35,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 2,
         "otherArrangement": false
       },
       "supports": false
@@ -36,9 +36,19 @@
     {
       "input": {
         "foundationClass": true,
-        "officialInstitution": false,
+        "officialInstitution": true,
         "studentsInClass": 35,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foundationClass": true,
+        "officialInstitution": true,
+        "studentsInClass": 35,
+        "smallGroupHours": 3,
         "otherArrangement": false
       },
       "supports": false
@@ -48,7 +58,7 @@
         "foundationClass": true,
         "officialInstitution": true,
         "studentsInClass": 34,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 1,
         "otherArrangement": false
       },
       "supports": false
@@ -58,17 +68,27 @@
         "foundationClass": true,
         "officialInstitution": true,
         "studentsInClass": 36,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 1,
         "otherArrangement": false
       },
       "supports": true
     },
     {
       "input": {
-        "foundationClass": true,
+        "foundationClass": false,
         "officialInstitution": true,
         "studentsInClass": 35,
-        "smallGroupMinutes": 120,
+        "smallGroupHours": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foundationClass": true,
+        "officialInstitution": false,
+        "studentsInClass": 35,
+        "smallGroupHours": 1,
         "otherArrangement": false
       },
       "supports": false
@@ -78,27 +98,7 @@
         "foundationClass": true,
         "officialInstitution": true,
         "studentsInClass": 35,
-        "smallGroupMinutes": 121,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "foundationClass": true,
-        "officialInstitution": true,
-        "studentsInClass": 35,
-        "smallGroupMinutes": 118,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "foundationClass": true,
-        "officialInstitution": true,
-        "studentsInClass": 35,
-        "smallGroupMinutes": 119,
+        "smallGroupHours": 1,
         "otherArrangement": true
       },
       "supports": false
