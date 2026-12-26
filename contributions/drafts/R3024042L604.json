@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L604:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא החליט המהנדס בתוך התקופה האמורה בתקנת משנה (א), יראו את הבקשה בתום חמישה ימים נוספים מתום התקופה כאישור תחילת עבודה, ובלבד שצורפו לה הצרופות הנדרשות בתקנות אלה, והתמלאו התנאים שנקבעו בהיתר, בתכנית, בחיקוק ובמידע להיתר.",
+  "effect": "An application for work-start approval counts as approved when the engineer did not decide in the first five days, five more days have ended, the required attachments were filed and the permit conditions are met.",
+  "limits": "Counts whole days since filing as five days for the engineer plus five more days, so deemed approval needs at least ten. The text does not say whether days are calendar or business days; calendar days are assumed. It does not say whether a notice of defects under §77(ב) or a decision made in the extra five days counts as deciding. Those cases are not modelled. Whether each attachment and each condition is met is an outside judgment. Section 79א and the staged-work rule in §79(ג) are separate. A failed test leaves other grounds open.",
+  "facts": {
+    "daysSinceFiling": "Nat",
+    "engineerDecidedInFirstFiveDays": "Bool",
+    "requiredAttachmentsFiled": "Bool",
+    "permitPlanAndLawConditionsMet": "Bool"
+  },
+  "when": "not engineerDecidedInFirstFiveDays and daysSinceFiling >= 10 and requiredAttachmentsFiled and permitPlanAndLawConditionsMet",
+  "requires": "not engineerDecidedInFirstFiveDays and daysSinceFiling >= 10",
+  "examples": [
+    {
+      "input": {
+        "daysSinceFiling": 10,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceFiling": 9,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 5,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 0,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 14,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceFiling": 10,
+        "engineerDecidedInFirstFiveDays": true,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 10,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": false,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 10,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 30,
+        "engineerDecidedInFirstFiveDays": false,
+        "requiredAttachmentsFiled": false,
+        "permitPlanAndLawConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceFiling": 6,
+        "engineerDecidedInFirstFiveDays": true,
+        "requiredAttachmentsFiled": true,
+        "permitPlanAndLawConditionsMet": true
+      },
+      "supports": false
+    }
+  ]
+}
