@@ -1,0 +1,97 @@
+{
+  "source": "R3024225L645:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "על אף פקיעת האפוטרופסות, יהיה אפוטרופוס לענייני רכוש מוסמך, כל עוד אין גורם אחר שהוסמך כדין לטפל באותם עניינים ולמשך תקופה שלא תעלה על 90 ימים, אף בלא פנייה לבית המשפט לנקוט פעולות אלה:",
+  "effect": "A property guardian whose guardianship has expired may take the listed routine acts without a court application, for up to 90 days, while no other duly authorized party handles those matters.",
+  "limits": "Covers only expiry (פקיעה) of guardianship, as the quoted lead-in says. Resignation and dismissal under subsection (א) are not covered by this rule. The quote does not state the start of the 90-day period; the draft assumes it runs from the expiry date. The effect grants authority only for the four acts in paragraphs (1) to (4), which are not part of the quote, so the actListed fact is an external judgment. Court-ordered acts under subsection (ג) are excluded. The rule does not check whether the act serves the person's interests. Assumes the guardian is a property guardian (אפוטרופוס לענייני רכוש). Not checked against any amendment or later case law.",
+  "facts": {
+    "guardianshipEnded": "Bool",
+    "propertyGuardian": "Bool",
+    "daysSinceEnd": "Nat",
+    "otherPartyAuthorized": "Bool",
+    "actListed": "Bool"
+  },
+  "when": "guardianshipEnded and propertyGuardian and daysSinceEnd <= 90 and not otherPartyAuthorized and actListed",
+  "requires": "guardianshipEnded and propertyGuardian",
+  "examples": [
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 30,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 90,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 91,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 30,
+        "otherPartyAuthorized": true,
+        "actListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 30,
+        "otherPartyAuthorized": false,
+        "actListed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guardianshipEnded": false,
+        "propertyGuardian": true,
+        "daysSinceEnd": 10,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": false,
+        "daysSinceEnd": 10,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guardianshipEnded": true,
+        "propertyGuardian": true,
+        "daysSinceEnd": 0,
+        "otherPartyAuthorized": false,
+        "actListed": true
+      },
+      "supports": true
+    }
+  ]
+}
