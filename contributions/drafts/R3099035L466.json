@@ -1,0 +1,127 @@
+{
+  "source": "R3099035L466:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "ואולם הנושה או הבעלים של הנכס לא יוכל להיפרע מהנכס החלופי בסכום העולה על שווי הנכס המקורי",
+  "effect": "A secured creditor may collect from the substitute asset only up to the value of the original asset, and only as far as the secured debt requires.",
+  "limits": "Covers only a secured creditor whose lien was cleared by a sale under §61 or §62. It does not cover the owner of an asset under retention of title, whose amount is the unpaid price. The text does not say when or how the value of the original asset is measured, so the draft takes one stated value as input. It does not decide whether the substitute asset is identifiable or traceable, or whether the debt is secured. It does not decide the rank of the lien. A false result means only that this passage does not support the collection. Other rules may still apply. Pinned text only.",
+  "facts": {
+    "soldUnderSection61Or62": "Bool",
+    "soldFreeAndClear": "Bool",
+    "substituteIdentifiableOrTraceable": "Bool",
+    "claimantIsSecuredCreditor": "Bool",
+    "securedDebt": "Nat",
+    "originalAssetValue": "Nat",
+    "collectedFromSubstitute": "Nat"
+  },
+  "when": "soldUnderSection61Or62 and soldFreeAndClear and substituteIdentifiableOrTraceable and claimantIsSecuredCreditor and collectedFromSubstitute <= securedDebt and collectedFromSubstitute <= originalAssetValue",
+  "requires": "collectedFromSubstitute <= originalAssetValue",
+  "examples": [
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 80000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 80001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 60000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 70000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 150000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": false,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": false,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": false,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": true,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldUnderSection61Or62": true,
+        "soldFreeAndClear": true,
+        "substituteIdentifiableOrTraceable": true,
+        "claimantIsSecuredCreditor": false,
+        "securedDebt": 100000,
+        "originalAssetValue": 80000,
+        "collectedFromSubstitute": 50000
+      },
+      "supports": false
+    }
+  ]
+}
