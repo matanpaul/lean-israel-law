@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L3862:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "וזאת אף אם הכנסתו האחרת פחותה ממחצית סך הכנסותיו",
+  "effect": "Other income is insured even when it is less than half of total income.",
+  "limits": "Covers only subsection (ב) of §371, which overrides subsection (א) and its regulations. The rate that applies to the other income is the rate for a person who is neither an employee nor self-employed, and that rate is not modelled here. 'Other income' is income from sources listed in §2 of the Income Tax Ordinance that is not employment or self-employment income; this draft treats that as a single Bool and does not check the Ordinance. The 'half' comparison is assumed to be by amount of total income, which is an unresolved reading. The subsection also says 'על אף' the rules made under (א), so the Minister's special rules under (א) do not block it; §345B is not addressed. The draft does not model the case where the insured is already exempt under a category in (א). The passage alone does not establish whether the insured pays on the other income only if the employee or self-employed status is present; the requires clause encodes that reading. A failed test leaves other grounds open.",
+  "facts": {
+    "employeeOrSelfEmployed": "Bool",
+    "otherIncomeFromSource": "Bool",
+    "otherIncomeBelowHalf": "Bool"
+  },
+  "when": "employeeOrSelfEmployed and otherIncomeFromSource and otherIncomeBelowHalf",
+  "requires": "employeeOrSelfEmployed and otherIncomeFromSource",
+  "examples": [
+    {
+      "input": {
+        "employeeOrSelfEmployed": true,
+        "otherIncomeFromSource": true,
+        "otherIncomeBelowHalf": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeOrSelfEmployed": true,
+        "otherIncomeFromSource": true,
+        "otherIncomeBelowHalf": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOrSelfEmployed": false,
+        "otherIncomeFromSource": true,
+        "otherIncomeBelowHalf": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOrSelfEmployed": true,
+        "otherIncomeFromSource": false,
+        "otherIncomeBelowHalf": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOrSelfEmployed": true,
+        "otherIncomeFromSource": false,
+        "otherIncomeBelowHalf": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOrSelfEmployed": false,
+        "otherIncomeFromSource": false,
+        "otherIncomeBelowHalf": true
+      },
+      "supports": false
+    }
+  ]
+}
