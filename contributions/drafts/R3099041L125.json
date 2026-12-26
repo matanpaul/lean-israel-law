@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L125:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ואולם הודעה לפי [[סעיף 149]] לעניין שימוש חורג ניתן להסיר בתום תקופת תוקפו של השימוש החורג נושא ההודעה",
+  "effect": "Removing the notice from the website is permitted under the non-conforming-use exception in §1ג(b).",
+  "limits": "Covers only the exception for a §149 notice about a non-conforming use; it permits removal and does not require it. Whether the notice is a §149 notice, whether it concerns a non-conforming use, and the last day the use is valid are external legal determinations. Reads 'at the end of the validity period' as any day after the last valid day; removal on the last valid day itself is not supported under this reading. Days are numbered on a common calendar scale. Assumes the use has a defined end date; a use with no time limit, and the effect of an extension or renewal, are not modeled beyond the last valid day supplied. A false result does not mean removal is prohibited on every ground: regulations under §1ג(c)(4), privacy or other rights, and other law are not modeled. The general no-removal rule and the other duties in §1ג are not formalized.",
+  "facts": {
+    "isSection149Notice": "Bool",
+    "concernsNonConformingUse": "Bool",
+    "currentDay": "Nat",
+    "useLastValidDay": "Nat"
+  },
+  "when": "isSection149Notice and concernsNonConformingUse and currentDay > useLastValidDay",
+  "requires": "currentDay > useLastValidDay",
+  "examples": [
+    {
+      "input": {
+        "isSection149Notice": true,
+        "concernsNonConformingUse": true,
+        "currentDay": 101,
+        "useLastValidDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection149Notice": true,
+        "concernsNonConformingUse": true,
+        "currentDay": 100,
+        "useLastValidDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection149Notice": true,
+        "concernsNonConformingUse": true,
+        "currentDay": 50,
+        "useLastValidDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection149Notice": true,
+        "concernsNonConformingUse": true,
+        "currentDay": 900,
+        "useLastValidDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection149Notice": false,
+        "concernsNonConformingUse": true,
+        "currentDay": 101,
+        "useLastValidDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection149Notice": true,
+        "concernsNonConformingUse": false,
+        "currentDay": 101,
+        "useLastValidDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection149Notice": false,
+        "concernsNonConformingUse": false,
+        "currentDay": 101,
+        "useLastValidDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
