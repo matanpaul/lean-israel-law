@@ -1,0 +1,189 @@
+{
+  "source": "R3099041L3308:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא תבוצע מכוח הוראות סעיף זה בלבד הפסקת השימוש בבנין או ההגבלה בשימוש בו כאמור לגבי מי שמחזיק בבנין בזכות חוקית או בזכות שביושר, אלא לאחר שהועמד לרשותו של אותו מחזיק שיכון חלוף סביר או, אם רצה בכך, לאחר ששולמו לו או לזכותו פיצויים כדי השגת שיכון חלוף סביר",
+  "effect": "For a holder with a lawful or equitable right in a residential building, the §175(ג) bar on ending or substantially limiting that use is met if replacement housing was provided, or if the holder asked for money and enough was paid.",
+  "limits": "Models only the bar in subsection (ג), not the validity or finality of the change instruction under (ט), and not (ד) on court disputes. Assumes the action rests on §175 alone. Assumes a holder who has not asked for money can be given only housing. Sufficient payment is modelled as at least the cost of reasonable replacement housing, and that cost is an outside judgment. Amounts are in thousands of shekels. A false result leaves other grounds open.",
+  "facts": {
+    "residentialBuilding": "Bool",
+    "useWouldStopOrBeSubstantiallyLimited": "Bool",
+    "holderHasLawfulOrEquitableRight": "Bool",
+    "actionRestsOnSection175Alone": "Bool",
+    "replacementHousingProvided": "Bool",
+    "holderAskedForCompensation": "Bool",
+    "reasonableHousingCostThousands": "Nat",
+    "compensationPaidThousands": "Nat"
+  },
+  "when": "residentialBuilding and useWouldStopOrBeSubstantiallyLimited and holderHasLawfulOrEquitableRight and actionRestsOnSection175Alone and (replacementHousingProvided or (holderAskedForCompensation and reasonableHousingCostThousands > 0 and compensationPaidThousands >= reasonableHousingCostThousands))",
+  "requires": "replacementHousingProvided or compensationPaidThousands > 0",
+  "examples": [
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": false,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 0,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": false,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": false,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": false,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": false,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": false,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "useWouldStopOrBeSubstantiallyLimited": true,
+        "holderHasLawfulOrEquitableRight": true,
+        "actionRestsOnSection175Alone": true,
+        "replacementHousingProvided": true,
+        "holderAskedForCompensation": true,
+        "reasonableHousingCostThousands": 60,
+        "compensationPaidThousands": 10
+      },
+      "supports": true
+    }
+  ]
+}
