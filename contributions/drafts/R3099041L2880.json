@@ -1,0 +1,107 @@
+{
+  "source": "R3099041L2880:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא הודיע השר הממונה לרשות להסמכת מעבדות על דחיית בקשה בתוך 21 ימים מיום קבלת ההודעה או בתוך התקופה הנוספת כאמור בפסקה (2), תודיע הרשות למבקש על אישור בקשתו",
+  "effect": "The Laboratory Accreditation Authority is to notify the applicant that the application to be an authorized controller is approved, because the responsible minister did not notify a rejection in time.",
+  "limits": "Covers only the minister's silence or late rejection under §158כב(ד)(4). It does not cover approval on the minister's express consent under (ד)(1). Assumes the minister received the Authority's notice under (ג) that the applicant meets the eligibility conditions. extensionDays is the length of an additional period validly notified to the Authority under (ד)(2), or 0 if none; whether that notice was timely and valid is an external judgment. A claimed extension over 14 days is not supported here and its effect is left unresolved. Reads the additional period as added after the 21 days. Days are counted as whole days from receipt of the notice, and the last day of the period is still inside it; rules on computing periods, such as rest days, are omitted. rejectionDay is read only when rejectionNotified is true. The separate duty to notify the Minister of the Interior, and later revocation, suspension or conditions under (ה), are not modeled. A failed test does not mean the application is rejected.",
+  "facts": {
+    "ministerReceivedEligibilityNotice": "Bool",
+    "daysSinceReceipt": "Nat",
+    "extensionDays": "Nat",
+    "rejectionNotified": "Bool",
+    "rejectionDay": "Nat"
+  },
+  "when": "ministerReceivedEligibilityNotice and extensionDays <= 14 and daysSinceReceipt > extensionDays + 21 and (not rejectionNotified or (rejectionDay > extensionDays + 21 and rejectionDay <= daysSinceReceipt))",
+  "requires": "ministerReceivedEligibilityNotice and daysSinceReceipt > 21",
+  "examples": [
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 22,
+        "extensionDays": 0,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 21,
+        "extensionDays": 0,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": false,
+        "daysSinceReceipt": 40,
+        "extensionDays": 0,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 30,
+        "extensionDays": 0,
+        "rejectionNotified": true,
+        "rejectionDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 30,
+        "extensionDays": 0,
+        "rejectionNotified": true,
+        "rejectionDay": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 35,
+        "extensionDays": 14,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 36,
+        "extensionDays": 14,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 40,
+        "extensionDays": 14,
+        "rejectionNotified": true,
+        "rejectionDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerReceivedEligibilityNotice": true,
+        "daysSinceReceipt": 50,
+        "extensionDays": 15,
+        "rejectionNotified": false,
+        "rejectionDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
