@@ -1,0 +1,88 @@
+{
+  "source": "R3102746L1760:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג אדם ברכב אלא אם לוחיות-הזיהוי שעליו הן במצב תקין ונקי ומותקנות באופן שניתן להבחין ברשום על גבי הלוחיות לאור היום ובמזג אוויר נאה",
+  "effect": "Driving this vehicle breaches the plate-condition requirement of §165(א).",
+  "limits": "Covers only §165(א), the driving prohibition. §165(ב), on driving or letting another drive a vehicle registered in Israel without plates or special marks, is not encoded. 'Good and clean' is collapsed into one Bool, plateInGoodCondition, and is assumed to be assessed by the user. plateReadableAtMeters is assumed to be the greatest distance at which the registration is legible in daylight and fair weather, measured by the tester. The 40 m threshold applies to vehicles with 4 or more wheels and the 20 m threshold to all others, per the pinned text. Per the §167 exclusion list in the pinned text, §165 is not excluded, but other exemptions and the penalty provisions in the Ordinance are not checked. The rule is a prohibition on driving, so the effect is a breach, not a sanction. Facts are assumed to be the user's real-world inputs, and the statute does not say how plates are to be tested.",
+  "facts": {
+    "drivesVehicle": "Bool",
+    "fourOrMoreWheels": "Bool",
+    "plateInGoodCondition": "Bool",
+    "plateReadableAtMeters": "Nat"
+  },
+  "when": "drivesVehicle and (not plateInGoodCondition or (fourOrMoreWheels and plateReadableAtMeters < 40) or (not fourOrMoreWheels and plateReadableAtMeters < 20))",
+  "requires": "fourOrMoreWheels or not fourOrMoreWheels",
+  "examples": [
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": true,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": true,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 39
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": false,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": false,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 19
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": false,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": true,
+        "plateInGoodCondition": false,
+        "plateReadableAtMeters": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesVehicle": false,
+        "fourOrMoreWheels": true,
+        "plateInGoodCondition": false,
+        "plateReadableAtMeters": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesVehicle": true,
+        "fourOrMoreWheels": true,
+        "plateInGoodCondition": true,
+        "plateReadableAtMeters": 60
+      },
+      "supports": false
+    }
+  ]
+}
