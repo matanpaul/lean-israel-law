@@ -1,0 +1,115 @@
+{
+  "source": "R3099041L2646:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "[[פרק זה]] והתקנות ולפיו יחולו לגבי בנין ציבורי שההיתר לבנייתו או לשימוש בו ניתן לפני כניסתן לתוקף של תקנות שיתקין השר לפי [[סעיף 158ו1]] ולגבי בנין ציבורי שהוא מוסד חינוך או גן ילדים כהגדרתם [[#פרק ה1 סימן ז סימן משנה ב|ב((חלק ב' ל))סימן ז׳ ((לפרק ה'1)) לחוק שוויון זכויות לאנשים עם מוגבלות]] אף אם ההיתר לגביו ניתן לאחר המועד האמור.",
+  "effect": "Chapter E1 (special arrangements for people with disabilities in public buildings) and the regulations under it apply to the building.",
+  "limits": "Whether the building is a public building, and whether it is an educational institution or kindergarten as defined in the cross-referenced Equal Rights provisions, are external inputs. The commencement day of the regulations under section 158F1 is an input; the model assumes one such day relevant to the building and does not determine whether or when those regulations were made. Days are abstract day numbers on one common scale, and a permit given on the commencement day itself is not 'before' it. 'Permit for its construction or for its use' is read as: either permit given before that day is enough, including when the other was given later; this reading is not settled by the text. An educational institution or kindergarten is treated as covered whatever its permit dates, including where no permit is recorded, although the text expressly mentions only a later permit. The rule says nothing about which duties, exemptions or remedies in the chapter or regulations then apply. A negative result does not show that no other accessibility law applies.",
+  "facts": {
+    "isPublicBuilding": "Bool",
+    "isSchoolOrKindergarten": "Bool",
+    "constructionPermitGiven": "Bool",
+    "constructionPermitDay": "Nat",
+    "usePermitGiven": "Bool",
+    "usePermitDay": "Nat",
+    "regulationsEffectiveDay": "Nat"
+  },
+  "when": "isPublicBuilding and (isSchoolOrKindergarten or (constructionPermitGiven and constructionPermitDay < regulationsEffectiveDay) or (usePermitGiven and usePermitDay < regulationsEffectiveDay))",
+  "requires": "isPublicBuilding",
+  "examples": [
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": true,
+        "constructionPermitDay": 99,
+        "usePermitGiven": false,
+        "usePermitDay": 0,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": true,
+        "constructionPermitDay": 100,
+        "usePermitGiven": false,
+        "usePermitDay": 0,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": false,
+        "constructionPermitDay": 0,
+        "usePermitGiven": true,
+        "usePermitDay": 50,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": false,
+        "constructionPermitDay": 0,
+        "usePermitGiven": true,
+        "usePermitDay": 150,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": true,
+        "constructionPermitGiven": true,
+        "constructionPermitDay": 150,
+        "usePermitGiven": true,
+        "usePermitDay": 160,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBuilding": false,
+        "isSchoolOrKindergarten": true,
+        "constructionPermitGiven": true,
+        "constructionPermitDay": 150,
+        "usePermitGiven": false,
+        "usePermitDay": 0,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBuilding": false,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": true,
+        "constructionPermitDay": 50,
+        "usePermitGiven": true,
+        "usePermitDay": 60,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBuilding": true,
+        "isSchoolOrKindergarten": false,
+        "constructionPermitGiven": false,
+        "constructionPermitDay": 0,
+        "usePermitGiven": false,
+        "usePermitDay": 0,
+        "regulationsEffectiveDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
