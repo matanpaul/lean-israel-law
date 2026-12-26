@@ -1,0 +1,79 @@
+{
+  "source": "R3085783L1272:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "החלטות המועצה יתקבלו ברוב קולות הנוכחים בישיבה, ובלבד שנכחו בישיבה לפחות יושב ראש המועצה ושני חברי מועצה נוספים",
+  "effect": "A council decision carried by a majority of the members present is adopted, when the chair and at least two other members are present.",
+  "limits": "Counts members present including the chair; assumes 'majority of those present' means more votes for than half of those present, so abstentions count against. Tied votes are excluded (not a majority); the chair's casting vote under the same section is a separate rule not modeled here. Assumes the minister or council has not set different procedures under §162(d). Does not cover other decision types or proxies. A failed test leaves other grounds open.",
+  "facts": {
+    "chairPresent": "Bool",
+    "presentMembers": "Nat",
+    "votesFor": "Nat"
+  },
+  "when": "chairPresent and presentMembers >= 3 and votesFor <= presentMembers and votesFor * 2 > presentMembers",
+  "requires": "chairPresent",
+  "examples": [
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 3,
+        "votesFor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 3,
+        "votesFor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 4,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 4,
+        "votesFor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": false,
+        "presentMembers": 3,
+        "votesFor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 2,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 5,
+        "votesFor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "presentMembers": 3,
+        "votesFor": 3
+      },
+      "supports": true
+    }
+  ]
+}
