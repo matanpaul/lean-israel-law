@@ -1,0 +1,352 @@
+{
+  "source": "R3102746L4606:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יירשם רכב ולא יחודש רשיון לרכב מסוג האמור להלן ששנת ייצורו 1996 או לאחריה, אלא אם כן הותקן בו מיתקן המגביל מהירות הרכב (להלן - המיתקן) מסוג האמור [[בחלק ג' בתוספת השניה]] -\n:: (1) אוטובוס או טיולית שמשקלו הכולל המותר עולה על 10,000 ק\"ג;\n:: (2) רכב מסחרי שמשקלו הכולל המותר עולה על 12,000 ק\"ג;\n:: (3) תומך ברכב מורכב;\n:: (4) רכב עבודה;\n:: (5) אוטובוס או טיולית שמשקלו הכולל המותר של כל אחד מהם עולה על 7,500 ק\"ג, שמועד עלייתו לכביש הוא כ' בטבת התשע\"ו (1 בינואר 2016) או לאחריו;\n:: (6) רכב מסחרי שמשקלו הכולל המותר עולה על 7,500 ק\"ג, שמועד עלייתו לכביש הוא כ' בטבת התשע\"ו (1 בינואר 2016) או לאחריו.",
+  "effect": "אין לרשום את הרכב או לחדש את רישיונו בלי מגביל מהירות.",
+  "limits": "נבדקת רק תקנת משנה (א). manufactureYear היא שנת הייצור, 1996 ואילך, ו-grossKg המשקל הכולל המותר בק\"ג. busOrTour מציין אוטובוס או טיולית, מעל 10,000; commercial רכב מסחרי, מעל 12,000. onRoadFrom2016 מציין עלייה לכביש מ-1 בינואר 2016, ואז הסף לשני הסוגים הוא 7,500. articulatedTractor מציין תומך ברכב מורכב ו-workVehicle רכב עבודה. compliantLimiter מציין מתקן מהסוג הנדרש. פטור של מנהל אגף הרכב נכלל בהוראה אחרת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "registrationOrRenewal": "Bool",
+    "manufactureYear": "Nat",
+    "grossKg": "Nat",
+    "busOrTour": "Bool",
+    "commercial": "Bool",
+    "onRoadFrom2016": "Bool",
+    "articulatedTractor": "Bool",
+    "workVehicle": "Bool",
+    "compliantLimiter": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(registrationOrRenewal and manufactureYear >= 1996 and not compliantLimiter and (articulatedTractor or workVehicle or (busOrTour and grossKg > 10000) or (commercial and grossKg > 12000) or ((busOrTour or commercial) and onRoadFrom2016 and grossKg > 7500))) and not otherArrangement",
+  "requires": "registrationOrRenewal",
+  "examples": [
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": false,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1995,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1997,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": true,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 10001,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 10000,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 10002,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 12001,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 12000,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 12002,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 7501,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": true,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 7500,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": true,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 7502,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": true,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 13000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": true,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 7501,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9999,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 11999,
+        "busOrTour": false,
+        "commercial": true,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 7499,
+        "busOrTour": true,
+        "commercial": false,
+        "onRoadFrom2016": true,
+        "articulatedTractor": false,
+        "workVehicle": false,
+        "compliantLimiter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationOrRenewal": true,
+        "manufactureYear": 1996,
+        "grossKg": 9000,
+        "busOrTour": false,
+        "commercial": false,
+        "onRoadFrom2016": false,
+        "articulatedTractor": false,
+        "workVehicle": true,
+        "compliantLimiter": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

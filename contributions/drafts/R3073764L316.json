@@ -1,0 +1,128 @@
+{
+  "source": "R3073764L316:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "אדם שברשותו או בידיעתו ידיעות בדבר הכנסתו או רכושו של תובע גימלה או של מקבל גימלה, חייב, לפי דרישת עובד המוסד לביטוח לאומי שהוסמך לכך, למסור לו כל פרט בדבר ההכנסה או הרכוש האמור תוך שלושים ימים מיום הדרישה",
+  "effect": "A person who holds or knows information about the income or property of a benefit claimant or recipient, and was required by an authorized National Insurance Institute employee to give it, has not met the duty in §21(ג) if not every such detail was given within the thirty-day period. This is supported only after the last day of the period has passed.",
+  "limits": "Models only the time limit of §21(ג), not the entry, inspection and questioning powers in (א) or the duty to answer in (ב). All facts concern one person, one demand and one claimant or recipient. holdsInfoOnClaimantOrRecipient means the person had in their possession or knowledge information about that claimant's or recipient's income or property. authorizedEmployeeDemanded means an Institute employee authorized for this required those details from this person. The three numbers are whole days counted from the day of the demand, which is day 0. The text does not say whether that is the day a written demand was sent or received; enter the day of receipt, so that no failure is claimed early. effectiveLastDay is the last day on which the details could still be given in time: at least 30, and later where a rest day or a lawful extension moves it; the rule claims nothing if a smaller number is entered. observationDay is the day on which compliance is assessed. allDetailsGiven means every demanded detail about that income or property that the person holds or knows has been given to the employee or otherwise to the Institute; delivery to another person at the Institute is entered as given so that the doubtful case is not claimed as a failure. completionDay is the day the last such detail was given and is ignored when allDetailsGiven is false. Privileges, confidentiality duties under other laws and other lawful excuses are not tested, and no penalty or other consequence is claimed. False does not show that no duty exists.",
+  "facts": {
+    "holdsInfoOnClaimantOrRecipient": "Bool",
+    "authorizedEmployeeDemanded": "Bool",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat",
+    "allDetailsGiven": "Bool",
+    "completionDay": "Nat"
+  },
+  "when": "holdsInfoOnClaimantOrRecipient and authorizedEmployeeDemanded and effectiveLastDay >= 30 and observationDay > effectiveLastDay and (not allDetailsGiven or completionDay > effectiveLastDay)",
+  "requires": "observationDay > 30",
+  "examples": [
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 30,
+        "observationDay": 30,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "allDetailsGiven": true,
+        "completionDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 30,
+        "observationDay": 40,
+        "allDetailsGiven": true,
+        "completionDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 32,
+        "observationDay": 32,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 32,
+        "observationDay": 33,
+        "allDetailsGiven": true,
+        "completionDay": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 32,
+        "observationDay": 33,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 29,
+        "observationDay": 31,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": false,
+        "authorizedEmployeeDemanded": true,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsInfoOnClaimantOrRecipient": true,
+        "authorizedEmployeeDemanded": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "allDetailsGiven": false,
+        "completionDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

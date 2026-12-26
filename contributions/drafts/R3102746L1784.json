@@ -1,0 +1,56 @@
+{
+  "source": "R3102746L1784:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג בו יותר מ-12 שעות בכל תקופה של 24 שעות",
+  "effect": "A covered driver whose driving time in a 24-hour period exceeds 12 hours breaches the daily driving cap.",
+  "limits": "Covers only the 12-hour per-24-hour cap in clause (2). Covered vehicles: public vehicles, private buses, commercial vehicles over 6,000 kg, and other motor vehicles licensed or permitted to carry 11 or more people besides the driver. The fact coveredVehicle is an external judgment about vehicle category and is not computed from the text. drivingHours24 must be counted using the 'driving' definition in clause (ג), which includes other work related to the vehicle and cargo or passenger handling, and includes breaks under (3) and (4). This draft does not model the 68-hour weekly cap, the 9-hour rule, the 7-hour rest before a workday, the 25-hour weekly rest, the 4-hour break rule, the IDF exemption in clause (ד), or the separate international driving rules in §168א. Clause (ב) on the responsibility of the person in control is not modelled. Whether the cap applies to each 24-hour window or a calendar day is read literally from 'בכל תקופה של 24 שעות'. A failed test leaves other grounds open.",
+  "facts": {
+    "coveredVehicle": "Bool",
+    "drivingHours24": "Nat"
+  },
+  "when": "coveredVehicle and drivingHours24 > 12",
+  "requires": "coveredVehicle",
+  "examples": [
+    {
+      "input": {
+        "coveredVehicle": true,
+        "drivingHours24": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredVehicle": true,
+        "drivingHours24": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredVehicle": true,
+        "drivingHours24": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredVehicle": true,
+        "drivingHours24": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredVehicle": false,
+        "drivingHours24": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredVehicle": false,
+        "drivingHours24": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "source": "R3037792L116:bf79a0798284b2ce91aa1a3522eb8f8a08bcc280bb76d9fb8eb10a4e84dc070a",
+  "quote": "סטודנט זכאי להשעות את לימודיו לתואר הראשון לתקופה שלא תעלה על שתי שנות לימודים, בלי שתקופה זו תימנה לו במנין שנות לימודיו לתואר; אופן הודעת הסטודנט על השעיית הלימודים יהיה בהתאם לנוהלי המוסד לענין זה.",
+  "effect": "Tests whether section 16 entitles a student to suspend first-degree studies for the period asked for, without that period counting toward the years of study for the degree.",
+  "limits": "All facts concern one person, that person's first-degree studies at one institution and one requested suspension. isStudentAtInstitution means a student studying at an institution, as section 1 defines both. noticeGivenUnderInstitutionProcedure means the person gave notice of this suspension in the manner the institution's procedures set; what notice is needed where none were set is left open. suspensionYearsRoundedUp is in academic years: the period asked for added to all earlier suspensions of the same first-degree studies, then rounded up to a whole year. Whether the two-year cap is per suspension or for all of them together is open, so support is claimed only when the total fits. startDay is the first day of the requested suspension, a calendar date written as YYYYMMDD (valid dates assumed); section 16 has no amendment note in this source and is read as commencing on 1 September 2007 under section 27(a). Section 22ג does not apply section 16 to a paragraph (2) arts institution, and a provision under section 24(ב)(2) disapplying or changing section 16 for an arts institution blocks support. Tuition, return conditions, how semesters convert into academic years, and adjustments under sections 19א and 19ב, other law or institutional rules are not modelled. False does not establish that a suspension is barred.",
+  "facts": {
+    "isStudentAtInstitution": "Bool",
+    "suspendsFirstDegreeStudies": "Bool",
+    "noticeGivenUnderInstitutionProcedure": "Bool",
+    "suspensionYearsRoundedUp": "Nat",
+    "startDay": "Nat",
+    "isParagraph2ArtsInstitution": "Bool",
+    "section16ChangedUnderSection24b2": "Bool"
+  },
+  "when": "isStudentAtInstitution and suspendsFirstDegreeStudies and noticeGivenUnderInstitutionProcedure and suspensionYearsRoundedUp > 0 and suspensionYearsRoundedUp <= 2 and startDay >= 20070901 and not isParagraph2ArtsInstitution and not section16ChangedUnderSection24b2",
+  "requires": "suspensionYearsRoundedUp <= 2 and not isParagraph2ArtsInstitution",
+  "examples": [
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 2,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 3,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 0,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20070901,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20070831,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": false,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": false,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": false,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": true,
+        "section16ChangedUnderSection24b2": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudentAtInstitution": true,
+        "suspendsFirstDegreeStudies": true,
+        "noticeGivenUnderInstitutionProcedure": true,
+        "suspensionYearsRoundedUp": 1,
+        "startDay": 20261001,
+        "isParagraph2ArtsInstitution": false,
+        "section16ChangedUnderSection24b2": true
+      },
+      "supports": false
+    }
+  ]
+}

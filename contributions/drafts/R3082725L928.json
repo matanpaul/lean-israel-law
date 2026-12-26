@@ -1,0 +1,139 @@
+{
+  "source": "R3082725L928:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) בעל רישיון לנהיגת רכבת מקומית שנמסרה לו החלטת המנהל לפי [[סעיף 46כב]] על הגבלת רישיונו, התלייתו או פסילה מלהחזיק בו, ימסור למנהל את הרישיון שהוגבל, שהותלה או שנפסל כאמור, בתוך התקופה הנקובה בהחלטה, ויחולו הוראות אלה, לפי העניין:\n:: (1) לעניין החלטה על הגבלת הרישיון - המנהל יחזיר את הרישיון לבעליו, לאחר רישום ההגבלה שנקבעה בהחלטה;\n:: (2) לעניין החלטה על פסילה מלהחזיק ברישיון או על התלייתו - הרישיון לא יוחזר לבעליו אלא לאחר תום התקופה שנקבעה בהחלטה ובתנאים שקבע המנהל.\n: (ב)(1) על אף הוראות סעיף קטן (א), בעל רישיון כאמור באותו סעיף קטן שלא היה בידו באותה שעה רישיון, ימסור במקומו אחד מאלה, לפי העניין:\n::: (א) תצהיר לפי [[פקודת הראיות [נוסח חדש], התשל\"א-1971]], המוכיח כי הרישיון אבד או נגנב;\n::: (ב) אישור מגורם אחר כי הרישיון נמסר לו לפי כל דין.\n:: (2) מצא בעל הרישיון את הרישיון שאבד או שנגנב, ימציאו ללא דיחוי למנהל.",
+  "effect": "בעל הרישיון הפר את חובת מסירתו למנהל.",
+  "limits": "נבדק רק סעיף קטן (א), עם החלופה שב-(ב)(1). decisionDelivered מציין שנמסרה לו החלטה על הגבלה, התליה או פסילה. licenceHandedOver מציין שמסר את הרישיון. testedDay ו-deadlineDay הם היום הנבדק והיום האחרון לפי ההחלטה. licenceNotInHand מציין שהרישיון לא היה אז בידו, ו-substituteHandedOver שמסר תצהיר על אובדן או גניבה או אישור שהרישיון אצל אחר כדין. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "decisionDelivered": "Bool",
+    "licenceHandedOver": "Bool",
+    "testedDay": "Nat",
+    "deadlineDay": "Nat",
+    "licenceNotInHand": "Bool",
+    "substituteHandedOver": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(decisionDelivered and not licenceHandedOver and testedDay > deadlineDay and not (licenceNotInHand and substituteHandedOver)) and not otherArrangement",
+  "requires": "decisionDelivered",
+  "examples": [
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDelivered": false,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": true,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 10,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 9,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 12,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": true,
+        "substituteHandedOver": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": true,
+        "substituteHandedOver": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDelivered": true,
+        "licenceHandedOver": false,
+        "testedDay": 11,
+        "deadlineDay": 10,
+        "licenceNotInHand": false,
+        "substituteHandedOver": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

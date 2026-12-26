@@ -1,0 +1,202 @@
+{
+  "source": "R3102746L1080:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) לא יסיע אדם במושב קדמי ברכב מנועי ובמושב אחורי ברכב מנועי ששנת ייצורו 1983 ואילך, למעט אוטובוס שאינו אוטובוס זעיר פרטי, מונית ואופנוע -\n:: (1) ילד שטרם מלאו לו 3 שנים, אלא אם כן הוא רתום במושב בטיחות המתאים לגובהו ומשקלו של הילד;\n:: (2) ילד שמלאו לו 3 שנים וטרם מלאו לו שמונה שנים, אלא אם כן הוא רתום במושב בטיחות או במושב מגביה המתאים לגובהו ומשקלו של הילד.",
+  "effect": "הסעת הילד ברכב אסורה באופן הזה.",
+  "limits": "נבדקת רק תקנת משנה (ב). motorVehicle מציין רכב מנועי; frontSeat מושב קדמי, ואחרת מדובר במושב אחורי, שלגביו נדרש manufactureYear של 1983 ואילך. excludedVehicle מציין מונית, אופנוע או אוטובוס שאינו אוטובוס זעיר פרטי. childAgeYears הוא הגיל בשנים מלאות. inSafetySeat ו-inBoosterSeat מציינים שהילד רתום במושב בטיחות או במושב מגביה כהגדרתם בתקנת משנה (א), המתאים לגובהו ולמשקלו; מושב מגביה מספיק רק מגיל שלוש. מגיל שמונה הכלל אינו חל, אך ייתכן שחלות חובות חגירה אחרות. כיוון המושב לפי (ג) וכרית האוויר לפי (ד) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "motorVehicle": "Bool",
+    "frontSeat": "Bool",
+    "manufactureYear": "Nat",
+    "excludedVehicle": "Bool",
+    "childAgeYears": "Nat",
+    "inSafetySeat": "Bool",
+    "inBoosterSeat": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(motorVehicle and (frontSeat or manufactureYear >= 1983) and not excludedVehicle and not inSafetySeat and (childAgeYears < 3 or (childAgeYears < 8 and not inBoosterSeat))) and not otherArrangement",
+  "requires": "motorVehicle and not excludedVehicle and childAgeYears < 8",
+  "examples": [
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": false,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": true,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": true,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1982,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1984,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": true,
+        "manufactureYear": 1982,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 8,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 9,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 2,
+        "inSafetySeat": false,
+        "inBoosterSeat": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 3,
+        "inSafetySeat": false,
+        "inBoosterSeat": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 3,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "frontSeat": false,
+        "manufactureYear": 1983,
+        "excludedVehicle": false,
+        "childAgeYears": 7,
+        "inSafetySeat": false,
+        "inBoosterSeat": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

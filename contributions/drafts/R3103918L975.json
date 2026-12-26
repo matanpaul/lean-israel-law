@@ -1,0 +1,163 @@
+{
+  "source": "R3103918L975:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) מבוטח שפגיעה בעבודה גרמה לו שאינו מסוגל לעבודתו ואף לא לעבודה מתאימה אחרת, ישלם לו המוסד דמי פגיעה, בעד פרק הזמן שאינו מסוגל כאמור, אם לא עסק למעשה בכל עבודה והוא נזקק לטיפול רפואי, לשיקום או להחלמה.\n: (ב) לא ישולמו, בקשר לפגיעה אחת, יותר מדמי פגיעה בעד שלושה עשר שבועות.",
+  "effect": "המבוטח עומד בתנאי סעיף 92 לדמי פגיעה בעד היום הנבדק.",
+  "limits": "insuredWorkInjury מציין מבוטח שנפגע בעבודה. unableOwnWork ו-unableSuitableWork מציינים שבגלל הפגיעה אינו מסוגל לעבודתו וגם לא לעבודה מתאימה אחרת. actuallyWorked מציין שעסק למעשה בעבודה כלשהי. needsCare מציין שנזקק לטיפול רפואי, לשיקום או להחלמה. paidWeeks הוא מספר השבועות המלאים שכבר שולמו בקשר לאותה פגיעה; התקרה היא 13. excludedElsewhere מציין שסעיפים 93 עד 96 שוללים את התשלום, למשל בעד יום הפגיעה. גובה התשלום אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredWorkInjury": "Bool",
+    "unableOwnWork": "Bool",
+    "unableSuitableWork": "Bool",
+    "actuallyWorked": "Bool",
+    "needsCare": "Bool",
+    "paidWeeks": "Nat",
+    "excludedElsewhere": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredWorkInjury and unableOwnWork and unableSuitableWork and not actuallyWorked and needsCare and paidWeeks < 13 and not excludedElsewhere) and not otherArrangement",
+  "requires": "insuredWorkInjury and unableOwnWork and unableSuitableWork",
+  "examples": [
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredWorkInjury": false,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": false,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": false,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": false,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": true,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 13,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 14,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 11,
+        "excludedElsewhere": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "unableOwnWork": true,
+        "unableSuitableWork": true,
+        "actuallyWorked": false,
+        "needsCare": true,
+        "paidWeeks": 12,
+        "excludedElsewhere": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

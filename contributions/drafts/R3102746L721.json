@@ -1,0 +1,151 @@
+{
+  "source": "R3102746L721:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) בכביש שאינו חד-סטרי המחולק לשלושה או לחמישה נתיבים לא ינהג אדם רכב בנתיב המרכזי אלא כשהוא עוקף רכב אחר, או כשהוא מתכונן לפנות שמאלה, או כשהנתיב יוחד על ידי תמרור רק לתנועה בכיוון שהוא נוסע בו.",
+  "effect": "הנהיגה בנתיב המרכזי אסורה לפי תקנה 40(ב).",
+  "limits": "נבדקת רק תקנת משנה (ב). twoWayRoadway מציין כביש שאינו חד-סטרי, ו-laneCount את מספר הנתיבים שהוא מחולק אליהם; הכלל נוגע לשלושה או לחמישה בלבד. inCentreLane מציין נהיגה בנתיב המרכזי. שלושת החריגים הם overtaking, עקיפת רכב אחר; preparingLeftTurn, הכנה לפנייה שמאלה; ו-laneReservedForDirection, תמרור שייחד את הנתיב רק לתנועה בכיוון הנסיעה. חוקיות העקיפה עצמה, סטייה מסוכנת לפי (א) ומעבר לנתיב שמשמאל לנתיב המרכזי לפי (ג) אינם נבדקים. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "twoWayRoadway": "Bool",
+    "laneCount": "Nat",
+    "inCentreLane": "Bool",
+    "overtaking": "Bool",
+    "preparingLeftTurn": "Bool",
+    "laneReservedForDirection": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "twoWayRoadway and (laneCount == 3 or laneCount == 5) and inCentreLane and not overtaking and not preparingLeftTurn and not laneReservedForDirection and not otherArrangement",
+  "requires": "twoWayRoadway and inCentreLane and not overtaking and not preparingLeftTurn",
+  "examples": [
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "twoWayRoadway": false,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": false,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": true,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": true,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 5,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 4,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 2,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 6,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoWayRoadway": true,
+        "laneCount": 3,
+        "inCentreLane": true,
+        "overtaking": false,
+        "preparingLeftTurn": false,
+        "laneReservedForDirection": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

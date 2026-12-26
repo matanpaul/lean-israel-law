@@ -1,0 +1,176 @@
+{
+  "source": "R2965464L245:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "תוך שלושים יום מגמר הבדיקה כאמור תודיע רשות החינוך המקומית להורי אותו תלמיד על המוסד בו ילמד.",
+  "effect": "Tests whether the local education authority missed regulation 29's notice: the thirty-day period from the end of a regulation 28 examination that found the pupil hard to educate or disabled has passed, and the pupil's parents were not told within it at which institution the pupil will study.",
+  "limits": "All facts concern one pupil, one examination and one notice. examinationUnderRegulation28 means a medical or other examination of this pupil held under reg 28. Reg 29 says 'that pupil'; following regs 28(ד) and 30(א) it is read narrowly as a pupil the examination found hard to educate (foundHardToEducate) or disabled (foundDisabled, בעל מום), for whom the Minister gave no exemption order under section 5(b)(1)(II) of the Compulsory Education Law (ministerExemptionOrder). Whether notice is also due without such a finding, or despite such an order, is open and nothing is claimed there. The numbers are whole days counted from the day the examination ended, which is day 0. effectiveLastDay is the last day on which notice is still in time: at least 30, and later where a rest day or a lawful extension moves it; nothing is claimed if a smaller number is entered. observationDay is the day compliance is assessed. institutionNoticeGiven means the local education authority has told this pupil's parents the institution where the pupil will study; telling only one parent is entered as given, so that the doubtful case is not claimed as a failure. noticeDay is the day it did so (0 if before the examination ended) and is ignored when no notice was given. No consequence of lateness is claimed, and the reg 30 reconsideration is not tested. Procedures under later special-education legislation are not tested. False does not show that the authority complied or owed no notice.",
+  "facts": {
+    "examinationUnderRegulation28": "Bool",
+    "foundHardToEducate": "Bool",
+    "foundDisabled": "Bool",
+    "ministerExemptionOrder": "Bool",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat",
+    "institutionNoticeGiven": "Bool",
+    "noticeDay": "Nat"
+  },
+  "when": "examinationUnderRegulation28 and (foundHardToEducate or foundDisabled) and not ministerExemptionOrder and effectiveLastDay >= 30 and observationDay > effectiveLastDay and (not institutionNoticeGiven or noticeDay > effectiveLastDay)",
+  "requires": "(foundHardToEducate or foundDisabled) and not ministerExemptionOrder and observationDay > 30",
+  "examples": [
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": false,
+        "foundDisabled": true,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": false,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": true,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": false,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 30,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 31,
+        "institutionNoticeGiven": true,
+        "noticeDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 30,
+        "observationDay": 40,
+        "institutionNoticeGiven": true,
+        "noticeDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 33,
+        "observationDay": 33,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 33,
+        "observationDay": 34,
+        "institutionNoticeGiven": true,
+        "noticeDay": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 33,
+        "observationDay": 34,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examinationUnderRegulation28": true,
+        "foundHardToEducate": true,
+        "foundDisabled": false,
+        "ministerExemptionOrder": false,
+        "effectiveLastDay": 29,
+        "observationDay": 31,
+        "institutionNoticeGiven": false,
+        "noticeDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

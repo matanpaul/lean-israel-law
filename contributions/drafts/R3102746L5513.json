@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L5513:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יסיע אדם נוסע במונית בנסיעה מיוחדת אלא בדרך הקצרה ביותר האפשרית בנסיבות אותה שעה ואותה נסיעה, ולא ישהה בדרך יותר מהזמן הדרוש באותן נסיבות כדי להגיע למחוז חפצו של הנוסע.\n: (ב) נהג מונית שהעלה למוניתו נוסע כדי להסיעו למקום במסלול נסיעה שרצה אותו נוסע, יסיעו למקום באותו מסלול נסיעה.",
+  "effect": "נהג המונית הפר את חובת הנסיעה בדרך הקצרה או בלי שהייה מיותרת.",
+  "limits": "נבדקת תקנת משנה (א), ותקנת משנה (ב) רק כסייג. taxiSpecialTrip מציין הסעת נוסע במונית בנסיעה מיוחדת. passengerChoseRoute מציין שהנוסע רצה מסלול מסוים; אז חלה (ב), והכלל אינו מכריע. shortestPossibleRoute מציין שהדרך היא הקצרה ביותר האפשרית בנסיבות השעה והנסיעה, ו-delayedBeyondNeed שהייה ארוכה מהזמן הדרוש באותן נסיבות. הערכת הדרך והזמן נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "taxiSpecialTrip": "Bool",
+    "passengerChoseRoute": "Bool",
+    "shortestPossibleRoute": "Bool",
+    "delayedBeyondNeed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(taxiSpecialTrip and not passengerChoseRoute and (not shortestPossibleRoute or delayedBeyondNeed)) and not otherArrangement",
+  "requires": "taxiSpecialTrip and not passengerChoseRoute",
+  "examples": [
+    {
+      "input": {
+        "taxiSpecialTrip": true,
+        "passengerChoseRoute": false,
+        "shortestPossibleRoute": false,
+        "delayedBeyondNeed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiSpecialTrip": false,
+        "passengerChoseRoute": false,
+        "shortestPossibleRoute": false,
+        "delayedBeyondNeed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiSpecialTrip": true,
+        "passengerChoseRoute": true,
+        "shortestPossibleRoute": false,
+        "delayedBeyondNeed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiSpecialTrip": true,
+        "passengerChoseRoute": false,
+        "shortestPossibleRoute": true,
+        "delayedBeyondNeed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiSpecialTrip": true,
+        "passengerChoseRoute": false,
+        "shortestPossibleRoute": true,
+        "delayedBeyondNeed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiSpecialTrip": true,
+        "passengerChoseRoute": false,
+        "shortestPossibleRoute": false,
+        "delayedBeyondNeed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

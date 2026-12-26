@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L8026:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "תידרש קבלת שירותי בטיחות מקצין בטיחות נוסף",
+  "effect": "When the vehicle count exceeds the full-time safety officer threshold, services from an additional safety officer are required.",
+  "limits": "The threshold is taken from the column C table row that matches the plant's vehicle category. That row is not quoted in this passage, so the threshold is an input. The passage does not state how many additional officers are needed; that depends on the ratio set in the schedule, which is not formalized. Assumes the schedule applies to this plant (the applies fact). Rows for other categories, such as the carrier row 2 that refers to vehicle types in row 1, are not modeled. Counts vehicles at the plant as a whole. Definitions in section 1 and the regulations' general provisions are assumed. A failed test leaves other grounds open.",
+  "facts": {
+    "applies": "Bool",
+    "vehicles": "Nat",
+    "fullTimeThreshold": "Nat"
+  },
+  "when": "applies and vehicles > fullTimeThreshold",
+  "requires": "applies",
+  "examples": [
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 101,
+        "fullTimeThreshold": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 100,
+        "fullTimeThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 150,
+        "fullTimeThreshold": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 40,
+        "fullTimeThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applies": false,
+        "vehicles": 150,
+        "fullTimeThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 3,
+        "fullTimeThreshold": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applies": true,
+        "vehicles": 2,
+        "fullTimeThreshold": 2
+      },
+      "supports": false
+    }
+  ]
+}

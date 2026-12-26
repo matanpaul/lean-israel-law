@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L100:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בעד רישום רכב תשולם האגרה שנקבעה.",
+  "effect": "יש לשלם את אגרת הרישום.",
+  "limits": "vehicleRegistration מציין רישום רכב לפי הפקודה. feePrescribed מציין שנקבעה אגרה לאותו רישום. exemptFromFee מציין פטור מאגרת רישום לפי הפקודה או התקנות. feePaid מציין שהאגרה כבר שולמה. סכום האגרה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleRegistration": "Bool",
+    "feePrescribed": "Bool",
+    "exemptFromFee": "Bool",
+    "feePaid": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleRegistration and feePrescribed and not exemptFromFee and not feePaid) and not otherArrangement",
+  "requires": "vehicleRegistration",
+  "examples": [
+    {
+      "input": {
+        "vehicleRegistration": true,
+        "feePrescribed": true,
+        "exemptFromFee": false,
+        "feePaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleRegistration": false,
+        "feePrescribed": true,
+        "exemptFromFee": false,
+        "feePaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegistration": true,
+        "feePrescribed": false,
+        "exemptFromFee": false,
+        "feePaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegistration": true,
+        "feePrescribed": true,
+        "exemptFromFee": true,
+        "feePaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegistration": true,
+        "feePrescribed": true,
+        "exemptFromFee": false,
+        "feePaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegistration": true,
+        "feePrescribed": true,
+        "exemptFromFee": false,
+        "feePaid": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

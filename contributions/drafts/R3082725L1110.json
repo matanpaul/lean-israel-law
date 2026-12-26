@@ -1,0 +1,117 @@
+{
+  "source": "R3082725L1110:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "כל תובענה ואישום שאפשר להגיש לפי פקודה זו נגד אדם בשל מעשה, מחדל או נסיון - להוציא אישום לפי [[סעיפים 27 עד 35]] - יוגשו תוך שנה אחרי האירוע נושא התלונה.",
+  "effect": "Tests whether a claim or indictment under the Ordinance, other than an indictment under sections 27 to 35, was filed after the last day of the one-year period following the event complained of, so that it is out of time under §50.",
+  "limits": "All facts concern one filing against one person about one event. underOrdinance: a claim or indictment that can be brought under this Ordinance for an act, omission or attempt. A filing under another law, including an indictment for the same act under other penal law (§55), is outside. indictmentUnderSections27to35: an indictment, not a civil claim, under any of §§27–35; a civil claim over the same conduct stays within the one year. eventDay, lastTimelyDay and filingDay are whole-day numbers on one shared calendar count. eventDay is the day of the event complained of; choosing it for a continuing act or omission is external. lastTimelyDay is the effective last day to file, determined outside: one calendar year after eventDay (366 days when it spans 29 February), with any rest-day carry-over, suspension or extension. The rule only requires it to be at least 365 days after eventDay; a smaller value supports nothing, and the screen does not prove the value correct. filingDay is the day the filing was actually made; a claim not yet filed is outside. otherLawGovernsTime: an external finding that another law, including one preserved by §58, sets the time for this filing instead. Whether a §17 payment demand or its enforcement is a claim (תובענה) is not decided. The wording reaches other indictments, such as under §§36–42 and local-rail §§46מה–46מו; how general criminal limitation law treats them was not examined. The 5762 (2002) amendment's transition was not checked; the pinned wording is assumed to govern the event. False does not show that a filing is timely.",
+  "facts": {
+    "underOrdinance": "Bool",
+    "indictmentUnderSections27to35": "Bool",
+    "otherLawGovernsTime": "Bool",
+    "eventDay": "Nat",
+    "lastTimelyDay": "Nat",
+    "filingDay": "Nat"
+  },
+  "when": "underOrdinance and not indictmentUnderSections27to35 and not otherLawGovernsTime and lastTimelyDay >= eventDay + 365 and filingDay > lastTimelyDay",
+  "requires": "underOrdinance and not indictmentUnderSections27to35 and filingDay > eventDay + 365",
+  "examples": [
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 466
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 465
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 468,
+        "filingDay": 467
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 468,
+        "filingDay": 469
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 464,
+        "filingDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": true,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": false,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 466
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": true,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 466
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underOrdinance": true,
+        "indictmentUnderSections27to35": false,
+        "otherLawGovernsTime": false,
+        "eventDay": 100,
+        "lastTimelyDay": 465,
+        "filingDay": 101
+      },
+      "supports": false
+    }
+  ]
+}

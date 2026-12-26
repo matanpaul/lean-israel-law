@@ -1,0 +1,127 @@
+{
+  "source": "R2931004L278:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "אדם שמשרד הרווחה או מי מטעמו החליט לגביו, בהליך הכרה, שהוא אדם עם מוגבלות לפני יום התחילה, יראו אותו כזכאי לעניין הוראות חוק זה מיום התחילה ואילך.",
+  "effect": "A person about whom the Welfare Ministry, or someone on its behalf, decided in a recognition process before the commencement day that they are a person with a disability is treated, from the commencement day on, as eligible for the purposes of this Law. The rule tests this for one person, one decision and one day.",
+  "limits": "decisionDay, commencementDay and testedDay are day numbers counted from one common fixed day; commencementDay is the day fixed by section 42. Reads before the commencement day as dating the decision. israeliResidentOnTestedDay means a resident for National Insurance purposes: section 44(a) does not mention residency, but the section 1 definition of eligible person does, so as a cautious choice the rule claims nothing for a non-resident and leaves that question open. A later cancellation or change of the decision, and whether it matches the Law's definition of disability, are not examined. The diagnosis route in section 44(b), the protection of earlier services in section 44(c), any support level, and which services are actually due under phasing and funding are not modelled. A false result does not show that the person is not eligible on another basis.",
+  "facts": {
+    "decidedByMinistryOrOnItsBehalf": "Bool",
+    "decidedInRecognitionProcess": "Bool",
+    "decidedPersonHasDisability": "Bool",
+    "israeliResidentOnTestedDay": "Bool",
+    "decisionDay": "Nat",
+    "commencementDay": "Nat",
+    "testedDay": "Nat"
+  },
+  "when": "decidedByMinistryOrOnItsBehalf and decidedInRecognitionProcess and decidedPersonHasDisability and israeliResidentOnTestedDay and decisionDay < commencementDay and testedDay >= commencementDay",
+  "requires": "decisionDay < commencementDay and testedDay >= commencementDay",
+  "examples": [
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 99,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 20,
+        "commencementDay": 100,
+        "testedDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 50,
+        "commencementDay": 100,
+        "testedDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 100,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 150,
+        "commencementDay": 100,
+        "testedDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": false,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 99,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": false,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 99,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": false,
+        "israeliResidentOnTestedDay": true,
+        "decisionDay": 99,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedByMinistryOrOnItsBehalf": true,
+        "decidedInRecognitionProcess": true,
+        "decidedPersonHasDisability": true,
+        "israeliResidentOnTestedDay": false,
+        "decisionDay": 99,
+        "commencementDay": 100,
+        "testedDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

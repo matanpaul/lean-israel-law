@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L2023:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לדווח למפקח הארצי על התעבורה על תקיפת סייבר בתוך שש שעות מרגע שהתגלתה, ואם היה בתקיפה האמורה כדי ליצור סיכון לחיי אדם - באופן מיידי.",
+  "effect": "A report of a discovered cyber attack made within six hours of discovery meets the six-hour deadline of §3(ה) when no risk to human life is involved.",
+  "limits": "Applies only to the six-hour deadline for a report to the national traffic supervisor. It does not cover the immediate-report duty that applies when the attack creates a risk to human life, which this rule does not support. Assumes the duty binds the holder of a permit under the schedule (definitions in the main law not checked) and that hours are counted from the moment the attack was discovered. The text does not define 'cyber attack' or 'discovered', and this draft does not resolve those readings. Assumes the report is actually received by the supervisor within the period. Does not address any exemption under §3(ח), which concerns other reporting duties only.",
+  "facts": {
+    "permitHolder": "Bool",
+    "cyberAttackDiscovered": "Bool",
+    "riskToLife": "Bool",
+    "hoursToReport": "Nat"
+  },
+  "when": "permitHolder and cyberAttackDiscovered and not riskToLife and hoursToReport <= 6",
+  "requires": "cyberAttackDiscovered",
+  "examples": [
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": true,
+        "riskToLife": false,
+        "hoursToReport": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": true,
+        "riskToLife": false,
+        "hoursToReport": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": true,
+        "riskToLife": false,
+        "hoursToReport": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": true,
+        "riskToLife": true,
+        "hoursToReport": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": true,
+        "riskToLife": true,
+        "hoursToReport": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitHolder": true,
+        "cyberAttackDiscovered": false,
+        "riskToLife": false,
+        "hoursToReport": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitHolder": false,
+        "cyberAttackDiscovered": true,
+        "riskToLife": false,
+        "hoursToReport": 3
+      },
+      "supports": false
+    }
+  ]
+}

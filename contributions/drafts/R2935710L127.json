@@ -1,0 +1,137 @@
+{
+  "source": "R2935710L127:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "(א) המדינה, בעל הזיכיון או מי מטעמם, לפי העניין, רשאים למנוע כניסת רכב לכבישי מנהרות הכרמל או לעכב יציאת רכב מכבישים אלה, ולהורות לנוהג ברכב לפנותו מהם לדרך שיורו לו, אם יש להם יסוד סביר להניח כי מתקיים אחד מאלה, ובלבד שלא יהיה בכך כדי לסכן את עוברי הדרך:\n:: (1) הנהיגה בכבישי מנהרות הכרמל אסורה לפי הוראות חוק זה או הוראות כל דין אחר;\n:: (2) לא שולם חוב חלוט בשל נסיעה באותו רכב בכבישי מנהרות הכרמל או שהרכב הוא רכב שיוך שאליו מיוחס חוב חלוט שלא שולם בשל נסיעה בכבישים אלה;\n:: (3) נעשה מעשה ביחס לרכב שיש בו כדי למנוע את זיהוי החייב או את החיוב באגרה בשל אותה נסיעה;\n:: (4) הנהג או אחד הנוסעים ברכב פגע במערכת גביית האגרה בכבישי מנהרות הכרמל.",
+  "effect": "מותר למנוע את כניסת הרכב לכבישי מנהרות הכרמל.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק מניעת כניסה בידי המדינה, בעל הזיכיון או מי מטעמם; authorisedActor מציין אותם. reasonableBasis מציין יסוד סביר להניח שהעילה מתקיימת. העילות הן drivingForbidden, נהיגה אסורה; finalDebtUnpaid, חוב חלוט; identificationObstructed, מעשה שמונע זיהוי או חיוב; ו-systemDamaged, פגיעה במערכת הגבייה. endangersRoadUsers מציין שהמניעה תסכן את עוברי הדרך, ואז היא אסורה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "authorisedActor": "Bool",
+    "reasonableBasis": "Bool",
+    "drivingForbidden": "Bool",
+    "finalDebtUnpaid": "Bool",
+    "identificationObstructed": "Bool",
+    "systemDamaged": "Bool",
+    "endangersRoadUsers": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(authorisedActor and reasonableBasis and (drivingForbidden or finalDebtUnpaid or identificationObstructed or systemDamaged) and not endangersRoadUsers) and not otherArrangement",
+  "requires": "authorisedActor",
+  "examples": [
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": true,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedActor": false,
+        "reasonableBasis": true,
+        "drivingForbidden": true,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": false,
+        "drivingForbidden": true,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": false,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": true,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": false,
+        "finalDebtUnpaid": true,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": false,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": true,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": false,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": true,
+        "endangersRoadUsers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedActor": true,
+        "reasonableBasis": true,
+        "drivingForbidden": true,
+        "finalDebtUnpaid": false,
+        "identificationObstructed": false,
+        "systemDamaged": false,
+        "endangersRoadUsers": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

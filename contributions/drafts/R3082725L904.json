@@ -1,0 +1,77 @@
+{
+  "source": "R3082725L904:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "השר רשאי לקבוע מקרים או נסיבות שבהם יהיה אדם פטור מחובת קבלת רישיון לנהיגת רכבת מקומית או מעמידה בתנאי מהתנאים לקבלת רישיון כאמור, בתנאים שיקבע, וכן רשאי הוא לקבוע מקרים או נסיבות שבהם רשאי המנהל לפטור אדם מחובת קבלת רישיון או מעמידה בתנאי מהתנאים כאמור, בתנאים שיקבע.",
+  "effect": "המנהל רשאי לפטור את האדם מהדרישה הנבדקת.",
+  "limits": "נבדק רק פטור שנותן המנהל, ולא פטור שהשר קובע במישרין. caseAuthorizedByMinister מציין שהשר קבע שבמקרה או בנסיבות כאלה המנהל רשאי לפטור. licenceDuty מציין פטור מחובת קבלת רישיון לנהיגת רכבת מקומית, ו-licenceCondition פטור מתנאי לקבלתו; די באחד. ministerTermsMet מציין שמתקיימים התנאים שהשר קבע לפטור. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "caseAuthorizedByMinister": "Bool",
+    "licenceDuty": "Bool",
+    "licenceCondition": "Bool",
+    "ministerTermsMet": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(caseAuthorizedByMinister and (licenceDuty or licenceCondition) and ministerTermsMet) and not otherArrangement",
+  "requires": "caseAuthorizedByMinister",
+  "examples": [
+    {
+      "input": {
+        "caseAuthorizedByMinister": true,
+        "licenceDuty": true,
+        "licenceCondition": false,
+        "ministerTermsMet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caseAuthorizedByMinister": false,
+        "licenceDuty": true,
+        "licenceCondition": false,
+        "ministerTermsMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseAuthorizedByMinister": true,
+        "licenceDuty": false,
+        "licenceCondition": false,
+        "ministerTermsMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseAuthorizedByMinister": true,
+        "licenceDuty": true,
+        "licenceCondition": false,
+        "ministerTermsMet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseAuthorizedByMinister": true,
+        "licenceDuty": false,
+        "licenceCondition": true,
+        "ministerTermsMet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caseAuthorizedByMinister": true,
+        "licenceDuty": true,
+        "licenceCondition": false,
+        "ministerTermsMet": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

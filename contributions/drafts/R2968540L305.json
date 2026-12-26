@@ -1,0 +1,79 @@
+{
+  "source": "R2968540L305:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "כל המפר צו לפי [[סעיף 49]] רשאי בית המשפט, לפי שיקול דעתו, להטיל עליו כעונש תשלום סכום שלא יעלה על 15 לירות לכל יום של הפרה מכאן ואילך",
+  "effect": "A court may impose a daily payment of up to 15 lirot for breaching a section 49 enforcement order, within a 750-lirot total cap.",
+  "limits": "Applies only to the payment option; the alternative of imprisonment until compliance and its two-month total cap are omitted. The court's discretion (may, not must) is not modelled, so the rule only says the sanction is permitted. Assumes the order was validly issued under §49 and that the breach is the one the order addressed. The 750 and 15 lirot figures are the 1970 amounts in the pinned text; no later amendment or inflation adjustment was checked, and nominal lirot are not converted to shekels. The payment is in addition to any other fine or imprisonment, which is not counted here. The 'from now on' start of the daily count is taken as given and not analysed. A failed test leaves other grounds open.",
+  "facts": {
+    "priorOrder49Issued": "Bool",
+    "orderBreached": "Bool",
+    "dailyFine": "Nat",
+    "totalFine": "Nat"
+  },
+  "when": "priorOrder49Issued and orderBreached and dailyFine <= 15 and totalFine <= 750",
+  "requires": "priorOrder49Issued",
+  "examples": [
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": true,
+        "dailyFine": 15,
+        "totalFine": 750
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": true,
+        "dailyFine": 12,
+        "totalFine": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": true,
+        "dailyFine": 5,
+        "totalFine": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": true,
+        "dailyFine": 16,
+        "totalFine": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": true,
+        "dailyFine": 10,
+        "totalFine": 751
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorOrder49Issued": false,
+        "orderBreached": true,
+        "dailyFine": 10,
+        "totalFine": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorOrder49Issued": true,
+        "orderBreached": false,
+        "dailyFine": 10,
+        "totalFine": 100
+      },
+      "supports": false
+    }
+  ]
+}

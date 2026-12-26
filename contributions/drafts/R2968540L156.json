@@ -1,0 +1,87 @@
+{
+  "source": "R2968540L156:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "לא תישמע טענה מצד המבטח שהוא פטור מכיסוי החבות עקב ההעברה כאמור, אלא אם הוכיח אחת מאלה:",
+  "effect": "The insurer cannot rely on the vehicle's transfer to a new owner to deny coverage of the liability.",
+  "limits": "Models only subsection (א) and its general bar, not subsection (ב) on policy terms binding the new owner. The two exceptions in (1) and (2) are collapsed into two facts; exception (1) is a conjunction (no knowledge and reasonable grounds to refuse insuring the new owner), and the rule treats it as one Bool, so the draft assumes the insurer's proof already establishes both parts. 'Liability requiring insurance' (חבות טעונת ביטוח) is taken as an input fact and its definition, including the references to sections 3 and 6 and the proviso to section 3, is not formalized. The rule does not say whether other defenses, such as the conditions in section 14 or the limits in section 15, remain available. It assumes the transfer and the incident dates are established facts. The burden of proof is on the insurer, which the draft reflects only through the exception facts. Amendment history (תשל\"ב, תשס\"ח) was not checked against the current text. A failed test leaves other grounds open.",
+  "facts": {
+    "policyIssued": "Bool",
+    "liabilityNeedsInsurance": "Bool",
+    "incidentAfterTransfer": "Bool",
+    "unawareAndRefusable": "Bool",
+    "otherInsuranceExists": "Bool"
+  },
+  "when": "policyIssued and liabilityNeedsInsurance and incidentAfterTransfer and not unawareAndRefusable and not otherInsuranceExists",
+  "requires": "liabilityNeedsInsurance",
+  "examples": [
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": false,
+        "otherInsuranceExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": true,
+        "otherInsuranceExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": false,
+        "otherInsuranceExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": true,
+        "otherInsuranceExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": false,
+        "unawareAndRefusable": false,
+        "otherInsuranceExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policyIssued": false,
+        "liabilityNeedsInsurance": true,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": false,
+        "otherInsuranceExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policyIssued": true,
+        "liabilityNeedsInsurance": false,
+        "incidentAfterTransfer": true,
+        "unawareAndRefusable": false,
+        "otherInsuranceExists": false
+      },
+      "supports": false
+    }
+  ]
+}

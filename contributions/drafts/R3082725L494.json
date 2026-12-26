@@ -1,0 +1,189 @@
+{
+ "source": "R3082725L494:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+ "quote": "השר רשאי להסמיך, מבין עובדי משרדו, מפקחים שיפעלו על פי הנחיותיו של המנהל, לשם פיקוח על ביצוע ההוראות לפי [[פרק זה]], כולן או חלקן; הוראות [[סימן י\"א בפרק ד'1]] יחולו, בשינויים המחויבים, לעניין הסמכת מפקחים כאמור",
+ "effect": "Tests whether §23יב lets the Minister authorise this person as an inspector for the national-rail chapter (פרק ג'1), with the conditions of §46מא(א) applied to the authorisation with the necessary changes.",
+ "limits": "All facts concern one person and one proposed authorisation by the Minister, read at the time he authorises. provisionInForce means §23יב was in force then; the commencement and transition provisions of Amendment 9 (תשע\"ז) are not in this source. ministryEmployee means an employee of that Minister's ministry. nationalRailInspectorRole means the person is to act under the Administrator's guidelines to supervise the carrying out of all or some of the provisions under chapter 3A. policeNoObjectionGiven means the Israel Police gave notice that it does not object to this authorisation on grounds of public security, including the person's criminal past. noticeDay and policeLastDay are days counted from the day by which both the Minister's approach and the person's details had reached the police (day 0); reading the later of the two as the start is an assumption. policeLastDay is the last day of the three calendar months as legally computed, including any extension; it is supplied, and a value below 89 (the shortest span of three months) is rejected. Whether a notice given after that day can be relied on is left open. trainedAsDirected means suitable training, received, in the field of the powers the person is to have, as the Minister directed with the consent of the Minister of Public Security. extraConditionsDirected and meetsExtraConditions concern further qualification conditions directed with that consent. Reading §46מא(א) as carried over unchanged except for the chapter supervised is this draft's reading of \"with the necessary changes\". Not tested: publication in Reshumot (§46מא(ב)), and the inspector's powers and identification once authorised (§§46מב, 46מג). A true result imposes no duty to authorise. A false result means only that this rule does not support the authorisation.",
+ "facts": {
+  "provisionInForce": "Bool",
+  "ministryEmployee": "Bool",
+  "nationalRailInspectorRole": "Bool",
+  "policeNoObjectionGiven": "Bool",
+  "noticeDay": "Nat",
+  "policeLastDay": "Nat",
+  "trainedAsDirected": "Bool",
+  "extraConditionsDirected": "Bool",
+  "meetsExtraConditions": "Bool"
+ },
+ "when": "provisionInForce and ministryEmployee and nationalRailInspectorRole and policeNoObjectionGiven and policeLastDay >= 89 and noticeDay <= policeLastDay and trainedAsDirected and (not extraConditionsDirected or meetsExtraConditions)",
+ "requires": "ministryEmployee and policeNoObjectionGiven and noticeDay <= policeLastDay and trainedAsDirected",
+ "examples": [
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "provisionInForce": false,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": false,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": false,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": false,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 90,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 91,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 89,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 88,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": false,
+    "extraConditionsDirected": false,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": true,
+    "meetsExtraConditions": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "provisionInForce": true,
+    "ministryEmployee": true,
+    "nationalRailInspectorRole": true,
+    "policeNoObjectionGiven": true,
+    "noticeDay": 40,
+    "policeLastDay": 90,
+    "trainedAsDirected": true,
+    "extraConditionsDirected": true,
+    "meetsExtraConditions": false
+   },
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L2551:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) לא יפחת שיעור התגמול ליום מהתגמול המזערי ולא יעלה על התגמול המרבי.",
+  "effect": "שיעור התגמול ליום חורג מהגבולות שבחוק.",
+  "limits": "נבדק רק סעיף קטן (ב). reserveBenefit מציין תגמול ליום מילואים. rateAgorot הוא שיעור התגמול הנבדק, minimumAgorot התגמול המזערי ו-maximumAgorot התגמול המרבי, כהגדרתם בסעיף 270 ובאגורות ליום; המזערי אינו עולה על המרבי. שירות חצי-יומי ושיעור מוגדל לפי סעיפים 277 או 278 הם הסדר אחר. הגנת המובטל לפי (ג) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reserveBenefit": "Bool",
+    "rateAgorot": "Nat",
+    "minimumAgorot": "Nat",
+    "maximumAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reserveBenefit and (rateAgorot < minimumAgorot or rateAgorot > maximumAgorot)) and not otherArrangement",
+  "requires": "reserveBenefit",
+  "examples": [
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 29999,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveBenefit": false,
+        "rateAgorot": 29999,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 30000,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 30001,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 29998,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 160000,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 160001,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 160002,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 159999,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveBenefit": true,
+        "rateAgorot": 29999,
+        "minimumAgorot": 30000,
+        "maximumAgorot": 160000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

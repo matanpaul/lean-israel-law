@@ -1,0 +1,247 @@
+{
+  "source": "R3024225L111:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "קטין הסמוך על שולחן הוריו ויש לו הכנסות מעבודתו או מכל מקור אחר, הכנסותיו ישמשו, במידה נאותה לפי הנהוג בנסיבות דומות, לקיום משק הבית המשפחתי ולסיפוק צרכי הקטין עצמו; אולם נכסיו של הקטין לא ישמשו למטרות אלה, בלי שניתן לכך אישור מראש בהתאם להוראות [[סעיף 74א]] שההורים אינם יכולים לקיים את משק הבית המשפחתי ולספק צרכי הקטין.",
+  "effect": "Tests whether section 23(a) forbids using an asset of a dependent minor to maintain the family household or to supply that minor’s own needs, because no approval under section 74א that the parents cannot do so was given in advance.",
+  "limits": "All facts concern one minor, that minor’s parents, one asset, one use of it and any approval for that use. The rule follows the opening words of section 23(a): supportedAtParentsTable and hasIncome (from work or another source). Whether the bar on using assets also reaches a minor without income, or one not so supported, is not decided. usesAssetNotIncome is a legal judgment taken as input, including whether saved income has become an asset; the duty to apply income, and in what measure, is not tested. wordingGovernsUse: the pinned wording, which refers to section 74א and is marked as amended in 5784, was in force on the day of the use (the source gives no commencement day) and Israeli law, as the law of the minor’s domicile (section 77), applies. minorAge is in completed years, counted from the birth day (section 11), on the day of the use; a minor is under 18 (section 3). approvalDay: the day an approval was given under section 74א, for this use, that the parents cannot maintain the family household and supply the minor’s needs, by the Administrator General or a court (a religious court where section 74א(ט) applies), or 0 if there was none. useDay: the day of the use. Both are day numbers in whole days, counted on one calendar from a common starting day, so that every real day is 1 or later. An approval on an earlier day or on the day of the use is treated as possibly prior, so the rule claims nothing then. A later approval is not a prior one. Conditions attached to an approval are not tested. regulationAllows: a regulation under section 23(b) lets this asset be used in this way without approval; the source shows none. takenOut: the asset was placed, by a condition section 31 upholds, under one parent only or a non-parent, or applying the bar would affect marriage or divorce law (section 79). takenOut does not mean the asset may be used. Use for any other purpose is not tested. The parents’ maintenance duty is not affected (section 32) and is not tested. A false result does not show that the use is allowed.",
+  "facts": {
+    "wordingGovernsUse": "Bool",
+    "minorAge": "Nat",
+    "supportedAtParentsTable": "Bool",
+    "hasIncome": "Bool",
+    "usesAssetNotIncome": "Bool",
+    "forFamilyHousehold": "Bool",
+    "forMinorsOwnNeeds": "Bool",
+    "regulationAllows": "Bool",
+    "takenOut": "Bool",
+    "approvalDay": "Nat",
+    "useDay": "Nat"
+  },
+  "when": "wordingGovernsUse and minorAge < 18 and supportedAtParentsTable and hasIncome and usesAssetNotIncome and (forFamilyHousehold or forMinorsOwnNeeds) and not regulationAllows and not takenOut and (approvalDay == 0 or approvalDay > useDay)",
+  "requires": "usesAssetNotIncome and (approvalDay == 0 or approvalDay > useDay)",
+  "examples": [
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": false,
+        "forMinorsOwnNeeds": true,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": false,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 90,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 100,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 101,
+        "useDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": false,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": false,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": false,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": true,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": true,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 17,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGovernsUse": true,
+        "minorAge": 18,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGovernsUse": false,
+        "minorAge": 15,
+        "supportedAtParentsTable": true,
+        "hasIncome": true,
+        "usesAssetNotIncome": true,
+        "forFamilyHousehold": true,
+        "forMinorsOwnNeeds": false,
+        "regulationAllows": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "useDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

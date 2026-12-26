@@ -1,0 +1,139 @@
+{
+  "source": "R2970208L16:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "\"מצב חירום רפואי\" - נסיבות שבהן אדם מצוי בסכנה מיידית לחייו או קיימת סכנה מיידית כי תיגרם לאדם נכות חמורה בלתי הפיכה, אם לא יינתן לו טיפול רפואי דחוף",
+  "effect": "Tests whether circumstances are a medical emergency (מצב חירום רפואי) as section 2 defines it: a person is in immediate danger to life, or in immediate danger of severe irreversible disability, if not given urgent medical care.",
+  "limits": "Tests only this one definition of section 2. All facts concern one person and the same circumstances. immediateDangerToLife means that person's life is in immediate danger. immediateDangerOfDisability means there is an immediate danger that a disability will be caused to that person; disabilityWouldBeSevere and disabilityWouldBeIrreversible describe that disability and are not needed for danger to life. dangerIsIfNoUrgentCare means the danger relied on is one that exists if urgent medical care is not given to that person; reading this closing condition onto both kinds of danger is a cautious reading. All of these are medical judgments made outside the rule. circumstancesDay is the day of the circumstances and currentWordingDay the day this definition's current wording took effect, both whole days counted from the Law's publication day, which is day 0. The pinned source gives neither the publication date nor whether an amendment changed this definition, so the caller supplies currentWordingDay, using the day the Law commenced under section 36 if no amendment changed this definition. Earlier circumstances are not assessed. The wider term serious danger (סכנה חמורה), which has no immediacy requirement, is a separate definition and is not tested. A supported result classifies the circumstances only; it does not decide what care must be given or whether consent is needed.",
+  "facts": {
+    "immediateDangerToLife": "Bool",
+    "immediateDangerOfDisability": "Bool",
+    "disabilityWouldBeSevere": "Bool",
+    "disabilityWouldBeIrreversible": "Bool",
+    "dangerIsIfNoUrgentCare": "Bool",
+    "circumstancesDay": "Nat",
+    "currentWordingDay": "Nat"
+  },
+  "when": "dangerIsIfNoUrgentCare and (immediateDangerToLife or (immediateDangerOfDisability and disabilityWouldBeSevere and disabilityWouldBeIrreversible)) and circumstancesDay >= currentWordingDay",
+  "requires": "dangerIsIfNoUrgentCare and (immediateDangerToLife or immediateDangerOfDisability) and circumstancesDay >= currentWordingDay",
+  "examples": [
+    {
+      "input": {
+        "immediateDangerToLife": true,
+        "immediateDangerOfDisability": false,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "immediateDangerToLife": false,
+        "immediateDangerOfDisability": true,
+        "disabilityWouldBeSevere": true,
+        "disabilityWouldBeIrreversible": true,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "immediateDangerToLife": false,
+        "immediateDangerOfDisability": true,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": true,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "immediateDangerToLife": false,
+        "immediateDangerOfDisability": true,
+        "disabilityWouldBeSevere": true,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "immediateDangerToLife": false,
+        "immediateDangerOfDisability": false,
+        "disabilityWouldBeSevere": true,
+        "disabilityWouldBeIrreversible": true,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "immediateDangerToLife": true,
+        "immediateDangerOfDisability": false,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": false,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "immediateDangerToLife": false,
+        "immediateDangerOfDisability": true,
+        "disabilityWouldBeSevere": true,
+        "disabilityWouldBeIrreversible": true,
+        "dangerIsIfNoUrgentCare": false,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "immediateDangerToLife": true,
+        "immediateDangerOfDisability": true,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 5000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "immediateDangerToLife": true,
+        "immediateDangerOfDisability": false,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 3000,
+        "currentWordingDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "immediateDangerToLife": true,
+        "immediateDangerOfDisability": false,
+        "disabilityWouldBeSevere": false,
+        "disabilityWouldBeIrreversible": false,
+        "dangerIsIfNoUrgentCare": true,
+        "circumstancesDay": 2999,
+        "currentWordingDay": 3000
+      },
+      "supports": false
+    }
+  ]
+}

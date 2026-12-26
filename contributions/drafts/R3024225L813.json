@@ -1,0 +1,202 @@
+{
+  "source": "R3024225L813:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית שנעשתה בישראל על־ידי אדם שכשרותו המשפטית מוגבלת או נשללה והיא מן הפעולות שדרכם של בני אדם כאלה לעשות כמותן, וכן פעולה משפטית שנעשתה בישראל בין אדם שכשרותו המשפטית מוגבלת או נשללה לבין מי שלא ידע ולא היה עליו לדעת על כך, תהא בת־תוקף זולת אם היה בה משום נזק של ממש לאותו אדם או לרכושו",
+  "effect": "Tests whether §77(a)(1) makes valid a legal act done in Israel by a person of limited or removed capacity who is domiciled abroad. The act must be customary for such persons, or made with someone who did not know and need not have known of the limitation, and must cause no real harm to that person or their property.",
+  "limits": "Models §77(a)(1) only, not (a)(2) or (b). Reads it as a proviso to the rule that the law of the person's domicile governs, so nothing is concluded for a person domiciled in Israel, whose acts are left to the law's other provisions. All inputs concern the same act and the same person; the knowledge inputs concern the other party to that act and what that party knew or ought to have known of the limited or removed capacity. Whether capacity is limited or removed, domicile (§80), custom for such persons and real harm are taken as decided. Because of the §79 saving, nothing is concluded where the result would affect marriage or divorce law. Valid means only that the person's capacity does not defeat the act; other grounds of invalidity are not addressed. Reads the wording of this revision; the commencement and transition provisions of its amendments are not in the source. False leaves validity under the law of the domicile or otherwise open.",
+  "facts": {
+    "actInIsrael": "Bool",
+    "limitedCapacity": "Bool",
+    "domicileAbroad": "Bool",
+    "customaryAct": "Bool",
+    "withOtherParty": "Bool",
+    "partyKnew": "Bool",
+    "partyShouldHaveKnown": "Bool",
+    "harmToPerson": "Bool",
+    "harmToProperty": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool"
+  },
+  "when": "actInIsrael and limitedCapacity and domicileAbroad and (customaryAct or (withOtherParty and not partyKnew and not partyShouldHaveKnown)) and not harmToPerson and not harmToProperty and not affectsMarriageOrDivorceLaw",
+  "requires": "actInIsrael and not harmToPerson and not harmToProperty",
+  "examples": [
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": false,
+        "withOtherParty": true,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": true,
+        "partyKnew": true,
+        "partyShouldHaveKnown": true,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": false,
+        "withOtherParty": true,
+        "partyKnew": true,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": false,
+        "withOtherParty": true,
+        "partyKnew": false,
+        "partyShouldHaveKnown": true,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": false,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": true,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": true,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": true,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": true,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": false,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": false,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": false,
+        "customaryAct": true,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actInIsrael": true,
+        "limitedCapacity": true,
+        "domicileAbroad": true,
+        "customaryAct": true,
+        "withOtherParty": false,
+        "partyKnew": false,
+        "partyShouldHaveKnown": false,
+        "harmToPerson": false,
+        "harmToProperty": false,
+        "affectsMarriageOrDivorceLaw": true
+      },
+      "supports": false
+    }
+  ]
+}

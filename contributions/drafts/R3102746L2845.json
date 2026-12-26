@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L2845:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא התייצב לבחינה או נכשל בה רשאית רשות הרישוי לבטל את רשיונו או להתלותו עד שיתמלאו התנאים שתקבע",
+  "effect": "The licensing authority may revoke or suspend the license of a certified instructor or professional manager who misses or fails an additional exam it ordered.",
+  "limits": "Discretionary power (רשאית), not a mandatory duty; the model does not decide when revocation or suspension should actually be used. Assumes the exam was ordered under clause (א) on public-safety or teaching-efficiency grounds, modeled only as examOrdered. Does not model the conditions the authority sets for lifting a suspension, the duration of suspension, procedure, appeal, or the separate grounds in §254 and §256. Based on the Wikisource text at the pinned revision (amended תש\"ל-9); the current official text may differ. A failed test is treated as a binary fact, with no model of the passing standard.",
+  "facts": {
+    "certifiedInstructorOrManager": "Bool",
+    "examOrdered": "Bool",
+    "examMissed": "Bool",
+    "examFailed": "Bool"
+  },
+  "when": "certifiedInstructorOrManager and examOrdered and (examMissed or examFailed)",
+  "requires": "examOrdered",
+  "examples": [
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": true,
+        "examMissed": true,
+        "examFailed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": true,
+        "examMissed": false,
+        "examFailed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": true,
+        "examMissed": true,
+        "examFailed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": true,
+        "examMissed": false,
+        "examFailed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": false,
+        "examMissed": false,
+        "examFailed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": false,
+        "examOrdered": true,
+        "examMissed": false,
+        "examFailed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifiedInstructorOrManager": true,
+        "examOrdered": true,
+        "examMissed": true,
+        "examFailed": false
+      },
+      "supports": true
+    }
+  ]
+}

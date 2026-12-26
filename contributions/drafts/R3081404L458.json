@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L458:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "שר הבריאות לא יכיר בקופת חולים אלא אם כן נתקיימו בה כל אלה:\n: (1) התאגיד המבקש הוא תאגיד שהמסמכים שעל פיו הוא נתכונן ופועל מחייבים את השקעת כל הרווחים בו לשם ביצוע מטרותיו, אינם מתירים חלוקת רווחים בין חבריו או בעלי מניותיו, לפי הענין, ומחייבים את העברת יתרת נכסיו למטרה הקרובה למטרותיו בעת פירוקו או חיסולו;\n: (2) לתאגיד המבקש היכולת הכלכלית לספק לאורך זמן את כל שירותי הבריאות לפי חוק זה, בין בעצמו ובין באמצעות נותני שירותים, ברמה רפואית ומקצועית נאותה על פי אמות מידה שקבע שר הבריאות;\n: (3) תוך פרק זמן שיקבע שר הבריאות, יהיה מספר המבוטחים בקופת החולים לפחות כמספר שקבע השר;\n: (4) התאגיד המבקש אינו בבעלות של נותן שירותים.",
+  "effect": "Section 25: tests whether the Health Minister is barred from recognising an applicant as a health fund because at least one of the four conditions is not met. They concern the applicant's founding documents, its lasting ability to provide all services under the Law, the number of insured, and ownership by a service provider.",
+  "limits": "All facts concern one applicant and one decision on recognising it as a health fund. decisionDate is the day of the decision, written as yyyymmdd; the Law commenced on 1 January 1995 (s.71). The funds named in the seventh schedule are recognised by s.67, so the rule claims nothing about them. Recognition of a dental corporation under chapter 6'2 is not a request for health fund recognition here. applicantIsCorporation and the three document facts concern the documents under which this applicant was formed and operates: they must require investing all profits in it for its purposes, not allow sharing profits among its members or shareholders, and require passing remaining assets on winding up to a purpose close to its own. canProvideAllServicesOverTimeAtProperLevel is the judgment that it has the economic ability to provide over time all health services under the Law, itself or through providers, at a proper medical and professional level by the standards the Health Minister set. insuredExpectedByEndOfSetPeriod and minimumInsuredSetByMinister count insured persons in this fund: the number assessed at the decision as reached by the end of the period the Minister set, and the minimum the Minister set. If no number was set, enter 0 so that this condition bars nothing. The condition speaks of the future, and how it is assessed is decided outside the rule. ownedByServiceProvider means a service provider (s.2) owns the applicant; whether partial or indirect ownership counts is open, so enter false unless the ownership plainly counts. The recognition regulations, notice of refusal, appeal (s.53) and later withdrawal of recognition (s.37) are not tested. A false result does not show that recognition must be given; it is a discretion under s.24(a).",
+  "facts": {
+    "decisionDate": "Nat",
+    "requestIsForHealthFundRecognition": "Bool",
+    "fundNamedInSeventhSchedule": "Bool",
+    "applicantIsCorporation": "Bool",
+    "documentsRequireAllProfitsToGoToItsPurposes": "Bool",
+    "documentsAllowProfitDistribution": "Bool",
+    "documentsRequireLeftoverAssetsToGoToClosePurpose": "Bool",
+    "canProvideAllServicesOverTimeAtProperLevel": "Bool",
+    "insuredExpectedByEndOfSetPeriod": "Nat",
+    "minimumInsuredSetByMinister": "Nat",
+    "ownedByServiceProvider": "Bool"
+  },
+  "when": "decisionDate >= 19950101 and requestIsForHealthFundRecognition and not fundNamedInSeventhSchedule and (not applicantIsCorporation or not documentsRequireAllProfitsToGoToItsPurposes or documentsAllowProfitDistribution or not documentsRequireLeftoverAssetsToGoToClosePurpose or not canProvideAllServicesOverTimeAtProperLevel or insuredExpectedByEndOfSetPeriod < minimumInsuredSetByMinister or ownedByServiceProvider)",
+  "requires": "(not applicantIsCorporation or not documentsRequireAllProfitsToGoToItsPurposes or documentsAllowProfitDistribution or not documentsRequireLeftoverAssetsToGoToClosePurpose or not canProvideAllServicesOverTimeAtProperLevel or insuredExpectedByEndOfSetPeriod < minimumInsuredSetByMinister or ownedByServiceProvider)",
+  "examples": [
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": false,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": false,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": true,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": false,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": false,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 49999,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 50000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 0,
+        "minimumInsuredSetByMinister": 0,
+        "ownedByServiceProvider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": true,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDate": 20260301,
+        "requestIsForHealthFundRecognition": false,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionDate": 19950101,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionDate": 19941231,
+        "requestIsForHealthFundRecognition": true,
+        "fundNamedInSeventhSchedule": false,
+        "applicantIsCorporation": true,
+        "documentsRequireAllProfitsToGoToItsPurposes": true,
+        "documentsAllowProfitDistribution": false,
+        "documentsRequireLeftoverAssetsToGoToClosePurpose": true,
+        "canProvideAllServicesOverTimeAtProperLevel": true,
+        "insuredExpectedByEndOfSetPeriod": 60000,
+        "minimumInsuredSetByMinister": 50000,
+        "ownedByServiceProvider": true
+      },
+      "supports": false
+    }
+  ]
+}

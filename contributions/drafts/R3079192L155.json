@@ -1,0 +1,127 @@
+{
+  "source": "R3079192L155:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "ראש בית דין לתעבורה או חבר בית דין לתעבורה יהיה אזרח ישראלי בעל ידע או ניסיון בדיני תעבורה או בכללי המשפט המינהלי, הכשיר להתמנות לשופט בית משפט מחוזי, לעניין ראש בית דין, או לשופט בית משפט שלום, לעניין חבר בית דין.",
+  "effect": "Tests whether a person meets the personal eligibility conditions of section 14(b)(1) for the post of head or member of a traffic tribunal. It does not test whether the person may be or has been appointed.",
+  "limits": "All facts concern one person and one candidacy. postIsHead: true when the post is head of a traffic tribunal, false when it is member. israeliCitizen: the person is an Israeli citizen. knowledgeOrExperienceInTrafficLaw and knowledgeOrExperienceInAdminLawRules: the person has knowledge or experience in traffic law, or in the rules of administrative law; either is enough, and how much is a judgment behind these inputs. qualifiedForDistrictCourtJudge and qualifiedForMagistratesCourtJudge: the person is qualified to be appointed a judge of that court, as decided under other law; the rule asks the first for a head and the second for a member and does not derive one from the other. appointmentDayYmd: the calendar day (YYYYMMDD) as of which the conditions are judged for the appointment; 20260208 is the postponed commencement day noted under section 47(a), and nothing is claimed for an earlier day. The committee choice and the Minister's appointment (section 14(a), (c) and (d)), the diversity of professional experience to be weighed (section 14(b)(2)), naming a deputy head (section 14(e)), state employment (section 15), the term (section 16) and provisions applied by section 26 are not tested.",
+  "facts": {
+    "appointmentDayYmd": "Nat",
+    "postIsHead": "Bool",
+    "israeliCitizen": "Bool",
+    "knowledgeOrExperienceInTrafficLaw": "Bool",
+    "knowledgeOrExperienceInAdminLawRules": "Bool",
+    "qualifiedForDistrictCourtJudge": "Bool",
+    "qualifiedForMagistratesCourtJudge": "Bool"
+  },
+  "when": "appointmentDayYmd >= 20260208 and israeliCitizen and (knowledgeOrExperienceInTrafficLaw or knowledgeOrExperienceInAdminLawRules) and ((postIsHead and qualifiedForDistrictCourtJudge) or (not postIsHead and qualifiedForMagistratesCourtJudge))",
+  "requires": "israeliCitizen and (knowledgeOrExperienceInTrafficLaw or knowledgeOrExperienceInAdminLawRules)",
+  "examples": [
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": true,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": true,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": true,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": false,
+        "israeliCitizen": false,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": false,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260601,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": false,
+        "knowledgeOrExperienceInAdminLawRules": true,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260208,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentDayYmd": 20260207,
+        "postIsHead": false,
+        "israeliCitizen": true,
+        "knowledgeOrExperienceInTrafficLaw": true,
+        "knowledgeOrExperienceInAdminLawRules": false,
+        "qualifiedForDistrictCourtJudge": false,
+        "qualifiedForMagistratesCourtJudge": true
+      },
+      "supports": false
+    }
+  ]
+}

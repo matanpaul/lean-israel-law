@@ -1,0 +1,97 @@
+{
+  "source": "R3085783L1225:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ג) שמאי רכב רשאי, בתוך 21 ימים מיום שחתם על שומת רכב שהוגשה לרשות הרישוי לפי דין, לבקש מהמנהל לתקן או לשנות את השומה, ובלבד שהגיש את בקשתו לא יאוחר מ־90 ימים מהמועד שבו נגרם הנזק לרכב שלגביו בוצעה השומה.",
+  "effect": "שמאי הרכב רשאי לבקש מהמנהל לתקן או לשנות את השומה.",
+  "limits": "נבדק רק סעיף קטן (ג). appraiserSigned מציין ששמאי הרכב המבקש חתם על השומה. submittedToAuthority מציין שהשומה הוגשה לרשות הרישוי לפי דין. daysSinceSigning הוא מספר הימים מיום החתימה, עד 21. daysSinceDamage הוא מספר הימים מהמועד שבו נגרם הנזק לרכב, עד 90. שני המועדים מצטברים. החלטת המנהל בבקשה ותיקון ביוזמתו לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "appraiserSigned": "Bool",
+    "submittedToAuthority": "Bool",
+    "daysSinceSigning": "Nat",
+    "daysSinceDamage": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(appraiserSigned and submittedToAuthority and daysSinceSigning <= 21 and daysSinceDamage <= 90) and not otherArrangement",
+  "requires": "appraiserSigned and submittedToAuthority",
+  "examples": [
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appraiserSigned": false,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": false,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 22,
+        "daysSinceDamage": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 20,
+        "daysSinceDamage": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 91,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 89,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appraiserSigned": true,
+        "submittedToAuthority": true,
+        "daysSinceSigning": 21,
+        "daysSinceDamage": 90,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "source": "R3082725L237:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": ": (ג) דרש ניזוק ממקים או ממפעיל פיצויים בשל נזק כאמור בסעיף זה, והחליט מקים או מפעיל כאמור לדחות דרישה זו, כולה או חלקה, ימסור לניזוק הודעה מנומקת על כך בכתב, בתוך 60 ימים מיום שקיבל מהניזוק את כל המידע הנדרש לשם קבלת החלטה לגבי דרישת הפיצוי",
+  "effect": "Tests whether, after the period ended, a builder or operator that decided to reject all or part of a damage compensation demand under §14י had failed to give the injured person a reasoned written notice within the period in §14י(ג).",
+  "limits": "All facts concern one builder or operator (מקים או מפעיל as §14א defines them), one entry, one damage, one injured person (ניזוק) and that person's demand. enteredUnderSimanB: that actor entered the property in accordance with Siman B of Chapter 2. damageCausedByThatAction: the damage resulted from that actor's performance of an action on that entry; where causation is denied and not established, the rule claims nothing, although the notice duty may still apply. injuredDemandedCompensation: the injured person demanded compensation for that damage from that actor. decidedToReject: that actor decided to reject the demand, wholly or partly; silence without such a decision is not covered. receivedAllRequiredInfo: it received from the injured person all the information required to decide on the demand. The notice facts concern a notice of the rejection: noticeGivenToInjured (it was delivered to that person), noticeInWriting and noticeReasoned. The day inputs are whole calendar days numbered from one day zero. infoCompleteDay is the day the actor received the last of that information. noticeDay is the day the notice was delivered and is ignored if none was. lastNoticeDay is the effective last day of the 60 days counted from infoCompleteDay: at least 60 days after it, later where a rest day or another counting rule moves it, which is decided outside. observationDay is the day on which the question is asked. Not tested: payment of the undisputed amount within 30 days of the decision, the duties to avoid and repair damage, the effect of a late notice, compensation amounts, and rights under other law (§14י(e)). Damage from entries outside Siman B and Metro executing companies under §14יג1 are not tested. The Siman came with Amendment 8, so there is no separate commencement input for an entry under it. A false result does not mean the actor complied.",
+  "facts": {
+    "enteredUnderSimanB": "Bool",
+    "damageCausedByThatAction": "Bool",
+    "injuredDemandedCompensation": "Bool",
+    "decidedToReject": "Bool",
+    "receivedAllRequiredInfo": "Bool",
+    "noticeGivenToInjured": "Bool",
+    "noticeInWriting": "Bool",
+    "noticeReasoned": "Bool",
+    "infoCompleteDay": "Nat",
+    "noticeDay": "Nat",
+    "lastNoticeDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "enteredUnderSimanB and damageCausedByThatAction and injuredDemandedCompensation and decidedToReject and receivedAllRequiredInfo and lastNoticeDay >= infoCompleteDay + 60 and observationDay > lastNoticeDay and not (noticeGivenToInjured and noticeInWriting and noticeReasoned and noticeDay <= lastNoticeDay)",
+  "requires": "observationDay > infoCompleteDay + 60",
+  "examples": [
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 160
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": true,
+        "noticeInWriting": true,
+        "noticeReasoned": true,
+        "infoCompleteDay": 100,
+        "noticeDay": 160,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": true,
+        "noticeInWriting": true,
+        "noticeReasoned": true,
+        "infoCompleteDay": 100,
+        "noticeDay": 161,
+        "lastNoticeDay": 160,
+        "observationDay": 170
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 163,
+        "observationDay": 163
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 163,
+        "observationDay": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 159,
+        "observationDay": 170
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": true,
+        "noticeInWriting": true,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 160,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": true,
+        "noticeInWriting": false,
+        "noticeReasoned": true,
+        "infoCompleteDay": 100,
+        "noticeDay": 160,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": true,
+        "noticeReasoned": true,
+        "infoCompleteDay": 100,
+        "noticeDay": 160,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": false,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": false,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": false,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": false,
+        "receivedAllRequiredInfo": true,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enteredUnderSimanB": true,
+        "damageCausedByThatAction": true,
+        "injuredDemandedCompensation": true,
+        "decidedToReject": true,
+        "receivedAllRequiredInfo": false,
+        "noticeGivenToInjured": false,
+        "noticeInWriting": false,
+        "noticeReasoned": false,
+        "infoCompleteDay": 100,
+        "noticeDay": 0,
+        "lastNoticeDay": 160,
+        "observationDay": 161
+      },
+      "supports": false
+    }
+  ]
+}

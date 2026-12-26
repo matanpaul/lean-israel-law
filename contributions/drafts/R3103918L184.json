@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L184:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) השר, באישור ועדת העבודה והרווחה, רשאי לקבוע בצו כי מבוטחים שהם חברים בתאגיד או נושאי משרה בתאגיד, כמוגדר בצו, ייחשבו, לענין חוק זה, כעובדים או כעובדים עצמאיים או כמי שאינם עובדים ואינם עובדים עצמאיים.\n: (ב) צו לפי סעיף קטן (א) ייקבע, בשים לב, בין השאר, להיקף העסקים של התאגיד, לזהות החברים ונושאי המשרה בו ולפעולתם בתאגיד, ולשאר נסיבות הענין.",
+  "effect": "השר רשאי לקבוע בצו את סיווגו של המבוטח.",
+  "limits": "נבדקים רק סעיפים קטנים (א) ו-(ב). corporationMember ו-officeHolder מציינים מבוטח שהוא חבר בתאגיד או נושא משרה בו, כמוגדר בצו; די באחד. committeeApproved מציין אישור של ועדת העבודה והרווחה. circumstancesConsidered מציין שהובאו בחשבון, בין השאר, היקף העסקים, זהות החברים ונושאי המשרה ופעולתם. זו סמכות ולא חובה. הסיווג שייבחר אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "corporationMember": "Bool",
+    "officeHolder": "Bool",
+    "committeeApproved": "Bool",
+    "circumstancesConsidered": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((corporationMember or officeHolder) and committeeApproved and circumstancesConsidered) and not otherArrangement",
+  "requires": "corporationMember or officeHolder",
+  "examples": [
+    {
+      "input": {
+        "corporationMember": true,
+        "officeHolder": false,
+        "committeeApproved": true,
+        "circumstancesConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationMember": false,
+        "officeHolder": false,
+        "committeeApproved": true,
+        "circumstancesConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationMember": true,
+        "officeHolder": false,
+        "committeeApproved": false,
+        "circumstancesConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationMember": true,
+        "officeHolder": false,
+        "committeeApproved": true,
+        "circumstancesConsidered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationMember": false,
+        "officeHolder": true,
+        "committeeApproved": true,
+        "circumstancesConsidered": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationMember": true,
+        "officeHolder": false,
+        "committeeApproved": true,
+        "circumstancesConsidered": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

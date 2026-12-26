@@ -1,0 +1,189 @@
+{
+  "source": "R3079192L1123:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "גורמים הממנים בעלי תפקידים בשירות הציבורי; פרט זה יחול גם על התקשרות של רשות מקומית עם אדם שאינו עובד הרשות המקומית, לשם מילוי תפקיד, ביצוע עבודה או מתן שירות לרשות המקומית, שהיועץ המשפטי של הרשות המקומית קבע כי המידע נדרש לגביו.",
+  "effect": "Tests whether item 10 of the Third Schedule, read with section 32(a), supports the Israel Police giving a registry detail for a public-service appointment, or for a local authority's engagement of a non-employee to fill a role, do work or give it a service when its legal adviser has determined the information is required.",
+  "limits": "Sufficient condition only; a false result does not say the detail may not be given. All facts concern one detail, one delivery, one person considered and one appointment or engagement. forPublicServiceAppointment means the recipient is a body that appoints holders of public-service positions and seeks the detail for such an appointment. forLocalAuthorityEngagementOfPerson means the recipient is a local authority and seeks the detail about a person for its engagement of that person to fill a role, do work or give it a service. When that person is not its employee, the determination is required even if the engagement could also be called an appointment, a cautious reading. The determination is read as being about this person; one about the role alone is not claimed to suffice. What is public service, and who is an employee, are judged outside the model. Item 10 recipients are not listed in section 34(d), which limits who may receive an erased detail. detailIsRegistryRecordUnderThisLaw means the detail is held in the section 30 registry and concerns a traffic violation as section 1 defines it (so not one with an accident that injured a person or damaged property) to which the Law applies under sections 47 and 48. detailErasedOrErasureDue means the detail was erased under section 34 or its erasure period there has ended; the periods are not computed. fineDecisionCancelled means the detail concerns a cancelled fine decision (section 30(d)). deliveryDay is the day the police give the detail and commencementDay the day the Law starts under section 47(a) (an editorial note gives 8.2.2026), both day numbers on one running count, supplied by the caller. Secrecy and use after receipt (section 31), the manner and timing of delivery set by regulations, and any order under section 32(b) changing the schedule are not modelled.",
+  "facts": {
+    "deliveryDay": "Nat",
+    "commencementDay": "Nat",
+    "forPublicServiceAppointment": "Bool",
+    "forLocalAuthorityEngagementOfPerson": "Bool",
+    "personIsThatAuthoritysEmployee": "Bool",
+    "itsLegalAdviserDeterminedRequired": "Bool",
+    "detailIsRegistryRecordUnderThisLaw": "Bool",
+    "detailErasedOrErasureDue": "Bool",
+    "fineDecisionCancelled": "Bool"
+  },
+  "when": "deliveryDay >= commencementDay and detailIsRegistryRecordUnderThisLaw and not detailErasedOrErasureDue and not fineDecisionCancelled and ((forPublicServiceAppointment and (not forLocalAuthorityEngagementOfPerson or personIsThatAuthoritysEmployee)) or (forLocalAuthorityEngagementOfPerson and not personIsThatAuthoritysEmployee and itsLegalAdviserDeterminedRequired))",
+  "requires": "not forLocalAuthorityEngagementOfPerson or personIsThatAuthoritysEmployee or itsLegalAdviserDeterminedRequired",
+  "examples": [
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": false,
+        "forLocalAuthorityEngagementOfPerson": true,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": true,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": false,
+        "forLocalAuthorityEngagementOfPerson": true,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": true,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": true,
+        "personIsThatAuthoritysEmployee": true,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": false,
+        "forLocalAuthorityEngagementOfPerson": true,
+        "personIsThatAuthoritysEmployee": true,
+        "itsLegalAdviserDeterminedRequired": true,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": false,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": true,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 100,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveryDay": 99,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": false,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": true,
+        "fineDecisionCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveryDay": 400,
+        "commencementDay": 100,
+        "forPublicServiceAppointment": true,
+        "forLocalAuthorityEngagementOfPerson": false,
+        "personIsThatAuthoritysEmployee": false,
+        "itsLegalAdviserDeterminedRequired": false,
+        "detailIsRegistryRecordUnderThisLaw": true,
+        "detailErasedOrErasureDue": false,
+        "fineDecisionCancelled": true
+      },
+      "supports": false
+    }
+  ]
+}

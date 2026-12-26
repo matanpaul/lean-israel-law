@@ -1,0 +1,77 @@
+{
+  "source": "R2935710L34:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "כבישי מנהרות הכרמל יהיו כבישי אגרה, מיום שנחתם לגביהם חוזה זכיון לפי הוראות חוק זה.",
+  "effect": "הכביש הוא כביש אגרה ביום הנבדק.",
+  "limits": "carmelTunnelRoad מציין כביש מכבישי מנהרות הכרמל כהגדרתם בחוק. concessionSigned מציין שנחתם לגביו חוזה זיכיון לפי החוק. testedDay ו-signingDay הם מספרי ימים מאותה נקודת מוצא: היום הנבדק ויום החתימה, שנכלל. סיום החוזה, סכום האגרה והחייב בה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "carmelTunnelRoad": "Bool",
+    "concessionSigned": "Bool",
+    "testedDay": "Nat",
+    "signingDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(carmelTunnelRoad and concessionSigned and testedDay >= signingDay) and not otherArrangement",
+  "requires": "carmelTunnelRoad and concessionSigned",
+  "examples": [
+    {
+      "input": {
+        "carmelTunnelRoad": true,
+        "concessionSigned": true,
+        "testedDay": 100,
+        "signingDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carmelTunnelRoad": false,
+        "concessionSigned": true,
+        "testedDay": 100,
+        "signingDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carmelTunnelRoad": true,
+        "concessionSigned": false,
+        "testedDay": 100,
+        "signingDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carmelTunnelRoad": true,
+        "concessionSigned": true,
+        "testedDay": 99,
+        "signingDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carmelTunnelRoad": true,
+        "concessionSigned": true,
+        "testedDay": 101,
+        "signingDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carmelTunnelRoad": true,
+        "concessionSigned": true,
+        "testedDay": 100,
+        "signingDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

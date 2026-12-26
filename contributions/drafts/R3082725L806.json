@@ -1,0 +1,277 @@
+{
+  "source": "R3082725L806:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל ייתן למבקש רישיון מנהל תפעול או יחדשו, בהתקיים כל אלה:",
+  "effect": "Tests whether section 46טו(א) obliges the Administrator to give or renew an applicant's operations-manager licence, where no police or security-service report and no ground under section 46טז(א) opens a refusal.",
+  "limits": "All facts concern one applicant and one application for a licence or its renewal. registeredEngineerInListedSection means registration in the engineers and architects register in the railway, civil, mechanical, electrical, aeronautical, or industrial and management engineering section. engineerExperienceYears counts completed years as an engineer in a field of those sections; managerialOperationMaintenanceYears counts those of them in a managerial role in operating and maintaining a local train. Both are counted up to the day the application was filed; the text fixes no day for them, so this is an assumption. operationsManagerYearsInPreviousTen counts completed years as operations manager on behalf of a local-train operator within the ten years before the application was filed (for a renewal, the renewal application, as assumed here). Only the engineer route requires the qualification exams held or approved by the Administrator. occupationalDoctorFitnessOpinionGiven means the applicant gave the Administrator an occupational physician's medical opinion finding him medically fit to serve as operations manager. The conviction and indictment facts mean an offence that, in the Administrator's view, makes the applicant unfit, by its nature, severity or circumstances. policeOrSecurityServiceReportedConcern means the Israel Police or the General Security Service told the Administrator of a concern that licensing may harm public safety or state security (subsection (ד)). groundToRefuseRenewalUnder46tz applies to renewal only and is false for a first licence. When such a report or ground exists the rule claims nothing, and does not say refusal is required or lawful. The discretionary waivers in subsections (ב) and (ג) are not tested, so a false result does not rule out a licence. Licence conditions, hearings, regulations and the commencement of Amendment 6 (2011), which was postponed by order, are not tested.",
+  "facts": {
+    "registeredEngineerInListedSection": "Bool",
+    "engineerExperienceYears": "Nat",
+    "managerialOperationMaintenanceYears": "Nat",
+    "passedOperationsManagerExams": "Bool",
+    "operationsManagerYearsInPreviousTen": "Nat",
+    "disqualifyingConviction": "Bool",
+    "disqualifyingIndictmentPending": "Bool",
+    "occupationalDoctorFitnessOpinionGiven": "Bool",
+    "policeOrSecurityServiceReportedConcern": "Bool",
+    "groundToRefuseRenewalUnder46tz": "Bool"
+  },
+  "when": "((registeredEngineerInListedSection and engineerExperienceYears >= 10 and managerialOperationMaintenanceYears >= 4 and managerialOperationMaintenanceYears <= engineerExperienceYears and passedOperationsManagerExams) or (operationsManagerYearsInPreviousTen >= 6 and operationsManagerYearsInPreviousTen <= 10)) and not disqualifyingConviction and not disqualifyingIndictmentPending and occupationalDoctorFitnessOpinionGiven and not policeOrSecurityServiceReportedConcern and not groundToRefuseRenewalUnder46tz",
+  "requires": "not disqualifyingConviction and not disqualifyingIndictmentPending and occupationalDoctorFitnessOpinionGiven and not policeOrSecurityServiceReportedConcern",
+  "examples": [
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 9,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 3,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 10,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 11,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 0,
+        "managerialOperationMaintenanceYears": 0,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 6,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 0,
+        "managerialOperationMaintenanceYears": 0,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 5,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 0,
+        "managerialOperationMaintenanceYears": 0,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 10,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 0,
+        "managerialOperationMaintenanceYears": 0,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 11,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": true,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": true,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": false,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": true,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": true,
+        "engineerExperienceYears": 10,
+        "managerialOperationMaintenanceYears": 4,
+        "passedOperationsManagerExams": true,
+        "operationsManagerYearsInPreviousTen": 0,
+        "disqualifyingConviction": false,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredEngineerInListedSection": false,
+        "engineerExperienceYears": 0,
+        "managerialOperationMaintenanceYears": 0,
+        "passedOperationsManagerExams": false,
+        "operationsManagerYearsInPreviousTen": 6,
+        "disqualifyingConviction": true,
+        "disqualifyingIndictmentPending": false,
+        "occupationalDoctorFitnessOpinionGiven": true,
+        "policeOrSecurityServiceReportedConcern": false,
+        "groundToRefuseRenewalUnder46tz": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "source": "R3103918L2333:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לענין [[סימן זה]], תלוי במבוטח הוא אחד מהמפורטים להלן שהוא תושב ישראל:\n: (1) אשתו שנתמלאו בה כל אלה:\n:: (א) ילדה לו ילד או שהיא אשתו שנה אחת לפחות;\n:: (ב) היא בת 45 שנים ומעלה או שיש עמה ילד שלו;\n:: (ג) אם לא הגיעה לגיל הקבוע לגביה, בהתאם לחודש לידתה, [[בחלק ב' בלוח א'1]] - הכנסתה אינה עולה על הסכום המתקבל לפי [[פרט 1 של לוח ט']];",
+  "effect": "האישה היא תלויה במבוטח לעניין קצבת אזרח ותיק.",
+  "limits": "נבדקת רק פסקה (1), על אשתו של מבוטח; ילד ובן זוג של מבוטחת אינם נבדקים. wifeResident מציין אישה הנשואה למבוטח שהיא תושבת ישראל. hasBorneHisChild מציין שילדה לו ילד, ו-marriedYears את מספר שנות הנישואים המלאות; די באחד: ילד או שנה אחת. ageYears הוא גילה, ו-hisChildWithHer מציין שיש עמה ילד שלו; די ב-45 שנים או בילד. reachedScheduleAge מציין שהגיעה לגיל שבחלק ב' בלוח א'1, ואם לא, incomeWithinLimit מציין שהכנסתה אינה עולה על הסכום שבפרט 1 ללוח ט'. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "wifeResident": "Bool",
+    "hasBorneHisChild": "Bool",
+    "marriedYears": "Nat",
+    "ageYears": "Nat",
+    "hisChildWithHer": "Bool",
+    "reachedScheduleAge": "Bool",
+    "incomeWithinLimit": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(wifeResident and (hasBorneHisChild or marriedYears >= 1) and (ageYears >= 45 or hisChildWithHer) and (reachedScheduleAge or incomeWithinLimit)) and not otherArrangement",
+  "requires": "wifeResident",
+  "examples": [
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": false,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 0,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 2,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": true,
+        "marriedYears": 0,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 44,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 46,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 44,
+        "hisChildWithHer": true,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": true,
+        "incomeWithinLimit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wifeResident": true,
+        "hasBorneHisChild": false,
+        "marriedYears": 1,
+        "ageYears": 45,
+        "hisChildWithHer": false,
+        "reachedScheduleAge": false,
+        "incomeWithinLimit": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
