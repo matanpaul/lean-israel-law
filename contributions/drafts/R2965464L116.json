@@ -1,0 +1,71 @@
+{
+  "source": "R2965464L116:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "נתפנה מקום לימודים בבית-ספר, חייב מנהל בית-הספר להודיע על כך לרשות החינוך המקומית תוך ארבעים ושמונה שעות",
+  "effect": "A school principal must notify the local education authority of a vacancy within 48 hours.",
+  "limits": "Covers only the first branch: a learning place has become vacant, so notice is due within 48 hours. Omits the advance-notice branch (a vacancy is known to be coming, with 48 hours counted from when the principal learned of it). Assumes hoursSinceKnown runs from when the principal learned of the vacancy, which the text does not state for the vacancy branch. Does not model the notice method (by phone where possible, and by urgent letter) or the consequences of late notice. Assumes principalIsSchoolHead means the person is the school's principal (מנהל בית-הספר). Does not state any duty of the local authority itself.",
+  "facts": {
+    "vacancyArose": "Bool",
+    "principalIsSchoolHead": "Bool",
+    "hoursSinceKnown": "Nat"
+  },
+  "when": "vacancyArose and principalIsSchoolHead and hoursSinceKnown <= 48",
+  "requires": "vacancyArose",
+  "examples": [
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": false,
+        "principalIsSchoolHead": true,
+        "hoursSinceKnown": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "principalIsSchoolHead": false,
+        "hoursSinceKnown": 10
+      },
+      "supports": false
+    }
+  ]
+}
