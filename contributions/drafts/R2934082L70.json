@@ -1,11 +1,12 @@
 {
   "source": "R2934082L70:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
   "quote": "(א) על אף האמור [[בסעיף 7(א)]], מפעיל מעון יום לפעוטות, למעט מעון יום שיקומי, רשאי לאפשר להורה של פעוט הרשום במעון, ולו בלבד, צפייה בזמן אמת בצילומים לפי חוק זה, בהתקיים כל אלה:\n:: (1) הוא הודיע להורהו של פעוט שביקש לרשום אותו למעון, במעמד הרישום, על כוונתו לאפשר צפייה בזמן אמת בשנת הלימודים שאליה נרשם הפעוט;\n:: (2) הוא הודיע על החלטתו כאמור בפסקה (1) לעובד המעון ולמועמד לעבודה במעון, במועד הרישום המוקדם ביותר למעון ו-60 ימים לפחות לפני תחילת הפעלת הצפייה בזמן אמת;\n:: (3) הוא יידע את הורי הפעוטות הרשומים במעון, בכתב ובעל פה, בדבר האיסורים החלים לעניין צפייה בזמן אמת כאמור בסעיף קטן (ד);\n:: (4) הוא מילא אחר חובת היידוע בדבר הפעלת מצלמות לפי הוראות [[סעיף 4(ה)]].",
-  "effect": "מותר למפעיל לאפשר להורה צפייה בזמן אמת.",
-  "limits": "נבדק רק סעיף קטן (א). parentOfRegistered מציין הורה של פעוט הרשום במעון. rehabilitative מציין מעון יום שיקומי, שהוחרג. registrationNotice מציין הודעה להורים במעמד הרישום. staffNotice מציין הודעה לעובדים ולמועמדים במועד הרישום המוקדם, ו-staffNoticeDays כמה ימים לפני ההפעלה, 60 לפחות. prohibitionsExplained ו-section4Notice מציינים את היידוע לפי פסקאות (3) ו-(4). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "effect": "התקיימו התנאים שבסעיף 7א(א) להפעלת צפייה בזמן אמת.",
+  "limits": "נבדק רק סעיף קטן (א), והכלל אינו קובע שהצפייה מותרת בפועל. parentOfRegistered מציין שהצפייה ניתנת להורה של פעוט הרשום במעון, ולו בלבד. rehabilitative מציין מעון יום שיקומי, שהוחרג. afterRegistrationClosed מציין הפעלה לאחר סיום מועד הרישום; אז חל סעיף קטן (ג), שדורש גם הודעות מוקדמות נוספות והסכמה בכתב של כלל ההורים, והכלל אינו מכריע. לכן, אם חסרה אז הסכמה של הורה אחד, אין תוצאה חיובית גם כשכל שאר הקלטים מתקיימים. registrationNotice מציין הודעה להורים במעמד הרישום. staffNotice מציין הודעה לעובדים ולמועמדים במועד הרישום המוקדם, ו-staffNoticeDays כמה ימים לפני ההפעלה, 60 לפחות. prohibitionsExplained ו-section4Notice מציינים את היידוע לפי פסקאות (3) ו-(4). אבטחת המידע והגנת הסייבר לפי סעיף קטן (ב) אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "parentOfRegistered": "Bool",
     "rehabilitative": "Bool",
+    "afterRegistrationClosed": "Bool",
     "registrationNotice": "Bool",
     "staffNotice": "Bool",
     "staffNoticeDays": "Nat",
@@ -13,13 +14,14 @@
     "section4Notice": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(parentOfRegistered and not rehabilitative and registrationNotice and staffNotice and staffNoticeDays >= 60 and prohibitionsExplained and section4Notice) and not otherArrangement",
-  "requires": "parentOfRegistered",
+  "when": "(parentOfRegistered and not rehabilitative and not afterRegistrationClosed and registrationNotice and staffNotice and staffNoticeDays >= 60 and prohibitionsExplained and section4Notice) and not otherArrangement",
+  "requires": "parentOfRegistered and not afterRegistrationClosed",
   "examples": [
     {
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": true,
         "staffNoticeDays": 60,
@@ -31,8 +33,37 @@
     },
     {
       "input": {
+        "parentOfRegistered": true,
+        "rehabilitative": false,
+        "afterRegistrationClosed": true,
+        "registrationNotice": true,
+        "staffNotice": true,
+        "staffNoticeDays": 60,
+        "prohibitionsExplained": true,
+        "section4Notice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "parentOfRegistered": false,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
+        "registrationNotice": true,
+        "staffNotice": true,
+        "staffNoticeDays": 60,
+        "prohibitionsExplained": true,
+        "section4Notice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfRegistered": true,
+        "rehabilitative": true,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": true,
         "staffNoticeDays": 60,
@@ -46,6 +77,7 @@
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": false,
         "staffNotice": true,
         "staffNoticeDays": 60,
@@ -59,6 +91,7 @@
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": false,
         "staffNoticeDays": 60,
@@ -72,45 +105,7 @@
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
-        "registrationNotice": true,
-        "staffNotice": true,
-        "staffNoticeDays": 60,
-        "prohibitionsExplained": false,
-        "section4Notice": true,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "parentOfRegistered": true,
-        "rehabilitative": false,
-        "registrationNotice": true,
-        "staffNotice": true,
-        "staffNoticeDays": 60,
-        "prohibitionsExplained": true,
-        "section4Notice": false,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "parentOfRegistered": true,
-        "rehabilitative": true,
-        "registrationNotice": true,
-        "staffNotice": true,
-        "staffNoticeDays": 60,
-        "prohibitionsExplained": true,
-        "section4Notice": true,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "parentOfRegistered": true,
-        "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": true,
         "staffNoticeDays": 59,
@@ -124,6 +119,7 @@
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": true,
         "staffNoticeDays": 61,
@@ -137,6 +133,35 @@
       "input": {
         "parentOfRegistered": true,
         "rehabilitative": false,
+        "afterRegistrationClosed": false,
+        "registrationNotice": true,
+        "staffNotice": true,
+        "staffNoticeDays": 60,
+        "prohibitionsExplained": false,
+        "section4Notice": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfRegistered": true,
+        "rehabilitative": false,
+        "afterRegistrationClosed": false,
+        "registrationNotice": true,
+        "staffNotice": true,
+        "staffNoticeDays": 60,
+        "prohibitionsExplained": true,
+        "section4Notice": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfRegistered": true,
+        "rehabilitative": false,
+        "afterRegistrationClosed": false,
         "registrationNotice": true,
         "staffNotice": true,
         "staffNoticeDays": 60,
