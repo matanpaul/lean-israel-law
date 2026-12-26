@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L6467:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "האגרה בעד רישיון של רכב מזכה, הרשום על שם אדם כמפורט בטור א' בטבלה שלהלן, תופחת בסכום בשקלים חדשים כמפורט בטור ב' לצדו",
+  "effect": "The reservist fee reduction for this qualifying vehicle is 70 NIS.",
+  "limits": "Models only the first table row (70 NIS), which covers an active reservist with no additional remuneration or with additional remuneration equal to one credit point. Treats one credit point as two half-points; half-point values other than 0 and 2 are not in the table and are not supported. The 141 and 211 NIS rows are excluded. Assumes the fee is for a qualifying vehicle (type L, or M1 of private or united subtype, not registered solely to a corporation) and that activeReservist reflects the active-reservist certificate and MoT transfer requirements of §11א(ו). Uses feeAmount as the full fee in NIS before reduction. The 13 NIS floor in §11א(ה) is handled as a threshold: the 70 NIS reduction applies only when feeAmount is at least 83. earliestFeeDue reflects §11א(ג) for multiple vehicles, and the refund rule in §11א(ג) is not modeled. Ignores other reductions under the chapter, §11א(ד) refunds, and the timing rule in §11א(ב). Relies on the Reserve Service Law definitions of תגמול נוסף and תקופת שירות המילואים המזכה, which are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "activeReservist": "Bool",
+    "qualifyingVehicle": "Bool",
+    "registeredToIndividual": "Bool",
+    "extraCreditHalfPoints": "Nat",
+    "earliestFeeDue": "Bool",
+    "feeAmount": "Nat"
+  },
+  "when": "activeReservist and qualifyingVehicle and registeredToIndividual and (extraCreditHalfPoints == 0 or extraCreditHalfPoints == 2) and earliestFeeDue and feeAmount >= 83",
+  "requires": "registeredToIndividual",
+  "examples": [
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 2,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 3,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 4,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": false,
+        "feeAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": true,
+        "feeAmount": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": true,
+        "feeAmount": 83
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": false,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": false,
+        "qualifyingVehicle": true,
+        "registeredToIndividual": true,
+        "extraCreditHalfPoints": 0,
+        "earliestFeeDue": true,
+        "feeAmount": 300
+      },
+      "supports": false
+    }
+  ]
+}
