@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2441:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "אלמן או אלמנה שהגיעו לגיל 80, תשולם להם, נוסף על קצבתם, תוספת בשיעור ההפרש שבין 18.7% לבין השיעור האמור [[בסעיף 252(א)]].",
+  "effect": "לאלמן או לאלמנה מגיעה תוספת לקצבה בשל גילם.",
+  "limits": "survivingSpouse מציין אלמן או אלמנה. receivesPension מציין שמשתלמת להם קצבת שאירים שהתוספת נוספת עליה. ageYears הוא הגיל בשנים מלאות, 80 לפחות. גובה התוספת הוא ההפרש בין 18.7% לשיעור שבסעיף 252(א), והוא אינו מחושב; גם תוספת ותק והקצבה עצמה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "survivingSpouse": "Bool",
+    "receivesPension": "Bool",
+    "ageYears": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(survivingSpouse and receivesPension and ageYears >= 80) and not otherArrangement",
+  "requires": "survivingSpouse",
+  "examples": [
+    {
+      "input": {
+        "survivingSpouse": true,
+        "receivesPension": true,
+        "ageYears": 80,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivingSpouse": false,
+        "receivesPension": true,
+        "ageYears": 80,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "receivesPension": false,
+        "ageYears": 80,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "receivesPension": true,
+        "ageYears": 79,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "receivesPension": true,
+        "ageYears": 81,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "receivesPension": true,
+        "ageYears": 80,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

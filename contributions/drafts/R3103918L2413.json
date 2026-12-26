@@ -1,0 +1,139 @@
+{
+  "source": "R3103918L2413:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) תקופת האכשרה המזכה לגמלת שאירים לפי [[סעיף 252]] היא תקופה שבה היה אדם מבוטח כעובד מבוטח או כעובדת מבוטחת באחת מתקופות אלה:\n:: (1) 12 החודשים האחרונים לפני תאריך הפטירה;\n:: (2) 24 חודשים, בין שהם רצופים ובין שאינם רצופים, בחמש השנים האחרונות לפני תאריך הפטירה;\n:: (3) תקופת האכשרה לפי [[סעיף 246]];\n:: (4) 60 חודשים, בין שהם רצופים ובין שאינם רצופים, בעשר השנים האחרונות לפני תאריך הפטירה.",
+  "effect": "הושלמה תקופת אכשרה המזכה לגמלת שאירים.",
+  "limits": "נבדק רק סעיף קטן (א). deceasedWasInsured מציין שהנפטר היה מבוטח; כל התקופות הן כעובד מבוטח או כעובדת מבוטחת. insuredLast12Months מציין ביטוח ב-12 החודשים האחרונים לפני הפטירה. monthsInFiveYears ו-monthsInTenYears הם מספרי חודשי הביטוח בחמש ובעשר השנים שלפניה, גם אם אינם רצופים. section246Met מציין תקופה לפי סעיף 246. די באחת. הפטור מתקופת אכשרה לפי (ב) מסומן כהסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "deceasedWasInsured": "Bool",
+    "insuredLast12Months": "Bool",
+    "monthsInFiveYears": "Nat",
+    "section246Met": "Bool",
+    "monthsInTenYears": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(deceasedWasInsured and (insuredLast12Months or monthsInFiveYears >= 24 or section246Met or monthsInTenYears >= 60)) and not otherArrangement",
+  "requires": "deceasedWasInsured",
+  "examples": [
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": true,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": false,
+        "insuredLast12Months": true,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 24,
+        "section246Met": false,
+        "monthsInTenYears": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 23,
+        "section246Met": false,
+        "monthsInTenYears": 23,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 25,
+        "section246Met": false,
+        "monthsInTenYears": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 12,
+        "section246Met": true,
+        "monthsInTenYears": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": false,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 61,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deceasedWasInsured": true,
+        "insuredLast12Months": true,
+        "monthsInFiveYears": 12,
+        "section246Met": false,
+        "monthsInTenYears": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
