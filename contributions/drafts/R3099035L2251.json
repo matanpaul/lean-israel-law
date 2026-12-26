@@ -1,0 +1,187 @@
+{
+  "source": "R3099035L2251:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "הסדר חוב יחייב את החייב וכל אחד מבעלי העניין בו, גם אם לא הסכימו להסדר כל בעלי העניין, אם אושר בידי בעלי העניין ברוב הדרוש וכן בידי בית המשפט",
+  "effect": "A court-approved debt arrangement binds a creditor in a one-class arrangement, even without unanimity, if the class vote reaches the required majority.",
+  "limits": "Models only a one-class arrangement. Reads the majority required by section 320 through sections 324(a) and 85: more than half of the voters, holding at least three quarters of the voting power of all voters. Abstainers are not counted, as in section 85(b). Voting power is the debt amount in shekels, as in section 84(b), and is taken as already decided. Does not model the court override in section 87, the individual rules in section 324(b), the deemed support in section 319כז, the section 88 bar on approval, a corporate debtor, or the debts that section 325 keeps outside the arrangement. Section 324(a) applies sections 85 to 88 with the necessary changes, so this reading is an interpretation. A false result leaves other grounds open. This is not legal advice.",
+  "facts": {
+    "isCreditorInArrangement": "Bool",
+    "courtApproved": "Bool",
+    "classCount": "Nat",
+    "votersTotal": "Nat",
+    "votersSupporting": "Nat",
+    "debtOfVotersTotal": "Nat",
+    "debtOfVotersSupporting": "Nat"
+  },
+  "when": "isCreditorInArrangement and courtApproved and classCount == 1 and votersTotal > 0 and votersSupporting <= votersTotal and votersSupporting * 2 > votersTotal and debtOfVotersTotal > 0 and debtOfVotersSupporting <= debtOfVotersTotal and debtOfVotersSupporting * 4 >= debtOfVotersTotal * 3",
+  "requires": "votersSupporting > 0 and debtOfVotersSupporting > 0",
+  "examples": [
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 800000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 3,
+        "votersSupporting": 3,
+        "debtOfVotersTotal": 300000,
+        "debtOfVotersSupporting": 300000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 3,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 750000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 3,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 749999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 4,
+        "votersSupporting": 3,
+        "debtOfVotersTotal": 400000,
+        "debtOfVotersSupporting": 320000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 4,
+        "votersSupporting": 2,
+        "debtOfVotersTotal": 400000,
+        "debtOfVotersSupporting": 390000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 10,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 900000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 600000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": false,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 800000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": false,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 800000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 2,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 800000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 0,
+        "votersSupporting": 0,
+        "debtOfVotersTotal": 0,
+        "debtOfVotersSupporting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 6,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 800000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditorInArrangement": true,
+        "courtApproved": true,
+        "classCount": 1,
+        "votersTotal": 5,
+        "votersSupporting": 4,
+        "debtOfVotersTotal": 1000000,
+        "debtOfVotersSupporting": 1200000
+      },
+      "supports": false
+    }
+  ]
+}
