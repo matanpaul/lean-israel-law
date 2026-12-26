@@ -2,17 +2,19 @@
   "source": "R3103918L2430:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) אלמנה שלא מלאו לה עדיין 40 שנים ואינה זכאית לקצבה, או אלמנה שפקעה זכותה לקצבה שלא עקב נישואיה, ישלם לה המוסד מענק בסכום השווה לקצבת שאירים לפי שיעור הקצבה כאמור [[בסעיף 252(א)(1)]] כפול שלושים ושש.",
   "effect": "המוסד חייב לשלם לאלמנה או לאלמן את המענק.",
-  "limits": "נבדק רק סעיף קטן (א), שחל לפי (ד) גם על אלמן. survivingSpouse מציין אלמנה או אלמן של מבוטח. ageYears הוא הגיל בשנים מלאות. entitledToPension מציין זכאות לקצבת שאירים. pensionRightExpired מציין שהזכות לקצבה פקעה, ו-expiredByMarriage שהפקיעה היא עקב נישואים; אז חל הסדר נפרד לפי (ב). סכום המענק ותנאי האכשרה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א), שחל לפי (ד) גם על אלמן. survivingSpouse מציין אלמנה או אלמן של מבוטח. ageYears הוא הגיל בשנים מלאות. entitledToPension מציין זכאות לקצבת שאירים. pensionRightExpired מציין שהזכות לקצבה פקעה, ו-expiredByMarriage שהפקיעה היא עקב נישואים; אז חל הסדר נפרד לפי (ב). qualifyingPeriodMet מציין שהתקיימה לגבי המבוטח תקופת האכשרה לפי סעיף 253, או פטור ממנה. סעיף 253 קושר את התקופה לגמלת שאירים לפי סעיף 252, וסעיף זה אינו אומר אם היא נדרשת גם למענק; לכן כשהיא לא התקיימה השאלה נשארת פתוחה, גם אם האלמנה אינה זכאית לקצבה מסיבה זו. grantAlreadyPaid מציין שהמענק כבר שולם, ואז לא נותר חוב. סכום המענק אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "survivingSpouse": "Bool",
     "ageYears": "Nat",
     "entitledToPension": "Bool",
     "pensionRightExpired": "Bool",
     "expiredByMarriage": "Bool",
+    "qualifyingPeriodMet": "Bool",
+    "grantAlreadyPaid": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(survivingSpouse and ((ageYears < 40 and not entitledToPension and not pensionRightExpired) or (pensionRightExpired and not expiredByMarriage))) and not otherArrangement",
-  "requires": "survivingSpouse",
+  "when": "(survivingSpouse and ((ageYears < 40 and not entitledToPension and not pensionRightExpired) or (pensionRightExpired and not expiredByMarriage)) and qualifyingPeriodMet and not grantAlreadyPaid) and not otherArrangement",
+  "requires": "survivingSpouse and qualifyingPeriodMet and not grantAlreadyPaid",
   "examples": [
     {
       "input": {
@@ -21,9 +23,37 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "ageYears": 39,
+        "entitledToPension": false,
+        "pensionRightExpired": false,
+        "expiredByMarriage": false,
+        "qualifyingPeriodMet": false,
+        "grantAlreadyPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivingSpouse": true,
+        "ageYears": 39,
+        "entitledToPension": false,
+        "pensionRightExpired": false,
+        "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -32,6 +62,8 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -43,6 +75,8 @@
         "entitledToPension": true,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -54,6 +88,8 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -65,6 +101,8 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -76,6 +114,8 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
@@ -87,6 +127,8 @@
         "entitledToPension": false,
         "pensionRightExpired": true,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
@@ -98,6 +140,8 @@
         "entitledToPension": false,
         "pensionRightExpired": true,
         "expiredByMarriage": true,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -109,6 +153,8 @@
         "entitledToPension": false,
         "pensionRightExpired": true,
         "expiredByMarriage": true,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -120,6 +166,8 @@
         "entitledToPension": false,
         "pensionRightExpired": false,
         "expiredByMarriage": false,
+        "qualifyingPeriodMet": true,
+        "grantAlreadyPaid": false,
         "otherArrangement": true
       },
       "supports": false
