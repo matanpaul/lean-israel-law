@@ -1,10 +1,11 @@
 {
   "source": "R3103918L3998:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "זכאי לגמלה יודיע למוסד בכתב על כל שינוי שחל במצבו המשפחתי, בהכנסותיו או בעניין אחר, שלגביהם מסר בעבר מידע למוסד או בעניין שלגביו הודיע לו המוסד כי הוא דרוש לצורך קבלת גמלה, בתוך שישים ימים ממועד השינוי, והכל אם השינוי עשוי להשפיע על זכאותו לגמלה או על שיעורה; מונה לזכאי מקבל גמלה לפי [[סעיף 304]], יודיע מקבל הגמלה על כל שינוי כאמור בסעיף זה שחל במצבו של הזכאי לגמלה.",
-  "effect": "הזכאי איחר בהודעה על השינוי.",
-  "limits": "entitledPerson מציין זכאי לגמלה; כשמונה לו מקבל גמלה, החובה חלה על המקבל. changeOccurred מציין שינוי במצב משפחתי, בהכנסות או בעניין אחר. reportedEarlier מציין שמסר בעבר מידע באותו עניין, ו-toldRequired שהמוסד הודיע לו שהעניין דרוש; די באחד. mayAffectBenefit מציין השפעה אפשרית על הזכאות או שיעורה. notifiedInWriting מציין שנמסרה הודעה בכתב, ו-daysSinceChange את הימים מהשינוי; המועד הוא 60. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "effect": "הזכאי לגמלה איחר בהודעה על השינוי.",
+  "limits": "נבדקת רק חובתו של הזכאי עצמו. entitledPerson מציין זכאי לגמלה. recipientAppointed מציין שמונה לו מקבל גמלה לפי סעיף 304; אז חובת ההודעה על שינוי במצבו של הזכאי מוטלת על המקבל, והכלל אינו מייחס איחור לזכאי ואינו בודק את חובת המקבל. changeOccurred מציין שינוי במצב משפחתי, בהכנסות או בעניין אחר. reportedEarlier מציין שמסר בעבר מידע באותו עניין, ו-toldRequired שהמוסד הודיע לו שהעניין דרוש; די באחד. mayAffectBenefit מציין השפעה אפשרית על הזכאות או שיעורה. notifiedInWriting מציין שנמסרה הודעה בכתב, ו-daysSinceChange את הימים מהשינוי; המועד הוא 60. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "entitledPerson": "Bool",
+    "recipientAppointed": "Bool",
     "changeOccurred": "Bool",
     "reportedEarlier": "Bool",
     "toldRequired": "Bool",
@@ -13,12 +14,13 @@
     "daysSinceChange": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(entitledPerson and changeOccurred and (reportedEarlier or toldRequired) and mayAffectBenefit and not notifiedInWriting and daysSinceChange > 60) and not otherArrangement",
-  "requires": "entitledPerson",
+  "when": "(entitledPerson and not recipientAppointed and changeOccurred and (reportedEarlier or toldRequired) and mayAffectBenefit and not notifiedInWriting and daysSinceChange > 60) and not otherArrangement",
+  "requires": "entitledPerson and not recipientAppointed",
   "examples": [
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -31,7 +33,22 @@
     },
     {
       "input": {
+        "entitledPerson": true,
+        "recipientAppointed": true,
+        "changeOccurred": true,
+        "reportedEarlier": true,
+        "toldRequired": false,
+        "mayAffectBenefit": true,
+        "notifiedInWriting": false,
+        "daysSinceChange": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "entitledPerson": false,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -45,6 +62,7 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": false,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -58,6 +76,7 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": false,
         "toldRequired": false,
@@ -71,32 +90,7 @@
     {
       "input": {
         "entitledPerson": true,
-        "changeOccurred": true,
-        "reportedEarlier": true,
-        "toldRequired": false,
-        "mayAffectBenefit": false,
-        "notifiedInWriting": false,
-        "daysSinceChange": 61,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "entitledPerson": true,
-        "changeOccurred": true,
-        "reportedEarlier": true,
-        "toldRequired": false,
-        "mayAffectBenefit": true,
-        "notifiedInWriting": true,
-        "daysSinceChange": 61,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": false,
         "toldRequired": true,
@@ -110,6 +104,35 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
+        "changeOccurred": true,
+        "reportedEarlier": true,
+        "toldRequired": false,
+        "mayAffectBenefit": false,
+        "notifiedInWriting": false,
+        "daysSinceChange": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledPerson": true,
+        "recipientAppointed": false,
+        "changeOccurred": true,
+        "reportedEarlier": true,
+        "toldRequired": false,
+        "mayAffectBenefit": true,
+        "notifiedInWriting": true,
+        "daysSinceChange": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -123,6 +146,7 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -136,6 +160,7 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
@@ -149,6 +174,7 @@
     {
       "input": {
         "entitledPerson": true,
+        "recipientAppointed": false,
         "changeOccurred": true,
         "reportedEarlier": true,
         "toldRequired": false,
