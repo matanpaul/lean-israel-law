@@ -2,33 +2,80 @@
   "source": "R3103918L2426:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) נפטר מבוטח ומשתלמת מכוחו קצבת שאירים, ישלם המוסד לילדו בהגיעו לגיל 13 שנים, ולילדתו בהגיעה לגיל 12 שנים, מענק בשיעור שני שלישים מהסכום הבסיסי.",
   "effect": "המוסד חייב לשלם לילד או לילדה את המענק.",
-  "limits": "נבדק רק סעיף קטן (א). insuredDied מציין שמבוטח נפטר. survivorsPensionPaid מציין שמשתלמת מכוחו קצבת שאירים. isSon מציין בן של המבוטח; כשהעובדה אינה מתקיימת נבדקת בת. ageYears הוא הגיל בשנים מלאות: 13 לבן ו-12 לבת. שיעור המענק, שני שלישים מהסכום הבסיסי, ותשלום קודם של אותו מענק אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). insuredDied מציין שמבוטח נפטר. pensionPaidAtMilestone מציין שקצבת שאירים השתלמה מכוחו ביום שבו הגיע הילד לגיל המזכה, כי הנוסח קושר את המענק לאירוע: \"בהגיעו\" ו\"בהגיעה\". isSon מציין בן של המבוטח; כשהעובדה אינה מתקיימת נבדקת בת. ageYears הוא הגיל בשנים מלאות: האירוע הוא מלאות 13 לבן ו-12 לבת. grantAlreadyPaid מציין שהמענק כבר שולם; אז לא נותר חוב. לפי הקריאה כאן, מענק שלא שולם באירוע עדיין מגיע אחריו; המועד להגשת תביעה והתיישנות אינם נבדקים. גם שיעור המענק, שני שלישים מהסכום הבסיסי, אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "insuredDied": "Bool",
-    "survivorsPensionPaid": "Bool",
+    "pensionPaidAtMilestone": "Bool",
     "isSon": "Bool",
     "ageYears": "Nat",
+    "grantAlreadyPaid": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(insuredDied and survivorsPensionPaid and ((isSon and ageYears >= 13) or (not isSon and ageYears >= 12))) and not otherArrangement",
-  "requires": "insuredDied",
+  "when": "(insuredDied and pensionPaidAtMilestone and ((isSon and ageYears >= 13) or (not isSon and ageYears >= 12)) and not grantAlreadyPaid) and not otherArrangement",
+  "requires": "insuredDied and pensionPaidAtMilestone and not grantAlreadyPaid",
   "examples": [
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": true,
         "ageYears": 13,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "pensionPaidAtMilestone": true,
+        "isSon": true,
+        "ageYears": 15,
+        "grantAlreadyPaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "pensionPaidAtMilestone": true,
+        "isSon": true,
+        "ageYears": 15,
+        "grantAlreadyPaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "pensionPaidAtMilestone": true,
+        "isSon": true,
+        "ageYears": 14,
+        "grantAlreadyPaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredDied": true,
+        "pensionPaidAtMilestone": true,
+        "isSon": true,
+        "ageYears": 12,
+        "grantAlreadyPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
     },
     {
       "input": {
         "insuredDied": false,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": true,
         "ageYears": 13,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -36,9 +83,10 @@
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": false,
+        "pensionPaidAtMilestone": false,
         "isSon": true,
         "ageYears": 13,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -46,29 +94,10 @@
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": true,
-        "isSon": true,
-        "ageYears": 12,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "insuredDied": true,
-        "survivorsPensionPaid": true,
-        "isSon": true,
-        "ageYears": 14,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "insuredDied": true,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": false,
         "ageYears": 12,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
@@ -76,9 +105,10 @@
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": false,
         "ageYears": 11,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": false
@@ -86,9 +116,10 @@
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": false,
         "ageYears": 13,
+        "grantAlreadyPaid": false,
         "otherArrangement": false
       },
       "supports": true
@@ -96,9 +127,10 @@
     {
       "input": {
         "insuredDied": true,
-        "survivorsPensionPaid": true,
+        "pensionPaidAtMilestone": true,
         "isSon": true,
         "ageYears": 13,
+        "grantAlreadyPaid": false,
         "otherArrangement": true
       },
       "supports": false
