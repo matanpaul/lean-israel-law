@@ -1,0 +1,79 @@
+{
+  "source": "R3073764L530:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "גובה ההכנסה מעבודה שמקבל הגמלה עובד בה, או שינוי שחל בה, אם השינוי כאמור עולה על 9% מהסכום הבסיסי לגבי יחיד, או 13% מהסכום הבסיסי לגבי מי שיש עמו ילד או בן זוג.",
+  "effect": "A change in the benefit recipient's work income above the threshold is a reportable detail under item 3.",
+  "limits": "Covers only changes in work income, not the height of that income, which the same clause also lists. Assumes the change is measured as a percentage of the basic amount, computed outside this passage, and that the test uses the magnitude of the change since the text gives no direction. Treats 'exceeds' as strictly greater than the threshold (9% single, 13% with a child or spouse). Percent is modelled as a whole number, so fractional percents are not represented. 'Has a child or spouse' is a single household-status input whose legal definition is not in this passage. This is a reporting duty only and says nothing about benefit amount or entitlement. The 60-day update duty, the four-year window and the penalties in Part C are omitted. The basic amount itself is defined in another provision not in this passage. A failed test leaves other reporting grounds open.",
+  "facts": {
+    "recipientReceivesBenefit": "Bool",
+    "workIncomeChanged": "Bool",
+    "hasChildOrSpouse": "Bool",
+    "changePctOfBasic": "Nat"
+  },
+  "when": "recipientReceivesBenefit and workIncomeChanged and ((hasChildOrSpouse and changePctOfBasic > 13) or (not hasChildOrSpouse and changePctOfBasic > 9))",
+  "requires": "recipientReceivesBenefit",
+  "examples": [
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": false,
+        "changePctOfBasic": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": false,
+        "changePctOfBasic": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": true,
+        "changePctOfBasic": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": true,
+        "changePctOfBasic": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": true,
+        "changePctOfBasic": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": true,
+        "workIncomeChanged": false,
+        "hasChildOrSpouse": false,
+        "changePctOfBasic": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientReceivesBenefit": false,
+        "workIncomeChanged": true,
+        "hasChildOrSpouse": false,
+        "changePctOfBasic": 20
+      },
+      "supports": false
+    }
+  ]
+}
