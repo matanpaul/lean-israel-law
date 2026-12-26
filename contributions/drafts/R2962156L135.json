@@ -1,0 +1,106 @@
+{
+  "source": "R2962156L135:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "הוקמו המחוברים במקרקעין לא-מוסדרים, זכאי המקים לרכוש את המקרקעין במחיר שוויים בלי המחוברים, בשעת תשלום המחיר, אם נתמלאו שלושה אלה:",
+  "effect": "The person who erected the attachments is entitled under §23(a) to acquire the land on which they were erected.",
+  "limits": "Models only entitlement under §23(a), not the price (the land's value without the attachments at the time of payment) or any transfer. Land status (unregulated), who counts as the erector, good-faith belief in ownership and the risk of serious harm that paying the land's value cannot compensate are external legal and factual judgments. Investment and land value are whole amounts in the same currency unit, both measured at the time of construction; valuation method is not modeled. Assumes the general setting of this chapter (building on another's land), whose earlier provisions are not encoded. Omits §23(b) (acquisition expenses fall on the erector), §23(c) (priority over the landowner's rights under §21), and payment terms and set-off under §§25-26. A false result means only that this rule does not support the entitlement; other grounds are left open.",
+  "facts": {
+    "landUnregulated": "Bool",
+    "claimantErectedAttachments": "Bool",
+    "believedSelfOwnerInGoodFaithAtConstruction": "Bool",
+    "investmentAtConstruction": "Nat",
+    "landValueWithoutAttachmentsAtConstruction": "Nat",
+    "acquisitionMayCauseUncompensableSeriousHarm": "Bool"
+  },
+  "when": "landUnregulated and claimantErectedAttachments and believedSelfOwnerInGoodFaithAtConstruction and investmentAtConstruction > landValueWithoutAttachmentsAtConstruction and not acquisitionMayCauseUncompensableSeriousHarm",
+  "requires": "investmentAtConstruction > landValueWithoutAttachmentsAtConstruction",
+  "examples": [
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 500000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 200001,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 200000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landUnregulated": false,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 500000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": false,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 500000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": false,
+        "investmentAtConstruction": 500000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 500000,
+        "landValueWithoutAttachmentsAtConstruction": 200000,
+        "acquisitionMayCauseUncompensableSeriousHarm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landUnregulated": true,
+        "claimantErectedAttachments": true,
+        "believedSelfOwnerInGoodFaithAtConstruction": true,
+        "investmentAtConstruction": 100000,
+        "landValueWithoutAttachmentsAtConstruction": 300000,
+        "acquisitionMayCauseUncompensableSeriousHarm": false
+      },
+      "supports": false
+    }
+  ]
+}
