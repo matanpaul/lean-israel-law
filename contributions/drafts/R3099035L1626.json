@@ -1,0 +1,117 @@
+{
+  "source": "R3099035L1626:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "נכס הכפוף לשיור בעלות הוא נכס שמתקיימים בו כל אלה",
+  "effect": "An asset sold to the debtor counts as property subject to retention of ownership when all three listed conditions hold.",
+  "limits": "Only the sufficient direction of the definition is modeled. Days are whole numbers on one calendar, so two events on the same day are not 'before'; intra-day order is not modeled. The text does not say whether the price must still be unpaid on the order date, so this is left open. The content of Pledge Law §2(b) is not in the staged sources; whether it applies to the sale is an outside input. Whether the agreement really keeps ownership with the seller is a question of interpreting the contract. Other sections (such as §252) and other grounds for the same status are not modeled.",
+  "facts": {
+    "soldToDebtor": "Bool",
+    "possessionTransferred": "Bool",
+    "possessionDay": "Nat",
+    "openingOrderDay": "Nat",
+    "agreementKeepsOwnershipUntilPaid": "Bool",
+    "pledgeLaw2bApplies": "Bool"
+  },
+  "when": "soldToDebtor and possessionTransferred and possessionDay < openingOrderDay and agreementKeepsOwnershipUntilPaid and not pledgeLaw2bApplies",
+  "requires": "possessionDay < openingOrderDay",
+  "examples": [
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 100,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 119,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 120,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 130,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": false,
+        "possessionDay": 0,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 100,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": false,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 100,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": false,
+        "possessionTransferred": true,
+        "possessionDay": 100,
+        "openingOrderDay": 120,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "soldToDebtor": true,
+        "possessionTransferred": true,
+        "possessionDay": 0,
+        "openingOrderDay": 1,
+        "agreementKeepsOwnershipUntilPaid": true,
+        "pledgeLaw2bApplies": false
+      },
+      "supports": true
+    }
+  ]
+}
