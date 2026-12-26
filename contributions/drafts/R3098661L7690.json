@@ -1,0 +1,187 @@
+{
+  "source": "R3098661L7690:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(1) עומקה לא יעלה על 0.45 מטר;\n: (2) גוף המים של בריכת פעוטות יופרד מגוף המים של כל בריכת שחיה אחרת;\n: (3) בריכת פעוטות תופרד מכל בריכת שחיה סמוכה לה במכשול יציב שגובהו 0.6 מטר לפחות, שפעוטות אינם יכולים לטפס עליו וימנע את מעברם לבריכות הסמוכות; אם אין בריכת שחיה סמוכה - תגודר בריכת הפעוטות בגדר שגובהה 1.1 מטר, והכל אם לא התירה הוועדה המקומית אמצעי אחר.",
+  "effect": "A toddler pool meets the three special provisos of item 21.1.4.1 (depth, water separation, and barrier or fence) under which the provisions of Part 21 apply to it.",
+  "limits": "Covers only the provisos in paragraphs (1)-(3). It does not establish compliance with the other provisions of Part 21, or that a permit must be granted. A false result does not mean Part 21 stops applying to the pool. Whether a pool is a toddler pool or another pool is adjacent, and whether a barrier is stable, unclimbable and blocks passage, are external judgments. Barrier facts describe the weakest barrier towards any adjacent pool. Water separation is taken as true when there is no other swimming pool. The closing words on a local committee permit are read as applying to both the barrier and the fence in paragraph (3), not to paragraphs (1) or (2), and the permitted alternative is assumed to have to be installed as permitted. The 1.1 m fence height is read as a minimum, although the text does not say 'at least'. No stability or climbing test is added to the fence. Heights and depth are whole centimetres, so finer measurements must not be rounded in a way that helps compliance.",
+  "facts": {
+    "isToddlerPool": "Bool",
+    "maxDepthCm": "Nat",
+    "waterSeparatedFromOtherPools": "Bool",
+    "hasAdjacentPool": "Bool",
+    "barrierHeightCm": "Nat",
+    "barrierStable": "Bool",
+    "barrierUnclimbableByToddlers": "Bool",
+    "barrierPreventsPassage": "Bool",
+    "enclosingFenceHeightCm": "Nat",
+    "committeePermittedAlternativeInstalled": "Bool"
+  },
+  "when": "isToddlerPool and maxDepthCm <= 45 and waterSeparatedFromOtherPools and (committeePermittedAlternativeInstalled or (hasAdjacentPool and barrierStable and barrierHeightCm >= 60 and barrierUnclimbableByToddlers and barrierPreventsPassage) or (not hasAdjacentPool and enclosingFenceHeightCm >= 110))",
+  "requires": "maxDepthCm <= 45 and waterSeparatedFromOtherPools",
+  "examples": [
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 45,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 60,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 46,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 60,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 40,
+        "waterSeparatedFromOtherPools": false,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 80,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 40,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 59,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 120,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 40,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 70,
+        "barrierStable": false,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 40,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 70,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": false,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 40,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": true,
+        "barrierHeightCm": 70,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": false,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 30,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": false,
+        "barrierHeightCm": 0,
+        "barrierStable": false,
+        "barrierUnclimbableByToddlers": false,
+        "barrierPreventsPassage": false,
+        "enclosingFenceHeightCm": 110,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 30,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": false,
+        "barrierHeightCm": 60,
+        "barrierStable": true,
+        "barrierUnclimbableByToddlers": true,
+        "barrierPreventsPassage": true,
+        "enclosingFenceHeightCm": 109,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "maxDepthCm": 30,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": false,
+        "barrierHeightCm": 0,
+        "barrierStable": false,
+        "barrierUnclimbableByToddlers": false,
+        "barrierPreventsPassage": false,
+        "enclosingFenceHeightCm": 0,
+        "committeePermittedAlternativeInstalled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": false,
+        "maxDepthCm": 30,
+        "waterSeparatedFromOtherPools": true,
+        "hasAdjacentPool": false,
+        "barrierHeightCm": 0,
+        "barrierStable": false,
+        "barrierUnclimbableByToddlers": false,
+        "barrierPreventsPassage": false,
+        "enclosingFenceHeightCm": 110,
+        "committeePermittedAlternativeInstalled": false
+      },
+      "supports": false
+    }
+  ]
+}
