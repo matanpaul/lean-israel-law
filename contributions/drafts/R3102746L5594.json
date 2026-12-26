@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L5594:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוחלף צמיג מהצמיגים שעל גלגלי הסרן המחובר למונה בצמיג מסוג, בגודל, מתוצרת או בעל מספר רבדים אחר, או בצמיג שחודש, או הוחלף חלק או אבזר בתיבת ההילוכים או בסרן האחורי, בחלקים או באבזרים בגודל או מידה אחרים, חייבים בעל המונית והנהג, תוך ארבעים ושמונה שעות מזמן ההחלפה, להבטיח את כיוונון המונה על ידי נותן שירות מוסמך, לשם התאמתו לגודל הצמיגים, החלקים או האבזרים שהוחלפו.",
+  "effect": "The taxi owner and driver must ensure meter recalibration by an authorized service provider within 48 hours of replacing a tire on the meter-connected axle.",
+  "limits": "Covers only the tire branch of regulation 513(a). The part and accessory replacement branch (gearbox or rear axle) is not modeled. The 48-hour period is treated as a plain duration; rest days and official holidays excluded under 513(b) are not modeled. The duty under 513(c) to record the change is not modeled. Assumes the meter is installed and the replaced tire is on the axle the meter is connected to. A retreaded tire is treated as a trigger regardless of whether its type, size, make or ply count matches the original. Tires matching the original in all of these respects are treated as outside the rule. Whether the service provider is authorized is not checked. Penalties and enforcement are not modeled. A failed test does not show the rule is false elsewhere.",
+  "facts": {
+    "meterInstalled": "Bool",
+    "tireOnMeterAxleReplaced": "Bool",
+    "tireMismatchOrRetreaded": "Bool"
+  },
+  "when": "meterInstalled and tireOnMeterAxleReplaced and tireMismatchOrRetreaded",
+  "requires": "meterInstalled",
+  "examples": [
+    {
+      "input": {
+        "meterInstalled": true,
+        "tireOnMeterAxleReplaced": true,
+        "tireMismatchOrRetreaded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meterInstalled": true,
+        "tireOnMeterAxleReplaced": true,
+        "tireMismatchOrRetreaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meterInstalled": true,
+        "tireOnMeterAxleReplaced": false,
+        "tireMismatchOrRetreaded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meterInstalled": false,
+        "tireOnMeterAxleReplaced": true,
+        "tireMismatchOrRetreaded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meterInstalled": true,
+        "tireOnMeterAxleReplaced": false,
+        "tireMismatchOrRetreaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meterInstalled": true,
+        "tireOnMeterAxleReplaced": true,
+        "tireMismatchOrRetreaded": true
+      },
+      "supports": true
+    }
+  ]
+}
