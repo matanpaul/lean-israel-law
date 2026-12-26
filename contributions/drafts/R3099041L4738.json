@@ -1,0 +1,128 @@
+{
+  "source": "R3099041L4738:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ואולם חבר הוועדה שתקופת כהונתו תמה יוסיף לכהן עד למינוי חבר אחר במקומו או עד למינויו מחדש, ובלבד שלא חלפו יותר משישה חודשים מעת שתמה תקופת כהונתו.",
+  "effect": "A member of the Agricultural Land Committee whose term has ended may still serve, if no successor or reappointment has happened and no more than six months have passed since the term ended.",
+  "limits": "Covers only the holdover after the end of a term. It does not decide the length of a term, the two extra terms or who may be appointed. It does not say who proves the dates or whether acts after six months are valid. Six months are counted as whole months plus extra days, and the text does not state how to count months. A failed test leaves other grounds open.",
+  "facts": {
+    "committeeMember": "Bool",
+    "termEnded": "Bool",
+    "successorAppointed": "Bool",
+    "reappointed": "Bool",
+    "monthsSinceTermEnd": "Nat",
+    "daysBeyondWholeMonths": "Nat"
+  },
+  "when": "committeeMember and termEnded and not successorAppointed and not reappointed and (monthsSinceTermEnd < 6 or (monthsSinceTermEnd == 6 and daysBeyondWholeMonths == 0))",
+  "requires": "monthsSinceTermEnd <= 6",
+  "examples": [
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 3,
+        "daysBeyondWholeMonths": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 6,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 6,
+        "daysBeyondWholeMonths": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 5,
+        "daysBeyondWholeMonths": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 7,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": true,
+        "reappointed": false,
+        "monthsSinceTermEnd": 2,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": true,
+        "monthsSinceTermEnd": 1,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": false,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 0,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": false,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 2,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "termEnded": true,
+        "successorAppointed": false,
+        "reappointed": false,
+        "monthsSinceTermEnd": 0,
+        "daysBeyondWholeMonths": 0
+      },
+      "supports": true
+    }
+  ]
+}
