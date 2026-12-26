@@ -1,0 +1,115 @@
+{
+  "source": "R3099041L3902:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "נעשו פעולות הכנה לעבודה אסורה או לשימוש אסור, רשאי בית המשפט המוסמך, לבקשת תובע, לצוות על הגורמים המנויים [[בסעיף 243(ג) או (ו)]], לפי העניין, להימנע מפעולה במקרקעין הקשורה לעבודה האסורה או לשימוש האסור, ובכלל זה לאסור על שימוש במקרקעין או להורות על סגירת בניין או מקום ([[בסימן זה]] – צו שיפוטי למניעת פעולות); ואולם צו שיפוטי למניעת פעולות לעניין איסור שימוש במקרקעין או לעניין סגירת בניין או מקום יינתן לתקופה שלא תעלה על 90 ימים, ורשאי בית המשפט המוסמך לחזור ולצוות כאמור מזמן לזמן.",
+  "effect": "The court has power under section 234 to issue the proposed judicial order preventing actions, on the proposed terms.",
+  "limits": "Power only: the court has discretion and is never obliged to issue the order. Whether the court is the competent court under s.234(c) (including s.228(b)), whether the addressee is among those listed in s.243(c) or (f) as the case requires, whether the restrained action is on land and connected to the prohibited work or use, and whether there is prima facie evidence of preparatory acts are external judgments supplied as inputs. The definitions of prohibited work and prohibited use are not modelled. The occurrence of preparatory acts in s.234(a) is represented by the prima facie evidence test of s.234(b). The 90-day cap is applied to each single order that bans use of land or closes a building or place; repeated orders from time to time are allowed and no cumulative cap is modelled. No duration limit is modelled for other preventive orders. A proposed order that both bans use or closes and restrains other actions is treated as capped as a whole, which is an unresolved reading. Procedure, other provisions and other sources of power are omitted. A false result does not mean that no other order is available.",
+  "facts": {
+    "competentCourt": "Bool",
+    "prosecutorRequested": "Bool",
+    "primaFacieEvidenceOfPreparation": "Bool",
+    "addresseeListed": "Bool",
+    "restrainsLandActionLinkedToProhibited": "Bool",
+    "bansUseOrCloses": "Bool",
+    "termDays": "Nat"
+  },
+  "when": "competentCourt and prosecutorRequested and primaFacieEvidenceOfPreparation and addresseeListed and restrainsLandActionLinkedToProhibited and (not bansUseOrCloses or termDays <= 90)",
+  "requires": "prosecutorRequested and primaFacieEvidenceOfPreparation",
+  "examples": [
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": true,
+        "termDays": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": true,
+        "termDays": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": false,
+        "termDays": 180
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": false,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": true,
+        "termDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": false,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": false,
+        "termDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentCourt": false,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": true,
+        "termDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": false,
+        "restrainsLandActionLinkedToProhibited": true,
+        "bansUseOrCloses": true,
+        "termDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentCourt": true,
+        "prosecutorRequested": true,
+        "primaFacieEvidenceOfPreparation": true,
+        "addresseeListed": true,
+        "restrainsLandActionLinkedToProhibited": false,
+        "bansUseOrCloses": false,
+        "termDays": 30
+      },
+      "supports": false
+    }
+  ]
+}
