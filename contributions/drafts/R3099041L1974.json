@@ -1,0 +1,107 @@
+{
+  "source": "R3099041L1974:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תוך 15 ימים מיום קבלת התסקיר, ואם בשטח התכנית נכלל מתחם תפעולי הנדרש לצורכי הטיפול במסילת ברזל ובציוד הדרוש להפעלתה של רכבת (בסעיף קטן זה – תכנית הכוללת מתחם תפעולי) – בתוך 30 ימים מהיום האמור, רשאי היועץ הסביבתי לדרוש ממגיש התכנית להשלים את התסקיר; העתק הדרישה יישלח לועדה המחוזית ולועדה המקומית; לא נדרשה השלמה כאמור, יראו את התסקיר כאילו הושלם",
+  "effect": "The environmental impact survey is deemed completed because no completion was demanded within the statutory period.",
+  "limits": "Covers only the deeming rule in §119ג(ה), for a road plan survey under this section. The period is 15 days from receipt of the survey, or 30 days for a plan whose area includes a railway operational compound. 'מהיום האמור' is read as the day of receipt, so the 30 days are not added to the 15. Counts elapsed days after the day of receipt, with the last day of the period still open for a demand. General rules on computing periods, rest days and any extension are not modelled. Whether the survey was received, and whether the plan includes an operational compound, are external determinations. A demand means one made by the environmental adviser, or by the district planner when the planner replaces the adviser under subsection (ז). The validity of a demand and the outcome of an appeal against it under subsection (ג) are not modelled. demandDay matters only when a demand was made and is assumed not to exceed daysSinceReceipt. A negative result does not mean the survey is incomplete in substance or cannot be treated as completed on another ground.",
+  "facts": {
+    "surveyReceived": "Bool",
+    "includesOperationalCompound": "Bool",
+    "daysSinceReceipt": "Nat",
+    "completionDemanded": "Bool",
+    "demandDay": "Nat"
+  },
+  "when": "surveyReceived and ((includesOperationalCompound and daysSinceReceipt > 30 and (not completionDemanded or demandDay > 30)) or (not includesOperationalCompound and daysSinceReceipt > 15 and (not completionDemanded or demandDay > 15)))",
+  "requires": "surveyReceived and daysSinceReceipt > 15",
+  "examples": [
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": false,
+        "daysSinceReceipt": 16,
+        "completionDemanded": false,
+        "demandDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": false,
+        "daysSinceReceipt": 15,
+        "completionDemanded": false,
+        "demandDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": true,
+        "daysSinceReceipt": 20,
+        "completionDemanded": false,
+        "demandDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": true,
+        "daysSinceReceipt": 31,
+        "completionDemanded": false,
+        "demandDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": false,
+        "daysSinceReceipt": 40,
+        "completionDemanded": true,
+        "demandDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": false,
+        "daysSinceReceipt": 40,
+        "completionDemanded": true,
+        "demandDay": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": true,
+        "daysSinceReceipt": 45,
+        "completionDemanded": true,
+        "demandDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "surveyReceived": true,
+        "includesOperationalCompound": true,
+        "daysSinceReceipt": 45,
+        "completionDemanded": true,
+        "demandDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "surveyReceived": false,
+        "includesOperationalCompound": false,
+        "daysSinceReceipt": 40,
+        "completionDemanded": false,
+        "demandDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
