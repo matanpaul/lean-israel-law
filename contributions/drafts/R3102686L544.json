@@ -1,0 +1,70 @@
+{
+  "source": "R3102686L544:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "סך כל חדרי האשפוז המיוחדים יאפשרו לאשפז בו-זמנית; אנשים עם מוגבלות לרבות אנשים המתניידים בכיסא גלגלים, בשיעור של 10% לפחות מסך כל המיטות במחלקה, ולא פחות ממיטה אחת",
+  "effect": "The special-room capacity meets the minimum in §28(b).",
+  "limits": "Counts beds per department, with totalBeds as the bed count on the hospital's registration certificate, as §28(b) defines it. Covers only the 10%-of-total-beds minimum and the at-least-one-bed minimum for simultaneous admission. Does not cover the accessibility requirements in sub-paragraphs (1) to (5) (toilets, showers, transfer space, mobility), the §6 exemptions, the exclusion for intensive care and neonatal units, or the separate rules for existing buildings. Assumes specialBeds counts beds in special rooms that can be used at the same time. The comparison specialBeds * 10 >= totalBeds is exact, which equals rounding the 10% requirement up. A failed test does not show non-compliance with the other sub-paragraphs.",
+  "facts": {
+    "totalBeds": "Nat",
+    "specialBeds": "Nat"
+  },
+  "when": "specialBeds >= 1 and specialBeds <= totalBeds and specialBeds * 10 >= totalBeds",
+  "requires": "totalBeds > 0",
+  "examples": [
+    {
+      "input": {
+        "totalBeds": 10,
+        "specialBeds": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "totalBeds": 11,
+        "specialBeds": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "totalBeds": 20,
+        "specialBeds": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "totalBeds": 25,
+        "specialBeds": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "totalBeds": 1,
+        "specialBeds": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "totalBeds": 5,
+        "specialBeds": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "totalBeds": 3,
+        "specialBeds": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "totalBeds": 30,
+        "specialBeds": 4
+      },
+      "supports": true
+    }
+  ]
+}
