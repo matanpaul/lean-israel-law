@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L3625:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "תושב ישראל שהוא עולה חדש יהיה פטור מתשלום דמי ביטוח בעד הכנסה לפי [[+#2.1|סעיף 2(1)]] [[#2.2|או (2) לפקודת מס הכנסה]], שהוא משלם בעדה דמי ביטוח סוציאלי במדינה שממנה עלה, בהתאם לדין החל בה",
+  "effect": "This income is exempt from National Insurance contributions for the new immigrant.",
+  "limits": "Temporary provision (הוראת שעה) effective 1.1.2026 to 31.12.2035; the taxYear fact is assumed to be the calendar year of the income. 'New immigrant' is simplified to fromListedCountry (country listed in table 16A1) and monthsSinceOlehDocument < 60, approximating 'five years from the oleh visa or certificate'; the exact date counting and alternative certificates from the Ministry of Aliyah and Integration are not modeled. paysOriginSocialSecurity is taken as a given fact; whether the payment is made 'in respect of that income' under origin law is not evaluated. Only the exemption in §350א(א) is modeled. Omitted: §350א(ב) (benefit eligibility treated as if contributions were paid), §350א(ג) (non-application of §348(ב)), the power to amend table 16A1 in §350א(ד), and the reporting duty in §350א(ה). Also omitted: the interaction with §351 and other exemptions. 'Resident' is taken as the tax-law concept. A failed test leaves other grounds open.",
+  "facts": {
+    "israeliResident": "Bool",
+    "fromListedCountry": "Bool",
+    "monthsSinceOlehDocument": "Nat",
+    "paysOriginSocialSecurity": "Bool",
+    "incomeUnderTaxSection2": "Bool",
+    "taxYear": "Nat"
+  },
+  "when": "israeliResident and fromListedCountry and monthsSinceOlehDocument < 60 and paysOriginSocialSecurity and incomeUnderTaxSection2 and taxYear >= 2026 and taxYear <= 2035",
+  "requires": "israeliResident and taxYear >= 2026 and taxYear <= 2035",
+  "examples": [
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2030
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": false,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2030
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 59,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2026
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 60,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2030
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2035
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2036
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": false,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2030
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": true,
+        "taxYear": 2030
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fromListedCountry": true,
+        "monthsSinceOlehDocument": 12,
+        "paysOriginSocialSecurity": true,
+        "incomeUnderTaxSection2": false,
+        "taxYear": 2030
+      },
+      "supports": false
+    }
+  ]
+}
