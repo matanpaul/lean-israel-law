@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L2627:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "המוסד רשאי לנכות, מכל סכום שהוא צריך להחזיר למעביד לפי [[סעיף 280]], חוב של דמי ביטוח המגיע ממנו למוסד.",
+  "effect": "The institution may set off an employer's insurance-contribution debt against a refund it must pay that employer under section 280.",
+  "limits": "Permissive rule: it says the institution may deduct, not that it must. Covers only the set-off right. The refund duty itself is in section 280, which is not in this passage, so whether a refund is due is an input taken from outside. Assumes the insurance debt is a due, established amount owed to the institution; the passage does not address disputes, interest, or payment schedules. The passage does not cap the set-off by the refund amount, so cases where the debt exceeds the refund are left out of the examples. Does not address priority among several debts, the employer's notice or hearing rights, or other statutory offsets. A failed test leaves other grounds open.",
+  "facts": {
+    "refundDue": "Bool",
+    "refundAmount": "Nat",
+    "insuranceDebt": "Bool",
+    "debtAmount": "Nat"
+  },
+  "when": "refundDue and refundAmount > 0 and insuranceDebt and debtAmount > 0",
+  "requires": "debtAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "refundDue": true,
+        "refundAmount": 1000,
+        "insuranceDebt": true,
+        "debtAmount": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refundDue": true,
+        "refundAmount": 300,
+        "insuranceDebt": true,
+        "debtAmount": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refundDue": false,
+        "refundAmount": 0,
+        "insuranceDebt": true,
+        "debtAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refundDue": true,
+        "refundAmount": 1000,
+        "insuranceDebt": false,
+        "debtAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refundDue": true,
+        "refundAmount": 1000,
+        "insuranceDebt": false,
+        "debtAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refundDue": false,
+        "refundAmount": 1000,
+        "insuranceDebt": true,
+        "debtAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refundDue": true,
+        "refundAmount": 0,
+        "insuranceDebt": true,
+        "debtAmount": 300
+      },
+      "supports": false
+    }
+  ]
+}
