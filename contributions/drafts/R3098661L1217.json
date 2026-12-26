@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L1217:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מותר להתקין מדרגות קשתיות בבניין ולהשתמש בהן כחלק מדרך מוצא אם נתמלאו לגביהן התנאים האלה",
+  "effect": "Curved stairs may be installed and used as part of an exit route when the radius and tread depth conditions of items (1) and (2) are met.",
+  "limits": "Models only items (1) and (2). Item (3), the exemption from the rise-to-tread formula in 3.2.2.5(d), is not modeled. Other stair rules still apply, such as width, headroom, handrails and fire resistance. Unresolved: whether the 28 cm tread in 3.2.2.5(c) for public buildings without a lift overrides the 26 cm minimum here. Uniformity is a yes or no input, with no tolerance. The width is measured under 3.2.2.3. A false result does not prohibit the stairs. Amendment date and current force are not checked.",
+  "facts": {
+    "stairsAreCurved": "Bool",
+    "smallestRadiusCm": "Nat",
+    "stairWidthCm": "Nat",
+    "treadDepthAt30CmFromNarrowEdgeCm": "Nat",
+    "treadDepthUniformAlongStairs": "Bool"
+  },
+  "when": "stairsAreCurved and stairWidthCm > 0 and smallestRadiusCm >= stairWidthCm * 2 and treadDepthAt30CmFromNarrowEdgeCm >= 26 and treadDepthUniformAlongStairs",
+  "requires": "smallestRadiusCm > 0",
+  "examples": [
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 240,
+        "stairWidthCm": 120,
+        "treadDepthAt30CmFromNarrowEdgeCm": 26,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 239,
+        "stairWidthCm": 120,
+        "treadDepthAt30CmFromNarrowEdgeCm": 26,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 240,
+        "stairWidthCm": 120,
+        "treadDepthAt30CmFromNarrowEdgeCm": 25,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 240,
+        "stairWidthCm": 120,
+        "treadDepthAt30CmFromNarrowEdgeCm": 26,
+        "treadDepthUniformAlongStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stairsAreCurved": false,
+        "smallestRadiusCm": 240,
+        "stairWidthCm": 120,
+        "treadDepthAt30CmFromNarrowEdgeCm": 26,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 300,
+        "stairWidthCm": 100,
+        "treadDepthAt30CmFromNarrowEdgeCm": 30,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 0,
+        "stairWidthCm": 0,
+        "treadDepthAt30CmFromNarrowEdgeCm": 26,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stairsAreCurved": true,
+        "smallestRadiusCm": 220,
+        "stairWidthCm": 110,
+        "treadDepthAt30CmFromNarrowEdgeCm": 27,
+        "treadDepthUniformAlongStairs": true
+      },
+      "supports": true
+    }
+  ]
+}
