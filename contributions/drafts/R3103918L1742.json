@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L1742:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) המוסד ישלם לכל זכאי לגמלה את סכום הגמלה המגיע לו לאחר ניכוי הסכומים כמתחייב מהוראות [[סעיף 189(ג)]]; סכום שנוכה כאמור יעביר המוסד לאדם שאליו הוא נועד.",
+  "effect": "זהו הסכום שעל המוסד לשלם לזכאי.",
+  "limits": "נבדק רק סעיף קטן (א). entitledToBenefit מציין זכאי לגמלה לפי הפרק. benefitAgorot הוא סכום הגמלה המגיע לו, deductionsAgorot סך הניכויים לפי סעיף 189(ג), ו-paymentAgorot הסכום הנבדק, באגורות. התשלום ועוד הניכויים צריכים להיות שווים לגמלה. העברת הסכומים שנוכו ליעדם, חישוב הניכויים וההודעה לנאמן לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledToBenefit": "Bool",
+    "benefitAgorot": "Nat",
+    "deductionsAgorot": "Nat",
+    "paymentAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledToBenefit and paymentAgorot + deductionsAgorot == benefitAgorot) and not otherArrangement",
+  "requires": "entitledToBenefit",
+  "examples": [
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20000,
+        "paymentAgorot": 80000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": false,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20000,
+        "paymentAgorot": 80000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20000,
+        "paymentAgorot": 80001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20000,
+        "paymentAgorot": 79999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20001,
+        "paymentAgorot": 80000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 19999,
+        "paymentAgorot": 80000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 0,
+        "paymentAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "benefitAgorot": 100000,
+        "deductionsAgorot": 20000,
+        "paymentAgorot": 80000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
