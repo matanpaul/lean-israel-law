@@ -1,0 +1,128 @@
+{
+  "source": "R3099041L3538:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שני שמאי מקרקעין שיקבע יושב ראש הוועדה, מתוך רשימה של ארבעה שמאי מקרקעין שימנה שר המשפטים על פי המלצת הארגון המייצג את המספר הגדול ביותר של שמאי מקרקעין בישראל, ואם לא ניתנה המלצה כאמור – שימנה שר המשפטים לפי בחירתו",
+  "effect": "The two appraiser seats in §202ד(א)(4) of the Advisory Committee are filled as the text requires, when the Justice Minister named a list of four and the committee chair picked both appraisers from it.",
+  "limits": "Models only the paragraph (4) appraiser seats. Reads \"על פי המלצת\" as requiring the list to follow a recommendation when one was given; the text does not say if the Minister may depart from it. Does not test that the organization is the largest one, that the appraisers are registered, or that a recommendation named exactly four people. Ignores delegation, vacancies, replacements, the other paragraphs and the notice in subsection (ב). A failed test leaves other grounds open.",
+  "facts": {
+    "listNamedByJusticeMinister": "Bool",
+    "listSize": "Nat",
+    "recommendationGiven": "Bool",
+    "listFollowsRecommendation": "Bool",
+    "appraisersPickedByChair": "Nat",
+    "pickedFromList": "Nat"
+  },
+  "when": "listNamedByJusticeMinister and listSize == 4 and (not recommendationGiven or listFollowsRecommendation) and appraisersPickedByChair == 2 and pickedFromList == 2",
+  "requires": "pickedFromList <= listSize",
+  "examples": [
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": false,
+        "listFollowsRecommendation": false,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": false,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": false,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 3,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 5,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 2,
+        "pickedFromList": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 3,
+        "pickedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": true,
+        "listFollowsRecommendation": true,
+        "appraisersPickedByChair": 1,
+        "pickedFromList": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listNamedByJusticeMinister": true,
+        "listSize": 4,
+        "recommendationGiven": false,
+        "listFollowsRecommendation": false,
+        "appraisersPickedByChair": 0,
+        "pickedFromList": 0
+      },
+      "supports": false
+    }
+  ]
+}
