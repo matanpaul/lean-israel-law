@@ -1,0 +1,163 @@
+{
+  "source": "R2962156L310:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "בעל דירה רשאי להינתק על חשבונו מהמערכת המרכזית לחימום מים או להסקה (להלן - המערכת המרכזית), ללא הסכמת בעלי הדירות האחרים, ובלבד שאם המערכת המרכזית משולבת לחימום מים ולהסקה לא יהיה רשאי להינתק מאחד מהם בלבד",
+  "effect": "Under §59B(a), an apartment owner who disconnects at their own cost from the building's central water-heating or space-heating system needs no consent from the other owners. If one integrated system serves both uses, the owner must disconnect from both.",
+  "limits": "Models only §59B(a). The minister's regulations under (b), which define disconnection and set conditions, are not modeled; the 1991 regulations are not in the source. Under (c)-(d) the owner keeps rights in the system and pays the expenses needed for its proper maintenance; this draft does not decide that cost. The draft does not apply Addendum §2 itself. The input worksHarmCommonPropertyOrOtherApartment stands for an outside judgment that Addendum §2(a) or (b) applies. If it is true, this rule alone does not establish the effect. Disconnection works that need a building permit or are covered by other law are not modeled. A false result leaves other grounds open.",
+  "facts": {
+    "isApartmentOwner": "Bool",
+    "systemHeatsWater": "Bool",
+    "systemHeatsSpace": "Bool",
+    "systemIsIntegrated": "Bool",
+    "disconnectsFromWater": "Bool",
+    "disconnectsFromSpace": "Bool",
+    "ownerBearsDisconnectionCost": "Bool",
+    "worksHarmCommonPropertyOrOtherApartment": "Bool"
+  },
+  "when": "isApartmentOwner and ownerBearsDisconnectionCost and (disconnectsFromWater or disconnectsFromSpace) and (not disconnectsFromWater or systemHeatsWater) and (not disconnectsFromSpace or systemHeatsSpace) and (not systemIsIntegrated or (disconnectsFromWater and disconnectsFromSpace)) and not worksHarmCommonPropertyOrOtherApartment",
+  "requires": "ownerBearsDisconnectionCost and (not systemIsIntegrated or (disconnectsFromWater and disconnectsFromSpace))",
+  "examples": [
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": false,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": false,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": false,
+        "disconnectsFromSpace": true,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": true,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": true,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": true,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": true,
+        "disconnectsFromWater": false,
+        "disconnectsFromSpace": true,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": true,
+        "systemIsIntegrated": true,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": true,
+        "ownerBearsDisconnectionCost": false,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": false,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": false,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": false,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": false,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": false,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": false,
+        "disconnectsFromSpace": true,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApartmentOwner": true,
+        "systemHeatsWater": true,
+        "systemHeatsSpace": false,
+        "systemIsIntegrated": false,
+        "disconnectsFromWater": true,
+        "disconnectsFromSpace": false,
+        "ownerBearsDisconnectionCost": true,
+        "worksHarmCommonPropertyOrOtherApartment": true
+      },
+      "supports": false
+    }
+  ]
+}
