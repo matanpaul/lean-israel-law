@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L5420:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) רישיון לקו שירות למוניות כאמור [[בסעיף 14ח לפקודה]] יינתן -\n:: (1) לכל מבקש שהגיש בקשה לגבי קו שסך כל המוניות המנויות בכל הבקשות לגביו אינו עולה על המספר המרבי של המוניות שנקבע לאותו קו ברשימת קווי שירות למוניות ומספר רישיונות (בתקנות אלה - רשימת קווי השירות);",
+  "effect": "הבקשה מתאימה למסלול בלא הליך תחרותי.",
+  "limits": "נבדקת רק תקנת משנה (א), פסקה (1), ורק השאלה אם הבקשה נכנסת למסלול שבלי תחרות. הכלל אינו קובע שהמבקש יקבל את הרישיון. לפי תקנה 495ז, תאגיד לא יקבל את הרישיון עד שיפקיד ערבות; לכן תאגיד שסך המוניות בקו שלו שווה למספר המרבי, והערבות טרם הופקדה, מתאים למסלול אך עדיין אינו זכאי לקבל את הרישיון לידיו. applicationForLine מציין שהמבקש הגיש בקשה לגבי הקו. totalTaxisRequested הוא סך המוניות בכל הבקשות לאותו קו, ו-maximumTaxis המספר המרבי שנקבע לו ברשימת קווי השירות. המסלול של בעל רישיון קודם לפי פסקה (2) ויתר תנאי הרישוי שבפקודה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "applicationForLine": "Bool",
+    "totalTaxisRequested": "Nat",
+    "maximumTaxis": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(applicationForLine and totalTaxisRequested <= maximumTaxis) and not otherArrangement",
+  "requires": "applicationForLine",
+  "examples": [
+    {
+      "input": {
+        "applicationForLine": true,
+        "totalTaxisRequested": 20,
+        "maximumTaxis": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForLine": true,
+        "totalTaxisRequested": 21,
+        "maximumTaxis": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForLine": true,
+        "totalTaxisRequested": 19,
+        "maximumTaxis": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForLine": false,
+        "totalTaxisRequested": 20,
+        "maximumTaxis": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForLine": true,
+        "totalTaxisRequested": 20,
+        "maximumTaxis": 20,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
