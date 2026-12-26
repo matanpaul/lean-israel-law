@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L1802:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(ב) הנמכות מקומיות של התקרה או התקנת מערכות מכניות כגון רכיבי תאורה, רכיבי מיזוג אוויר, מתזים, שלטים וכיוצא באלה, יותרו, בתנאי שגובה מזקף הראש יהיה 2 מטרים לפחות.\n: (ג) גובה מזקף הראש בפרט משנה (א) יישמר בעבור שני שלישים לפחות משטח התקרה בכל חלק של הבניין.",
+  "effect": "A local ceiling lowering or mechanical installation in a passage or corridor is permitted as far as the headroom conditions of this item are concerned.",
+  "limits": "Covers only the headroom conditions of 3.2.12.9(b)-(c). Whether something is a passage or corridor, a local lowering or a mechanical installation, and what counts as a part of the building, are external judgments. Reads (c) as requiring that at least two thirds of the ceiling area assessed keeps the 2.20 m headroom of (a). The areas are whole-number measurements of one part of the building; the rule must hold in every part, so each part has to be checked separately. Applying (c) to the passage and corridor ceiling of that part, rather than to all its ceilings, is an interpretive assumption. Heights under door lintels, excluded by (a), are outside this rule and must not be entered as the lowered headroom. Other requirements (width, other fire safety provisions, other law) are not modeled. A failed test does not decide whether permission exists on another ground.",
+  "facts": {
+    "isPassageOrCorridor": "Bool",
+    "isLocalLoweringOrInstallation": "Bool",
+    "loweredHeadroomCm": "Nat",
+    "fullHeightCeilingArea": "Nat",
+    "totalCeilingArea": "Nat"
+  },
+  "when": "isPassageOrCorridor and isLocalLoweringOrInstallation and loweredHeadroomCm >= 200 and totalCeilingArea > 0 and fullHeightCeilingArea <= totalCeilingArea and fullHeightCeilingArea * 3 >= totalCeilingArea * 2",
+  "requires": "loweredHeadroomCm >= 200 and fullHeightCeilingArea * 3 >= totalCeilingArea * 2",
+  "examples": [
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 80,
+        "totalCeilingArea": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 200,
+        "fullHeightCeilingArea": 60,
+        "totalCeilingArea": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 199,
+        "fullHeightCeilingArea": 80,
+        "totalCeilingArea": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 59,
+        "totalCeilingArea": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": false,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 80,
+        "totalCeilingArea": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": false,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 80,
+        "totalCeilingArea": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 100,
+        "totalCeilingArea": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassageOrCorridor": true,
+        "isLocalLoweringOrInstallation": true,
+        "loweredHeadroomCm": 210,
+        "fullHeightCeilingArea": 0,
+        "totalCeilingArea": 0
+      },
+      "supports": false
+    }
+  ]
+}
