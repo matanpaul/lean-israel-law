@@ -1,0 +1,175 @@
+{
+  "source": "R2996600L45:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "מלאו למאומץ תשע שנים, או שטרם מלאו לו תשע שנים אך הוא מסוגל להבין בדבר, לא יתן בית משפט צו־אימוץ אלא אם נוכח שהמאומץ רוצה שאותו מאמץ יאמצו; אולם רשאי בית המשפט, לאחר ששמע את המאמץ ועובד סוציאלי לפי חוק האימוץ, לתת צו אימוץ בלי לגלות את דבר האימוץ למאומץ אם שוכנע שנתקיימו שלוש אלה:\n: (1) המאומץ אינו יודע כי המאמץ אינו הורהו;\n: (2) כל הסימנים מעידים שהמאומץ רוצה בהמשך הקשר עם המאמץ;\n: (3) טובת המאומץ דורשת שלא לגלות לו את דבר האימוץ.",
+  "effect": "אין לתת צו אימוץ, כי לא התקיים התנאי בעניין רצון המאומץ.",
+  "limits": "adoptionOrderSought מציין שמבקשים צו אימוץ. ageYears הוא גיל המאומץ בשנים מלאות, ו-understands מציין שגם אם לא מלאו לו תשע הוא מסוגל להבין בדבר. courtSatisfiedWants מציין שבית המשפט נוכח שהמאומץ רוצה באימוץ בידי אותו מאמץ. החריג, מתן צו בלי לגלות למאומץ, דורש את ארבע העובדות האחרות יחד: heardAdopterAndWorker, שמיעת המאמץ ועובד סוציאלי; unawareNotParent, שהמאומץ אינו יודע שהמאמץ אינו הורהו; wantsContinuedBond, שכל הסימנים מעידים על רצונו בהמשך הקשר; ו-welfareNonDisclosure, שטובתו דורשת שלא לגלות. בחריג נדרש שבית המשפט ישתכנע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "adoptionOrderSought": "Bool",
+    "ageYears": "Nat",
+    "understands": "Bool",
+    "courtSatisfiedWants": "Bool",
+    "heardAdopterAndWorker": "Bool",
+    "unawareNotParent": "Bool",
+    "wantsContinuedBond": "Bool",
+    "welfareNonDisclosure": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(adoptionOrderSought and (ageYears >= 9 or understands) and not courtSatisfiedWants and not (heardAdopterAndWorker and unawareNotParent and wantsContinuedBond and welfareNonDisclosure)) and not otherArrangement",
+  "requires": "adoptionOrderSought and not courtSatisfiedWants",
+  "examples": [
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": false,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": true,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": true,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 8,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 10,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 8,
+        "understands": true,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": true,
+        "unawareNotParent": false,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": true,
+        "unawareNotParent": true,
+        "wantsContinuedBond": false,
+        "welfareNonDisclosure": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": true,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionOrderSought": true,
+        "ageYears": 9,
+        "understands": false,
+        "courtSatisfiedWants": false,
+        "heardAdopterAndWorker": false,
+        "unawareNotParent": true,
+        "wantsContinuedBond": true,
+        "welfareNonDisclosure": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L364:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ראה המוסד כי בחודש מסוים צפוי גירעון בענף ביטוח אבטלה, ייזקף באותו חודש הסכום החסר הצפוי מחשבון ענף ביטוח ילדים, בהתאם לאומדן הגירעון לאותו חודש",
+  "effect": "During the 2000 to 2014 window, a forecast unemployment-branch shortfall for a month is credited that month from the children branch account.",
+  "limits": "Temporary provision (הוראת שעה) valid only from 1 January 2000 to 31 December 2014. The inWindow fact is false for any date after 31 December 2014, so the rule is historical only. Assumes the Institute has actually made a forecast for the month; the word ראה is read as a forecast being made, not a fixed numeric criterion. The amount is the forecast shortfall as defined in clause (3); the estimation formula and the state treasury payments under §32(ג1) are not modelled. The year-end true-up in clause (2) and any transfer back to the unemployment branch are omitted. Displaces §28 and §33 only for the unemployment branch. The rule does not check whether children-branch funds are sufficient.",
+  "facts": {
+    "inWindow": "Bool",
+    "deficitForecast": "Bool",
+    "shortfall": "Nat"
+  },
+  "when": "inWindow and deficitForecast and shortfall > 0",
+  "requires": "deficitForecast",
+  "examples": [
+    {
+      "input": {
+        "inWindow": true,
+        "deficitForecast": true,
+        "shortfall": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inWindow": true,
+        "deficitForecast": true,
+        "shortfall": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inWindow": true,
+        "deficitForecast": true,
+        "shortfall": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inWindow": true,
+        "deficitForecast": false,
+        "shortfall": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inWindow": true,
+        "deficitForecast": false,
+        "shortfall": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inWindow": false,
+        "deficitForecast": true,
+        "shortfall": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inWindow": false,
+        "deficitForecast": false,
+        "shortfall": 0
+      },
+      "supports": false
+    }
+  ]
+}

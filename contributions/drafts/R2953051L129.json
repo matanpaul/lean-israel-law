@@ -1,0 +1,115 @@
+{
+  "source": "R2953051L129:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "(א) חבר המועצה, קרובו, סוכנו או שותפו, או תאגיד שאחד מהאמורים הוא בעל ענין בו, לא יתקשרו עם הרשות בעסקה ולא יקבלו ממנה תקציב לצורך ביצוע פעולות בתחום הבטיחות בדרכים, אלא אם כן התיר זאת השר, באישור הממשלה, ובתנאים שהתיר.",
+  "effect": "אסור לאדם או לתאגיד להתקשר עם הרשות או לקבל ממנה את התקציב.",
+  "limits": "נבדק רק סעיף קטן (א). coveredPerson מציין חבר המועצה, קרובו, סוכנו או שותפו, או תאגיד שאחד מהם הוא בעל עניין בו, לפי הגדרות (ג). transaction מציין עסקה עם הרשות, ו-roadSafetyBudget קבלת תקציב ממנה לפעולות בבטיחות בדרכים; די באחד. ministerPermitted, governmentApproved ו-withinConditions מציינים היתר של השר, אישור הממשלה ועמידה בתנאי ההיתר; שלושתם נדרשים. פרסום ההיתר לפי (ב) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "coveredPerson": "Bool",
+    "transaction": "Bool",
+    "roadSafetyBudget": "Bool",
+    "ministerPermitted": "Bool",
+    "governmentApproved": "Bool",
+    "withinConditions": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(coveredPerson and (transaction or roadSafetyBudget) and not (ministerPermitted and governmentApproved and withinConditions)) and not otherArrangement",
+  "requires": "coveredPerson",
+  "examples": [
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": false,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredPerson": false,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": false,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": false,
+        "roadSafetyBudget": false,
+        "ministerPermitted": false,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": true,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": false,
+        "roadSafetyBudget": true,
+        "ministerPermitted": false,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": true,
+        "governmentApproved": false,
+        "withinConditions": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": true,
+        "governmentApproved": true,
+        "withinConditions": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredPerson": true,
+        "transaction": true,
+        "roadSafetyBudget": false,
+        "ministerPermitted": false,
+        "governmentApproved": true,
+        "withinConditions": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

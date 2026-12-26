@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L345:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "רשאית המינהלה, בנסיבות מיוחדות באישור המועצה, להגיש תקציב לתקופה הקצרה משנה",
+  "effect": "The administration may submit a budget covering a period shorter than a year.",
+  "limits": "Covers only the permission in §25(א) to submit a budget for a period shorter than a year. The text does not define 'special circumstances' or the form of council approval, so the test treats both as given Bool inputs. Periods are counted in whole months, and 0 is excluded as a boundary. The reserve budget (תקציב מילואים) and the annual budget duty are not covered. Does not say what happens if the council refuses approval. Assumes the period length is known and stated in months. A failed test leaves other grounds open.",
+  "facts": {
+    "periodMonths": "Nat",
+    "specialCircumstances": "Bool",
+    "councilApproved": "Bool"
+  },
+  "when": "specialCircumstances and councilApproved and periodMonths >= 1 and periodMonths < 12",
+  "requires": "periodMonths >= 1",
+  "examples": [
+    {
+      "input": {
+        "periodMonths": 6,
+        "specialCircumstances": true,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "periodMonths": 11,
+        "specialCircumstances": true,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "periodMonths": 1,
+        "specialCircumstances": true,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "periodMonths": 12,
+        "specialCircumstances": true,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodMonths": 0,
+        "specialCircumstances": true,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodMonths": 6,
+        "specialCircumstances": false,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodMonths": 6,
+        "specialCircumstances": true,
+        "councilApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

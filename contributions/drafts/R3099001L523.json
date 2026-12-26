@@ -1,0 +1,106 @@
+{
+  "source": "R3099001L523:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ג) נוסף על האמור בסעיף קטן (ב), פקיד השומה רשאי, לבקשת בעל הנכס או מיוזמתו, לתקן את השומה שנערכה לעניין היטל מימון המטרו אם הנתונים שנקבעו לשם הטלת ארנונה, שעל בסיסם נערכה שומת ההיטל, השתנו בעקבות השגה, ערר או ערעור שהוגשו לפי [[חוק הרשויות המקומיות (ערר על ארנונה)]]; החלטת פקיד השומה בדבר תיקון השומה כאמור תתקבל בתוך שנה מיום שההחלטה בהשגה, בערר או בערעור, לפי העניין, הפכה להחלטה חלוטה; בסעיף קטן זה, \"החלטה חלוטה\" - החלטה שאין עליה עוד זכות ערעור.",
+  "effect": "פקיד השומה רשאי לתקן את שומת ההיטל.",
+  "limits": "נבדק רק סעיף קטן (ג). levyAssessment מציין שומה של היטל מימון המטרו. baseDataChanged מציין שנתוני הארנונה שעליהם התבססה השתנו בעקבות השגה, ערר או ערעור לפי חוק הערר על ארנונה. decisionFinal מציין שההחלטה בהם חלוטה. testedDay ו-lastDay הם יום התיקון והיום האחרון של השנה מאז. בקשת הבעלים אינה תנאי, כי הפקיד רשאי לפעול גם מיוזמתו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "levyAssessment": "Bool",
+    "baseDataChanged": "Bool",
+    "decisionFinal": "Bool",
+    "testedDay": "Nat",
+    "lastDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(levyAssessment and baseDataChanged and decisionFinal and testedDay <= lastDay) and not otherArrangement",
+  "requires": "levyAssessment",
+  "examples": [
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 365,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyAssessment": false,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 365,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": false,
+        "decisionFinal": true,
+        "testedDay": 365,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": false,
+        "testedDay": 365,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 366,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 367,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 364,
+        "lastDay": 365,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyAssessment": true,
+        "baseDataChanged": true,
+        "decisionFinal": true,
+        "testedDay": 365,
+        "lastDay": 365,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

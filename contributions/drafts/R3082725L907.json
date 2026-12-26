@@ -1,0 +1,115 @@
+{
+  "source": "R3082725L907:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל רשאי לקבוע ברישיון לנהיגת רכבת מקומית תנאים ומגבלות שיחולו על בעל הרישיון בתקופת תוקפו של הרישיון, כולה או חלקה, ובכלל זה תנאים כמפורט להלן:\n: (1) דגם הרכבת המקומית שבה הוא רשאי לנהוג;\n: (2) סוג הרישיון שיינתן לבעל הרישיון;\n: (3) קווי הנסיעה של רכבת מקומית שבהם הוא רשאי לנהוג;\n: (4) אמצעי עזר שבהם עליו לעשות שימוש בנהיגה.",
+  "effect": "המנהל רשאי לקבוע את התנאי או המגבלה ברישיון.",
+  "limits": "localTrainLicence מציין רישיון לנהיגת רכבת מקומית. withinValidity מציין שהתנאי חל בתקופת תוקפו של הרישיון, כולה או חלקה. trainModel, licenceType, travelLines ו-drivingAids מציינים תנאי מהסוגים שבפסקאות (1) עד (4); די באחד. הרשימה אינה סגורה, ולכן תוצאה שלילית אינה שוללת תנאי מסוג אחר. סבירות התנאי אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "localTrainLicence": "Bool",
+    "withinValidity": "Bool",
+    "trainModel": "Bool",
+    "licenceType": "Bool",
+    "travelLines": "Bool",
+    "drivingAids": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(localTrainLicence and withinValidity and (trainModel or licenceType or travelLines or drivingAids)) and not otherArrangement",
+  "requires": "localTrainLicence",
+  "examples": [
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": true,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localTrainLicence": false,
+        "withinValidity": true,
+        "trainModel": true,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": false,
+        "trainModel": true,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": false,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": false,
+        "licenceType": true,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": false,
+        "licenceType": false,
+        "travelLines": true,
+        "drivingAids": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": false,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localTrainLicence": true,
+        "withinValidity": true,
+        "trainModel": true,
+        "licenceType": false,
+        "travelLines": false,
+        "drivingAids": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

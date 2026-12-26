@@ -1,0 +1,87 @@
+{
+  "source": "R3102686L319:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(ה) בית חולים קיים, שאין מקומות חניה נגישים בתחום המקרקעין שבאחריותו, יפנה לא יאוחר מ-60 ימים מיום התחילה, לרשות המקומית הנוגעת לעניין, בבקשה כי תקצה מקומות חניה נגישים סמוך ככל האפשר אליו ובמרחק שאינו עולה על 60 מטרים מכניסה נגישה.",
+  "effect": "בית החולים לא פנה במועד לרשות המקומית.",
+  "limits": "נבדק רק פרט משנה (ה). existingHospital מציין בית חולים קיים. noAccessibleParking מציין שאין מקומות חניה נגישים במקרקעין שבאחריותו. requestSent מציין שהתבקשה הקצאה של מקומות נגישים סמוכים, במרחק של עד 60 מטרים מכניסה נגישה. daysSinceStart הוא מספר הימים מיום התחילה, עד 60. מספר מקומות החניה וממדיהם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "existingHospital": "Bool",
+    "noAccessibleParking": "Bool",
+    "daysSinceStart": "Nat",
+    "requestSent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(existingHospital and noAccessibleParking and daysSinceStart > 60 and not requestSent) and not otherArrangement",
+  "requires": "existingHospital",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "noAccessibleParking": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": false,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": true,
+        "daysSinceStart": 61,
+        "requestSent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": true,
+        "daysSinceStart": 59,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": true,
+        "daysSinceStart": 60,
+        "requestSent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "noAccessibleParking": true,
+        "daysSinceStart": 61,
+        "requestSent": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

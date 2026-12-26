@@ -1,0 +1,71 @@
+{
+  "source": "R3073764L144:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "גימלה שהיא פחותה מששה שקלים חדשים לא תשולם אלא אם הזכאי לה מקבל קיצבה לפי [[חוק הביטוח]].",
+  "effect": "A monthly income support benefit of less than six new shekels is not paid when the person entitled to it receives no allowance under the National Insurance Law.",
+  "limits": "Says only when section 8 stops payment. A false result does not mean that the benefit must be paid: other provisions may still stop or reduce it. benefit_agorot is the monthly benefit of one month, in whole agorot (600 agorot are six new shekels), as it stands after the rate, income and other computations; their order is not modelled. The allowance facts refer to that same month and use the statutory word allowance (kitzba) under the National Insurance Law, of any kind. It is read broadly to include a child allowance; whether that is meant is open, and the broad reading only narrows when non-payment is claimed. A one-time grant or a benefit that is not an allowance does not count. Where a couple is entitled to one benefit under section 6, an allowance received by either of them is treated as blocking the claim; whether only the chosen payee counts is open. Other persons' allowances do not count. The source shows no updating of the six shekels; provisions applied through section 23 are not in the staged text and are not modelled. Assumes the month is one to which the wording of this revision applies; the commencement date of the amendment is not in the staged text.",
+  "facts": {
+    "benefit_agorot": "Nat",
+    "entitled_person_receives_ni_allowance": "Bool",
+    "spouse_sharing_the_same_benefit_receives_ni_allowance": "Bool"
+  },
+  "when": "benefit_agorot < 600 and not entitled_person_receives_ni_allowance and not spouse_sharing_the_same_benefit_receives_ni_allowance",
+  "requires": "benefit_agorot < 600 and not entitled_person_receives_ni_allowance",
+  "examples": [
+    {
+      "input": {
+        "benefit_agorot": 599,
+        "entitled_person_receives_ni_allowance": false,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefit_agorot": 600,
+        "entitled_person_receives_ni_allowance": false,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefit_agorot": 601,
+        "entitled_person_receives_ni_allowance": false,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefit_agorot": 100,
+        "entitled_person_receives_ni_allowance": false,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefit_agorot": 599,
+        "entitled_person_receives_ni_allowance": true,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefit_agorot": 599,
+        "entitled_person_receives_ni_allowance": false,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefit_agorot": 100,
+        "entitled_person_receives_ni_allowance": true,
+        "spouse_sharing_the_same_benefit_receives_ni_allowance": true
+      },
+      "supports": false
+    }
+  ]
+}

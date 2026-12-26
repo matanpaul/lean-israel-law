@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L1941:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "המוסד רשאי להפחית, להשהות או לשלול גמלה למבוטח התובע גמלה לפי [[פרק זה]] או לזכאי לה, שסירב ללא צידוק מספיק למלא אחר הוראות שניתנו לו בקשר להכשרה מקצועית, הסבת מקצוע או השמה בעבודה, התואמות את כושרו הגופני ומצב בריאותו, או למי שסירב לעמוד לבדיקות רפואיות או שיקומיות.",
+  "effect": "המוסד רשאי להפחית, להשהות או לשלול את הגמלה.",
+  "limits": "claimantOrEntitled מציין מבוטח שתובע גמלה לפי פרק ביטוח נכות או זכאי לה. refusedInstructions מציין סירוב למלא הוראות בקשר להכשרה מקצועית, הסבת מקצוע או השמה, ו-instructionsSuitable שהן תואמות את כושרו ובריאותו. sufficientReason מציין צידוק מספיק לסירוב. refusedExaminations מציין סירוב לבדיקות רפואיות או שיקומיות; לפי קריאה זו הצידוק נזכר רק לגבי ההוראות. זו רשות ולא חובה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimantOrEntitled": "Bool",
+    "refusedInstructions": "Bool",
+    "instructionsSuitable": "Bool",
+    "sufficientReason": "Bool",
+    "refusedExaminations": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(claimantOrEntitled and ((refusedInstructions and instructionsSuitable and not sufficientReason) or refusedExaminations)) and not otherArrangement",
+  "requires": "claimantOrEntitled",
+  "examples": [
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": true,
+        "instructionsSuitable": true,
+        "sufficientReason": false,
+        "refusedExaminations": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantOrEntitled": false,
+        "refusedInstructions": true,
+        "instructionsSuitable": true,
+        "sufficientReason": false,
+        "refusedExaminations": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": false,
+        "instructionsSuitable": true,
+        "sufficientReason": false,
+        "refusedExaminations": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": true,
+        "instructionsSuitable": false,
+        "sufficientReason": false,
+        "refusedExaminations": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": true,
+        "instructionsSuitable": true,
+        "sufficientReason": true,
+        "refusedExaminations": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": false,
+        "instructionsSuitable": true,
+        "sufficientReason": false,
+        "refusedExaminations": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": true,
+        "instructionsSuitable": true,
+        "sufficientReason": true,
+        "refusedExaminations": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantOrEntitled": true,
+        "refusedInstructions": true,
+        "instructionsSuitable": true,
+        "sufficientReason": false,
+        "refusedExaminations": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L1635:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) על אף האמור [[בפרק זה]], מבוטח שהעסקתו הופסקה במהלך התקופה הקובעת ואינו זכאי לדמי אבטלה לפי [[פרק זה]] רק בשל כך שלא השלים תקופת אכשרה בת 12 חודשים כאמור [[בסעיף 161]], אך צבר תקופת אכשרה כאמור [[באותו סעיף]] בת שישה חודשים לפחות, יהיה זכאי לדמי אבטלה לפי הוראות [[סעיף 171]].",
+  "effect": "המבוטח זכאי לדמי אבטלה אף שלא השלים 12 חודשי אכשרה.",
+  "limits": "נבדק רק סעיף קטן (א). stoppedInPeriod מציין שהעסקת המבוטח הופסקה במהלך התקופה הקובעת. onlyMissingQualifying מציין שתקופת האכשרה היא הסיבה היחידה לאי-הזכאות. qualifyingMonths הוא מספר חודשי האכשרה לפי סעיף 161: שישה לפחות ופחות מ-12. הקבוצות שדי להן בשלושה חודשים, לפי סעיפים קטנים (ב) עד (ו), אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "stoppedInPeriod": "Bool",
+    "onlyMissingQualifying": "Bool",
+    "qualifyingMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(stoppedInPeriod and onlyMissingQualifying and qualifyingMonths >= 6 and qualifyingMonths < 12) and not otherArrangement",
+  "requires": "stoppedInPeriod",
+  "examples": [
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 6,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoppedInPeriod": false,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": false,
+        "qualifyingMonths": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 5,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 7,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 11,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoppedInPeriod": true,
+        "onlyMissingQualifying": true,
+        "qualifyingMonths": 6,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

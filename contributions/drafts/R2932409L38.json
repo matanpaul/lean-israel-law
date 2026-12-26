@@ -1,0 +1,139 @@
+{
+  "source": "R2932409L38:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "ניתן מפעל לסיווג ביותר מסעיף סיכון אחד - ישולמו דמי הביטוח לפי סעיף הסיכון שבו מועבד המספר הגדול ביותר של העובדים בתהליך ייצור או בפעולה שלה נועד המפעל.",
+  "effect": "Tests whether, for a plant that can be classified under more than one risk code, the contribution rate is taken from a given code because that code has the largest number of workers in the production process or activity the plant is intended for. A plant that falls under the §4(b) rule on power-driven machines or welding installations is left out.",
+  "limits": "All facts concern one plant (a part treated as a separate plant under §3 is tested on its own), one candidate risk code and one time of counting; the text does not say when or over what period workers are counted. Both numbers are persons employed in the production process or activity for which the plant is intended: workersInTestedCode under the candidate code, and mostWorkersInAnyOtherFittingCode under whichever other fitting code has the most. A tie is left open. The §4(b) rule applies only when power-driven machines or welding installations are used and the plant also does work that does not require them; that rule and the branch director's discretion under it are not tested. The rule picks the code only: the §2(b) reduced percentage, the §3a average rate, the §6 adjustment and special contribution provisions such as §§27 and 37 may change what is actually paid. The source states no commencement date and does not show whether this wording is still current. A false result does not say the candidate code is wrong on another ground.",
+  "facts": {
+    "wordingInForceForTheContributions": "Bool",
+    "plantCanBeClassifiedUnderMoreThanOneCode": "Bool",
+    "plantCanBeClassifiedUnderTestedCode": "Bool",
+    "plantUsesPowerMachinesOrWeldingInstallations": "Bool",
+    "plantAlsoDoesWorkNotRequiringThem": "Bool",
+    "workersInTestedCode": "Nat",
+    "mostWorkersInAnyOtherFittingCode": "Nat"
+  },
+  "when": "wordingInForceForTheContributions and plantCanBeClassifiedUnderMoreThanOneCode and plantCanBeClassifiedUnderTestedCode and not (plantUsesPowerMachinesOrWeldingInstallations and plantAlsoDoesWorkNotRequiringThem) and workersInTestedCode > mostWorkersInAnyOtherFittingCode",
+  "requires": "workersInTestedCode > mostWorkersInAnyOtherFittingCode and not (plantUsesPowerMachinesOrWeldingInstallations and plantAlsoDoesWorkNotRequiringThem)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 21,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 20,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 19,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": true,
+        "plantAlsoDoesWorkNotRequiringThem": true,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": true,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": true,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": false,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": true,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": false,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceForTheContributions": false,
+        "plantCanBeClassifiedUnderMoreThanOneCode": true,
+        "plantCanBeClassifiedUnderTestedCode": true,
+        "plantUsesPowerMachinesOrWeldingInstallations": false,
+        "plantAlsoDoesWorkNotRequiringThem": false,
+        "workersInTestedCode": 30,
+        "mostWorkersInAnyOtherFittingCode": 20
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "source": "R3103918L3405:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "זכאי לגמלה שקיבל מצד שלישי תשלום על חשבון פיצויים כאמור, רשאי המוסד לזקוף סכום השווה ללא יותר מ-75% מאותו תשלום על חשבון הגמלה המגיעה ממנו; הוראות סעיף זה לא יחולו על פיצויים ששולמו לזכאי לגמלה מכוח [[סעיף 330]].",
+  "effect": "המוסד רשאי לזקוף את הסכום על חשבון הגמלה.",
+  "limits": "benefitEntitled מציין זכאי לגמלה. thirdPartyPaid מציין שקיבל מצד שלישי תשלום על חשבון הפיצויים. creditAgorot הוא הסכום שמבקשים לזקוף ו-paymentAgorot התשלום שקיבל; הזקיפה אינה עולה על 75% ממנו, ולכן ארבע פעמים הזקיפה אינן עולות על שלוש פעמים התשלום. paidUnderSection330 מציין פיצויים ששולמו מכוח סעיף 330, שהוחרגו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitEntitled": "Bool",
+    "thirdPartyPaid": "Bool",
+    "creditAgorot": "Nat",
+    "paymentAgorot": "Nat",
+    "paidUnderSection330": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitEntitled and thirdPartyPaid and creditAgorot + creditAgorot + creditAgorot + creditAgorot <= paymentAgorot + paymentAgorot + paymentAgorot and not paidUnderSection330) and not otherArrangement",
+  "requires": "benefitEntitled",
+  "examples": [
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitEntitled": false,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": false,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7501,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7499,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 9999,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 10000,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10001,
+        "paidUnderSection330": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitEntitled": true,
+        "thirdPartyPaid": true,
+        "creditAgorot": 7500,
+        "paymentAgorot": 10000,
+        "paidUnderSection330": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

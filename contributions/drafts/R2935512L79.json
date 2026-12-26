@@ -1,0 +1,87 @@
+{
+  "source": "R2935512L79:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "כן ינכה המוסד כל סכום כסף או שווה כסף שקיבל הזוכה מן החייב או מטעמו שלא באמצעות המוסד, מלבד סכומים שגבה הזוכה לפי האמור [[בסעיף 10]].",
+  "effect": "The Institute is to deduct the received sum from the payment it pays the creditor under this Law.",
+  "limits": "Covers only the second limb of §12(b): money or money's worth that the creditor received from the debtor or on the debtor's behalf, not through the Institute. Whether a receipt is from or on behalf of the debtor, passed through the Institute, or was collected as described in §10 is an external input; §10 itself is not modelled. The value of money's worth is assumed already assessed as a whole number. The passage does not itself require the receipt to be under the maintenance judgment (§12(a) does), and this rule does not add that condition. Timing, matching the receipt to a particular monthly payment, the deduction amount when the receipt exceeds the payment, the separate deduction of sums paid unlawfully, the creditor's 30-day notice duty (§12(a)) and recovery of undeducted sums (§12(c)) are not modelled. A failed test does not mean that no deduction is due on another ground.",
+  "facts": {
+    "institutePaysCreditorUnderLaw": "Bool",
+    "amountReceived": "Nat",
+    "fromDebtorOrOnBehalf": "Bool",
+    "receivedThroughInstitute": "Bool",
+    "collectedUnderSection10": "Bool"
+  },
+  "when": "institutePaysCreditorUnderLaw and amountReceived > 0 and fromDebtorOrOnBehalf and not receivedThroughInstitute and not collectedUnderSection10",
+  "requires": "fromDebtorOrOnBehalf and not collectedUnderSection10",
+  "examples": [
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 500,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 1,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 0,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 500,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 500,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": true,
+        "collectedUnderSection10": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": true,
+        "amountReceived": 500,
+        "fromDebtorOrOnBehalf": false,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutePaysCreditorUnderLaw": false,
+        "amountReceived": 500,
+        "fromDebtorOrOnBehalf": true,
+        "receivedThroughInstitute": false,
+        "collectedUnderSection10": false
+      },
+      "supports": false
+    }
+  ]
+}

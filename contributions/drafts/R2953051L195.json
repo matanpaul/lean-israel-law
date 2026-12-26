@@ -1,0 +1,128 @@
+{
+ "source": "R2953051L195:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+ "quote": "סדרי קבלתם של עובדים לרשות יהיו כשל עובדי המדינה, בשינויים שתאשר הממשלה.",
+ "effect": "Tests whether a given step of the admission procedure for State employees applies as it stands to admitting a person as an employee of the National Road Safety Authority. That is not claimed where the Government approved a change to that step for the Authority on or before the day of the step.",
+ "limits": "All facts concern one person, one admission and one procedural step. admissionAsAuthorityEmployee: that person is being admitted as an employee of this Authority. postUnderSection24Or34: the post is the Director's or the chief scientist's. stepOfStateAdmissionProcedure: the step belongs to the admission procedure for State employees. governmentApprovedChange: the Government approved a change to that step for the Authority. What the State-employee procedure requires comes from other law and is a supplied input; this rule does not list any step. changeApprovalDayYmd is the day the Government approved the change and stepDayYmd is the day the step is carried out, both calendar dates written YYYYMMDD; changeApprovalDayYmd is ignored when no change was approved. A change approved on the day of the step is not claimed either way, and neither is what an approved change requires instead. The Director (section 24) and the chief scientist (section 34(a)) are appointed by the Minister under their own provisions; whether section 28 also reaches them is left open, so nothing is claimed for those posts. Nothing is claimed for a step before 1 January 2007, the latest day set by section 45(a) for the Law's commencement; the commencement order's dates are not in the source. The rule assumes the Law had not lapsed on the day of the step. Section 29, which applies listed laws to employees once employed, is not tested.",
+ "facts": {
+  "admissionAsAuthorityEmployee": "Bool",
+  "postUnderSection24Or34": "Bool",
+  "stepOfStateAdmissionProcedure": "Bool",
+  "governmentApprovedChange": "Bool",
+  "changeApprovalDayYmd": "Nat",
+  "stepDayYmd": "Nat"
+ },
+ "when": "admissionAsAuthorityEmployee and not postUnderSection24Or34 and stepOfStateAdmissionProcedure and stepDayYmd >= 20070101 and not (governmentApprovedChange and changeApprovalDayYmd <= stepDayYmd)",
+ "requires": "admissionAsAuthorityEmployee and stepOfStateAdmissionProcedure and not (governmentApprovedChange and changeApprovalDayYmd <= stepDayYmd)",
+ "examples": [
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20200315
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": true,
+    "changeApprovalDayYmd": 20100601,
+    "stepDayYmd": 20200315
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": true,
+    "changeApprovalDayYmd": 20200315,
+    "stepDayYmd": 20200315
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": true,
+    "changeApprovalDayYmd": 20200316,
+    "stepDayYmd": 20200315
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 20100601,
+    "stepDayYmd": 20200315
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20070101
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20061231
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": false,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20200315
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": true,
+    "stepOfStateAdmissionProcedure": true,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20200315
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "admissionAsAuthorityEmployee": true,
+    "postUnderSection24Or34": false,
+    "stepOfStateAdmissionProcedure": false,
+    "governmentApprovedChange": false,
+    "changeApprovalDayYmd": 0,
+    "stepDayYmd": 20200315
+   },
+   "supports": false
+  }
+ ]
+}

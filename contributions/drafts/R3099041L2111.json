@@ -1,0 +1,415 @@
+{
+  "source": "R3099041L2111:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "סירבה ועדה מקומית לאשר תשריט, רשאי בעל הקרקע, לא יאוחר משלושים ימים מהיום שבו נמסרה לו הודעה על הסירוב, לערור לפני ועדת הערר.\n: (ב) אישרה ועדה מקומית תשריט שיש בו משום סטיה מתכנית שאושרה, רשאי הרואה עצמו נפגע, לערור על כך בפני ועדת הערר, בתוך שלושים ימים מיום קבלת החלטת הועדה המקומית",
+  "effect": "Tests whether section 140 gives an appellant an appeal to the appeals committee, filed by the last day, against a local committee's decision on a diagram. The owner may appeal a refusal no later than 30 days from delivery of the refusal notice (an outer deadline only: delivery need not come before filing), and a person who considers themselves harmed may appeal an approval that deviates from an approved plan within 30 days of the decision.",
+  "limits": "True means only that this appeal is open and in time under section 140. It does not say the appeal succeeds. False does not exclude another route, such as an appeal under section 142 against a later change, suspension or cancellation. The finality of the appeals committee's decision, its procedure and fees are not modelled. All facts concern one diagram, one decision and one appellant. Days are whole day counters and the day of delivery or decision is not counted. effectiveLastDay is supplied by the user: day 30 after the start, or later if rest days or a lawful extension move it. The rule rejects a value under 30 days and does not check the calendar or the ground for an extension. appellantIsOwnerServedWithRefusalNotice is true only where the appellant owns the land and notice of this refusal has been delivered to that owner, whether before or after the appeal was filed. For a refusal, subsection (א) says 'לא יאוחר משלושים ימים' from delivery, and the rule reads this as an outer deadline only: it does not require delivery before filing, so an appeal filed after the refusal and before delivery is not late. The rule still needs the delivery day to check the last day, so while no notice has been delivered it claims nothing. That does not mean the appeal is late or barred. For an approval, 'קבלת החלטת הועדה המקומית' can mean the day the committee adopted the decision or the day it was received. The rule counts from adoption (decisionDay), so effectiveLastDay must be counted from it. A filing that is timely only if counted from a later receipt is left open. The owner includes a long-term lessee (section 1). Whether a diagram is a division diagram under section 137 or a unification diagram to which section 144 applies the chapter is a legal input. Diagrams under section 255טז have a separate appeal (section 255כ). decidedByLocalCommittee is false for the subcommittees under sections 11א1 and 11א2, whose decisions rank as district committee decisions. A special committee holds local committee powers (section 36(a)), but an appeal from its decision on a diagram goes to the Ministers of the Interior and of Construction and Housing together (section 74), so decidedBySpecialCommittee excludes it. Where the district committee decided under its section 12 powers for a district planning space, the appeal goes to the subcommittee of the National Council (section 12(e)): decidedByLocalCommittee is false there and decidedByDistrictUnderS12 excludes it. Neither other appeal is modelled. How a joint committee acting with local committee powers counts is a legal input. A conditional or partial approval needs a human classification. The text is the pinned revision. Decisions made before the appeals committee wording of this section took effect are not modelled. All examples are fictional.",
+  "facts": {
+    "chapterDivisionOrUnificationDiagram": "Bool",
+    "decidedByLocalCommittee": "Bool",
+    "decidedBySpecialCommittee": "Bool",
+    "decidedByDistrictUnderS12": "Bool",
+    "committeeRefusedDiagram": "Bool",
+    "committeeApprovedDiagramDeviatingFromApprovedPlan": "Bool",
+    "appellantIsOwnerServedWithRefusalNotice": "Bool",
+    "appellantConsidersSelfHarmedByApproval": "Bool",
+    "decisionDay": "Nat",
+    "refusalNoticeDay": "Nat",
+    "appealFiledDay": "Nat",
+    "effectiveLastDay": "Nat"
+  },
+  "when": "chapterDivisionOrUnificationDiagram and decidedByLocalCommittee and not decidedBySpecialCommittee and not decidedByDistrictUnderS12 and appealFiledDay >= decisionDay and appealFiledDay <= effectiveLastDay and ((committeeRefusedDiagram and appellantIsOwnerServedWithRefusalNotice and refusalNoticeDay >= decisionDay and effectiveLastDay >= refusalNoticeDay + 30) or (committeeApprovedDiagramDeviatingFromApprovedPlan and appellantConsidersSelfHarmedByApproval and effectiveLastDay >= decisionDay + 30))",
+  "requires": "appealFiledDay <= effectiveLastDay and effectiveLastDay >= decisionDay + 30",
+  "examples": [
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 41,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 42,
+        "effectiveLastDay": 42
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 39,
+        "effectiveLastDay": 39
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 7,
+        "effectiveLastDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 5,
+        "appealFiledDay": 35,
+        "effectiveLastDay": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 4,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 3,
+        "appealFiledDay": 20,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": false,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": false,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 35,
+        "effectiveLastDay": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 36,
+        "effectiveLastDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 37,
+        "effectiveLastDay": 37
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 34,
+        "effectiveLastDay": 34
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 5,
+        "effectiveLastDay": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 4,
+        "effectiveLastDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": true,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 35,
+        "effectiveLastDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": false,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": true,
+        "appellantIsOwnerServedWithRefusalNotice": false,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 0,
+        "appealFiledDay": 35,
+        "effectiveLastDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": true,
+        "decidedByDistrictUnderS12": false,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterDivisionOrUnificationDiagram": true,
+        "decidedByLocalCommittee": true,
+        "decidedBySpecialCommittee": false,
+        "decidedByDistrictUnderS12": true,
+        "committeeRefusedDiagram": true,
+        "committeeApprovedDiagramDeviatingFromApprovedPlan": false,
+        "appellantIsOwnerServedWithRefusalNotice": true,
+        "appellantConsidersSelfHarmedByApproval": false,
+        "decisionDay": 5,
+        "refusalNoticeDay": 10,
+        "appealFiledDay": 40,
+        "effectiveLastDay": 40
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L2699:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "יראו אותה כאילו נמסרה בתום שבעה ימים מיום שליחתה, אם נשלחה בדואר רשום לפי המען שברשיון בית הספר",
+  "effect": "A notice fixing a time and place is deemed given at the end of the seventh day after dispatch.",
+  "limits": "Covers only the deemed-delivery sentence in regulation 233(b). Does not cover the duty to appear in 233(a), any consequence of non-appearance, or the content requirements of the notice. Assumes the notice fixes the time and place referred to in (a) and that the address is the one stated in the school's license. Does not decide whether actual receipt can rebut the presumption, what proof of registered dispatch is needed, or other delivery methods. The day count is approximated as daysSinceDispatch >= 7, reading 'בתום שבעה ימים' as the end of the seventh day; the exact counting convention is not settled here. A failed test leaves other grounds for deemed delivery open.",
+  "facts": {
+    "noticeFixesTimeAndPlace": "Bool",
+    "sentByRegisteredMail": "Bool",
+    "sentToLicenseAddress": "Bool",
+    "daysSinceDispatch": "Nat"
+  },
+  "when": "noticeFixesTimeAndPlace and sentByRegisteredMail and sentToLicenseAddress and daysSinceDispatch >= 7",
+  "requires": "noticeFixesTimeAndPlace",
+  "examples": [
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": false,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": false,
+        "daysSinceDispatch": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": false,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeFixesTimeAndPlace": true,
+        "sentByRegisteredMail": true,
+        "sentToLicenseAddress": true,
+        "daysSinceDispatch": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "source": "R3082725L1025:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "בעל היתר הפעלה או מי מטעמו, מנהל תפעול ומי שנוהג ברכבת מקומית, לא ישנו ולא יסירו נתונים שנשמרו בכרטיס זיכרון; השר רשאי לקבוע מקרים שבהם לא תיחשב העברת מידע מכרטיס זיכרון כשינוי או כהסרה של נתונים שנשמרו בו.",
+  "effect": "Tests whether section 46לח forbids this person's act on data stored on a memory card.",
+  "limits": "All facts concern one person and one act on one card. provisionInForce means the pinned wording of section 46לח was in force when the act was done; the commencement date of Amendment 6 (2011), which was postponed by order, is not in the source. holderOrOnBehalf covers the local railway operation permit holder and anyone acting for the holder; operationsManager and drivesLocalTrain cover the other two groups named. changesData and removesData mean the act changes or removes data that was stored on a memory card as defined in section 46לו. onlyTransfersData means the act does nothing to the data beyond transferring information from the card. ministerExemptedCase means that transfer falls within a case the Minister determined is not to count as change or removal; the content of any such regulations is not in the source and was not checked. Without such a determination a transfer is not excused: whether it changes or removes data is still answered by changesData and removesData. The offence in section 46מה(c)(1), its mental element, officers' liability and the admissibility of the data are not decided. A false result means only that this rule does not establish the prohibition.",
+  "facts": {
+    "provisionInForce": "Bool",
+    "holderOrOnBehalf": "Bool",
+    "operationsManager": "Bool",
+    "drivesLocalTrain": "Bool",
+    "changesData": "Bool",
+    "removesData": "Bool",
+    "onlyTransfersData": "Bool",
+    "ministerExemptedCase": "Bool"
+  },
+  "when": "provisionInForce and (holderOrOnBehalf or operationsManager or drivesLocalTrain) and (changesData or removesData) and not (onlyTransfersData and ministerExemptedCase)",
+  "requires": "holderOrOnBehalf or operationsManager or drivesLocalTrain",
+  "examples": [
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": true,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": false,
+        "operationsManager": true,
+        "drivesLocalTrain": false,
+        "changesData": false,
+        "removesData": true,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": false,
+        "operationsManager": false,
+        "drivesLocalTrain": true,
+        "changesData": true,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": false,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": true,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": false,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": false,
+        "removesData": true,
+        "onlyTransfersData": true,
+        "ministerExemptedCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": false,
+        "removesData": true,
+        "onlyTransfersData": true,
+        "ministerExemptedCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": true,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": false,
+        "holderOrOnBehalf": true,
+        "operationsManager": false,
+        "drivesLocalTrain": false,
+        "changesData": true,
+        "removesData": false,
+        "onlyTransfersData": false,
+        "ministerExemptedCase": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L4781:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ירכיב אדם ולא ירשה לאחר להרכיב רכב מנועי מאביזרים אלא לפי היתר, כללי או מיוחד מאת רשות הרישוי.",
+  "effect": "Assembling a motor vehicle from accessories without a permit is not allowed under this rule, outside the dismantled-vehicle exception.",
+  "limits": "Covers only the assembly act described in paragraph (א). Assumes 'רכב מנועי' (motor vehicle) is applied as the isMotorVehicle fact and that the assembly is from accessories ('מאביזרים') as a factual matter. 'היתר, כללי או מיוחד' is treated as any general or special permit from the licensing authority, without checking its scope or conditions. Paragraph (ב) is modeled narrowly: it needs both an Ordinance registration and dismantling for repairs, and the draft does not decide how those are proven. Does not cover the separate act of permitting another person ('ירשה לאחר'), penalties, or other chapters on vehicle modification. The draft does not verify whether a permit was actually valid when the assembly occurred.",
+  "facts": {
+    "assemblesFromAccessories": "Bool",
+    "isMotorVehicle": "Bool",
+    "hasPermit": "Bool",
+    "registeredUnderOrdinance": "Bool",
+    "dismantledForRepair": "Bool"
+  },
+  "when": "assemblesFromAccessories and isMotorVehicle and not hasPermit and not (registeredUnderOrdinance and dismantledForRepair)",
+  "requires": "assemblesFromAccessories and isMotorVehicle",
+  "examples": [
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": false,
+        "registeredUnderOrdinance": false,
+        "dismantledForRepair": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": true,
+        "registeredUnderOrdinance": false,
+        "dismantledForRepair": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": false,
+        "registeredUnderOrdinance": true,
+        "dismantledForRepair": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": false,
+        "registeredUnderOrdinance": true,
+        "dismantledForRepair": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": false,
+        "registeredUnderOrdinance": false,
+        "dismantledForRepair": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": false,
+        "isMotorVehicle": true,
+        "hasPermit": false,
+        "registeredUnderOrdinance": false,
+        "dismantledForRepair": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": false,
+        "hasPermit": false,
+        "registeredUnderOrdinance": false,
+        "dismantledForRepair": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblesFromAccessories": true,
+        "isMotorVehicle": true,
+        "hasPermit": true,
+        "registeredUnderOrdinance": true,
+        "dismantledForRepair": true
+      },
+      "supports": false
+    }
+  ]
+}

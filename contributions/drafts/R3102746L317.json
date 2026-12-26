@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L317:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא ינהג נוהג חדש כמשמעותו [[בסעיף 12א לפקודה]] ברכב נוסעים פרטי וברכב מסחרי אחוד שמשקלו הכולל המותר עד 3,500 ק\"ג אלא אם כן הוצמדה תוית כאמור [[בתוספת השניה]] (בתקנה זו - התוית) בחלון האחורי של הרכב בשוליו התחתונים כך שתיראה לנוהג אחריו.",
+  "effect": "אסור לנהג החדש לנהוג ברכב בלי התווית.",
+  "limits": "נבדקת רק תקנת משנה (א). newDriver מציין נוהג חדש כמשמעותו בסעיף 12א לפקודה. privatePassengerCar מציין רכב נוסעים פרטי. commercialVan מציין רכב מסחרי אחוד, ו-grossKg משקלו הכולל המותר בק\"ג, עד 3,500; לפי הקריאה כאן המשקל מגביל רק את הרכב המסחרי. labelAttached מציין שהתווית הוצמדה בחלון האחורי כנדרש. נהג שאינו חדש אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "newDriver": "Bool",
+    "privatePassengerCar": "Bool",
+    "commercialVan": "Bool",
+    "grossKg": "Nat",
+    "labelAttached": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(newDriver and (privatePassengerCar or (commercialVan and grossKg <= 3500)) and not labelAttached) and not otherArrangement",
+  "requires": "newDriver",
+  "examples": [
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": true,
+        "commercialVan": false,
+        "grossKg": 1500,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": false,
+        "privatePassengerCar": true,
+        "commercialVan": false,
+        "grossKg": 1500,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": false,
+        "commercialVan": false,
+        "grossKg": 1500,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": true,
+        "commercialVan": false,
+        "grossKg": 1500,
+        "labelAttached": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": false,
+        "commercialVan": true,
+        "grossKg": 3500,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": false,
+        "commercialVan": true,
+        "grossKg": 3501,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": false,
+        "commercialVan": true,
+        "grossKg": 3499,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": true,
+        "commercialVan": false,
+        "grossKg": 3600,
+        "labelAttached": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "privatePassengerCar": true,
+        "commercialVan": false,
+        "grossKg": 1500,
+        "labelAttached": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

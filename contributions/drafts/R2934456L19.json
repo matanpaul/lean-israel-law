@@ -1,0 +1,117 @@
+{
+  "source": "R2934456L19:8b64f48011418ac75738f80125c1c4919b2bad21c51a9d67e7d818fd331e5d74",
+  "quote": "בעקבות הפחתת התעריפים לפי [[סעיף 2]], יוגדלו התשלומים שהמדינה מעבירה למפעילי התחבורה הציבורית למימון הפעלת התחבורה הציבורית; הגדלת תשלומים כאמור תחול על מפעילי התחבורה הציבורית שלגביהם היא נדרשת ובשיעור הנדרש, לפי ההסכמים שהיו בין המדינה למפעילי התחבורה הציבורית במועד תחילתו של חוק זה.",
+  "effect": "Tests whether an increase in one operator's state operating payment is the increase section 3 provides after the section 2 fare reduction: an agreement that existed when the Law commenced requires an increase for that operator, and the payment rises at exactly the required rate.",
+  "limits": "All facts concern one public transport operator and one payment the state transfers to it to fund operating public transport. fareReducedUnderSection2 means fares were reduced under section 2 and the increase follows that reduction. agreementAtCommencement means the requirement comes from an agreement between the state and that operator that existed when the Law commenced; an agreement made only later does not satisfy it. requiredIncreaseBasisPoints and increaseBasisPoints are rates of increase over the same payment without the increase, in hundredths of a percent (1200 is 12%); a required rate of 0 means no increase is required. How the agreement produces the required rate is not modelled, and no payment date is set. A payment rising by more or less than the required rate is not established by this rule, although another ground may support it.",
+  "facts": {
+    "publicTransportOperator": "Bool",
+    "operatingFundingPayment": "Bool",
+    "fareReducedUnderSection2": "Bool",
+    "agreementAtCommencement": "Bool",
+    "requiredIncreaseBasisPoints": "Nat",
+    "increaseBasisPoints": "Nat"
+  },
+  "when": "publicTransportOperator and operatingFundingPayment and fareReducedUnderSection2 and agreementAtCommencement and requiredIncreaseBasisPoints > 0 and increaseBasisPoints == requiredIncreaseBasisPoints",
+  "requires": "increaseBasisPoints > 0",
+  "examples": [
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1,
+        "increaseBasisPoints": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 0,
+        "increaseBasisPoints": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": false,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": false,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": false,
+        "agreementAtCommencement": true,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicTransportOperator": true,
+        "operatingFundingPayment": true,
+        "fareReducedUnderSection2": true,
+        "agreementAtCommencement": false,
+        "requiredIncreaseBasisPoints": 1200,
+        "increaseBasisPoints": 1200
+      },
+      "supports": false
+    }
+  ]
+}

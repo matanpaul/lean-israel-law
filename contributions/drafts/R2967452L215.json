@@ -1,0 +1,128 @@
+{
+  "source": "R2967452L215:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "(א)(1) עם תחילת לימודיו של תלמיד משולב במוסד חינוך רגיל, ובראשית כל שנת לימודים, לא יאוחר מחודשיים מתחילת שנת הלימודים או ממועד קביעת הזכאות והאפיון של התלמיד, לפי המאוחר, תיקבע במוסד החינוך הרגיל, בהתאם להוראות סעיף קטן (ב), תכנית חינוכית יחידנית לכל תלמיד משולב הלומד באותו מוסד; נקבעה לתלמיד במוסד החינוך תכנית חינוכית יחידנית בשנת לימודים קודמת, ימשיך המוסד ביישומה גם בשנת הלימודים שלאחריה, עד לקביעת תכנית חדשה לפי סעיף זה.",
+  "effect": "המוסד איחר בקביעת התכנית החינוכית היחידנית.",
+  "limits": "נבדק רק סעיף קטן (א), פסקה (1). integratedStudent מציין תלמיד משולב במוסד חינוך רגיל. planSet מציין שנקבעה לו תכנית לשנת הלימודים הנבדקת. testedDay הוא היום הנבדק; yearDeadline ו-eligibilityDeadline הם תום חודשיים מתחילת השנה ומקביעת הזכאות והאפיון, באותו מניין. הקובע הוא המאוחר. המשך יישום תכנית קודמת אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "integratedStudent": "Bool",
+    "planSet": "Bool",
+    "testedDay": "Nat",
+    "yearDeadline": "Nat",
+    "eligibilityDeadline": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(integratedStudent and not planSet and testedDay > yearDeadline and testedDay > eligibilityDeadline) and not otherArrangement",
+  "requires": "integratedStudent",
+  "examples": [
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "integratedStudent": false,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": true,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 60,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 59,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 62,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 62,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "planSet": false,
+        "testedDay": 61,
+        "yearDeadline": 60,
+        "eligibilityDeadline": 30,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

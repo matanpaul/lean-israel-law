@@ -1,0 +1,106 @@
+{
+  "source": "R3102746L1620:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מי שלא מלאו לו 12 שנה לא יוליך בעל חיים בדרך ולא ירכב עליו, ולא ימסור אדם את ההשגחה על בעל חיים בדרך למי שלא מלאו לו 12 שנה.",
+  "effect": "ההולכה, הרכיבה או מסירת ההשגחה אסורה.",
+  "limits": "onRoad מציין שהמעשה נעשה בדרך. minorAgeYears הוא גילו בשנים מלאות של מי שמוליך, רוכב או מקבל את ההשגחה; האיסור נוגע למי שטרם מלאו לו 12. leadsAnimal ו-ridesAnimal מתארים מעשה של הקטין, ואז האיסור מופנה אליו; entrustedByAnother מציין שאדם אחר מסר לו את ההשגחה על בעל החיים, ואז האיסור מופנה למוסר. הקשר בין המילה 'בדרך' לרכיבה נקרא כאן בזהירות: גם הרכיבה נבדקת רק בדרך. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "onRoad": "Bool",
+    "minorAgeYears": "Nat",
+    "leadsAnimal": "Bool",
+    "ridesAnimal": "Bool",
+    "entrustedByAnother": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(onRoad and minorAgeYears < 12 and (leadsAnimal or ridesAnimal or entrustedByAnother)) and not otherArrangement",
+  "requires": "onRoad and minorAgeYears < 12",
+  "examples": [
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 11,
+        "leadsAnimal": true,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onRoad": false,
+        "minorAgeYears": 11,
+        "leadsAnimal": true,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 11,
+        "leadsAnimal": false,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 12,
+        "leadsAnimal": true,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 10,
+        "leadsAnimal": true,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 11,
+        "leadsAnimal": false,
+        "ridesAnimal": true,
+        "entrustedByAnother": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 11,
+        "leadsAnimal": false,
+        "ridesAnimal": false,
+        "entrustedByAnother": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onRoad": true,
+        "minorAgeYears": 11,
+        "leadsAnimal": true,
+        "ridesAnimal": false,
+        "entrustedByAnother": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

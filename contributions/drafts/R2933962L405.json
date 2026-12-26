@@ -1,0 +1,176 @@
+{
+  "source": "R2933962L405:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "על החלטה סופית של הממונה לפי [[פרק זה]] ניתן לעתור לבית משפט השלום שבו יושב נשיא בית משפט השלום; עתירה כאמור תוגש בתוך 30 ימים מיום שנמסרה למפר.",
+  "effect": "Tests whether a violator's petition against a final decision of the Chapter 7 sanctions officer goes to the court that section 52(a) names and is filed in time, within 30 days from the day the decision was delivered to the violator.",
+  "limits": "All facts concern one violator, one decision and that violator's petition against it. The officer is the sanctions officer of section 36, not the supervisor of section 2. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so chapter7InForceOnDecisionDay is an input. Section 52 is tagged as amended in 5784 and the amendment's transition rules are not in the source; currentWordingAppliesToThisDecision states that the quoted wording governs. dayCareExcludedBySection61: the day care the decision concerns falls within section 61(a) or (b); the rule then claims nothing, and how a decision given about such a place is challenged is left open. finalDecisionOfSanctionsOfficerUnderChapter7 is a legal classification made by the caller, including whether a notice deemed a payment demand under section 41(d) is such a decision. violatorsPetitionInCourtWherePresidentSits: the petition is the violator's, against that decision, in the Magistrates Court in which the President of the Magistrates Court sits. deliveryDay, filingDay and lastFilingDay are day numbers on one shared count: the day the decision was delivered to the violator, the day the petition was filed, and the effective last day of the 30 days counted from delivery, worked out by the caller (rest days and any extension included) and at least deliveryDay + 30. A petition dated before delivery is not claimed. Not modelled: petitions by anyone else, stay of payment (52(b)), refunds (52(c)), fees and the merits. A false result does not mean that a court must dismiss a petition.",
+  "facts": {
+    "chapter7InForceOnDecisionDay": "Bool",
+    "currentWordingAppliesToThisDecision": "Bool",
+    "dayCareExcludedBySection61": "Bool",
+    "finalDecisionOfSanctionsOfficerUnderChapter7": "Bool",
+    "violatorsPetitionInCourtWherePresidentSits": "Bool",
+    "deliveryDay": "Nat",
+    "filingDay": "Nat",
+    "lastFilingDay": "Nat"
+  },
+  "when": "chapter7InForceOnDecisionDay and currentWordingAppliesToThisDecision and not dayCareExcludedBySection61 and finalDecisionOfSanctionsOfficerUnderChapter7 and violatorsPetitionInCourtWherePresidentSits and filingDay >= deliveryDay and lastFilingDay >= deliveryDay + 30 and filingDay <= lastFilingDay",
+  "requires": "filingDay >= deliveryDay and filingDay <= lastFilingDay",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 130,
+        "lastFilingDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 131,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 132,
+        "lastFilingDay": 132
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 100,
+        "lastFilingDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 99,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": false,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": false,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": true,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": false,
+        "violatorsPetitionInCourtWherePresidentSits": true,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnDecisionDay": true,
+        "currentWordingAppliesToThisDecision": true,
+        "dayCareExcludedBySection61": false,
+        "finalDecisionOfSanctionsOfficerUnderChapter7": true,
+        "violatorsPetitionInCourtWherePresidentSits": false,
+        "deliveryDay": 100,
+        "filingDay": 115,
+        "lastFilingDay": 130
+      },
+      "supports": false
+    }
+  ]
+}

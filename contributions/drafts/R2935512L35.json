@@ -1,0 +1,70 @@
+{
+  "source": "R2935512L35:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "המוסד יודיע למבקש, תוך שלושים יום מיום הגשת הבקשה, על אישור הבקשה ועל שיעור התשלום או על דחיית הבקשה.",
+  "effect": "המוסד לא עמד במועד למתן ההודעה למבקש.",
+  "limits": "applicationSubmitted מציין שהוגשה בקשה למוסד. daysSinceApplication הוא מספר הימים מיום הגשתה, כשיום ההגשה אינו נספר; ההודעה נדרשת תוך 30 יום. notified מציין שהמוסד הודיע למבקש על אישור הבקשה ועל שיעור התשלום, או על דחייתה. התוצאה אינה אומרת שהבקשה נחשבת מאושרת, כי הסעיף אינו קובע תוצאה כזו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "applicationSubmitted": "Bool",
+    "daysSinceApplication": "Nat",
+    "notified": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(applicationSubmitted and daysSinceApplication > 30 and not notified) and not otherArrangement",
+  "requires": "applicationSubmitted and not notified",
+  "examples": [
+    {
+      "input": {
+        "applicationSubmitted": true,
+        "daysSinceApplication": 31,
+        "notified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationSubmitted": false,
+        "daysSinceApplication": 31,
+        "notified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationSubmitted": true,
+        "daysSinceApplication": 31,
+        "notified": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationSubmitted": true,
+        "daysSinceApplication": 30,
+        "notified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationSubmitted": true,
+        "daysSinceApplication": 32,
+        "notified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationSubmitted": true,
+        "daysSinceApplication": 31,
+        "notified": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

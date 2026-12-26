@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L1889:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) לא ידון המוסד בתביעה לגמלה לפי [[פרק זה]] אלא בתום 90 ימים מהיום שלפי טענת התובע אין לו הכנסה בפועל מעבודה או ממשלח יד או שהכנסתו כאמור אינה עולה על 60% מהשכר הממוצע.",
+  "effect": "המוסד אינו רשאי לדון עדיין בתביעה.",
+  "limits": "נבדק רק סעיף קטן (א). disabilityClaim מציין תביעה לגמלה לפי פרק ביטוח נכות. daysSinceAllegedDate הוא מספר הימים שחלפו מהיום שלפי טענת התובע אין לו הכנסה מעבודה או ממשלח יד, או שהכנסתו אינה עולה על 60% מהשכר הממוצע; נדרשים 90. דמי מחיה או מחלה, הזכאות עצמה ותחילת התשלום אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "disabilityClaim": "Bool",
+    "daysSinceAllegedDate": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(disabilityClaim and daysSinceAllegedDate < 90) and not otherArrangement",
+  "requires": "disabilityClaim",
+  "examples": [
+    {
+      "input": {
+        "disabilityClaim": true,
+        "daysSinceAllegedDate": 89,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabilityClaim": false,
+        "daysSinceAllegedDate": 89,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityClaim": true,
+        "daysSinceAllegedDate": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityClaim": true,
+        "daysSinceAllegedDate": 91,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabilityClaim": true,
+        "daysSinceAllegedDate": 88,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabilityClaim": true,
+        "daysSinceAllegedDate": 89,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

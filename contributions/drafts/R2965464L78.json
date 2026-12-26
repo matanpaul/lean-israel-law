@@ -1,0 +1,137 @@
+{
+  "source": "R2965464L78:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "(ב) קביעת אזורים בתחום השיפוט, כאמור בתקנת משנה (א), תהיה לפי כללים אלה:\n:: (1) המרחק בין בית הספר לבין מקום מגורי התלמידים יהיה לא יותר משני קילומטרים, ואם היה התלמיד בכיתה ה' ומעלה - לא יותר משלושה קילומטרים.\n:: (2) (((נמחקה).))\n:: (3) אם אין בידי רשות חינוך מקומית להעמיד את המרחק בין בית הספר לבין מקום מגורי התלמידים כאמור בפסקאות (1) ו-(2), רשאית היא לקבוע בתחום שיפוטה אזורים גדולים יותר, ובלבד שקיימת בהם תחבורה ציבורית לתלמידים הגרים בקצות האזורים, או שרשות חינוך מקומית תאפשר תחבורה כאמור; אין התחבורה הציבורית מספקת ומתאימה לילד פלוני - תקבע רשות החינוך המקומית הסדרי תחבורה נאותים אחרים עבורו.",
+  "effect": "האזור שנקבע חורג מהמרחק הרגיל בין בית הספר לבין מגורי התלמיד.",
+  "limits": "נבדקת רק פסקה (1) של תקנת משנה (ב), עם החריג שבפסקה (3). zoneDetermined מציין שרשות חינוך מקומית קבעה אזור רישום לבית ספר יסודי ממלכתי או ממלכתי-דתי. gradeFiveOrAbove מציין תלמיד בכיתה ה' ומעלה. distanceMetres הוא המרחק במטרים: עד 2,000, ומכיתה ה' עד 3,000. largerZoneAllowed מציין שהתקיימו כל תנאי פסקה (3): הרשות אינה יכולה לעמוד במרחקים, ויש תחבורה ציבורית או הסדר תחבורה כנדרש. דרך המדידה אינה מוגדרת בנוסח ונקבעת מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "zoneDetermined": "Bool",
+    "gradeFiveOrAbove": "Bool",
+    "distanceMetres": "Nat",
+    "largerZoneAllowed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(zoneDetermined and not largerZoneAllowed and ((not gradeFiveOrAbove and distanceMetres > 2000) or (gradeFiveOrAbove and distanceMetres > 3000))) and not otherArrangement",
+  "requires": "zoneDetermined",
+  "examples": [
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2001,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "zoneDetermined": false,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2001,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2001,
+        "largerZoneAllowed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": true,
+        "distanceMetres": 2001,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2000,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 1999,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2002,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": true,
+        "distanceMetres": 3000,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": true,
+        "distanceMetres": 3001,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": true,
+        "distanceMetres": 3002,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": true,
+        "distanceMetres": 2999,
+        "largerZoneAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "zoneDetermined": true,
+        "gradeFiveOrAbove": false,
+        "distanceMetres": 2001,
+        "largerZoneAllowed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

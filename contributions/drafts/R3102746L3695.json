@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L3695:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) על אף האמור [[בתקנות 299ג]] [[ו-299ד]], מי שבבעלותו רכב לתחבורה קלה ומתקיים בו אחד מהתנאים המפורטים להלן, יכול לבצע רישום לרכב האמור ולבטל רישום כאמור באמצעות פקיד בסניף של רשות הרישוי:\n:: (1) מי שאינו תושב ישראל ורשות הרישוי טרם נתנה לו מספר מזהה המיועד לשימוש במרשמיה;\n:: (2) מי שאין באפשרותו לבצע רישום של רכב לתחבורה קלה על שמו או לבטל רישום כאמור באמצעות גישה והזדהות אלקטרונית במערכת הרישום באופן מקוון.",
+  "effect": "המבקש רשאי לבצע את הרישום או את הביטול באמצעות פקיד בסניף.",
+  "limits": "נבדקת רק תקנת משנה (א). ownsLightVehicle מציין בעלות ברכב לתחבורה קלה. israeliResident מציין תושב ישראל כהגדרתו בחוק מרשם האוכלוסין, ו-hasIdentifyingNumber שרשות הרישוי כבר נתנה מספר מזהה לשימוש במרשמיה. unableOnline מציין שאין באפשרותו לבצע את הפעולה בגישה ובהזדהות מקוונת. די באחד משני המסלולים. זיהוי המבקש בתעודה לפי (ב) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "ownsLightVehicle": "Bool",
+    "israeliResident": "Bool",
+    "hasIdentifyingNumber": "Bool",
+    "unableOnline": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(ownsLightVehicle and ((not israeliResident and not hasIdentifyingNumber) or unableOnline)) and not otherArrangement",
+  "requires": "ownsLightVehicle",
+  "examples": [
+    {
+      "input": {
+        "ownsLightVehicle": true,
+        "israeliResident": false,
+        "hasIdentifyingNumber": false,
+        "unableOnline": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsLightVehicle": false,
+        "israeliResident": false,
+        "hasIdentifyingNumber": false,
+        "unableOnline": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsLightVehicle": true,
+        "israeliResident": true,
+        "hasIdentifyingNumber": false,
+        "unableOnline": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsLightVehicle": true,
+        "israeliResident": false,
+        "hasIdentifyingNumber": true,
+        "unableOnline": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsLightVehicle": true,
+        "israeliResident": true,
+        "hasIdentifyingNumber": true,
+        "unableOnline": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsLightVehicle": true,
+        "israeliResident": false,
+        "hasIdentifyingNumber": false,
+        "unableOnline": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

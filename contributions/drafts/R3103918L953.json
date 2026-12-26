@@ -1,0 +1,127 @@
+{
+  "source": "R3103918L953:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) ריפוי, החלמה ושיקום רפואי יינתנו באחת הדרכים האלה או בצירופיהן:\n:: (1) באמצעות שירותי הבריאות של המדינה;\n:: (2) מאת המוסד באישור הממשלה;\n:: (3) באמצעות גוף שהשר הסמיכו כשירות רפואי לאחר שהתייעץ עם שר הבריאות.",
+  "effect": "הדרך שבה ניתן השירות היא אחת הדרכים שבסעיף 89(א).",
+  "limits": "נבדק רק סעיף קטן (א). medicalKind מציין ריפוי, החלמה או שיקום רפואי. stateHealthServices מציין מתן באמצעות שירותי הבריאות של המדינה. byInstitute מציין מתן מאת המוסד, ו-governmentApproved אישור של הממשלה לכך. authorisedBody מציין גוף שהשר הסמיך כשירות רפואי, ו-healthMinisterConsulted שההסמכה באה אחרי התייעצות עם שר הבריאות. אפשר לצרף דרכים; די שכאן מתקיימת אחת. ביטול הסמכה ותנאיה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "medicalKind": "Bool",
+    "stateHealthServices": "Bool",
+    "byInstitute": "Bool",
+    "governmentApproved": "Bool",
+    "authorisedBody": "Bool",
+    "healthMinisterConsulted": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(medicalKind and (stateHealthServices or (byInstitute and governmentApproved) or (authorisedBody and healthMinisterConsulted))) and not otherArrangement",
+  "requires": "medicalKind",
+  "examples": [
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": true,
+        "governmentApproved": true,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalKind": false,
+        "stateHealthServices": false,
+        "byInstitute": true,
+        "governmentApproved": true,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": false,
+        "governmentApproved": true,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": true,
+        "governmentApproved": false,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": true,
+        "byInstitute": false,
+        "governmentApproved": false,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": false,
+        "governmentApproved": false,
+        "authorisedBody": true,
+        "healthMinisterConsulted": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": false,
+        "governmentApproved": false,
+        "authorisedBody": true,
+        "healthMinisterConsulted": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": false,
+        "governmentApproved": false,
+        "authorisedBody": false,
+        "healthMinisterConsulted": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalKind": true,
+        "stateHealthServices": false,
+        "byInstitute": true,
+        "governmentApproved": true,
+        "authorisedBody": false,
+        "healthMinisterConsulted": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

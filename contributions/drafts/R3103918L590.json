@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L590:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "דמי לידה ליום הם שכר העבודה הרגיל של המבוטחת, אך לא יותר מסכום השווה לסכום הבסיסי כפול 5, כשהוא מחולק ב-30.",
+  "effect": "The daily maternity benefit equals the regular wage when that wage is within the cap.",
+  "limits": "Covers only the first clause of §53(א): the daily benefit is the regular wage, capped at the basic sum times 5 divided by 30. The regular wage is taken as already computed under §54 (quarter-year income divided by 90) and is not derived here. The basic sum (הסכום הבסיסי) is an external amount defined elsewhere in the Act and is an input here. Entitlement under §50 and §51 is a Bool and is not formalized. Ignores §56 withdrawal, the §53(ד) tax and insurance deductions, §55 regulations, and the outcome for wages above the cap (the benefit is then the cap, which this rule does not model). The boundary is inclusive per 'לא יותר מ'. Repealed subsections (ב) and (ג) are excluded. The comparison is written without division to keep it exact.",
+  "facts": {
+    "entitled": "Bool",
+    "regularWage": "Nat",
+    "basicSum": "Nat"
+  },
+  "when": "entitled and regularWage * 30 <= basicSum * 5",
+  "requires": "entitled",
+  "examples": [
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 50,
+        "basicSum": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 51,
+        "basicSum": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 40,
+        "basicSum": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitled": false,
+        "regularWage": 40,
+        "basicSum": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 0,
+        "basicSum": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 1,
+        "basicSum": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitled": true,
+        "regularWage": 100,
+        "basicSum": 300
+      },
+      "supports": false
+    }
+  ]
+}

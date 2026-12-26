@@ -1,0 +1,176 @@
+{
+  "source": "R3082725L684:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "חייב בתשלום חיוב מוגדל החולק על דרישה לתשלום רשאי להגיש השגה על החיוב לבעל היתר ההפעלה בתוך 30 ימים מיום שקיבל את הדרישה לתשלום",
+  "effect": "Tests whether §46ב1(א) lets this person, who is liable for an increased charge and disputes the payment demand, file this objection: it goes to the operating-permit holder, no earlier than the day the demand was received and no later than the effective last day of the objection period, which is at least 30 days after that day.",
+  "limits": "All facts concern one person, one payment demand and one objection. pinnedWordingInForce: §46ב1 was in force when the demand was received; the commencement date of the amendment that added it (תשע\"ג) is not in the source. localRailwayPaymentDemand: the person received a written payment demand under §17(ד)(1), as applied to local railways, for an increased charge. liableUnderThisDemand: this person is the one liable to pay under it. filedWithPermitHolder: the objection was filed with the holder of the operating permit for that local railway. demandReceivedDay, objectionFiledDay and lastObjectionDay are calendar day numbers counted from one common day zero. lastObjectionDay is the effective last day of the period, supplied from outside after any rest days or lawful extension; it is at least 30 days after demandReceivedDay, and an earlier value is treated as an unreliable input, so the test claims nothing. The receipt day is not counted among the 30 days, and an objection filed on that day is treated as within the period. The required details, documents and procedure under the 2013 regulations are not tested, nor is the merit of the objection. The decision, the appeal and the enforcement effects of an objection are not modelled. A false result does not decide whether a late objection may be accepted under other law.",
+  "facts": {
+    "pinnedWordingInForce": "Bool",
+    "localRailwayPaymentDemand": "Bool",
+    "liableUnderThisDemand": "Bool",
+    "disputesDemand": "Bool",
+    "filedWithPermitHolder": "Bool",
+    "demandReceivedDay": "Nat",
+    "objectionFiledDay": "Nat",
+    "lastObjectionDay": "Nat"
+  },
+  "when": "pinnedWordingInForce and localRailwayPaymentDemand and liableUnderThisDemand and disputesDemand and filedWithPermitHolder and lastObjectionDay >= demandReceivedDay + 30 and objectionFiledDay >= demandReceivedDay and objectionFiledDay <= lastObjectionDay",
+  "requires": "objectionFiledDay >= demandReceivedDay and objectionFiledDay <= lastObjectionDay",
+  "examples": [
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 100,
+        "lastObjectionDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 99,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 130,
+        "lastObjectionDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 131,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 132,
+        "lastObjectionDay": 132
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": false,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": false,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": false,
+        "disputesDemand": true,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": false,
+        "filedWithPermitHolder": true,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingInForce": true,
+        "localRailwayPaymentDemand": true,
+        "liableUnderThisDemand": true,
+        "disputesDemand": true,
+        "filedWithPermitHolder": false,
+        "demandReceivedDay": 100,
+        "objectionFiledDay": 110,
+        "lastObjectionDay": 130
+      },
+      "supports": false
+    }
+  ]
+}

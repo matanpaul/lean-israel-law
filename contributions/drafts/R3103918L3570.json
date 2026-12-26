@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L3570:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ג)(1) עלה סכום הפנסיה המוקדמת שמשתלמת למבוטח על ההפרש שבין ההכנסה המרבית הקבועה לגביו [[בלוח י\"א]] לבין שאר הכנסותיו החייבות בתשלום דמי ביטוח, יובא בחשבון, לענין תשלום דמי הביטוח לפי הוראות סעיף זה, סכום הפנסיה המוקדמת שאינו עולה על ההפרש האמור.",
+  "effect": "הסכום הנבדק הוא חלק הפנסיה שמובא בחשבון.",
+  "limits": "נבדק רק סעיף קטן (ג), פסקה (1). earlyPensionPaid מציין פנסיה מוקדמת שמשתלמת למבוטח. pensionShekels הוא סכומה, maximumIncome ההכנסה המרבית לפי לוח י\"א, otherIncome שאר ההכנסות החייבות ו-countedShekels הסכום הנבדק, כולם לחודש. הכלל חל כשהפנסיה עולה על ההפרש שבין המרבית לשאר ההכנסות, ואז מובא בחשבון ההפרש. שיעור דמי הביטוח וההכנסה המזערית אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "earlyPensionPaid": "Bool",
+    "pensionShekels": "Nat",
+    "maximumIncome": "Nat",
+    "otherIncome": "Nat",
+    "countedShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(earlyPensionPaid and pensionShekels + otherIncome > maximumIncome and countedShekels + otherIncome == maximumIncome) and not otherArrangement",
+  "requires": "earlyPensionPaid",
+  "examples": [
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7001,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "earlyPensionPaid": false,
+        "pensionShekels": 7001,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7000,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 6999,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7002,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7001,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7001,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 6999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "earlyPensionPaid": true,
+        "pensionShekels": 7001,
+        "maximumIncome": 15000,
+        "otherIncome": 8000,
+        "countedShekels": 7000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

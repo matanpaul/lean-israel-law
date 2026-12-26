@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L2792:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "שילם מעסיק או המוסד תשלום לקופת גמל לקצבה לפי [[סעיף 295ה]], [[295ו]] [[או 295ז]], והתברר לאחר מכן כי חל מקרה ביטוח לפני המועד שבו היה עליו לבצע את אותו תשלום, תשיב קופת הגמל למוסד את סכום התשלום כאמור ששולם לה, בערכו הנקוב כפי שהיה במועד ששולם.",
+  "effect": "על קופת הגמל להשיב למוסד את התשלום.",
+  "limits": "paidUnderSections מציין תשלום לקופת גמל לקצבה ששילם מעסיק או המוסד לפי סעיף 295ה, 295ו או 295ז. insuredEventFound מציין שהתברר לאחר מכן שחל מקרה ביטוח. eventBeforeDueDate מציין שהמקרה חל לפני המועד שבו היה צריך לבצע את אותו תשלום. ההשבה היא בערך הנקוב. זכויות אחרות כלפי הקופה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paidUnderSections": "Bool",
+    "insuredEventFound": "Bool",
+    "eventBeforeDueDate": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(paidUnderSections and insuredEventFound and eventBeforeDueDate) and not otherArrangement",
+  "requires": "paidUnderSections",
+  "examples": [
+    {
+      "input": {
+        "paidUnderSections": true,
+        "insuredEventFound": true,
+        "eventBeforeDueDate": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidUnderSections": false,
+        "insuredEventFound": true,
+        "eventBeforeDueDate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderSections": true,
+        "insuredEventFound": false,
+        "eventBeforeDueDate": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderSections": true,
+        "insuredEventFound": true,
+        "eventBeforeDueDate": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderSections": true,
+        "insuredEventFound": true,
+        "eventBeforeDueDate": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

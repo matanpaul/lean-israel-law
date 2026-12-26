@@ -1,0 +1,217 @@
+{
+  "source": "R3102746L925:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא הוצב תמרור המורה על מתן זכות קדימה בצומת או על עצירה לפני הצומת בכיוון הנסיעה של נוהג הרכב, יחולו הוראות אלה:\n:: (1) נתקרבו לצומת כמה כלי רכב מצדדים שונים, יתן נוהג רכב את זכות הקדימה לכלי רכב הבאים מימין;\n:: (2) נוהג רכב המתקרב לצומת או הנמצא בצומת ועומד לפנות שמאלה או לפנות בפניית פרסה לשמאל יתן זכות קדימה לרכב הבא ממולו והנמצא בצומת או קרוב לצומת וזאת מבלי לגרוע מהאמור בפסקה (1);\n:: (3) נוהג רכב היוצא מדרך עפר ועומד להיכנס לדרך סלולה או לחצותה יתן זכות קדימה לרכב המתקרב בדרך הסלולה.",
+  "effect": "נוהג הרכב חייב לתת זכות קדימה לרכב האחר לפי תקנה 64(א).",
+  "limits": "נבדקת רק תקנת משנה (א). yieldOrStopSign מציין תמרור בכיוון הנסיעה של הנוהג המורה על מתן זכות קדימה או על עצירה, שמוציא את תקנת משנה (א). trafficLightControls מציין צומת שהתנועה בו מוסדרת ברמזור; הכלל אינו מכריע בצומת כזה. otherMustYield מציין שהרכב האחר הוא שחייב לתת זכות קדימה לפי תקנת משנה אחרת, למשל בגלל תמרור בכיוון שלו לפי (ג) או (ד), יציאה מחצרים לפי (ב) או כניסה למעגל תנועה לפי (ז); גם אז הכלל אינו מכריע. otherFromRight מציין ששני כלי הרכב מתקרבים לצומת והאחר בא מימין. turningLeftOrUTurn מציין נוהג שמתקרב לצומת או נמצא בו ועומד לפנות שמאלה או בפניית פרסה לשמאל, ו-oncomingInOrNearJunction שהרכב האחר בא ממולו ונמצא בצומת או קרוב אליו. leavingDirtRoad מציין נוהג היוצא מדרך עפר ועומד להיכנס לדרך סלולה או לחצותה, ו-otherApproachingOnPavedRoad שהרכב האחר מתקרב בדרך הסלולה. otherLeavingDirtRoad מציין שהרכב האחר יוצא מדרך עפר: פסקאות (1) ו-(2) עלולות אז להתנגש בפסקה (3), והכלל אינו מכריע. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "yieldOrStopSign": "Bool",
+    "trafficLightControls": "Bool",
+    "otherFromRight": "Bool",
+    "turningLeftOrUTurn": "Bool",
+    "oncomingInOrNearJunction": "Bool",
+    "leavingDirtRoad": "Bool",
+    "otherApproachingOnPavedRoad": "Bool",
+    "otherLeavingDirtRoad": "Bool",
+    "otherMustYield": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "not yieldOrStopSign and not trafficLightControls and not otherMustYield and not otherLeavingDirtRoad and not otherArrangement and (otherFromRight or (turningLeftOrUTurn and oncomingInOrNearJunction) or (leavingDirtRoad and otherApproachingOnPavedRoad))",
+  "requires": "not yieldOrStopSign and (otherFromRight or turningLeftOrUTurn or leavingDirtRoad)",
+  "examples": [
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": true,
+        "trafficLightControls": false,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": true,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": true,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": true,
+        "oncomingInOrNearJunction": true,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": true,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": true,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": true,
+        "otherApproachingOnPavedRoad": true,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": true,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": false,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": true,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yieldOrStopSign": false,
+        "trafficLightControls": false,
+        "otherFromRight": true,
+        "turningLeftOrUTurn": false,
+        "oncomingInOrNearJunction": false,
+        "leavingDirtRoad": false,
+        "otherApproachingOnPavedRoad": false,
+        "otherLeavingDirtRoad": false,
+        "otherMustYield": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

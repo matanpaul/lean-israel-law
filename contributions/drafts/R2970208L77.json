@@ -1,0 +1,231 @@
+{
+  "source": "R2970208L77:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "עבר מטופל ממטפל אחד לאחר או ממוסד רפואי אחד לאחר, יהיה המטופל זכאי, לפי בקשתו, לשיתוף פעולה של המטפלים והמוסדות הרפואיים הקשורים לטיפול הרפואי בו, לשם הבטחת ההמשך הנאות של הטיפול.",
+  "effect": "Tests whether a therapist or medical institution connected to a patient's medical care owes that patient the cooperation the patient asks for, after the patient moved to another therapist or institution, so that the care continues properly.",
+  "limits": "All facts concern one patient (s.2), one move and one request. movedBetweenTherapists: the patient passed from one therapist to another. movedBetweenInstitutions: the patient passed from one medical institution to another. patientRequested: the patient asked for this cooperation; a request by a representative is not modelled. partyIsTherapist: the party asked is a therapist (s.2). partyIsInstitution: the party asked is a medical institution (s.2: a hospital, or a clinic where at least five therapists give care). For movedBetweenInstitutions and partyIsInstitution, the IDF medical corps, police medical array and Prison Service medical department also count as institutions (s.27(a)(1)). partyConnectedToCare: that party is connected to this patient's medical care. forProperContinuity: the cooperation asked serves to ensure that the care continues properly. barredByLaw: another law, which this law does not take away from (s.29(1)), forbids the cooperation asked. moveDay, requestDay and lawStartDay are day numbers on one common calendar: the first day the patient was with the new therapist or institution, the day of the request, and the first day after the three months from the law's publication ended (s.36); the source does not give the publication date. A request made before the move, and a move made before lawStartDay, are left open. The rule does not say what form the cooperation takes, how fast it must be, what it costs (s.29(2) keeps payment duties for medical services) or what remedy follows. Army, police and prison orders on transferring patients (s.27(a)(3)(b)) are not modelled. A false result only means this rule does not establish the entitlement.",
+  "facts": {
+    "movedBetweenTherapists": "Bool",
+    "movedBetweenInstitutions": "Bool",
+    "patientRequested": "Bool",
+    "partyIsTherapist": "Bool",
+    "partyIsInstitution": "Bool",
+    "partyConnectedToCare": "Bool",
+    "forProperContinuity": "Bool",
+    "barredByLaw": "Bool",
+    "moveDay": "Nat",
+    "requestDay": "Nat",
+    "lawStartDay": "Nat"
+  },
+  "when": "(movedBetweenTherapists or movedBetweenInstitutions) and patientRequested and (partyIsTherapist or partyIsInstitution) and partyConnectedToCare and forProperContinuity and not barredByLaw and moveDay >= lawStartDay and requestDay >= moveDay",
+  "requires": "patientRequested and requestDay >= moveDay",
+  "examples": [
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": false,
+        "movedBetweenInstitutions": true,
+        "patientRequested": true,
+        "partyIsTherapist": false,
+        "partyIsInstitution": true,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": false,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": false,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": false,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": false,
+        "partyIsInstitution": true,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": false,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": false,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": true,
+        "moveDay": 200,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 200,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 200,
+        "requestDay": 199,
+        "lawStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 100,
+        "requestDay": 100,
+        "lawStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movedBetweenTherapists": true,
+        "movedBetweenInstitutions": false,
+        "patientRequested": true,
+        "partyIsTherapist": true,
+        "partyIsInstitution": false,
+        "partyConnectedToCare": true,
+        "forProperContinuity": true,
+        "barredByLaw": false,
+        "moveDay": 99,
+        "requestDay": 210,
+        "lawStartDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

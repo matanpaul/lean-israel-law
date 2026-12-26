@@ -1,0 +1,71 @@
+{
+  "source": "R3103918L1053:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הקצבה לחודש תהיה שווה לדמי הפגיעה ליום שהיו משתלמים למבוטח, כפול שלושים",
+  "effect": "For a work-injury claimant with a 100% degree, the monthly disability pension equals the daily injury benefit times thirty.",
+  "limits": "Covers only the amount formula in §105(א) for a 100% work-disability pension. Assumes the claimant is otherwise entitled under §104(ב), which is referenced but not modeled. The daily injury benefit is defined elsewhere (§97) and its maximum cap is not modeled. Ignores the §105(ב) increase from a rise in the index and the §110 annual indexation. Does not cover degrees below 100% (§106) or the lump-sum grant (§107). Daily benefit is assumed to be a positive whole amount. The issue number was not supplied, so the PR's Closes line still needs filling before submission.",
+  "facts": {
+    "workInjury": "Bool",
+    "disabilityDegree": "Nat",
+    "dailyBenefit": "Nat"
+  },
+  "when": "workInjury and disabilityDegree == 100 and dailyBenefit > 0",
+  "requires": "dailyBenefit > 0",
+  "examples": [
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 100,
+        "dailyBenefit": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 100,
+        "dailyBenefit": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 100,
+        "dailyBenefit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 99,
+        "dailyBenefit": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 80,
+        "dailyBenefit": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjury": false,
+        "disabilityDegree": 100,
+        "dailyBenefit": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workInjury": true,
+        "disabilityDegree": 0,
+        "dailyBenefit": 200
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R2932354L48:66a895aad38957c48f55fa8559785be6a940a0b8df386be44a7e39c19356ba93",
+  "quote": "(ב) הגימלה לבני זוג הזכאים לגימלה תשולם לכל אחד מהם בנפרד, ותחולק לפי האמור בתקנות משנה (ד) ו-(ה), באחת מאלה:\n:: (1) אם אחד מבני הזוג ביקש זאת;\n:: (2) המוסד לביטוח לאומי נוכח כי מתן הגימלה לידי אחד מבני הזוג אינו לטובת בני משפחתו וכי יהיה זה לטובתם אם הגימלה תחולק.",
+  "effect": "הגמלה תשולם לכל אחד מבני הזוג בנפרד.",
+  "limits": "נבדקת רק תקנת משנה (ב). coupleEntitled מציין בני זוג הזכאים לגמלה. spouseRequested מציין שאחד מהם ביקש חלוקה. notForFamilyBenefit מציין שהמוסד נוכח שמתן הגמלה לידי אחד מהם אינו לטובת בני המשפחה, ו-splitBenefitsFamily שהחלוקה היא לטובתם; שני אלה נדרשים יחד. שיעורי החלוקה לפי תקנות משנה (ד) עד (ו) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "coupleEntitled": "Bool",
+    "spouseRequested": "Bool",
+    "notForFamilyBenefit": "Bool",
+    "splitBenefitsFamily": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(coupleEntitled and (spouseRequested or (notForFamilyBenefit and splitBenefitsFamily))) and not otherArrangement",
+  "requires": "coupleEntitled",
+  "examples": [
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": true,
+        "notForFamilyBenefit": false,
+        "splitBenefitsFamily": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coupleEntitled": false,
+        "spouseRequested": true,
+        "notForFamilyBenefit": false,
+        "splitBenefitsFamily": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": false,
+        "notForFamilyBenefit": false,
+        "splitBenefitsFamily": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": false,
+        "notForFamilyBenefit": true,
+        "splitBenefitsFamily": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": false,
+        "notForFamilyBenefit": true,
+        "splitBenefitsFamily": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": false,
+        "notForFamilyBenefit": false,
+        "splitBenefitsFamily": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coupleEntitled": true,
+        "spouseRequested": true,
+        "notForFamilyBenefit": false,
+        "splitBenefitsFamily": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

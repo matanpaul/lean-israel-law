@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L1063:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) נוהג רכב מנועי המסיע לצדו אדם אחר, לא יסיענו אלא לצדו הימני אם ההגה הוא שמאלי, או לצדו השמאלי אם ההגה הוא ימני, ולא יסיע לצדו יותר מאדם אחד, אלא בהיתר מטעם רשות הרישוי ובהתאם לתנאי ההיתר.",
+  "effect": "ההסעה לצד הנהג אסורה.",
+  "limits": "נבדקת רק תקנת משנה (א). motorVehicle מציין רכב מנועי ו-passengersBeside את מספר הנוסעים לצד הנהג. onSideOppositeWheel מציין שהנוסע יושב בצד הנגדי להגה: מימין כשההגה שמאלי, ומשמאל כשההגה ימני. actsUnderPermit מציין היתר מרשות הרישוי שתנאיו מקוימים. הנוסח אינו ברור אם ההיתר יכול להתיר גם ישיבה בצד ההגה, ולכן הכלל אינו מכריע כשיש היתר כזה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "motorVehicle": "Bool",
+    "passengersBeside": "Nat",
+    "onSideOppositeWheel": "Bool",
+    "actsUnderPermit": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(motorVehicle and not actsUnderPermit and (passengersBeside > 1 or (passengersBeside == 1 and not onSideOppositeWheel))) and not otherArrangement",
+  "requires": "motorVehicle and passengersBeside >= 1",
+  "examples": [
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 2,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": false,
+        "passengersBeside": 2,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 2,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 1,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 3,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 1,
+        "onSideOppositeWheel": false,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 0,
+        "onSideOppositeWheel": false,
+        "actsUnderPermit": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "passengersBeside": 2,
+        "onSideOppositeWheel": true,
+        "actsUnderPermit": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

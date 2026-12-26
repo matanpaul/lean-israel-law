@@ -1,0 +1,88 @@
+{
+  "source": "R2935710L113:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "צו לפי סעיף זה יהיה בתוקף לתקופה שלא תעלה על שבעה ימים, אלא אם כן הוארך לפי סעיף זה מעת לעת",
+  "effect": "A toll-free order issued under §8 is no longer in force.",
+  "limits": "Covers only the seven-day validity limit in §8. Assumes the order was issued by the defence minister with the consent of the transport and finance ministers, as §8 requires. 'daysInForce' is read as days since the latest issuance or extension, which the text does not state. The passage does not say whether each extension is also capped at seven days, whether there is a limit on the number of extensions, or whether extensions also need the ministerial consents. The passage says the order need not be published in Reshumot, which is not modeled. Does not address early revocation, whether a new order can be issued right after lapse, the defence minister's 'vital for state security' judgment, or §9 and §10 exemptions. A failed test leaves other grounds open.",
+  "facts": {
+    "issuedUnderSection8": "Bool",
+    "consentsObtained": "Bool",
+    "extended": "Bool",
+    "daysInForce": "Nat"
+  },
+  "when": "issuedUnderSection8 and consentsObtained and not extended and daysInForce > 7",
+  "requires": "consentsObtained",
+  "examples": [
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": false,
+        "daysInForce": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": false,
+        "daysInForce": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": false,
+        "daysInForce": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": true,
+        "daysInForce": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": false,
+        "consentsObtained": true,
+        "extended": false,
+        "daysInForce": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": false,
+        "extended": false,
+        "daysInForce": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": false,
+        "daysInForce": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "consentsObtained": true,
+        "extended": true,
+        "daysInForce": 0
+      },
+      "supports": false
+    }
+  ]
+}

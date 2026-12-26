@@ -1,0 +1,71 @@
+{
+  "source": "R2961370L30:5425ed4069205454d8c960a628e86d48573bdd0e1826ee8c73b7174efd292f47",
+  "quote": "בתוך מעבר חציה או בתחום שנים־עשר מטרים לפניו",
+  "effect": "The parking permit of section 2 does not apply to parking inside a pedestrian crossing or within twelve metres before it.",
+  "limits": "Encodes only item (3) of section 3; items (1), (2) and (4)-(9) are omitted, so a false result does not mean the section 2 permit applies. The conditions of section 2 itself, including 2(a)(3) and (4), are not modelled. Whether a place is a pedestrian crossing, which side is 'before' it, and how the distance is measured are external judgments. The distance is in whole centimetres, so any rounding is external. Reading exactly twelve metres as inside the range is an interpretive assumption. The effect only removes the section 2 permit: it does not decide whether the parking is otherwise lawful, or any question of fines, photographic evidence, towing or penalties (sections 3A, 4 and 4A).",
+  "facts": {
+    "insideCrossing": "Bool",
+    "beforeCrossing": "Bool",
+    "distanceBeforeCrossingCm": "Nat"
+  },
+  "when": "insideCrossing or (beforeCrossing and distanceBeforeCrossingCm <= 1200)",
+  "requires": "insideCrossing or beforeCrossing",
+  "examples": [
+    {
+      "input": {
+        "insideCrossing": true,
+        "beforeCrossing": false,
+        "distanceBeforeCrossingCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideCrossing": false,
+        "beforeCrossing": true,
+        "distanceBeforeCrossingCm": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideCrossing": false,
+        "beforeCrossing": true,
+        "distanceBeforeCrossingCm": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideCrossing": false,
+        "beforeCrossing": true,
+        "distanceBeforeCrossingCm": 1201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideCrossing": false,
+        "beforeCrossing": false,
+        "distanceBeforeCrossingCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideCrossing": false,
+        "beforeCrossing": false,
+        "distanceBeforeCrossingCm": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideCrossing": true,
+        "beforeCrossing": false,
+        "distanceBeforeCrossingCm": 3000
+      },
+      "supports": true
+    }
+  ]
+}

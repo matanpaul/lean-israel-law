@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L5562:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יעביר נהג מונית לאחר את המפתח שבו תוכנתו פרטיו בכל דרך מדרכי ההעברה ולא ירשה לאחר להשתמש בו.",
+  "effect": "A taxi driver's conduct with the key programmed with the driver's own details is prohibited under §509ג(א) when the driver passes it to another person or permits another person to use it.",
+  "limits": "Models subsection (א) only. Subsection (ב), using another driver's key, is omitted. Whether a person is a taxi driver, whether the key is programmed with that driver's details, and whether particular conduct counts as passing the key or permitting its use are external judgments. The text covers any mode of transfer; this draft does not decide edge cases such as handing the key over for safekeeping, repair or reprogramming, or passive failure to prevent use. No exception is stated in this section, and exceptions or defences elsewhere are not modelled. Mental state, enforcement and penalties are not modelled. A false result does not mean the conduct is lawful.",
+  "facts": {
+    "isTaxiDriver": "Bool",
+    "keyProgrammedWithDriversDetails": "Bool",
+    "passesKeyToAnother": "Bool",
+    "permitsAnotherToUseKey": "Bool"
+  },
+  "when": "isTaxiDriver and keyProgrammedWithDriversDetails and (passesKeyToAnother or permitsAnotherToUseKey)",
+  "requires": "isTaxiDriver and keyProgrammedWithDriversDetails",
+  "examples": [
+    {
+      "input": {
+        "isTaxiDriver": true,
+        "keyProgrammedWithDriversDetails": true,
+        "passesKeyToAnother": true,
+        "permitsAnotherToUseKey": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiDriver": true,
+        "keyProgrammedWithDriversDetails": true,
+        "passesKeyToAnother": false,
+        "permitsAnotherToUseKey": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiDriver": true,
+        "keyProgrammedWithDriversDetails": true,
+        "passesKeyToAnother": true,
+        "permitsAnotherToUseKey": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiDriver": true,
+        "keyProgrammedWithDriversDetails": true,
+        "passesKeyToAnother": false,
+        "permitsAnotherToUseKey": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiDriver": false,
+        "keyProgrammedWithDriversDetails": true,
+        "passesKeyToAnother": true,
+        "permitsAnotherToUseKey": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiDriver": true,
+        "keyProgrammedWithDriversDetails": false,
+        "passesKeyToAnother": true,
+        "permitsAnotherToUseKey": true
+      },
+      "supports": false
+    }
+  ]
+}

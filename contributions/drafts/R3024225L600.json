@@ -1,0 +1,151 @@
+{
+  "source": "R3024225L600:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "כספי האדם שמונה לו אפוטרופוס, במידה שאינם דרושים לצרכיו השוטפים, חייב האפוטרופוס להחזיקם או להשקיעם כדרוש לשם שמירת הקרן והבטחת פירות באחד הדרכים שקבע לכך שר המשפטים בתקנות או בדרך שהורה בית המשפט.",
+  "effect": "Tests whether section 50 is met for a person's money beyond current needs: the guardian holds or invests all of it, as required to preserve the principal and secure returns, in a way set by the Minister of Justice in regulations or in a way the court directed.",
+  "limits": "All facts concern one person, that person's appointed guardian and that person's money on one day. All amounts are whole new shekels on that day. moneyShekels: the person's money. currentNeedsShekels: the part needed for the person's current needs, a judgment supplied as input. placedShekels: the part of this money held or invested in a way set in the Minister of Justice's regulations or directed by the court (the Family Court, or a competent religious court under section 79). preservesPrincipalAndSecuresReturns: that placement is as required to preserve the principal and secure returns; this is asked for a court-directed way too, which is the narrower reading. Section 65: section 50 does not apply where the Administrator General was appointed guardian. wordingInForceOnThatDay: the pinned wording (amended 2016) was in force; the source gives no commencement day. The regulations of 2000 and 2024 are not read. Where no money exceeds current needs the rule claims nothing. Not tested: court approval that section 47 may require for a particular investment, a person acting as guardian without appointment (section 67), a parent under section 26, powers after the guardianship ends (section 63(b)) and liability (section 57). A false result is not by itself a finding of breach.",
+  "facts": {
+    "wordingInForceOnThatDay": "Bool",
+    "appointedGuardianOfThisPerson": "Bool",
+    "guardianIsAdministratorGeneral": "Bool",
+    "moneyShekels": "Nat",
+    "currentNeedsShekels": "Nat",
+    "placedShekels": "Nat",
+    "preservesPrincipalAndSecuresReturns": "Bool"
+  },
+  "when": "wordingInForceOnThatDay and appointedGuardianOfThisPerson and not guardianIsAdministratorGeneral and moneyShekels > currentNeedsShekels and currentNeedsShekels + placedShekels >= moneyShekels and preservesPrincipalAndSecuresReturns",
+  "requires": "not guardianIsAdministratorGeneral and currentNeedsShekels + placedShekels >= moneyShekels",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 80000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 79999,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 100000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 20000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 0,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 20001,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 1,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 10000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 0,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 5000,
+        "currentNeedsShekels": 0,
+        "placedShekels": 5000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 80000,
+        "preservesPrincipalAndSecuresReturns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": true,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 80000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": true,
+        "appointedGuardianOfThisPerson": false,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 80000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceOnThatDay": false,
+        "appointedGuardianOfThisPerson": true,
+        "guardianIsAdministratorGeneral": false,
+        "moneyShekels": 100000,
+        "currentNeedsShekels": 20000,
+        "placedShekels": 80000,
+        "preservesPrincipalAndSecuresReturns": true
+      },
+      "supports": false
+    }
+  ]
+}

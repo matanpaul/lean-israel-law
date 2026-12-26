@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L589:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג בטרקטור לא יסיע נוסע על הטרקטור אלא לאחר שחלפו שלושה חודשים מיום שניתן לו רישיון כאמור",
+  "effect": "A tractor driver may not carry a passenger on the tractor while less than three months have passed since the license was issued.",
+  "limits": "Counts whole months since the license date; the passage says 'three months' without defining calendar months versus days, so the boundary at exactly three months is a reading. Assumes the license is the one issued under §177 referred to in §39ו(א), and that 'tractor' carries the meaning given in the regulations' definitions, which are not in this passage. Covers only the passenger-carrying prohibition in subsection (ב); the weight limits in subsection (א) are not modeled. Does not address penalties, other passenger rules, or exemptions elsewhere in the regulations. A failed test would leave other grounds open.",
+  "facts": {
+    "onTractor": "Bool",
+    "passengerRiding": "Bool",
+    "monthsSinceLicense": "Nat"
+  },
+  "when": "onTractor and passengerRiding and monthsSinceLicense < 3",
+  "requires": "onTractor",
+  "examples": [
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": true,
+        "monthsSinceLicense": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": true,
+        "monthsSinceLicense": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": true,
+        "monthsSinceLicense": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": false,
+        "monthsSinceLicense": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onTractor": false,
+        "passengerRiding": true,
+        "monthsSinceLicense": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": true,
+        "monthsSinceLicense": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": false,
+        "monthsSinceLicense": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onTractor": true,
+        "passengerRiding": true,
+        "monthsSinceLicense": 5
+      },
+      "supports": false
+    }
+  ]
+}

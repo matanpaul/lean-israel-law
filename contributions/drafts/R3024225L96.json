@@ -1,0 +1,313 @@
+{
+  "source": "R3024225L96:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "ואלה הפעולות שבהן אין ההורים מוסמכים לייצג את הקטין בלי שניתן לכך אישור מראש בהתאם להוראות [[סעיף 74א]]:\n:: (1) העברה, שעבוד, חלוקה או חיסול של יחידה משקית בחקלאות, בתעשיה, במלאכה או במסחר, או של דירה;\n:: (2) פעולה שתקפה תלוי ברישום בפנקס המתנהל על פי חוק;\n:: (3) נתינת מתנות, זולת מתנות ותרומות הניתנות לפי הנהוג בנסיבות הענין;\n:: (4) נתינת ערבות;\n:: (5) פעולה משפטית בין הקטין לבין הוריו או קרובי הוריו, זולת קבלת מתנות הניתנות לקטין.",
+  "effect": "Tests whether section 20(a), in the wording that requires approval under section 74א, leaves the parents without authority to represent their minor child in an act that was not approved in advance. The act must fall in one of the five listed kinds.",
+  "limits": "All facts concern one minor, one act that the parents would do in that minor’s name as guardians, and any approval of that act. The pinned source prints two versions of section 20, one requiring prior court approval and this one requiring prior approval under section 74א, without saying which is in force. versionGovernsAct: this version was in force on the day of the act and Israeli law, as the law of the minor’s domicile (section 77), applies. minorAge is in completed years, counted from the birth day (section 11), on the day of the act; a minor is under 18 (section 3). approvalDay: the day this act was approved under section 74א, by the Administrator General or a court (a religious court where section 74א(ט) applies), or 0 if it was not. actDay: the day of the act. Both are day numbers in whole days, counted on one calendar from a common starting day, so that every real day is 1 or later. An approval on an earlier day or on the day of the act is treated as possibly prior, so the rule claims nothing then. Conditions attached to an approval are not tested. The five kinds: (1) disposesOfUnitOrDwelling: transfer, encumbrance, division or liquidation of an economic unit in agriculture, industry, craft or commerce, or of a dwelling; (2) validityNeedsRegistration: the act’s validity depends on registration in a register kept under law; (3) givesGiftOrDonation, unless giftIsCustomary in the circumstances; (4) givesGuarantee; (5) legalActWithParentOrKin: a legal act between the minor and the parents or their relatives (spouse, parent, child, sibling, grandparent or grandchild, section 80), unless minorOnlyReceivesGift. Each exception is read as limiting only its own paragraph, so an act left out of one can be caught by another. These classifications, including whether an acquisition by the minor is a transfer, are legal judgments taken as input. takenOut: at least one of these holds: a regulation under section 20(b) lets the parents do this act without approval (the source shows none); the asset was placed, by a condition section 31 upholds, under one parent only or a non-parent; or applying the bar would affect marriage or divorce law (section 79). takenOut does not mean the act is allowed. Only the parents’ authority is tested: validity towards another person, including section 21 and section 77(a)(2), consent between the parents (section 18) and a minor’s own acts (section 7) are not. A false result does not show that the parents are authorised.",
+  "facts": {
+    "versionGovernsAct": "Bool",
+    "minorAge": "Nat",
+    "disposesOfUnitOrDwelling": "Bool",
+    "validityNeedsRegistration": "Bool",
+    "givesGiftOrDonation": "Bool",
+    "giftIsCustomary": "Bool",
+    "givesGuarantee": "Bool",
+    "legalActWithParentOrKin": "Bool",
+    "minorOnlyReceivesGift": "Bool",
+    "takenOut": "Bool",
+    "approvalDay": "Nat",
+    "actDay": "Nat"
+  },
+  "when": "versionGovernsAct and minorAge < 18 and not takenOut and (approvalDay == 0 or approvalDay > actDay) and (disposesOfUnitOrDwelling or validityNeedsRegistration or (givesGiftOrDonation and not giftIsCustomary) or givesGuarantee or (legalActWithParentOrKin and not minorOnlyReceivesGift))",
+  "requires": "(approvalDay == 0 or approvalDay > actDay) and not takenOut",
+  "examples": [
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 90,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 100,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 101,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": true,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": true,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": true,
+        "giftIsCustomary": true,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": true,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": true,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": true,
+        "minorOnlyReceivesGift": true,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": true,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": true,
+        "minorOnlyReceivesGift": true,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": false,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": true,
+        "giftIsCustomary": true,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": true,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": true,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 17,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "versionGovernsAct": true,
+        "minorAge": 18,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "versionGovernsAct": false,
+        "minorAge": 9,
+        "disposesOfUnitOrDwelling": true,
+        "validityNeedsRegistration": false,
+        "givesGiftOrDonation": false,
+        "giftIsCustomary": false,
+        "givesGuarantee": false,
+        "legalActWithParentOrKin": false,
+        "minorOnlyReceivesGift": false,
+        "takenOut": false,
+        "approvalDay": 0,
+        "actDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

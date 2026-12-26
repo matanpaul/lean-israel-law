@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L548:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(3) לא עמדה בחובתה לאיזון תקציבי כאמור בסעיף קטן (ב);\n:: רשאים שר הבריאות ושר האוצר להורות לקופה בכתב על הפסקת הוצאה של כספים למטרות פיתוח, לתקופה ובתנאים שיקבעו, וכן רשאים הם להורות לקופה להימנע מלהתקשר בהסכמים למטרות כאמור.\n: (ב) קופת החולים תיתן את שירותי הבריאות לפי חוק זה באופן שהוצאותיה בתקציב הרגיל בכל שנה לא יעלו על הכנסותיה; לענין זה \"תקציב רגיל\" - לרבות החזרי קרן וריבית על הלוואות.",
+  "effect": "Section 32(a1)(3): the Health Minister and the Finance Minister may order a health fund in writing to stop spending money on development, when in an ended year its regular-budget expenses, loan principal and interest repayments included, were higher than its income.",
+  "limits": "All facts concern one body, one budget year and one order. fundOrDentalCorporation means a recognised health fund, or a dedicated dental corporation read in through s.32ו. deficitYear is the budget year measured and orderYear the year of the order, both calendar years on the assumption that the budget year is the calendar year. The order must come in a later year; action during the measured year is left open. The section's amendment is of 5757 (1996-1997) and the source gives no commencement date, so deficit years before 1998 are outside the rule. otherRegularExpensesAgorot is that year's regular-budget expenses other than loan repayments, loanRepaymentsAgorot its repayments of loan principal and interest, and regularIncomeAgorot the income set against them, all in agorot. What counts as a regular or development item and how it is booked are accounting judgments supplied in these amounts. orderSetsPeriod means the order fixes the period it runs; conditions it may set are not tested. Only ground (3) is tested: failing to submit a development budget and exceeding the approved one are separate grounds, so a false result does not show there is no power. The further power to bar agreements, whether to use either power, hearing duties under other law, appointment of an accompanying accountant (s.37A) and penalties are not tested.",
+  "facts": {
+    "fundOrDentalCorporation": "Bool",
+    "healthMinisterOrders": "Bool",
+    "financeMinisterOrders": "Bool",
+    "orderInWriting": "Bool",
+    "orderSetsPeriod": "Bool",
+    "orderStopsDevelopmentSpending": "Bool",
+    "deficitYear": "Nat",
+    "orderYear": "Nat",
+    "otherRegularExpensesAgorot": "Nat",
+    "loanRepaymentsAgorot": "Nat",
+    "regularIncomeAgorot": "Nat"
+  },
+  "when": "fundOrDentalCorporation and healthMinisterOrders and financeMinisterOrders and orderInWriting and orderSetsPeriod and orderStopsDevelopmentSpending and deficitYear >= 1998 and orderYear > deficitYear and otherRegularExpensesAgorot + loanRepaymentsAgorot > regularIncomeAgorot",
+  "requires": "orderInWriting and orderYear > deficitYear and otherRegularExpensesAgorot + loanRepaymentsAgorot > regularIncomeAgorot",
+  "examples": [
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 10000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 10001,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 100001,
+        "loanRepaymentsAgorot": 0,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 70000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": false,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": false,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": false,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": false,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": false,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": false,
+        "deficitYear": 2023,
+        "orderYear": 2024,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 2023,
+        "orderYear": 2023,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 1998,
+        "orderYear": 1999,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOrDentalCorporation": true,
+        "healthMinisterOrders": true,
+        "financeMinisterOrders": true,
+        "orderInWriting": true,
+        "orderSetsPeriod": true,
+        "orderStopsDevelopmentSpending": true,
+        "deficitYear": 1997,
+        "orderYear": 1999,
+        "otherRegularExpensesAgorot": 90000,
+        "loanRepaymentsAgorot": 20000,
+        "regularIncomeAgorot": 100000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L3676:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(2) שולם תשלום על חשבון דמי ביטוח בסכום נמוך מסכום החוב הכולל המוקדם ביותר, ייזקף סכום התשלום כנגד חוב דמי הביטוח, הקנס והתוספת שבחוב הכולל המוקדם ביותר כמפורט להלן:\n::: (א) לחוב דמי הביטוח - החלק שיחסו לתשלום כיחס של חוב דמי הביטוח לחוב הכולל המוקדם ביותר;\n::: (ב) לקנס - החלק שיחסו לתשלום כיחס של הקנס לחוב הכולל המוקדם ביותר;\n::: (ג) לתוספת - החלק שיחסו לתשלום כיחס של התוספת לחוב הכולל המוקדם ביותר.",
+  "effect": "התשלום יחולק באופן יחסי בין רכיבי החוב.",
+  "limits": "נבדקת רק פסקה (2) שבסעיף קטן (ב). paidOnAccount מציין תשלום על חשבון דמי ביטוח. paymentShekels הוא סכומו ו-earliestTotalDebt החוב הכולל המוקדם ביותר, שמורכב מדמי הביטוח, הקנס והתוספת. היחס בין הרכיבים נקבע לפי חלקם בחוב הכולל; החישוב עצמו וייחוס אחר לפי סעיף 355 אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paidOnAccount": "Bool",
+    "paymentShekels": "Nat",
+    "earliestTotalDebt": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(paidOnAccount and paymentShekels < earliestTotalDebt) and not otherArrangement",
+  "requires": "paidOnAccount",
+  "examples": [
+    {
+      "input": {
+        "paidOnAccount": true,
+        "paymentShekels": 999,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidOnAccount": false,
+        "paymentShekels": 999,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidOnAccount": true,
+        "paymentShekels": 1000,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidOnAccount": true,
+        "paymentShekels": 1001,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidOnAccount": true,
+        "paymentShekels": 998,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidOnAccount": true,
+        "paymentShekels": 999,
+        "earliestTotalDebt": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

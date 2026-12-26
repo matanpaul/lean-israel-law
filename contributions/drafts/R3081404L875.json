@@ -1,0 +1,231 @@
+{
+  "source": "R3081404L875:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "לבית הדין לעבודה תהיה סמכות ייחודית לדון בכל תובענה למעט תביעת נזיקין, שבין מבוטח או מי שהוא טוען שהוא מבוטח לבין שר הבריאות, המנהל, המוסד, קופת חולים, נותן שירותים לפי חוק זה או הועדה שהוקמה לפי [[סעיף 3א]], או שבין המוסד לבין קופת חולים או לבין מי שחייב בתשלום דמי ביטוח בריאות.",
+  "effect": "Tests whether section 54(b) gives the Labour Court exclusive jurisdiction over an action under this Law that is not a tort claim. The action must be between an insured, or a person claiming to be insured, and a body the section lists, or between the National Insurance Institute and a health fund or a person liable for health insurance contributions.",
+  "limits": "All facts concern one proceeding and its sides; who sues whom does not matter. wordingInForce means this wording of section 54(b), amended on dates the source does not give, governed the proceeding when it was brought. isAction means an action (תובענה), as distinct from an appeal such as the section 53 appeal to the Jerusalem District Court, a criminal charge or an objection to the director general under section 5ב or 68(ז). tortClaim means a tort claim (תביעת נזיקין); that classification is supplied. arisesUnderThisLaw narrows the claim of this draft: the text says every action, but an action between these sides on an unrelated matter is left open. oneSideInsuredOrClaimsToBe means one side is an insured, or claims to be one, and is in the dispute in that capacity. counterpartOfInsuredCode says who is on the other side from that person: 1 the Health Minister, 2 the director general of the Health Ministry, 3 the National Insurance Institute, 4 a health fund (a dental designated corporation included, section 32ו), 5 a service provider under this Law, 6 the committee set up under section 3א; 0 or any other number means none of these. instituteVersusHealthFund (designated corporation included) and instituteVersusContributionDebtor describe the two other pairs; liability to pay health insurance contributions is supplied. individualSideExcludedSoldier means a person who is a side as insured, claimant or debtor is a regular-service soldier whom section 55(a) takes outside this Law for the matter in dispute; the rule then claims nothing for that person's pair, including a dispute over whether section 55(a) applies. It does not affect a pair between the Institute and a fund. Deadlines under section 54(c), powers of other courts under other enactments (including High Court petitions), class actions, which labour court sits, and section 54(a) are not tested. False leaves other sources of jurisdiction open.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "isAction": "Bool",
+    "tortClaim": "Bool",
+    "arisesUnderThisLaw": "Bool",
+    "oneSideInsuredOrClaimsToBe": "Bool",
+    "counterpartOfInsuredCode": "Nat",
+    "instituteVersusHealthFund": "Bool",
+    "instituteVersusContributionDebtor": "Bool",
+    "individualSideExcludedSoldier": "Bool"
+  },
+  "when": "wordingInForce and isAction and not tortClaim and arisesUnderThisLaw and ((oneSideInsuredOrClaimsToBe and counterpartOfInsuredCode >= 1 and counterpartOfInsuredCode <= 6 and not individualSideExcludedSoldier) or instituteVersusHealthFund or (instituteVersusContributionDebtor and not individualSideExcludedSoldier))",
+  "requires": "isAction and not tortClaim",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 1,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 6,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 0,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 7,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": false,
+        "counterpartOfInsuredCode": 0,
+        "instituteVersusHealthFund": true,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": false,
+        "counterpartOfInsuredCode": 0,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": true,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": true,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": false,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": false,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": false,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": true,
+        "counterpartOfInsuredCode": 4,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": false,
+        "counterpartOfInsuredCode": 0,
+        "instituteVersusHealthFund": false,
+        "instituteVersusContributionDebtor": true,
+        "individualSideExcludedSoldier": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "isAction": true,
+        "tortClaim": false,
+        "arisesUnderThisLaw": true,
+        "oneSideInsuredOrClaimsToBe": false,
+        "counterpartOfInsuredCode": 0,
+        "instituteVersusHealthFund": true,
+        "instituteVersusContributionDebtor": false,
+        "individualSideExcludedSoldier": true
+      },
+      "supports": true
+    }
+  ]
+}

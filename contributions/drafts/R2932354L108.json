@@ -1,0 +1,79 @@
+{
+  "source": "R2932354L108:66a895aad38957c48f55fa8559785be6a940a0b8df386be44a7e39c19356ba93",
+  "quote": "ביום ג' באב התשס\"ג (1 באוגוסט 2003) ובלבד שמספר הזהות שלו מסתיים בספרות 00 עד 19",
+  "effect": "The claimant is deemed to have ceased the permanent condition on 1 August 2003.",
+  "limits": "Models only sub-paragraph (1) of section 11א, for IDs whose last two digits are 00 to 19. Sub-paragraphs (2) to (5) assign other dates to other ID ranges and are not modelled. Assumes the employment service made its determination before the eve of the 2003 Budget Law section 4 start, as the opening words require. The text of section 2(a)(1) is not in the passage, so whether the condition was permanently met is an external input. The effect is a deeming date only and says nothing about later entitlement. Treats idLastTwoDigits as the integer value of the last two digits of a nine-digit ID. How IDs with fewer digits are handled is unresolved. A failed test leaves other grounds open.",
+  "facts": {
+    "claimantEligible": "Bool",
+    "permanentConditionDetermined": "Bool",
+    "idLastTwoDigits": "Nat"
+  },
+  "when": "claimantEligible and permanentConditionDetermined and idLastTwoDigits <= 19",
+  "requires": "permanentConditionDetermined",
+  "examples": [
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 19
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": false,
+        "idLastTwoDigits": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": false,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "permanentConditionDetermined": true,
+        "idLastTwoDigits": 50
+      },
+      "supports": false
+    }
+  ]
+}
