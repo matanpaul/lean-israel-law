@@ -1,0 +1,88 @@
+{
+  "source": "R3099039L921:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "פסילה מקבל או מהחזיק רשיון נהיגה לתקופה שלא תפחת משנתיים, ואם כבר הורשע על עבירה זו בשנה שקדמה לאותה עבירה - פסילה לתקופה שלא תפחת מארבע שנים",
+  "effect": "Under section 39A, a drunk driving conviction brings at least two years disqualification, and four years where there was an earlier one within a year, unless special circumstances are stated.",
+  "limits": "Months of disqualification. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "convictedOfDrunkDriving": "Bool",
+    "priorWithinOneYear": "Bool",
+    "months": "Nat",
+    "specialReasonsStated": "Bool"
+  },
+  "when": "convictedOfDrunkDriving and (months < 24 or priorWithinOneYear and months < 48) and not specialReasonsStated",
+  "requires": "convictedOfDrunkDriving",
+  "examples": [
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": false,
+        "months": 23,
+        "specialReasonsStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": false,
+        "months": 24,
+        "specialReasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": false,
+        "months": 25,
+        "specialReasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": true,
+        "months": 47,
+        "specialReasonsStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": true,
+        "months": 48,
+        "specialReasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": true,
+        "months": 49,
+        "specialReasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": true,
+        "priorWithinOneYear": false,
+        "months": 1,
+        "specialReasonsStated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrunkDriving": false,
+        "priorWithinOneYear": true,
+        "months": 0,
+        "specialReasonsStated": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3099039L903:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "ייפסל בפועל מהחזיק או מקבל רשיון נהיגה לתקופה שלא תפחת משלוש שנים",
+  "effect": "Under section 36B(a), a person who drives without the owner's permission and without a licence for that vehicle type is disqualified for at least three years, unless the court states reasons for less.",
+  "limits": "The licence lapsed for unpaid fee exception and the licensed driver rule are not encoded. Months. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "droveWithoutOwnerPermission": "Bool",
+    "hasValidLicence": "Bool",
+    "months": "Nat",
+    "reasonsStated": "Bool"
+  },
+  "when": "droveWithoutOwnerPermission and not hasValidLicence and months < 36 and not reasonsStated",
+  "requires": "droveWithoutOwnerPermission",
+  "examples": [
+    {
+      "input": {
+        "droveWithoutOwnerPermission": true,
+        "hasValidLicence": false,
+        "months": 35,
+        "reasonsStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "droveWithoutOwnerPermission": true,
+        "hasValidLicence": false,
+        "months": 36,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "droveWithoutOwnerPermission": true,
+        "hasValidLicence": false,
+        "months": 37,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "droveWithoutOwnerPermission": true,
+        "hasValidLicence": true,
+        "months": 6,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "droveWithoutOwnerPermission": true,
+        "hasValidLicence": false,
+        "months": 35,
+        "reasonsStated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "droveWithoutOwnerPermission": false,
+        "hasValidLicence": false,
+        "months": 0,
+        "reasonsStated": false
+      },
+      "supports": false
+    }
+  ]
+}
