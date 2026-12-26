@@ -1,0 +1,228 @@
+{
+  "source": "R3024042L625:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "הקמת בניין חדש למגורים אינה טעונה אישור תחילת עבודות",
+  "effect": "The construction of this new residential building does not require a work-commencement approval.",
+  "limits": "Encodes only the exemption in §79א(a) as one sufficient condition; a false result does not mean approval is required on every ground. The disapplication of regulations 75-78 is not separately encoded. Exemption from approval is not by itself permission to start: §79א(b)-(d) (engineer's coordination instructions, confirmation that they were carried out, temporary infrastructure connection) are omitted. heightCm is measured from the determining entrance level to the entrance level of the highest floor intended for occupancy and reached through a shared staircase. resArea (including service areas serving the dwellings) and totalArea are permit-approved building areas in one unit, assumed consistent (resArea not above totalArea). byAuthority means the licensing authority, not a permit licensee, gave the permit; licensee means the request editor is registered as a permit licensee. checked means that editor notified the engineer of the intent to start after finding all start conditions under simanim A and B, the permit information and the permit were met; days is the notice period before work starts. docs means the documents in regulation 76(a)(1) and (3)-(6); planDocs those in 76(a)(2); instDocs those under the 2018 control-institute regulations; exempt means the permit needs no control-institute review (section 158מח(2)(ב) of the Law). Paragraph (7) is read as replacing planDocs with instDocs, and attaching planDocs to an exempt permit is conservatively treated as not meeting the test; it could instead mean only that they need not be attached. Completeness of documents and the referenced provisions are external judgments.",
+  "facts": {
+    "newHome": "Bool",
+    "heightCm": "Nat",
+    "resArea": "Nat",
+    "totalArea": "Nat",
+    "byAuthority": "Bool",
+    "licensee": "Bool",
+    "checked": "Bool",
+    "days": "Nat",
+    "exempt": "Bool",
+    "docs": "Bool",
+    "planDocs": "Bool",
+    "instDocs": "Bool"
+  },
+  "when": "newHome and heightCm <= 4200 and totalArea > 0 and resArea * 5 >= totalArea * 4 and byAuthority and licensee and checked and days >= 7 and docs and (planDocs or exempt) and not (planDocs and exempt) and (instDocs or not exempt)",
+  "requires": "byAuthority and days >= 7",
+  "examples": [
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 1500,
+        "resArea": 2000,
+        "totalArea": 2000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 14,
+        "exempt": true,
+        "docs": true,
+        "planDocs": false,
+        "instDocs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newHome": false,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4201,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10001,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": false,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": false,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": false,
+        "days": 7,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 6,
+        "exempt": false,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 4200,
+        "resArea": 8000,
+        "totalArea": 10000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 7,
+        "exempt": false,
+        "docs": false,
+        "planDocs": true,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 1500,
+        "resArea": 2000,
+        "totalArea": 2000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 14,
+        "exempt": true,
+        "docs": true,
+        "planDocs": false,
+        "instDocs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHome": true,
+        "heightCm": 1500,
+        "resArea": 2000,
+        "totalArea": 2000,
+        "byAuthority": true,
+        "licensee": true,
+        "checked": true,
+        "days": 14,
+        "exempt": true,
+        "docs": true,
+        "planDocs": true,
+        "instDocs": true
+      },
+      "supports": false
+    }
+  ]
+}
