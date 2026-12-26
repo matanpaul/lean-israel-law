@@ -1,0 +1,88 @@
+{
+  "source": "R3081404L909:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "מי שהיה תושב, במועד שקדם לתקופת היעדרות, לא יהיה זכאי לשירותי בריאות לפי חוק זה, למשך תקופה של חודש כנגד כל שנת היעדרות שבתקופת ההיעדרות, ובלבד שהתקופה לא תעלה על שישה חודשים",
+  "effect": "The person is within the section 58(b) waiting period and is therefore not entitled to health services under this law.",
+  "limits": "absenceYears is the number of consecutive absence years in the absence period, already determined under s.58(a), including its excluded periods. A single absence year is not an absence period. completedWaitingMonths counts waiting months already completed as s.58(b) defines a month (25 consecutive days of stay in Israel in a non-absence year, or a shorter period set by the Institute); that determination is external. It is assumed to include any period credited under s.58(c)(1). The rule covers only people who have not made or started the special payment under s.58(d); it says nothing about entitlement of those who have, including the service restrictions in s.58(d)(3) or the consequences of arrears under s.58(d)(5). Recalculation under s.58(b4), when completion falls in a year later found to be an absence year, is not modelled; completedWaitingMonths must already reflect it. The timing of fund notices and of loss of entitlement under s.58(b4), refunds under s.58(d1) and the implementing rules under s.58(e) are omitted. A result of false does not establish entitlement; other grounds for non-entitlement remain open.",
+  "facts": {
+    "residentBeforeAbsence": "Bool",
+    "absenceYears": "Nat",
+    "completedWaitingMonths": "Nat",
+    "madeSpecialPayment": "Bool"
+  },
+  "when": "residentBeforeAbsence and absenceYears >= 2 and completedWaitingMonths < absenceYears and completedWaitingMonths < 6 and not madeSpecialPayment",
+  "requires": "absenceYears >= 2 and completedWaitingMonths < 6",
+  "examples": [
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 2,
+        "completedWaitingMonths": 0,
+        "madeSpecialPayment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 2,
+        "completedWaitingMonths": 1,
+        "madeSpecialPayment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 2,
+        "completedWaitingMonths": 2,
+        "madeSpecialPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 1,
+        "completedWaitingMonths": 0,
+        "madeSpecialPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 10,
+        "completedWaitingMonths": 5,
+        "madeSpecialPayment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 10,
+        "completedWaitingMonths": 6,
+        "madeSpecialPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": false,
+        "absenceYears": 3,
+        "completedWaitingMonths": 0,
+        "madeSpecialPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentBeforeAbsence": true,
+        "absenceYears": 3,
+        "completedWaitingMonths": 0,
+        "madeSpecialPayment": true
+      },
+      "supports": false
+    }
+  ]
+}
