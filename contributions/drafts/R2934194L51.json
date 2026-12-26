@@ -1,0 +1,77 @@
+{
+  "source": "R2934194L51:c075cd803a80e8f4473aef7364b45fca5899617e1160a48d48ebbb2c4c1bff99",
+  "quote": "שר העבודה והרווחה רשאי לקבוע כי מי שחייב במזונותיו של פעוט עם מוגבלות ישתתף בהוצאות השהיה, הטיפול והחינוך של הפעוט במעון היום השיקומי ואת שיעור ההשתתפות, לפי הכללים שיקבע, דרך כלל או לסוגים; לענין סעיף זה, \"טיפול\" - למעט הטיפולים הניתנים במימון קופות החולים כאמור [[בסעיף 5]].\n: ((פורסמו [[תקנות מעונות יום שיקומיים (השתתפות בהוצאות של מי שחייב במזונותיו של פעוט עם מוגבלות), התשס״ז–2006]].))",
+  "effect": "השר רשאי לחייב את האדם להשתתף בהוצאה.",
+  "limits": "maintenanceDebtor מציין מי שחייב במזונותיו של פעוט עם מוגבלות. daycareExpense מציין הוצאה על שהייה, טיפול או חינוך במעון היום השיקומי. fundedByHealthFund מציין טיפול במימון קופת חולים לפי סעיף 5, שהוצא מההגדרה. rateAndRulesSet מציין שהשר קבע את שיעור ההשתתפות ואת הכללים. חישוב הסכום והנחות לפי הכנסה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "maintenanceDebtor": "Bool",
+    "daycareExpense": "Bool",
+    "fundedByHealthFund": "Bool",
+    "rateAndRulesSet": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(maintenanceDebtor and daycareExpense and not fundedByHealthFund and rateAndRulesSet) and not otherArrangement",
+  "requires": "maintenanceDebtor and daycareExpense",
+  "examples": [
+    {
+      "input": {
+        "maintenanceDebtor": true,
+        "daycareExpense": true,
+        "fundedByHealthFund": false,
+        "rateAndRulesSet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "maintenanceDebtor": false,
+        "daycareExpense": true,
+        "fundedByHealthFund": false,
+        "rateAndRulesSet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceDebtor": true,
+        "daycareExpense": false,
+        "fundedByHealthFund": false,
+        "rateAndRulesSet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceDebtor": true,
+        "daycareExpense": true,
+        "fundedByHealthFund": false,
+        "rateAndRulesSet": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceDebtor": true,
+        "daycareExpense": true,
+        "fundedByHealthFund": true,
+        "rateAndRulesSet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceDebtor": true,
+        "daycareExpense": true,
+        "fundedByHealthFund": false,
+        "rateAndRulesSet": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

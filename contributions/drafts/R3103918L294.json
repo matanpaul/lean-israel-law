@@ -1,0 +1,95 @@
+{
+  "source": "R3103918L294:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) חבר המועצה או חבר ועדה שאינו עובד המדינה, עובד גוף מתוקצב או עובד בגוף שאותו הוא מייצג במועצה או בועדה, זכאי לקבל מאת המוסד גמול בעבור השתתפות בישיבת המועצה או הועדה לפי הוראות סעיף קטן (ג) ובלבד שאינו מקבל, ממקור אחר, תמורה בעבור ההשתתפות.",
+  "effect": "החבר זכאי לגמול מהמוסד בעבור ההשתתפות בישיבה.",
+  "limits": "נבדק רק סעיף קטן (א). memberAttended מציין שחבר המועצה או הוועדה השתתף בישיבה. publicEmployee מציין עובד המדינה או עובד גוף מתוקצב, ו-representedBodyEmployee עובד בגוף שהוא מייצג; כל אחד מהם שולל את הגמול. paidElsewhere מציין שהוא מקבל תמורה בעבור ההשתתפות ממקור אחר. followsPaymentRules מציין עמידה בכללים לפי (ג). שיעור הגמול והחזר הוצאות לפי (ב) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "memberAttended": "Bool",
+    "publicEmployee": "Bool",
+    "representedBodyEmployee": "Bool",
+    "paidElsewhere": "Bool",
+    "followsPaymentRules": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(memberAttended and not publicEmployee and not representedBodyEmployee and not paidElsewhere and followsPaymentRules) and not otherArrangement",
+  "requires": "memberAttended",
+  "examples": [
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": false,
+        "representedBodyEmployee": false,
+        "paidElsewhere": false,
+        "followsPaymentRules": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberAttended": false,
+        "publicEmployee": false,
+        "representedBodyEmployee": false,
+        "paidElsewhere": false,
+        "followsPaymentRules": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": false,
+        "representedBodyEmployee": false,
+        "paidElsewhere": false,
+        "followsPaymentRules": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": true,
+        "representedBodyEmployee": false,
+        "paidElsewhere": false,
+        "followsPaymentRules": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": false,
+        "representedBodyEmployee": true,
+        "paidElsewhere": false,
+        "followsPaymentRules": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": false,
+        "representedBodyEmployee": false,
+        "paidElsewhere": true,
+        "followsPaymentRules": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberAttended": true,
+        "publicEmployee": false,
+        "representedBodyEmployee": false,
+        "paidElsewhere": false,
+        "followsPaymentRules": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

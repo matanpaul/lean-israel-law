@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L2042:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) רישיון נהיגה דרגה B הוא רישיון לנהוג -\n:: (1) ברכב מנועי שמשקלו הכולל המותר אינו עולה על 3,500 ק\"ג ושמספר הנוסעים בו מלבד הנהג אינו עולה על 8, ולמעט מונית, רכב סיור ואוטובוס ציבורי;",
+  "effect": "הרכב נכלל בפסקה (1) של רישיון דרגה B.",
+  "limits": "נבדקת רק תקנת משנה (א), פסקה (1). motorVehicle מציין רכב מנועי. grossKg הוא המשקל הכולל המותר, עד 3,500 ק\"ג. passengers הוא מספר הנוסעים מלבד הנהג, עד 8. excludedKind מציין מונית, רכב סיור או אוטובוס ציבורי. רכבים המותרים לפי הפסקאות האחרות, גרור לפי תקנת משנה (ב), ותוקף הרישיון אינם נבדקים; אי-הכללה כאן אינה מוכיחה שהנהיגה אסורה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "motorVehicle": "Bool",
+    "grossKg": "Nat",
+    "passengers": "Nat",
+    "excludedKind": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(motorVehicle and grossKg <= 3500 and passengers <= 8 and not excludedKind) and not otherArrangement",
+  "requires": "motorVehicle",
+  "examples": [
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "passengers": 8,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": false,
+        "grossKg": 3500,
+        "passengers": 8,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "passengers": 8,
+        "excludedKind": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3501,
+        "passengers": 8,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3499,
+        "passengers": 8,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "passengers": 9,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "passengers": 7,
+        "excludedKind": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "passengers": 8,
+        "excludedKind": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

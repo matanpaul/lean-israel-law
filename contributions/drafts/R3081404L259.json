@@ -1,0 +1,247 @@
+{
+  "source": "R3081404L259:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "מבוטח שאין משתלמים בעדו דמי ביטוח בריאות לפי סעיפים קטנים (ב) עד (ה1) או (ו1), חייב לשלם דמי ביטוח בריאות בסכום המינימום.",
+  "effect": "Section 14(ו): tests whether an insured person must pay health insurance contributions of the minimum sum for a month, because none are paid for that person under subsections (ב) to (ה1) or (ו1) and no exemption tested here applies.",
+  "limits": "All facts concern one person and one calendar month. contributionMonth is the month the contributions are collected for, written as the number yyyymm. Months before January 2025 are left out, because subsection (ו1), which (ו) now refers to, applies from the contributions for that month. insured follows s.2: a person entitled to health services under this Law. regularSoldier means s.55(א) takes the person outside the Law during any part of the month; a compulsory-service soldier without pay for the whole month is not one. inWaitingPeriod means s.58 denies the person services in any part of the month; whether contributions stay due then is left open, so the rule claims nothing. paidUnderOtherSubsections means health contributions are due or paid for this person and month under any of subsections (ב) to (ה1) or (ו1), whoever pays them. ageAtMonthStart is completed years of age on the first day of the month; a month in which the person turns 18 after its first day is not claimed. homemaker means עקרת בית as in s.238 of the National Insurance Law. exemptStudentOrRecruit means a student or recruit exempt from national insurance contributions under s.351(יא)(2א) or (2ב) of that Law. exemptUnder351Z1Or11C means a person exempt under s.351(ז1) or (יא)(2ג) of it. organDonorExemptMonth means the person is a donor as defined in the Organ Transplant Law, gave an organ in Israel while alive to a recipient who is an Israeli resident, and the month is within the period the Health Minister set. regulationsExemptOrVary means regulations under subsection (ח) or (ט), or under s.55 or s.57, exempt this person for the month or set a different sum or rate. Those laws and regulations are not in this source. The minimum sum is 47 shekels a month in 1995 terms, updated as the section says; the source's note gives 123 shekels for 2026. The rule does not compute the sum, arrears or the way it is collected.",
+  "facts": {
+    "contributionMonth": "Nat",
+    "insured": "Bool",
+    "regularSoldier": "Bool",
+    "inWaitingPeriod": "Bool",
+    "paidUnderOtherSubsections": "Bool",
+    "ageAtMonthStart": "Nat",
+    "homemaker": "Bool",
+    "exemptStudentOrRecruit": "Bool",
+    "exemptUnder351Z1Or11C": "Bool",
+    "organDonorExemptMonth": "Bool",
+    "regulationsExemptOrVary": "Bool"
+  },
+  "when": "contributionMonth >= 202501 and insured and not regularSoldier and not inWaitingPeriod and not paidUnderOtherSubsections and ageAtMonthStart >= 18 and not homemaker and not exemptStudentOrRecruit and not exemptUnder351Z1Or11C and not organDonorExemptMonth and not regulationsExemptOrVary",
+  "requires": "not paidUnderOtherSubsections and ageAtMonthStart >= 18",
+  "examples": [
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 18,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 17,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202501,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionMonth": 202412,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": false,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": true,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": true,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": true,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": true,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": true,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": true,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": true,
+        "regulationsExemptOrVary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionMonth": 202603,
+        "insured": true,
+        "regularSoldier": false,
+        "inWaitingPeriod": false,
+        "paidUnderOtherSubsections": false,
+        "ageAtMonthStart": 30,
+        "homemaker": false,
+        "exemptStudentOrRecruit": false,
+        "exemptUnder351Z1Or11C": false,
+        "organDonorExemptMonth": false,
+        "regulationsExemptOrVary": true
+      },
+      "supports": false
+    }
+  ]
+}

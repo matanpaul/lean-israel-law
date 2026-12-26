@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L2082:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רישיון נהיגה דרגה D2 הוא רישיון לנהוג באוטובוס זעיר שמספר הנוסעים בו אינו עולה על שישה עשר, מלבד הנהג, וברכב כאמור [[בתקנה 180]].",
+  "effect": "הרכב נכלל ברישיון נהיגה דרגה D2.",
+  "limits": "licenceD2 מציין רישיון נהיגה תקף בדרגה D2. minibus מציין אוטובוס זעיר, ו-passengers את מספר הנוסעים בו מלבד הנהג, עד 16. coveredByB מציין רכב כאמור בתקנה 180, על תנאיה. די באחת החלופות. תנאים נוספים להסעת נוסעים בשכר אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "licenceD2": "Bool",
+    "minibus": "Bool",
+    "passengers": "Nat",
+    "coveredByB": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(licenceD2 and ((minibus and passengers <= 16) or coveredByB)) and not otherArrangement",
+  "requires": "licenceD2",
+  "examples": [
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": true,
+        "passengers": 16,
+        "coveredByB": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceD2": false,
+        "minibus": true,
+        "passengers": 16,
+        "coveredByB": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": false,
+        "passengers": 16,
+        "coveredByB": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": true,
+        "passengers": 17,
+        "coveredByB": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": true,
+        "passengers": 15,
+        "coveredByB": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": false,
+        "passengers": 16,
+        "coveredByB": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceD2": true,
+        "minibus": true,
+        "passengers": 16,
+        "coveredByB": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

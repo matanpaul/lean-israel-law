@@ -1,0 +1,128 @@
+{
+  "source": "R3102746L4676:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ברכב מנועי אשר משקלו הכולל המותר עולה על 3,500 ק\"ג וכן באוטובוס שאין בו מכשיר להפעלת מחווני כיוון כאמור [[בתקנה 70(ב)]] יימצא בכל עת פנס אזהרה מיטלטל לשימוש כשהרכב התקלקל בדרך בזמן תאורה. הפנס יהיה בעל בסיס המאפשר עמידתו היציבה על פני הדרך בכל תנאי מזג אויר והוא יהיה בעל אור צהוב מהבהב שאפשר לראותו ממרחק של 150 מטרים בזמן תאורה ובמזג אוויר נאה. הפנס לא יהיה קשור במערכת החשמל של הרכב ויהיה מסוגל להאיר במשך 12 שעות רצופות.",
+  "effect": "חסר ברכב פנס אזהרה מיטלטל.",
+  "limits": "motorVehicle מציין רכב מנועי, ו-grossKg את משקלו הכולל המותר בק\"ג. isBus מציין אוטובוס, ו-indicatorDevice מכשיר להפעלת מחווני כיוון לפי תקנה 70(ב). לפי הקריאה כאן, היעדר המכשיר הוא תנאי רק באוטובוס, ורכב שמשקלו מעל 3,500 ק\"ג חייב בפנס בכל מקרה. compliantLamp מציין פנס העומד בכל דרישות התקנה; התאורה, היציבות ומשך הפעולה אינם נבדקים בנפרד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "motorVehicle": "Bool",
+    "grossKg": "Nat",
+    "isBus": "Bool",
+    "indicatorDevice": "Bool",
+    "compliantLamp": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(motorVehicle and (grossKg > 3500 or (isBus and not indicatorDevice)) and not compliantLamp) and not otherArrangement",
+  "requires": "motorVehicle",
+  "examples": [
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3501,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": false,
+        "grossKg": 3501,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3501,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3500,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3499,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3502,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3000,
+        "isBus": true,
+        "indicatorDevice": false,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3000,
+        "isBus": true,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3000,
+        "isBus": false,
+        "indicatorDevice": false,
+        "compliantLamp": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "grossKg": 3501,
+        "isBus": false,
+        "indicatorDevice": true,
+        "compliantLamp": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

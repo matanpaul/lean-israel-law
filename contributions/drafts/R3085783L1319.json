@@ -1,0 +1,115 @@
+{
+  "source": "R3085783L1319:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "חבר ועדת המשמעת שהחל בדיון ותקופת כהונתו כחבר ועדת המשמעת הסתיימה לפי הוראות [[סעיף 165]] או נפסקה לפי הוראות [[סעיף 167(א) או (ב)(1)]], יהיה מוסמך לסיים את הדיון שהחל בו בתוך שישה חודשים מיום שהסתיימה או נפסקה כהונתו, זולת אם ראה השר כי יש הצדקה לקיצור התקופה.",
+  "effect": "חבר ועדת המשמעת מוסמך לסיים את הדיון שהחל בו.",
+  "limits": "startedHearing מציין שהחבר החל בדיון לפני שכהונתו הסתיימה. termExpired מציין שהכהונה הסתיימה לפי סעיף 165, ו-endedBySection167 שהיא נפסקה בהתפטרות או בשל אובדן תנאי כשירות לפי סעיף 167(א) או (ב)(1); הפסקה מעילה אחרת אינה נכללת. testedDay ו-sixMonthsEndDay הם מספרי ימים מאותה נקודת מוצא: היום הנבדק והיום האחרון של ששת החודשים. ministerShortened מציין שהשר קיצר את התקופה; אז הכלל אינו מכריע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "startedHearing": "Bool",
+    "termExpired": "Bool",
+    "endedBySection167": "Bool",
+    "testedDay": "Nat",
+    "sixMonthsEndDay": "Nat",
+    "ministerShortened": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(startedHearing and (termExpired or endedBySection167) and testedDay <= sixMonthsEndDay and not ministerShortened) and not otherArrangement",
+  "requires": "startedHearing",
+  "examples": [
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": false,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": false,
+        "endedBySection167": false,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": false,
+        "endedBySection167": true,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 101,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 99,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termExpired": true,
+        "endedBySection167": false,
+        "testedDay": 100,
+        "sixMonthsEndDay": 100,
+        "ministerShortened": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

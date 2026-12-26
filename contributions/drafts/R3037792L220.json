@@ -1,0 +1,127 @@
+{
+  "source": "R3037792L220:bf79a0798284b2ce91aa1a3522eb8f8a08bcc280bb76d9fb8eb10a4e84dc070a",
+  "quote": "בכפוף להוראות סעיף קטן (ב), ארגון הסטודנטים היציג יקבל כחברה או כבעלת מניה בו, לפי העניין, כל אגודת סטודנטים שתבקש לעשות כן.",
+  "effect": "Tests whether the representative student organisation must admit an asking student association of a higher-education institution as a member or shareholder, as the case may be.",
+  "limits": "The applicant is one student association (a body elected by students under chapter D) at a higher-education institution as section 1 defines it, and all other facts about other associations concern that same institution. otherFromSameInstitutionIsMember means another of its associations is already a member or shareholder. otherFromSameInstitutionAsked means at least one other of its associations has also asked to join. The two numbers count students of that institution: those the applicant represents, and the largest number represented by any one other asking association; they are compared only when another asked. A tie is not decided. Whether a larger newcomer must replace an existing member from its institution is not stated, and the rule claims nothing there. Whether associations of institutions outside the higher-education category may join under subsection (a) is not decided. When and how numbers are measured, conditions that the bylaws or other law might add, and the commencement and transition of the 2016 amendment are not tested. A false result does not mean the organisation may refuse.",
+  "facts": {
+    "orgIsRecognisedRepresentativeOrg": "Bool",
+    "applicantIsHigherEdStudentAssociation": "Bool",
+    "applicantAskedToJoin": "Bool",
+    "otherFromSameInstitutionIsMember": "Bool",
+    "otherFromSameInstitutionAsked": "Bool",
+    "studentsRepresentedByApplicant": "Nat",
+    "mostStudentsRepresentedByOtherAsker": "Nat"
+  },
+  "when": "orgIsRecognisedRepresentativeOrg and applicantIsHigherEdStudentAssociation and applicantAskedToJoin and not otherFromSameInstitutionIsMember and (not otherFromSameInstitutionAsked or studentsRepresentedByApplicant > mostStudentsRepresentedByOtherAsker)",
+  "requires": "applicantAskedToJoin and not otherFromSameInstitutionIsMember",
+  "examples": [
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 600,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 401,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 400,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 300,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": false,
+        "studentsRepresentedByApplicant": 0,
+        "mostStudentsRepresentedByOtherAsker": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": true,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 600,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": false,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 600,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": true,
+        "applicantIsHigherEdStudentAssociation": false,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 600,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orgIsRecognisedRepresentativeOrg": false,
+        "applicantIsHigherEdStudentAssociation": true,
+        "applicantAskedToJoin": true,
+        "otherFromSameInstitutionIsMember": false,
+        "otherFromSameInstitutionAsked": true,
+        "studentsRepresentedByApplicant": 600,
+        "mostStudentsRepresentedByOtherAsker": 400
+      },
+      "supports": false
+    }
+  ]
+}

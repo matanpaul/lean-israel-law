@@ -1,0 +1,177 @@
+{
+ "source": "R3079192L360:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+ "quote": "חוק זה יחול בהדרגה לגבי הפרות תעבורה, החל מהמועדים כמפורט להלן, לפי העניין:\n:: (1) לגבי הפרות תעבורה ששיעור הקנס שנקבע לגביהן [[בתוספת הראשונה]] הוא 100 עד 500 שקלים חדשים, למעט הפרות תעבורה לפי [[תקנה 54 לתקנות התעבורה]] - ביום התחילה;\n:: (2) לגבי הפרות תעבורה ששיעור הקנס שנקבע לגביהן [[בתוספת הראשונה]] הוא 750 עד 1,500 שקלים חדשים ולגבי הפרות תעבורה לפי [[תקנה 54 לתקנות התעבורה]] - בתום שישה חודשים מיום התחילה.",
+ "effect": "Tests whether the phased start in section 47(c) has reached one traffic violation, so that this law applies to it. Violations rated 100 to 500 shekels outside regulation 54 start on the commencement day; those rated 750 to 1,500 shekels, and regulation 54 violations, start six months later.",
+ "limits": "All facts concern one violation. The draft reads the start dates as referring to the day the violation was committed, as section 48(a) does for fine-option offences. offenceYmd is the day the violation was committed, a valid Gregorian date written YYYYMMDD. scheduleFineNis is the rate in new shekels set beside the violation in the First Schedule, before any multiplier under section 3. regulation54Violation: a violation of regulation 54 of the Traffic Regulations, which is in the later group at any rate. listedInSchedule1: the violation is listed in that Schedule; how the Schedule's unclear proviso on parking violations applies is supplied in this input. injuryOrDamageAccidentLinked: a road accident in which a person was hurt or property was damaged resulted from the violation or happened in connection with it; section 1 then does not count it as a traffic violation (הפרת תעבורה). The first group starts on 8 February 2026, the deferred commencement date in the source's editorial note. The source states no date for the later group. By calendar count it is 8 August 2026, but that day is left unclaimed in case the six months are read to end on it, so that group is accepted from 9 August 2026. Rates and listings are those of this revision; the dates from which amendments to the Schedule took effect are not in the source. Only application in time is tested: not whether a fine may be imposed (including the age of twelve in section 2(a)), whether criminal proceedings may be opened under section 2(b), or the saving for military justice in section 37. Deferral under section 47(a), the separate start of section 69A of the Ordinance in section 47(b) and the temporary provision in section 49 are not modelled. A false result does not say that the law can never apply to the violation.",
+ "facts": {
+  "listedInSchedule1": "Bool",
+  "injuryOrDamageAccidentLinked": "Bool",
+  "regulation54Violation": "Bool",
+  "scheduleFineNis": "Nat",
+  "offenceYmd": "Nat"
+ },
+ "when": "listedInSchedule1 and not injuryOrDamageAccidentLinked and ((not regulation54Violation and scheduleFineNis >= 100 and scheduleFineNis <= 500 and offenceYmd >= 20260208) or ((regulation54Violation or (scheduleFineNis >= 750 and scheduleFineNis <= 1500)) and offenceYmd >= 20260809))",
+ "requires": "listedInSchedule1 and offenceYmd >= 20260208",
+ "examples": [
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260208
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260207
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 100,
+    "offenceYmd": 20260208
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 500,
+    "offenceYmd": 20260208
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 750,
+    "offenceYmd": 20260301
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 750,
+    "offenceYmd": 20260808
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 750,
+    "offenceYmd": 20260809
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 1500,
+    "offenceYmd": 20261001
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": true,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260301
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": true,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260809
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 99,
+    "offenceYmd": 20260208
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 501,
+    "offenceYmd": 20260208
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 749,
+    "offenceYmd": 20261001
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 1501,
+    "offenceYmd": 20261001
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": false,
+    "injuryOrDamageAccidentLinked": false,
+    "regulation54Violation": false,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260208
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "listedInSchedule1": true,
+    "injuryOrDamageAccidentLinked": true,
+    "regulation54Violation": false,
+    "scheduleFineNis": 250,
+    "offenceYmd": 20260208
+   },
+   "supports": false
+  }
+ ]
+}

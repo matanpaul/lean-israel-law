@@ -1,0 +1,77 @@
+{
+  "source": "R2934248L49:32b8c079e4cc44bbb526216aa400e7ce823dd367c649e31ace5e39b158e76bf0",
+  "quote": "חוק זה לא יחול על בני משפחתו של מי שנפגע בתאונת דרכים -\n: (1) בתקופת שירותו הצבאי ועקב שירותו;\n: (2) בפגיעת איבה, כהגדרתה [[בחוק התגמולים לנפגעי פעולות איבה, התש\"ל-1970]].",
+  "effect": "החוק אינו חל על בני משפחתו של הנפגע.",
+  "limits": "casualtyOfRoadAccident מציין מי שנפגע בתאונת דרכים. duringMilitaryService מציין שהפגיעה אירעה בתקופת שירותו הצבאי, ו-becauseOfService שהיא אירעה עקב השירות; שתיהן נדרשות יחד. hostileActInjury מציין פגיעת איבה כהגדרתה בחוק התגמולים לנפגעי פעולות איבה, והיא מספיקה לבדה. זכויות לפי חוקים אחרים אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "casualtyOfRoadAccident": "Bool",
+    "duringMilitaryService": "Bool",
+    "becauseOfService": "Bool",
+    "hostileActInjury": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(casualtyOfRoadAccident and ((duringMilitaryService and becauseOfService) or hostileActInjury)) and not otherArrangement",
+  "requires": "casualtyOfRoadAccident",
+  "examples": [
+    {
+      "input": {
+        "casualtyOfRoadAccident": true,
+        "duringMilitaryService": true,
+        "becauseOfService": true,
+        "hostileActInjury": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "casualtyOfRoadAccident": false,
+        "duringMilitaryService": true,
+        "becauseOfService": true,
+        "hostileActInjury": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "casualtyOfRoadAccident": true,
+        "duringMilitaryService": false,
+        "becauseOfService": true,
+        "hostileActInjury": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "casualtyOfRoadAccident": true,
+        "duringMilitaryService": true,
+        "becauseOfService": false,
+        "hostileActInjury": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "casualtyOfRoadAccident": true,
+        "duringMilitaryService": false,
+        "becauseOfService": false,
+        "hostileActInjury": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "casualtyOfRoadAccident": true,
+        "duringMilitaryService": true,
+        "becauseOfService": true,
+        "hostileActInjury": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

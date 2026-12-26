@@ -1,0 +1,71 @@
+{
+  "source": "R2978932L110:fa38c428f1224985204a0899777605ef156c9bc0dc09437e6b82dfc6d18e0e4b",
+  "quote": "בתוך 30 ימים ממועד קבלת ההודעה על החיוב",
+  "effect": "An appeal against the charge is within the 30-day statutory limit.",
+  "limits": "Covers only the charge branch of §12ב(א) (a person who disputes a charge). The other branch, a person who feels harmed by the concession holder's exercise of powers under §12, is not modeled, and its clock runs from the exercise date. Assumes the notice of charge was actually received. Day counting (calendar days, inclusion of the start day, weekends or holidays) is not specified in this passage and is not modeled. Does not decide whether the appeal succeeds, whether the charge is valid, or whether a court may extend the period. Other procedure in the Administrative Tribunals Law (חוק בתי דין מינהליים) is not modeled. Fictional examples only.",
+  "facts": {
+    "disputesCharge": "Bool",
+    "noticeReceived": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "disputesCharge and noticeReceived and daysSinceNotice <= 30",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": false,
+        "noticeReceived": true,
+        "daysSinceNotice": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "noticeReceived": false,
+        "daysSinceNotice": 5
+      },
+      "supports": false
+    }
+  ]
+}

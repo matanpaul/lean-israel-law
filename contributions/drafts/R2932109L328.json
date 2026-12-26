@@ -1,0 +1,79 @@
+{
+  "source": "R2932109L328:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "(ב) מנהל המעון ידווח בכתב בתוך 24 שעות למפקח, לממונה ולאחראי על תחום התפתחות הילד במשרד הבריאות לפי [[טופס 5 שבתוספת הראשונה]], על כל מקרה מוות או תאונה או אירוע חריג אחר שקרה במעון.",
+  "effect": "מנהל המעון איחר בדיווח הכתוב על האירוע.",
+  "limits": "נבדקת רק תקנת משנה (ב). reportableEvent מציין מוות, תאונה או אירוע חריג אחר שקרה במעון. reportedToAll מציין שנמסר דיווח בכתב, לפי הטופס שבתוספת, למפקח, לממונה ולאחראי על תחום התפתחות הילד במשרד הבריאות. hoursSinceEvent הוא מספר השעות מהאירוע; המועד הוא 24. הדיווח הטלפוני המיידי והתיוק אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reportableEvent": "Bool",
+    "reportedToAll": "Bool",
+    "hoursSinceEvent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reportableEvent and not reportedToAll and hoursSinceEvent > 24) and not otherArrangement",
+  "requires": "reportableEvent",
+  "examples": [
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": false,
+        "hoursSinceEvent": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableEvent": false,
+        "reportedToAll": false,
+        "hoursSinceEvent": 25,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": true,
+        "hoursSinceEvent": 25,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": false,
+        "hoursSinceEvent": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": false,
+        "hoursSinceEvent": 23,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": false,
+        "hoursSinceEvent": 26,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableEvent": true,
+        "reportedToAll": false,
+        "hoursSinceEvent": 25,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

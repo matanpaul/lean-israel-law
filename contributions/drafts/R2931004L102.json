@@ -1,0 +1,151 @@
+{
+  "source": "R2931004L102:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": ": (א) גורם מכיר יהיה איש מקצוע או צוות של אנשי מקצוע, שמתקיימים בו התנאים שקבע השר בתקנות, ובכלל זה לעניין כשירות וניסיון מקצועי נדרש בתחום המוגבלויות, ובלבד שהשר הסמיך אותו כגורם מכיר לעניין זה.\n: (ב) השר רשאי לקבוע כי גורם שנתונה לו סמכות לפי דין יהיה גורם מכיר, אף אם לא מתקיימים בו התנאים שקבע לפי סעיף קטן (א).",
+  "effect": "Tests whether a body is a recognising body under section 11. It is one if it is a professional or team that meets the conditions set in the Minister's regulations and was authorised by the Minister as a recognising body, or if it holds authority under law and the Minister determined it will be a recognising body, even without those conditions.",
+  "limits": "Sufficient condition only; a false result leaves other routes open. In particular, section 1 also makes a diagnosis committee (ועדת אבחון) a recognising body for a person with intellectual-developmental disability, which is not tested here. meetsMinisterRegulationConditions covers all the conditions set in regulations under subsection (a), including the required qualification and professional experience in the field of disabilities; no regulations were read, and their approval and consultation under section 39(d) are assumed. The authorisation 'for this matter' is read as authorisation of this same body to act as a recognising body; limits by disability type are not tested. Subsection (b) speaks of a body holding authority under law, so the draft does not require that body to be a professional or team, or to have a separate authorisation under subsection (a). Which authority under law qualifies is not tested. The determination must be about this same body. actingDay is the day the body acts as a recognising body and commencementDay the day the Law starts under section 42 (18 months from publication), both as day numbers on one running count; the caller supplies the latter. A true result does not show that any recognition decision is valid.",
+  "facts": {
+    "actingDay": "Nat",
+    "commencementDay": "Nat",
+    "isProfessionalOrTeamOfProfessionals": "Bool",
+    "meetsMinisterRegulationConditions": "Bool",
+    "ministerAuthorisedItAsRecogniser": "Bool",
+    "holdsAuthorityUnderLaw": "Bool",
+    "ministerDeterminedItWillBeRecogniser": "Bool"
+  },
+  "when": "actingDay >= commencementDay and ((isProfessionalOrTeamOfProfessionals and meetsMinisterRegulationConditions and ministerAuthorisedItAsRecogniser) or (holdsAuthorityUnderLaw and ministerDeterminedItWillBeRecogniser))",
+  "requires": "actingDay >= commencementDay and (ministerAuthorisedItAsRecogniser or ministerDeterminedItWillBeRecogniser)",
+  "examples": [
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": true,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": false,
+        "ministerAuthorisedItAsRecogniser": true,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": false,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": true,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": false,
+        "meetsMinisterRegulationConditions": false,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": true,
+        "ministerDeterminedItWillBeRecogniser": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": false,
+        "meetsMinisterRegulationConditions": false,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": true,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": false,
+        "meetsMinisterRegulationConditions": false,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 100,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": true,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 99,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": true,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 99,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": false,
+        "meetsMinisterRegulationConditions": false,
+        "ministerAuthorisedItAsRecogniser": false,
+        "holdsAuthorityUnderLaw": true,
+        "ministerDeterminedItWillBeRecogniser": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingDay": 101,
+        "commencementDay": 100,
+        "isProfessionalOrTeamOfProfessionals": true,
+        "meetsMinisterRegulationConditions": true,
+        "ministerAuthorisedItAsRecogniser": true,
+        "holdsAuthorityUnderLaw": false,
+        "ministerDeterminedItWillBeRecogniser": false
+      },
+      "supports": true
+    }
+  ]
+}

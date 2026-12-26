@@ -1,0 +1,161 @@
+{
+  "source": "R2953051L209:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "הרשות תערוך ותגיש לשר ולשר האוצר, לא יאוחר משישה חודשים מתום כל שנה, דין וחשבון לענין ביצוע התקציב ולענין הכנסות הרשות והוצאותיה, באותה שנה",
+  "effect": "Tests whether the Authority has missed the §31(a) time limit for submitting its annual report on one year to the Minister and to the Minister of Finance: the effective last day has passed without the report having reached both of them.",
+  "limits": "All facts concern the Authority's report on one year. The rule reads that year as 1 January to 31 December; reportYear is its number. Other days are calendar dates written yyyymmdd. lastDay is the effective last day for submitting: 30 June of the following year, or a later day if rest-day or other timing rules move it; the rule does not compute that move and claims nothing for an earlier lastDay. ministerDay and financeDay are the days on which a report for that year covering both budget execution and the Authority's income and expenditure was submitted to the Minister of Transport and Road Safety and to the Minister of Finance respectively; 0 means not submitted by observationDay. observationDay is the day the question is asked. wordingInForce means §31(a) as staged applied to that year; the commencement order is not in the source. Not tested: the copy to the Knesset Economics Committee (whether the six-month limit also covers it is left open), §31(b), the reports under §§9 and 10, the adequacy of the report and any consequence of lateness.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "reportYear": "Nat",
+    "lastDay": "Nat",
+    "ministerDay": "Nat",
+    "financeDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "wordingInForce and lastDay >= reportYear * 10000 + 10630 and observationDay > lastDay and (ministerDay == 0 or ministerDay > lastDay or financeDay == 0 or financeDay > lastDay)",
+  "requires": "lastDay >= reportYear * 10000 + 10630 and observationDay > lastDay",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 20260630,
+        "financeDay": 20260630,
+        "observationDay": 20260701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 20260301,
+        "financeDay": 20260301,
+        "observationDay": 20260701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 20260701,
+        "financeDay": 20260601,
+        "observationDay": 20260702
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 20260601,
+        "financeDay": 20260701,
+        "observationDay": 20260702
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 0,
+        "financeDay": 20260601,
+        "observationDay": 20260701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 20260601,
+        "financeDay": 0,
+        "observationDay": 20260701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260630
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260629,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260702,
+        "ministerDay": 20260702,
+        "financeDay": 20260702,
+        "observationDay": 20260703
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2025,
+        "lastDay": 20260702,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260703
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "reportYear": 2025,
+        "lastDay": 20260630,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "reportYear": 2026,
+        "lastDay": 20260630,
+        "ministerDay": 0,
+        "financeDay": 0,
+        "observationDay": 20260701
+      },
+      "supports": false
+    }
+  ]
+}

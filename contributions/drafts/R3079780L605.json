@@ -1,0 +1,95 @@
+{
+  "source": "R3079780L605:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "מתן הסכמה לנטילת תרופה שניתנת בשל אבחנה פסיכיאטרית, לפי המלצה של רופא מומחה בפסיכיאטריה או בפסיכיאטריה של הילד והמתבגר או של רופא מתמחה בתחומים כאמור במסגרת התמחותו;",
+  "effect": "העניין נמנה עם העניינים שבסמכות האומן.",
+  "limits": "medicationConsent מציין הסכמה לנטילת תרופה, ו-psychiatricDiagnosis שהתרופה ניתנת בשל אבחנה פסיכיאטרית. psychiatrist, childPsychiatrist ו-residentInField מציינים את הממליץ: מומחה בפסיכיאטריה, מומחה בפסיכיאטריה של הילד והמתבגר, או מתמחה בתחומים אלה במסגרת התמחותו; די באחד. הצורך הרפואי אינו נבדק. הגבלת סמכות האומן לפי סעיף 43(ב), התנגדות הורה וחובת היידוע הן הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "medicationConsent": "Bool",
+    "psychiatricDiagnosis": "Bool",
+    "psychiatrist": "Bool",
+    "childPsychiatrist": "Bool",
+    "residentInField": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(medicationConsent and psychiatricDiagnosis and (psychiatrist or childPsychiatrist or residentInField)) and not otherArrangement",
+  "requires": "medicationConsent",
+  "examples": [
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": true,
+        "childPsychiatrist": false,
+        "residentInField": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicationConsent": false,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": true,
+        "childPsychiatrist": false,
+        "residentInField": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": false,
+        "psychiatrist": true,
+        "childPsychiatrist": false,
+        "residentInField": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": false,
+        "childPsychiatrist": false,
+        "residentInField": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": false,
+        "childPsychiatrist": true,
+        "residentInField": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": false,
+        "childPsychiatrist": false,
+        "residentInField": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicationConsent": true,
+        "psychiatricDiagnosis": true,
+        "psychiatrist": true,
+        "childPsychiatrist": false,
+        "residentInField": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

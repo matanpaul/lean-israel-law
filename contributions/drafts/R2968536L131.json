@@ -1,0 +1,187 @@
+{
+  "source": "R2968536L131:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "נפגעים אלה אינם זכאים לפיצויים לפי חוק זה:\n: (1) מי שגרם לתאונה במתכוון;\n: (2) מי שנהג ברכב תוך הפרת [[סימן ה'1 לפרק יא לחוק העונשין|החוק לתיקון דיני העונשין (שימוש ברכב ללא רשות), תשכ\"ד-1964]], וכן מי שהיה מצוי ברכב ביודעו שנוהגים בו כאמור;\n: (3) מי שנהג ברכב כשאין לו רשיון לנהוג בו, למעט רשיון שפקע מחמת אי תשלום אגרה או מחמת הגבלה שהוטלה לפי [[פרק ו'1 לחוק ההוצאה לפועל, התשכ\"ז-1967]];\n: (4) מי שהרכב שימש לו, או סייע בידו, לביצוע פשע;\n: (5) מי שנהג ברכב ללא ביטוח לפי [[פקודת הביטוח]], או כשהביטוח שהיה לו לא כיסה את שימושו ברכב;\n: (6) בעל הרכב או המחזיק בו, שהתיר לאחר לנהוג ברכב כשאין לו ביטוח לפי [[פקודת הביטוח]] או כשהביטוח שיש לו אינו מכסה את החבות הנדונה ושנפגע בתאונת דרכים שאירעה באותה נהיגה, בין בהיותו ברכב ובין מחוצה לו.",
+  "effect": "הנפגע אינו זכאי לפיצויים לפי חוק זה.",
+  "limits": "injuredClaimant מציין נפגע התובע בעצמו; תלויים מוסדרים בסעיף 7ב. causedDeliberately מתאים לפסקה (1); unauthorisedUse לנהיגה ללא רשות או להימצאות ברכב ביודעין לפי (2); droveUnlicensed לנהיגה בלי רישיון לפי (3), ו-licenceLapseExcused לרישיון שפקע רק מחמת אי תשלום אגרה או הגבלה של ההוצאה לפועל; usedForFelony לרכב ששימש או סייע לביצוע פשע לפי (4); droveUninsured לנהיגה בלי ביטוח המכסה את השימוש לפי (5), ו-protectedPermittedDriver לנהג בהיתר שסעיף 7א מזכה אותו לתבוע מהקרן; ownerAllowedUninsured לבעלים או למחזיק שהתיר נהיגה בלי ביטוח מכסה ונפגע באותה נהיגה לפי (6). די באחת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "injuredClaimant": "Bool",
+    "causedDeliberately": "Bool",
+    "unauthorisedUse": "Bool",
+    "droveUnlicensed": "Bool",
+    "licenceLapseExcused": "Bool",
+    "usedForFelony": "Bool",
+    "droveUninsured": "Bool",
+    "protectedPermittedDriver": "Bool",
+    "ownerAllowedUninsured": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(injuredClaimant and (causedDeliberately or unauthorisedUse or (droveUnlicensed and not licenceLapseExcused) or usedForFelony or (droveUninsured and not protectedPermittedDriver) or ownerAllowedUninsured)) and not otherArrangement",
+  "requires": "injuredClaimant",
+  "examples": [
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": true,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": false,
+        "causedDeliberately": true,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": true,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": true,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": true,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": true,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": true,
+        "licenceLapseExcused": true,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": false,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": true,
+        "protectedPermittedDriver": true,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuredClaimant": true,
+        "causedDeliberately": true,
+        "unauthorisedUse": false,
+        "droveUnlicensed": false,
+        "licenceLapseExcused": false,
+        "usedForFelony": false,
+        "droveUninsured": false,
+        "protectedPermittedDriver": false,
+        "ownerAllowedUninsured": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

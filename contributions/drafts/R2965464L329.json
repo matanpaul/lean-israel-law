@@ -1,0 +1,97 @@
+{
+  "source": "R2965464L329:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "רישום באתר האינטרנט, יתקיים בתקופה הקבועה [[בתקנה 5]]; לאחר מועד הרישום כאמור, לא יתקיים רישום באתר האינטרנט.",
+  "effect": "Tests whether regulation 44B rules out a registration on a local education authority's website on a given day, because that day is outside the regulation 5 registration period.",
+  "limits": "All three numbers are days on one running day count (a larger number is later). shevatFirstDay is 1 Shevat of the year before the school year the registration is for; registrationDay is the day the website registration is made; periodLastDay is the effective last day of that same period, including any lawful extension. The rule claims nothing if periodLastDay is less than 19 days after 1 Shevat (20 days counting 1 Shevat as the first). Whether the statutory last day is 20 or 21 Shevat, and whether a rest day moves it, is decided outside the rule. Days before 1 Shevat are treated as outside the period, from the opening words; the express ban in the second clause speaks of later days. A false result does not mean website registration is allowed: the permit (44A), registration zones (44C) and excluded chapters (44I) are not tested. It does not decide the effect of a registration already made outside the period, or the principal's duty under regulation 6(f) to register a late arrival at the school. Assumes the chapter, added by a 5767 amendment, is in force on the days tested; the source gives no commencement date.",
+  "facts": {
+    "websiteRegistration": "Bool",
+    "shevatFirstDay": "Nat",
+    "periodLastDay": "Nat",
+    "registrationDay": "Nat"
+  },
+  "when": "websiteRegistration and periodLastDay >= shevatFirstDay + 19 and (registrationDay < shevatFirstDay or registrationDay > periodLastDay)",
+  "requires": "registrationDay < shevatFirstDay or registrationDay > shevatFirstDay + 19",
+  "examples": [
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 1020
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 1019
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 1010
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1021,
+        "registrationDay": 1021
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1021,
+        "registrationDay": 1022
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "websiteRegistration": true,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1018,
+        "registrationDay": 1020
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "websiteRegistration": false,
+        "shevatFirstDay": 1000,
+        "periodLastDay": 1019,
+        "registrationDay": 1020
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3024225L544:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "הוא רשאי להחזיק בקטין ולקבוע את מקום מגוריו",
+  "effect": "A sole guardian of a minor may set the minor's place of residence.",
+  "limits": "Covers only the residence power in the first sentence of §38 for a minor. Assumes the person is a validly appointed guardian (§37 consent) and that 'minor' means under 18 under the Age of Majority Law, which is outside the passage. Joint guardians are excluded because §46(1)-(2) requires agreement or court approval for joint decisions, so the rule does not apply there. Treats any court limitation of the guardian's functions as blocking the power, though the scope of a limitation is not analysed. Does not model the duty to care for the minor, the duty to protect property, §44 court instructions, child welfare or custody law, or the extension to incapacitated persons ('והוא הדין, בשינויים המחוייבים'). Whether the minor must be consulted is not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "isMinorGuardian": "Bool",
+    "soleGuardian": "Bool",
+    "courtLimitedRole": "Bool",
+    "minorAge": "Nat"
+  },
+  "when": "isMinorGuardian and soleGuardian and not courtLimitedRole and minorAge < 18",
+  "requires": "minorAge < 18",
+  "examples": [
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": true,
+        "courtLimitedRole": false,
+        "minorAge": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": true,
+        "courtLimitedRole": true,
+        "minorAge": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinorGuardian": false,
+        "soleGuardian": true,
+        "courtLimitedRole": false,
+        "minorAge": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": false,
+        "courtLimitedRole": false,
+        "minorAge": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": true,
+        "courtLimitedRole": false,
+        "minorAge": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": true,
+        "courtLimitedRole": false,
+        "minorAge": 17
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMinorGuardian": true,
+        "soleGuardian": true,
+        "courtLimitedRole": false,
+        "minorAge": 0
+      },
+      "supports": true
+    }
+  ]
+}

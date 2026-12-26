@@ -1,0 +1,79 @@
+{
+  "source": "R3098664L575:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "יגישו לשר הבריאות תכנית המפרטת את דרכי הנגשתם של שירותי הבריאות הניתנים על ידם, ושל מקומות ציבוריים שבהם ניתנים שירותי בריאות, עד תום שישה חודשים מיום פרסום התקנות",
+  "effect": "A large health provider must submit its accessibility plan to the Health Minister within six months of the regulations' publication.",
+  "limits": "Models only the six-month filing window in the first clause of §19יט. 'Large provider' is reduced to two inputs: a hospital or HMO, or a provider the Minister designated under §19כו. The designation rule itself is not modeled. Assumes the §19יז regulations were published on the date counted in monthsSincePublication. Month counting is approximated in whole months. The rule does not state the plan's content or the consultation and approval steps, which are omitted. It also does not model §19כ transitional schedules, the extension order, or any late-filing consequence, so a later deadline may apply to a given body. Supports is true only inside the window; a missed deadline is not modeled as a failure of the duty.",
+  "facts": {
+    "isHospitalOrHMO": "Bool",
+    "designatedByMinister": "Bool",
+    "regulationsPublished": "Bool",
+    "monthsSincePublication": "Nat"
+  },
+  "when": "(isHospitalOrHMO or designatedByMinister) and regulationsPublished and monthsSincePublication <= 6",
+  "requires": "regulationsPublished",
+  "examples": [
+    {
+      "input": {
+        "isHospitalOrHMO": true,
+        "designatedByMinister": false,
+        "regulationsPublished": true,
+        "monthsSincePublication": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": false,
+        "designatedByMinister": true,
+        "regulationsPublished": true,
+        "monthsSincePublication": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": true,
+        "designatedByMinister": false,
+        "regulationsPublished": true,
+        "monthsSincePublication": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": true,
+        "designatedByMinister": false,
+        "regulationsPublished": true,
+        "monthsSincePublication": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": false,
+        "designatedByMinister": false,
+        "regulationsPublished": true,
+        "monthsSincePublication": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": true,
+        "designatedByMinister": false,
+        "regulationsPublished": false,
+        "monthsSincePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHospitalOrHMO": false,
+        "designatedByMinister": true,
+        "regulationsPublished": true,
+        "monthsSincePublication": 0
+      },
+      "supports": true
+    }
+  ]
+}

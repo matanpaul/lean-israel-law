@@ -1,0 +1,128 @@
+{
+  "source": "R2970208L141:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "לא יינתן אישור כאמור אלא לאחר שחלפו 24 שעות ממועד מתן ההודעה",
+  "effect": "Approval of a temporary decision maker for this patient may not yet be given. The test is that fewer than 24 hours have passed since the social worker was notified of an intended application to appoint another person as the patient's medical guardian.",
+  "limits": "Only the first branch of s.14ב(ו)(1), where no approval had been given when the notice was given. The 24-hour suspension of an approval already given, the bar and the expiry once an application has been filed ((ו)(2)) and the expiry when a guardian is appointed or a lasting power of attorney takes effect ((ו)(3)) are not modelled. A false result therefore does not mean that approval may be given; s.14א(ב) has its own conditions. All facts are about one patient and one notice. Several notices, and whether each starts a new 24 hours, are not modelled. noticeByListedPerson: the notice came from the patient, a family member listed in s.14ב(א) (spouse, child, parent or sibling), or the Attorney General or the Attorney General's representative. Whether a family member giving notice must be an adult is open and left to that judgment. noticeToSocialWorker: it was given to the social worker of the medical institution. intendedGuardianApplication: it announces an intention to apply to appoint another person as the patient's guardian for medical matters because of an urgent medical need. hoursSinceNotice: whole hours completed from the time the notice was given to the time the approval would be given. approvalGivenBeforeNotice: a temporary decision maker approval for this patient had already been given when the notice was given. provisionInForce: the cited wording was in force at the time; the section heading marks a תשפ\"ד amendment whose commencement is not in this source.",
+  "facts": {
+    "provisionInForce": "Bool",
+    "noticeByListedPerson": "Bool",
+    "noticeToSocialWorker": "Bool",
+    "intendedGuardianApplication": "Bool",
+    "approvalGivenBeforeNotice": "Bool",
+    "hoursSinceNotice": "Nat"
+  },
+  "when": "provisionInForce and noticeByListedPerson and noticeToSocialWorker and intendedGuardianApplication and not approvalGivenBeforeNotice and hoursSinceNotice < 24",
+  "requires": "not approvalGivenBeforeNotice and hoursSinceNotice < 24",
+  "examples": [
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": false,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": false,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": false,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": true,
+        "hoursSinceNotice": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": false,
+        "noticeByListedPerson": true,
+        "noticeToSocialWorker": true,
+        "intendedGuardianApplication": true,
+        "approvalGivenBeforeNotice": false,
+        "hoursSinceNotice": 2
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L3688:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א1)(1) מעסיק או מי שמשלם פנסיה מוקדמת יגיש למוסד באופן מקוון, כפי שיורה המוסד, דין וחשבון על שכר עבודה או על פנסיה מוקדמת כהגדרתה [[בסעיף 345ב(א)]] ששילם למי שבעדו הוא חייב או היה חייב בתשלום דמי ביטוח לפי [[סעיף 342(ב)]], במועדים אלה:\n::: (א) עד יום 18 ביולי בכל שנה - לגבי החודשים ינואר עד יוני של אותה שנה;\n::: (ב) עד יום 18 בינואר בכל שנה - לגבי החודשים ינואר עד דצמבר של השנה שקדמה לה;\n::: (ג) עד יום 30 באפריל בכל שנה - לגבי שנת המס שקדמה לה; ניתנה לכלל המעסיקים ארכה להגשת דוח לפי [[סעיף 166 לפקודת מס הכנסה]], יוארך המועד להגשת דין וחשבון לפי פסקת משנה זו בהתאם.",
+  "effect": "המעסיק איחר בהגשת הדוח המקוון.",
+  "limits": "נבדק רק סעיף קטן (א1), פסקה (1). reportingPayer מציין מעסיק או משלם פנסיה מוקדמת שחייב בדוח. filedOnline מציין שהדוח הוגש באופן מקוון עד היום הנבדק. daysAfterDeadline הוא מספר הימים שחלפו מהמועד שחל על אותו דוח: 18 ביולי, 18 בינואר או 30 באפריל, לרבות ארכה, ואפס ביום המועד. הדיווח החודשי ודחייה בשל ימי מנוחה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reportingPayer": "Bool",
+    "filedOnline": "Bool",
+    "daysAfterDeadline": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reportingPayer and not filedOnline and daysAfterDeadline > 0) and not otherArrangement",
+  "requires": "reportingPayer",
+  "examples": [
+    {
+      "input": {
+        "reportingPayer": true,
+        "filedOnline": false,
+        "daysAfterDeadline": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingPayer": false,
+        "filedOnline": false,
+        "daysAfterDeadline": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingPayer": true,
+        "filedOnline": true,
+        "daysAfterDeadline": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingPayer": true,
+        "filedOnline": false,
+        "daysAfterDeadline": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingPayer": true,
+        "filedOnline": false,
+        "daysAfterDeadline": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingPayer": true,
+        "filedOnline": false,
+        "daysAfterDeadline": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

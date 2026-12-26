@@ -1,0 +1,79 @@
+{
+  "source": "R2984883L65:25a93fcfc1a9d27711c75a691c58b8a0e2137af1d4b74ee695d8070c5b857468",
+  "quote": "(א) על אף הוראות [[סעיף 77 לפקודת התעבורה]], מועצה של רשות מקומית רשאית להתקין חוקי עזר לעניין הסמכות האמורה [[בסעיף 4(א)(5)]], שבהם יוסדרו נושאים אלה לגבי רכב או חלק מהרכב, לפי העניין:\n:: (1) אופן התפיסה או ההרחקה;\n:: (2) אופן ההחסנה;\n:: (3) הנסיבות והתנאים לשחרורו מהחסנה, למכירתו או לסילוקו בדרך אחרת, ובלבד שלא יימכר או יסולק אלא בחלוף 60 ימים מיום תפיסתו, ולאחר שנעשה מאמץ סביר לאיתור בעל הרכב;",
+  "effect": "אסור למכור את הרכב שנתפס או לסלקו.",
+  "limits": "נבדקת רק פסקה (3) של סעיף קטן (א), כגבול לתוכן של חוק העזר. seizedVehicle מציין רכב שנתפס לפי הסמכות שבסעיף 4(א)(5). daysSinceSeizure הוא מספר הימים מיום התפיסה; נדרש שיחלפו 60. reasonableOwnerSearch מציין שנעשה מאמץ סביר לאתר את בעל הרכב. שני התנאים נדרשים. היום ה-60 עצמו אינו מוכרע כאיסור. תוכן חוק העזר, אגרות ושחרור הרכב אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "seizedVehicle": "Bool",
+    "daysSinceSeizure": "Nat",
+    "reasonableOwnerSearch": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(seizedVehicle and (daysSinceSeizure < 60 or not reasonableOwnerSearch)) and not otherArrangement",
+  "requires": "seizedVehicle",
+  "examples": [
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 59,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedVehicle": false,
+        "daysSinceSeizure": 59,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 60,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 61,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 58,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 60,
+        "reasonableOwnerSearch": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedVehicle": true,
+        "daysSinceSeizure": 59,
+        "reasonableOwnerSearch": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

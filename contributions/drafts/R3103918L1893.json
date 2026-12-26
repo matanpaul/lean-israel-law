@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L1893:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) תנאי לקביעת אי-כושר להשתכר הוא שנקבעה למבוטח נכות רפואית, לפי מבחנים, תנאים וכללים שקבע השר (בסעיף זה - המבחנים), בשיעור של 60% לפחות, ואולם אם נקבעה למבוטח לפי המבחנים נכות רפואית בשל ליקוי יחיד בשיעור של 25% לפחות, יהיה התנאי לקביעת אי כושר להשתכר - קביעת נכות רפואית, לפי המבחנים, בשיעור של 40% לפחות.",
+  "effect": "מתקיים תנאי הנכות הרפואית לקביעת אי-כושר להשתכר.",
+  "limits": "נבדק רק סעיף קטן (א). setByTests מציין שהנכות הרפואית נקבעה לפי המבחנים, התנאים והכללים שקבע השר. medicalPercent הוא שיעורה הכולל; הכלל הוא 60 לפחות. highestSinglePercent הוא השיעור הגבוה שנקבע בשל ליקוי יחיד; אם הוא 25 לפחות, די בנכות כוללת של 40. הפחתת השיעורים בתקנות לפי (ד) היא הסדר אחר. עמידה בתנאי אינה מוכיחה אי-כושר או זכאות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "setByTests": "Bool",
+    "medicalPercent": "Nat",
+    "highestSinglePercent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(setByTests and (medicalPercent >= 60 or (highestSinglePercent >= 25 and medicalPercent >= 40))) and not otherArrangement",
+  "requires": "setByTests",
+  "examples": [
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 60,
+        "highestSinglePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByTests": false,
+        "medicalPercent": 60,
+        "highestSinglePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 59,
+        "highestSinglePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 61,
+        "highestSinglePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 40,
+        "highestSinglePercent": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 39,
+        "highestSinglePercent": 25,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 40,
+        "highestSinglePercent": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 41,
+        "highestSinglePercent": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 40,
+        "highestSinglePercent": 26,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByTests": true,
+        "medicalPercent": 60,
+        "highestSinglePercent": 20,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

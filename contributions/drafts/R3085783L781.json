@@ -1,0 +1,77 @@
+{
+  "source": "R3085783L781:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "משווק רכב ידווח לקונה על נזק שנגרם לרכב לפני מסירת החזקה בו לקונה, ובכלל זה נזק שתוקן; השר, באישור הוועדה, יקבע הוראות לעניין סוג הנזק שעליו נדרש לדווח ולעניין אופן הדיווח לקונה.",
+  "effect": "משווק הרכב חייב לדווח לקונה על הנזק.",
+  "limits": "vehicleMarketer מציין משווק רכב. damageBeforeHandover מציין נזק שנגרם לרכב לפני מסירת החזקה לקונה, גם אם תוקן. reportableType מציין שהנזק הוא מסוג שעליו נדרש לדווח; אם השר קבע הוראות על סוגי נזק, הסיווג נעשה לפיהן. alreadyReported מציין שהמשווק כבר דיווח לקונה על אותו נזק. אופן הדיווח אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleMarketer": "Bool",
+    "damageBeforeHandover": "Bool",
+    "reportableType": "Bool",
+    "alreadyReported": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleMarketer and damageBeforeHandover and reportableType and not alreadyReported) and not otherArrangement",
+  "requires": "vehicleMarketer",
+  "examples": [
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "damageBeforeHandover": true,
+        "reportableType": true,
+        "alreadyReported": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleMarketer": false,
+        "damageBeforeHandover": true,
+        "reportableType": true,
+        "alreadyReported": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "damageBeforeHandover": false,
+        "reportableType": true,
+        "alreadyReported": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "damageBeforeHandover": true,
+        "reportableType": false,
+        "alreadyReported": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "damageBeforeHandover": true,
+        "reportableType": true,
+        "alreadyReported": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleMarketer": true,
+        "damageBeforeHandover": true,
+        "reportableType": true,
+        "alreadyReported": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

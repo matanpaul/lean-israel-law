@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L5805:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ימציא את רשיונו לרשות הרישוי תוך שבעה ימים מיום המסירה",
+  "effect": "Surrender of the license within seven days of service is timely under this rule.",
+  "limits": "Applies only where the holder was served a decision of disqualification or suspension under sections 51, 52 or 56 (and 69A) of the Ordinance, as the passage states. I did not check the Ordinance text itself. The default deadline is seven days from service. A shorter period set by the licensing authority is not modelled, so the rule conservatively does not support timeliness when shorterPeriodSet is true. Sections 555 to 557 (police, court and lost-license cases) and the appeal rule in subsection (ב) are omitted. Return of the license after the period, and the conditions the authority sets for it, are not covered. Assumes days are counted as plain calendar days from service. A failed test leaves other grounds open.",
+  "facts": {
+    "decisionServed": "Bool",
+    "surrenderDay": "Nat",
+    "shorterPeriodSet": "Bool"
+  },
+  "when": "decisionServed and surrenderDay <= 7 and not shorterPeriodSet",
+  "requires": "decisionServed",
+  "examples": [
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 7,
+        "shorterPeriodSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 8,
+        "shorterPeriodSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 0,
+        "shorterPeriodSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 3,
+        "shorterPeriodSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionServed": false,
+        "surrenderDay": 2,
+        "shorterPeriodSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 10,
+        "shorterPeriodSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionServed": true,
+        "surrenderDay": 1,
+        "shorterPeriodSet": false
+      },
+      "supports": true
+    }
+  ]
+}

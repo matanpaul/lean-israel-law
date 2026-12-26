@@ -1,0 +1,71 @@
+{
+  "source": "R3085783L248:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "בעל רישיון יודיע למנהל על כל שינוי שחל לגביו, הנוגע לתנאים לקבלת הרישיון או לעילות לסירוב לתת רישיון, בתוך 15 ימים מהיום שבו חל השינוי.",
+  "effect": "The licensee fails the 15-day notice duty for a relevant change.",
+  "limits": "Only the notice duty is formalized, not any sanction. 'Relevant change' is a judgment: a change to the conditions for obtaining the license or to the grounds for refusing it. This section does not define those conditions; they come from other provisions of the Act and its regulations. daysUntilNotice counts days from the change to the notice, or to the evaluation date if no notice has been given yet. The section does not say whether 'ימים' means calendar days, nor whether the day of the change itself counts; the draft assumes calendar days and that day 15 is still timely. Late notice is treated as a failure, since the duty is to notify within 15 days. Other duties (§16 reporting on request, §18 license display) are not modeled. Assumes the person is the licensee under the Act.",
+  "facts": {
+    "isLicensee": "Bool",
+    "relevantChange": "Bool",
+    "daysUntilNotice": "Nat"
+  },
+  "when": "isLicensee and relevantChange and daysUntilNotice > 15",
+  "requires": "isLicensee",
+  "examples": [
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": true,
+        "daysUntilNotice": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": true,
+        "daysUntilNotice": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": true,
+        "daysUntilNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": true,
+        "daysUntilNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": false,
+        "daysUntilNotice": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensee": false,
+        "relevantChange": true,
+        "daysUntilNotice": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensee": true,
+        "relevantChange": true,
+        "daysUntilNotice": 1
+      },
+      "supports": false
+    }
+  ]
+}

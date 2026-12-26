@@ -1,0 +1,56 @@
+{
+  "source": "R3102746L5448:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יינתנו יותר מ-350 רישיונות לנסיעת שירות לגוף אחד",
+  "effect": "A licence grant that would leave one body with more than 350 service licences is barred.",
+  "limits": "Counts licences per 'body' as defined in the same paragraph (a corporation that filed applications, or a controlling party of such corporations); the input bodyLicences must already be aggregated under that definition, and it is assumed to include licences the body already holds. Applies on top of §495ד(ד)(5), which is not formalized here. The regional caps in §495ה(ב), the reduction mechanism in (ג), and the transfer extension in (ד) are omitted, so this draft does not decide whether a grant is allowed under those. Only the 350 national cap is modeled. Based on the 2006 amendment text (תשס\"ו-3) as pinned; later amendments not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "requestedGrant": "Bool",
+    "bodyLicences": "Nat"
+  },
+  "when": "requestedGrant and bodyLicences > 350",
+  "requires": "requestedGrant",
+  "examples": [
+    {
+      "input": {
+        "requestedGrant": true,
+        "bodyLicences": 351
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedGrant": true,
+        "bodyLicences": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedGrant": true,
+        "bodyLicences": 349
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedGrant": true,
+        "bodyLicences": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedGrant": true,
+        "bodyLicences": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedGrant": false,
+        "bodyLicences": 400
+      },
+      "supports": false
+    }
+  ]
+}

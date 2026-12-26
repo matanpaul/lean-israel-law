@@ -1,0 +1,176 @@
+{
+  "source": "R2996600L126:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(א) באין הסכמת הורה, רשאי בית משפט, לפי בקשת היועץ המשפטי לממשלה או נציגו, להכריז על ילד כבר־אימוץ, אם נוכח כי נתקיים אחד מאלה:\n:: (1) אין אפשרות סבירה לזהות את ההורה, למצאו או לברר דעתו לעניין פסקה זו, חזקה שאין אפשרות סבירה כאמור אם ננקטו הפעולות המפורטות להלן, ובלבד שלא ייעשה שימוש בפרטים שמסר הורה לפי [[סעיף 8ג(ב)]]:\n::: (א) בדיקה במרשם האוכלוסין;\n::: (ב) בדיקת מידע המצוי בידי רשויות הרווחה;\n::: (ג) בדיקת קיומן של פניות אל רשויות הרווחה מצד אדם הטוען כי הוא הורה הילד או קרוב משפחה של הילד;\n:: (2) ההורה הוא אבי הילד אך לא היה נשוי לאמו ולא הכיר בילד כילדו, או אם הכיר בו - הילד אינו גר עמו והוא סירב ללא סיבה סבירה לקבלו לבית מגוריו;\n:: (3) ההורה מת או הוכרז פסול דין או שאפוטרופסותו על הילד נשללה ממנו;\n:: (4) ההורה הפקיר את הילד או נמנע, ללא סיבה סבירה, מלקיים במשך ששה חדשים רצופים קשר אישי אתו;\n:: (5) ההורה נמנע, ללא סיבה סבירה, מלקיים במשך ששה חדשים רצופים את חובותיו כלפי הילד, כולם או עיקרם;",
+  "effect": "קיימת עילה שבית המשפט רשאי להכריז על פיה על הילד כבר אימוץ.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק העילות שבפסקאות (3), (4) ו-(5); שאר העילות אינן נבדקות, ולכן תוצאה שלילית אינה שוללת עילה אחרת. parentConsentMissing מציין שאין הסכמת הורה. requestedByAttorneyGeneral מציין בקשה של היועץ המשפטי לממשלה או נציגו. deadOrStripped מציין שההורה מת, הוכרז פסול דין או שאפוטרופסותו נשללה. abandoned מציין הפקרה. noContactMonths ו-noDutiesMonths הם מספר החודשים הרצופים המלאים בלי קשר אישי ובלי קיום החובות או עיקרן; נדרשים שישה, ו-reasonableCause מציין סיבה סבירה להימנעות. זו סמכות שבשיקול דעת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "parentConsentMissing": "Bool",
+    "requestedByAttorneyGeneral": "Bool",
+    "deadOrStripped": "Bool",
+    "abandoned": "Bool",
+    "noContactMonths": "Nat",
+    "noDutiesMonths": "Nat",
+    "reasonableCause": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(parentConsentMissing and requestedByAttorneyGeneral and (deadOrStripped or abandoned or ((noContactMonths >= 6 or noDutiesMonths >= 6) and not reasonableCause))) and not otherArrangement",
+  "requires": "parentConsentMissing and requestedByAttorneyGeneral",
+  "examples": [
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 6,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": false,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 6,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": false,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 6,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 6,
+        "noDutiesMonths": 0,
+        "reasonableCause": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 5,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 7,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 0,
+        "noDutiesMonths": 6,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 0,
+        "noDutiesMonths": 5,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 0,
+        "noDutiesMonths": 7,
+        "reasonableCause": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": true,
+        "abandoned": false,
+        "noContactMonths": 0,
+        "noDutiesMonths": 0,
+        "reasonableCause": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": true,
+        "noContactMonths": 0,
+        "noDutiesMonths": 0,
+        "reasonableCause": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentConsentMissing": true,
+        "requestedByAttorneyGeneral": true,
+        "deadOrStripped": false,
+        "abandoned": false,
+        "noContactMonths": 6,
+        "noDutiesMonths": 0,
+        "reasonableCause": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

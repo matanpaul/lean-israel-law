@@ -1,0 +1,87 @@
+{
+  "source": "R3102686L176:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(ג) לבקשת אדם, ימסור לו ספק שירות את הצהרת הנגישות בתוך 72 שעות מעת שהתבקש.",
+  "effect": "ספק השירות איחר במסירת הצהרת הנגישות.",
+  "limits": "נבדקת רק תקנת משנה (ג). clinicProvider מציין ספק שירות במרפאה עצמאית קיימת. statementRequested מציין שאדם ביקש את הצהרת הנגישות. delivered מציין שההצהרה נמסרה לו. hoursSinceRequest הוא מספר השעות מהבקשה, עד 72. נוסח ההצהרה, עדכונה ופרסומה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "clinicProvider": "Bool",
+    "statementRequested": "Bool",
+    "hoursSinceRequest": "Nat",
+    "delivered": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(clinicProvider and statementRequested and hoursSinceRequest > 72 and not delivered) and not otherArrangement",
+  "requires": "clinicProvider",
+  "examples": [
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": true,
+        "hoursSinceRequest": 73,
+        "delivered": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "clinicProvider": false,
+        "statementRequested": true,
+        "hoursSinceRequest": 73,
+        "delivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": false,
+        "hoursSinceRequest": 73,
+        "delivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": true,
+        "hoursSinceRequest": 73,
+        "delivered": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": true,
+        "hoursSinceRequest": 71,
+        "delivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": true,
+        "hoursSinceRequest": 72,
+        "delivered": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clinicProvider": true,
+        "statementRequested": true,
+        "hoursSinceRequest": 73,
+        "delivered": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

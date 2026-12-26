@@ -1,0 +1,364 @@
+{
+  "source": "R3081404L2483:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "אשפוז חולה שיקומי - ניתן עד 3 חדשים (ועדה מקצועית של קופת החולים תוכל לאשר הארכת התקופה).",
+  "effect": "Tests whether one day of an insured rehabilitation patient's hospitalisation is within item 23(1): inside the three months from admission, or inside an extension approved by the fund's professional committee.",
+  "limits": "All facts concern one patient and one hospitalisation. insuredResident means a resident covered by this law (§3(a)). soldierExcludedBySec55 means §55(a) takes this person outside the law (regular service, not unpaid compulsory service). inSec58WaitingPeriod means this person is in a §58 waiting period. entitledUnderOtherEnactment is about this same hospitalisation; givenInIsrael follows §3(d). rehabPatientStay means hospitalisation as a rehabilitation patient (חולה שיקומי), not as a nursing or geriatric long-term patient. stayDay is the day asked about, in calendar days, admission day = 1. threeMonthsLastDay is, on the same count, the last day of the three months from admission (89 to 92 by the calendar); another value claims nothing without an extension. extensionLastDay is, on the same count, the last day the committee's approval covers, and is read only when committeeApprovedExtension is true: a professional committee of this patient's fund approved extending this hospitalisation. The item does not say whether the three months run per admission or in total, so after an earlier rehabilitation stay for the same need (earlierStayForSameNeed) only an approved extension counts. Days are counted by the calendar, breaks included. wordingInForce is supplied. Timing of the approval, medical judgment, funding limits and payments are not tested. False does not show the day is uncovered.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "insuredResident": "Bool",
+    "soldierExcludedBySec55": "Bool",
+    "inSec58WaitingPeriod": "Bool",
+    "entitledUnderOtherEnactment": "Bool",
+    "givenInIsrael": "Bool",
+    "rehabPatientStay": "Bool",
+    "stayDay": "Nat",
+    "threeMonthsLastDay": "Nat",
+    "earlierStayForSameNeed": "Bool",
+    "committeeApprovedExtension": "Bool",
+    "extensionLastDay": "Nat"
+  },
+  "when": "wordingInForce and insuredResident and not soldierExcludedBySec55 and not inSec58WaitingPeriod and not entitledUnderOtherEnactment and givenInIsrael and rehabPatientStay and stayDay >= 1 and ((not earlierStayForSameNeed and threeMonthsLastDay >= 89 and threeMonthsLastDay <= 92 and stayDay <= threeMonthsLastDay) or (committeeApprovedExtension and stayDay <= extensionLastDay))",
+  "requires": "stayDay <= threeMonthsLastDay or committeeApprovedExtension",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 0,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 90,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 91,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 89,
+        "threeMonthsLastDay": 89,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 92,
+        "threeMonthsLastDay": 92,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 50,
+        "threeMonthsLastDay": 88,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 50,
+        "threeMonthsLastDay": 93,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 150,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": true,
+        "extensionLastDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 151,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": true,
+        "extensionLastDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 120,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 10,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": true,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 10,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": true,
+        "committeeApprovedExtension": true,
+        "extensionLastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": false,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": false,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": true,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": true,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": true,
+        "givenInIsrael": true,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "insuredResident": true,
+        "soldierExcludedBySec55": false,
+        "inSec58WaitingPeriod": false,
+        "entitledUnderOtherEnactment": false,
+        "givenInIsrael": false,
+        "rehabPatientStay": true,
+        "stayDay": 1,
+        "threeMonthsLastDay": 90,
+        "earlierStayForSameNeed": false,
+        "committeeApprovedExtension": false,
+        "extensionLastDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

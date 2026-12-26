@@ -1,0 +1,137 @@
+{
+  "source": "R2970208L245:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "הוגשה השגה לועדת האתיקה לפי סעיף קטן (א), תבדוק הועדה, על אף האמור [[בסעיף 22(ב)]], את פרוטוקול הדיון שהתקיים בועדת הבקרה והאיכות, המסמכים שהוכנו לשם הדיון ושנמסרו לה, סיכומיה, מסקנותיה והרשומות הרפואיות הנוגעות למטופל; מצאה ועדת האתיקה כי ממצאים עובדתיים לא תועדו כנדרש, תורה על תיעודם ברשומה רפואית, ותודיע על כך למטופל או לנציגו",
+  "effect": "On an objection by the patient or the patient's representative, if the ethics committee finds that a quality committee's factual finding about the patient was not recorded in the medical record as required, it must order it recorded and tell the patient or representative.",
+  "limits": "All facts concern one objection, one finding and one patient. patientOrRepresentativeObjected means this patient or the patient's representative filed an objection with an ethics committee under subsection (a), holding that factual findings were not recorded as section 22(e) requires. findingIsFactual excludes summaries, conclusions and the content of discussions. determinedByQualityCommittee means a quality and control committee within section 22(a) determined it. concernsThatPatient means it concerns this patient's condition, care or its results. ethicsCommitteeFoundNotRecorded means the ethics committee, after examining the material listed in subsection (b), found that this finding was not recorded as required. heardByChairAndTwoSpecialists reflects section 24(b): section 23 objections are heard by the chair and the two specialist physicians, not the six members. findingDay is the day the quality committee determined the finding and commencementDay the day the Law started (three months after publication, section 36), both day numbers on one count; the publication date is not in the source, so the caller supplies it. Leaving out earlier findings is a cautious reading; no transition rule appears. Not modelled: the District Court acting in the committee's place under section 24(c), the committee's access to the material despite section 22(b), the form and timing of the order and any time limit for objecting (none is stated here). A false result claims nothing.",
+  "facts": {
+    "patientOrRepresentativeObjected": "Bool",
+    "findingIsFactual": "Bool",
+    "determinedByQualityCommittee": "Bool",
+    "concernsThatPatient": "Bool",
+    "ethicsCommitteeFoundNotRecorded": "Bool",
+    "heardByChairAndTwoSpecialists": "Bool",
+    "findingDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "patientOrRepresentativeObjected and findingIsFactual and determinedByQualityCommittee and concernsThatPatient and ethicsCommitteeFoundNotRecorded and heardByChairAndTwoSpecialists and findingDay >= commencementDay",
+  "requires": "patientOrRepresentativeObjected and ethicsCommitteeFoundNotRecorded",
+  "examples": [
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 90,
+        "commencementDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 89,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": false,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": false,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": false,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": false,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": false,
+        "heardByChairAndTwoSpecialists": true,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientOrRepresentativeObjected": true,
+        "findingIsFactual": true,
+        "determinedByQualityCommittee": true,
+        "concernsThatPatient": true,
+        "ethicsCommitteeFoundNotRecorded": true,
+        "heardByChairAndTwoSpecialists": false,
+        "findingDay": 500,
+        "commencementDay": 90
+      },
+      "supports": false
+    }
+  ]
+}

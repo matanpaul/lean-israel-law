@@ -1,0 +1,77 @@
+{
+  "source": "R3085783L703:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מתווך בייבוא אישי לא יתווך בייבוא רכב שלא מתקיימים לגביו או לגבי מייבא הרכב בייבוא אישי התנאים למתן רישיון ייבוא לפי [[סעיף 33]] או אם הרכב נמצא כבר בנמל בישראל או במחסן רשוי כהגדרתו [[בפקודת המכס]].",
+  "effect": "אסור למתווך לתווך בייבוא הרכב.",
+  "limits": "personalImportBroker מציין מתווך בייבוא אישי. section33ConditionsMet מציין שלגבי הרכב וגם לגבי המייבא מתקיימים התנאים למתן רישיון ייבוא לפי סעיף 33. alreadyInPort מציין שהרכב כבר נמצא בנמל בישראל, ו-inBondedWarehouse שהוא במחסן רשוי כהגדרתו בפקודת המכס. די באחד המצבים כדי לאסור. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "personalImportBroker": "Bool",
+    "section33ConditionsMet": "Bool",
+    "alreadyInPort": "Bool",
+    "inBondedWarehouse": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(personalImportBroker and (not section33ConditionsMet or alreadyInPort or inBondedWarehouse)) and not otherArrangement",
+  "requires": "personalImportBroker",
+  "examples": [
+    {
+      "input": {
+        "personalImportBroker": true,
+        "section33ConditionsMet": false,
+        "alreadyInPort": false,
+        "inBondedWarehouse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalImportBroker": false,
+        "section33ConditionsMet": false,
+        "alreadyInPort": false,
+        "inBondedWarehouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "section33ConditionsMet": true,
+        "alreadyInPort": false,
+        "inBondedWarehouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "section33ConditionsMet": true,
+        "alreadyInPort": true,
+        "inBondedWarehouse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "section33ConditionsMet": true,
+        "alreadyInPort": false,
+        "inBondedWarehouse": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalImportBroker": true,
+        "section33ConditionsMet": false,
+        "alreadyInPort": false,
+        "inBondedWarehouse": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

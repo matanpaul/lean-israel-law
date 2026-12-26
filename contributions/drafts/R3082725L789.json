@@ -1,0 +1,247 @@
+{
+  "source": "R3082725L789:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל רשאי, בתקופת תוקפו של היתר הפעלה, לדרוש מבעל היתר ההפעלה לתקן את תכנית ההפעלה שאישר לפי הוראות [[סעיף 46ז(2)]], אם מצא כי הדבר נדרש לשם הפעלה תקינה וסדירה של מסילת הברזל המקומית שלגביה ניתן ההיתר ושמירה על בטיחותה, ולאחר שנתן לבעל היתר ההפעלה הזדמנות לטעון את טענותיו לעניין זה",
+  "effect": "Tests whether section 46יא(א) lets the Administrator, on the day of the demand, require an operating-permit holder to amend the approved operating plan of its local railway.",
+  "limits": "All facts concern one permit, its holder, the local railway it covers and one demand. demandToAmendApprovedPlan means the Administrator demands an amendment of the operating plan approved under section 46ז(2). Days are whole-day numbers counted from one common day zero. permitFirstDay and permitLastDay are the first and last days of the permit's validity, determined outside this rule, including any early end; how a suspension affects validity is part of that judgment. demandDay is the day of the demand. The two 'found' facts are the Administrator's own findings about that railway; their merits are not reviewed. The text joins proper and regular operation with keeping safety: the test claims the power only when both were found and leaves open whether one alone is enough. opportunityToArgueGiven means the holder was given a chance to argue about this amendment, on opportunityDay (ignored when false); it must be an earlier day than the demand, and the same day is not claimed. existingFranchisee means the holder is an existing franchisee as section 59 defines it; section 60(1) then requires the franchise terms to be considered (franchiseTermsConsidered) unless the Administrator was of the opinion that the public interest requires not doing so (publicInterestRequiresNotConsidering). The holder's duty to submit a written proposal, its approval, amendments the holder asks for under subsection (ב) and sanctions under section 46ט are not modelled. The commencement day of the 2011 amendment is not stated in this text. A false result only means this rule does not establish the power.",
+  "facts": {
+    "demandToAmendApprovedPlan": "Bool",
+    "permitFirstDay": "Nat",
+    "permitLastDay": "Nat",
+    "demandDay": "Nat",
+    "foundNeededForProperRegularOperation": "Bool",
+    "foundNeededForSafety": "Bool",
+    "opportunityToArgueGiven": "Bool",
+    "opportunityDay": "Nat",
+    "existingFranchisee": "Bool",
+    "franchiseTermsConsidered": "Bool",
+    "publicInterestRequiresNotConsidering": "Bool"
+  },
+  "when": "demandToAmendApprovedPlan and permitFirstDay <= demandDay and demandDay <= permitLastDay and foundNeededForProperRegularOperation and foundNeededForSafety and opportunityToArgueGiven and opportunityDay < demandDay and (not existingFranchisee or franchiseTermsConsidered or publicInterestRequiresNotConsidering)",
+  "requires": "opportunityDay < demandDay and demandDay <= permitLastDay",
+  "examples": [
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 1560,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 1500,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 1561,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 1500,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 100,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 99,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 99,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 90,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": false,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": false,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": false,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": false,
+        "opportunityDay": 200,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 230,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 240,
+        "existingFranchisee": false,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": true,
+        "franchiseTermsConsidered": true,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": true,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandToAmendApprovedPlan": true,
+        "permitFirstDay": 100,
+        "permitLastDay": 1560,
+        "demandDay": 230,
+        "foundNeededForProperRegularOperation": true,
+        "foundNeededForSafety": true,
+        "opportunityToArgueGiven": true,
+        "opportunityDay": 200,
+        "existingFranchisee": true,
+        "franchiseTermsConsidered": false,
+        "publicInterestRequiresNotConsidering": true
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "source": "R2933962L350:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 39]] רשאי לטעון את טענותיו, בכתב, לפני הממונה, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 30 ימים ממועד מסירת ההודעה, ורשאי הממונה להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 30 ימים.",
+  "effect": "Tests whether section 40 gives a violator who was delivered a notice of intent the right to put these written arguments, about imposing a monetary sanction or its amount, before the sanctions officer on the day they were filed.",
+  "limits": "All facts concern one violator, one violation and one notice of intent. intentNoticeDelivered: a notice of intent to impose a monetary sanction under section 39 was delivered to this violator; whether it is complete is not tested. beforeSanctionsOfficer: the violator's arguments were put to the officer appointed for monetary sanctions under section 36, not the supervisor of section 2. aboutSanctionOrAmount: they concern the intention to impose a sanction on this violator or its amount. All day values count days after the day the notice was delivered (day 0), which assumes that the delivery day itself is not counted. filingDay is the day the violator filed the arguments with the officer. lastDayOfThirty is the effective last day of the original 30 days, at least 30, after any rest-day rule, worked out by the caller. extensionDays is the number of further days the officer added to that period (0 if none), up to 30. It counts an extension granted before the original period ended; whether a later one is valid is left open. lastDayExtended is the effective last day with the extension, and matters only for a filing after the original period. An extension of more than 30 days supports nothing beyond the original period here. excludedBySection61: the day care concerned falls within section 61(a) or (b). indictmentFiled: an indictment was filed against the violator for this violation, so under section 54(c) the officer takes no Chapter 7 proceedings for it. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); the source does not state that day, so chapter7InForce is an input: Chapter 7 had started by the day of the violation. Not modelled: what follows if no arguments are filed (section 41(d)) and how they are weighed (section 41(a)). A false result does not mean the officer may not read a late or oral submission.",
+  "facts": {
+    "chapter7InForce": "Bool",
+    "excludedBySection61": "Bool",
+    "indictmentFiled": "Bool",
+    "intentNoticeDelivered": "Bool",
+    "argumentsInWriting": "Bool",
+    "beforeSanctionsOfficer": "Bool",
+    "aboutSanctionOrAmount": "Bool",
+    "lastDayOfThirty": "Nat",
+    "extensionDays": "Nat",
+    "lastDayExtended": "Nat",
+    "filingDay": "Nat"
+  },
+  "when": "chapter7InForce and not excludedBySection61 and not indictmentFiled and intentNoticeDelivered and argumentsInWriting and beforeSanctionsOfficer and aboutSanctionOrAmount and lastDayOfThirty >= 30 and (filingDay <= lastDayOfThirty or extensionDays >= 1 and extensionDays <= 30 and lastDayExtended >= 30 + extensionDays and filingDay <= lastDayExtended)",
+  "requires": "intentNoticeDelivered and argumentsInWriting and lastDayOfThirty >= 30 and (filingDay <= lastDayOfThirty or extensionDays <= 30 and filingDay <= lastDayExtended)",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 32,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 29,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 30,
+        "lastDayExtended": 60,
+        "filingDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 30,
+        "lastDayExtended": 60,
+        "filingDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 1,
+        "lastDayExtended": 31,
+        "filingDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 31,
+        "lastDayExtended": 61,
+        "filingDay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 31,
+        "lastDayExtended": 61,
+        "filingDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 10,
+        "lastDayExtended": 39,
+        "filingDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 45,
+        "filingDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": false,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": true,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": true,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": false,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": false,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": false,
+        "aboutSanctionOrAmount": true,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForce": true,
+        "excludedBySection61": false,
+        "indictmentFiled": false,
+        "intentNoticeDelivered": true,
+        "argumentsInWriting": true,
+        "beforeSanctionsOfficer": true,
+        "aboutSanctionOrAmount": false,
+        "lastDayOfThirty": 30,
+        "extensionDays": 0,
+        "lastDayExtended": 0,
+        "filingDay": 20
+      },
+      "supports": false
+    }
+  ]
+}

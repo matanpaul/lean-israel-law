@@ -1,0 +1,151 @@
+{
+  "source": "R3024225L787:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "בית המשפט רשאי לשנות או לבטל החלטותיו לפי חוק זה אם נשתנו הנסיבות או נתגלו עובדות נוספות לאחר שנתן החלטתו",
+  "effect": "The court may change or cancel a decision it gave under this Law if, after giving it, circumstances changed or additional facts were discovered. This is a permission, not a duty to change or cancel the decision.",
+  "limits": "decisionDay is the day this court gave the decision, changeDay the day the circumstances changed and discoveryDay the day the additional facts came to light; all three are day numbers counted from one shared fictional day 0. changeDay matters only when circumstancesChanged is true, and discoveryDay only when additionalFactsDiscovered is true. The words \"after it gave its decision\" are read to govern both grounds. A change or discovery on the decision day itself is not claimed, because the text does not order events within a day. The court is the family court (section 78) or a religious court that has jurisdiction (section 79). \"Its decisions\" is read as decisions of that same court; whether another judge or panel of it may act, and appeals, are not modelled. The section states no degree of importance for the change or the new facts, and no time limit; whether to use the power is left to the court. Specific routes with their own terms, such as section 10 (cancelling a declaration of incompetence) and section 27A(e)(4) (repeat applications), are not modelled. Approvals by the Administrator General are not court decisions. Whether appointments and declarations made before commencement and deemed under this Law by section 81 are covered is not addressed. A false result does not rule out another route to change the decision.",
+  "facts": {
+    "decisionGivenByThisCourt": "Bool",
+    "decisionGivenUnderThisLaw": "Bool",
+    "decisionDay": "Nat",
+    "circumstancesChanged": "Bool",
+    "changeDay": "Nat",
+    "additionalFactsDiscovered": "Bool",
+    "discoveryDay": "Nat"
+  },
+  "when": "decisionGivenByThisCourt and decisionGivenUnderThisLaw and ((circumstancesChanged and changeDay > decisionDay) or (additionalFactsDiscovered and discoveryDay > decisionDay))",
+  "requires": "((circumstancesChanged and changeDay > decisionDay) or (additionalFactsDiscovered and discoveryDay > decisionDay))",
+  "examples": [
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 31,
+        "additionalFactsDiscovered": false,
+        "discoveryDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 30,
+        "additionalFactsDiscovered": false,
+        "discoveryDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 29,
+        "additionalFactsDiscovered": false,
+        "discoveryDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": false,
+        "changeDay": 0,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": false,
+        "changeDay": 0,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": false,
+        "changeDay": 0,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": false,
+        "changeDay": 45,
+        "additionalFactsDiscovered": false,
+        "discoveryDay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 20,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 50,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": false,
+        "decisionGivenUnderThisLaw": true,
+        "decisionDay": 30,
+        "circumstancesChanged": true,
+        "changeDay": 60,
+        "additionalFactsDiscovered": false,
+        "discoveryDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenByThisCourt": true,
+        "decisionGivenUnderThisLaw": false,
+        "decisionDay": 30,
+        "circumstancesChanged": false,
+        "changeDay": 0,
+        "additionalFactsDiscovered": true,
+        "discoveryDay": 60
+      },
+      "supports": false
+    }
+  ]
+}
