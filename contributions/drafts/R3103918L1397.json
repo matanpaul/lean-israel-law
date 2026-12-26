@@ -1,0 +1,55 @@
+{
+  "source": "R3103918L1397:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "רואים אדם כמובטל אם הוא רשום בלשכת שירות התעסוקה כמחוסר עבודה",
+  "effect": "The person is deemed unemployed under §163(a).",
+  "limits": "Models only the core definition in §163(a). The minister's conditions for registration, and the committee approval required for them, are collapsed into the single fact registeredAsSeeker. The definition of suitable work in §165 is not modeled: bureauOfferedSuitableWork is a single Bool and does not check the §165 tests (type of work, pay, place of residence). The exceptions in §163(ג)-(ה) (illness, bar and accounting exams, national or military service) are omitted and would need their own rules. The rule deems a person unemployed; it does not decide entitlement to benefits. Timing relative to the qualifying date is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "registeredAsSeeker": "Bool",
+    "readyAndAble": "Bool",
+    "bureauOfferedSuitableWork": "Bool"
+  },
+  "when": "registeredAsSeeker and readyAndAble and not bureauOfferedSuitableWork",
+  "requires": "registeredAsSeeker",
+  "examples": [
+    {
+      "input": {
+        "registeredAsSeeker": true,
+        "readyAndAble": true,
+        "bureauOfferedSuitableWork": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredAsSeeker": false,
+        "readyAndAble": true,
+        "bureauOfferedSuitableWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredAsSeeker": true,
+        "readyAndAble": false,
+        "bureauOfferedSuitableWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredAsSeeker": true,
+        "readyAndAble": true,
+        "bureauOfferedSuitableWork": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredAsSeeker": false,
+        "readyAndAble": false,
+        "bureauOfferedSuitableWork": false
+      },
+      "supports": false
+    }
+  ]
+}
