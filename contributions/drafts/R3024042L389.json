@@ -1,0 +1,187 @@
+{
+  "source": "R3024042L389:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "הכריעה רשות הרישוי בהתנגדות שהוגשה, תשלח למבקש הבקשה להיתר, לעורך הבקשה ולמגיש ההתנגדות החלטה מנומקת בתוך ארבעים וחמישה ימים ממועד קליטת הבקשה",
+  "effect": "A decision on a rights holder's objection meets the sending duty in regulation 43(b) when it is reasoned, reaches the applicant, the plan author and the objector, and is sent within 45 days of receipt of the application.",
+  "limits": "Models only the sending duty in 43(b), not the merits of the decision or the separate 43(a) duty to decide within the spatial control period. Assumes the objection was filed under regulation 37. Counts days from the day of receipt, reads 'within 45 days' as including day 45, and does not subtract days that regulation 9 excludes after a system outage or software update. Does not decide the legal effect of late sending, whether a decision is adequately reasoned, or what proof of sending is enough. A failed test leaves other grounds open.",
+  "facts": {
+    "objectorIsRightsHolder": "Bool",
+    "objectionDecided": "Bool",
+    "decisionReasoned": "Bool",
+    "sentToApplicant": "Bool",
+    "sentToPlanAuthor": "Bool",
+    "sentToObjector": "Bool",
+    "daysSinceReceipt": "Nat"
+  },
+  "when": "objectorIsRightsHolder and objectionDecided and decisionReasoned and sentToApplicant and sentToPlanAuthor and sentToObjector and daysSinceReceipt <= 45",
+  "requires": "decisionReasoned and daysSinceReceipt <= 45",
+  "examples": [
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": false,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": false,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": false,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": false,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": false,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": false,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": false,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": false,
+        "sentToPlanAuthor": false,
+        "sentToObjector": false,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectorIsRightsHolder": true,
+        "objectionDecided": true,
+        "decisionReasoned": true,
+        "sentToApplicant": true,
+        "sentToPlanAuthor": true,
+        "sentToObjector": true,
+        "daysSinceReceipt": 44
+      },
+      "supports": true
+    }
+  ]
+}
