@@ -1,0 +1,63 @@
+{
+  "source": "R3099001L466:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "בעל נכס שסך שטח נכסיו במתחמי השפעה גדול מ-100 מ\"ר, ישלם היטל שנתי",
+  "effect": "An owner whose weighted impact-zone area exceeds 100 square metres owes the annual metro levy, unless a section 39 exemption applies.",
+  "limits": "Assumes the property is in an impact zone and the weighted area is already computed as in section 38(a) (area multiplied by the arnona method coefficient from the Second Schedule). The fact is an integer; rounding and fractional coefficients are not modelled. The threshold is tested on the total across all the owner's properties, which the fact aggregates. The section 39 exemptions (residential arnona tariff, full or partial arnona exemption, municipal or urban-company property) are collapsed into one Bool and not checked individually. Section 39(b) exceptions, the rate in 38(b), joint-ownership splits (38(e)), transfers (38(f)), change of use (38(g), (h)), and the definition of impact zone are not modelled. The section 38(a) wording 'in addition to any other law' is taken to mean no other law removes the obligation here. A failed test leaves the other grounds open.",
+  "facts": {
+    "exemptFromLevy": "Bool",
+    "weightedImpactAreaSqm": "Nat"
+  },
+  "when": "not exemptFromLevy and weightedImpactAreaSqm > 100",
+  "requires": "weightedImpactAreaSqm > 0",
+  "examples": [
+    {
+      "input": {
+        "exemptFromLevy": false,
+        "weightedImpactAreaSqm": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptFromLevy": false,
+        "weightedImpactAreaSqm": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptFromLevy": false,
+        "weightedImpactAreaSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptFromLevy": false,
+        "weightedImpactAreaSqm": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptFromLevy": false,
+        "weightedImpactAreaSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptFromLevy": true,
+        "weightedImpactAreaSqm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptFromLevy": true,
+        "weightedImpactAreaSqm": 40
+      },
+      "supports": false
+    }
+  ]
+}
