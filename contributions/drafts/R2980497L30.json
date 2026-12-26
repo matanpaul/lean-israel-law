@@ -1,0 +1,79 @@
+{
+  "source": "R2980497L30:b62ad0b03807410b8b575d02fd9a6f3cc1d58ea5c04bfa4ea13bf28a5fab6440",
+  "quote": "מקומות שבהם ניתנים הכשרה מקצועית או שיקום מקצועי בשיתוף עם האגף להכשרה ולהשתלמות מקצועית במשרד העבודה במקצוע הנלמד לפי תכנית לימודים לפחות 35 שעות בשבוע במשך 6 חדשים רצופים לפחות",
+  "effect": "A place where training is given jointly with the Vocational Training Division qualifies as an approved vocational training place under §4A(1).",
+  "limits": "Models only clause (1). Clause (2), which covers nursing schools recognized by the Director-General of the Ministry of Health or his delegate, is omitted. Treats the 35-hours-per-week and 6-consecutive-months requirements as cumulative minimums, with 'consecutiveMonths' standing for the uninterrupted run. Does not model how hours are measured when they vary week to week. Assumes the §91 definition of vocational training applies to the place. Does not decide whether an approved place also entitles a trainee to contributions under §4B or the employer rule in §4C. The 'trainingGiven' fact is a real-world input and is not a restatement of the effect.",
+  "facts": {
+    "jointWithDivision": "Bool",
+    "trainingGiven": "Bool",
+    "hoursPerWeek": "Nat",
+    "consecutiveMonths": "Nat"
+  },
+  "when": "jointWithDivision and trainingGiven and hoursPerWeek >= 35 and consecutiveMonths >= 6",
+  "requires": "hoursPerWeek > 0",
+  "examples": [
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": true,
+        "hoursPerWeek": 35,
+        "consecutiveMonths": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": true,
+        "hoursPerWeek": 34,
+        "consecutiveMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": true,
+        "hoursPerWeek": 35,
+        "consecutiveMonths": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": true,
+        "hoursPerWeek": 40,
+        "consecutiveMonths": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointWithDivision": false,
+        "trainingGiven": true,
+        "hoursPerWeek": 40,
+        "consecutiveMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": false,
+        "hoursPerWeek": 40,
+        "consecutiveMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointWithDivision": true,
+        "trainingGiven": true,
+        "hoursPerWeek": 0,
+        "consecutiveMonths": 6
+      },
+      "supports": false
+    }
+  ]
+}
