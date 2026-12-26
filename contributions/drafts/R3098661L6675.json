@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L6675:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "באגף או בבניין מגורים חדש שבו הפרש הגובה בין מפלס הכניסה הקובעת לבניין, לבין מפלס הדירה השוכנת בקומה הגבוהה ביותר עולה על 10 מטרים, תיבנה מעלית מטיפוס 1",
+  "effect": "Item 8.281(a) requires a Type 1 lift to be built in this wing or building.",
+  "limits": "Models only the Type 1 trigger in 8.281(a), one sufficient condition. Reads 8.281(b) as replacing Type 1 with Type 2 where a lift for 8 or more passengers is required; whether such a lift is required is an external input. Height difference is measured in whole centimetres between the determining entrance level and the level of the apartment on the highest floor; how those levels are determined, and fractions of a centimetre, are not modeled. Whether the wing or building is residential and new is an external judgment. The technical content of the cited Israeli Standards (ת\"י 2481, ת\"י 1918), the other provisions of 8.281(c)-(d), and any exemptions or lift duties elsewhere in the regulations are omitted. A false result does not mean that no lift is required.",
+  "facts": {
+    "residentialWingOrBuilding": "Bool",
+    "isNew": "Bool",
+    "heightDifferenceCm": "Nat",
+    "liftForEightOrMoreRequired": "Bool"
+  },
+  "when": "residentialWingOrBuilding and isNew and heightDifferenceCm > 1000 and not liftForEightOrMoreRequired",
+  "requires": "isNew and heightDifferenceCm > 1000",
+  "examples": [
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": true,
+        "heightDifferenceCm": 1300,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": true,
+        "heightDifferenceCm": 1001,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": true,
+        "heightDifferenceCm": 1000,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": true,
+        "heightDifferenceCm": 700,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": false,
+        "heightDifferenceCm": 1300,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": false,
+        "isNew": true,
+        "heightDifferenceCm": 1300,
+        "liftForEightOrMoreRequired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialWingOrBuilding": true,
+        "isNew": true,
+        "heightDifferenceCm": 1300,
+        "liftForEightOrMoreRequired": true
+      },
+      "supports": false
+    }
+  ]
+}
