@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L530:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "ידווח על כך בעל היתר הפעלה של הרכב העצמאי המעורב באירוע, בכתב, למפקח הארצי על התעבורה ולראש אגף התנועה במשטרת ישראל, בתוך 24 שעות",
+  "effect": "Under section 16O(a), an operating permit holder reports a safety event in writing to the supervisor and the police traffic branch within 24 hours, and a serious event without delay.",
+  "limits": "Report contents, investigations and suspension powers are not encoded. Hours from the event. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "safetyEvent": "Bool",
+    "severe": "Bool",
+    "hoursToReport": "Nat",
+    "reportedWithoutDelay": "Bool"
+  },
+  "when": "safetyEvent and (severe and not reportedWithoutDelay or not severe and hoursToReport > 24)",
+  "requires": "safetyEvent",
+  "examples": [
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": false,
+        "hoursToReport": 25,
+        "reportedWithoutDelay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": false,
+        "hoursToReport": 24,
+        "reportedWithoutDelay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": false,
+        "hoursToReport": 23,
+        "reportedWithoutDelay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": true,
+        "hoursToReport": 1,
+        "reportedWithoutDelay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": true,
+        "hoursToReport": 30,
+        "reportedWithoutDelay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyEvent": false,
+        "severe": true,
+        "hoursToReport": 30,
+        "reportedWithoutDelay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyEvent": true,
+        "severe": false,
+        "hoursToReport": 25,
+        "reportedWithoutDelay": true
+      },
+      "supports": true
+    }
+  ]
+}
