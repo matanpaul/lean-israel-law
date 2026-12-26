@@ -18,10 +18,10 @@ jobs:
           persist-credentials: false
       - name: Test changed drafts against the base branch's cases
         shell: bash
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
+          # The event can name an older base. Use the first parent of the tested PR merge.
+          BASE=$(git -C incoming rev-parse --verify "${GITHUB_SHA}^1")
           git -C incoming diff --name-only "$BASE" "$GITHUB_SHA" -- contributions/drafts > changed
           if [[ ! -s changed ]]; then
             echo 'No draft changes.'

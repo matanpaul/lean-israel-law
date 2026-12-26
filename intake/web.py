@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import parse_qs
 
+import contribute
 import rule_drafts
 from . import ROOT
 from .service import Error, require
@@ -57,9 +58,10 @@ class Application:
         path, method = env["PATH_INFO"], env["REQUEST_METHOD"]
         visitors = self.visitors
         if path == "/mode" and method == "GET":
+            mode = {"standalone": True} if service.standalone else {}
             if visitors:
-                return 200, {"preview": False, "public": True, "session": bool(visitors.account(env))}
-            return 200, {"preview": service.backend.demo}
+                return 200, dict(mode, preview=False, public=True, session=bool(visitors.account(env)))
+            return 200, dict(mode, preview=service.backend.demo)
         origin = env.get("HTTP_ORIGIN", "")
         if visitors and visitors.railway and path == "/reply-count" and method == "GET":
             require(origin == PAGES and not env.get("HTTP_AUTHORIZATION"), "Use the project site.", 403)
@@ -69,6 +71,8 @@ class Application:
         require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
                 "Use the service origin.", 403)
         auth = env.get("HTTP_AUTHORIZATION", "")
+        catalog = service.standalone and re.fullmatch(
+            rf"/(rules|baseline|sources)(?:/({contribute.KEY}))?", path)
         finding = re.fullmatch(r"/findings/([0-9a-f]{64})", path)
         read = re.fullmatch(r"/submissions/([0-9a-f]{32})/read", path)
         if visitors and not auth:
@@ -80,7 +84,7 @@ class Application:
                 require(not body(env), "Send an empty object.")
                 visitors.session(env, headers, end=method == "DELETE")
                 return 200, {"session": method == "POST"}
-            if (path == "/tasks" or finding) and method == "GET":
+            if (path == "/tasks" or finding or catalog) and method == "GET":
                 visitors.limit(env, "browse")
             else:
                 account = visitors.account(env)
@@ -91,6 +95,18 @@ class Application:
         else:
             token = auth[7:] if auth.startswith("Bearer ") else ""
             account = service.auth(self.preview_key or token)
+        if service.standalone:
+            after = parse_qs(env.get("QUERY_STRING", "")).get("after", [""])[0]
+            if method == "GET" and catalog:
+                return 200, service.catalog(catalog[1], catalog[2], after)
+            if method == "GET" and path == "/reviews":
+                return 200, service.inbox(account, after)
+            review = re.fullmatch(r"/reviews/([a-f0-9]{32})", path)
+            if review and method in {"GET", "POST"}:
+                return 200, service.review(account, review[1], body(env) if method == "POST" else None)
+            revision = re.fullmatch(r"/submissions/([a-f0-9]{32})/revisions/([1-9][0-9]?)", path)
+            if revision and method == "GET":
+                return 200, service.revision(account, revision[1], int(revision[2]))
         if finding and method == "GET":
             return 200, service.finding(finding[1])
         if path == "/findings" and method == "POST":
@@ -125,7 +141,7 @@ class Application:
         path = env["PATH_INFO"]
         headers = []
         mime = "application/json; charset=utf-8"
-        if path in FILES and env["REQUEST_METHOD"] == "GET":
+        if not self.service.standalone and path in FILES and env["REQUEST_METHOD"] == "GET":
             file, mime = FILES[path]
             code, payload = 200, file.read_bytes()
         else:

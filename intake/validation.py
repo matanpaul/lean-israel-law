@@ -42,7 +42,7 @@ def lean(source):
         return errors or ["Lean could not prove that 'when' implies 'requires'. Check limits and counterexamples."]
 
 
-def check(queue, drafts, runner=lean):
+def check(queue, drafts, runner=lean, *, artifacts=None):
     problems = {}
     for key, record in drafts.items():
         try:
@@ -56,6 +56,8 @@ def check(queue, drafts, runner=lean):
             messages = ["Lean timed out. Simplify this section or ask a maintainer to check it."]
         if messages:
             problems[key] = messages
+        elif artifacts is not None:
+            artifacts[key] = "import Std\n" + code
     if not problems and set(drafts).intersection(k for k, _ in RULES.values()):
         with tempfile.TemporaryDirectory(prefix="intake-links-") as temp:
             for key, _ in RULES.values():

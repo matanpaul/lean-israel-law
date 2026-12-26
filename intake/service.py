@@ -16,7 +16,7 @@ from . import findings
 from .github import Conflict
 from .validation import canonical, check
 
-FINAL = {"closed", "merged", "expired", "conflict", "previewed", "resolved"}
+FINAL = {"closed", "merged", "expired", "conflict", "previewed", "resolved", "approved"}
 WORK = {"reserving", "queued", "publishing"}
 REVIEW = {"in_review", "changes_requested"}
 MAX_DRAFT = 32768
@@ -71,6 +71,8 @@ class Preview:
 
 
 class Service:
+    standalone = False
+
     def __init__(self, path, backend, *, queue=None, validator=check, now=time.time):
         self.path = path
         self.backend = backend
@@ -156,10 +158,14 @@ class Service:
         db.execute("INSERT OR REPLACE INTO jobs VALUES(?,?,?,?,?)",
                    (job["id"], job["owner"], job["state"], due, json.dumps(job)))
 
+    @staticmethod
+    def _submitted(job):
+        return job["pr"] is not None
+
     def _expire(self, db):
         for data, in db.execute("SELECT data FROM jobs WHERE state IN ('claimed','needs_changes')").fetchall():
             job = json.loads(data)
-            if not job["pr"] and job["expires"] <= self.now():
+            if not self._submitted(job) and job["expires"] <= self.now():
                 job["state"] = "expired"
                 self._save(db, job)
 
@@ -217,10 +223,13 @@ class Service:
                 jobs.append(summary)
         return dict(submissions=jobs, credit=account[1], preview=self.backend.demo)
 
-    @staticmethod
-    def _watching(job):
+    def _watching(self, job, *, on_demand=False):
+        if self.standalone or self.backend.demo:
+            return False
         if "finding" in job:
-            return job["state"] in {"in_review", "feedback"}
+            # A maintainer can reopen a GitHub issue. Sync closed reports only on demand.
+            return job["state"] in {"in_review", "feedback"} or (
+                on_demand and job["state"] in {"closed", "resolved"})
         return job["pr"] is not None and job["state"] not in FINAL | WORK
 
     def _refresh(self, db, job):
@@ -235,9 +244,7 @@ class Service:
         with self.transaction() as db:
             self._expire(db)
             job = self._find(db, account[0], identifier)
-            # A maintainer can reopen a closed issue. Sync terminal reports only on demand.
-            watched = self._watching(job) or ("finding" in job and job["state"] in {"closed", "resolved"})
-            refreshing = watched and self._refresh(db, job)
+            refreshing = self._watching(job, on_demand=True) and self._refresh(db, job)
             row = db.execute("SELECT seen FROM reply_reads WHERE id=?", (identifier,)).fetchone()
             replies = current_replies(job)
             unseen = list(unread_indices(replies, row[0] if row else None))
@@ -291,7 +298,7 @@ class Service:
             for job in active:
                 if keys == job["keys"]:
                     return self._public(job)
-            require(len(active) < 5 and all(j["pr"] for j in active),
+            require(len(active) < 5 and all(self._submitted(j) for j in active),
                     "Finish the current assignment before reserving another.", 409)
             require(not self._held(db).intersection(keys), "Already reserved. Pick another assignment.", 409)
             recent = db.execute("SELECT count(*) FROM jobs WHERE owner=? AND json_extract(data,'$.finding') IS NULL "
@@ -393,7 +400,7 @@ class Service:
             require(job["state"] in {"claimed", "needs_changes"} | REVIEW,
                     "This submission cannot be edited in its current state.", 409)
             require(job["version"] < 50, "Revision limit reached. Contact a maintainer.", 429)
-            if not job["pr"]:
+            if not self._submitted(job):
                 job["credit"] = account[1] if data.get("credit") else ""
             job.update(drafts=combined, version=version+1, state="queued",
                        problems={}, notice="", attempts=0)
@@ -437,11 +444,16 @@ class Service:
         """One durable transition. On restart the same step is safe to repeat."""
         with self.lock:
             with self.transaction() as db:
-                row = db.execute("SELECT data FROM jobs WHERE due <= ? ORDER BY due, rowid LIMIT 1",
+                row = db.execute("SELECT data, state, id FROM jobs WHERE due <= ? ORDER BY due, rowid LIMIT 1",
                                  (int(self.now()),)).fetchone()
-            if not row:
-                return False
-            job = json.loads(row[0])
+                if not row:
+                    return False
+                data, state, identifier = row
+                if self.standalone and state not in WORK:
+                    # Discard stale refreshes without rewriting a local decision or its timestamp.
+                    db.execute("UPDATE jobs SET due=NULL WHERE id=?", (identifier,))
+                    return True
+            job = json.loads(data)
             prior = job["state"]
             try:
                 self._step(job)

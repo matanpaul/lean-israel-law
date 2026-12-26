@@ -1,8 +1,8 @@
 """Run with python -m intake from the repository root."""
 import argparse
-import fcntl
 import logging
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import threading
@@ -27,7 +27,13 @@ def run(service, args, preview_key=None):
                 time.sleep(5)
 
     with open(str(service.path) + ".lock", "a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         host = "127.0.0.1" if preview_key else args.host
         public = not preview_key and os.environ.get("INTAKE_PUBLIC") == "1"
         if public and not args.https:
@@ -47,12 +53,13 @@ def main():
     parser.add_argument("--db", type=Path, default=os.environ.get("INTAKE_DB"))
     actions = parser.add_subparsers(dest="command", required=True)
     actions.add_parser("invite").add_argument("--credit", default="")
+    actions.add_parser("invite-reviewer").add_argument("--credit", default="")
     for command in ("revoke", "rotate"):
         actions.add_parser(command).add_argument("account", type=int)
-    for command in ("serve", "preview"):
+    for command in ("serve", "standalone", "preview"):
         serve = actions.add_parser(command)
-        serve.add_argument("--port", type=int, default=os.environ.get("PORT", "8787") if command == "serve" else 8787)
-        if command == "serve":
+        serve.add_argument("--port", type=int, default=os.environ.get("PORT", "8787") if command != "preview" else 8787)
+        if command != "preview":
             serve.add_argument("--host", default="127.0.0.1")
         serve.add_argument("--https", action="store_true", help="Behind a same-origin TLS proxy")
     args = parser.parse_args()
@@ -63,7 +70,20 @@ def main():
         return
     if not args.db:
         parser.error("Set INTAKE_DB or pass --db before the command")
-    if args.command == "serve":
+    if args.command in {"standalone", "invite-reviewer"}:
+        from .standalone import Standalone
+        service = Standalone(args.db)
+        if args.command == "invite-reviewer":
+            account, key = service.invite_reviewer(args.credit)
+            print(f"Account {account}")
+            print(key)
+            return
+        version = service.pin.split(":v")[-1]
+        actual = subprocess.check_output(["lean", "--version"], text=True, timeout=15)
+        if not actual.startswith(f"Lean (version {version},"):
+            parser.error(f"Standalone intake requires {service.pin}")
+        run(service, args)
+    elif args.command == "serve":
         required = ["INTAKE_REPO", "INTAKE_BOT"]
         if not all(os.environ.get(k) for k in required):
             parser.error("Set " + ", ".join(required))

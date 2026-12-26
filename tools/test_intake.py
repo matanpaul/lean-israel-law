@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -45,7 +46,7 @@ class Backend(Preview):
         return self.review_state, [dict(author="tester", key="", text="Please check day zero.")]
 
 
-class TestIntake(unittest.TestCase):
+class IntakeRequests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.queue = contribute.inventory()
@@ -89,6 +90,8 @@ class TestIntake(unittest.TestCase):
             self.assertIn(attr, value)
         return value.split(";")[0]
 
+
+class TestIntake(IntakeRequests):
     def test_public_browsing_and_private_guest_history(self):
         self.assertEqual(self.browser("GET", "/tasks")[0], 401)
         self.assertEqual(self.browser("POST", "/session", {})[0], 401)
@@ -549,3 +552,201 @@ class TestIntake(unittest.TestCase):
         self.service.work()
         self.assertEqual(self.status()["state"], "previewed")
         self.assertFalse(self.service.work())
+
+
+@unittest.skipUnless(find_spec("z3"), "Install tools/requirements-discovery.txt")
+class TestStandalone(IntakeRequests):
+    def setUp(self):
+        super().setUp()
+        self.restart()
+        self.reviewer = self.service.invite_reviewer("Reviewer")[1]
+
+    def restart(self):
+        from intake.standalone import Standalone
+        self.service = Standalone(self.path, queue=self.queue, now=lambda: self.now)
+        self.app = Application(self.service)
+
+    def reserve(self, size=1):
+        status, offer = self.request("GET", "/tasks", query=f"size={size}")
+        self.assertEqual(status, 200)
+        self.claim = dict(keys=offer["keys"], publish=True)
+        status, job = self.request("POST", "/claim", self.claim)
+        self.assertEqual(status, 202)
+        self.url = self.headers["Location"]
+        self.review = "/reviews/" + job["id"]
+        self.assertTrue(self.service.work())
+        self.assertEqual(self.request("GET", self.url)[1]["state"], "claimed")
+        self.drafts = {}
+        for section in job["sections"]:
+            draft = valid(section)
+            draft["examples"] = [dict(input=dict(flag=f, days=d), supports=f and d <= 14)
+                                 for f in (True, False) for d in (13, 14, 15, 16)]
+            self.drafts[section["key"]] = draft
+        self.key = job["keys"][0]
+        self.data = dict(id=job["id"], drafts=self.drafts, version=0, publish=True, credit=True)
+
+    def test_review_revision_and_atomic_publication(self):
+        self.assertTrue(self.request("GET", "/mode")[1]["standalone"])
+        self.reserve()
+        self.assertEqual(self.request("POST", "/submit", self.data)[0], 202)
+        approve = dict(action="approve", version=1)
+        self.assertEqual(self.request("POST", self.review, approve, token=self.reviewer)[0], 409)
+        self.restart()
+        self.assertTrue(self.service.work())
+        self.assertFalse(self.service.work())
+        first = self.request("GET", self.review, token=self.reviewer)[1]
+        self.assertEqual(first["state"], "in_review", first.get("reviewChecks"))
+        self.assertIn("namespace Draft." + self.key, first["lean"][self.key])
+        self.assertEqual(self.request("GET", "/reviews")[0], 403)
+        self.assertEqual(self.request("POST", self.review, approve)[0], 403)
+        self.assertEqual(self.request("GET", "/reviews", token=self.reviewer)[1]
+                         ["submissions"][0]["id"], self.data["id"])
+        rule = "/rules/" + self.key
+        self.assertEqual(self.request("GET", rule)[0], 404)
+        change = dict(action="request_changes", version=1, comment="Explain the limit.")
+        self.assertEqual(self.request("POST", self.review, change, token=self.reviewer)[0], 200)
+        self.assertEqual(self.request("GET", self.url)[1]["unread"], 1)
+        self.drafts[self.key]["limits"] = "Changed explanation for testing."
+        update = dict(version=1, drafts=self.drafts, publish=True)
+        status, edited = self.request("PATCH", self.url, update)
+        self.assertEqual((status, edited["version"]), (202, 2))
+        self.assertNotIn("lean", edited)
+        self.assertTrue(self.service.work())
+        self.assertEqual(self.request("POST", self.review, approve, token=self.reviewer)[0], 409)
+        old = self.request("GET", self.url + "/revisions/1")[1]
+        self.assertEqual(old["drafts"], first["drafts"])
+        self.assertEqual(old["decision"]["action"], "request_changes")
+        approve["version"] = 2
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(lambda _: self.request("POST", self.review, approve,
+                                                            token=self.reviewer)[0], range(2)))
+        self.assertEqual(sorted(responses), [200, 409])
+        self.restart()
+        self.assertEqual(self.request("GET", self.url)[1]["state"], "approved")
+        self.assertEqual(self.request("GET", "/rules")[1], {"keys": [self.key]})
+        self.assertEqual(self.request("GET", "/rules", query="after=" + self.key)[1], {"keys": []})
+        result = self.request("GET", rule)[1]
+        self.assertEqual(result["draft"], self.drafts[self.key])
+        self.assertEqual(result["credit"], "Volunteer")
+        self.assertFalse(set(result) & {"owner", "feedback", "id", "reviewer"})
+        self.assertEqual(self.request("POST", "/claim", self.claim)[0], 409)
+        self.assertEqual(self.browser("GET", rule)[0], 401)
+        self.app = Application(self.service, public=True)
+        self.assertEqual(self.browser("GET", rule)[1], result)
+        self.assertEqual(self.browser("GET", self.review, cookie=self.start_session())[0], 403)
+        self.assertEqual(self.request("GET", self.url + "/revisions/1",
+                                      token=self.service.invite()[1])[0], 403)
+
+    def test_snapshot_and_expiry(self):
+        self.assertEqual(self.request("GET", "/baseline/R3080133L279")[0], 200)
+        key = "R2934042L109"
+        base = self.request("GET", "/baseline/" + key)[1]
+        source = self.request("GET", "/sources/" + key)[1]
+        self.assertEqual(source["section"]["source"], base["draft"]["source"])
+        self.assertIn(base["draft"]["quote"], source["text"])
+        self.assertEqual(self.request("GET", "/rules/" + key)[0], 404)
+        self.assertEqual(self.request("POST", "/claim", dict(keys=[key], publish=True))[0], 409)
+        self.reserve()
+        self.now += 7 * 86400
+        self.assertEqual(self.request("GET", self.url)[1]["state"], "expired")
+        self.assertEqual(self.request("POST", "/claim", self.claim)[0], 202)
+
+    def test_checks_corrections_and_rejection(self):
+        self.reserve()
+        draft = self.drafts[self.key]
+        original = draft["examples"]
+        draft["examples"] = original[:4]
+        self.request("POST", "/submit", self.data)
+        self.assertTrue(self.service.work())
+        failed = self.request("GET", self.url)[1]
+        self.assertEqual(failed["state"], "needs_changes")
+        self.assertIn("coverage", [x["code"] for x in failed["reviewChecks"][self.key]])
+        draft["examples"] = original
+        self.assertEqual(self.request("PATCH", self.url, dict(version=1, drafts=self.drafts,
+                                                              publish=True))[0], 202)
+        self.assertTrue(self.service.work())
+        decision = dict(action="reject", version=2, comment="Out of scope.")
+        self.assertEqual(self.request("POST", self.review, decision, token=self.reviewer)[1]["state"], "closed")
+        self.assertEqual(self.request("POST", "/claim", self.claim)[0], 202)
+        self.assertEqual(self.request("GET", "/rules")[1]["keys"], [])
+
+    def test_no_self_review_or_database_reuse(self):
+        with self.assertRaises(ValueError):
+            self.service.bind("owner/repo")
+        self.token = self.reviewer
+        self.reserve()
+        self.request("POST", "/submit", self.data)
+        self.assertTrue(self.service.work())
+        self.assertEqual(self.request("POST", self.review, dict(action="approve", version=1))[0], 403)
+        self.assertEqual(self.request("GET", "/rules")[1]["keys"], [])
+
+    def decide_finding(self, key, action, expected):
+        data = dict(finding=key, publish=True,
+                    report=dict(text="Review these words.", source="Example only"))
+        status, job = self.request("POST", "/findings", data)
+        self.assertEqual(status, 202)
+        self.assertTrue(self.service.work())
+        review = "/reviews/" + job["id"]
+        decision = dict(action=action, version=1, comment="Reviewer note.")
+        status, result = self.request("POST", review, decision, token=self.reviewer)
+        self.assertEqual((status, result["state"]), (200, expected))
+        return "/submissions/" + job["id"], review, decision
+
+    def test_polling_preserves_finding_decisions(self):
+        keys = iter(findings.catalog())
+        for action, state in (("approve", "resolved"), ("reject", "closed")):
+            with self.subTest(action=action):
+                url, review, decision = self.decide_finding(next(keys), action, state)
+                original = dict(action=action, comment=decision["comment"], at=self.now)
+                self.now += 60
+                polled = self.request("GET", url)[1]
+                self.assertEqual(polled["state"], state)
+                self.assertFalse(self.service.work())
+                self.assertEqual(self.request("GET", url)[1]["state"], state)
+                self.assertFalse(polled["refreshing"])
+                self.assertEqual(self.request("GET", url + "/revisions/1")[1]["decision"], original)
+                self.assertEqual(self.request("POST", review, decision, token=self.reviewer)[0], 409)
+        self.assertEqual(self.request("GET", "/rules")[1]["keys"], [])
+        self.assertEqual(self.request("GET", "/reviews", token=self.reviewer)[1]["submissions"], [])
+
+    def test_stale_work_cannot_reopen_decided_submissions(self):
+        keys = iter(findings.catalog())
+        urls = [self.decide_finding(next(keys), action, state)[0] for action, state in
+                (("approve", "resolved"), ("reject", "closed"), ("request_changes", "feedback"))]
+        self.reserve()
+        self.assertEqual(self.request("POST", "/submit", self.data)[0], 202)
+        self.assertTrue(self.service.work())
+        decision = dict(action="approve", version=1)
+        self.assertEqual(self.request("POST", self.review, decision, token=self.reviewer)[0], 200)
+        urls.append(self.url)
+        before = [self.request("GET", url) for url in urls]
+        self.now += 60
+        # Simulate old refreshes persisted before the worker restarted.
+        with self.service.transaction() as db:
+            db.execute("UPDATE jobs SET due=?", (self.now,))
+        self.restart()
+        for _ in urls:
+            self.assertTrue(self.service.work())
+        self.assertFalse(self.service.work())
+        self.assertEqual([self.request("GET", url) for url in urls], before)
+        self.assertEqual(self.request("GET", "/reviews", token=self.reviewer)[1]["submissions"], [])
+
+    def test_restart_recovers_only_the_decided_revision(self):
+        keys = iter(findings.catalog())
+        url, review, decision = self.decide_finding(next(keys), "reject", "closed")
+        closed = self.request("GET", url)
+        edited, _, _ = self.decide_finding(next(keys), "request_changes", "feedback")
+        update = dict(version=1, publish=True, report=dict(text="Revised report.", source="Example only"))
+        self.assertEqual(self.request("PATCH", edited, update)[0], 202)
+        self.assertTrue(self.service.work())
+        self.now += 60
+        # An earlier worker already reopened the rejected version, leaving its decision intact.
+        with self.service.transaction() as db:
+            job = self.service._find(db, self.number, closed[1]["id"])
+            job["state"] = "in_review"
+            self.service._save(db, job)
+        self.restart()
+        self.assertEqual(self.request("GET", url), closed)
+        self.assertEqual(self.request("POST", review, decision, token=self.reviewer)[0], 409)
+        current = self.request("GET", edited)[1]
+        self.assertEqual((current["version"], current["state"]), (2, "in_review"))

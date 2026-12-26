@@ -5,6 +5,10 @@ Anyone can take a section, submit a draft and follow the review in Hebrew or
 English. The service runs Lean and handles GitHub. You can use your own
 assistant. The service does not call a model.
 
+To run the entire contribution and review cycle without a GitHub account,
+bot, issue or pull request, see the [standalone SQLite API](STANDALONE.md).
+It uses its own database and is enabled explicitly by the operator.
+
 ## For volunteers
 
 1. Open the workspace in a browser you control. No invitation, sign-up or
