@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L2495:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ובלבד שהסכום לא יעלה על דמי הקבורה שהיו משתלמים אילו הובא הנפטר לקבורה בישראל",
+  "effect": "A burial fee paid for burial abroad may not exceed the fee that would have been paid for burial in Israel.",
+  "limits": "Covers only the cap on burial fees abroad under §267 (line 2496). Does not decide who the payee is (למי שנקבע); that depends on rules outside this passage. The Israeli comparison amount is set under the §266 regulations, which are not in this text; the draft assumes that amount is known. Assumes the deceased is an insured person, spouse or child as the passage describes; those definitions are not formalized. Excludes deaths directly from acts of war under §269. Does not address the §268 bar on charging fees beyond those set under §266. A failed test leaves other grounds open.",
+  "facts": {
+    "coveredDeceased": "Bool",
+    "buriedAbroad": "Bool",
+    "directWarDeath": "Bool",
+    "claimedAmount": "Nat",
+    "israelFee": "Nat"
+  },
+  "when": "coveredDeceased and buriedAbroad and not directWarDeath and claimedAmount <= israelFee",
+  "requires": "buriedAbroad",
+  "examples": [
+    {
+      "input": {
+        "coveredDeceased": true,
+        "buriedAbroad": true,
+        "directWarDeath": false,
+        "claimedAmount": 5000,
+        "israelFee": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredDeceased": true,
+        "buriedAbroad": true,
+        "directWarDeath": false,
+        "claimedAmount": 6000,
+        "israelFee": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredDeceased": true,
+        "buriedAbroad": true,
+        "directWarDeath": false,
+        "claimedAmount": 6001,
+        "israelFee": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredDeceased": false,
+        "buriedAbroad": true,
+        "directWarDeath": false,
+        "claimedAmount": 5000,
+        "israelFee": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredDeceased": true,
+        "buriedAbroad": false,
+        "directWarDeath": false,
+        "claimedAmount": 5000,
+        "israelFee": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredDeceased": true,
+        "buriedAbroad": true,
+        "directWarDeath": true,
+        "claimedAmount": 5000,
+        "israelFee": 6000
+      },
+      "supports": false
+    }
+  ]
+}
