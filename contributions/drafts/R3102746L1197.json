@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L1197:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "היה רוחב המטען מעל 2.50 מטר ועד 3.40 מטר, יוצב שלט לפני הרכב ומאחוריו ובו המילים \"זהירות - מטען רחב\", ובלבד שהמטען מהווה יחידה אחת ואינו חורג יותר מ-45 ס\"מ מעבר לדפנות הרכב מכל צד",
+  "effect": "A commercial vehicle above 15,000 kg may carry a single-unit load wider than 2.50 m and up to 3.40 m, overhanging each side by at most 45 cm, when front and rear warning signs are placed.",
+  "limits": "The passage's lead-in ('על אף האמור בתקנת משנה (א)') sets the 15,000 kg commercial-vehicle threshold; the draft takes gross weight as the vehicle's permitted total weight. Whether the override removes all of subsection (א), including the load-stability, weight-distribution and axle-load conditions in (א)(3)-(5), is unresolved; the draft does not test them. Omitted: the night-lighting requirement (lamps per §340 and perimeter lighting per (ז)), the wider-load rules in (ג)(2)-(3) (escort, police permit), the sign wording and schedule, the definition of 'commercial vehicle' (not in this passage), and any rules outside this section. Overhang is read as the declared maximum per side. Assumes the load is measured by its width. A failed test leaves other grounds open.",
+  "facts": {
+    "commercialVehicle": "Bool",
+    "grossWeightKg": "Nat",
+    "loadWidthCm": "Nat",
+    "singleUnit": "Bool",
+    "sideOverhangCm": "Nat",
+    "warningSignsFrontRear": "Bool"
+  },
+  "when": "commercialVehicle and grossWeightKg >= 15000 and loadWidthCm > 250 and loadWidthCm <= 340 and singleUnit and sideOverhangCm <= 45 and warningSignsFrontRear",
+  "requires": "loadWidthCm > 250",
+  "examples": [
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 300,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 15000,
+        "loadWidthCm": 340,
+        "singleUnit": true,
+        "sideOverhangCm": 45,
+        "warningSignsFrontRear": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 250,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 341,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 300,
+        "singleUnit": true,
+        "sideOverhangCm": 46,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 300,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 300,
+        "singleUnit": false,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": true,
+        "grossWeightKg": 14999,
+        "loadWidthCm": 300,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicle": false,
+        "grossWeightKg": 16000,
+        "loadWidthCm": 300,
+        "singleUnit": true,
+        "sideOverhangCm": 40,
+        "warningSignsFrontRear": true
+      },
+      "supports": false
+    }
+  ]
+}
