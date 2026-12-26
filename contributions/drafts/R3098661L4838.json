@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L4838:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "עומס שימושי המהווה את העומס הגדול ביותר העלול להיגרם עקב שימוש בבנין בהתאם לייעודו ובלבד שלא יפחת מהעומס שנקבע בתקן ישראלי ת\"י 412",
+  "effect": "The use load in a static calculation matches item 5.06(a)(1) when it is the greatest load the designated use can cause, and not below the ת\"י 412 load.",
+  "limits": "Covers only the use-load item. Takes both load values as given and in one unit, kg per square metre. Reads the greatest load as an exact match, so a higher load is left open. Where the ת\"י 412 load is higher, that load is the figure taken. Does not decide which ת\"י 412 edition or value applies. Leaves the other loads in 5.06(a) and 5.07 (combinations) and the designation of the building to other rules.",
+  "facts": {
+    "staticCalculationForBuilding": "Bool",
+    "greatestUseLoadKgM2": "Nat",
+    "standard412LoadKgM2": "Nat",
+    "loadUsedInCalculationKgM2": "Nat"
+  },
+  "when": "staticCalculationForBuilding and ((loadUsedInCalculationKgM2 == greatestUseLoadKgM2 and loadUsedInCalculationKgM2 >= standard412LoadKgM2) or (greatestUseLoadKgM2 < standard412LoadKgM2 and loadUsedInCalculationKgM2 == standard412LoadKgM2))",
+  "requires": "loadUsedInCalculationKgM2 >= standard412LoadKgM2",
+  "examples": [
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 500,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 500,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 499
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 200,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 100,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 100,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 100,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": true,
+        "greatestUseLoadKgM2": 500,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "staticCalculationForBuilding": false,
+        "greatestUseLoadKgM2": 500,
+        "standard412LoadKgM2": 200,
+        "loadUsedInCalculationKgM2": 500
+      },
+      "supports": false
+    }
+  ]
+}
