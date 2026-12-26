@@ -1,0 +1,127 @@
+{
+  "source": "R2996634L284:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
+  "quote": "בקשה שאינה פטורה מאגרה לפי תקנות אלה",
+  "effect": "Item 7 of the schedule can supply the court fee for a non-exempt motion in a magistrates' court: a fixed sum (205 NIS at 2007 values, 266 NIS in the 2024 note), not a percentage of a claim.",
+  "limits": "Models only the choice of fee item, not the amount owed in a given year or the payment steps. Item 7 sits under the magistrates' court heading, so the district court (item 19) and other courts are not modeled. A motion with a more specific item is left to that item. The four exemption facts summarize regulations 14, 19 and 20 and need a human check against the facts of the case. Where one proceeding seeks several reliefs, regulation 2(b) charges only the highest item. That rule is not modeled. Whether a particular filing counts as a motion is a human judgment. A failed test leaves other fee items open.",
+  "facts": {
+    "magistratesCourt": "Bool",
+    "filedInsidePendingProceeding": "Bool",
+    "filedByStateOrExemptBody": "Bool",
+    "legalAidRepresented": "Bool",
+    "courtGrantedFeeExemption": "Bool",
+    "matterListedInRegulation20": "Bool",
+    "moreSpecificItemApplies": "Bool"
+  },
+  "when": "magistratesCourt and not filedInsidePendingProceeding and not filedByStateOrExemptBody and not legalAidRepresented and not courtGrantedFeeExemption and not matterListedInRegulation20 and not moreSpecificItemApplies",
+  "requires": "not filedByStateOrExemptBody and not legalAidRepresented and not courtGrantedFeeExemption and not matterListedInRegulation20",
+  "examples": [
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "magistratesCourt": false,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": true,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": true,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": true,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": true,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": true,
+        "moreSpecificItemApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": true,
+        "filedInsidePendingProceeding": false,
+        "filedByStateOrExemptBody": false,
+        "legalAidRepresented": false,
+        "courtGrantedFeeExemption": false,
+        "matterListedInRegulation20": false,
+        "moreSpecificItemApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "magistratesCourt": false,
+        "filedInsidePendingProceeding": true,
+        "filedByStateOrExemptBody": true,
+        "legalAidRepresented": true,
+        "courtGrantedFeeExemption": true,
+        "matterListedInRegulation20": true,
+        "moreSpecificItemApplies": true
+      },
+      "supports": false
+    }
+  ]
+}
