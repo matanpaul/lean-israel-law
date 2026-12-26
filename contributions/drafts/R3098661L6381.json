@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L6381:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבית אבות ובכל מקום שבו ניתנים שירותי לינה לטווח ארוך לאנשים זקנים עצמאיים, יהיה שיעור יחידות האכסון המיוחדות לפחות 10 אחוזים מסך כל יחידות האכסון בבניין.",
+  "effect": "The building meets the item 8.183 minimum share of special accommodation units (at least 10 percent of all accommodation units in the building).",
+  "limits": "Covers only the 10 percent minimum share in item 8.183. Whether the place is a retirement home, or provides long-term lodging to independent elderly people, is an external classification. The text does not define these terms. Whether a unit counts as a special accommodation unit is taken as given; the design requirements in items 8.184 to 8.188 and others are not checked. Item 8.183 applies notwithstanding item 8.182 and without derogating from item 8.44; neither is modelled, and item 8.44 may impose further requirements. The percentage is read as an exact minimum, so a fractional result effectively requires the next whole unit; the text states no rounding rule. All units are counted per single building. Transitional provisions and the dates on which the 2009 amendment applies are not modelled. A false result does not by itself establish a violation, for example where the item does not apply.",
+  "facts": {
+    "isRetirementHome": "Bool",
+    "providesLongTermLodgingToIndependentElderly": "Bool",
+    "totalUnits": "Nat",
+    "specialUnits": "Nat"
+  },
+  "when": "(isRetirementHome or providesLongTermLodgingToIndependentElderly) and totalUnits > 0 and specialUnits <= totalUnits and specialUnits * 10 >= totalUnits",
+  "requires": "specialUnits > 0",
+  "examples": [
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": false,
+        "totalUnits": 50,
+        "specialUnits": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": false,
+        "totalUnits": 50,
+        "specialUnits": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRetirementHome": false,
+        "providesLongTermLodgingToIndependentElderly": true,
+        "totalUnits": 20,
+        "specialUnits": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRetirementHome": false,
+        "providesLongTermLodgingToIndependentElderly": false,
+        "totalUnits": 20,
+        "specialUnits": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": true,
+        "totalUnits": 15,
+        "specialUnits": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": true,
+        "totalUnits": 15,
+        "specialUnits": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": false,
+        "totalUnits": 0,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRetirementHome": true,
+        "providesLongTermLodgingToIndependentElderly": false,
+        "totalUnits": 3,
+        "specialUnits": 4
+      },
+      "supports": false
+    }
+  ]
+}
