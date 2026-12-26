@@ -1,0 +1,139 @@
+{
+  "source": "R3099035L2261:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "עלה סך נכסיו של חייב שהוא תאגיד על סך חובותיו והסדר החוב מציע לכל נושה תמורה השווה למלוא סכום החוב שבו הוא נושה - תובא ההצעה גם לאישור חברי התאגיד.",
+  "effect": "The debt arrangement proposal is also brought for approval of the members of the corporation, not only the creditors.",
+  "limits": "Covers only subsection (ב) of section 322 and the court's override in subsection (ג). Assumes a request under section 321 was filed and the debtor is a corporation. Assets and debts are taken as single NIS totals in the same valuation. How to value assets and contingent debts is not modeled. A corporation with no creditors is not addressed. Whether an offer equals the full debt, with interest and linkage, is a judgment left to the reader. Voting rules in section 323 and approval in section 324 are separate. A failed test leaves other grounds open.",
+  "facts": {
+    "requestFiledUnder321": "Bool",
+    "debtorIsCorporation": "Bool",
+    "assetsNis": "Nat",
+    "debtsNis": "Nat",
+    "creditorsOfferedLessThanFullDebt": "Nat",
+    "courtFoundHarmToProceeding": "Bool"
+  },
+  "when": "requestFiledUnder321 and debtorIsCorporation and assetsNis > debtsNis and creditorsOfferedLessThanFullDebt == 0 and not courtFoundHarmToProceeding",
+  "requires": "requestFiledUnder321 and not courtFoundHarmToProceeding",
+  "examples": [
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 900000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 900001,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 899999,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 1,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 7,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": false,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": false,
+        "debtorIsCorporation": true,
+        "assetsNis": 1200000,
+        "debtsNis": 900000,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 0,
+        "debtsNis": 0,
+        "creditorsOfferedLessThanFullDebt": 0,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnder321": true,
+        "debtorIsCorporation": true,
+        "assetsNis": 350000,
+        "debtsNis": 2400000,
+        "creditorsOfferedLessThanFullDebt": 4,
+        "courtFoundHarmToProceeding": false
+      },
+      "supports": false
+    }
+  ]
+}
