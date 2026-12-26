@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L4982:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעל רשיון לא יעסיק נהג ולא ירשה לו לעבוד בנהיגה, אלא במספר השעות ובהפסקות שנקבעו בדין.",
+  "effect": "A licensee breaches this rule when it lets a driver drive beyond the lawful hours or without the lawful breaks.",
+  "limits": "The lawful hours and breaks are fixed by other law, not by this passage; lawfulHoursLimit stands in for that external value and the test assumes it is known for the period. The passage does not define the period over which hours are counted, so the draft treats hoursDrivenToday as the relevant total. The Hebrew 'ובהפסקות' is read as making missed breaks a breach on their own; this reading is not confirmed. Assumes the licensee employs or permits the driver. Does not cover sanctions, the driver's own liability, or whether §415 or other duties add further obligations. A failed test leaves other grounds open.",
+  "facts": {
+    "holdsBusLicense": "Bool",
+    "hoursDrivenToday": "Nat",
+    "lawfulHoursLimit": "Nat",
+    "breaksAsRequired": "Bool"
+  },
+  "when": "holdsBusLicense and (hoursDrivenToday > lawfulHoursLimit or not breaksAsRequired)",
+  "requires": "holdsBusLicense",
+  "examples": [
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 8,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 10,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 5,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": false,
+        "hoursDrivenToday": 10,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 9,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 9,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": false,
+        "hoursDrivenToday": 5,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false
+      },
+      "supports": false
+    }
+  ]
+}
