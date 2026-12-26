@@ -1,0 +1,88 @@
+{
+  "source": "R3099041L5072:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "על שומה לפי [[$ תוספת זו|סעיף 4]] ניתן לערור לפני ועדת ערר לפיצויים ולהיטל השבחה, בתוך 45 ימים מיום שבו הובאה השומה לידיעת החייב",
+  "effect": "An appeal to the appeals committee for compensation and betterment levy against a betterment assessment under s.4 of the Third Schedule is filed within the basic time limit of s.14(a), because it is filed no later than 45 days after the day the assessment was brought to the knowledge of the person liable for the levy. This tests only the first 45-day limit for an s.4 assessment. It does not test the one-year limit for an s.5 assessment table, a time extension, the right to appeal, or the merits.",
+  "limits": "Sufficient condition for the basic time limit in the first clause of s.14(a) only. A false result does not mean the appeal is late: the chair of the appeals committee may extend the period for special reasons that are recorded (the same sentence of s.14(a)), and this extension is not modelled. The one-year limit for an assessment table under s.5 is a separate clause; the model treats a table as outside this rule. Appeals against a referee appraiser's decision under s.14(b)(4) and the s.14(b1) request to the local committee have their own periods and are not modelled. The text does not say how to count the 45 days. The model counts whole days after the day on which the assessment reached the payer, so 0 means the same day and 45 is allowed. It does not decide whether the day of notice itself counts, or what happens when the last day is a day off. Whether and when an assessment was 'brought to the knowledge' (הובאה לידיעת) of the payer is an external judgment taken as given in assessmentReachedPayer. This depends on the notice rules of s.6(b)-(c) and the regulations on service, which are not modelled. A competing reading would run the 45 days from the date of the assessment itself. The model follows the text, which runs them from the day of knowledge. Whether the person who appeals is a person liable for the levy (חייב) is not tested: s.14(a) says only that one may appeal (ניתן לערור). Not modelled: how and where the appeal is filed, whether the payer disputes the liability itself, deferral of the assessment under s.4(1), the later amendments to s.14 or whether this text is in force today. A false result only means that this rule alone does not establish timeliness; other grounds stay open.",
+  "facts": {
+    "assessmentUnderSection4": "Bool",
+    "assessmentReachedPayer": "Bool",
+    "appealToAppealsCommittee": "Bool",
+    "daysSinceReachedPayer": "Nat"
+  },
+  "when": "assessmentUnderSection4 and assessmentReachedPayer and appealToAppealsCommittee and daysSinceReachedPayer <= 45",
+  "requires": "daysSinceReachedPayer <= 45",
+  "examples": [
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": false,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": false,
+        "appealToAppealsCommittee": true,
+        "daysSinceReachedPayer": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentUnderSection4": true,
+        "assessmentReachedPayer": true,
+        "appealToAppealsCommittee": false,
+        "daysSinceReachedPayer": 10
+      },
+      "supports": false
+    }
+  ]
+}
