@@ -1,0 +1,97 @@
+{
+  "source": "R3103918L1564:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לא ישולמו דמי אבטלה לפי [[פרק זה]] למבוטח שהעסקתו הופסקה בשל הוצאתו לחופשה ללא תשלום, אלא אם כן מתקיימים לגביו שניים אלה:\n: (1) הוא הוצא לחופשה ללא תשלום ביוזמת המעסיק לתקופה של 30 ימים רצופים לפחות (בסעיף זה - תקופת החל\"ת);\n: (2) הוא אינו זכאי לשכר בעד תקופת החל\"ת.",
+  "effect": "אסור לשלם דמי אבטלה בשל החופשה ללא תשלום.",
+  "limits": "unpaidLeave מציין מבוטח שהעסקתו הופסקה בשל הוצאתו לחופשה ללא תשלום. employerInitiated מציין שהיא ביוזמת המעסיק. consecutiveLeaveDays הוא מספר הימים הרצופים שלה, 30 לפחות. entitledToWage מציין שהוא זכאי לשכר בעד התקופה. די בחסרונו של תנאי אחד. שאר תנאי הזכאות לדמי אבטלה אינם נבדקים, ולכן תוצאה שלילית אינה מוכיחה זכאות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "unpaidLeave": "Bool",
+    "employerInitiated": "Bool",
+    "consecutiveLeaveDays": "Nat",
+    "entitledToWage": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(unpaidLeave and (not employerInitiated or consecutiveLeaveDays < 30 or entitledToWage)) and not otherArrangement",
+  "requires": "unpaidLeave",
+  "examples": [
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": false,
+        "consecutiveLeaveDays": 30,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": false,
+        "employerInitiated": false,
+        "consecutiveLeaveDays": 30,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": true,
+        "consecutiveLeaveDays": 30,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": true,
+        "consecutiveLeaveDays": 29,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": true,
+        "consecutiveLeaveDays": 28,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": true,
+        "consecutiveLeaveDays": 31,
+        "entitledToWage": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": true,
+        "consecutiveLeaveDays": 30,
+        "entitledToWage": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerInitiated": false,
+        "consecutiveLeaveDays": 30,
+        "entitledToWage": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L1583:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הענקת אבטלה לא תינתן אלא בתנאי שהקטין משתתף בתקופת האבטלה, וכל עוד הוא משתתף, בהכשרה מקצועית, בסידורי תעסוקה או בפעילות אחרת, שהשר הכיר בהם והם הוצעו לו בדרך שנקבעה, זולת אם אינו יכול להשתתף בהם מנסיבות שנקבעו.",
+  "effect": "אסור לתת לקטין את הענקת האבטלה בעד התקופה הנבדקת.",
+  "limits": "unemploymentGrant מציין הענקת אבטלה לקטין לפי סעיף 178. recognizedActivityOffered מציין שהוצעה לקטין, בדרך שנקבעה, הכשרה מקצועית, סידורי תעסוקה או פעילות אחרת שהשר הכיר בהם. participates מציין שבתקופה הנבדקת הוא משתתף בהם. excusedByPrescribedReason מציין שאינו יכול להשתתף מנסיבות שנקבעו. אם לא הוצעה לו פעילות כזו, הנוסח אינו מסדיר זאת במפורש; הכלל אינו מכריע והשאלה נשארת פתוחה לבדיקה אנושית. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "unemploymentGrant": "Bool",
+    "recognizedActivityOffered": "Bool",
+    "participates": "Bool",
+    "excusedByPrescribedReason": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(unemploymentGrant and recognizedActivityOffered and not participates and not excusedByPrescribedReason) and not otherArrangement",
+  "requires": "unemploymentGrant and recognizedActivityOffered",
+  "examples": [
+    {
+      "input": {
+        "unemploymentGrant": true,
+        "recognizedActivityOffered": true,
+        "participates": false,
+        "excusedByPrescribedReason": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unemploymentGrant": true,
+        "recognizedActivityOffered": false,
+        "participates": false,
+        "excusedByPrescribedReason": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentGrant": false,
+        "recognizedActivityOffered": true,
+        "participates": false,
+        "excusedByPrescribedReason": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentGrant": true,
+        "recognizedActivityOffered": true,
+        "participates": true,
+        "excusedByPrescribedReason": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentGrant": true,
+        "recognizedActivityOffered": true,
+        "participates": false,
+        "excusedByPrescribedReason": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unemploymentGrant": true,
+        "recognizedActivityOffered": true,
+        "participates": false,
+        "excusedByPrescribedReason": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
