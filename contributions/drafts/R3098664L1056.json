@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L1056:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "זכאי לקבל מהמדינה סיוע חודשי להלוואה לדיור",
+  "effect": "Entitled to monthly state housing-loan assistance under this section.",
+  "limits": "Covers only the entitlement sentence of §19עא(א). Assumes the person took a loan under §19סט and bought life insurance under §19ע, as the section requires. criteriaMet stands for the criteria the Minister of Construction and the Minister of Finance may set under subsection (ג); those criteria are not in this passage and are treated as an input. The amount in the Fifth Schedule, the budget under subsection (ב), the repayment duty after the entitlement ends, and the cessation rule are not modeled. Readings left open: the text says entitlement lasts while the person is insured, 'including' because the policy was not cancelled, 'or' as long as the loan was not cancelled or fully repaid; it is unclear whether an unrepaid loan keeps entitlement alive after insurance lapses. The draft takes the conservative reading and requires insuredNow. A failed test leaves other grounds open. Z3 checks have not been run.",
+  "facts": {
+    "tookLoan": "Bool",
+    "boughtInsurance": "Bool",
+    "insuredNow": "Bool",
+    "criteriaMet": "Bool"
+  },
+  "when": "tookLoan and boughtInsurance and insuredNow and criteriaMet",
+  "requires": "boughtInsurance",
+  "examples": [
+    {
+      "input": {
+        "tookLoan": true,
+        "boughtInsurance": true,
+        "insuredNow": true,
+        "criteriaMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tookLoan": true,
+        "boughtInsurance": true,
+        "insuredNow": false,
+        "criteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tookLoan": true,
+        "boughtInsurance": true,
+        "insuredNow": true,
+        "criteriaMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tookLoan": false,
+        "boughtInsurance": true,
+        "insuredNow": true,
+        "criteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tookLoan": true,
+        "boughtInsurance": false,
+        "insuredNow": true,
+        "criteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tookLoan": false,
+        "boughtInsurance": false,
+        "insuredNow": false,
+        "criteriaMet": false
+      },
+      "supports": false
+    }
+  ]
+}
