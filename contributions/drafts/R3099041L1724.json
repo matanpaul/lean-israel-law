@@ -1,0 +1,117 @@
+{
+  "source": "R3099041L1724:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תוך חמישה עשר ימים מיום ההחלטה על הפקדת התכנית או מיום מילוי תנאי ההפקדה, הכל לפי המאוחר",
+  "effect": "The newspaper publication of a plan deposit notice, made by the planning institution that decided on the deposit, meets the 15-day deadline of this section.",
+  "limits": "Models only the timing of the newspaper publication in subsection (a). It does not check that the newspaper publication follows section 1א (which newspapers, language, special section, website references). It does not model the Reshumot publication, whose deadline this text does not state, or the local authority and neighbourhood notices in subsection (b). Day counting is simplified: the elapsed days are counted from the later date and the exact counting rule for the start day is not decided here. Assumes a decision on deposit was made, that the deposit conditions (if any) were fulfilled after the decision, and that the section applies to the plan. Publication by another body on behalf of the deciding institution is left undecided. A failed test leaves other grounds open.",
+  "facts": {
+    "hasDepositConditions": "Bool",
+    "publishedInNewspaper": "Bool",
+    "publishedByDecidingInstitution": "Bool",
+    "daysSinceDecision": "Nat",
+    "daysSinceConditionsFulfilled": "Nat"
+  },
+  "when": "publishedInNewspaper and publishedByDecidingInstitution and ((not hasDepositConditions and daysSinceDecision <= 15) or (hasDepositConditions and daysSinceConditionsFulfilled <= daysSinceDecision and daysSinceConditionsFulfilled <= 15))",
+  "requires": "daysSinceDecision <= 15 or hasDepositConditions",
+  "examples": [
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 10,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 15,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 16,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasDepositConditions": true,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 40,
+        "daysSinceConditionsFulfilled": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasDepositConditions": true,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 30,
+        "daysSinceConditionsFulfilled": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasDepositConditions": true,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 40,
+        "daysSinceConditionsFulfilled": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasDepositConditions": true,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 8,
+        "daysSinceConditionsFulfilled": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 20,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": false,
+        "publishedByDecidingInstitution": true,
+        "daysSinceDecision": 5,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasDepositConditions": false,
+        "publishedInNewspaper": true,
+        "publishedByDecidingInstitution": false,
+        "daysSinceDecision": 5,
+        "daysSinceConditionsFulfilled": 0
+      },
+      "supports": false
+    }
+  ]
+}
