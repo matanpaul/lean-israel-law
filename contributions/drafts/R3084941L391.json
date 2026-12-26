@@ -1,0 +1,70 @@
+{
+  "source": "R3084941L391:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "חייב יהיה פטור מביצוע התאמת נגישות בשירות הניתן ביישום (אפליקציה), אם הוא מפעיל שירות זהה באתר האינטרנט המותאם לשימוש במכשירים כאמור בתקנת משנה (א) והשירות האמור עומד בדרישות הנגישות בהתאם לתקן נגישות האינטרנט",
+  "effect": "A provider who runs the same service on a compliant, mobile-adapted website is exempt from making the app service accessible.",
+  "limits": "Models only the exemption clause in (ג), which overrides (א) and (ב). Assumes 'חייב' is the obligated party as defined elsewhere in the regulations (not in this passage) and that the app service is provided to the public. 'Identical service' and 'meets accessibility requirements under the internet accessibility standard' are treated as given facts; the passage does not say how they are assessed. The mobile-adapted site is modeled as a fact because the text ties the site to use on devices under (א). Not modeled: the duty to publish an accessible link inside the non-accessible app, which is an obligation of the exempt provider rather than a condition of the exemption. Also not modeled: the sections on the commissioner's directives under §107 and any other exemptions in §35ו. A failed test would leave other grounds open.",
+  "facts": {
+    "appServiceProvided": "Bool",
+    "sameServiceOnSite": "Bool",
+    "siteMeetsStandard": "Bool",
+    "siteForMobileDevices": "Bool"
+  },
+  "when": "appServiceProvided and sameServiceOnSite and siteMeetsStandard and siteForMobileDevices",
+  "requires": "appServiceProvided",
+  "examples": [
+    {
+      "input": {
+        "appServiceProvided": true,
+        "sameServiceOnSite": true,
+        "siteMeetsStandard": true,
+        "siteForMobileDevices": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appServiceProvided": true,
+        "sameServiceOnSite": true,
+        "siteMeetsStandard": false,
+        "siteForMobileDevices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appServiceProvided": true,
+        "sameServiceOnSite": false,
+        "siteMeetsStandard": true,
+        "siteForMobileDevices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appServiceProvided": true,
+        "sameServiceOnSite": true,
+        "siteMeetsStandard": true,
+        "siteForMobileDevices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appServiceProvided": false,
+        "sameServiceOnSite": true,
+        "siteMeetsStandard": true,
+        "siteForMobileDevices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appServiceProvided": true,
+        "sameServiceOnSite": true,
+        "siteMeetsStandard": false,
+        "siteForMobileDevices": false
+      },
+      "supports": false
+    }
+  ]
+}
