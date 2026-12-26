@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L3462:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יירשם רכב ששנת ייצורו 1991 ואילך ולא יחודש רשיונו של רכב ביום 1 בינואר 1992 או לאחריו אלא אם כן במערכת הבלמים ובמצמד מותקנות רפידות כמפורט",
+  "effect": "Registration is refused for a vehicle made in 1991 or later when its brake and clutch pads are not fitted as required.",
+  "limits": "Models only the registration limb of the rule. The renewal limb (renewal on or after 1 January 1992) is omitted. The required pad specification is in part 11 of part 3 of the second schedule, which is not modelled, so padsFitted is taken as a given fact meaning that the specification is met. Clause (ב) lets the Director of the Vehicle Department permit other pads for a specific vehicle; this is modelled as directorPermit and blocks the effect. The sub-rule does not say how permits are granted, so the outcome of a permit request is not modelled. Assumes the vehicle year is the manufacturing year (שנת ייצור). A failed test leaves other grounds for refusal open, such as the fuel and noise rule in 282א.",
+  "facts": {
+    "registrationSought": "Bool",
+    "vehicleYear": "Nat",
+    "padsFitted": "Bool",
+    "directorPermit": "Bool"
+  },
+  "when": "registrationSought and vehicleYear >= 1991 and not padsFitted and not directorPermit",
+  "requires": "registrationSought",
+  "examples": [
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 1991,
+        "padsFitted": false,
+        "directorPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 1991,
+        "padsFitted": true,
+        "directorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 1990,
+        "padsFitted": false,
+        "directorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 2005,
+        "padsFitted": false,
+        "directorPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationSought": false,
+        "vehicleYear": 1995,
+        "padsFitted": false,
+        "directorPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 1992,
+        "padsFitted": false,
+        "directorPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "vehicleYear": 1991,
+        "padsFitted": false,
+        "directorPermit": true
+      },
+      "supports": false
+    }
+  ]
+}
