@@ -1,0 +1,70 @@
+{
+  "source": "R3073764L109:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "הגימלה לזכאי שיש לו הכנסה תהיה בסכום השווה להפרש שבין הגימלה, שהיה זכאי לה לפי סעיפים קטנים (א) או (ה) לולא ההכנסה, לבין ההכנסה.",
+  "effect": "A claimant who has income receives the benefit under subsections (א) or (ה) minus that income.",
+  "limits": "Applies only where the claimant has income and the income does not exceed the benefit that would otherwise be due; the statute is silent on income above that amount, so the rule does not cover it. Assumes the claimant is eligible for a benefit under (א) or (ה) in the first place; eligibility rules are outside this section. Does not define 'הכנסה' (income), which is set elsewhere in the law and not checked here. The amount under (א) or (ה) is taken from the schedules and from any rate set under (ה)(3); this draft does not compute it. Ignores other offsets, exemptions and special cases in other sections. A failed test leaves other grounds open.",
+  "facts": {
+    "claimantEligible": "Bool",
+    "hasIncome": "Bool",
+    "entitledAmount": "Nat",
+    "incomeAmount": "Nat"
+  },
+  "when": "claimantEligible and hasIncome and incomeAmount <= entitledAmount",
+  "requires": "claimantEligible",
+  "examples": [
+    {
+      "input": {
+        "claimantEligible": true,
+        "hasIncome": true,
+        "entitledAmount": 1000,
+        "incomeAmount": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "hasIncome": true,
+        "entitledAmount": 1000,
+        "incomeAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "hasIncome": true,
+        "entitledAmount": 1000,
+        "incomeAmount": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "hasIncome": false,
+        "entitledAmount": 1000,
+        "incomeAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": false,
+        "hasIncome": true,
+        "entitledAmount": 1000,
+        "incomeAmount": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantEligible": true,
+        "hasIncome": true,
+        "entitledAmount": 500,
+        "incomeAmount": 200
+      },
+      "supports": true
+    }
+  ]
+}
