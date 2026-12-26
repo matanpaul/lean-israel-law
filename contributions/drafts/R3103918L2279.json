@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L2279:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "תושב ישראל שמלאו לו 18 שנים מבוטח לפי [[פרק זה]], להוציא מי שביום שבו נעשה לראשונה תושב ישראל כבר הגיע לגיל הקבוע לגביו",
+  "effect": "A person who is a resident of Israel and at least 18 years old is insured under this chapter, unless they had already reached the age set for them on the day they first became a resident, or subsection (ב) applies.",
+  "limits": "The quoted clause covers the general case only. The second clause for women, which compares the date of first residence with the retirement age, is not formalized; the reachedAgeAtFirstResidence fact is an input and its determination (the age set by birth month in the table in part 3, schedule A, and gender) is left to the caller. Subsection (ב) is modeled only as a Bool input (a woman not exempt from the waiting period who has not met a qualifying period); its own conditions are not formalized. Section 243 (minister's power to exclude special classes of persons) and any later amendments are omitted. The definition of 'resident of Israel' is taken as given. The effect concerns insured status under the chapter only, not entitlement to benefits or contributions. A failed test leaves other grounds open.",
+  "facts": {
+    "israeliResident": "Bool",
+    "age": "Nat",
+    "reachedAgeAtFirstResidence": "Bool",
+    "subsectionBApplies": "Bool"
+  },
+  "when": "israeliResident and age >= 18 and not reachedAgeAtFirstResidence and not subsectionBApplies",
+  "requires": "age >= 18",
+  "examples": [
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 18,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 17,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 40,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 70,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 40,
+        "reachedAgeAtFirstResidence": true,
+        "subsectionBApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 18,
+        "reachedAgeAtFirstResidence": true,
+        "subsectionBApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "age": 40,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "age": 40,
+        "reachedAgeAtFirstResidence": false,
+        "subsectionBApplies": true
+      },
+      "supports": false
+    }
+  ]
+}
