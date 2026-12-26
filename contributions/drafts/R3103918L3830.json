@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L3830:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "נערך הסכם כאמור - יראו לגבי הזכות לגמלה שנוצרה לאחר שנערך ההסכם ובכפוף [[לסעיף 312(ב)]] ולתנאי ההסכם, כאילו שולמו דמי הביטוח שלגביהם נערך ההסכם, כל עוד החייב בתשלומם מקיים את הוראות ההסכם.",
+  "effect": "A benefit entitlement arising after a payment agreement is signed is treated as if the covered contributions were paid, while the debtor keeps the agreement.",
+  "limits": "Covers only the statement in §368(a) that, once an agreement is made, the entitlement to a benefit arising after the agreement is treated as if the covered contributions were paid, for as long as the debtor keeps the agreement. Does not model the reference to §312(b): its content is not in the passage, so the effect assumes §312(b) does not limit it. Does not model the interest rule in §368(b) or the cancellation rule in §368(c); cancellation after two missed payments would undo the treatment, so the effect does not hold after cancellation. Assumes the agreement is in writing on the prescribed form and that the amount is contributions owed. Counts one agreement only. A failed test leaves other grounds open.",
+  "facts": {
+    "agreementOnPrescribedForm": "Bool",
+    "benefitAfterAgreement": "Bool",
+    "debtorKeepsAgreement": "Bool",
+    "contributionsOwed": "Nat"
+  },
+  "when": "agreementOnPrescribedForm and benefitAfterAgreement and debtorKeepsAgreement and contributionsOwed > 0",
+  "requires": "contributionsOwed > 0",
+  "examples": [
+    {
+      "input": {
+        "agreementOnPrescribedForm": true,
+        "benefitAfterAgreement": true,
+        "debtorKeepsAgreement": true,
+        "contributionsOwed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": false,
+        "benefitAfterAgreement": true,
+        "debtorKeepsAgreement": true,
+        "contributionsOwed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": true,
+        "benefitAfterAgreement": false,
+        "debtorKeepsAgreement": true,
+        "contributionsOwed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": true,
+        "benefitAfterAgreement": true,
+        "debtorKeepsAgreement": false,
+        "contributionsOwed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": true,
+        "benefitAfterAgreement": true,
+        "debtorKeepsAgreement": true,
+        "contributionsOwed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": true,
+        "benefitAfterAgreement": true,
+        "debtorKeepsAgreement": true,
+        "contributionsOwed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementOnPrescribedForm": false,
+        "benefitAfterAgreement": false,
+        "debtorKeepsAgreement": false,
+        "contributionsOwed": 0
+      },
+      "supports": false
+    }
+  ]
+}
