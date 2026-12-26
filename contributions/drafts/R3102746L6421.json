@@ -1,0 +1,197 @@
+{
+  "source": "R3102746L6421:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רישיון למונית ולרכב פרטי להסעת סיור, שניתן לגביו רישיון לפי [[צו הפיקוח על מצרכים ושירותים (הסעת סיור, הסעה מיוחדת והשכרת רכב), התשמ\"ה-1985]], או בעד חידושם היא:\n: (א) כשאינם מופעלים על ידי מנוע דיזל:\n:: {|\n! width=\"200px\" | כשמספר מקומות הישיבה {{ש}} לנוסעים מלבד הנהג !! width=\"200px\" | בשקלים חדשים {{ש}} כאשר הרישיון ניתן לתקופה של שנה\n|-\n| עד 4 || 164\n|-\n| 5 ומעלה || 223\n|}\n: (ב) כשהם מופעלים על ידי מנוע דיזל:\n:: {|\n! width=\"200px\" | כשמספר מקומות הישיבה {{ש}} לנוסעים מלבד הנהג !! width=\"200px\" | בשקלים חדשים {{ש}} כאשר הרישיון ניתן לתקופה של שנה\n|-\n| עד 4 || 770\n|-\n| 5 ומעלה || 1,256\n|}",
+  "effect": "הסכום ששולם נמוך מהאגרה הקבועה בפרט.",
+  "limits": "taxiOrTourVehicle מציין רישיון או חידוש לשנה למונית או לרכב פרטי להסעת סיור שיש לו רישיון לפי הצו הנזכר בפרט. dieselEngine מציין מנוע דיזל. passengerSeats הוא מספר מקומות הישיבה מלבד הנהג. בלא דיזל האגרה 164 שקלים עד 4 מקומות ו-223 מעל זה; בדיזל 770 ו-1,256. amountPaid הוא הסכום ששולם בשקלים. הסכום הוא זה שבנוסח המובא; עדכון שנתי לפי תקנה 15א הוא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "taxiOrTourVehicle": "Bool",
+    "dieselEngine": "Bool",
+    "passengerSeats": "Nat",
+    "amountPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(taxiOrTourVehicle and ((not dieselEngine and ((passengerSeats <= 4 and amountPaid < 164) or (passengerSeats > 4 and amountPaid < 223))) or (dieselEngine and ((passengerSeats <= 4 and amountPaid < 770) or (passengerSeats > 4 and amountPaid < 1256))))) and not otherArrangement",
+  "requires": "taxiOrTourVehicle",
+  "examples": [
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "amountPaid": 163,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "amountPaid": 163,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "amountPaid": 164,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "amountPaid": 165,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 3,
+        "amountPaid": 164,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "amountPaid": 164,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "amountPaid": 222,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "amountPaid": 223,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "amountPaid": 224,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "amountPaid": 164,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "amountPaid": 769,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "amountPaid": 770,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "amountPaid": 771,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "amountPaid": 770,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "amountPaid": 1255,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "amountPaid": 1256,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "amountPaid": 1257,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOrTourVehicle": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "amountPaid": 163,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

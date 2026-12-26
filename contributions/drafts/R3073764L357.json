@@ -1,0 +1,115 @@
+{
+  "source": "R3073764L357:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "לא יפחת סכום הגימלה שתשולם לו מסכום התמיכה האחרונה ששולמה לו, רק בשל כללי חישוב ההכנסה שנקבעו בחוק זה.",
+  "effect": "The transitional floor of §30(b) bars paying the lower computed benefit, which falls below the person's last support amount only because of this Law's income calculation rules.",
+  "limits": "Covers only §30(b); §30(a) (continued application of §143ב of the Insurance Law) and §30(c) (regulations) are omitted. Entitlement to a benefit, whether the support was received immediately before entitlement, and whether the shortfall results solely from this Law's income calculation rules are external judgments. 'Monthly' and 'for living needs' are read as qualifying only support under the Welfare Services Law, not the social benefit under the 1977 agreement; the agreement's own terms are not examined. Amounts are whole numbers in one common currency unit; currency changes, indexation and later adjustments are not modelled. The text does not say how long the floor lasts, and the draft does not decide this. Special regulations under §30(c) and later amendments such as §30א are not considered. The draft does not compute the benefit. A failed test does not mean the lower amount is lawful on other grounds.",
+  "facts": {
+    "entitledToBenefit": "Bool",
+    "receivedMonthlyWelfareLivingSupport": "Bool",
+    "receivedSocialBenefitUnderAgreement": "Bool",
+    "supportImmediatelyBeforeEntitlement": "Bool",
+    "shortfallSolelyFromIncomeRules": "Bool",
+    "computedBenefit": "Nat",
+    "lastSupportPaid": "Nat"
+  },
+  "when": "entitledToBenefit and supportImmediatelyBeforeEntitlement and (receivedMonthlyWelfareLivingSupport or receivedSocialBenefitUnderAgreement) and computedBenefit < lastSupportPaid and shortfallSolelyFromIncomeRules",
+  "requires": "computedBenefit < lastSupportPaid",
+  "examples": [
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 800,
+        "lastSupportPaid": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": false,
+        "receivedSocialBenefitUnderAgreement": true,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 999,
+        "lastSupportPaid": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 1000,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": false,
+        "computedBenefit": 800,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": false,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 800,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": false,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 800,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": false,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": false,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 800,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "receivedMonthlyWelfareLivingSupport": true,
+        "receivedSocialBenefitUnderAgreement": true,
+        "supportImmediatelyBeforeEntitlement": true,
+        "shortfallSolelyFromIncomeRules": true,
+        "computedBenefit": 1200,
+        "lastSupportPaid": 1000
+      },
+      "supports": false
+    }
+  ]
+}

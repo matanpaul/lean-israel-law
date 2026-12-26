@@ -1,0 +1,137 @@
+{
+  "source": "R3085783L198:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "המנהל רשאי לסרב לתת או לחדש רישיון למבקש אף אם התקיימו לגבי המבקש התנאים לקבלת הרישיון, אם המבקש הורשע בעבירה פלילית או בעבירת משמעת, שמפאת מהותה, חומרתה או נסיבותיה אין הוא ראוי לעסוק במתן שירות רכב או במקצוע בענף הרכב שלגביו ביקש את הרישיון, או אם הוגש נגדו כתב אישום בעבירה פלילית כאמור וטרם ניתן פסק דין סופי בעניינו, ובלבד שנתן לו הזדמנות לטעון את טענותיו.",
+  "effect": "המנהל רשאי לסרב לתת או לחדש את הרישיון.",
+  "limits": "licenceRequested מציין בקשה לרישיון או לחידושו. criminalConviction ו-disciplinaryConviction מציינים הרשעה בעבירה פלילית או בעבירת משמעת. pendingIndictment מציין כתב אישום בעבירה פלילית, ו-finalJudgment שכבר ניתן בו פסק דין סופי. unfitDueToOffence מציין שמפאת מהות העבירה, חומרתה או נסיבותיה המבקש אינו ראוי לעסוק בתחום. hearingGiven מציין הזדמנות לטעון טענות. זו סמכות שבשיקול דעת, גם כשהתנאים לרישיון התקיימו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "licenceRequested": "Bool",
+    "criminalConviction": "Bool",
+    "disciplinaryConviction": "Bool",
+    "pendingIndictment": "Bool",
+    "finalJudgment": "Bool",
+    "unfitDueToOffence": "Bool",
+    "hearingGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(licenceRequested and unfitDueToOffence and hearingGiven and (criminalConviction or disciplinaryConviction or (pendingIndictment and not finalJudgment))) and not otherArrangement",
+  "requires": "licenceRequested",
+  "examples": [
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": true,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequested": false,
+        "criminalConviction": true,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": true,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": false,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": true,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": false,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": false,
+        "disciplinaryConviction": true,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": false,
+        "disciplinaryConviction": false,
+        "pendingIndictment": true,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": false,
+        "disciplinaryConviction": false,
+        "pendingIndictment": true,
+        "finalJudgment": true,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceRequested": true,
+        "criminalConviction": true,
+        "disciplinaryConviction": false,
+        "pendingIndictment": false,
+        "finalJudgment": false,
+        "unfitDueToOffence": true,
+        "hearingGiven": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

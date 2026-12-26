@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L2869:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ידריך אדם בנהיגה אלא ברכב שקיים עליו ביטוח, להנחת דעת רשות הרישוי, שתקופת תקפו היא כתקופת תקפו של היתר ההדרכה.",
+  "effect": "ההדרכה ברכב הזה אסורה.",
+  "limits": "guidesDriving מציין הדרכה בנהיגה. insuranceInForce מציין שקיים ביטוח על הרכב, satisfiesAuthority שהוא להנחת דעתה של רשות הרישוי, ו-periodMatchesPermit שתקופת תוקפו היא כתקופת תוקפו של היתר ההדרכה. נדרשים כל השלושה. סוג הביטוח הנדרש אינו מפורט בתקנה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "guidesDriving": "Bool",
+    "insuranceInForce": "Bool",
+    "satisfiesAuthority": "Bool",
+    "periodMatchesPermit": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(guidesDriving and (not insuranceInForce or not satisfiesAuthority or not periodMatchesPermit)) and not otherArrangement",
+  "requires": "guidesDriving",
+  "examples": [
+    {
+      "input": {
+        "guidesDriving": true,
+        "insuranceInForce": false,
+        "satisfiesAuthority": true,
+        "periodMatchesPermit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidesDriving": false,
+        "insuranceInForce": false,
+        "satisfiesAuthority": true,
+        "periodMatchesPermit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidesDriving": true,
+        "insuranceInForce": true,
+        "satisfiesAuthority": true,
+        "periodMatchesPermit": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guidesDriving": true,
+        "insuranceInForce": true,
+        "satisfiesAuthority": false,
+        "periodMatchesPermit": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidesDriving": true,
+        "insuranceInForce": true,
+        "satisfiesAuthority": true,
+        "periodMatchesPermit": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guidesDriving": true,
+        "insuranceInForce": false,
+        "satisfiesAuthority": true,
+        "periodMatchesPermit": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

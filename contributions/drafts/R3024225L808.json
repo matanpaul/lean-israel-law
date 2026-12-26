@@ -1,0 +1,87 @@
+{
+  "source": "R3024225L808:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "להכריז אדם פסול־דין או לבטל הכרזת פסלות אם מקום מושבו או מקום מגוריו של האדם הוא בישראל",
+  "effect": "Tests whether courts in Israel are competent under §76(1) to declare a person legally incompetent, or to revoke such a declaration, because that person's domicile or place of residence is in Israel.",
+  "limits": "Models clause (1) only, not clause (2) on acting under the second to third chapters. All inputs concern the same request and the person to be declared incompetent or whose declaration is to be revoked. Domicile (centre of life, with the §80 presumption for minors, persons declared incompetent and persons with a guardian) and residence are taken as decided; the text names no date for measuring them. Because of §79, nothing is concluded where a religious court is competent by law to adjudicate the matter or where the result would affect marriage or divorce law. Does not decide whether the declaration should be made or revoked (§§8 and 10), who may apply, which law applies (§77), or whether a foreign declaration can be revoked. Reads the wording of this revision; the commencement and transition provisions of its amendments are not in the source. False leaves any other basis of jurisdiction open.",
+  "facts": {
+    "declareOrRevokeRequested": "Bool",
+    "domicileInIsrael": "Bool",
+    "residenceInIsrael": "Bool",
+    "religiousCourtCompetent": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool"
+  },
+  "when": "declareOrRevokeRequested and (domicileInIsrael or residenceInIsrael) and not religiousCourtCompetent and not affectsMarriageOrDivorceLaw",
+  "requires": "domicileInIsrael or residenceInIsrael",
+  "examples": [
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": true,
+        "residenceInIsrael": false,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": false,
+        "residenceInIsrael": true,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": true,
+        "residenceInIsrael": true,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": false,
+        "residenceInIsrael": false,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": false,
+        "domicileInIsrael": true,
+        "residenceInIsrael": true,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": true,
+        "residenceInIsrael": true,
+        "religiousCourtCompetent": true,
+        "affectsMarriageOrDivorceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declareOrRevokeRequested": true,
+        "domicileInIsrael": true,
+        "residenceInIsrael": true,
+        "religiousCourtCompetent": false,
+        "affectsMarriageOrDivorceLaw": true
+      },
+      "supports": false
+    }
+  ]
+}

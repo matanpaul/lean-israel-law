@@ -1,0 +1,330 @@
+{
+  "source": "R2996600L348:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "(א) השרים רשאים לבטל או להתלות הכרה בעמותה מוכרת, אם מצאו, לאחר קבלת חוות דעתה של הרשות המרכזית והתייעצות עם הועדה המייעצת, ולאחר שניתנה לעמותה המוכרת הזדמנות לטעון טענותיה, כי מן הנכון לעשות כן מטעמים של תקנת הציבור או טובת הילד, או אם מצאו כי -\n:: (1) העמותה המוכרת הפרה הוראה לפי חוק זה;\n:: (2) העמותה המוכרת לא קיימה או חדלה לקיים תנאי שהתנו השרים להכרה בה או לפעילותה באימוץ בין־ארצי;\n:: (3) מנהל או עובד העמותה שהורשע במשפט פלילי בעבירה שיש עמה קלון או בעבירה על הוראות חוק זה.",
+  "effect": "Tests whether the ministers may revoke or suspend a recognised association's recognition under §28כח(א): they got the central authority's opinion, consulted the advisory committee and let the association argue before deciding, and found one of the listed grounds.",
+  "limits": "All inputs concern one association and one decision. decidedByMinisters: the Minister of Labour and Welfare and the Minister of Justice (§28ג) decide. opinionDay (the central authority's opinion was received), consultationDay (the advisory committee was consulted), hearingDay (the association was given the opportunity to argue) and decisionDay are whole calendar days numbered from one common day zero, events falling on day 1 or later; 0 means that step did not happen. A step on the day of the decision is left open. It is unsettled whether these steps also govern grounds (1) to (3); the test asks for them in every case, so a false result does not deny the power without them. Each ground input records what the ministers found about this association. publicOrChildReason: revoking or suspending is right for reasons of public policy or the child's best interest. foundLawBreach: it broke a provision under this Law. foundConditionUnmet: it did not fulfil, or ceased to fulfil, a condition the ministers set for its recognition or its intercountry activity. convictedIsManagerOrEmployee: the convicted person is its manager or employee; turpitudeConviction and lawOffenceConviction: that person was convicted in a criminal trial of an offence involving moral turpitude, or against this Law. The power is discretionary: a true result does not require the ministers to act. The choice between revocation and suspension, publication in the official gazette under subsection (ב), judicial review and lapse of recognition under §28כב are not tested.",
+  "facts": {
+    "recognisedAssociation": "Bool",
+    "decidedByMinisters": "Bool",
+    "opinionDay": "Nat",
+    "consultationDay": "Nat",
+    "hearingDay": "Nat",
+    "decisionDay": "Nat",
+    "publicOrChildReason": "Bool",
+    "foundLawBreach": "Bool",
+    "foundConditionUnmet": "Bool",
+    "convictedIsManagerOrEmployee": "Bool",
+    "turpitudeConviction": "Bool",
+    "lawOffenceConviction": "Bool"
+  },
+  "when": "recognisedAssociation and decidedByMinisters and opinionDay > 0 and opinionDay < decisionDay and consultationDay > 0 and consultationDay < decisionDay and hearingDay > 0 and hearingDay < decisionDay and (publicOrChildReason or foundLawBreach or foundConditionUnmet or (convictedIsManagerOrEmployee and (turpitudeConviction or lawOffenceConviction)))",
+  "requires": "opinionDay > 0 and consultationDay > 0 and hearingDay > 0 and hearingDay < decisionDay",
+  "examples": [
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": true,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": true,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": true,
+        "turpitudeConviction": true,
+        "lawOffenceConviction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": true,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": true,
+        "lawOffenceConviction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": true,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": false,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": false,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": false,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 39,
+        "consultationDay": 39,
+        "hearingDay": 39,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 0,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 40,
+        "consultationDay": 20,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 0,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 40,
+        "hearingDay": 30,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 0,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 40,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAssociation": true,
+        "decidedByMinisters": true,
+        "opinionDay": 10,
+        "consultationDay": 20,
+        "hearingDay": 41,
+        "decisionDay": 40,
+        "publicOrChildReason": false,
+        "foundLawBreach": true,
+        "foundConditionUnmet": false,
+        "convictedIsManagerOrEmployee": false,
+        "turpitudeConviction": false,
+        "lawOffenceConviction": false
+      },
+      "supports": false
+    }
+  ]
+}

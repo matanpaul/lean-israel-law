@@ -1,0 +1,128 @@
+{
+  "source": "R3102746L3171:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ה) המבקש חידוש רשיון לרכב מנועי כתום 15 שנה לאחר שנת ייצורו לפי הרשום ברשיון הרכב, יציג לפני הבדיקה תעודה מאת מוסך מורשה, בנוסח שקבעה הרשות, המאשרת כי מערכת הבלמים המותקנת ברכב נבדקה או תוקנה ונמצאה במצב תקין תוך שלושה חדשים לפני מועד הבדיקה.",
+  "effect": "לא הוצגה תעודת הבלמים הנדרשת.",
+  "limits": "נבדקת רק תקנת משנה (ה). renewalRequested מציין בקשה לחידוש רישיון, ו-motorVehicle רכב מנועי. yearsSinceManufacture הוא מספר השנים שתמו לאחר שנת הייצור הרשומה; לפי הקריאה כאן החובה חלה מתום 15 שנה. certificatePresented מציין תעודה תקינה ממוסך מורשה בנוסח שנקבע, ו-monthsSinceBrakeCheck מספר החודשים בין בדיקת הבלמים למועד הבדיקה, עד 3. רכב מיושן, מונית ורכב אספנות לפי תקנת משנה (ו) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "renewalRequested": "Bool",
+    "motorVehicle": "Bool",
+    "yearsSinceManufacture": "Nat",
+    "certificatePresented": "Bool",
+    "monthsSinceBrakeCheck": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(renewalRequested and motorVehicle and yearsSinceManufacture >= 15 and (not certificatePresented or monthsSinceBrakeCheck > 3)) and not otherArrangement",
+  "requires": "renewalRequested",
+  "examples": [
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": false,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": false,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": true,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 14,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 16,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": true,
+        "monthsSinceBrakeCheck": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": true,
+        "monthsSinceBrakeCheck": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": true,
+        "monthsSinceBrakeCheck": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "motorVehicle": true,
+        "yearsSinceManufacture": 15,
+        "certificatePresented": false,
+        "monthsSinceBrakeCheck": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

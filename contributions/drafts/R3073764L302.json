@@ -1,0 +1,217 @@
+{
+  "source": "R3073764L302:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "מקבל גמלה יודיע בכתב למוסד לביטוח לאומי בכתב על כל שינוי שחל במצבו המשפחתי, בהכנסותיו או בעניין אחר, שלגביהם מסר בעבר מידע למוסד או בעניין שלגביו הודיע לו המוסד כי הוא דרוש לצורך קבלת גמלה, בתוך שישים ימים ממועד השינוי, והכל אם השינוי עשוי להשפיע על זכאותו לגמלה או על שיעורה.",
+  "effect": "Tests whether this benefit recipient missed the section 20 duty to notify the National Insurance Institute in writing of a change within the notice period.",
+  "limits": "All inputs concern one person and one change. Days are whole days counted from the day of the change (day 0). wordingInForce: this wording applied to the change; the commencement of the 5771 (תשע״א) amendment is not in the source. recipientThroughPeriod: he was receiving a benefit under this law when the change happened and until the notice period ended. reportedMatterBefore: he had earlier given the Institute information about the matter that changed, whether family status, income or another matter. instituteSaidNeeded: the Institute had told him that this matter is needed for receiving a benefit. One of these two is required: the words שלגביהם מסר בעבר מידע are read as covering family status and income as well as other matters. A wider reading, that every change in family status or income must be notified, is open and not claimed. changeMayAffectBenefit: the change may affect his entitlement or its rate, an external judgment. gaveWrittenNotice: he notified the Institute in writing of this change. noticeDay: the day he did so, used only if he did; a written notice given no later than the day of the change is entered as day 0. lastNoticeDay: the effective last day of the sixty days, at least 60, as found by the caller, including any shift for rest days. checkDay: the day the matter is examined. A true result finds only a missed notice duty. The offence in section 20ב(ב) has further conditions, and recovery or reduction of benefit is not modelled. The extension of this duty to special-needs participation under section 24(ג) is not modelled. A false result leaves other duties open, such as section 19.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "recipientThroughPeriod": "Bool",
+    "reportedMatterBefore": "Bool",
+    "instituteSaidNeeded": "Bool",
+    "changeMayAffectBenefit": "Bool",
+    "gaveWrittenNotice": "Bool",
+    "noticeDay": "Nat",
+    "lastNoticeDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "wordingInForce and recipientThroughPeriod and (reportedMatterBefore or instituteSaidNeeded) and changeMayAffectBenefit and lastNoticeDay >= 60 and checkDay > lastNoticeDay and (not gaveWrittenNotice or noticeDay > lastNoticeDay)",
+  "requires": "recipientThroughPeriod and changeMayAffectBenefit and checkDay > 60 and (not gaveWrittenNotice or noticeDay > 60)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": false,
+        "instituteSaidNeeded": true,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": false,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": true,
+        "noticeDay": 60,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": true,
+        "noticeDay": 61,
+        "lastNoticeDay": 60,
+        "checkDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": true,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": true,
+        "noticeDay": 61,
+        "lastNoticeDay": 62,
+        "checkDay": 63
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 62,
+        "checkDay": 62
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 62,
+        "checkDay": 63
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 59,
+        "checkDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": false,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "recipientThroughPeriod": false,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "recipientThroughPeriod": true,
+        "reportedMatterBefore": true,
+        "instituteSaidNeeded": false,
+        "changeMayAffectBenefit": true,
+        "gaveWrittenNotice": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 60,
+        "checkDay": 61
+      },
+      "supports": false
+    }
+  ]
+}

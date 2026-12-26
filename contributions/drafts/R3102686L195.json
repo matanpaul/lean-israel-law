@@ -1,0 +1,151 @@
+{
+  "source": "R3102686L195:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(ב) קופת חולים או גוף ציבורי, לפי העניין, יפסיקו התקשרות עם ספק שירות, אם לפי העמדה שהעביר ספק השירות במענה לתלונה או לפנייה שהועברה אליו כאמור [[בתקנה 7ט(ג)]] הוא אינו מקיים את התקנות, או שהעמדה שהעביר אינה מקובלת על קופת החולים או הגוף הציבורי, או שלא העביר לקופת החולים או לגוף הציבורי את עמדתו בתוך 45 ימי עבודה מיום שהועברה לו התלונה או הפנייה.",
+  "effect": "יש להפסיק את ההתקשרות עם ספק השירות.",
+  "limits": "נבדקת רק תקנת משנה (ב), מהמועד המחייב השני. contractInForce מציין התקשרות של קופת חולים או גוף ציבורי עם הספק. complaintForwarded מציין שהועברה אליו תלונה או פנייה לפי תקנה 7ט(ג). responseReceived מציין שהעביר עמדה בתוך 45 ימי עבודה. responseShowsBreach מציין שלפי העמדה אינו מקיים את התקנות, ו-responseUnacceptable שהעמדה אינה מקובלת על הגוף. workingDays הוא מספר ימי העבודה מההעברה. שהות לפי תקנת משנה (ד) היא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "contractInForce": "Bool",
+    "complaintForwarded": "Bool",
+    "responseReceived": "Bool",
+    "responseShowsBreach": "Bool",
+    "responseUnacceptable": "Bool",
+    "workingDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(contractInForce and complaintForwarded and ((responseReceived and (responseShowsBreach or responseUnacceptable)) or (not responseReceived and workingDays > 45))) and not otherArrangement",
+  "requires": "contractInForce",
+  "examples": [
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractInForce": false,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": false,
+        "responseReceived": true,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": false,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": false,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": false,
+        "responseUnacceptable": true,
+        "workingDays": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": false,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 44,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": false,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 45,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": false,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 46,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": false,
+        "responseUnacceptable": false,
+        "workingDays": 46,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractInForce": true,
+        "complaintForwarded": true,
+        "responseReceived": true,
+        "responseShowsBreach": true,
+        "responseUnacceptable": false,
+        "workingDays": 10,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

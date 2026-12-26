@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L762:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) בית המשפט או בית הדין הדן בעבירת תעבורה או בהפרת תעבורה רשאי, לענין העבירה או ההפרה, לקבל כראיה -\n:: (1) הודעה בכתב של שוטר או של מי שהוסמך כדין לערוך הודעה כאמור, או דו\"ח בוחן של משטרת ישראל, אם אלה נעשו במילוי תפקידו של עורכם;\n:: (2) הודעה בכתב של אדם שנכח בשעת ביצוע עבירה מן העבירות המפורטות [[בתוספת הרביעית]], אם ההודעה נערכה בפני שוטר או בידו ואושרה בחתימת ידו של נותן ההודעה;\n:: ובלבד שהודעה או דו\"ח בוחן כאמור נעשו סמוך ככל האפשר לאירוע העבירה.",
+  "effect": "בית המשפט רשאי לקבל את המסמך כראיה.",
+  "limits": "נבדק רק סעיף קטן (א), בעבירת תעבורה או בהפרת תעבורה. officialDocument מציין הודעה בכתב של שוטר או מוסמך, או דוח בוחן משטרתי, ו-madeInDuty שנעשו במילוי תפקיד. witnessStatement מציין הודעה של אדם שנכח בעבירה שבתוספת הרביעית, ו-confirmedBeforeOfficer שנערכה בפני שוטר או בידו ונחתמה. madePromptly מציין עריכה סמוך ככל האפשר לאירוע. טופס, חקירה ומשקל אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "officialDocument": "Bool",
+    "madeInDuty": "Bool",
+    "witnessStatement": "Bool",
+    "confirmedBeforeOfficer": "Bool",
+    "madePromptly": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(((officialDocument and madeInDuty) or (witnessStatement and confirmedBeforeOfficer)) and madePromptly) and not otherArrangement",
+  "requires": "madePromptly",
+  "examples": [
+    {
+      "input": {
+        "officialDocument": true,
+        "madeInDuty": true,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialDocument": false,
+        "madeInDuty": true,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialDocument": true,
+        "madeInDuty": false,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialDocument": true,
+        "madeInDuty": true,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialDocument": false,
+        "madeInDuty": true,
+        "witnessStatement": true,
+        "confirmedBeforeOfficer": true,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialDocument": false,
+        "madeInDuty": true,
+        "witnessStatement": true,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialDocument": false,
+        "madeInDuty": true,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": true,
+        "madePromptly": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialDocument": true,
+        "madeInDuty": true,
+        "witnessStatement": false,
+        "confirmedBeforeOfficer": false,
+        "madePromptly": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

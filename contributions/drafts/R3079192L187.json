@@ -1,0 +1,359 @@
+{
+  "source": "R3079192L187:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "ערר לפי סעיף זה יוגש בתוך 90 ימים מיום ההמצאה, ואם הגיש העורר השגה בשל אותה הפרת תעבורה - בתוך 30 ימים מיום שנמסרה לו ההחלטה בהשגה.",
+  "effect": "Tests whether an appeal to the transport tribunal against a decision to impose a fine was filed within the time section 19(b) allows, or within an extension the tribunal granted under section 19(c) for recorded special reasons.",
+  "limits": "Sufficient condition only; a false result does not say the appeal is barred, since the tribunal may still extend the time. All facts concern one appellant, one violation and one appeal. isFineDecisionAppeal means the appeal is against a decision to impose a fine on that appellant for that violation. objectionFiled means the appellant filed an objection about the same violation; decisionDelivered and decisionDay concern the decision on that objection reaching the appellant. extendedForRecordedReasons means the tribunal extended the time for this appeal for special reasons that it recorded. All days are day numbers on one running calendar count. serviceDay is the day the notice of the fine decision was served (section 5, with any deemed service worked out by the caller). statutoryLastDay is the effective last day of the section 19(b) period that applies, supplied by the caller after any rule that moves it: at least 90 days after serviceDay without an objection, or at least 30 days after decisionDay with one. extendedLastDay is the last day set by the tribunal's extension. lawAppliesToViolation means it is a traffic violation as section 1 defines it (listed in the First Schedule, and not one that caused or was linked to a road accident with personal injury or property damage), by a violator as section 2(a) defines one, to which the Law applies under sections 47(c) and 48(a). An objection counts for the 30-day route only if filed within its section 8(a) time or heard late under section 8(b). Where a late objection was not heard, or no decision on the objection has been delivered to the appellant (also after the 45 days of section 8(c) pass), or the appeal was filed before that delivery, only a granted extension is claimed. An online-system fault is a special reason under section 19(c) but does not extend the time by itself. Whether reasons are special enough, the manner of filing and the payment date (section 19(d)) are not modelled.",
+  "facts": {
+    "isFineDecisionAppeal": "Bool",
+    "lawAppliesToViolation": "Bool",
+    "objectionFiled": "Bool",
+    "objectionCounts": "Bool",
+    "decisionDelivered": "Bool",
+    "extendedForRecordedReasons": "Bool",
+    "serviceDay": "Nat",
+    "decisionDay": "Nat",
+    "filingDay": "Nat",
+    "statutoryLastDay": "Nat",
+    "extendedLastDay": "Nat"
+  },
+  "when": "isFineDecisionAppeal and lawAppliesToViolation and filingDay >= serviceDay and (filingDay <= statutoryLastDay and (not objectionFiled and statutoryLastDay >= serviceDay + 90 or objectionFiled and objectionCounts and decisionDelivered and filingDay >= decisionDay and statutoryLastDay >= decisionDay + 30) or extendedForRecordedReasons and filingDay <= extendedLastDay)",
+  "requires": "filingDay >= serviceDay and (filingDay <= statutoryLastDay or extendedForRecordedReasons and filingDay <= extendedLastDay)",
+  "examples": [
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 150,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 190,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 191,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 193,
+        "statutoryLastDay": 193,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 150,
+        "statutoryLastDay": 189,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 99,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 100,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 140,
+        "filingDay": 140,
+        "statutoryLastDay": 170,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 140,
+        "filingDay": 170,
+        "statutoryLastDay": 170,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 140,
+        "filingDay": 171,
+        "statutoryLastDay": 170,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 180,
+        "filingDay": 205,
+        "statutoryLastDay": 210,
+        "extendedLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 150,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 160,
+        "filingDay": 150,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": false,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 140,
+        "filingDay": 160,
+        "statutoryLastDay": 170,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": true,
+        "objectionCounts": true,
+        "decisionDelivered": true,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 140,
+        "filingDay": 160,
+        "statutoryLastDay": 169,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": true,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 220,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 220
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 220,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": true,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 231,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": true,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 99,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": true,
+        "lawAppliesToViolation": false,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 150,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFineDecisionAppeal": false,
+        "lawAppliesToViolation": true,
+        "objectionFiled": false,
+        "objectionCounts": false,
+        "decisionDelivered": false,
+        "extendedForRecordedReasons": false,
+        "serviceDay": 100,
+        "decisionDay": 0,
+        "filingDay": 150,
+        "statutoryLastDay": 190,
+        "extendedLastDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

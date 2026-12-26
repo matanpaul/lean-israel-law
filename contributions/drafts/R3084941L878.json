@@ -1,0 +1,88 @@
+{
+  "source": "R3084941L878:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "החייב יודיע את החלטתו למבקש לא יאוחר מ-30 ימים מיום הגשתה",
+  "effect": "The decision is late under the 30-day deadline.",
+  "limits": "Covers only the 30-day outer deadline in paragraph (3). Does not model the reasoned-in-writing requirement, the disability-based test in paragraph (1), or the 45-day request deadline in paragraph (2). Assumes the request falls under §71 and §29(c) does not change the deadline. The exception for an exam notice given less than 45 days before the exam is treated as a switch to a 'reasonable time' standard, which is not quantified here, so a decision outside 30 days is not counted as late in that case. The text says 'ימים' without specifying calendar or working days; this draft assumes calendar days. Assumes the decision date and submission date are known. Does not model whether a material-harm exemption suspends the deadline.",
+  "facts": {
+    "requestUnder71": "Bool",
+    "requestSubmitted": "Bool",
+    "examNoticeShort": "Bool",
+    "decisionDays": "Nat"
+  },
+  "when": "requestUnder71 and requestSubmitted and not examNoticeShort and decisionDays > 30",
+  "requires": "requestSubmitted",
+  "examples": [
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": false,
+        "decisionDays": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": false,
+        "decisionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": false,
+        "decisionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": true,
+        "decisionDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": true,
+        "decisionDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": false,
+        "requestSubmitted": true,
+        "examNoticeShort": false,
+        "decisionDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": false,
+        "examNoticeShort": false,
+        "decisionDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestUnder71": true,
+        "requestSubmitted": true,
+        "examNoticeShort": false,
+        "decisionDays": 45
+      },
+      "supports": true
+    }
+  ]
+}

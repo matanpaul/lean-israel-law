@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L3666:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) רכב לתחבורה קלה יירשם על שם אחד מאלה:\n:: (1) תאגיד;\n:: (2) יחיד שהתקיימו בו שני אלה:\n::: (א) הוא בן 16 שנים לפחות;\n::: (ב) התקיים בו האמור [[בתקנה 39טז(א)(3)]].\n: (ג) רכב כאמור בתקנת משנה (א) יהיה פטור מרישוי, והוראות [[סימן א']] לא יחולו עליו, אלא אם כן נאמר אחרת [[בסימן זה]].\n: (ד) יראו את בעל הרכב לפי [[סימן זה]], כבעל הרכב הרשום לפי [[הפקודה]].\n: (ה) לא יירשם יותר מאדם אחד לבעל רכב לגבי רכב לתחבורה קלה מסוים.",
+  "effect": "אפשר לרשום את הרכב על שם המבקש מבחינת זהותו וגילו.",
+  "limits": "נבדקת תקנת משנה (ב), יחד עם האיסור שבתקנת משנה (ה) לרשום יותר מאדם אחד. lightVehicle מציין רכב לתחבורה קלה. corporation מציין תאגיד, ו-individual יחיד; ageYears הוא גילו בשנים מלאות, ונדרשות 16 לפחות. meetsRule39tz מציין שהתקיים ביחיד האמור בתקנה 39טז(א)(3), שתוכנה אינו נבדק כאן. proposedOwners הוא מספר בעלי הרכב שמבקשים לרשום. שלבי הרישום שבתקנות 299ג ו-299ה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "lightVehicle": "Bool",
+    "corporation": "Bool",
+    "individual": "Bool",
+    "ageYears": "Nat",
+    "meetsRule39tz": "Bool",
+    "proposedOwners": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(lightVehicle and proposedOwners == 1 and (corporation or (individual and ageYears >= 16 and meetsRule39tz))) and not otherArrangement",
+  "requires": "lightVehicle and (corporation or individual)",
+  "examples": [
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lightVehicle": false,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": false,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": false,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 15,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 17,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": true,
+        "individual": false,
+        "ageYears": 0,
+        "meetsRule39tz": false,
+        "proposedOwners": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lightVehicle": true,
+        "corporation": false,
+        "individual": true,
+        "ageYears": 16,
+        "meetsRule39tz": true,
+        "proposedOwners": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

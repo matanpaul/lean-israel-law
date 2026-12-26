@@ -1,0 +1,106 @@
+{
+  "source": "R2968540L269:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "בכל מקרה שבגלל מציאותו של רכב מנועי אירעה תאונה שגרמה פגיעה בגופו של אדם אחר, והנוהג ברכב לא הציג אותה שעה את תעודתו לפני שוטר או לפני אדם אחר שדרש ממנו מטעמים סבירים לעשות כן, חייב הוא למסור על התאונה לתחנת משטרה בהקדם האפשרי, ועל כל פנים תוך 24 שעות לאחר התאונה, ולהציג שם את תעודתו, ואם לא עשה כן יאשם בעבירה; ואולם לא יורשע אדם לפי סעיף זה על אי הצגת תעודתו, אם תוך חמישה ימים לאחר התאונה הציג אותה בעצמו בתחנת המשטרה שנקב אותה בשעה שנמסר על התאונה.",
+  "effect": "הנוהג איחר במסירת הודעה על התאונה למשטרה.",
+  "limits": "נבדקת רק חובת ההודעה, ולא החובה להציג בתחנה את התעודה או ההגנה של הצגתה תוך חמישה ימים. injuryAccident מציין תאונה שאירעה בגלל מציאותו של הרכב וגרמה פגיעה בגופו של אדם אחר. isDriver מציין את הנוהג ברכב. showedCertificateThen מציין שהציג באותה שעה את תעודתו לשוטר, או לאדם אחר שדרש זאת מטעמים סבירים; אז החובה אינה קמה. hoursSinceAccident הוא מספר השעות השלמות שחלפו, ו-reportedToStation שההודעה נמסרה לתחנת משטרה. נבדק רק הגבול העליון של 24 שעות; ייתכן שהיה אפשר להודיע מוקדם יותר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "injuryAccident": "Bool",
+    "isDriver": "Bool",
+    "showedCertificateThen": "Bool",
+    "hoursSinceAccident": "Nat",
+    "reportedToStation": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(injuryAccident and isDriver and not showedCertificateThen and hoursSinceAccident > 24 and not reportedToStation) and not otherArrangement",
+  "requires": "injuryAccident and isDriver and not showedCertificateThen",
+  "examples": [
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 25,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryAccident": false,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 25,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": false,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 25,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": true,
+        "hoursSinceAccident": 25,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 25,
+        "reportedToStation": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 24,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 26,
+        "reportedToStation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryAccident": true,
+        "isDriver": true,
+        "showedCertificateThen": false,
+        "hoursSinceAccident": 25,
+        "reportedToStation": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

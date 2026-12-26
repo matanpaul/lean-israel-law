@@ -1,0 +1,31 @@
+{
+  "source": "R2932409L21:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "לענין [[תקנה 2]] יראו כמפעל נפרד חלק ממפעל אם התקיימו בו שני אלה",
+  "effect": "Tests whether a part of a plant is treated as a separate plant for regulation 2 under regulation 3(a). It must be run separately by location and be either a public institution run as a separate budget unit, a profit-seeking part with separate profit and loss accounts, or a non-profit-seeking part with separate income and expense accounts.",
+  "limits": "All facts concern one part of one plant at one time. forRegulation2 means the question is asked for setting the contribution rate under regulation 2. intendedForProfit and the three facts about accounts and budget are about this part, not the whole plant. Plant has the wide meaning of regulation 1, including activities and services. The three alternatives of the second condition are read as open to any part, so a public institution may also meet it through its accounts. False does not mean the part is not a separate plant: regulation 3(b), for a kibbutz or moshav shitufi, and the director's discretion under regulation 3(c) when only one of the two conditions is met are separate routes that are not tested. How separate the location must be is left to whoever supplies the fact. The regulations state no commencement date; current validity is not checked.",
+  "facts": {
+    "isPartOfPlant": "Bool",
+    "forRegulation2": "Bool",
+    "runSeparatelyByLocation": "Bool",
+    "publicInstitution": "Bool",
+    "runAsSeparateBudgetUnit": "Bool",
+    "intendedForProfit": "Bool",
+    "separateProfitAndLossAccountsKept": "Bool",
+    "separateIncomeAndExpenseAccountsKept": "Bool"
+  },
+  "when": "isPartOfPlant and forRegulation2 and runSeparatelyByLocation and ((publicInstitution and runAsSeparateBudgetUnit) or (intendedForProfit and separateProfitAndLossAccountsKept) or (not intendedForProfit and separateIncomeAndExpenseAccountsKept))",
+  "requires": "runSeparatelyByLocation and (runAsSeparateBudgetUnit or separateProfitAndLossAccountsKept or separateIncomeAndExpenseAccountsKept)",
+  "examples": [
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": true, "runAsSeparateBudgetUnit": true, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": false}, "supports": true},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": true, "separateProfitAndLossAccountsKept": true, "separateIncomeAndExpenseAccountsKept": false}, "supports": true},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": true}, "supports": true},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": false, "publicInstitution": true, "runAsSeparateBudgetUnit": true, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": true}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": true, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": false}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": true, "runAsSeparateBudgetUnit": false, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": false}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": true, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": true}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": false, "separateProfitAndLossAccountsKept": true, "separateIncomeAndExpenseAccountsKept": false}, "supports": false},
+    {"input": {"isPartOfPlant": false, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": true, "separateProfitAndLossAccountsKept": true, "separateIncomeAndExpenseAccountsKept": false}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": false, "runSeparatelyByLocation": true, "publicInstitution": false, "runAsSeparateBudgetUnit": false, "intendedForProfit": true, "separateProfitAndLossAccountsKept": true, "separateIncomeAndExpenseAccountsKept": false}, "supports": false},
+    {"input": {"isPartOfPlant": true, "forRegulation2": true, "runSeparatelyByLocation": true, "publicInstitution": true, "runAsSeparateBudgetUnit": false, "intendedForProfit": false, "separateProfitAndLossAccountsKept": false, "separateIncomeAndExpenseAccountsKept": true}, "supports": true}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "source": "R3081404L2906:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(1) כל התרופות ברשימת התרופות של קופ\"ח הניתנים עפ\"י מרשם רפואי.",
+  "effect": "הטיפול כלול בפרט הזה של התוספת.",
+  "limits": "medicine מציין תרופה. onFundList מציין שהיא ברשימת התרופות של קופת החולים שהפרט מפנה אליה, ו-byPrescription שהיא ניתנת על פי מרשם רפואי. שלושתם נדרשים. צווים מאוחרים שעדכנו את סל התרופות הם הסדר אחר. ההשתתפות העצמית, ההתאמה הרפואית ופרטים אחרים בסל אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "medicine": "Bool",
+    "onFundList": "Bool",
+    "byPrescription": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(medicine and onFundList and byPrescription) and not otherArrangement",
+  "requires": "medicine",
+  "examples": [
+    {
+      "input": {
+        "medicine": true,
+        "onFundList": true,
+        "byPrescription": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicine": false,
+        "onFundList": true,
+        "byPrescription": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicine": true,
+        "onFundList": false,
+        "byPrescription": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicine": true,
+        "onFundList": true,
+        "byPrescription": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicine": true,
+        "onFundList": true,
+        "byPrescription": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "source": "R2970208L301:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "אין בהוראות חוק זה -\n: (1) כדי לגרוע מהוראות כל דין;\n: (2) כדי לפטור מטופל מחובת תשלום עבור קבלת שירותים רפואיים.",
+  "effect": "Tests whether a patient's duty to pay for medical services received, arising apart from this law, stands despite this law. Nothing in this law releases the patient from it.",
+  "limits": "Models s.29(2) only. All facts are about one patient and one charge. payerIsPatient: the person relying on this law is a patient (s.2: a sick person, or anyone who asks for or receives medical care). chargeForReceivedMedicalService: the charge is for medical services that this patient received. dutyExistsApartFromThisLaw: under another law, a contract or an arrangement this patient owes that charge, after any exemption or reduction those give. The rule creates no duty to pay and fixes no amount, time or method of collection. It does not allow emergency care to be conditioned on payment: s.3(b) gives urgent care in a medical emergency without conditions. Not modelled: s.29(1) (this law takes nothing away from any other law), payments for copies of records (s.32(3)) and whether a relative, insurer or health fund must pay. A false result only means this rule does not establish that the duty stands.",
+  "facts": {
+    "payerIsPatient": "Bool",
+    "chargeForReceivedMedicalService": "Bool",
+    "dutyExistsApartFromThisLaw": "Bool"
+  },
+  "when": "payerIsPatient and chargeForReceivedMedicalService and dutyExistsApartFromThisLaw",
+  "requires": "dutyExistsApartFromThisLaw",
+  "examples": [
+    {
+      "input": {
+        "payerIsPatient": true,
+        "chargeForReceivedMedicalService": true,
+        "dutyExistsApartFromThisLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerIsPatient": true,
+        "chargeForReceivedMedicalService": true,
+        "dutyExistsApartFromThisLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsPatient": true,
+        "chargeForReceivedMedicalService": false,
+        "dutyExistsApartFromThisLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsPatient": false,
+        "chargeForReceivedMedicalService": true,
+        "dutyExistsApartFromThisLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsPatient": false,
+        "chargeForReceivedMedicalService": false,
+        "dutyExistsApartFromThisLaw": false
+      },
+      "supports": false
+    }
+  ]
+}

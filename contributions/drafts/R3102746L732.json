@@ -1,0 +1,175 @@
+{
+  "source": "R3102746L732:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) נוהג רכב המתכוון לפנות שמאלה יתחיל את פנייתו -\n:: (1) מכביש חד סטרי - כאשר רכבו נמצא בצד שמאל של הכביש;\n:: (2) מכביש דו סטרי - כאשר רכבו נמצא ככל האפשר קרוב לאמצע הכביש ובלבד שלא יפריע את התנועה מכל כיוון אחר;\n:: (3) מכביש דו סטרי שיש בו שני נתיבים או יותר - מהנתיב השמאלי ביותר שבכיוון הנסיעה.",
+  "effect": "הפנייה שמאלה התחילה במקום הנדרש בתקנה 43(א).",
+  "limits": "נבדקת רק תחילת הפנייה לפי תקנת משנה (א); הנתיב שאליו נכנסים לפי (ב) אינו נבדק. turningLeft מציין פנייה שמאלה. oneWayRoadway מציין כביש חד-סטרי; אחרת הכביש דו-סטרי. onLeftSide מציין שהרכב בצד שמאל של הכביש החד-סטרי. nearCentre מציין שהרכב ככל האפשר קרוב לאמצע הכביש הדו-סטרי, ו-obstructsOtherTraffic הפרעה לתנועה מכל כיוון אחר. severalLanesInDirection מציין שני נתיבים או יותר בכיוון הנסיעה, ו-inLeftmostLane שהרכב בנתיב השמאלי ביותר בכיוון הזה. הנוסח בפסקה (3) אומר 'שני נתיבים או יותר' בלי לומר אם הכוונה לכיוון אחד או לכביש כולו; הכלל קורא אותו כמתייחס לכיוון הנסיעה ודורש גם את תנאי פסקה (2). markedOtherwise מציין סימון אחר בכביש, שמוציא את התקנה כולה לפי תקנת משנה (ג). otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "turningLeft": "Bool",
+    "oneWayRoadway": "Bool",
+    "onLeftSide": "Bool",
+    "nearCentre": "Bool",
+    "obstructsOtherTraffic": "Bool",
+    "severalLanesInDirection": "Bool",
+    "inLeftmostLane": "Bool",
+    "markedOtherwise": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "turningLeft and not markedOtherwise and ((oneWayRoadway and onLeftSide) or (not oneWayRoadway and nearCentre and not obstructsOtherTraffic and (not severalLanesInDirection or inLeftmostLane))) and not otherArrangement",
+  "requires": "turningLeft and not markedOtherwise and (onLeftSide or nearCentre)",
+  "examples": [
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turningLeft": false,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": false,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": true,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": true,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": true,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": true,
+        "inLeftmostLane": true,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": true,
+        "onLeftSide": true,
+        "nearCentre": false,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": true,
+        "nearCentre": false,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turningLeft": true,
+        "oneWayRoadway": false,
+        "onLeftSide": false,
+        "nearCentre": true,
+        "obstructsOtherTraffic": false,
+        "severalLanesInDirection": false,
+        "inLeftmostLane": false,
+        "markedOtherwise": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

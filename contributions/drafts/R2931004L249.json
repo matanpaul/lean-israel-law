@@ -1,0 +1,245 @@
+{
+  "source": "R2931004L249:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "השר, בהסכמת שר האוצר, רשאי לקבוע, בצו, כי שירותי רווחה בתחומים המנויים [[בתוספת]], כולם או חלקם, יינתנו לזכאים, כולם או חלקם, באמצעות תקצוב אישי; לעניין זה, \"תקצוב אישי\" - שיטה למתן שירותי רווחה הנעשית במסגרת תקציבית אישית.\n: (ד) תקנות וצווים לפי חוק זה יותקנו באישור ועדת העבודה והרווחה של הכנסת ולאחר התייעצות עם נציבות שוויון זכויות לאנשים עם מוגבלות כהגדרתה [[בחוק שוויון זכויות לאנשים עם מוגבלות]] ועם ארגונים העוסקים בקידום זכויותיהם של אנשים עם מוגבלות.",
+  "effect": "Tests whether an order giving welfare services through personal budgeting, made on or after commencement, is within the §39(ג) power and meets the approval and consultation conditions of §39(ד).",
+  "limits": "Sufficient condition for one order under §39(ג). A false result only means this rule does not establish it. All facts concern the same order. actorIsMinister is the Minister of Welfare and Social Security. madeByOrder means the instrument is an order (צו), not regulations. financeMinisterConsented is the Finance Minister's consent to this order. usesPersonalBudget follows the §39(ג) definition: welfare services given within a personal budget framework. servicesInScheduleFields and recipientsAreZakaim are true only if every service the order covers is in a field listed in the Schedule (as it then stands, including any §5(ב) order) and every person it covers is a zakai under this Law, including one deemed so under §44. The order may cover only some of those services or some zakaim. reachesExcludedDayCare means the order reaches the rehabilitation day-care service that a toddler with a disability is entitled to under the Rehabilitation Day Care Law, which §38 takes out of this Law. Such an order is not established here; whether the rest of it stands is left open. committeeApproved means approval of this order by the Knesset Labour and Welfare Committee, whose current name may differ. The two consultation facts require consultation before the order was made, with the Commission for Equal Rights of Persons with Disabilities and with organisations that work to advance the rights of persons with disabilities. How many organisations, which ones and whether the consultation was adequate are external judgments. Not modeled: the §39(א) regulations (including the Finance Minister consent for (א)(3)), §39(ב) treating-body orders, the order's content and when it takes effect. orderDay is the day the order is made and commencementDay is this Law's commencement day (§42: 18 months after publication; the source gives no publication date), both as day numbers counted from one common origin date. Whether the power may be used before commencement is not decided, so the rule claims nothing for an earlier order. The funding framework (§4) and phased provision (§43) still govern the services themselves. Fictional inputs only.",
+  "facts": {
+    "actorIsMinister": "Bool",
+    "madeByOrder": "Bool",
+    "usesPersonalBudget": "Bool",
+    "servicesInScheduleFields": "Bool",
+    "recipientsAreZakaim": "Bool",
+    "reachesExcludedDayCare": "Bool",
+    "financeMinisterConsented": "Bool",
+    "committeeApproved": "Bool",
+    "consultedCommissionFirst": "Bool",
+    "consultedRightsOrgsFirst": "Bool",
+    "orderDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "actorIsMinister and madeByOrder and usesPersonalBudget and servicesInScheduleFields and recipientsAreZakaim and not reachesExcludedDayCare and financeMinisterConsented and committeeApproved and consultedCommissionFirst and consultedRightsOrgsFirst and orderDay >= commencementDay",
+  "requires": "financeMinisterConsented and committeeApproved and consultedCommissionFirst and consultedRightsOrgsFirst",
+  "examples": [
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": false,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": false,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": false,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": false,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": false,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": true,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": false,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": false,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": false,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": false,
+        "orderDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 1000,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "madeByOrder": true,
+        "usesPersonalBudget": true,
+        "servicesInScheduleFields": true,
+        "recipientsAreZakaim": true,
+        "reachesExcludedDayCare": false,
+        "financeMinisterConsented": true,
+        "committeeApproved": true,
+        "consultedCommissionFirst": true,
+        "consultedRightsOrgsFirst": true,
+        "orderDay": 999,
+        "commencementDay": 1000
+      },
+      "supports": false
+    }
+  ]
+}

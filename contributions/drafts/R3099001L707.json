@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L707:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא השיב הגורם המוסמך לבקשת חברה מבצעת לאישור עד תום התקופה למענה, יראו, בתום התקופה למענה, כאילו קיבלה החברה המבצעת אישור בהתאם לבקשתה",
+  "effect": "The company is deemed to have received the approval it requested when the authority gave no answer to an approval request by the end of the response period.",
+  "limits": "Covers only the deemed-approval rule in section 72(c) for approval requests. The response period is assumed to be the 28 days in 72(b) or whatever period is set by law; any other period, and any extension the council grants under 72(e)(1) (up to 14 days, on recorded reasons), are not modeled, so deadlinePassed must reflect the actual period. councilExclusion models a council decision under 72(e)(2) that 72(c) does not apply to a specific request; the timing of such a decision is not modeled. frequencyBoardCase models 72(f), which excludes the frequency board entirely. answeredByDeadline treats a reasoned refusal delivered by the deadline as an answer. Notice to the authority under 72(c) does not affect validity and is not modeled. Does not decide the validity of an incomplete request under 72(d), nor sections 73 or 75.",
+  "facts": {
+    "isApprovalRequest": "Bool",
+    "deadlinePassed": "Bool",
+    "answeredByDeadline": "Bool",
+    "frequencyBoardCase": "Bool",
+    "councilExclusion": "Bool"
+  },
+  "when": "isApprovalRequest and deadlinePassed and not answeredByDeadline and not frequencyBoardCase and not councilExclusion",
+  "requires": "isApprovalRequest",
+  "examples": [
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": true,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": false,
+        "councilExclusion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": true,
+        "answeredByDeadline": true,
+        "frequencyBoardCase": false,
+        "councilExclusion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": false,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": false,
+        "councilExclusion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApprovalRequest": false,
+        "deadlinePassed": true,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": false,
+        "councilExclusion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": true,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": true,
+        "councilExclusion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": true,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": false,
+        "councilExclusion": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isApprovalRequest": true,
+        "deadlinePassed": true,
+        "answeredByDeadline": false,
+        "frequencyBoardCase": false,
+        "councilExclusion": false
+      },
+      "supports": true
+    }
+  ]
+}

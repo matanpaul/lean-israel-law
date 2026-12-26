@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L3770:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ישתמש ברכב ולא ירשה לאחר להשתמש בו אם נגרם בו נזק למערכת ההיגוי",
+  "effect": "The person controlling the vehicle may not use it.",
+  "limits": "Covers only the steering-system damage trigger of the rule's first sub-clause (א). Other listed damage types (brakes, chassis, roll bars, roof frame, floor, suspension, airbag deployment) are not modeled, so a false result here does not mean use is allowed. Assumes the actor is an owner, safety officer, or person in control of the vehicle, as the rule states. The certificate fact stands for a Form 1 inspection certificate issued after plant repair under (א). The three-day post-repair driving window in (א1) is not modeled, so the rule's effect is only checked outside that window. Sub-clauses (ב) to (ח) on notices and licence markings are not modeled. The definitions in (ט) are not modeled. Whether the rule applies to other people beyond the listed actor is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "actorControls": "Bool",
+    "steeringDamaged": "Bool",
+    "certifiedAfterRepair": "Bool"
+  },
+  "when": "actorControls and steeringDamaged and not certifiedAfterRepair",
+  "requires": "steeringDamaged",
+  "examples": [
+    {
+      "input": {
+        "actorControls": true,
+        "steeringDamaged": true,
+        "certifiedAfterRepair": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorControls": true,
+        "steeringDamaged": true,
+        "certifiedAfterRepair": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorControls": false,
+        "steeringDamaged": true,
+        "certifiedAfterRepair": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorControls": true,
+        "steeringDamaged": false,
+        "certifiedAfterRepair": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorControls": false,
+        "steeringDamaged": false,
+        "certifiedAfterRepair": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorControls": true,
+        "steeringDamaged": true,
+        "certifiedAfterRepair": false
+      },
+      "supports": true
+    }
+  ]
+}

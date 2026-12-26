@@ -1,0 +1,202 @@
+{
+  "source": "R2970208L202:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "מטפל או עובד מוסד רפואי, ישמרו בסוד כל מידע הנוגע למטופל, שהגיע אליהם תוך כדי מילוי תפקידם או במהלך עבודתם.",
+  "effect": "Section 19(a) requires this person, a caregiver or a medical institution employee, to keep this item of information about a patient secret from this recipient.",
+  "limits": "All facts concern one person, one item of information about one patient, and one proposed disclosure of it to one recipient. isCaregiver: the person is a caregiver (מטפל) as section 2 defines it. isInstitutionEmployee: the person is an employee of a medical institution, meaning a hospital or a clinic where at least five caregivers give care; under section 27(a)(1) the army medical corps, the police medical array and the Prison Service medical department count as such institutions. concernsPatient: the item concerns the patient; it need not be medical information. reachedInRoleOrWork: the item reached this person while fulfilling their role or during their work. recipientIsPatient: the recipient is that patient; telling the patient is left to section 18 and nothing is claimed. patientConsented: the patient agreed to this item being given to this recipient. Section 20(a)(1) says this for medical information; the text is silent on consent for other information, so nothing is claimed there either. section20Ground: a ground in section 20(a)(2) to (7) covers this person, or the institution they act for, giving this item to this recipient. The grounds and the minimum-disclosure limit in section 20(b) are not tested, so nothing is claimed whenever a ground applies, even for a disclosure wider than needed. otherProvisionAllows: another provision of this Law or of any other law requires or permits this disclosure, for example the temporary decision maker's access under section 14א(ד)(3), the report to the ethics committee under section 18(ג), or orders under section 27(a)(3)(ד). reachedDay and commencementDay are calendar dates written YYYYMMDD: the day the item reached the person, and the day the Law took effect, three months after its publication (section 36). The source does not give the publication date, so the caller supplies commencementDay and the examples use an illustrative one. Information received before that day is not claimed. Section 19(b) and the duties of people who receive information (section 20(ג)) are not modelled. A false result does not show that disclosure is allowed.",
+  "facts": {
+    "isCaregiver": "Bool",
+    "isInstitutionEmployee": "Bool",
+    "concernsPatient": "Bool",
+    "reachedInRoleOrWork": "Bool",
+    "recipientIsPatient": "Bool",
+    "patientConsented": "Bool",
+    "section20Ground": "Bool",
+    "otherProvisionAllows": "Bool",
+    "reachedDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "(isCaregiver or isInstitutionEmployee) and concernsPatient and reachedInRoleOrWork and reachedDay >= commencementDay and not recipientIsPatient and not patientConsented and not section20Ground and not otherProvisionAllows",
+  "requires": "(isCaregiver or isInstitutionEmployee) and reachedInRoleOrWork",
+  "examples": [
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCaregiver": false,
+        "isInstitutionEmployee": true,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": true,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCaregiver": false,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": false,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": false,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": true,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": true,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": true,
+        "otherProvisionAllows": false,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": true,
+        "reachedDay": 20250110,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 19960901,
+        "commencementDay": 19960901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCaregiver": true,
+        "isInstitutionEmployee": false,
+        "concernsPatient": true,
+        "reachedInRoleOrWork": true,
+        "recipientIsPatient": false,
+        "patientConsented": false,
+        "section20Ground": false,
+        "otherProvisionAllows": false,
+        "reachedDay": 19960831,
+        "commencementDay": 19960901
+      },
+      "supports": false
+    }
+  ]
+}

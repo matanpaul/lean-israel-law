@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L944:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ג) הוראות [[סעיף 29]] לא יחולו על תוכנית משביחה למקרקעין במתחם השפעה שהוחלט על הפקדתה לפני פרסום הודעת ועדת הפיתוח, כאמור [[בסעיף 29(ו)]], בעניין קביעת שיעור ההקניה שיחול באותו מתחם השפעה.",
+  "effect": "סעיף 29 לחוק אינו חל על התוכנית.",
+  "limits": "נבדק רק סעיף קטן (ג). improvingPlanInArea מציין תוכנית משביחה למקרקעין במתחם השפעה. depositDecided מציין שהוחלט על הפקדתה. depositDecisionDay ו-noticeDay הם יום ההחלטה ויום פרסום הודעת ועדת הפיתוח על שיעור ההקניה באותו מתחם, באותו מניין; ההחלטה צריכה לקדום לפרסום. תחולת סימן ג' והתקופה לפי (א) ו-(ב) אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "improvingPlanInArea": "Bool",
+    "depositDecided": "Bool",
+    "depositDecisionDay": "Nat",
+    "noticeDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(improvingPlanInArea and depositDecided and depositDecisionDay < noticeDay) and not otherArrangement",
+  "requires": "improvingPlanInArea",
+  "examples": [
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": true,
+        "depositDecisionDay": 99,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "improvingPlanInArea": false,
+        "depositDecided": true,
+        "depositDecisionDay": 99,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": false,
+        "depositDecisionDay": 99,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": true,
+        "depositDecisionDay": 100,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": true,
+        "depositDecisionDay": 101,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": true,
+        "depositDecisionDay": 98,
+        "noticeDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "improvingPlanInArea": true,
+        "depositDecided": true,
+        "depositDecisionDay": 99,
+        "noticeDay": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

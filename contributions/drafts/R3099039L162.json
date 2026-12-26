@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L162:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יסיע ברכב מנועי יותר משני נוסעים עד שימלאו לו 21 שנים, אלא אם כן יושב, במושב שלצדו, מלווה",
+  "effect": "This driver may not carry more than two passengers.",
+  "limits": "Based on the pinned section text only. 'נהג חדש' (new driver) and the accompaniment period are defined in §12א1, which is not reproduced here; the draft takes accompanimentPeriodPassed as a given input. 'Passengers' is read as excluding the driver. The exception is read as applying whenever a companion sits in the adjacent seat, with no qualification requirements checked. Age is taken as full years. Omitted: §12א1 details, any regulations under §13, other traffic rules that may also restrict passengers, and penalty consequences. The effect is limited to the passenger-count restriction only.",
+  "facts": {
+    "newDriver": "Bool",
+    "age": "Nat",
+    "accompanimentPeriodPassed": "Bool",
+    "motorVehicle": "Bool",
+    "passengers": "Nat",
+    "companionInSeat": "Bool"
+  },
+  "when": "newDriver and age < 21 and accompanimentPeriodPassed and passengers > 2 and not companionInSeat and motorVehicle",
+  "requires": "motorVehicle",
+  "examples": [
+    {
+      "input": {
+        "newDriver": true,
+        "age": 20,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 3,
+        "companionInSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 21,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 3,
+        "companionInSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 20,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 2,
+        "companionInSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 20,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 3,
+        "companionInSeat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 20,
+        "accompanimentPeriodPassed": false,
+        "motorVehicle": true,
+        "passengers": 3,
+        "companionInSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": false,
+        "age": 19,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 3,
+        "companionInSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 19,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": false,
+        "passengers": 3,
+        "companionInSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newDriver": true,
+        "age": 18,
+        "accompanimentPeriodPassed": true,
+        "motorVehicle": true,
+        "passengers": 4,
+        "companionInSeat": false
+      },
+      "supports": true
+    }
+  ]
+}

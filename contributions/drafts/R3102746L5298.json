@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5298:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "באוטובוס, למעט באוטובוס הפועל ברשיון סיור, רשיון פרטי ורשיון אוטובוס פרטי, יותקן פעמון, או מיתקן אחר מאושר על ידי רשות הרישוי, שכל נוסע יוכל להפעילם מכל מקום שבאוטובוס כאות עצירה לנהג.",
+  "effect": "האוטובוס אינו עומד בדרישת אות העצירה.",
+  "limits": "bus מציין אוטובוס. excludedLicence מציין אוטובוס הפועל ברישיון סיור, ברישיון פרטי או ברישיון אוטובוס פרטי, שהוחרג. bellInstalled מציין פעמון, ו-approvedDevice מיתקן אחר שרשות הרישוי אישרה; די באחד מהם. usableFromEverywhere מציין שכל נוסע יכול להפעילו מכל מקום באוטובוס כאות עצירה לנהג. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "bus": "Bool",
+    "excludedLicence": "Bool",
+    "bellInstalled": "Bool",
+    "approvedDevice": "Bool",
+    "usableFromEverywhere": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(bus and not excludedLicence and (not (bellInstalled or approvedDevice) or not usableFromEverywhere)) and not otherArrangement",
+  "requires": "bus and not excludedLicence",
+  "examples": [
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": false,
+        "bellInstalled": true,
+        "approvedDevice": false,
+        "usableFromEverywhere": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": false,
+        "excludedLicence": false,
+        "bellInstalled": true,
+        "approvedDevice": false,
+        "usableFromEverywhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": true,
+        "bellInstalled": true,
+        "approvedDevice": false,
+        "usableFromEverywhere": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": false,
+        "bellInstalled": true,
+        "approvedDevice": false,
+        "usableFromEverywhere": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": false,
+        "bellInstalled": false,
+        "approvedDevice": false,
+        "usableFromEverywhere": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": false,
+        "bellInstalled": false,
+        "approvedDevice": true,
+        "usableFromEverywhere": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bus": true,
+        "excludedLicence": false,
+        "bellInstalled": true,
+        "approvedDevice": false,
+        "usableFromEverywhere": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

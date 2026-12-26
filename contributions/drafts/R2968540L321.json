@@ -1,0 +1,202 @@
+{
+  "source": "R2968540L321:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "הוראות פקודה זו לא יחולו לגבי שימוש בכלי תחרותי שניתן עליו רישיון כלי תחרותי, למעט שימוש בכלי כאמור בעת נהיגה ספורטיבית בקטע קישור או בעת נהיגה שאינה נהיגה ספורטיבית, שהותרה לפי [[סעיף 12(ד) לחוק הנהיגה הספורטיבית, תשס\"ו-2005]]",
+  "effect": "Tests whether section 51א takes one driven use of a licensed competitive vehicle outside the Ordinance: sport driving that is not on a liaison section, or driving that is not sport driving and was not permitted under section 12(ד) of the Sport Driving Law.",
+  "limits": "All facts concern one use of one vehicle at one time. competitiveVehicle: it is a כלי תחרותי. competitiveLicenceInForce: a רישיון כלי תחרותי was given for this vehicle and is in force at the time of the use; an expired or suspended licence is not tested, so answer false for one. useWhileDriven: the use takes place while the vehicle is being driven; other uses, such as while it is parked, are not tested. sportDriving: that driving is נהיגה ספורטיבית. onLiaisonSection: it is on a קטע קישור. permittedUnderSection12d: that driving was permitted under section 12(ד). These terms and the permission follow the Sport Driving Law, which is not in this text, and are judged outside the rule. useYmd is the day of the use and amendmentCommencementYmd the day the 5766 amendment that added section 51א commenced, both YYYYMMDD. That commencement day is not in this text and must be supplied; a value before 4 October 2005, when the year 5766 began, claims nothing. Sport driving on a liaison section is never claimed, because whether the words שהותרה לפי also qualify it is open. A true result does not mean that the driving is lawful, does not decide whether another law requires insurance or gives compensation, and says nothing about any other vehicle. A false result does not show that a duty under the Ordinance applies; section 6, for example, has its own exemptions.",
+  "facts": {
+    "competitiveVehicle": "Bool",
+    "competitiveLicenceInForce": "Bool",
+    "useWhileDriven": "Bool",
+    "sportDriving": "Bool",
+    "onLiaisonSection": "Bool",
+    "permittedUnderSection12d": "Bool",
+    "useYmd": "Nat",
+    "amendmentCommencementYmd": "Nat"
+  },
+  "when": "competitiveVehicle and competitiveLicenceInForce and useWhileDriven and ((sportDriving and not onLiaisonSection) or (not sportDriving and not permittedUnderSection12d)) and amendmentCommencementYmd >= 20051004 and useYmd >= amendmentCommencementYmd",
+  "requires": "competitiveVehicle and competitiveLicenceInForce and not (sportDriving and onLiaisonSection) and (sportDriving or not permittedUnderSection12d)",
+  "examples": [
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": true,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": true,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": true,
+        "permittedUnderSection12d": true,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": false,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": false,
+        "onLiaisonSection": true,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": false,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": true,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": false,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": false,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": false,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20240601,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20070101,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20061231,
+        "amendmentCommencementYmd": 20070101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20060101,
+        "amendmentCommencementYmd": 20051004
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competitiveVehicle": true,
+        "competitiveLicenceInForce": true,
+        "useWhileDriven": true,
+        "sportDriving": true,
+        "onLiaisonSection": false,
+        "permittedUnderSection12d": false,
+        "useYmd": 20060101,
+        "amendmentCommencementYmd": 20051003
+      },
+      "supports": false
+    }
+  ]
+}

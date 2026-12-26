@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L3380:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) היה המקרה שחייב את המוסד לשלם גמלה לפי חוק זה משמש גם עילה לחייב מבטח לשלם פיצויים לפי [[חוק הפיצויים]] ורשאי המוסד לתבוע פיצוי על גמלה ששילם או שהוא עתיד לשלמה לפי [[סעיף 328(א)]], יחולו הוראות אלה:\n:: (1) המוסד לא יגיש תובענה כאמור [[בסעיף 328(א)]] או דרישה לתשלום כאמור [[בסעיף 328(א2)]] נגד מבטח, ולא תחול על מבטח חובת דיווח לפי [[סעיף 328(א1)]];",
+  "effect": "אסור למוסד להגיש את התובענה או הדרישה נגד המבטח.",
+  "limits": "נבדקת רק פסקה (1) של סעיף קטן (ב). benefitCase מציין מקרה שחייב את המוסד לשלם גמלה ושבגללו הוא היה רשאי לתבוע לפי סעיף 328(א). roadAccidentLiability מציין שהמקרה הוא גם עילה לחייב מבטח לפי חוק פיצויים לנפגעי תאונות דרכים. lawsuit ו-paymentDemand מציינים תובענה או דרישת תשלום נגד המבטח; די באחת. הקרן לפיצוי נפגעים נכללת בהגדרת מבטח. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitCase": "Bool",
+    "roadAccidentLiability": "Bool",
+    "lawsuit": "Bool",
+    "paymentDemand": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitCase and roadAccidentLiability and (lawsuit or paymentDemand)) and not otherArrangement",
+  "requires": "benefitCase",
+  "examples": [
+    {
+      "input": {
+        "benefitCase": true,
+        "roadAccidentLiability": true,
+        "lawsuit": true,
+        "paymentDemand": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitCase": false,
+        "roadAccidentLiability": true,
+        "lawsuit": true,
+        "paymentDemand": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitCase": true,
+        "roadAccidentLiability": false,
+        "lawsuit": true,
+        "paymentDemand": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitCase": true,
+        "roadAccidentLiability": true,
+        "lawsuit": false,
+        "paymentDemand": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitCase": true,
+        "roadAccidentLiability": true,
+        "lawsuit": false,
+        "paymentDemand": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitCase": true,
+        "roadAccidentLiability": true,
+        "lawsuit": true,
+        "paymentDemand": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

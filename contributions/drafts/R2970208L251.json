@@ -1,0 +1,107 @@
+{
+  "source": "R2970208L251:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "היו הדעות בוועדה שקולות –\n:: (1) לעניין פנייה לפי [[סעיף 13(ד)]] – יראו את החלטת הוועדה כהחלטה שלא לאשר למטפל להימנע ממסירת מידע למטופל;\n:: (2) לעניין פנייה לפי [[סעיף 15(2)]] – יראו את החלטת הוועדה כהחלטה שלא לאשר למטפל לתת למטופל טיפול בניגוד לרצונו",
+  "effect": "When the opinions in an ethics committee are evenly divided on a section 15(2) application, its decision counts as not approving the therapist to treat the patient against the patient's will.",
+  "limits": "All facts concern one ethics committee and one application. Only paragraph (2) of subsection (b1) is tested. applicationUnderSection15Para2 means this committee was asked under section 15(2) to approve giving this patient treatment against the patient's will. votesToApprove and votesNotToApprove are the numbers of members (people) of this committee whose opinion on this application is to approve and not to approve; a member giving no opinion is in neither, and together they cannot exceed the six members of subsection (a). With no opinion on either side the rule claims nothing. committeeCouldLawfullyDecide means the committee, as appointed and sitting, could lawfully decide this application; quorum and procedure may depend on the ministerial regulations, which were not read, so whether fewer than six may decide is left to that fact. currentWordingGoverns means this wording applies to the decision: the section notes an amendment of 5774 (תשע\"ד) whose start date is not in the source. A false result claims nothing: it does not say that a majority in favour is a valid approval (section 15(2) also requires a hearing of the patient and further conditions), or what a majority against amounts to. Not modelled: the tie rules for sections 13(d), 18 and 20, the three-member panel for section 23 objections, the District Court's powers in urgent cases under subsection (c), and other routes to treatment without consent, such as a medical emergency under section 15(3).",
+  "facts": {
+    "currentWordingGoverns": "Bool",
+    "committeeCouldLawfullyDecide": "Bool",
+    "applicationUnderSection15Para2": "Bool",
+    "votesToApprove": "Nat",
+    "votesNotToApprove": "Nat"
+  },
+  "when": "currentWordingGoverns and committeeCouldLawfullyDecide and applicationUnderSection15Para2 and votesToApprove > 0 and votesToApprove == votesNotToApprove and votesToApprove + votesNotToApprove <= 6",
+  "requires": "applicationUnderSection15Para2 and votesToApprove == votesNotToApprove",
+  "examples": [
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 3,
+        "votesNotToApprove": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 2,
+        "votesNotToApprove": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 4,
+        "votesNotToApprove": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 2,
+        "votesNotToApprove": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 4,
+        "votesNotToApprove": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 0,
+        "votesNotToApprove": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": false,
+        "votesToApprove": 3,
+        "votesNotToApprove": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "committeeCouldLawfullyDecide": false,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 3,
+        "votesNotToApprove": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": false,
+        "committeeCouldLawfullyDecide": true,
+        "applicationUnderSection15Para2": true,
+        "votesToApprove": 3,
+        "votesNotToApprove": 3
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "source": "R2953051L136:a08081e0f50b73a5d985b2dce04f023bc09f0bcdd0591d7e2a234a58c5593fa2",
+  "quote": "חבר המועצה שאינו עובד המדינה, עובד גוף מתוקצב או עובד גוף נתמך, זכאי לקבל מהמועצה גמול בעבור השתתפות בישיבות המועצה לפי הוראות סעיף קטן (ג), ובלבד שאינו זכאי לקבל תמורה בעבור ההשתתפות ממקור אחר.",
+  "effect": "Tests whether a council member is entitled under section 21(a) to compensation from the council for taking part in a council meeting. The member must not be a state, budgeted-body or supported-body employee, must not be entitled to payment for that participation from another source or to compensation under section 21א, and must meet the rules set under section 21(c).",
+  "limits": "Models only the compensation entitlement in section 21(a) for one member and one council meeting; amounts and expense reimbursement under section 21(b) are not modelled. councilMember: the person was a council member at that meeting. participatedInMeeting: that person took part in that meeting. stateEmployee, budgetedBodyEmployee and supportedBodyEmployee: the person's status under the definitions in section 32 of the Budget Foundations Law, which is not in the source, so classification is external. otherSourceEntitlement: the person is entitled, whether or not actually paid, to receive consideration for that participation from a source other than this entitlement. entitledUnder21A: the person is the chair or permanent deputy chair and is entitled to compensation under section 21א, in which case section 21א(c) excludes pay and expenses under section 21; a chair or deputy not so entitled is not excluded. meetsRulesUnderC: the rules and conditions set under section 21(c) for this compensation are met. The 2018 regulations named in the source note are not read. wordingInForce: this wording, tagged as a 2017 (תשע״ז) amendment, applied on the meeting day; its commencement date is not in the source. A false result does not decide reimbursement under section 21(b) or compensation under section 21א.",
+  "facts": {
+    "councilMember": "Bool",
+    "stateEmployee": "Bool",
+    "budgetedBodyEmployee": "Bool",
+    "supportedBodyEmployee": "Bool",
+    "participatedInMeeting": "Bool",
+    "otherSourceEntitlement": "Bool",
+    "entitledUnder21A": "Bool",
+    "meetsRulesUnderC": "Bool",
+    "wordingInForce": "Bool"
+  },
+  "when": "wordingInForce and councilMember and participatedInMeeting and not stateEmployee and not budgetedBodyEmployee and not supportedBodyEmployee and not otherSourceEntitlement and not entitledUnder21A and meetsRulesUnderC",
+  "requires": "not otherSourceEntitlement and not entitledUnder21A",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": true,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": true,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": true,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": true,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": true,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": false,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": false,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "participatedInMeeting": true,
+        "otherSourceEntitlement": false,
+        "entitledUnder21A": false,
+        "meetsRulesUnderC": true,
+        "wordingInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

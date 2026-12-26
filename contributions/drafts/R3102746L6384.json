@@ -1,0 +1,169 @@
+{
+  "source": "R3102746L6384:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) אגרה בעד רישיון לרכב מן המפורטים בפרט משנה (א), המופעל על ידי מנוע דיזל או בעד חידוש הרישיון תהיה כמפורט להלן:\n{|\n! כשמשקלו הכולל המותר בק\"ג !! האגרה בשקלים חדשים {{ש}} כשהרישיון ניתן לתקופה של שנה\n|-\n| עד 16,000 || 2,292\n|-\n| מ-16,001 עד 20,000 || 2,877\n|-\n| מ-20,001 ומעלה || 3,964\n|}",
+  "effect": "הסכום ששולם נמוך מהאגרה הקבועה בפרט.",
+  "limits": "נבדק רק פרט משנה (ב). listedDieselVehicle מציין רכב מהמפורטים בפרט משנה (א), המופעל במנוע דיזל, שהרישיון שלו ניתן או חודש לשנה. grossKg הוא המשקל הכולל המותר בק\"ג: עד 16,000 האגרה 2,292 שקלים, מ-16,001 עד 20,000 היא 2,877, ומעל זה 3,964. הפחתה בשל בקרת יציבות היא הסדר אחר. amountPaid הוא הסכום ששולם בשקלים. הסכום הוא זה שבנוסח המובא; עדכון שנתי לפי תקנה 15א הוא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "listedDieselVehicle": "Bool",
+    "grossKg": "Nat",
+    "amountPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(listedDieselVehicle and ((grossKg <= 16000 and amountPaid < 2292) or (grossKg > 16000 and grossKg <= 20000 and amountPaid < 2877) or (grossKg > 20000 and amountPaid < 3964))) and not otherArrangement",
+  "requires": "listedDieselVehicle",
+  "examples": [
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16000,
+        "amountPaid": 2291,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": false,
+        "grossKg": 16000,
+        "amountPaid": 2291,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16000,
+        "amountPaid": 2292,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16000,
+        "amountPaid": 2293,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 15999,
+        "amountPaid": 2292,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16001,
+        "amountPaid": 2292,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16001,
+        "amountPaid": 2876,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16001,
+        "amountPaid": 2877,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16001,
+        "amountPaid": 2878,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20000,
+        "amountPaid": 2876,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20000,
+        "amountPaid": 2877,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 19999,
+        "amountPaid": 2877,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20001,
+        "amountPaid": 2877,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20001,
+        "amountPaid": 3963,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20001,
+        "amountPaid": 3964,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 20001,
+        "amountPaid": 3965,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedDieselVehicle": true,
+        "grossKg": 16000,
+        "amountPaid": 2291,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

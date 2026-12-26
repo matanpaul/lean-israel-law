@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L294:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הודיעה הרשות לאדם על ביטול תעודה שנתנה לו או על התלייתה, חייב אותו אדם להחזירה לרשות תוך הזמן הנקוב בהודעה.",
+  "effect": "האדם איחר בהחזרת התעודה לרשות.",
+  "limits": "noticeReceived מציין שהרשות הודיעה לאדם על החלטתה. certificateCancelled ו-certificateSuspended מציינים ביטול או התליה של תעודה שניתנה לו; די באחד. daysAllowed הוא מספר הימים הנקוב בהודעה, ו-daysSinceNotice מספר הימים שחלפו ממנה. certificateReturned מציין שהתעודה הוחזרה. חוקיות הביטול אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "noticeReceived": "Bool",
+    "certificateCancelled": "Bool",
+    "certificateSuspended": "Bool",
+    "daysAllowed": "Nat",
+    "daysSinceNotice": "Nat",
+    "certificateReturned": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(noticeReceived and (certificateCancelled or certificateSuspended) and daysSinceNotice > daysAllowed and not certificateReturned) and not otherArrangement",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": false,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": false,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": false,
+        "certificateSuspended": true,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 7,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 6,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 9,
+        "certificateReturned": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "certificateCancelled": true,
+        "certificateSuspended": false,
+        "daysAllowed": 7,
+        "daysSinceNotice": 8,
+        "certificateReturned": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

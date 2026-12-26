@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L192:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הוראות [[פרקים ז']] [[ו-ח']] לא יחולו על בעל שליטה בחברת מעטים.",
+  "effect": "הוראות הפרק הנבדק אינן חלות על המבוטח.",
+  "limits": "controllingShareholder מציין בעל שליטה. closelyHeldCompany מציין שהחברה היא חברת מעטים, כמשמעותה בחוק. unemploymentChapter מציין שנבדק פרק ז', ביטוח אבטלה, ו-insolvencyChapter שנבדק פרק ח', זכויות עובדים בהליכי חדלות פירעון; די באחד. פרקים אחרים של החוק אינם נבדקים. ההגדרות והסיווג נקבעים מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "controllingShareholder": "Bool",
+    "closelyHeldCompany": "Bool",
+    "unemploymentChapter": "Bool",
+    "insolvencyChapter": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(controllingShareholder and closelyHeldCompany and (unemploymentChapter or insolvencyChapter)) and not otherArrangement",
+  "requires": "controllingShareholder",
+  "examples": [
+    {
+      "input": {
+        "controllingShareholder": true,
+        "closelyHeldCompany": true,
+        "unemploymentChapter": true,
+        "insolvencyChapter": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controllingShareholder": false,
+        "closelyHeldCompany": true,
+        "unemploymentChapter": true,
+        "insolvencyChapter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingShareholder": true,
+        "closelyHeldCompany": false,
+        "unemploymentChapter": true,
+        "insolvencyChapter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingShareholder": true,
+        "closelyHeldCompany": true,
+        "unemploymentChapter": false,
+        "insolvencyChapter": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingShareholder": true,
+        "closelyHeldCompany": true,
+        "unemploymentChapter": false,
+        "insolvencyChapter": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controllingShareholder": true,
+        "closelyHeldCompany": true,
+        "unemploymentChapter": true,
+        "insolvencyChapter": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
