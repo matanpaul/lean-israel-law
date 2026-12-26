@@ -1,0 +1,88 @@
+{
+  "source": "R3024042L759:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא ניתנה תעודת גמר כאמור בתקנת משנה (א), או החלטה כאמור בתקנת משנה (ב) בתוך 30 ימים ממועד הגשת הבקשה, יראו זאת כסירוב לתת תעודה",
+  "effect": "Silence for more than 30 days after filing a final-certificate application is deemed a refusal to give the certificate.",
+  "limits": "Reads the 30 days as running for both the certificate and the notice. A late certificate, the 5-day deadline in (א) alone, day counting, appeals and the effect of a later decision are not decided here. Other grounds stay open.",
+  "facts": {
+    "certificateApplicationFiled": "Bool",
+    "daysSinceFiling": "Nat",
+    "certificateIssuedWithin30Days": "Bool",
+    "refusalOrCompletionNoticeWithin30Days": "Bool"
+  },
+  "when": "certificateApplicationFiled and daysSinceFiling > 30 and not certificateIssuedWithin30Days and not refusalOrCompletionNoticeWithin30Days",
+  "requires": "daysSinceFiling >= 31",
+  "examples": [
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 31,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 30,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 60,
+        "certificateIssuedWithin30Days": true,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 60,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 45,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": false,
+        "daysSinceFiling": 45,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 6,
+        "certificateIssuedWithin30Days": false,
+        "refusalOrCompletionNoticeWithin30Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateApplicationFiled": true,
+        "daysSinceFiling": 40,
+        "certificateIssuedWithin30Days": true,
+        "refusalOrCompletionNoticeWithin30Days": true
+      },
+      "supports": false
+    }
+  ]
+}
