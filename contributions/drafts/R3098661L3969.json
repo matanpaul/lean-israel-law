@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L3969:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "אם קיימות כמה גישות למעבר או מספר מעברים מתלכדים, המעבר המלכד יהיה לפי דרישות התפוסה של כל השטחים המשורתים",
+  "effect": "A merging passage that is part of an exit route is sized for the combined occupancy of all areas it serves, not for the largest area alone.",
+  "limits": "Models two served areas only. Reads 'all served areas' as the sum of their occupancy loads. The text does not say whether this is an exact or a minimum load. The width per person is in chapter B and is not modelled. Overlapping catchment areas and the figure 3.9.16.6 are not read. The single-access case is not covered.",
+  "facts": {
+    "partOfExitRoute": "Bool",
+    "mergingInflows": "Nat",
+    "firstAreaLoad": "Nat",
+    "secondAreaLoad": "Nat",
+    "sizingLoad": "Nat"
+  },
+  "when": "partOfExitRoute and mergingInflows > 1 and sizingLoad == firstAreaLoad + secondAreaLoad",
+  "requires": "sizingLoad >= firstAreaLoad",
+  "examples": [
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 2,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 80,
+        "sizingLoad": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 2,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 80,
+        "sizingLoad": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 2,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 80,
+        "sizingLoad": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 2,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 80,
+        "sizingLoad": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": false,
+        "mergingInflows": 2,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 80,
+        "sizingLoad": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 1,
+        "firstAreaLoad": 120,
+        "secondAreaLoad": 0,
+        "sizingLoad": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "mergingInflows": 3,
+        "firstAreaLoad": 300,
+        "secondAreaLoad": 250,
+        "sizingLoad": 550
+      },
+      "supports": true
+    }
+  ]
+}
