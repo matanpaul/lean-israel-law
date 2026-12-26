@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L4005:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א1) המוסד יבקש מידע כאמור בסעיף קטן (א) או (ד), רק אם נדרש לצורך התכליות האמורות באותו סעיף קטן, ובמידה שנדרש.",
+  "effect": "בקשת המידע חורגת מהמותר למוסד.",
+  "limits": "נבדק רק סעיף קטן (א1). requestToTaxAuthority מציין בקשה של המוסד למידע לפי סעיף קטן (א) או (ד). neededForPurpose מציין שהמידע נדרש לתכליות שבאותו סעיף קטן. limitedToNeed מציין שהבקשה מוגבלת למידה הנדרשת. שני התנאים נדרשים. סוגי המידע שבלוח י\"ז ודרך המסירה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "requestToTaxAuthority": "Bool",
+    "neededForPurpose": "Bool",
+    "limitedToNeed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(requestToTaxAuthority and not (neededForPurpose and limitedToNeed)) and not otherArrangement",
+  "requires": "requestToTaxAuthority",
+  "examples": [
+    {
+      "input": {
+        "requestToTaxAuthority": true,
+        "neededForPurpose": false,
+        "limitedToNeed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestToTaxAuthority": false,
+        "neededForPurpose": false,
+        "limitedToNeed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestToTaxAuthority": true,
+        "neededForPurpose": true,
+        "limitedToNeed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestToTaxAuthority": true,
+        "neededForPurpose": true,
+        "limitedToNeed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestToTaxAuthority": true,
+        "neededForPurpose": false,
+        "limitedToNeed": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
