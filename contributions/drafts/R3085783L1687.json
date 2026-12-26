@@ -1,0 +1,127 @@
+{
+  "source": "R3085783L1687:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 204]] רשאי לטעון את טענותיו, לפני המנהל, בכתב או בעל פה כפי שיורה המנהל, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 45 ימים ממועד מסירת ההודעה, ורשאי המנהל להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 45 ימים.",
+  "effect": "המפר רשאי עדיין לטעון את טענותיו לפני המנהל.",
+  "limits": "noticeDelivered מציין שנמסרה למפר הודעה על כוונת חיוב. daysSinceDelivery הוא מספר הימים ממסירתה. extensionDays הוא מספר ימי ההארכה שהמנהל אישר, עד 45; אם לא אושרה הארכה, הערך 0. התקופה היא 45 ימים ועוד ההארכה. aboutSanctionOrAmount מציין שהטענה היא לעניין הכוונה להטיל עיצום או לעניין סכומו. אופן הטיעון, בכתב או בעל פה, נתון למנהל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "daysSinceDelivery": "Nat",
+    "extensionDays": "Nat",
+    "aboutSanctionOrAmount": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(noticeDelivered and aboutSanctionOrAmount and extensionDays <= 45 and daysSinceDelivery <= 45 + extensionDays) and not otherArrangement",
+  "requires": "noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "daysSinceDelivery": 45,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 46,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 47,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 44,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 90,
+        "extensionDays": 45,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 91,
+        "extensionDays": 45,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionDays": 46,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionDays": 44,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionDays": 0,
+        "aboutSanctionOrAmount": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

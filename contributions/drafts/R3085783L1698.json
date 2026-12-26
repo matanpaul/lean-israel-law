@@ -1,0 +1,151 @@
+{
+  "source": "R3085783L1698:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ב) בהפרה חוזרת ייווסף על העיצום הכספי הקבוע לאותה הפרה, סכום השווה למחצית העיצום הכספי כאמור; לעניין זה, ”הפרה חוזרת” – הפרת הוראה מההוראות לפי חוק זה כאמור [[בסעיפים 198 עד 203]], בתוך שנתיים מהפרה קודמת של אותה הוראה שבשלה הוטל על המפר עיצום כספי או שבשלה הורשע.",
+  "effect": "זו התוספת לעיצום הכספי בשל הפרה חוזרת.",
+  "limits": "נבדק רק סעיף קטן (ב). sameProvision מציין הפרה של אותה הוראה שהופרה בעבר. withinTwoYears מציין שההפרה היא בתוך שנתיים מהקודמת. previousSanction ו-previousConviction מציינים שבשל הקודמת הוטל עיצום כספי או הייתה הרשעה; די באחד. baseShekels הוא העיצום הקבוע להפרה ו-additionShekels התוספת, שהיא בדיוק מחציתו. הפרה נמשכת ועיגול אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sameProvision": "Bool",
+    "withinTwoYears": "Bool",
+    "previousSanction": "Bool",
+    "previousConviction": "Bool",
+    "baseShekels": "Nat",
+    "additionShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(sameProvision and withinTwoYears and (previousSanction or previousConviction) and additionShekels + additionShekels == baseShekels) and not otherArrangement",
+  "requires": "sameProvision",
+  "examples": [
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameProvision": false,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": false,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": false,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": false,
+        "previousConviction": true,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 4999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10002,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 9998,
+        "additionShekels": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProvision": true,
+        "withinTwoYears": true,
+        "previousSanction": true,
+        "previousConviction": false,
+        "baseShekels": 10000,
+        "additionShekels": 5000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
