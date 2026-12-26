@@ -1,0 +1,87 @@
+{
+  "source": "R3079780L512:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "להאריך תקופה זו לתקופה שלא תעלה על שלושה חודשים נוספים",
+  "effect": "With a valid supervisor extension, an emergency foster placement may last up to six months in total.",
+  "limits": "Assumes the placement is emergency foster care under this Act (§63 scope). Reads the base three months plus one extension of up to three more months as a total cap of six; the text does not address a second extension, so this draft does not rule on it. Does not state the three-month base cap alone, the §63 carve-outs (§44 excluded; §43 provisions apply only if the competent authority decides otherwise), or what happens after the period ends. Treats the consultation with a social worker under the Youth Law or the Welfare Law, as applicable, as one fact. The text sets no deadline for granting the extension, so the draft assumes it is granted within the initial period. Counts stay in whole months as given. A failed test leaves other grounds open.",
+  "facts": {
+    "isEmergencyFoster": "Bool",
+    "extensionByNationalSupervisor": "Bool",
+    "specialReasonsRecorded": "Bool",
+    "socialWorkerConsulted": "Bool",
+    "monthsStayed": "Nat"
+  },
+  "when": "isEmergencyFoster and extensionByNationalSupervisor and specialReasonsRecorded and socialWorkerConsulted and monthsStayed <= 6",
+  "requires": "isEmergencyFoster",
+  "examples": [
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": false,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": false,
+        "monthsStayed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmergencyFoster": true,
+        "extensionByNationalSupervisor": false,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmergencyFoster": false,
+        "extensionByNationalSupervisor": true,
+        "specialReasonsRecorded": true,
+        "socialWorkerConsulted": true,
+        "monthsStayed": 5
+      },
+      "supports": false
+    }
+  ]
+}
