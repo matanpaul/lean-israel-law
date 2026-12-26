@@ -1,0 +1,178 @@
+{
+  "source": "R3098661L6363:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבניין ציבורי לאכסון לא יפחת מהמפורט להלן",
+  "effect": "In a public lodging building with 6 to 150 accommodation units in total, the number of special accommodation units meets the minimum in the table.",
+  "limits": "Models only the table rows up to 150 units: 6-25 needs 1, 26-75 needs 2, 76-100 needs 3, 101-150 needs 4. Does not model the rows from 151 units (per 50 or 75 additional units, linked unit), whose overlap and rounding are unclear. Assumes the building is new, in the scope of part ח'1 and used for lodging under item 8.181. Item 8.183 is read as replacing the table for homes with long-term lodging for independent elderly people (10 percent); that reading is not tested further and item 8.44 is not modeled. Assumes the unit counts are right and that a special unit meets the definitions in item 8.180. Does not check the design rules for the units. A failed test does not show a breach. Another rule may apply.",
+  "facts": {
+    "newPublicLodgingBuilding": "Bool",
+    "longTermElderlyLodging": "Bool",
+    "totalUnits": "Nat",
+    "specialUnits": "Nat"
+  },
+  "when": "newPublicLodgingBuilding and not longTermElderlyLodging and totalUnits >= 6 and totalUnits <= 150 and specialUnits <= totalUnits and ((totalUnits <= 25 and specialUnits >= 1) or (totalUnits >= 26 and totalUnits <= 75 and specialUnits >= 2) or (totalUnits >= 76 and totalUnits <= 100 and specialUnits >= 3) or (totalUnits >= 101 and specialUnits >= 4))",
+  "requires": "specialUnits >= 1",
+  "examples": [
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 30,
+        "specialUnits": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 30,
+        "specialUnits": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 6,
+        "specialUnits": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 6,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 5,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 25,
+        "specialUnits": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 26,
+        "specialUnits": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 75,
+        "specialUnits": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 76,
+        "specialUnits": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 100,
+        "specialUnits": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 101,
+        "specialUnits": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 150,
+        "specialUnits": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 120,
+        "specialUnits": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 40,
+        "specialUnits": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 151,
+        "specialUnits": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": true,
+        "totalUnits": 60,
+        "specialUnits": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": false,
+        "longTermElderlyLodging": false,
+        "totalUnits": 30,
+        "specialUnits": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicLodgingBuilding": true,
+        "longTermElderlyLodging": false,
+        "totalUnits": 6,
+        "specialUnits": 7
+      },
+      "supports": false
+    }
+  ]
+}
