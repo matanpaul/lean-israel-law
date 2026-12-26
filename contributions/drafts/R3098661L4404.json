@@ -1,0 +1,197 @@
+{
+  "source": "R3098661L4404:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רוחב זה יגדל ב-0.8 סנטימטר בעבור כל מושב נוסף מעבר לנדרש בטבלה 3.9.37.3, אך אין צורך שהרוחב המינימלי של הגישה למעבר בין השורות יהיה גדול מ-56 סנטימטרים",
+  "effect": "In a smoke-protected assembly space with fewer than 4,000 seats, a row open at both ends meets this item if it has at most 100 seats and its aisle access is 40 cm, plus 0.8 cm for each seat above 26, capped at 56 cm.",
+  "limits": "Models only the first table band (fewer than 4,000 seats in the space) and the column for openings at both ends, where the table value is 26. Other bands, the one-end rule in item 3.9.37.4 (1.6 cm per extra seat), common path, walking distance and exit width are outside this rule. Assumes the space is already a smoke-protected assembly space under item 3.9.37.1. The text says \"required in the table\" while the table column lists permitted seats. This draft reads the table value as the number of seats that needs no extra width. The text speaks of \"access width to the passage between rows\". The table speaks of \"clear width between rows\". This draft treats them as one measurement, given in millimetres so that 0.8 cm is 8 mm. It counts whole seats with no rounding and reads \"no need for more than 56 cm\" as a ceiling. It does not check the amendment history, the date of the building permit or whether the item applies today. A failed test leaves other grounds open.",
+  "facts": {
+    "smokeProtectedAssembly": "Bool",
+    "openAtBothEnds": "Bool",
+    "totalSeats": "Nat",
+    "seatsInRow": "Nat",
+    "aisleAccessMm": "Nat"
+  },
+  "when": "smokeProtectedAssembly and openAtBothEnds and totalSeats < 4000 and seatsInRow > 0 and seatsInRow <= 100 and ((seatsInRow <= 26 and aisleAccessMm >= 400) or (seatsInRow > 26 and (aisleAccessMm >= 560 or aisleAccessMm + 26 * 8 >= 400 + seatsInRow * 8)))",
+  "requires": "aisleAccessMm >= 400",
+  "examples": [
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 20,
+        "aisleAccessMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 26,
+        "aisleAccessMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 27,
+        "aisleAccessMm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 27,
+        "aisleAccessMm": 407
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 27,
+        "aisleAccessMm": 408
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 30,
+        "aisleAccessMm": 432
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 30,
+        "aisleAccessMm": 431
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 46,
+        "aisleAccessMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 80,
+        "aisleAccessMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 80,
+        "aisleAccessMm": 559
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 100,
+        "aisleAccessMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 101,
+        "aisleAccessMm": 560
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 20,
+        "aisleAccessMm": 399
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 20,
+        "aisleAccessMm": 700
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 3999,
+        "seatsInRow": 26,
+        "aisleAccessMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": true,
+        "totalSeats": 4000,
+        "seatsInRow": 26,
+        "aisleAccessMm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "openAtBothEnds": false,
+        "totalSeats": 1500,
+        "seatsInRow": 20,
+        "aisleAccessMm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": false,
+        "openAtBothEnds": true,
+        "totalSeats": 1500,
+        "seatsInRow": 20,
+        "aisleAccessMm": 400
+      },
+      "supports": false
+    }
+  ]
+}
