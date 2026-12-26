@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L4540:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב מסחרי ורכב עבודה שמשקלם הכולל המותר 16,000 ק\"ג או יותר ששנת ייצורם 1989 או אחריה",
+  "effect": "A commercial or work vehicle of 16,000 kg or more made in 1989 or later may not be registered or have its license renewed without an installed tachograph.",
+  "limits": "Covers only sub-item (א)(2)(א) of regulation 364ד(א). Buses (1), other commercial vehicles (2)(ב)-(ג) and driving-school vehicles (3) are not modeled. The waiver fact is a bare yes/no: the conditions in the rule (the authority must be persuaded the tachograph records work-equipment operation as driving) are not checked, and the waiver is applied only to work vehicles. Not modeled: the first-registration rule for digital tachographs in (א1), which may change which tachograph type counts; the director's exemption in (ד); the definitions of commercial and work vehicle from other regulations; any other registration or licensing grounds. 'tachographInstalled' means any tachograph type listed in schedule 3, without checking its type. Weight and year are taken as given, with the year read as manufacture year. A failed test leaves other grounds open.",
+  "facts": {
+    "commercialOrWork": "Bool",
+    "workVehicle": "Bool",
+    "waiverGranted": "Bool",
+    "tachographInstalled": "Bool",
+    "registrationOrRenewal": "Bool",
+    "grossWeightKg": "Nat",
+    "manufactureYear": "Nat"
+  },
+  "when": "commercialOrWork and registrationOrRenewal and grossWeightKg >= 16000 and manufactureYear >= 1989 and not tachographInstalled and not (workVehicle and waiverGranted)",
+  "requires": "grossWeightKg > 0",
+  "examples": [
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 16000,
+        "manufactureYear": 1989
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 15999,
+        "manufactureYear": 1995
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 20000,
+        "manufactureYear": 1988
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": true,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 20000,
+        "manufactureYear": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": false,
+        "grossWeightKg": 20000,
+        "manufactureYear": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": true,
+        "waiverGranted": true,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 20000,
+        "manufactureYear": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialOrWork": true,
+        "workVehicle": true,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 20000,
+        "manufactureYear": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialOrWork": false,
+        "workVehicle": false,
+        "waiverGranted": false,
+        "tachographInstalled": false,
+        "registrationOrRenewal": true,
+        "grossWeightKg": 20000,
+        "manufactureYear": 2000
+      },
+      "supports": false
+    }
+  ]
+}
