@@ -1,0 +1,70 @@
+{
+  "source": "R3099039L1832:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "שם בעל הרכב, מספר זהותו ומענו או כתובתו למשלוח דואר",
+  "effect": "A toll-road concession holder or its operator may receive the vehicle owner's name, ID number and address from the licensing authority.",
+  "limits": "Covers only the data item quoted (owner name, ID number, and address or postal address) and only the recipients named in the first column: holders of a valid toll-road concession under the national toll-road law or the Carmel tunnels law, and operators acting on their behalf, plus the fast-lane concession holders. The operator-on-behalf and fast-lane categories are collapsed into the recipient fact and not modeled separately. The rule is a schedule to the regulation-making power in §82. It does not state the procedure, privacy safeguards, or other conditions in §82 or the regulations, so those are assumed absent. The 'ובלבד' clause is modeled as tollDataNeededForOperation, reading 'לפי הענין' as the toll road or fast lane concerned. The licensing-authority clause is modeled as licensingAuthorityHoldsData. Other items in the table (vehicle type, registration history, other vehicles) are excluded. The quote omits the wiki link markup around the address-law reference. A failed test leaves other grounds open.",
+  "facts": {
+    "recipientIsTollConcessionaire": "Bool",
+    "tollDataNeededForOperation": "Bool",
+    "licensingAuthorityHoldsData": "Bool",
+    "ownerIdentityRequested": "Bool"
+  },
+  "when": "recipientIsTollConcessionaire and tollDataNeededForOperation and licensingAuthorityHoldsData and ownerIdentityRequested",
+  "requires": "recipientIsTollConcessionaire",
+  "examples": [
+    {
+      "input": {
+        "recipientIsTollConcessionaire": true,
+        "tollDataNeededForOperation": true,
+        "licensingAuthorityHoldsData": true,
+        "ownerIdentityRequested": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientIsTollConcessionaire": false,
+        "tollDataNeededForOperation": true,
+        "licensingAuthorityHoldsData": true,
+        "ownerIdentityRequested": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsTollConcessionaire": true,
+        "tollDataNeededForOperation": false,
+        "licensingAuthorityHoldsData": true,
+        "ownerIdentityRequested": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsTollConcessionaire": true,
+        "tollDataNeededForOperation": true,
+        "licensingAuthorityHoldsData": false,
+        "ownerIdentityRequested": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsTollConcessionaire": true,
+        "tollDataNeededForOperation": true,
+        "licensingAuthorityHoldsData": true,
+        "ownerIdentityRequested": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsTollConcessionaire": false,
+        "tollDataNeededForOperation": false,
+        "licensingAuthorityHoldsData": false,
+        "ownerIdentityRequested": false
+      },
+      "supports": false
+    }
+  ]
+}
