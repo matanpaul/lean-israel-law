@@ -1,0 +1,79 @@
+{
+  "source": "R3085783L1061:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "בעל רישיון להפעלת מוסך יציע ללקוח, לשם ביצוע פעולה ברכב, יותר מסוג אחד של מוצר תעבורה",
+  "effect": "A garage licensee must offer the customer more than one type of transport product for the work.",
+  "limits": "Covers only the duty to offer more than one product type in §131(a). Does not cover the duty to explain differences between types, which is also in §131(a), or the quote rules in §132. typesObtainable is a count of distinct product types (original, replacement, refurbished, per §131(c)) obtainable with reasonable effort. Reasonable effort is defined in §131(a) as checking the listed sources (publications of trade licensees under §125, the manufacturer's service garages, and trade licensees) and any other or alternative method the minister sets; those extra methods are not modeled. exemptWork stands for the §131(b) exclusions: warranty work under §49(c), handling a serial safety defect, and other cases the minister sets under §59(b). The minister's cases are not listed, so exemptWork is only as complete as the facts supplied. Assumes the licensee performs or quotes the work itself. Who bears the burden of proving reasonable effort is not addressed by the text. A failed test leaves other obligations open.",
+  "facts": {
+    "garageLicensee": "Bool",
+    "vehicleWork": "Bool",
+    "exemptWork": "Bool",
+    "typesObtainable": "Nat"
+  },
+  "when": "garageLicensee and vehicleWork and not exemptWork and typesObtainable >= 2",
+  "requires": "garageLicensee and vehicleWork",
+  "examples": [
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": true,
+        "exemptWork": false,
+        "typesObtainable": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": true,
+        "exemptWork": false,
+        "typesObtainable": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": true,
+        "exemptWork": false,
+        "typesObtainable": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": true,
+        "exemptWork": true,
+        "typesObtainable": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": false,
+        "vehicleWork": true,
+        "exemptWork": false,
+        "typesObtainable": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": false,
+        "exemptWork": false,
+        "typesObtainable": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "vehicleWork": true,
+        "exemptWork": false,
+        "typesObtainable": 0
+      },
+      "supports": false
+    }
+  ]
+}
