@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L4944:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "היו המקרקעין מוחכרים לדורות, ישלם החוכר את ההיטל; היטל בעקבות אישור תכנית יחול על מקרקעין הנמצאים בתחום התכנית או הגובלים עמו בלבד.",
+  "effect": "The long-term (generational) lessee is the party who must pay the betterment levy on the leased land.",
+  "limits": "Whether a betterment occurred, and whether the lease is a generational lease (חכירה לדורות), are external legal judgments. 'Plan' has the meaning given in §1 of the Third Schedule, which excludes some plans; that classification is not modelled. Whether land is inside the plan area or borders it is an external input. The plan-area condition is applied only to a levy following plan approval; this passage sets no such condition for other sources of betterment. Exemptions, the levy rate (§3, §3א), assessment and time of payment, and other provisions that may remove or change liability are omitted. The lessee's indemnity claim against the owner (§2(ב)) and deduction from payments to the lessor (§2(ג)) are not modelled. A false result does not mean that nobody is liable: for example, the owner may be liable where there is no generational lease.",
+  "facts": {
+    "bettermentOccurred": "Bool",
+    "leasedForGenerations": "Bool",
+    "followsPlanApproval": "Bool",
+    "insidePlanArea": "Bool",
+    "bordersPlanArea": "Bool"
+  },
+  "when": "bettermentOccurred and leasedForGenerations and (not followsPlanApproval or insidePlanArea or bordersPlanArea)",
+  "requires": "bettermentOccurred and leasedForGenerations",
+  "examples": [
+    {
+      "input": {
+        "bettermentOccurred": true,
+        "leasedForGenerations": true,
+        "followsPlanApproval": true,
+        "insidePlanArea": true,
+        "bordersPlanArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentOccurred": true,
+        "leasedForGenerations": true,
+        "followsPlanApproval": true,
+        "insidePlanArea": false,
+        "bordersPlanArea": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentOccurred": true,
+        "leasedForGenerations": true,
+        "followsPlanApproval": true,
+        "insidePlanArea": false,
+        "bordersPlanArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentOccurred": true,
+        "leasedForGenerations": true,
+        "followsPlanApproval": false,
+        "insidePlanArea": false,
+        "bordersPlanArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentOccurred": true,
+        "leasedForGenerations": false,
+        "followsPlanApproval": true,
+        "insidePlanArea": true,
+        "bordersPlanArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentOccurred": false,
+        "leasedForGenerations": true,
+        "followsPlanApproval": true,
+        "insidePlanArea": true,
+        "bordersPlanArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentOccurred": false,
+        "leasedForGenerations": true,
+        "followsPlanApproval": false,
+        "insidePlanArea": false,
+        "bordersPlanArea": false
+      },
+      "supports": false
+    }
+  ]
+}
