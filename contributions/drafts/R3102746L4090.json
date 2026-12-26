@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L4090:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ברכב מנועי ובגרור יותקנו בין הסרנים לבין מרכב הרכב קפיצים יעילים ובעלי כושר מתאים למשקל הכולל המותר של הרכב, ובלבד שהקפיצים המורכבים על אותו סרן יהיו בעלי כוח התנגדות שווה.",
+  "effect": "The spring-installation duty of section 323(a) applies to this vehicle.",
+  "limits": "Applies to a motor vehicle or a trailer, not to other vehicle types. Exemptions in 323(c) are modeled: motor vehicle with permitted total weight up to 400 kg and not designed to carry passengers; slow vehicle (definition of 'רכב איטי' is outside this passage, so isSlowVehicle is an external input); trailer built without springs with its structure approved by the licensing authority; trailer with permitted total weight up to 750 kg. Weights are assumed to be permitted total weight in kg. Not modeled: the 323(b) alternative device for motor vehicles, the 'efficient and suitable' standard, the equal-resistance proviso for springs on the same axle, and any rules outside this passage. The effect is only that the duty applies; it does not decide whether the installed springs comply. A failed test leaves other grounds open.",
+  "facts": {
+    "isMotorVehicle": "Bool",
+    "isTrailer": "Bool",
+    "isSlowVehicle": "Bool",
+    "passengerDesign": "Bool",
+    "grossKg": "Nat",
+    "builtWithoutSprings": "Bool",
+    "approvedStructure": "Bool"
+  },
+  "when": "(isMotorVehicle or isTrailer) and not ((isMotorVehicle and grossKg <= 400 and not passengerDesign) or isSlowVehicle or (isTrailer and builtWithoutSprings and approvedStructure) or (isTrailer and grossKg <= 750))",
+  "requires": "not isSlowVehicle",
+  "examples": [
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "isTrailer": false,
+        "isSlowVehicle": false,
+        "passengerDesign": true,
+        "grossKg": 1500,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "isTrailer": false,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 400,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "isTrailer": false,
+        "isSlowVehicle": false,
+        "passengerDesign": true,
+        "grossKg": 400,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "isTrailer": false,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 401,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": true,
+        "isTrailer": false,
+        "isSlowVehicle": true,
+        "passengerDesign": true,
+        "grossKg": 1500,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "isTrailer": true,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 750,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "isTrailer": true,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 751,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "isTrailer": true,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 2000,
+        "builtWithoutSprings": true,
+        "approvedStructure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "isTrailer": true,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 2000,
+        "builtWithoutSprings": true,
+        "approvedStructure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMotorVehicle": false,
+        "isTrailer": false,
+        "isSlowVehicle": false,
+        "passengerDesign": false,
+        "grossKg": 1000,
+        "builtWithoutSprings": false,
+        "approvedStructure": false
+      },
+      "supports": false
+    }
+  ]
+}
