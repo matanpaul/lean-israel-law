@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L5185:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בנייתם של אלה מותרת מעל מפלס הגג בבנין גבוה או בבנין רב-קומות",
+  "effect": "Section 7.00.81 permits building the listed roof element above roof level.",
+  "limits": "Covers only permission under §7.00.81, not the grant of a building permit or compliance with other planning and building rules. Whether the building is high or multi-storey, and whether the element is one of the five in subsection (a) (stairwell space continuation, lift machine room, ventilation and air-conditioning machine room and blower cells, water reservoirs, refuse chute cell and its cleaning equipment), are external classifications. Subsection (b) refers to 'the buildings listed in subsection (a)'; this is read as meaning the listed elements. The 25% cap is read as applying to the combined area of all listed elements on the roof, including existing and proposed ones. Areas are whole numbers in the same unit, and how area is measured is not modelled. Harm to the roof's shape is the local committee's opinion and is taken as an input; a case in which the committee has not yet formed an opinion is not distinguished from a finding of no harm. Subsection (c), which applies the special provisions of §7.00.83 to residential construction above roof level, is not modelled; residential construction is not treated as a listed element. A false result does not establish that construction is prohibited under other provisions.",
+  "facts": {
+    "isHighBuilding": "Bool",
+    "isMultiStoreyBuilding": "Bool",
+    "isListedRoofElement": "Bool",
+    "totalListedElementsArea": "Nat",
+    "roofArea": "Nat",
+    "committeeFindsRoofShapeHarmed": "Bool"
+  },
+  "when": "(isHighBuilding or isMultiStoreyBuilding) and isListedRoofElement and roofArea > 0 and totalListedElementsArea * 4 <= roofArea and not committeeFindsRoofShapeHarmed",
+  "requires": "totalListedElementsArea * 4 <= roofArea and not committeeFindsRoofShapeHarmed",
+  "examples": [
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 50,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHighBuilding": false,
+        "isMultiStoreyBuilding": true,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 100,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 101,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 50,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": false,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 50,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": false,
+        "totalListedElementsArea": 50,
+        "roofArea": 400,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "isListedRoofElement": true,
+        "totalListedElementsArea": 0,
+        "roofArea": 0,
+        "committeeFindsRoofShapeHarmed": false
+      },
+      "supports": false
+    }
+  ]
+}
