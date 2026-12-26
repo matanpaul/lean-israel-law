@@ -1,0 +1,87 @@
+{
+  "source": "R2970208L178:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "לא תידרש הסכמתו של אותו הורה לטיפול רפואי באותו ילד",
+  "effect": "The parent's consent is not required for medical treatment of that minor child.",
+  "limits": "Models only the consent part of §16א(א), not the bar on giving that parent information about the child's treatment. Assumes the offence is one listed in the Second Schedule (the schedule is not modeled and may be amended by order under §16א(ג)). parentConvicted stands in for the wider definition of conviction, which also covers a court finding under §15(ב) of the Mental Health Treatment Act; that is not modeled. indictmentPending stands in for the pending criminal proceeding, which ends on acquittal, a court finding that the accused did not commit the offence, or withdrawal of the charge; these endings are simplified to a single Bool. Unresolved reading: it is unclear whether the phrase 'as long as the criminal proceeding is pending' limits the conviction prong as well as the indictment prong; the draft applies conviction without a time limit. courtExemption is treated as a full block, but under §16א(ב)(1) a court may exempt the parent wholly or partly, so a partial exemption is not captured. A petition by the parent alone does not stop the rule (§16א(ב)(2)), and the draft does not treat it as an exemption. Ignores the child's own consent and any emergency or other consent rules. A failed test leaves other grounds open.",
+  "facts": {
+    "childIsMinor": "Bool",
+    "treaterInformed": "Bool",
+    "parentConvicted": "Bool",
+    "indictmentPending": "Bool",
+    "courtExemption": "Bool"
+  },
+  "when": "childIsMinor and treaterInformed and (parentConvicted or indictmentPending) and not courtExemption",
+  "requires": "childIsMinor and treaterInformed",
+  "examples": [
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": true,
+        "parentConvicted": true,
+        "indictmentPending": false,
+        "courtExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": true,
+        "parentConvicted": false,
+        "indictmentPending": true,
+        "courtExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": true,
+        "parentConvicted": false,
+        "indictmentPending": false,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": false,
+        "parentConvicted": true,
+        "indictmentPending": false,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": true,
+        "parentConvicted": true,
+        "indictmentPending": false,
+        "courtExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childIsMinor": false,
+        "treaterInformed": true,
+        "parentConvicted": true,
+        "indictmentPending": false,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childIsMinor": true,
+        "treaterInformed": true,
+        "parentConvicted": false,
+        "indictmentPending": true,
+        "courtExemption": true
+      },
+      "supports": false
+    }
+  ]
+}
