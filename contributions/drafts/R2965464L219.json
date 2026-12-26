@@ -1,0 +1,79 @@
+{
+  "source": "R2965464L219:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "לא מילאו הורים אחרי האמור בהודעה לפי תקנת משנה (א), או שאין הורים לאותו תלמיד, תקבע רשות החינוך המקומית את גן הילדים או בית הספר הקרוב ביותר למקום מגוריו של התלמיד שבו ילמד.",
+  "effect": "The local authority must designate the kindergarten or school nearest to the student's residence.",
+  "limits": "Assumes the student lives within the local authority's jurisdiction and that the notice under subsection (א) was delivered. deadlinePassed is taken as the seven-day period in (א) running from delivery; the caller must compute it from the delivery date. noParents covers the 'no parents' alternative. Does not model the second sentence of (ב): where another arrangement for the child's general education exists, the child is sent to the nearest kindergarten or school under that arrangement, and this draft does not decide that case. Does not cover tie-breaking between equally near schools, the medical or other check under §28, or ministerial exemptions. Issue number and test results are not yet confirmed.",
+  "facts": {
+    "notRegistered": "Bool",
+    "noticeSent": "Bool",
+    "deadlinePassed": "Bool",
+    "noParents": "Bool"
+  },
+  "when": "notRegistered and ((noticeSent and deadlinePassed) or noParents)",
+  "requires": "notRegistered",
+  "examples": [
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": true,
+        "deadlinePassed": true,
+        "noParents": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": true,
+        "deadlinePassed": false,
+        "noParents": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": false,
+        "deadlinePassed": false,
+        "noParents": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": false,
+        "deadlinePassed": false,
+        "noParents": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notRegistered": false,
+        "noticeSent": true,
+        "deadlinePassed": true,
+        "noParents": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": true,
+        "deadlinePassed": true,
+        "noParents": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notRegistered": true,
+        "noticeSent": true,
+        "deadlinePassed": false,
+        "noParents": true
+      },
+      "supports": true
+    }
+  ]
+}
