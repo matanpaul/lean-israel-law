@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L6866:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "1. מספר הזיהוי של הרכב (Vehicle Identification Number - VIN) - יהיה כקבוע בתקן ISO 3779 או במפרט SAE J272.",
+  "effect": "מספר הזיהוי אינו כקבוע בתקן או במפרט.",
+  "limits": "נבדק רק פרט 1. vehicleIdNumber מציין מספר זיהוי של רכב (VIN). iso3779 מציין שהמספר כקבוע בתקן ISO 3779, ו-saeJ272 שהוא כקבוע במפרט SAE J272; די באחד. מבנה המספר וקוד שנת הייצור אינם נבדקים. הבדיקה אם המוצר מתאים לתקן מסוים נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleIdNumber": "Bool",
+    "iso3779": "Bool",
+    "saeJ272": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleIdNumber and not iso3779 and not saeJ272) and not otherArrangement",
+  "requires": "vehicleIdNumber",
+  "examples": [
+    {
+      "input": {
+        "vehicleIdNumber": true,
+        "iso3779": false,
+        "saeJ272": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIdNumber": false,
+        "iso3779": false,
+        "saeJ272": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIdNumber": true,
+        "iso3779": true,
+        "saeJ272": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIdNumber": true,
+        "iso3779": false,
+        "saeJ272": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIdNumber": true,
+        "iso3779": false,
+        "saeJ272": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
