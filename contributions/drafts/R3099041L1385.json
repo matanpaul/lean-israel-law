@@ -1,0 +1,163 @@
+{
+  "source": "R3099041L1385:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "המאפשרות להקנות לבעל קרקע כאמור, לפי דרישתו, קרקע הגובלת עם הקרקע שלו (להלן – קרקע משלימה), בתנאי שהדבר דרוש כדי שהקרקע שלו יחד עם הקרקע המשלימה תתאם את תנאי התכנית בדבר שטחם וצורתם של מגרשים וכן בתנאי שיתרת הקרקע הגובלת תתאם תנאים אלה",
+  "effect": "A detailed plan may contain a provision that conveys adjacent complementary land to an owner on the owner's demand.",
+  "limits": "Area route only. Models the plan's plot condition as one minimum area and treats the owner's land as nonconforming when it is below that minimum. The shape route is not modeled. Does not decide whether the complementary land must be the smallest amount needed. Does not model the payment and compensation duties in subsection (b), the registration rules in paragraph (2), or the approval of the plan. A failed test leaves other grounds open.",
+  "facts": {
+    "detailedPlan": "Bool",
+    "ownerLandInPlanArea": "Bool",
+    "demanderIsOwner": "Bool",
+    "conveyanceOnOwnerDemand": "Bool",
+    "plotMinSqm": "Nat",
+    "ownerSqm": "Nat",
+    "adjacentSqm": "Nat",
+    "complementSqm": "Nat"
+  },
+  "when": "detailedPlan and ownerLandInPlanArea and demanderIsOwner and conveyanceOnOwnerDemand and ownerSqm < plotMinSqm and complementSqm > 0 and ownerSqm + complementSqm >= plotMinSqm and adjacentSqm >= complementSqm + plotMinSqm",
+  "requires": "adjacentSqm > complementSqm",
+  "examples": [
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 600,
+        "complementSqm": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 599,
+        "complementSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 500,
+        "adjacentSqm": 800,
+        "complementSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 499,
+        "adjacentSqm": 600,
+        "complementSqm": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": false,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": false,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": false,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": false,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedPlan": true,
+        "ownerLandInPlanArea": true,
+        "demanderIsOwner": true,
+        "conveyanceOnOwnerDemand": true,
+        "plotMinSqm": 500,
+        "ownerSqm": 400,
+        "adjacentSqm": 800,
+        "complementSqm": 0
+      },
+      "supports": false
+    }
+  ]
+}
