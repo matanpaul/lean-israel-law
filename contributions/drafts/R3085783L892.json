@@ -1,0 +1,87 @@
+{
+  "source": "R3085783L892:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ג) נוסף על האמור בסעיף זה, אדם זכאי לייבא צמיגים אם ממועד ייצור הצמיג טרם חלפו כמה חודשים, כפי שקבע השר, לאחר התייעצות עם שר הכלכלה והתעשייה; השר רשאי לקבוע תנאים נוספים לעניין ייבוא צמיגים, ובכלל זה הוראות שונות לעניין ייבוא ממקומות שונים, וסייגים או תנאים חלופיים לדרישות התקינה ולדרכי ההוכחה הקבועות בסעיף זה.",
+  "effect": "הצמיג עומד בתנאי הגיל לייבוא.",
+  "limits": "נבדק רק סעיף קטן (ג), ורק תנאי הגיל. tireImport מציין ייבוא של צמיג. monthsSinceManufacture הוא מספר החודשים שחלפו ממועד ייצורו. periodSet מציין שהשר קבע תקופה לאחר התייעצות עם שר הכלכלה והתעשייה, ו-maximumMonths הוא מספר החודשים שקבע; הייבוא אפשרי כל עוד הם טרם חלפו. דרישות התקינה ותנאים נוספים שהשר קבע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "tireImport": "Bool",
+    "monthsSinceManufacture": "Nat",
+    "periodSet": "Bool",
+    "maximumMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(tireImport and periodSet and monthsSinceManufacture < maximumMonths) and not otherArrangement",
+  "requires": "tireImport",
+  "examples": [
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 11,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tireImport": false,
+        "monthsSinceManufacture": 11,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 11,
+        "periodSet": false,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 12,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 13,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 10,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tireImport": true,
+        "monthsSinceManufacture": 11,
+        "periodSet": true,
+        "maximumMonths": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

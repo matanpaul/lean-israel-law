@@ -1,0 +1,95 @@
+{
+  "source": "R3085783L888:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "השר יקבע בצו, בהתחשב בטעמים בטיחותיים או סביבתיים, מוצרי תעבורה או סוגי מוצרי תעבורה שהוראות [[סימן זה]] יחולו עליהם, לרבות לפי ייעוד מוצר התעבורה או מטרת השימוש בו, למעט מוצרי תעבורה לרכב מסוג טרקטור שאינו מסוג טרקטורון משא, טרקטורון או רכב שטח, ולרכב הפטור מחובות רישום ורישוי לפי [[אותה פקודה]]; צו כאמור ייקבע בהסכמת שר האוצר ושר הכלכלה והתעשייה.",
+  "effect": "השר רשאי להחיל בצו את הסימן על מוצר התעבורה.",
+  "limits": "safetyReason ו-environmentalReason מציינים שהצו מתחשב בטעם בטיחותי או סביבתי; די באחד. financeConsent ו-economyConsent מציינים הסכמה של שר האוצר ושל שר הכלכלה והתעשייה. excludedProduct מציין מוצר לטרקטור שאינו מהסוגים שבנוסח או לרכב הפטור מרישום ומרישוי, שהוחרגו. בחירת המוצרים, ייעודם והצו שפורסם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "safetyReason": "Bool",
+    "environmentalReason": "Bool",
+    "financeConsent": "Bool",
+    "economyConsent": "Bool",
+    "excludedProduct": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((safetyReason or environmentalReason) and financeConsent and economyConsent and not excludedProduct) and not otherArrangement",
+  "requires": "safetyReason or environmentalReason",
+  "examples": [
+    {
+      "input": {
+        "safetyReason": true,
+        "environmentalReason": false,
+        "financeConsent": true,
+        "economyConsent": true,
+        "excludedProduct": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "safetyReason": false,
+        "environmentalReason": false,
+        "financeConsent": true,
+        "economyConsent": true,
+        "excludedProduct": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyReason": true,
+        "environmentalReason": false,
+        "financeConsent": false,
+        "economyConsent": true,
+        "excludedProduct": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyReason": true,
+        "environmentalReason": false,
+        "financeConsent": true,
+        "economyConsent": false,
+        "excludedProduct": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyReason": true,
+        "environmentalReason": false,
+        "financeConsent": true,
+        "economyConsent": true,
+        "excludedProduct": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyReason": false,
+        "environmentalReason": true,
+        "financeConsent": true,
+        "economyConsent": true,
+        "excludedProduct": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "safetyReason": true,
+        "environmentalReason": false,
+        "financeConsent": true,
+        "economyConsent": true,
+        "excludedProduct": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
