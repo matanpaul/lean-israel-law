@@ -1,0 +1,71 @@
+{
+  "source": "R3073764L228:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "הסכומים שינוכו לפי סעיף קטן (א)(1) ו־(3) לא יעלו על סכום השווה ל־23.5% מהשכר הממוצע – ליחיד",
+  "effect": "A single recipient's deductions under §12B(a)(1) and (a)(3), taken together, may not exceed 23.5% of the average wage.",
+  "limits": "Reads the cap as applying to the combined amounts under (a)(1) and (a)(3). The text could also be read as a cap on each subsection separately; this draft does not decide that. 'Single' stands for an individual with no spouse and no child in custody, as used in (a)(1). Facts are in tenths of a percent of the average wage (235 = 23.5%). Ignores the 27.5% cap for recipients with a spouse or child, the (a)(2) deduction, the statutory definition of average wage, and the §5 eligibility rules. Assumes recipientOf5a1 means a §5(a)(1) benefit is being paid. Does not decide how the cap interacts with the deduction amounts stated in (a)(1) and (a)(3). A failed test leaves other grounds open.",
+  "facts": {
+    "recipientOf5a1": "Bool",
+    "singleRecipient": "Bool",
+    "claimedTenths": "Nat"
+  },
+  "when": "recipientOf5a1 and singleRecipient and claimedTenths <= 235",
+  "requires": "recipientOf5a1",
+  "examples": [
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": true,
+        "claimedTenths": 235
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": true,
+        "claimedTenths": 236
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": true,
+        "claimedTenths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": true,
+        "claimedTenths": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": false,
+        "claimedTenths": 270
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientOf5a1": true,
+        "singleRecipient": false,
+        "claimedTenths": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientOf5a1": false,
+        "singleRecipient": true,
+        "claimedTenths": 200
+      },
+      "supports": false
+    }
+  ]
+}
