@@ -1,0 +1,88 @@
+{
+  "source": "R3024042L153:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא השיב בתוך חמישה עשר ימים - יימסר המידע להיתר בלא תגובתו",
+  "effect": "When a body referred under regulation 16 sends no reply within 15 days of the referral, the engineer may deliver the permit information without its response.",
+  "limits": "Models only the 15-day silence rule of subsection (ו), not the duty to list silent bodies. Takes day 15 as in time and day 0 as the referral date. Does not model paragraph (ז) requests for more data, a system-failure extension under regulation 9, or whether a reply after day 15 but before delivery must be used. A failed test leaves other grounds open.",
+  "facts": {
+    "referralUnderRegulation16": "Bool",
+    "daysSinceReferral": "Nat",
+    "replyReceived": "Bool",
+    "replyDay": "Nat"
+  },
+  "when": "referralUnderRegulation16 and daysSinceReferral > 15 and not (replyReceived and replyDay <= 15)",
+  "requires": "daysSinceReferral > 15",
+  "examples": [
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 16,
+        "replyReceived": false,
+        "replyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 15,
+        "replyReceived": false,
+        "replyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 14,
+        "replyReceived": false,
+        "replyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 30,
+        "replyReceived": true,
+        "replyDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 20,
+        "replyReceived": true,
+        "replyDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 20,
+        "replyReceived": true,
+        "replyDay": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": false,
+        "daysSinceReferral": 40,
+        "replyReceived": false,
+        "replyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "daysSinceReferral": 45,
+        "replyReceived": false,
+        "replyDay": 7
+      },
+      "supports": true
+    }
+  ]
+}
