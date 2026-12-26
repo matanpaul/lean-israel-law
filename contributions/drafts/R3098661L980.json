@@ -1,0 +1,176 @@
+{
+  "source": "R3098661L980:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בהפרש גבהים במשטחי הרצפה בין שני צדי הדלת או גובה סף הדלת יתקיימו תנאים אלה:\n:: (1) בדלת כניסה ראשית לבניין לא יעלה הפרש הגבהים על 20 מ\"מ;\n:: (2) בדלת פנים בבניין לא יעלה הפרש הגבהים על 15 מ\"מ;\n:: (3) בדלת יציאה למרפסת לא מקורה לא יעלה הפרש הגבהים על 60 מ\"מ;",
+  "effect": "The floor height difference or threshold height at the door exceeds the maximum that section 3.2.1.5(a)(1)-(3) sets for that door type.",
+  "limits": "Covers only the maximum heights in (a)(1)-(3). The 1:2 chamfer duty above 10 mm in (a)(4) and Drawing 3.2.1.5 A are omitted. Door classification (main entrance, interior, exit to an uncovered balcony, technical room entrance, stairwell exit to the roof) is an external judgment. Subsection (b) is read as removing (a) for technical room and stairwell-to-roof doors only when the difference is at most 250 mm. Above 250 mm this rule flags such a door only if it also falls within one of the three door types, and whether (b) sets an independent 250 mm ceiling is left unresolved. A ground-attached dwelling is excluded because (c)(1) refers it to section 3.8.4.5, which is not modeled. The exception in (c)(2) is modeled for a step of at most 200 mm with a clearly marked edge, at an exit from a building, part of a building or apartment to the sidewalk, where the applicant cannot change the technical reasons. The measured difference is taken to be the step height. The non-uniform threshold on a sloped sidewalk and Drawing 3.2.1.5 B are omitted. Heights are whole millimetres. A false result does not show that the door complies with this section or with other rules.",
+  "facts": {
+    "mainEntranceDoor": "Bool",
+    "interiorDoor": "Bool",
+    "uncoveredBalconyExitDoor": "Bool",
+    "heightDifferenceMm": "Nat",
+    "technicalRoomOrStairRoofDoor": "Bool",
+    "groundAttachedDwelling": "Bool",
+    "unavoidableSidewalkExitLevels": "Bool",
+    "stepEdgeClearlyMarked": "Bool"
+  },
+  "when": "not groundAttachedDwelling and not (technicalRoomOrStairRoofDoor and heightDifferenceMm <= 250) and not (unavoidableSidewalkExitLevels and stepEdgeClearlyMarked and heightDifferenceMm <= 200) and ((mainEntranceDoor and heightDifferenceMm > 20) or (interiorDoor and heightDifferenceMm > 15) or (uncoveredBalconyExitDoor and heightDifferenceMm > 60))",
+  "requires": "heightDifferenceMm > 15 and (mainEntranceDoor or interiorDoor or uncoveredBalconyExitDoor)",
+  "examples": [
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": true,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 15,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": true,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 16,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": true,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 20,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainEntranceDoor": true,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 21,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": true,
+        "heightDifferenceMm": 60,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": true,
+        "heightDifferenceMm": 61,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": true,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 250,
+        "technicalRoomOrStairRoofDoor": true,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": true,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 251,
+        "technicalRoomOrStairRoofDoor": true,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": true,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 200,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": true,
+        "stepEdgeClearlyMarked": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mainEntranceDoor": true,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 200,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": true,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": true,
+        "interiorDoor": false,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 201,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": false,
+        "unavoidableSidewalkExitLevels": true,
+        "stepEdgeClearlyMarked": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mainEntranceDoor": false,
+        "interiorDoor": true,
+        "uncoveredBalconyExitDoor": false,
+        "heightDifferenceMm": 30,
+        "technicalRoomOrStairRoofDoor": false,
+        "groundAttachedDwelling": true,
+        "unavoidableSidewalkExitLevels": false,
+        "stepEdgeClearlyMarked": false
+      },
+      "supports": false
+    }
+  ]
+}
