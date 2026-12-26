@@ -1,0 +1,70 @@
+{
+  "source": "R3099039L1241:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "דינו - מאסר שלוש שנים אך לא פחות מחודש ימים",
+  "effect": "Under section 63, a listed offence repeated within two years brings at least one month of imprisonment, unless the court states reasons for no minimum.",
+  "limits": "The offence lists and fine are not encoded. Days of imprisonment. Other regulations, definitions and later amendments are not checked.",
+  "facts": {
+    "listedOffence": "Bool",
+    "priorListedConvictionWithinTwoYears": "Bool",
+    "days": "Nat",
+    "reasonsStated": "Bool"
+  },
+  "when": "listedOffence and priorListedConvictionWithinTwoYears and days < 30 and not reasonsStated",
+  "requires": "listedOffence",
+  "examples": [
+    {
+      "input": {
+        "listedOffence": true,
+        "priorListedConvictionWithinTwoYears": true,
+        "days": 29,
+        "reasonsStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "priorListedConvictionWithinTwoYears": true,
+        "days": 30,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "priorListedConvictionWithinTwoYears": true,
+        "days": 31,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "priorListedConvictionWithinTwoYears": false,
+        "days": 0,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": false,
+        "priorListedConvictionWithinTwoYears": true,
+        "days": 0,
+        "reasonsStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "priorListedConvictionWithinTwoYears": true,
+        "days": 0,
+        "reasonsStated": true
+      },
+      "supports": false
+    }
+  ]
+}
