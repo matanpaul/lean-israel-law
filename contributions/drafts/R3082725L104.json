@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L104:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "בנין או מבנה על מקרקעין הסמוכים למסילה, שהוא במצב של התמוטטות ועלול ליפול על המסילה, או שהוא מפריע לראייתן של רכבות, רשאי המנהל, בהרשאת השר, לדרוש מהבעל לסלקו",
+  "effect": "The Director, with the Minister's authorization, may demand that the owner remove an adjacent building that is collapsing or obstructs train sight.",
+  "limits": "Assumes the building stands on land adjacent to the track; 'adjacent' (הסמוכים) is not defined in this section. 'Collapse' (התמוטטות) and 'obstructs sight' (מפריע לראייתן של רכבות) are treated as Boolean inputs without further interpretation. The effect covers only the power to demand removal; it does not cover the Director's power to remove the building himself if the owner does not comply, nor the compensation rule for persons with an interest in the removed structure. Owner (בעל) is not defined in this section; the definition in §14א applies only within Section B, so this draft does not rely on it. Assumes the Minister's authorization is given before the demand; the form and scope of that authorization are not addressed. The rule's 'may' allows discretion, which this draft does not model. A failed test leaves other grounds open.",
+  "facts": {
+    "adjacentToTrack": "Bool",
+    "collapseRisk": "Bool",
+    "obstructsSight": "Bool",
+    "ministerAuthorized": "Bool"
+  },
+  "when": "adjacentToTrack and (collapseRisk or obstructsSight) and ministerAuthorized",
+  "requires": "ministerAuthorized",
+  "examples": [
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": true,
+        "obstructsSight": false,
+        "ministerAuthorized": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": false,
+        "obstructsSight": true,
+        "ministerAuthorized": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": true,
+        "obstructsSight": true,
+        "ministerAuthorized": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adjacentToTrack": false,
+        "collapseRisk": true,
+        "obstructsSight": false,
+        "ministerAuthorized": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": false,
+        "obstructsSight": false,
+        "ministerAuthorized": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": true,
+        "obstructsSight": false,
+        "ministerAuthorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjacentToTrack": true,
+        "collapseRisk": false,
+        "obstructsSight": true,
+        "ministerAuthorized": false
+      },
+      "supports": false
+    }
+  ]
+}
