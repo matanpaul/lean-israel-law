@@ -1,0 +1,79 @@
+{
+  "source": "R2934082L61:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "משטרת ישראל ורשויות התביעה רשאיות להשתמש בצילומים לשם מניעת ביצוע עבירה, חקירת עבירה או לשם ניהול הליך פלילי בלבד",
+  "effect": "Police or prosecution authorities may use these recordings without a court order when the purpose is criminal and no other law bars the use.",
+  "limits": "Models the police/prosecution carve-out in §7(ב)(1) only. The phrase 'subject to all other law' is modeled as a Bool (otherLawBars) that must be determined externally; the rule does not say which laws bar use. Does not cover §7(ב)(2)-(5), the court-order rule in §7(א), or the viewing rules in §7א and §7ב. Assumes the recordings were made under this law (recordingsFromLaw) and that the purpose is determined by the user. The source is an amended version (תיקון: תשפ\"ה); the pinned revision governs.",
+  "facts": {
+    "policeOrProsecution": "Bool",
+    "criminalPurpose": "Bool",
+    "otherLawBars": "Bool",
+    "recordingsFromLaw": "Bool"
+  },
+  "when": "policeOrProsecution and criminalPurpose and not otherLawBars and recordingsFromLaw",
+  "requires": "recordingsFromLaw",
+  "examples": [
+    {
+      "input": {
+        "policeOrProsecution": true,
+        "criminalPurpose": true,
+        "otherLawBars": false,
+        "recordingsFromLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "policeOrProsecution": false,
+        "criminalPurpose": true,
+        "otherLawBars": false,
+        "recordingsFromLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policeOrProsecution": true,
+        "criminalPurpose": false,
+        "otherLawBars": false,
+        "recordingsFromLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policeOrProsecution": true,
+        "criminalPurpose": true,
+        "otherLawBars": true,
+        "recordingsFromLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policeOrProsecution": true,
+        "criminalPurpose": true,
+        "otherLawBars": false,
+        "recordingsFromLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "policeOrProsecution": true,
+        "criminalPurpose": true,
+        "otherLawBars": false,
+        "recordingsFromLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "policeOrProsecution": false,
+        "criminalPurpose": false,
+        "otherLawBars": false,
+        "recordingsFromLaw": true
+      },
+      "supports": false
+    }
+  ]
+}
