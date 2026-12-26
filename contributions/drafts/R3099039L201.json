@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L201:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) בקשה לקבלת רשיון להפעלת מונית תוגש למפקח על התעבורה.\n: (ב) השר יקבע דרכים להגשת הבקשה, מועדי הגשתה והמסמכים שיצורפו לאימותה.\n: (ג) המבקש רשיון להפעלת מונית, ישלם בעד הגשת הבקשה אגרה בסכום שיקבע השר, באישור ועדת הכלכלה של הכנסת.",
+  "effect": "הבקשה לרישיון להפעלת מונית לא הוגשה כנדרש.",
+  "limits": "applicationForTaxiLicence מציין בקשה לקבלת רישיון להפעלת מונית. filedWithInspector מציין שהוגשה למפקח על התעבורה. followsMinisterRules מציין עמידה בדרכים, במועדים ובמסמכים שקבע השר. applicationFeePaid מציין ששולמה אגרת הבקשה. שלושתם נדרשים. אגרת הרישיון עצמו והזכאות לו אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "applicationForTaxiLicence": "Bool",
+    "filedWithInspector": "Bool",
+    "followsMinisterRules": "Bool",
+    "applicationFeePaid": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(applicationForTaxiLicence and (not filedWithInspector or not followsMinisterRules or not applicationFeePaid)) and not otherArrangement",
+  "requires": "applicationForTaxiLicence",
+  "examples": [
+    {
+      "input": {
+        "applicationForTaxiLicence": true,
+        "filedWithInspector": false,
+        "followsMinisterRules": true,
+        "applicationFeePaid": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiLicence": false,
+        "filedWithInspector": false,
+        "followsMinisterRules": true,
+        "applicationFeePaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiLicence": true,
+        "filedWithInspector": true,
+        "followsMinisterRules": true,
+        "applicationFeePaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiLicence": true,
+        "filedWithInspector": true,
+        "followsMinisterRules": false,
+        "applicationFeePaid": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiLicence": true,
+        "filedWithInspector": true,
+        "followsMinisterRules": true,
+        "applicationFeePaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiLicence": true,
+        "filedWithInspector": false,
+        "followsMinisterRules": true,
+        "applicationFeePaid": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
