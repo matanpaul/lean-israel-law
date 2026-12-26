@@ -1,0 +1,215 @@
+{
+  "source": "R3098661L3917:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "שיפועו של כבש המשמש חלק מדרך מוצא לא נגישה לאנשים עם מוגבלות, המשרת במה, מעבר משופע ביציע או חלק שאינו מיועד לשימוש הציבור, לא יעלה על 12.5%.",
+  "effect": "A ramp in the assembly-use part of a building, in one of the four listed categories, meets the 12.5% maximum slope of item 3.9.14.1(ב) when its rise is at most one eighth of its horizontal run.",
+  "limits": "Models only the slope cap of (ב) in the second schedule, part C, chapter 9 (assembly). Assumes the slope is measured as rise over horizontal run in the same unit. The text does not say how slope is measured. Assumes the four categories are alternatives, and that the words 'not accessible to people with disabilities' limit only the egress-route category. To be careful, the model also gives no support to any ramp on an accessible route, because item 3.2.10.2 sets 8% for that route. A competing reading may apply the accessibility words to all four categories. Does not model the other ramp rules of item 3.2.10 (width, landings, handrails, rise per flight), the exemptions of 3.2.10.2(ב), the part (א) cross-reference, or whether a ramp is in fact an egress route. A failed test does not show a violation. Another rule may still permit or forbid the ramp.",
+  "facts": {
+    "inAssemblyPart": "Bool",
+    "onEgressRoute": "Bool",
+    "onAccessibleRoute": "Bool",
+    "servesStage": "Bool",
+    "slopedAisleInBalcony": "Bool",
+    "nonPublicPart": "Bool",
+    "rampRiseCm": "Nat",
+    "rampRunCm": "Nat"
+  },
+  "when": "inAssemblyPart and not onAccessibleRoute and (onEgressRoute or servesStage or slopedAisleInBalcony or nonPublicPart) and rampRunCm > 0 and rampRiseCm * 8 <= rampRunCm",
+  "requires": "not onAccessibleRoute",
+  "examples": [
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 100,
+        "rampRunCm": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 101,
+        "rampRunCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": true,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 60,
+        "rampRunCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": true,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 150,
+        "rampRunCm": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": true,
+        "nonPublicPart": false,
+        "rampRiseCm": 75,
+        "rampRunCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": true,
+        "nonPublicPart": false,
+        "rampRiseCm": 80,
+        "rampRunCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": true,
+        "rampRiseCm": 40,
+        "rampRunCm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": true,
+        "rampRiseCm": 70,
+        "rampRunCm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": true,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 100,
+        "rampRunCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": true,
+        "servesStage": true,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 100,
+        "rampRunCm": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": false,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 50,
+        "rampRunCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": false,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 50,
+        "rampRunCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": false,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 50,
+        "rampRunCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": true,
+        "slopedAisleInBalcony": false,
+        "nonPublicPart": false,
+        "rampRiseCm": 0,
+        "rampRunCm": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAssemblyPart": true,
+        "onEgressRoute": true,
+        "onAccessibleRoute": false,
+        "servesStage": true,
+        "slopedAisleInBalcony": true,
+        "nonPublicPart": true,
+        "rampRiseCm": 130,
+        "rampRunCm": 1000
+      },
+      "supports": false
+    }
+  ]
+}
