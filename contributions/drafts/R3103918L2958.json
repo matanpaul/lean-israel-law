@@ -1,19 +1,17 @@
 {
   "source": "R3103918L2958:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "זכאי לקצבה לפי [[פרקים ה']], [[ט']] [[או י\"א]], שנפטר בלי שגבה את מלוא הקצבה המגיעה לו ובלי שהשאיר אחריו שאירים או תלויים, ישולם למי שיוכיח, להנחת דעתו של המוסד, שסיפק לזכאי בשנה האחרונה לפני הפטירה מצרכים או שירותים שהיו חיוניים לו ולא שולם בעדם, סכום שלא יעלה על סכום הקצבה בעד ששת החודשים האחרונים לפני הפטירה.",
-  "effect": "יש לשלם לספק המצרכים או השירותים את הסכום הנבדק.",
-  "limits": "pensionerDiedUncollected מציין שנפטר זכאי לקצבה לפי פרק ה', ט' או י\"א לפני שגבה את מלואה. survivorsOrDependants מציין שהשאיר שאירים או תלויים; אז הסעיף אינו חל. provedEssentialSupply מציין שהתובע הוכיח, להנחת דעתו של המוסד, שסיפק לזכאי בשנה האחרונה לפני הפטירה מצרכים או שירותים חיוניים ולא שולם בעדם. testedAmount הוא הסכום הנבדק, supplyValue הסכום שלא שולם לספק, uncollectedPension יתרת הקצבה שלא נגבתה, ו-sixMonthsPension הקצבה בעד ששת החודשים האחרונים, באגורות. הסעיף קובע במפורש רק את התקרה האחרונה; ההגבלה לשני הסכומים האחרים היא קריאה זהירה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "effect": "הסכום הנבדק אינו עולה על תקרת התשלום לספק.",
+  "limits": "נבדקת רק התקרה, ולא הסכום שיש לשלם: גם אפס וכל סכום נמוך יותר עומדים בה. pensionerDiedUncollected מציין שנפטר זכאי לקצבה לפי פרק ה', ט' או י\"א לפני שגבה את מלואה. survivorsOrDependants מציין שהשאיר שאירים או תלויים; אז הסעיף אינו חל. provedEssentialSupply מציין שהתובע הוכיח, להנחת דעתו של המוסד, שסיפק לזכאי בשנה האחרונה לפני הפטירה מצרכים או שירותים חיוניים ולא שולם בעדם. testedAmount הוא הסכום הנבדק ו-sixMonthsPension הקצבה בעד ששת החודשים האחרונים לפני הפטירה, באגורות. הסכום שיש לשלם בפועל, ובכלל זה היחס לחוב לספק וליתרת הקצבה שלא נגבתה, אינו נקבע כאן. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "pensionerDiedUncollected": "Bool",
     "survivorsOrDependants": "Bool",
     "provedEssentialSupply": "Bool",
     "testedAmount": "Nat",
-    "supplyValue": "Nat",
-    "uncollectedPension": "Nat",
     "sixMonthsPension": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(pensionerDiedUncollected and not survivorsOrDependants and provedEssentialSupply and testedAmount <= supplyValue and testedAmount <= uncollectedPension and testedAmount <= sixMonthsPension) and not otherArrangement",
+  "when": "(pensionerDiedUncollected and not survivorsOrDependants and provedEssentialSupply and testedAmount <= sixMonthsPension) and not otherArrangement",
   "requires": "pensionerDiedUncollected and not survivorsOrDependants and provedEssentialSupply",
   "examples": [
     {
@@ -21,139 +19,29 @@
         "pensionerDiedUncollected": true,
         "survivorsOrDependants": false,
         "provedEssentialSupply": true,
-        "testedAmount": 100,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": false,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 100,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": false,
-        "testedAmount": 100,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": true,
-        "provedEssentialSupply": true,
-        "testedAmount": 100,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 100,
-        "supplyValue": 99,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 101,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 99,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 200,
-        "supplyValue": 300,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 201,
-        "supplyValue": 300,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 199,
-        "supplyValue": 300,
-        "uncollectedPension": 200,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
         "testedAmount": 300,
-        "supplyValue": 500,
-        "uncollectedPension": 500,
+        "sixMonthsPension": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionerDiedUncollected": true,
+        "survivorsOrDependants": false,
+        "provedEssentialSupply": true,
+        "testedAmount": 0,
+        "sixMonthsPension": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pensionerDiedUncollected": true,
+        "survivorsOrDependants": false,
+        "provedEssentialSupply": true,
+        "testedAmount": 299,
         "sixMonthsPension": 300,
         "otherArrangement": false
       },
@@ -165,8 +53,39 @@
         "survivorsOrDependants": false,
         "provedEssentialSupply": true,
         "testedAmount": 301,
-        "supplyValue": 500,
-        "uncollectedPension": 500,
+        "sixMonthsPension": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionerDiedUncollected": false,
+        "survivorsOrDependants": false,
+        "provedEssentialSupply": true,
+        "testedAmount": 300,
+        "sixMonthsPension": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionerDiedUncollected": true,
+        "survivorsOrDependants": true,
+        "provedEssentialSupply": true,
+        "testedAmount": 300,
+        "sixMonthsPension": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pensionerDiedUncollected": true,
+        "survivorsOrDependants": false,
+        "provedEssentialSupply": false,
+        "testedAmount": 300,
         "sixMonthsPension": 300,
         "otherArrangement": false
       },
@@ -177,22 +96,7 @@
         "pensionerDiedUncollected": true,
         "survivorsOrDependants": false,
         "provedEssentialSupply": true,
-        "testedAmount": 299,
-        "supplyValue": 500,
-        "uncollectedPension": 500,
-        "sixMonthsPension": 300,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "pensionerDiedUncollected": true,
-        "survivorsOrDependants": false,
-        "provedEssentialSupply": true,
-        "testedAmount": 100,
-        "supplyValue": 100,
-        "uncollectedPension": 200,
+        "testedAmount": 300,
         "sixMonthsPension": 300,
         "otherArrangement": true
       },
