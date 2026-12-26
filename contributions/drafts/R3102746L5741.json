@@ -1,0 +1,56 @@
+{
+  "source": "R3102746L5741:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא תרשום רשות הרישוי נקודות בשל הרשעות בעבירות או החלטות סופיות בהפרות שהמידע לגביהן התקבל 12 חודשים או יותר ממועד ההרשעה או ממועד ההחלטה הסופית, לפי העניין",
+  "effect": "No points are registered for this conviction or final decision.",
+  "limits": "Applies only to a conviction for an offence or a final decision on a violation (convictionOrFinal). monthsToInfo is the number of months from the conviction or final decision to the police notice reaching the authority, and the text fixes the 12-month threshold as 'or more'. Assumes the 'notwithstanding' clause in §545(ב) overrides the registration duty in the same subsection. Does not model §545(ג) (deletion after an annulled conviction), §545(ג1) (appeal notice), §546 (multiple offences in one charge or one sitting), §547 (validity periods and totals), or the amendment with effect from 21.5.2027, all of which can change the outcome. The Sixth Schedule is not consulted. A failed test would not show the rule is wrong, only that the formal model does not match the text. The pinned revision is taken as current law as of the draft date.",
+  "facts": {
+    "convictionOrFinal": "Bool",
+    "monthsToInfo": "Nat"
+  },
+  "when": "convictionOrFinal and monthsToInfo >= 12",
+  "requires": "monthsToInfo > 0",
+  "examples": [
+    {
+      "input": {
+        "convictionOrFinal": true,
+        "monthsToInfo": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictionOrFinal": true,
+        "monthsToInfo": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionOrFinal": true,
+        "monthsToInfo": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictionOrFinal": true,
+        "monthsToInfo": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionOrFinal": false,
+        "monthsToInfo": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictionOrFinal": false,
+        "monthsToInfo": 0
+      },
+      "supports": false
+    }
+  ]
+}

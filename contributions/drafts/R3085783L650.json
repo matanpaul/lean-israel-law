@@ -1,0 +1,128 @@
+{
+  "source": "R3085783L650:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(א) חבר המועצה יחדל לכהן לפני תום תקופת כהונתו בהתקיים אחד מאלה:\n:: (1) הוא התפטר במסירת כתב התפטרות לשר וליושב ראש המועצה;\n:: (2) חדל להתקיים בו תנאי למינויו לפי [[סעיף 60(א)]], ולגבי נציג ציבור – אם התמנה להיות עובד המדינה;\n:: (3) השר העבירו מכהונתו בהודעה בכתב בשל אחד מאלה:\n::: (א) הוא הורשע בעבירה כאמור [[בסעיף 62]], או הוגש נגדו כתב אישום בשל עבירה כאמור;\n::: (ב) נבצר ממנו דרך קבע למלא את תפקידו;\n::: (ג) התקיים בו הסייג האמור [[בסעיף 64]];\n::: (ד) הוא נעדר בלא סיבה מוצדקת מארבע ישיבות רצופות של המועצה או מיותר משלוש ישיבות שקיימה המועצה בשנה אחת;\n::: (ה) התקיימה בו אחת הנסיבות הפוסלות אדם מהיות חבר המועצה.",
+  "effect": "חבר המועצה חדל לכהן בשל היעדרות.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק היעדרות לפי פסקת משנה (3)(ד). councilMember מציין חבר מועצה מכהן. ministerRemovedInWriting מציין שהשר העביר אותו מכהונתו בהודעה בכתב מטעם זה; היעדרות לבדה אינה מספיקה. unjustifiedAbsence מציין שההיעדרויות שנספרו היו בלא סיבה מוצדקת. consecutiveMissed הוא מספר הישיבות הרצופות שהוחמצו, ארבע לפחות, ו-missedInYear מספר הישיבות שהוחמצו בשנה אחת, יותר משלוש. די באחד המספרים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilMember": "Bool",
+    "ministerRemovedInWriting": "Bool",
+    "unjustifiedAbsence": "Bool",
+    "consecutiveMissed": "Nat",
+    "missedInYear": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilMember and ministerRemovedInWriting and unjustifiedAbsence and (consecutiveMissed >= 4 or missedInYear > 3)) and not otherArrangement",
+  "requires": "councilMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": false,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": false,
+        "consecutiveMissed": 4,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 3,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 5,
+        "missedInYear": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 3,
+        "missedInYear": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 3,
+        "missedInYear": 5,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 2,
+        "missedInYear": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "ministerRemovedInWriting": true,
+        "unjustifiedAbsence": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

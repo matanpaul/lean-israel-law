@@ -1,0 +1,117 @@
+{
+  "source": "R3085783L1933:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "תעודות, אישורים, היתרים ופטורים שניתנו לפני יום התחילה בידי מנהל האגף לרכב ושירותי תחזוקה במשרד או מי שהוא הסמיכו לכך לפי צווי הפיקוח האמורים [[בסעיף 247]] ועמדו בתוקפם ערב יום התחילה, יראו אותם כאילו ניתנו לפי חוק זה, והם ימשיכו לעמוד בתוקפם לתקופה של שישה חודשים מיום התחילה או עד לתום תקופת תוקפם, לפי המוקדם.",
+  "effect": "האישור הישן עומד בתוקפו ביום הנבדק.",
+  "limits": "oldApproval מציין תעודה, אישור, היתר או פטור שניתנו לפני יום התחילה בידי מנהל האגף, או מי שהסמיך, לפי צווי הפיקוח שבסעיף 247. validOnEve מציין שעמדו בתוקפם ערב יום התחילה. testedDay הוא יום שלאחר התחילה, sixMonthsEndDay תום שישה חודשים ממנה, ו-originalEndDay תום התוקף המקורי, באותו מניין; הקובע הוא המוקדם. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "oldApproval": "Bool",
+    "validOnEve": "Bool",
+    "testedDay": "Nat",
+    "sixMonthsEndDay": "Nat",
+    "originalEndDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(oldApproval and validOnEve and testedDay <= sixMonthsEndDay and testedDay <= originalEndDay) and not otherArrangement",
+  "requires": "oldApproval",
+  "examples": [
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 180,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oldApproval": false,
+        "validOnEve": true,
+        "testedDay": 180,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": false,
+        "testedDay": 180,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 181,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 179,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 100,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 101,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 99,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oldApproval": true,
+        "validOnEve": true,
+        "testedDay": 180,
+        "sixMonthsEndDay": 180,
+        "originalEndDay": 400,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

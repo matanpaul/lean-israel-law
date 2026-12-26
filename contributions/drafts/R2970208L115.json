@@ -1,0 +1,217 @@
+{
+  "source": "R2970208L115:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "נזקק מטופל לטיפול רפואי המנוי [[בתוספת הראשונה]] ונמנע ממנו לתת את הסכמתו מדעת בכתב, תינתן ההסכמה בפני שני עדים, ובלבד שדבר ההסכמה והעדות יתועדו בכתב סמוך ככל האפשר לאחר מכן",
+  "effect": "Tests whether informed consent to a First Schedule treatment, from a patient who is prevented from giving it in writing, meets the substitute form: given before two witnesses, with the consent and the testimony then recorded in writing as soon as possible.",
+  "limits": "Models the form in s.14(c) only. All facts concern one patient, one treatment and one act of consent. patientNeedsFirstScheduleTreatment: the patient needs a treatment listed in the First Schedule. preventedFromWrittenConsent: something prevents this patient from giving informed consent in writing. patientGaveInformedConsent: the patient personally gave informed consent to that treatment; whether it was informed (s.13) is an input, and consent by a representative, guardian or temporary decision maker is not covered. witnessCount: the number of witnesses before whom the patient gave that consent; the text states no qualifications for them, including whether the caregiver may be one. recordedInWriting: both the consent and the witnesses' testimony were documented in writing. consentDay, recordDay, latestRecordDay and wordingStartDay are whole days counted from the day this Law was first published (day 0): the day of consent, the day the writing was made, the last day that would still be as soon as possible in this case (judged outside the rule, with no fixed number), and the first day this wording applied. The section carries a תשע\"ו amendment note whose commencement is not in the pinned source, so wordingStartDay is supplied by the user. A wordingStartDay below 90 is rejected, because the Law could not apply before three months from publication had passed. Timing within a single day is not tested. The written document of s.14(b), oral consent in a medical emergency (s.14(d)), treatment without consent (s.15), a parent's consent under s.16א, changes to the Schedule and stricter requirements in other laws are not tested. A false result does not mean that no other form is valid.",
+  "facts": {
+    "patientNeedsFirstScheduleTreatment": "Bool",
+    "preventedFromWrittenConsent": "Bool",
+    "patientGaveInformedConsent": "Bool",
+    "witnessCount": "Nat",
+    "recordedInWriting": "Bool",
+    "consentDay": "Nat",
+    "recordDay": "Nat",
+    "latestRecordDay": "Nat",
+    "wordingStartDay": "Nat"
+  },
+  "when": "patientNeedsFirstScheduleTreatment and preventedFromWrittenConsent and patientGaveInformedConsent and witnessCount >= 2 and recordedInWriting and recordDay >= consentDay and recordDay <= latestRecordDay and wordingStartDay >= 90 and consentDay >= wordingStartDay",
+  "requires": "witnessCount >= 2 and recordedInWriting",
+  "examples": [
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 1,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 3,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7501,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7502,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7499,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": false,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": false,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": false,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": false,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7500,
+        "recordDay": 7500,
+        "latestRecordDay": 7501,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 7000,
+        "recordDay": 7000,
+        "latestRecordDay": 7000,
+        "wordingStartDay": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 6999,
+        "recordDay": 7000,
+        "latestRecordDay": 7000,
+        "wordingStartDay": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 90,
+        "recordDay": 90,
+        "latestRecordDay": 90,
+        "wordingStartDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patientNeedsFirstScheduleTreatment": true,
+        "preventedFromWrittenConsent": true,
+        "patientGaveInformedConsent": true,
+        "witnessCount": 2,
+        "recordedInWriting": true,
+        "consentDay": 89,
+        "recordDay": 89,
+        "latestRecordDay": 89,
+        "wordingStartDay": 89
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "source": "R3082725L864:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "החליט השר לפי [[סעיף 46טז3]] על רכישת זכויות במקרקעי מסילת ברזל בבעלות רשות מקומית, רשאי השר וכן המבקש או מי מטעמו להיכנס למקרקעין ולתפוס בהם חזקה, במועד הקבוע בהחלטת השר או לאחריו, ובלבד שאם חלפו 60 ימים מהמועד שנקבע בהחלטת השר כאמור וטרם נתפסה החזקה, יודיע השר לרשות המקומית, בכתב, על המועד לתפיסת החזקה לפחות 30 ימים מראש.",
+  "effect": "מותר להיכנס למקרקעין ולתפוס בהם חזקה ביום הנבדק.",
+  "limits": "acquisitionDecided מציין החלטה של השר לפי סעיף 46טז3. authorizedEntrant מציין את השר, המבקש או מי מטעמו. testedDay, setDay ו-sixtyDaysEndDay הם היום הנבדק, המועד שבהחלטה והיום האחרון שבו אין עוד צורך בהודעה חדשה, באותו מניין. writtenNotice מציין הודעה בכתב של השר לרשות על המועד, ו-noticeDaysAhead כמה ימים מראש נמסרה, 30 לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "acquisitionDecided": "Bool",
+    "authorizedEntrant": "Bool",
+    "testedDay": "Nat",
+    "setDay": "Nat",
+    "sixtyDaysEndDay": "Nat",
+    "writtenNotice": "Bool",
+    "noticeDaysAhead": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(acquisitionDecided and authorizedEntrant and testedDay >= setDay and (testedDay <= sixtyDaysEndDay or (writtenNotice and noticeDaysAhead >= 30))) and not otherArrangement",
+  "requires": "acquisitionDecided",
+  "examples": [
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 100,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": false,
+        "authorizedEntrant": true,
+        "testedDay": 100,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": false,
+        "testedDay": 100,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 99,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 98,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 101,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 160,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 161,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 162,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 159,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 161,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": true,
+        "noticeDaysAhead": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 161,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": true,
+        "noticeDaysAhead": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 161,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": true,
+        "noticeDaysAhead": 31,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 161,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 100,
+        "setDay": 100,
+        "sixtyDaysEndDay": 160,
+        "writtenNotice": false,
+        "noticeDaysAhead": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

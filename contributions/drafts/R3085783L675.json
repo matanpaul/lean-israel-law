@@ -1,0 +1,77 @@
+{
+  "source": "R3085783L675:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "קיום המועצה, סמכויותיה ותוקף החלטותיה לא ייפגעו מחמת שהתפנה מקומו של חבר בה או מחמת ליקוי במינוי או בהמשך כהונתו, ובלבד שרוב חברי המועצה מכהנים כדין.",
+  "effect": "תוקף ההחלטה אינו נפגע מחמת הליקוי הנבדק.",
+  "limits": "councilDecision מציין החלטה של המועצה. vacantSeat מציין שהתפנה מקומו של חבר. appointmentOrTenureDefect מציין ליקוי במינוי או בהמשך הכהונה. majorityLawful מציין שרוב חברי המועצה מכהנים כדין; זה תנאי להגנה. פגם מסוג אחר, למשל בהרכב הנוכחים או בסמכות, עלול לפגוע בהחלטה ואינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilDecision": "Bool",
+    "vacantSeat": "Bool",
+    "appointmentOrTenureDefect": "Bool",
+    "majorityLawful": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(councilDecision and (vacantSeat or appointmentOrTenureDefect) and majorityLawful) and not otherArrangement",
+  "requires": "councilDecision",
+  "examples": [
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": true,
+        "appointmentOrTenureDefect": false,
+        "majorityLawful": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecision": false,
+        "vacantSeat": true,
+        "appointmentOrTenureDefect": false,
+        "majorityLawful": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": false,
+        "appointmentOrTenureDefect": false,
+        "majorityLawful": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": true,
+        "appointmentOrTenureDefect": false,
+        "majorityLawful": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": false,
+        "appointmentOrTenureDefect": true,
+        "majorityLawful": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecision": true,
+        "vacantSeat": true,
+        "appointmentOrTenureDefect": false,
+        "majorityLawful": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

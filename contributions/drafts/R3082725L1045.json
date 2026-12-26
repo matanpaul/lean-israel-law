@@ -1,0 +1,217 @@
+{
+  "source": "R3082725L1045:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "השר רשאי להסמיך, מבין עובדי משרדו, מפקחים שיפעלו על פי הנחיותיו של המנהל, לשם פיקוח על ביצוע ההוראות לפי [[פרק זה]], כולן או חלקן, ובלבד שלא יוסמך מפקח לפי סעיף זה, אלא אם כן מתקיימים לגביו כל אלה:\n:: (1) משטרת ישראל הודיעה, לא יאוחר משלושה חודשים ממועד פנייתו של השר אליה וקבלת פרטי העובד, כי אינה מתנגדת להסמכתו מטעמים של ביטחון הציבור, לרבות בשל עברו הפלילי;\n:: (2) הוא קיבל הכשרה מתאימה בתחום הסמכויות שיהיו נתונות לו לפי פקודה זו, כפי שהורה השר, בהסכמת השר לביטחון הפנים;\n:: (3) הוא עומד בתנאי כשירות נוספים ככל שהורה השר, בהסכמת השר לביטחון הפנים.",
+  "effect": "Tests whether section 46מא(a) leaves the Minister free to authorise this person as an inspector under it, because the person and the authorisation meet the opening words and every condition in paragraphs (1) to (3).",
+  "limits": "All facts concern one person and one proposed authorisation, and are read at the time the Minister authorises. provisionInForce means the pinned wording of section 46מא was in force then; the commencement date of Amendment 6 (2011), which was postponed by order, is not in the source. chapterInspectorRole means the person is to act under the Administrator's guidelines to supervise the carrying out of all or some of the provisions under chapter 4A1. policeNoObjectionGiven means the Israel Police gave notice that it does not object to this authorisation on grounds of public security, including the person's criminal past. noticeDay and policeLastDay are in days, both counted from the day by which the Minister's approach and the person's details had both reached the police (day 0). Reading the later of the two as the start is an assumption. policeLastDay is the last day of the three calendar months as legally computed, including any extension for rest days; it is supplied, and a value below 89 (the shortest span of three months) is rejected. The rule does not compute it. Whether a notice given after that day can ever be relied on is left open. trainedAsDirected covers suitable training in the field of the powers the person is to have, as the Minister directed with the consent of the Minister of Public Security. Condition (3) applies only if the Minister directed further conditions with that consent. A true result imposes no duty to authorise and does not test publication in Reshumot under subsection (b), or the use of these provisions for the national railway under section 23יב. A false result means only that this rule does not support authorisation.",
+  "facts": {
+    "provisionInForce": "Bool",
+    "ministryEmployee": "Bool",
+    "chapterInspectorRole": "Bool",
+    "policeNoObjectionGiven": "Bool",
+    "noticeDay": "Nat",
+    "policeLastDay": "Nat",
+    "trainedAsDirected": "Bool",
+    "extraConditionsDirected": "Bool",
+    "meetsExtraConditions": "Bool"
+  },
+  "when": "provisionInForce and ministryEmployee and chapterInspectorRole and policeNoObjectionGiven and policeLastDay >= 89 and noticeDay <= policeLastDay and trainedAsDirected and (not extraConditionsDirected or meetsExtraConditions)",
+  "requires": "policeNoObjectionGiven and noticeDay <= policeLastDay and trainedAsDirected",
+  "examples": [
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 92,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 93,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 95,
+        "policeLastDay": 95,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 89,
+        "policeLastDay": 89,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 88,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": false,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": false,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": false,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": false,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": false,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": true,
+        "meetsExtraConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": true,
+        "meetsExtraConditions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionInForce": true,
+        "ministryEmployee": true,
+        "chapterInspectorRole": true,
+        "policeNoObjectionGiven": true,
+        "noticeDay": 40,
+        "policeLastDay": 92,
+        "trainedAsDirected": true,
+        "extraConditionsDirected": false,
+        "meetsExtraConditions": true
+      },
+      "supports": true
+    }
+  ]
+}

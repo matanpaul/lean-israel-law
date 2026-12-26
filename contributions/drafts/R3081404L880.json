@@ -1,0 +1,189 @@
+{
+  "source": "R3081404L880:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "חוק זה לא יחול על חייל בשירות סדיר כמשמעותו [[בפסקה (1) של הגדרת \"חייל\" בסעיף 1 לחוק השיפוט הצבאי, התשט\"ו-1955]] (להלן - החייל), במשך תקופת שירותו, למעט חייל בשירות חובה בתקופת שירות ללא תשלום.",
+  "effect": "Tests whether section 55(a) takes a person outside this Law on a given day. This holds on a day within a period of that person's regular army service, unless the person is in compulsory service and the day falls in a period of service without pay.",
+  "limits": "All facts concern one person and one continuous period of service. serviceStartDay, checkDay and serviceEndDay are whole day numbers on one common count from any fixed start: the day the person became a soldier in regular service, the day asked about, and the day the person stopped being one. serviceHasEnded means the person has stopped being a soldier in regular service, completely or for a time (section 55(a) and (c)); serviceEndDay is ignored otherwise. The first day of service and the day of ceasing are not claimed, because status can change during a day. regularServiceSoldier means the person is, in that period, a soldier in regular service within paragraph (1) of the definition of soldier in section 1 of the Military Justice Law; that law is not read here. compulsoryService means the service on checkDay is compulsory service (שירות חובה), and unpaidServiceOnCheckDay means checkDay falls in a period of service without pay. The exception is for compulsory service only, so unpaid time in another kind of regular service does not lift the exclusion. wordingInForce means this wording, amended on dates the source does not give, was the law on checkDay. Section 55 itself still applies to an excluded soldier: army medical services under subsection (b) and arrangements under subsections (d) and (e), including any contributions set for soldiers, are not tested. A spouse or child is not covered. True does not say the person has no right or duty under other law. False does not show entitlement under this Law, which also depends on residency and other rules.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "regularServiceSoldier": "Bool",
+    "serviceStartDay": "Nat",
+    "checkDay": "Nat",
+    "serviceHasEnded": "Bool",
+    "serviceEndDay": "Nat",
+    "compulsoryService": "Bool",
+    "unpaidServiceOnCheckDay": "Bool"
+  },
+  "when": "wordingInForce and regularServiceSoldier and checkDay > serviceStartDay and (not serviceHasEnded or checkDay < serviceEndDay) and not (compulsoryService and unpaidServiceOnCheckDay)",
+  "requires": "checkDay > serviceStartDay and not (compulsoryService and unpaidServiceOnCheckDay)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": false,
+        "unpaidServiceOnCheckDay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": false,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1001,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1000,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 999,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": true,
+        "serviceEndDay": 1500,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1499,
+        "serviceHasEnded": true,
+        "serviceEndDay": 1500,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1500,
+        "serviceHasEnded": true,
+        "serviceEndDay": 1500,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1501,
+        "serviceHasEnded": true,
+        "serviceEndDay": 1500,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "regularServiceSoldier": false,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "regularServiceSoldier": true,
+        "serviceStartDay": 1000,
+        "checkDay": 1200,
+        "serviceHasEnded": false,
+        "serviceEndDay": 0,
+        "compulsoryService": true,
+        "unpaidServiceOnCheckDay": false
+      },
+      "supports": false
+    }
+  ]
+}

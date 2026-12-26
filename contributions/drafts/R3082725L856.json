@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L856:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(ג) הרשות המקומית תגיש לשר את תגובתה לבקשה ([[בסימן זה]] - תגובה לבקשה), בתוך 21 ימים מהיום שבו הועברה אליה הבקשה.",
+  "effect": "הרשות המקומית איחרה בהגשת תגובתה לבקשה.",
+  "limits": "נבדק רק סעיף קטן (ג). requestForwarded מציין שהעתק הבקשה לרכישת הזכויות הועבר לרשות המקומית שהן בבעלותה. responseSubmitted מציין שהתגובה הוגשה לשר עד היום הנבדק. daysSinceForwarded הוא מספר הימים מההעברה; המועד הוא 21. הארכה שנקבעה בתקנות מטעמים מיוחדים היא הסדר אחר. החלטת השר בלי תגובה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "requestForwarded": "Bool",
+    "responseSubmitted": "Bool",
+    "daysSinceForwarded": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(requestForwarded and not responseSubmitted and daysSinceForwarded > 21) and not otherArrangement",
+  "requires": "requestForwarded",
+  "examples": [
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 22,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestForwarded": false,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": true,
+        "daysSinceForwarded": 22,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 23,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestForwarded": true,
+        "responseSubmitted": false,
+        "daysSinceForwarded": 22,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L1607:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ישאיר אדם בעל חיים בדרך ללא השגחה, בין שבעל החיים רתום לרכב ובין שאיננו רתום, אלא לזמן קצר בלבד ולאחר שקשרו אל עצם קבוע באופן שבעל החיים לא יוכל לשוטט בדרך.",
+  "effect": "Leaving an animal unattended on the road is prohibited unless it is both tied to a fixed object and left only for a short time.",
+  "limits": "Covers only the prohibition in §137(b) on leaving an animal unattended on a road. Does not cover §137(a) (duty to keep an animal from wandering onto a road while in one's custody) or §138 to §142. 'Road' (דרך) is assumed to follow the general definition in §1, which is not checked here. 'Short time' (זמן קצר) is undefined in the passage; the draft treats it as a boolean judgment the user must make. 'Fixed object' (עצם קבוע) and whether the tie prevents wandering are likewise judgments of fact. The draft does not model who counts as the person responsible or the penalty. The rule is read as stated; no case law or regulatory guidance was consulted. A failed example test would leave the reading open.",
+  "facts": {
+    "animalOnRoad": "Bool",
+    "leftUnattended": "Bool",
+    "tiedToFixedObject": "Bool",
+    "shortTime": "Bool"
+  },
+  "when": "animalOnRoad and leftUnattended and (not tiedToFixedObject or not shortTime)",
+  "requires": "animalOnRoad",
+  "examples": [
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": true,
+        "tiedToFixedObject": true,
+        "shortTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": true,
+        "tiedToFixedObject": false,
+        "shortTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": true,
+        "tiedToFixedObject": true,
+        "shortTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": false,
+        "tiedToFixedObject": false,
+        "shortTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalOnRoad": false,
+        "leftUnattended": true,
+        "tiedToFixedObject": false,
+        "shortTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": true,
+        "tiedToFixedObject": false,
+        "shortTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalOnRoad": true,
+        "leftUnattended": false,
+        "tiedToFixedObject": true,
+        "shortTime": true
+      },
+      "supports": false
+    }
+  ]
+}

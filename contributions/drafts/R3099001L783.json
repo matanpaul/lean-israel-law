@@ -1,0 +1,137 @@
+{
+  "source": "R3099001L783:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ג) ועדת מים וביוב תשיב לפניית חברה מבצעת בבקשה לביצוע פעולה באזור מגן בתוך 45 ימים מיום פנייתה אליה; לא השיבה הוועדה לפנייה עד תום התקופה האמורה, יראו, בתום אותה תקופה, כאילו לא סירבה לבקשת החברה המבצעת.\n: (ד) לבקשת ועדת מים וביוב, רשאית המועצה המאסדרת, מנימוקים מיוחדים שיירשמו, להאריך את התקופה למתן תשובה כאמור בתקופה שלא תעלה על 14 ימים.",
+  "effect": "רואים את ועדת מים וביוב כאילו לא סירבה לבקשה.",
+  "limits": "נבדק רק סעיף קטן (ג), עם ההארכה שב-(ד). protectionZoneRequest מציין בקשה של חברה מבצעת לבצע פעולה באזור מגן. committeeAnswered מציין שהוועדה השיבה עד היום הנבדק. extensionDays הוא מספר ימי ההארכה שהמועצה המאסדרת אישרה מנימוקים שנרשמו, עד 14; אם לא אושרה, הערך 0. daysSinceRequest הוא מספר הימים מהפנייה; המועד הוא 45 ועוד ההארכה. צירוף תוכנית למניעת זיהום, שהוא תנאי נפרד לביצוע, אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "protectionZoneRequest": "Bool",
+    "committeeAnswered": "Bool",
+    "extensionDays": "Nat",
+    "daysSinceRequest": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(protectionZoneRequest and not committeeAnswered and extensionDays <= 14 and daysSinceRequest > 45 + extensionDays) and not otherArrangement",
+  "requires": "protectionZoneRequest",
+  "examples": [
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 46,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectionZoneRequest": false,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 46,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": true,
+        "extensionDays": 0,
+        "daysSinceRequest": 46,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 45,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 44,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 47,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 14,
+        "daysSinceRequest": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 14,
+        "daysSinceRequest": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 15,
+        "daysSinceRequest": 61,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 13,
+        "daysSinceRequest": 59,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 1,
+        "daysSinceRequest": 46,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectionZoneRequest": true,
+        "committeeAnswered": false,
+        "extensionDays": 0,
+        "daysSinceRequest": 46,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

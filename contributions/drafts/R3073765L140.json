@@ -1,0 +1,128 @@
+{
+  "source": "R3073765L140:07efb0b5f802b67f1c4ae163029761cc5c986e40626ccb4110da19b806274daf",
+  "quote": "(ג) על אף האמור בתקנה זו, היה הנכס רכב, ינוכה מהגמלה סכום חודשי השווה לאחד מאלה:\n:: (1) לגבי עובד שהוא בעל רכב ששוויו עולה על 17,000 שקלים חדשים (((מתואם לנובמבר 2012; בשנת 2026, 19,610 ש\"ח))) - סכום השווה ל-3% מההפרש שבין שווי הרכב ל-17,000 שקלים חדשים (((מתואם לנובמבר 2012; בשנת 2026, 19,610 ש\"ח)));\n:: (2) לגבי מי שאינו עובד שהוא בעל רכב ששוויו עולה על 9,000 שקלים חדשים (((מתואם לנובמבר 2012; בשנת 2026, 10,380 ש\"ח))) - סכום השווה ל-3% מהפרש שבין שווי הרכב ל-9,000 שקלים חדשים (((מתואם לנובמבר 2012; בשנת 2026, 10,380 ש\"ח)));",
+  "effect": "מהגמלה ינוכה סכום חודשי בשל שווי הרכב.",
+  "limits": "נבדקת רק תקנת משנה (ג). ownsVehicle מציין שהנכס הוא רכב של התובע. isWorker מציין שהוא עובד כהגדרתו בתקנת המשנה. vehicleShekels הוא שווי הרכב. workerThreshold ו-otherThreshold הם הסכומים המעודכנים ליום הנבדק שנקובים בפסקאות (1) ו-(2), כולם בשקלים חדשים. הניכוי חל רק מעל הסכום המתאים. חישוב 3% מההפרש והגדרת העובד אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "ownsVehicle": "Bool",
+    "isWorker": "Bool",
+    "vehicleShekels": "Nat",
+    "workerThreshold": "Nat",
+    "otherThreshold": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(ownsVehicle and ((isWorker and vehicleShekels > workerThreshold) or (not isWorker and vehicleShekels > otherThreshold))) and not otherArrangement",
+  "requires": "ownsVehicle",
+  "examples": [
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": true,
+        "vehicleShekels": 17001,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsVehicle": false,
+        "isWorker": true,
+        "vehicleShekels": 17001,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": true,
+        "vehicleShekels": 17000,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": true,
+        "vehicleShekels": 16999,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": true,
+        "vehicleShekels": 17002,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": false,
+        "vehicleShekels": 9001,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": false,
+        "vehicleShekels": 9000,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": false,
+        "vehicleShekels": 8999,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": false,
+        "vehicleShekels": 9002,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsVehicle": true,
+        "isWorker": true,
+        "vehicleShekels": 17001,
+        "workerThreshold": 17000,
+        "otherThreshold": 9000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

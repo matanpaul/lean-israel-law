@@ -1,0 +1,56 @@
+{
+  "source": "R3103918L1320:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "לגבי מבוטח שפסקה (1) אינה חלה עליו - סכום השווה ל-25% מהסכום הבסיסי.",
+  "effect": "For an insured who was neither an employee nor a self-employed person on the accident day, the daily accident benefit equals 25% of the basic sum.",
+  "limits": "Covers only the clear case where the insured was neither an employee nor a self-employed person on the accident day, so paragraph (1) does not apply. Does not model the exceptions in paragraph (1): an hourly employee working outside the employer's purpose, and a self-employed person not registered with the institution under section 77. For those cases the rule gives supports false even though paragraph (2) may apply, and a later rule should cover them. The basic sum (הסכום הבסיסי) is defined elsewhere in the law and is not quantified here. Does not address the two-day and 14-day waiting periods in section 153, the offset in section 155, excluded periods in section 156, or the claim deadline in section 157. Assumes insuredUnderLaw means an insured person to whom this chapter applies.",
+  "facts": {
+    "insuredUnderLaw": "Bool",
+    "wasWorkerOrSelfEmployedOnDay": "Bool"
+  },
+  "when": "insuredUnderLaw and not wasWorkerOrSelfEmployedOnDay",
+  "requires": "insuredUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "insuredUnderLaw": true,
+        "wasWorkerOrSelfEmployedOnDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredUnderLaw": true,
+        "wasWorkerOrSelfEmployedOnDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderLaw": false,
+        "wasWorkerOrSelfEmployedOnDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderLaw": false,
+        "wasWorkerOrSelfEmployedOnDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderLaw": true,
+        "wasWorkerOrSelfEmployedOnDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredUnderLaw": true,
+        "wasWorkerOrSelfEmployedOnDay": true
+      },
+      "supports": false
+    }
+  ]
+}

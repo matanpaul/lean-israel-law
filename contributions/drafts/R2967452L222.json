@@ -1,0 +1,77 @@
+{
+  "source": "R2967452L222:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
+  "quote": "בסיום שנת הלימודים יקבלו הורי התלמיד המשולב ממוסד החינוך הרגיל שבו הוא לומד, הערכה בכתב על מידת התקדמותו של התלמיד בתחומים שונים, בהתייחס לתכנית החינוכית היחידנית.",
+  "effect": "המוסד לא מסר להורים הערכה מסכמת כנדרש.",
+  "limits": "integratedStudent מציין תלמיד משולב במוסד חינוך רגיל. schoolYearEnded מציין שהסתיימה שנת הלימודים. writtenAssessment מציין שהוריו קיבלו מהמוסד הערכה בכתב על התקדמותו בתחומים שונים. relatesToPlan מציין שהיא מתייחסת לתכנית החינוכית היחידנית שלו. שני התנאים נדרשים. איכות ההערכה וזכות להשיג עליה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "integratedStudent": "Bool",
+    "schoolYearEnded": "Bool",
+    "writtenAssessment": "Bool",
+    "relatesToPlan": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(integratedStudent and schoolYearEnded and (not writtenAssessment or not relatesToPlan)) and not otherArrangement",
+  "requires": "integratedStudent",
+  "examples": [
+    {
+      "input": {
+        "integratedStudent": true,
+        "schoolYearEnded": true,
+        "writtenAssessment": false,
+        "relatesToPlan": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "integratedStudent": false,
+        "schoolYearEnded": true,
+        "writtenAssessment": false,
+        "relatesToPlan": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "schoolYearEnded": false,
+        "writtenAssessment": false,
+        "relatesToPlan": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "schoolYearEnded": true,
+        "writtenAssessment": true,
+        "relatesToPlan": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "schoolYearEnded": true,
+        "writtenAssessment": true,
+        "relatesToPlan": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "integratedStudent": true,
+        "schoolYearEnded": true,
+        "writtenAssessment": false,
+        "relatesToPlan": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

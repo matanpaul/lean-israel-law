@@ -1,0 +1,106 @@
+{
+  "source": "R3082725L422:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל רשאי שלא לתת רישיון לנהיגת רכבת ארצית או לחדשו אם המבקש הורשע בעבירה שנקבעה לפי [[סעיף 57(א)(7יא)]], או תלוי ועומד נגדו כתב אישום בשל חשד לביצוע עבירה כאמור.",
+  "effect": "Tests whether §23ד(c) lets the Administrator refuse to grant or renew a national-train driving licence because the applicant was convicted of an offence set under §57(a)(7יא), or an indictment on suspicion of such an offence is pending against the applicant.",
+  "limits": "All facts concern one applicant and one application, as they stand on the day of the Administrator's decision. sectionAppliesOnDecisionDay: §23ד is in force and no transition provision excludes this application; the commencement of the 2017 amendment is not stated in this source. convictedOfSetOffence and indictmentIsForSetOffence: the offence is one set under §57(a)(7יא), including by any criteria set there; that classification is an outside judgment, and if nothing has been set the facts are false. indictmentIsPending: an indictment against this applicant has been filed and is still undecided; indictmentIsForSetOffence is about that same indictment. otherLawBarsRelyingOnIt: another law, preserved by §58, bars relying on that conviction or indictment for this decision, for example under rules on spent criminal records; the rule then claims nothing. The section gives a discretion: it does not say the Administrator must refuse, and how the discretion is exercised, including hearing and reasons, is not tested. The conditions for grant under §23ד(a) and (b), the refusal and waiting-period rules of §46כב applied by §23ו, and licence terms under §23ד(d) are not tested. A false result does not mean the licence must be given or renewed.",
+  "facts": {
+    "sectionAppliesOnDecisionDay": "Bool",
+    "applicationIsForNationalTrainLicenceOrRenewal": "Bool",
+    "convictedOfSetOffence": "Bool",
+    "indictmentIsPending": "Bool",
+    "indictmentIsForSetOffence": "Bool",
+    "otherLawBarsRelyingOnIt": "Bool"
+  },
+  "when": "sectionAppliesOnDecisionDay and applicationIsForNationalTrainLicenceOrRenewal and (convictedOfSetOffence or (indictmentIsPending and indictmentIsForSetOffence)) and not otherLawBarsRelyingOnIt",
+  "requires": "(convictedOfSetOffence or (indictmentIsPending and indictmentIsForSetOffence)) and not otherLawBarsRelyingOnIt",
+  "examples": [
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": true,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": false,
+        "indictmentIsPending": true,
+        "indictmentIsForSetOffence": true,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": false,
+        "indictmentIsPending": true,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": false,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": true,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": false,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": true,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": true,
+        "applicationIsForNationalTrainLicenceOrRenewal": false,
+        "convictedOfSetOffence": true,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionAppliesOnDecisionDay": false,
+        "applicationIsForNationalTrainLicenceOrRenewal": true,
+        "convictedOfSetOffence": true,
+        "indictmentIsPending": false,
+        "indictmentIsForSetOffence": false,
+        "otherLawBarsRelyingOnIt": false
+      },
+      "supports": false
+    }
+  ]
+}

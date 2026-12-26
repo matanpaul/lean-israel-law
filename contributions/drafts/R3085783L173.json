@@ -1,0 +1,87 @@
+{
+  "source": "R3085783L173:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(א) לא יעסוק אדם במקצוע בענף הרכב אלא אם כן קיבל רישיון מאת המנהל לעסוק באותו מקצוע ובהתאם לתנאי הרישיון ולהוראות לפי חוק זה.",
+  "effect": "אסור לאדם לעסוק במקצוע בענף הרכב.",
+  "limits": "נבדק רק סעיף קטן (א), עם החריג שב-(ג). vehicleProfession מציין עיסוק במקצוע בענף הרכב כהגדרתו בחוק. hasLicence מציין רישיון מהמנהל לאותו מקצוע. followsLicenceAndLaw מציין שהעיסוק הוא לפי תנאי הרישיון והוראות החוק. permittedTrainee מציין מתמחה בשמאות רכב שמבצע, בתקופת התמחותו, פעולות שהותרו לו לפי סעיף 152. תנאי הרישיון עצמם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "vehicleProfession": "Bool",
+    "hasLicence": "Bool",
+    "followsLicenceAndLaw": "Bool",
+    "permittedTrainee": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(vehicleProfession and not permittedTrainee and (not hasLicence or not followsLicenceAndLaw)) and not otherArrangement",
+  "requires": "vehicleProfession",
+  "examples": [
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": false,
+        "followsLicenceAndLaw": true,
+        "permittedTrainee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleProfession": false,
+        "hasLicence": false,
+        "followsLicenceAndLaw": true,
+        "permittedTrainee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": true,
+        "followsLicenceAndLaw": true,
+        "permittedTrainee": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": false,
+        "followsLicenceAndLaw": true,
+        "permittedTrainee": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": true,
+        "followsLicenceAndLaw": false,
+        "permittedTrainee": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": true,
+        "followsLicenceAndLaw": false,
+        "permittedTrainee": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleProfession": true,
+        "hasLicence": false,
+        "followsLicenceAndLaw": true,
+        "permittedTrainee": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R2933962L104:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "מתנהל נגד מבקש רישיון ההפעלה, הבעלים של מעון היום לפעוטות, מנהל המעון, מחנך–מטפל או עובד במעון כאמור, ולעניין מבקש רישיון שהוא תאגיד - נגד מי מהאמורים או נגד בעל השליטה בתאגיד או מנהלו, הליך פלילי בעבירה שמפאת מהותה, חומרתה או נסיבותיה מי שביצעה אינו ראוי להיות מפעיל, בעלים או מנהל של מעון יום לפעוטות או מחנך–מטפל או עובד בו, או להיות בעל שליטה או מנהל בתאגיד כאמור, לפי העניין, וטרם הוגש נגדו כתב אישום באותה עבירה",
+  "effect": "The supervisor may refuse a licence when an open criminal proceeding for an unfit offence is against a listed person and no indictment has been filed.",
+  "limits": "Models only the criminal-proceeding ground in paragraph (1) of §8. Refusal is discretionary (רשאי): the supervisor may refuse, not must, and must give reasons to the applicant. listedPerson stands for the applicant, the facility owner, the facility manager, an educator or worker, and for a corporate applicant also its controlling shareholder or manager. offenseUnfitForRole is the supervisor's judgment that the offence, by its nature, gravity or circumstances, makes the person unfit; it is treated here as an input, not a mechanical fact. proceedingOpen is read as any criminal proceeding before an indictment is filed; whether a police investigation alone counts is unresolved. Ignores the §6 licensing conditions, the supervisor's finding requirement in the lead-in, paragraphs (2) to (4), the §9 deferral power, and any regulations. A failed test leaves other grounds open.",
+  "facts": {
+    "listedPerson": "Bool",
+    "proceedingOpen": "Bool",
+    "offenseUnfitForRole": "Bool",
+    "indictmentFiled": "Bool"
+  },
+  "when": "listedPerson and proceedingOpen and offenseUnfitForRole and not indictmentFiled",
+  "requires": "proceedingOpen",
+  "examples": [
+    {
+      "input": {
+        "listedPerson": true,
+        "proceedingOpen": true,
+        "offenseUnfitForRole": true,
+        "indictmentFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedPerson": true,
+        "proceedingOpen": true,
+        "offenseUnfitForRole": true,
+        "indictmentFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPerson": false,
+        "proceedingOpen": true,
+        "offenseUnfitForRole": true,
+        "indictmentFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPerson": true,
+        "proceedingOpen": true,
+        "offenseUnfitForRole": false,
+        "indictmentFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPerson": true,
+        "proceedingOpen": false,
+        "offenseUnfitForRole": true,
+        "indictmentFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPerson": true,
+        "proceedingOpen": true,
+        "offenseUnfitForRole": false,
+        "indictmentFiled": true
+      },
+      "supports": false
+    }
+  ]
+}

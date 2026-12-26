@@ -1,0 +1,139 @@
+{
+  "source": "R3099039L474:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(ב) בכפוף להוראות [[סעיף 16יא]], המפקח הארצי על התעבורה, לאחר התייעצות עם ראש אגף התנועה במשטרת ישראל, רשאי לחדש את תקופת תוקפו של היתר הפעלה לתקופות נוספות לפי בקשת בעל ההיתר, ובלבד שסך תקופות תוקפו של ההיתר לא יעלה על תשע שנים; לא נמסרה עמדת ראש אגף התנועה כאמור בתוך 14 ימים מיום שהמפקח הארצי על התעבורה פנה אליו בעניין, יראו, בתום אותה תקופה, כאילו קוימה חובת ההתייעצות עימו לפי סעיף קטן זה.",
+  "effect": "התקיימו תנאי הבקשה, ההתייעצות והתקופה לחידוש ההיתר.",
+  "limits": "נבדק רק סעיף קטן (ב). renewalRequested מציין בקשה של בעל היתר ההפעלה. policeConsulted מציין התייעצות עם ראש אגף התנועה. approachedPolice מציין שהמפקח פנה אליו ולא קיבל עמדה, ו-daysSinceApproach את מספר הימים מהפנייה; לאחר 14 ימים רואים את החובה כמקוימת. totalMonths הוא סך התקופות כולל החידוש, עד 108. התנאים לפי (ג) וסעיף 16יא אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "renewalRequested": "Bool",
+    "policeConsulted": "Bool",
+    "approachedPolice": "Bool",
+    "daysSinceApproach": "Nat",
+    "totalMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(renewalRequested and (policeConsulted or (approachedPolice and daysSinceApproach > 14)) and totalMonths <= 108) and not otherArrangement",
+  "requires": "renewalRequested",
+  "examples": [
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": true,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": false,
+        "policeConsulted": true,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": true,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 109,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": true,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 107,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": true,
+        "daysSinceApproach": 15,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": true,
+        "daysSinceApproach": 14,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": true,
+        "daysSinceApproach": 13,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": true,
+        "daysSinceApproach": 16,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": false,
+        "approachedPolice": false,
+        "daysSinceApproach": 15,
+        "totalMonths": 108,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalRequested": true,
+        "policeConsulted": true,
+        "approachedPolice": false,
+        "daysSinceApproach": 0,
+        "totalMonths": 108,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

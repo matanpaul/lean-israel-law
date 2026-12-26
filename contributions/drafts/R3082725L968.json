@@ -1,0 +1,107 @@
+{
+  "source": "R3082725L968:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) אירע אירוע בטיחותי חמור, ימסור בעל היתר ההפעלה למנהל, לגבי מסילת הברזל המקומית שבה אירע האירוע, הודעות ודיווחים כמפורט להלן:\n:: (1) הודעה בעל־פה על האירוע הבטיחותי החמור - בהקדם האפשרי לאחר שאירע;\n:: (2) דיווח על האירוע הבטיחותי החמור, בכתב או בדרך אחרת שקבע השר, שבו יציין את מקום האירוע, זמן האירוע ופרטיו - בתוך 48 שעות ממועד האירוע;",
+  "effect": "בעל היתר ההפעלה איחר בדיווח על האירוע הבטיחותי החמור.",
+  "limits": "נבדק רק סעיף קטן (א), פסקה (2). severeIncident מציין תאונה, תאונה עם נפגעים או תקרית חמורה במסילה שלבעל ההיתר. reportSubmitted מציין שנמסר דיווח בכתב, או בדרך שקבע השר, עם מקום האירוע, זמנו ופרטיו. hoursSinceIncident הוא מספר השעות מהאירוע, ו-extensionHours הארכה שהמנהל נתן לפי (ד), או 0. המועד הוא 48 שעות ועוד ההארכה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "severeIncident": "Bool",
+    "reportSubmitted": "Bool",
+    "hoursSinceIncident": "Nat",
+    "extensionHours": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(severeIncident and not reportSubmitted and hoursSinceIncident > 48 + extensionHours) and not otherArrangement",
+  "requires": "severeIncident",
+  "examples": [
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 49,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeIncident": false,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 49,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": true,
+        "hoursSinceIncident": 49,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 48,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 47,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 50,
+        "extensionHours": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 49,
+        "extensionHours": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 73,
+        "extensionHours": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeIncident": true,
+        "reportSubmitted": false,
+        "hoursSinceIncident": 49,
+        "extensionHours": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L6416:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רישיון לטיולית, לאוטובוס או בעד חידוש רישיון כאשר הרישיון ניתן לתקופה של שנה היא:\n: כשהטיולית או האוטובוס מופעלים -\n:: על ידי מנוע שאינו מנוע דיזל - 656 שקלים חדשים\n:: על ידי מנוע דיזל - 1,214 שקלים חדשים",
+  "effect": "הסכום ששולם נמוך מהאגרה הקבועה בפרט.",
+  "limits": "oneYearLicence מציין רישיון או חידוש לשנה. touringBus ו-bus מציינים טיולית או אוטובוס; די באחד. dieselEngine מציין מנוע דיזל, שבעדו האגרה 1,214 שקלים; בלעדיו האגרה 656. amountPaid הוא הסכום ששולם בשקלים. הסכום הוא זה שבנוסח המובא; עדכון שנתי לפי תקנה 15א הוא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "oneYearLicence": "Bool",
+    "touringBus": "Bool",
+    "bus": "Bool",
+    "dieselEngine": "Bool",
+    "amountPaid": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(oneYearLicence and (touringBus or bus) and ((dieselEngine and amountPaid < 1214) or (not dieselEngine and amountPaid < 656))) and not otherArrangement",
+  "requires": "oneYearLicence",
+  "examples": [
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1213,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oneYearLicence": false,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1213,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": false,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1213,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": false,
+        "bus": true,
+        "dieselEngine": true,
+        "amountPaid": 1213,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1214,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1215,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": false,
+        "amountPaid": 1213,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": false,
+        "amountPaid": 655,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": false,
+        "amountPaid": 656,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": false,
+        "amountPaid": 657,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oneYearLicence": true,
+        "touringBus": true,
+        "bus": false,
+        "dieselEngine": true,
+        "amountPaid": 1213,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "source": "R3081404L731:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "ואולם היא תהיה זכאית לחזור לרשות כאמור לשם הסדרת ההתחשבנות לגבי שירות בריאות שנתנה והרשות היתה חייבת לתתו למבוטח.",
+  "effect": "Section 40B(b): tests whether a health fund may go back to a State authority to settle accounts for a health service it gave an insured, after the authority's notice about that insured, when the authority had to give that service.",
+  "limits": "All facts concern one insured, one health fund, one State authority and one service. authorityUnderRegulations means a regulation under s.40B(a), in force when the notice was delivered, requires this State authority to notify; its validity, including the steps in s.40B(e), is assumed. deliveredToOfficer means the notice about this insured reached the person the fund's director general appointed for it, whose appointment was notified to the Health Ministry director general (s.40B(c)). registeredInFund means the insured was registered in this fund when the notice was delivered and when the service was given. noticeDay and serviceDay are the days the notice was delivered and the service was given, each a count of days from 1 January 1995 (that day is 0). A service given on the notice day or earlier is left undecided. authorityOwedService means that on the service day another enactment obliged this authority to give this insured this service. fundGaveService means this fund gave it to this insured. insured means a resident entitled to health services under this Law on the service day. regularSoldier means that on the service day the insured was a soldier to whom s.55(a) says the Law does not apply (false in compulsory service without pay). waitingPeriod means s.58 denies this person services that day. barredBeforeResidencyApplication means s.3A(e)(1) denies this person services that day. Section 40B was added by a later amendment whose commencement day the source does not give; the rule relies on authorityUnderRegulations for the date. The amount, procedure and time limit for settling, the fund's duty not to refuse the service, the use limits in s.40B(d) and a dedicated dental corporation are not tested. A false result does not show that the fund has no claim on another ground.",
+  "facts": {
+    "authorityUnderRegulations": "Bool",
+    "deliveredToOfficer": "Bool",
+    "registeredInFund": "Bool",
+    "noticeDay": "Nat",
+    "serviceDay": "Nat",
+    "authorityOwedService": "Bool",
+    "fundGaveService": "Bool",
+    "insured": "Bool",
+    "regularSoldier": "Bool",
+    "waitingPeriod": "Bool",
+    "barredBeforeResidencyApplication": "Bool"
+  },
+  "when": "authorityUnderRegulations and deliveredToOfficer and registeredInFund and noticeDay < serviceDay and authorityOwedService and fundGaveService and insured and not regularSoldier and not waitingPeriod and not barredBeforeResidencyApplication",
+  "requires": "deliveredToOfficer and noticeDay < serviceDay and authorityOwedService and fundGaveService",
+  "examples": [
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8501,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8500,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8499,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": false,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": false,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": false,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": false,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": false,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": false,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": true,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": true,
+        "barredBeforeResidencyApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityUnderRegulations": true,
+        "deliveredToOfficer": true,
+        "registeredInFund": true,
+        "noticeDay": 8500,
+        "serviceDay": 8600,
+        "authorityOwedService": true,
+        "fundGaveService": true,
+        "insured": true,
+        "regularSoldier": false,
+        "waitingPeriod": false,
+        "barredBeforeResidencyApplication": true
+      },
+      "supports": false
+    }
+  ]
+}

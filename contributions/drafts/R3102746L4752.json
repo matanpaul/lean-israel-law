@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L4752:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "חיבורי הבלמים, חיבורי הכבלים החשמליים וכן כל חיבורים אחרים בין הגורר לגרור - למעט החיבורים כאמור [[בתקנות 371]] [[ו-373]] - יהיו בעלי מבנה גמיש ואורך מספיק כדי להבטיח פעולה יעילה שלהם ושל הרכב ומניעת ניתוק מקרי.",
+  "effect": "החיבור בין הגורר לגרור אינו עומד בדרישות.",
+  "limits": "connectionChecked מציין חיבור בלמים, כבל חשמל או חיבור אחר בין הגורר לגרור. towingDeviceItself מציין חיבור לפי תקנות 371 או 373, שאינו נכלל. flexible מציין מבנה גמיש, ו-longEnough אורך מספיק להבטחת פעולה יעילה ולמניעת ניתוק מקרי; שניהם נדרשים. ההערכה המקצועית נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "connectionChecked": "Bool",
+    "towingDeviceItself": "Bool",
+    "flexible": "Bool",
+    "longEnough": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(connectionChecked and not towingDeviceItself and not (flexible and longEnough)) and not otherArrangement",
+  "requires": "connectionChecked",
+  "examples": [
+    {
+      "input": {
+        "connectionChecked": true,
+        "towingDeviceItself": false,
+        "flexible": false,
+        "longEnough": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "connectionChecked": false,
+        "towingDeviceItself": false,
+        "flexible": false,
+        "longEnough": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "connectionChecked": true,
+        "towingDeviceItself": true,
+        "flexible": false,
+        "longEnough": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "connectionChecked": true,
+        "towingDeviceItself": false,
+        "flexible": true,
+        "longEnough": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "connectionChecked": true,
+        "towingDeviceItself": false,
+        "flexible": true,
+        "longEnough": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "connectionChecked": true,
+        "towingDeviceItself": false,
+        "flexible": false,
+        "longEnough": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

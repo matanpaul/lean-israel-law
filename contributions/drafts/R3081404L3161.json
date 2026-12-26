@@ -1,0 +1,107 @@
+{
+  "source": "R3081404L3161:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "תקרת התשלום החודשי למבוטח, בעד כלל פרטי המזון התרופתי האמורים לא תעלה על 495 שקלים חדשים בחודש",
+  "effect": "A total member charge to one insured for section 24א medical food in one month that is above the monthly ceiling in force (printed as 495 NIS) is more than item 14א allows.",
+  "limits": "Amounts are agorot. monthChargeAgorot is what this one insured was charged for all section 24א preparations of one calendar month, including those priced under a fund's collection plan; items24aOnPrescription means every charge in that total is for a part A item 24א preparation supplied to that insured on the prescription of the treating doctor or a clinical dietitian, for an indication listed there. ceilingAgorot is the ceiling in force for the insured's fund that month: the printed 495 NIS as updated on 1 April under s.8(ח) or changed with approval under s.8(א1); below 49500 the rule claims nothing. entitledUnderLaw means the insured was entitled to these basket services then, in Israel (no s.58 waiting period, no entitlement under another enactment). excludedSoldier is a regular-service soldier excluded by s.55. A total at or below the ceiling is not cleared: the 20% and 25% rates, the free compounds of 24א(18) and exemptions may make it excessive. The chronic-patient drug ceiling does not apply to these preparations. Refunds and the text in force for earlier months are not modelled.",
+  "facts": {
+    "items24aOnPrescription": "Bool",
+    "entitledUnderLaw": "Bool",
+    "excludedSoldier": "Bool",
+    "monthChargeAgorot": "Nat",
+    "ceilingAgorot": "Nat"
+  },
+  "when": "items24aOnPrescription and entitledUnderLaw and not excludedSoldier and ceilingAgorot >= 49500 and monthChargeAgorot > ceilingAgorot",
+  "requires": "monthChargeAgorot > 49500",
+  "examples": [
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 60000,
+        "ceilingAgorot": 49500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 49501,
+        "ceilingAgorot": 49500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 49500,
+        "ceilingAgorot": 49500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 51000,
+        "ceilingAgorot": 52000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 52001,
+        "ceilingAgorot": 52000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 60000,
+        "ceilingAgorot": 49499
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "items24aOnPrescription": false,
+        "entitledUnderLaw": true,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 60000,
+        "ceilingAgorot": 49500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": false,
+        "excludedSoldier": false,
+        "monthChargeAgorot": 60000,
+        "ceilingAgorot": 49500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "items24aOnPrescription": true,
+        "entitledUnderLaw": true,
+        "excludedSoldier": true,
+        "monthChargeAgorot": 60000,
+        "ceilingAgorot": 49500
+      },
+      "supports": false
+    }
+  ]
+}

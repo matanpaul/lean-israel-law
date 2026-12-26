@@ -1,0 +1,70 @@
+{
+  "source": "R2935512L22:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "(א) זוכה שהוא תושב ישראל, זכאי לבקש מאת המוסד תשלום חדשי לפי הוראות חוק זה, ובלבד שהחייב היה תושב ישראל ביום מתן פסק הדין למזונות או במשך עשרים וארבעה חודשים לפחות מתוך ארבעים ושמונת החודשים שקדמו בתכוף ליום מתן פסק הדין למזונות.",
+  "effect": "הזוכה עומד בתנאי התושבות לבקשת תשלום מהמוסד.",
+  "limits": "נבדק רק סעיף קטן (א). creditorResident מציין שהזוכה במזונות הוא תושב ישראל כהגדרתו בסעיף קטן (ב). debtorResidentOnJudgmentDay מציין שהחייב היה תושב ישראל ביום מתן פסק הדין למזונות. debtorResidentMonths הוא מספר החודשים שבהם היה תושב מתוך 48 החודשים שקדמו בתכוף לאותו יום; נדרשים 24 לפחות אם לא היה תושב ביום פסק הדין. שאר תנאי הזכאות, כמו הכנסה והליכי גבייה, אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "creditorResident": "Bool",
+    "debtorResidentOnJudgmentDay": "Bool",
+    "debtorResidentMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(creditorResident and (debtorResidentOnJudgmentDay or debtorResidentMonths >= 24)) and not otherArrangement",
+  "requires": "creditorResident",
+  "examples": [
+    {
+      "input": {
+        "creditorResident": true,
+        "debtorResidentOnJudgmentDay": false,
+        "debtorResidentMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorResident": false,
+        "debtorResidentOnJudgmentDay": false,
+        "debtorResidentMonths": 24,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorResident": true,
+        "debtorResidentOnJudgmentDay": false,
+        "debtorResidentMonths": 23,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorResident": true,
+        "debtorResidentOnJudgmentDay": false,
+        "debtorResidentMonths": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorResident": true,
+        "debtorResidentOnJudgmentDay": true,
+        "debtorResidentMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorResident": true,
+        "debtorResidentOnJudgmentDay": false,
+        "debtorResidentMonths": 24,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

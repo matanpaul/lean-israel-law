@@ -1,0 +1,79 @@
+{
+  "source": "R3085783L719:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מתווך בייבוא אישי לא יקבל ממייבא רכב בייבוא אישי תשלום בעד התיווך, בכסף או בשווה כסף, בסכום העולה על הסכום שנקבע לכך בהסכם התיווך.",
+  "effect": "A payment the broker receives from the importer that exceeds the amount fixed in the brokerage agreement breaches this section.",
+  "limits": "Covers only payments made by the importer in a personal import, for brokering. Payments from other parties (such as the seller) are outside this passage. Assumes the agreed amount is a fixed figure in the brokerage agreement; if the agreement sets no amount, the rule is unresolved and the test does not apply. Assumes non-monetary benefits are valued in money terms, since the text says 'cash or cash equivalent'. Does not decide whether a payment is compared in total or per transaction. Does not check the definitions of 'personal import broker' or 'importer' in the law's definitions section. Does not address penalties. Section 76(a) lets the minister add broker duties, and section 76(b) preserves importer duties; neither is checked here. A failed test leaves other grounds open.",
+  "facts": {
+    "isPersonalImportBroker": "Bool",
+    "paidByImporter": "Bool",
+    "paymentAmount": "Nat",
+    "agreedAmount": "Nat"
+  },
+  "when": "isPersonalImportBroker and paidByImporter and paymentAmount > agreedAmount",
+  "requires": "paymentAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": true,
+        "paymentAmount": 5000,
+        "agreedAmount": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": true,
+        "paymentAmount": 4000,
+        "agreedAmount": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": true,
+        "paymentAmount": 3000,
+        "agreedAmount": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": true,
+        "paymentAmount": 4001,
+        "agreedAmount": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": false,
+        "paidByImporter": true,
+        "paymentAmount": 5000,
+        "agreedAmount": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": false,
+        "paymentAmount": 5000,
+        "agreedAmount": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPersonalImportBroker": true,
+        "paidByImporter": true,
+        "paymentAmount": 0,
+        "agreedAmount": 4000
+      },
+      "supports": false
+    }
+  ]
+}

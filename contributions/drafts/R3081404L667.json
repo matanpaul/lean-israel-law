@@ -1,0 +1,228 @@
+{
+  "source": "R3081404L667:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "החל במועד מינויו של חשב מלווה, לא תתחייב הקופה בכל דרך שהיא בהתחייבות כספית או בהתחייבות אחרת אשר לה השלכה ישירה על מצבה הכספי, וכן לא תיטול על עצמה מחויבות כספית אחרת כלשהי, אלא אם כן אושר הדבר מראש בידי החשב המלווה",
+  "effect": "Section 37C(2): while a health fund has an accompanying accountant, it is contrary to this clause for the fund to take on, after the appointment, a financial commitment, or another commitment with a direct effect on its financial condition, without the accountant's approval in advance.",
+  "limits": "All facts concern one health fund, one accompanying accountant's appointment and one commitment the fund itself takes on. Days are whole calendar days counted from 1 January 1995, which is day 1. appointmentDay is the day the accountant was appointed, 0 if none was. appointmentEndDay is the last day that appointment is in force, including extensions and any earlier ending. commitmentDay is the day the fund took the commitment on. approvalDay is the day this accountant approved this commitment, 0 if he never did. A commitment dated on the appointment day, or approved on the day it was taken on, is left undecided because days do not show which came first. financialCommitment covers a monetary undertaking or any other monetary obligation the fund takes on itself. otherCommitment is a non-monetary undertaking; it counts only with directFinancialEffect. wordingInForce means s.37C as staged applied on commitmentDay. An accountant appointed under s.37 is read as covered through s.37(g1). Duties imposed directly by law, employment approvals under clause (3), the validity of the commitment, penalties (s.47(a)(10) requires knowledge) and extension to a dental corporation through s.32F are not tested.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "appointmentDay": "Nat",
+    "appointmentEndDay": "Nat",
+    "commitmentDay": "Nat",
+    "approvalDay": "Nat",
+    "financialCommitment": "Bool",
+    "otherCommitment": "Bool",
+    "directFinancialEffect": "Bool"
+  },
+  "when": "wordingInForce and appointmentDay >= 1 and commitmentDay > appointmentDay and commitmentDay <= appointmentEndDay and (financialCommitment or (otherCommitment and directFinancialEffect)) and (approvalDay == 0 or approvalDay > commitmentDay)",
+  "requires": "appointmentDay >= 1 and commitmentDay > appointmentDay and (financialCommitment or directFinancialEffect)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 1099,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 1100,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 1101,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1001,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1000,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 999,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1364,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1365,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 0,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": false,
+        "otherCommitment": true,
+        "directFinancialEffect": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": false,
+        "otherCommitment": true,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": false,
+        "otherCommitment": false,
+        "directFinancialEffect": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": false,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "appointmentDay": 1000,
+        "appointmentEndDay": 1364,
+        "commitmentDay": 1100,
+        "approvalDay": 0,
+        "financialCommitment": true,
+        "otherCommitment": false,
+        "directFinancialEffect": false
+      },
+      "supports": false
+    }
+  ]
+}

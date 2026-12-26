@@ -1,0 +1,127 @@
+{
+  "source": "R3082725L977:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(ד) המנהל יעמיד לעיון הציבור, לרבות באתר האינטרנט של משרד התחבורה והבטיחות בדרכים, את דוח התחקיר שערך לגבי תאונה או תאונה עם נפגעים, ובלבד שהדוח לא יכלול פרטים אלה:\n:: (1) פרטים שיש בהם כדי לפגוע בביטחון המדינה;\n:: (2) פרטים שיש בהם כדי לשבש הליכי חקירה פלילית או לפגוע בה;\n:: (3) שמות המעורבים בתאונה או בתאונה עם נפגעים;\n:: (4) פרטים המזהים את המעורבים בתאונה או בתאונה עם נפגעים שאינם פרטים כאמור בפסקה (1), ופרטים המהווים פגיעה בפרטיות כמשמעותה [[בחוק הגנת הפרטיות, התשמ\"א-1981]], למעט פרט שהכללתו הכרחית לצורך ניתוח התאונה או התאונה עם נפגעים או הסקת מסקנות בעניינן.",
+  "effect": "הדוח שהועמד לעיון הציבור כולל פרט אסור.",
+  "limits": "נבדק רק סעיף קטן (ד). publicAccidentReport מציין דוח תחקיר על תאונה, עם נפגעים או בלעדיהם, שהועמד לעיון הציבור. securityHarm ו-criminalInquiryHarm מציינים פרט שעלול לפגוע בביטחון המדינה או בחקירה פלילית. involvedNames מציין שמות מעורבים. identifyingOrPrivate מציין פרט מזהה אחר או פגיעה בפרטיות, ו-necessaryForAnalysis שהכללתו הכרחית; ההכרח מתיר רק פרט כזה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "publicAccidentReport": "Bool",
+    "securityHarm": "Bool",
+    "criminalInquiryHarm": "Bool",
+    "involvedNames": "Bool",
+    "identifyingOrPrivate": "Bool",
+    "necessaryForAnalysis": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(publicAccidentReport and (securityHarm or criminalInquiryHarm or involvedNames or (identifyingOrPrivate and not necessaryForAnalysis))) and not otherArrangement",
+  "requires": "publicAccidentReport",
+  "examples": [
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": true,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAccidentReport": false,
+        "securityHarm": true,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": false,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": false,
+        "criminalInquiryHarm": true,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": false,
+        "criminalInquiryHarm": false,
+        "involvedNames": true,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": false,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": true,
+        "necessaryForAnalysis": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": false,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": true,
+        "necessaryForAnalysis": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": true,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAccidentReport": true,
+        "securityHarm": true,
+        "criminalInquiryHarm": false,
+        "involvedNames": false,
+        "identifyingOrPrivate": false,
+        "necessaryForAnalysis": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

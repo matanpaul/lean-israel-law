@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L1217:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הניח אחריו המבוטח אלמנה הזכאית לקצבה או ילדים הזכאים לקצבה וגם תלויים אחרים, ישלם המוסד לתלויים האחרים קצבה השווה לסכום שלפי [[סעיף 132(5) או (6)]] היה מיתוסף לקצבה המשתלמת לאלמנה או לילדים אילו אותם תלויים היו ילדים שהניח אחריו המבוטח, ובלבד שסך כל הקצבאות לא יעלה על קצבת הנכות המלאה.",
+  "effect": "על המוסד לשלם קצבה גם לתלויים האחרים, במלוא הסכום המחושב.",
+  "limits": "widowOrChildrenEntitled מציין שהמבוטח הניח אלמנה או ילדים הזכאים לקצבה. otherDependants מציין שהניח גם תלויים אחרים כמשמעותם בחוק. totalPensions הוא סך כל הקצבאות, כולל זו של התלויים האחרים המחושבת לפי סעיף 132(5) או (6), ו-fullDisabilityPension קצבת הנכות המלאה; שניהם באגורות שלמות ולאותו חודש. כשהסך גבוה מהתקרה הכלל אינו קובע כיצד מחלקים. הפחתה לתלויים חלקיים לפי סעיף 137 תסומן ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "widowOrChildrenEntitled": "Bool",
+    "otherDependants": "Bool",
+    "totalPensions": "Nat",
+    "fullDisabilityPension": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(widowOrChildrenEntitled and otherDependants and totalPensions <= fullDisabilityPension) and not otherArrangement",
+  "requires": "widowOrChildrenEntitled and otherDependants",
+  "examples": [
+    {
+      "input": {
+        "widowOrChildrenEntitled": true,
+        "otherDependants": true,
+        "totalPensions": 1000,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "widowOrChildrenEntitled": false,
+        "otherDependants": true,
+        "totalPensions": 1000,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "widowOrChildrenEntitled": true,
+        "otherDependants": false,
+        "totalPensions": 1000,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "widowOrChildrenEntitled": true,
+        "otherDependants": true,
+        "totalPensions": 1001,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "widowOrChildrenEntitled": true,
+        "otherDependants": true,
+        "totalPensions": 999,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "widowOrChildrenEntitled": true,
+        "otherDependants": true,
+        "totalPensions": 1000,
+        "fullDisabilityPension": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

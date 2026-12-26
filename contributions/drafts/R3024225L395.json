@@ -1,0 +1,279 @@
+{
+  "source": "R3024225L395:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "ממנה רשאי למסור למיופה הכוח הודעה בכתב על ביטול ייפוי כוח מתמשך שנתן; ביטול ייפוי הכוח המתמשך ייכנס לתוקפו במועד מסירת ההודעה כאמור.",
+  "effect": "Tests whether the principal's notice under §32כג has cancelled an enduring power of attorney at the time examined. A written notice takes effect when delivered to the attorney, unless an express survival stipulation keeps the power in force or a court has renewed it.",
+  "limits": "All facts concern one enduring power, the principal who gave it, one attorney under it and one notice. writtenNoticeByPrincipalCancelsThisPower: the notice is in writing, comes from that principal and cancels that power; an oral notice or one from someone else does not count. deliveryDay, examinedDay and renewalDay are day numbers on one calendar count; on deliveryDay the test is for a time after delivery. (ב) also requires telling the Administrator General, but omitting that does not affect a cancellation the attorney was told of under (א), so it is not an input. expressSurvivalStipulation: the power expressly says it stays in force even if the principal announces a wish to cancel when not capable, as (ד) allows. (ד) permits the stipulation for a time when the principal is not בעל כשירות but applies it after the principal ceased to be able to understand the matter; how the two fit is open, so with a stipulation either state at delivery stops the rule. Without a stipulation neither state matters, as (ד) implies. courtRenewedPower: a court granted an application under (ג) after the principal retracted the notice, and renewalDay is the date it set; a retraction alone does not revive the power, and renewalDay is ignored without such an order. With several attorneys, delivery to the one examined is meant. Cancellation by a court under (ד) or §32כט and expiry under §32כב are other routes and are not tested, nor are effects on third parties or the other places where this section is applied by reference. israeliLawGovernsQuestion: Israeli law governs this question; choice of law is judged outside the rule (see §77). affectsMarriageOrDivorceLaw: applying the section here would impair the law of marriage or divorce, which §79 rules out. pinnedWordingGoverns: the pinned wording governs the matter; the source gives no commencement or transition for the amendments. False does not mean that the power is in force.",
+  "facts": {
+    "pinnedWordingGoverns": "Bool",
+    "israeliLawGovernsQuestion": "Bool",
+    "affectsMarriageOrDivorceLaw": "Bool",
+    "writtenNoticeByPrincipalCancelsThisPower": "Bool",
+    "deliveredToAttorney": "Bool",
+    "deliveryDay": "Nat",
+    "examinedDay": "Nat",
+    "expressSurvivalStipulation": "Bool",
+    "principalNotCapableAtDelivery": "Bool",
+    "principalCeasedToUnderstandMatterAtDelivery": "Bool",
+    "courtRenewedPower": "Bool",
+    "renewalDay": "Nat"
+  },
+  "when": "pinnedWordingGoverns and israeliLawGovernsQuestion and not affectsMarriageOrDivorceLaw and writtenNoticeByPrincipalCancelsThisPower and deliveredToAttorney and examinedDay >= deliveryDay and not (expressSurvivalStipulation and (principalNotCapableAtDelivery or principalCeasedToUnderstandMatterAtDelivery)) and not (courtRenewedPower and examinedDay >= renewalDay)",
+  "requires": "writtenNoticeByPrincipalCancelsThisPower and deliveredToAttorney and examinedDay >= deliveryDay",
+  "examples": [
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 100,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 99,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": false,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": false,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": true,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": true,
+        "principalNotCapableAtDelivery": true,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": true,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": true,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": true,
+        "principalCeasedToUnderstandMatterAtDelivery": true,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": true,
+        "renewalDay": 111
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": true,
+        "renewalDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": true,
+        "renewalDay": 105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": true,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": true,
+        "israeliLawGovernsQuestion": false,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pinnedWordingGoverns": false,
+        "israeliLawGovernsQuestion": true,
+        "affectsMarriageOrDivorceLaw": false,
+        "writtenNoticeByPrincipalCancelsThisPower": true,
+        "deliveredToAttorney": true,
+        "deliveryDay": 100,
+        "examinedDay": 110,
+        "expressSurvivalStipulation": false,
+        "principalNotCapableAtDelivery": false,
+        "principalCeasedToUnderstandMatterAtDelivery": false,
+        "courtRenewedPower": false,
+        "renewalDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

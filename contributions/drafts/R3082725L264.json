@@ -1,0 +1,117 @@
+{
+  "source": "R3082725L264:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "מי שביצע סקר לעניין מקרקעין מושפעים כאמור [[14א|בפסקה (2) להגדרה \"מקרקעין מושפעים\"]] יפרסם באתר האינטרנט שלו את הסקר, ומי שקיבל הוראה לבצע סקר לעניין מקרקעין מושפעים כאמור בפסקאות (3) ו־(4) להגדרה האמורה יפרסם באתר האינטרנט שלו את ההוראה לביצוע הסקר.",
+  "effect": "Tests whether §14יג(א) requires this person to publish this document on the person's own website. The document is either an affected-land survey the person carried out, or an instruction the person received to carry out a water or soil survey.",
+  "limits": "All facts concern one person and one document. eventDateYmd: the day the person carried out the survey or received the instruction, a valid Gregorian date written as YYYYMMDD; 20141116 is the commencement day of Amendment 8, as noted in §14יא(ו), and earlier events are left open. isParagraph2Survey: the document is an engineering survey this person carried out about land that is affected land under paragraph (2) of that definition in §14א, including its distance condition; a survey that found no land to be affected is not claimed. surveyorAuthorised: the Administrator authorised this person to make that survey, as paragraph (2) says. isWaterSurveyInstruction: the document is an instruction this person received to carry out a water survey, given under law by the Director of the Government Authority for Water and Sewage because of planning, construction or operation works of a railway carried out on railway land (paragraph (3)). isSoilSurveyInstruction: the same for a soil survey, given under law by a person authorised by the Minister of Environmental Protection (paragraph (4)). otherLawForbidsPublication: another enactment, including binding information-security rules, forbids publishing this document (§58; compare §14ב(ב)). The text sets no time limit for publishing, so lateness is not tested. A duty to publish the results of a survey made on a paragraph (3) or (4) instruction is not claimed. The references that the ministry and other bodies publish under §14יג(ב) are not tested.",
+  "facts": {
+    "eventDateYmd": "Nat",
+    "isParagraph2Survey": "Bool",
+    "surveyorAuthorised": "Bool",
+    "isWaterSurveyInstruction": "Bool",
+    "isSoilSurveyInstruction": "Bool",
+    "otherLawForbidsPublication": "Bool"
+  },
+  "when": "eventDateYmd >= 20141116 and not otherLawForbidsPublication and ((isParagraph2Survey and surveyorAuthorised) or isWaterSurveyInstruction or isSoilSurveyInstruction)",
+  "requires": "not otherLawForbidsPublication and (isParagraph2Survey or isWaterSurveyInstruction or isSoilSurveyInstruction)",
+  "examples": [
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": true,
+        "surveyorAuthorised": true,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": true,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": true,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": true,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": true,
+        "otherLawForbidsPublication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventDateYmd": 20160301,
+        "isParagraph2Survey": true,
+        "surveyorAuthorised": true,
+        "isWaterSurveyInstruction": false,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventDateYmd": 20141116,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": true,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventDateYmd": 20141115,
+        "isParagraph2Survey": false,
+        "surveyorAuthorised": false,
+        "isWaterSurveyInstruction": true,
+        "isSoilSurveyInstruction": false,
+        "otherLawForbidsPublication": false
+      },
+      "supports": false
+    }
+  ]
+}

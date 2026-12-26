@@ -1,0 +1,311 @@
+{
+  "source": "R3081404L131:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "- \"סל השירותים הבסיסי\" -\n::: (1) שירותי הבריאות שנתנה קופת החולים של ההסתדרות הכללית של העובדים בארץ ישראל לחבריה במועד הקובע לרבות תשלומים מיוחדים ששילם החבר, הכל כמפורט [[בתוספת השניה]];\n::: (2) שירותי הבריאות שנתנה המדינה לפרט במועד הקובע, כמפורט [[בתוספת השלישית]], והכל לפי התנאים והתשלומים שהיו נהוגים ערב תחילתו של חוק זה ושיפרסם שר הבריאות ברשומות;\n:::: ((פורסמה [[הודעה בדבר תנאים ותשלומים לשירותי בריאות שנתנה המדינה לפרט במועד הקובע]] לפי חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994 (י\"פ תשנ\"ה, 2271).))\n::: (3) (((נמחקה);))\n::: (4) שירותי רפואה בעבודה כאמור [[בסעיף 7א]];\n::: (5) רשימת התרופות והתשלומים עבורן שהיו נהוגים במועד הקובע בקופת החולים של ההסתדרות הכללית של העובדים בארץ ישראל כפי שיפורט בצו לפי [[סעיף 8(ז)]].\n: (ב) סל השירותים הבסיסי הוא סל שירותי הבריאות.",
+  "effect": "Tests whether a service or drug is in the basic services basket, which section 7(b) makes the health services basket, and has not been removed under section 8. The routes are Clalit's services to members and the State's services to individuals on 1 January 1994 as detailed in the second or third schedule, occupational medicine under section 7א, and Clalit's drug list of that date as set out in a section 8(ז) order.",
+  "limits": "All facts concern one service or drug and one day. askedDay is the day asked about, written YYYYMMDD (a valid date). The rule claims nothing before 1 January 1995 (section 71), and for occupational medicine nothing before 1 January 1997, the start of the period in section 7א(d). wordingInForce means this wording of section 7 applied that day; the source does not date its amendments. inSection6Domain means it falls in a domain listed in section 6(a) or added under section 6(b), as the definition of the health services basket requires. The determining date is 1 January 1994 (section 2). A service Clalit gave against a special payment by the member counts. The schedule facts mean the schedule as in force that day details this same service. occupationalMedicineUnderSection7a means it is an occupational medicine service of a kind and scope set under section 7א. removedUnderSection8 means a change under section 8, including a change to the drug list, has taken it out of the basket by that day; continued supply to people who began receiving it earlier is not tested. Services and drugs added later under section 8 also belong to the health services basket but are outside this rule. The conditions and payments that apply, who is entitled (sections 3, 55 and 58), and which body must provide the service (sections 3(c), 69 and 70) are not tested. A false result does not show that the service is outside the basket.",
+  "facts": {
+    "askedDay": "Nat",
+    "wordingInForce": "Bool",
+    "inSection6Domain": "Bool",
+    "clalitGaveMembersOnDeterminingDate": "Bool",
+    "detailedInSecondSchedule": "Bool",
+    "stateGaveIndividualOnDeterminingDate": "Bool",
+    "detailedInThirdSchedule": "Bool",
+    "occupationalMedicineUnderSection7a": "Bool",
+    "drugOnClalitListOnDeterminingDate": "Bool",
+    "detailedInSection8zOrder": "Bool",
+    "removedUnderSection8": "Bool"
+  },
+  "when": "askedDay >= 19950101 and wordingInForce and inSection6Domain and not removedUnderSection8 and ((clalitGaveMembersOnDeterminingDate and detailedInSecondSchedule) or (stateGaveIndividualOnDeterminingDate and detailedInThirdSchedule) or (occupationalMedicineUnderSection7a and askedDay >= 19970101) or (drugOnClalitListOnDeterminingDate and detailedInSection8zOrder))",
+  "requires": "askedDay >= 19950101 and inSection6Domain and not removedUnderSection8",
+  "examples": [
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": true,
+        "detailedInThirdSchedule": true,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": true,
+        "detailedInSection8zOrder": true,
+        "removedUnderSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedDay": 19970101,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": true,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedDay": 19961231,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": true,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 19950101,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "askedDay": 19941231,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": true,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": true,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": true,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": true,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": true,
+        "detailedInSection8zOrder": true,
+        "removedUnderSection8": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": false,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": false,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": true,
+        "detailedInSecondSchedule": true,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "askedDay": 20200301,
+        "wordingInForce": true,
+        "inSection6Domain": true,
+        "clalitGaveMembersOnDeterminingDate": false,
+        "detailedInSecondSchedule": false,
+        "stateGaveIndividualOnDeterminingDate": false,
+        "detailedInThirdSchedule": false,
+        "occupationalMedicineUnderSection7a": false,
+        "drugOnClalitListOnDeterminingDate": false,
+        "detailedInSection8zOrder": false,
+        "removedUnderSection8": false
+      },
+      "supports": false
+    }
+  ]
+}

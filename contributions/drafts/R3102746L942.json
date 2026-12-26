@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L942:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יסיע אדם רכב שעמד או חנה בצד הכביש אלא לאחר שהבטיח כי אפשר להיכנס למסלול התנועה ללא סיכון או הפרעה לעוברי דרך; הוא ייכנס במהירות שאין בה כדי סיכון או הפרעה, לאחר שנתן אות כאמור [[בסימן ח']].",
+  "effect": "הכניסה של הרכב למסלול התנועה אסורה באופן שבו נעשתה.",
+  "limits": "stoodOrParkedAtRoadside מציין רכב שעמד או חנה בצד הכביש, ו-movesOff שהנוהג מסיע אותו למסלול התנועה. ensuredSafeEntry מציין שהנוהג הבטיח מראש שאפשר להיכנס בלי סיכון או הפרעה לעוברי דרך. safeEntrySpeed מציין שמהירות הכניסה אינה יוצרת סיכון או הפרעה. signalGiven מציין שניתן אות לפי סימן ח', שפרטיו אינם נבדקים. די שאחד משלושת התנאים לא התקיים. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "stoodOrParkedAtRoadside": "Bool",
+    "movesOff": "Bool",
+    "ensuredSafeEntry": "Bool",
+    "safeEntrySpeed": "Bool",
+    "signalGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "stoodOrParkedAtRoadside and movesOff and (not ensuredSafeEntry or not safeEntrySpeed or not signalGiven) and not otherArrangement",
+  "requires": "stoodOrParkedAtRoadside and movesOff",
+  "examples": [
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": true,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": true,
+        "signalGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": false,
+        "movesOff": true,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": true,
+        "signalGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": false,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": true,
+        "signalGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": true,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": true,
+        "signalGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": true,
+        "ensuredSafeEntry": false,
+        "safeEntrySpeed": true,
+        "signalGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": true,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": false,
+        "signalGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stoodOrParkedAtRoadside": true,
+        "movesOff": true,
+        "ensuredSafeEntry": true,
+        "safeEntrySpeed": true,
+        "signalGiven": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
