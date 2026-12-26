@@ -1,0 +1,117 @@
+{
+  "source": "R3099035L1643:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "בית המשפט רשאי להורות לנושה המחזיק בנכס מנכסי קופת הנשייה שיש לו לגביו זכות עיכבון, להעביר את הנכס לנאמן, ובלבד שמתקיימים כל אלה",
+  "effect": "The court has authority to order a lien-holding creditor to hand an estate asset to the trustee.",
+  "limits": "Models only subsection (a). Subsection (b), which lets the court order a document handed over without these conditions, is not modeled, so a failed test leaves that route open. Does not decide whether the court will use its discretion, what counts as adequate protection or when an asset is needed. Treats the operation order as the order the section names for each debtor type. Assumes a valid order to open proceedings and that the asset belongs to the estate. Securities and bills of exchange are not modeled.",
+  "facts": {
+    "creditorHoldsLienedEstateAsset": "Bool",
+    "debtorIsCorporation": "Bool",
+    "courtOrderedCorporateOperation": "Bool",
+    "commissionerOrderedBusinessOperation": "Bool",
+    "assetNeededForRehabilitationOrBusiness": "Bool",
+    "adequateProtectionGiven": "Bool"
+  },
+  "when": "creditorHoldsLienedEstateAsset and assetNeededForRehabilitationOrBusiness and adequateProtectionGiven and ((debtorIsCorporation and courtOrderedCorporateOperation) or (not debtorIsCorporation and commissionerOrderedBusinessOperation))",
+  "requires": "adequateProtectionGiven",
+  "examples": [
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": true,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": false,
+        "courtOrderedCorporateOperation": false,
+        "commissionerOrderedBusinessOperation": true,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": true,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": true,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": false,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": false,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": false,
+        "courtOrderedCorporateOperation": false,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": false,
+        "commissionerOrderedBusinessOperation": true,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": true,
+        "debtorIsCorporation": false,
+        "courtOrderedCorporateOperation": true,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorHoldsLienedEstateAsset": false,
+        "debtorIsCorporation": true,
+        "courtOrderedCorporateOperation": true,
+        "commissionerOrderedBusinessOperation": false,
+        "assetNeededForRehabilitationOrBusiness": true,
+        "adequateProtectionGiven": true
+      },
+      "supports": false
+    }
+  ]
+}
