@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L4051:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "של מבוטח או של מי שהיה מבוטח, של הנתבע לשלם דמי ביטוח או של הטוען שהוא מבוטח, נגד המוסד בכל ענין הנוגע לביטוח לפי חוק זה",
+  "effect": "The regional labor court has exclusive jurisdiction over this claim.",
+  "limits": "Models only the item (3) claim type: a claim by an insured, a former insured, a person who must pay insurance dues, or a person alleging to be insured, against the Institute, on an insurance matter under this law. The exclusivity comes from the lead-in of §391(א), not from item (3) alone; the lead-in is assumed to apply and is not fully modeled. Claims under chapter 8 (the carve-out in the lead-in) are represented only by the underChapter8 flag, and the chapter's scope is not checked. Item (2) claims (Institute against insured) and items (4) to (9) are not covered. §391(ב) on age determination is omitted. The draft assumes the claim is a 'תובענה' before a regional labor court as defined in the Labor Court Law, which is not checked. Other courts' jurisdiction, procedural rules, and amendments are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "claimantInsuredOrClaimsToBe": "Bool",
+    "defendantIsInstitute": "Bool",
+    "insuranceMatterUnderLaw": "Bool",
+    "underChapter8": "Bool"
+  },
+  "when": "claimantInsuredOrClaimsToBe and defendantIsInstitute and insuranceMatterUnderLaw and not underChapter8",
+  "requires": "defendantIsInstitute",
+  "examples": [
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": true,
+        "defendantIsInstitute": true,
+        "insuranceMatterUnderLaw": true,
+        "underChapter8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": true,
+        "defendantIsInstitute": false,
+        "insuranceMatterUnderLaw": true,
+        "underChapter8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": true,
+        "defendantIsInstitute": true,
+        "insuranceMatterUnderLaw": false,
+        "underChapter8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": true,
+        "defendantIsInstitute": true,
+        "insuranceMatterUnderLaw": true,
+        "underChapter8": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": false,
+        "defendantIsInstitute": true,
+        "insuranceMatterUnderLaw": true,
+        "underChapter8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": true,
+        "defendantIsInstitute": true,
+        "insuranceMatterUnderLaw": true,
+        "underChapter8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantInsuredOrClaimsToBe": false,
+        "defendantIsInstitute": false,
+        "insuranceMatterUnderLaw": false,
+        "underChapter8": false
+      },
+      "supports": false
+    }
+  ]
+}
