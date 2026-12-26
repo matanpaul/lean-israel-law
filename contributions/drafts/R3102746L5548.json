@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L5548:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יסיע אדם נוסע במונית אלא אם כן הותקן בה מונה והמונה מופעל בה בהתאם לתקנות אלה.",
+  "effect": "Carrying a passenger in a taxi without a meter installed and operated under these regulations is prohibited.",
+  "limits": "Covers only the prohibition in §509(a) on carrying a passenger in a taxi. Assumes 'taxi' has the meaning given in the regulations and that 'operated in accordance with these regulations' can be reduced to a yes/no fact. Does not cover §509(b) (installation position and display visibility), penalties, or enforcement. §510 sets out exceptions and different meter modes for special trips and pre-agreed contract trips, including a 'contract trip' mode. Whether that mode counts as 'operated in accordance with these regulations' is an unresolved reading, so the rule is not tested for those trips. A failed test leaves other grounds open.",
+  "facts": {
+    "vehicleIsTaxi": "Bool",
+    "carriesPassenger": "Bool",
+    "meterInstalled": "Bool",
+    "meterOperated": "Bool"
+  },
+  "when": "vehicleIsTaxi and carriesPassenger and (not meterInstalled or not meterOperated)",
+  "requires": "vehicleIsTaxi",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "carriesPassenger": true,
+        "meterInstalled": true,
+        "meterOperated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "carriesPassenger": true,
+        "meterInstalled": false,
+        "meterOperated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "carriesPassenger": true,
+        "meterInstalled": true,
+        "meterOperated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "carriesPassenger": false,
+        "meterInstalled": false,
+        "meterOperated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": false,
+        "carriesPassenger": true,
+        "meterInstalled": false,
+        "meterOperated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "carriesPassenger": true,
+        "meterInstalled": false,
+        "meterOperated": false
+      },
+      "supports": true
+    }
+  ]
+}
