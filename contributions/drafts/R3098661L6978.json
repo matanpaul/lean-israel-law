@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L6978:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "תותקן במקום המוגן בפני גשם",
+  "effect": "A mailbox system placed in a closed room, or under a roof with its weather-facing sides shielded, meets the rain-protection location condition of item 13.03.",
+  "limits": "Tests only the location condition, not the duty to install or the penalty for breach. Assumes the building has an apartment as item 13.00 defines it, which excludes kibbutz residential rooms, and that boxes meet ת\"י 816. The text gives no standard for protection, so a roof with open sides, wind-driven rain and a partial cover stay open. A false result means only that this item alone does not establish compliance. Local committee practice and later amendments are not modeled.",
+  "facts": {
+    "buildingHasApartment": "Bool",
+    "mailboxesInstalled": "Bool",
+    "insideClosedRoom": "Bool",
+    "roofOverhead": "Bool",
+    "sidesShielded": "Bool"
+  },
+  "when": "buildingHasApartment and mailboxesInstalled and (insideClosedRoom or (roofOverhead and sidesShielded))",
+  "requires": "insideClosedRoom or roofOverhead",
+  "examples": [
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": true,
+        "roofOverhead": true,
+        "sidesShielded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": true,
+        "roofOverhead": false,
+        "sidesShielded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": false,
+        "roofOverhead": true,
+        "sidesShielded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": false,
+        "roofOverhead": true,
+        "sidesShielded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": false,
+        "roofOverhead": false,
+        "sidesShielded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": false,
+        "roofOverhead": false,
+        "sidesShielded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHasApartment": false,
+        "mailboxesInstalled": true,
+        "insideClosedRoom": true,
+        "roofOverhead": true,
+        "sidesShielded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingHasApartment": true,
+        "mailboxesInstalled": false,
+        "insideClosedRoom": true,
+        "roofOverhead": true,
+        "sidesShielded": true
+      },
+      "supports": false
+    }
+  ]
+}
