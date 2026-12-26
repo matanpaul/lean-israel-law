@@ -1,0 +1,79 @@
+{
+  "source": "R2996600L234:12db8892195c5a2eff2f73f1ec3b099bd52421a659d1c4549d54aff0319ce489",
+  "quote": "אזרח ישראלי, או מי שניתנו לו אשרת עולה, תעודת עולה או רישיון לישיבת קבע המתגורר בישראל לפחות שלוש שנים מתוך חמש השנים שקדמו להגשת הבקשה או לפחות שנים עשר חודשים מתוך שמונה עשר החודשים שקדמו להגשת הבקשה",
+  "effect": "The applicant counts as an Israeli resident for an inter-country adoption request.",
+  "limits": "Applies only to the definition of 'תושב ישראל' for inter-country adoption under §28ז(א), not to other sections. Assumes the applicant is an Israeli citizen or holds an oleh certificate, aliyah visa, or permanent residence permit (the bool is a real-world input and is not checked against registry data). The text is ambiguous whether the residence period also applies to Israeli citizens; this draft reads it as applying to both groups. If citizens are exempt, the rule under-supports the effect for them. The years and months are read as aggregate totals inside the look-back windows, not as continuous residence; the text does not say which. The rule does not reject counts above five years or eighteen months; it does not model those inputs at all. The rule does not decide whether the applicant is fit to adopt (§28ח) or whether the association is accredited. A failed test leaves other grounds open.",
+  "facts": {
+    "israeliCitizenOrCertifiedNewcomer": "Bool",
+    "yearsInLastFive": "Nat",
+    "monthsInLastEighteen": "Nat"
+  },
+  "when": "israeliCitizenOrCertifiedNewcomer and (yearsInLastFive >= 3 or monthsInLastEighteen >= 12)",
+  "requires": "israeliCitizenOrCertifiedNewcomer and (yearsInLastFive > 0 or monthsInLastEighteen > 0)",
+  "examples": [
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 3,
+        "monthsInLastEighteen": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 2,
+        "monthsInLastEighteen": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 0,
+        "monthsInLastEighteen": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 0,
+        "monthsInLastEighteen": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 2,
+        "monthsInLastEighteen": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": false,
+        "yearsInLastFive": 5,
+        "monthsInLastEighteen": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 5,
+        "monthsInLastEighteen": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliCitizenOrCertifiedNewcomer": true,
+        "yearsInLastFive": 1,
+        "monthsInLastEighteen": 6
+      },
+      "supports": false
+    }
+  ]
+}
