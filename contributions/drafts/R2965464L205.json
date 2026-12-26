@@ -1,0 +1,87 @@
+{
+  "source": "R2965464L205:c40a0fd76a23c81af3e9de61bba5baf64d333159436ee870bafa09c001dc5425",
+  "quote": "תוך שבעה ימים מיום קבלת הודעה לפי [[תקנה 19(ג)]] רשאים הוריו של ילד להגיש לרשות החינוך המקומית ערר בכתב בנוגע לגן הילדים שאליו נתקבל הילד.",
+  "effect": "A parent's written appeal to the local education authority is timely if filed within seven days of receiving the notice under regulation 19(c).",
+  "limits": "Covers only the filing deadline and form in §21(a), and only for parents (הוריו). Assumes the appeal concerns the kindergarten to which the child was admitted. Does not model how the seven days are counted (whether the day of receipt is excluded), nor whether a late appeal may be accepted for good cause. The content of the §19(c) notice is not in the pinned excerpt and is treated only as a received notice. Does not cover the authority's decision deadline in §21(b), the finality of its decision, or any other appeal route. Oral or non-local-authority filings are treated as not supporting the effect.",
+  "facts": {
+    "isParent": "Bool",
+    "noticeReceived": "Bool",
+    "writtenAppeal": "Bool",
+    "toLocalAuthority": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "isParent and noticeReceived and writtenAppeal and toLocalAuthority and daysSinceNotice <= 7",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": true,
+        "writtenAppeal": true,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": true,
+        "writtenAppeal": true,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": true,
+        "writtenAppeal": true,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "noticeReceived": true,
+        "writtenAppeal": true,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": true,
+        "writtenAppeal": false,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": true,
+        "writtenAppeal": true,
+        "toLocalAuthority": false,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": true,
+        "noticeReceived": false,
+        "writtenAppeal": true,
+        "toLocalAuthority": true,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    }
+  ]
+}
