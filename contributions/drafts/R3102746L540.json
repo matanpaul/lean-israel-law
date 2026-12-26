@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L540:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בדרך המחולקת על ידי שטח הפרדה, ישתמש הנוהג ברכב או בבעל-חיים בצד שמימין לשטח ההפרדה, לא יעבור אותו ולא יעמיד בו רכב או בעל-חיים אלא אם הותר הדבר על-פי תמרור ובמקום שהותר.",
+  "effect": "A driver may not drive across a separation area on a road divided by it, unless a sign permits crossing there.",
+  "limits": "Covers only the crossing (passing over) prohibition in sub-clause (ב). Does not model the keep-right duty, the stopping or parking ban in the same sub-clause, or sub-clause (א) on roads divided lengthwise. Treats 'a sign permits it at this place' as one Bool; the rule's wording ('על-פי תמרור ובמקום שהותר') may require checking the sign's exact scope. Assumes 'שטח הפרדה' and 'כביש' are as defined elsewhere in the regulations (not in this section). 'Crossing' is read as passing over the area. Does not cover roads divided only by a continuous line (sub-clause ג). A failed test leaves other grounds open.",
+  "facts": {
+    "onDividedRoad": "Bool",
+    "drivesVehicleOrAnimal": "Bool",
+    "crossesArea": "Bool",
+    "signPermitsThere": "Bool"
+  },
+  "when": "onDividedRoad and drivesVehicleOrAnimal and crossesArea and not signPermitsThere",
+  "requires": "onDividedRoad",
+  "examples": [
+    {
+      "input": {
+        "onDividedRoad": true,
+        "drivesVehicleOrAnimal": true,
+        "crossesArea": true,
+        "signPermitsThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onDividedRoad": true,
+        "drivesVehicleOrAnimal": true,
+        "crossesArea": true,
+        "signPermitsThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onDividedRoad": true,
+        "drivesVehicleOrAnimal": true,
+        "crossesArea": false,
+        "signPermitsThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onDividedRoad": false,
+        "drivesVehicleOrAnimal": true,
+        "crossesArea": true,
+        "signPermitsThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onDividedRoad": true,
+        "drivesVehicleOrAnimal": false,
+        "crossesArea": true,
+        "signPermitsThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onDividedRoad": true,
+        "drivesVehicleOrAnimal": true,
+        "crossesArea": false,
+        "signPermitsThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onDividedRoad": false,
+        "drivesVehicleOrAnimal": false,
+        "crossesArea": false,
+        "signPermitsThere": false
+      },
+      "supports": false
+    }
+  ]
+}
