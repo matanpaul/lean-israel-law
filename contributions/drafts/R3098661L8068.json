@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L8068:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "השטח המינימלי לאדם באולם לאסיפות בעל צפיפות קהל גבוהה (אולמות הרצאה, אולמות תפילה, יציעים לקהל, מבואות לאולמי אסיפות) - 0.65 מ\"ר",
+  "effect": "The counted number of people satisfies the minimum of 0.65 square metres per person for a high-density assembly hall without fixed seats.",
+  "limits": "Covers only paragraph (2) of item 2.02. Whether the space is a high-density assembly hall is an external classification; the listed uses are not modelled one by one. Halls with fixed seats are excluded on the reading that paragraph (1) governs them by seat count; the text does not say so expressly, and paragraph (1) is not formalized. Area is an external measurement in hundredths of a square metre; the passage does not say how to measure it or which parts to deduct. A positive head count is assumed. Item 3.03 of the second schedule, to which the opening words refer, the exit-based caps of item 2.03 and all other requirements are omitted. A supported result does not mean that this number of people is permitted or that the building complies. An unsupported result only means this sufficient condition is not met.",
+  "facts": {
+    "highDensityAssemblyHall": "Bool",
+    "fixedSeats": "Bool",
+    "areaHundredthsSqm": "Nat",
+    "persons": "Nat"
+  },
+  "when": "highDensityAssemblyHall and not fixedSeats and persons > 0 and persons * 65 <= areaHundredthsSqm",
+  "requires": "persons * 65 <= areaHundredthsSqm",
+  "examples": [
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 6500,
+        "persons": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 6500,
+        "persons": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 6499,
+        "persons": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 65,
+        "persons": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 64,
+        "persons": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": true,
+        "areaHundredthsSqm": 6500,
+        "persons": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": false,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 6500,
+        "persons": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "highDensityAssemblyHall": true,
+        "fixedSeats": false,
+        "areaHundredthsSqm": 20000,
+        "persons": 200
+      },
+      "supports": true
+    }
+  ]
+}
