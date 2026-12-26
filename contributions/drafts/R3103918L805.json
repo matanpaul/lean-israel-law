@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L805:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(1א) על אף האמור בפסקה (1) ובהוראות שנקבעו לפיה, לא בחר הורה לילד זכאי קופת גמל להשקעה או בנק לפי הוראות אותה פסקה בתוך תקופה של שישה חודשים מיום לידתו של ילד זכאי, החל בתום אותה תקופה יופקד וינוהל סכום החיסכון הבסיסי או סכום החיסכון הצבור הכולל, לפי העניין, בקופת גמל להשקעה; האמור בפסקה זו יחול גם לגבי הורה לילד זכאי שלא בחר קופת גמל להשקעה או בנק כאמור והוא הורה לילד זכאי נוסף אחד או יותר שבחר שסכום החיסכון הבסיסי או שסכום החיסכון הצבור הכולל יופקד בעדם בבנק.",
+  "effect": "החיסכון יופקד בקופת גמל להשקעה.",
+  "limits": "נבדקת רק פסקה (1א) שבסעיף קטן (ד). eligibleChild מציין ילד זכאי שמשתלמת בעדו קצבת ילדים. parentChose מציין שההורה בחר קופת גמל להשקעה או בנק בעד אותו ילד בתוך שישה חודשים מלידתו; בחירה בעד ילד אחר אינה נספרת. fullMonthsSinceBirth הוא מספר החודשים המלאים מהלידה ועד היום הנבדק. הסכומים ובחירה מאוחרת אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "eligibleChild": "Bool",
+    "parentChose": "Bool",
+    "fullMonthsSinceBirth": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(eligibleChild and not parentChose and fullMonthsSinceBirth >= 6) and not otherArrangement",
+  "requires": "eligibleChild",
+  "examples": [
+    {
+      "input": {
+        "eligibleChild": true,
+        "parentChose": false,
+        "fullMonthsSinceBirth": 6,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleChild": false,
+        "parentChose": false,
+        "fullMonthsSinceBirth": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChild": true,
+        "parentChose": true,
+        "fullMonthsSinceBirth": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChild": true,
+        "parentChose": false,
+        "fullMonthsSinceBirth": 5,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChild": true,
+        "parentChose": false,
+        "fullMonthsSinceBirth": 7,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleChild": true,
+        "parentChose": false,
+        "fullMonthsSinceBirth": 6,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "source": "R3103918L3580:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "על אף הוראות [[סעיף 345]], מי שהמוסד ביטח אותו על פי בקשתו, יראו כהכנסתו השנתית את ההכנסה כפי שנקבעה בתקנות.",
+  "effect": "הסכום הנבדק הוא הכנסתו השנתית של המבוטח.",
+  "limits": "insuredAtOwnRequest מציין מי שהמוסד ביטח על פי בקשתו. annualIncomeUsed הוא הסכום הנבדק ו-regulationIncome ההכנסה השנתית שנקבעה בתקנות למבוטח כזה, שניהם בשקלים חדשים. ההכנסה בפועל לפי סעיף 345 אינה קובעת כאן. תנאי הביטוח ברשות אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredAtOwnRequest": "Bool",
+    "annualIncomeUsed": "Nat",
+    "regulationIncome": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredAtOwnRequest and annualIncomeUsed == regulationIncome) and not otherArrangement",
+  "requires": "insuredAtOwnRequest",
+  "examples": [
+    {
+      "input": {
+        "insuredAtOwnRequest": true,
+        "annualIncomeUsed": 30000,
+        "regulationIncome": 30000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredAtOwnRequest": false,
+        "annualIncomeUsed": 30000,
+        "regulationIncome": 30000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAtOwnRequest": true,
+        "annualIncomeUsed": 30001,
+        "regulationIncome": 30000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAtOwnRequest": true,
+        "annualIncomeUsed": 29999,
+        "regulationIncome": 30000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredAtOwnRequest": true,
+        "annualIncomeUsed": 30000,
+        "regulationIncome": 30000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

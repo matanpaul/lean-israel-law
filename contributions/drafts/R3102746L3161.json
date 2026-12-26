@@ -1,0 +1,189 @@
+{
+  "source": "R3102746L3161:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) נכה ישלם אגרת רישיון רכב כמפורט [[בתוספת הראשונה]] בעבור רכב אחד שנתקיימו בו כל אלה:\n:: (1) הרכב הוא רכב נוסעים פרטי, רכב מסחרי שמשקלו הכולל אינו עולה על 5,000 ק\"ג, אוטובוס זעיר פרטי או אופנוע;\n:: (2) הוא רשום על שם אחד או יותר מאלה בלבד: על שמו, על שם בן זוגו, על שם האפוטרופוס שלו, על שם האומן שלו כהגדרתו [[בחוק אומנה לילדים, התשע\"ו-2016]] או על שם חברת החכר, ובלבד שהציג הסכם חכירה שבו הוא רשום כחוכר הרכב, וההחכר על פי ההסכם הוא החכר מימון; לעניין זה, \"החכר מימון\" - החכר על פי הסכם שבו נקבע כי השירות היחיד שנותן המחכיר לחוכר תמורת דמי החכירה, הוא זכות השימוש ברכב;\n:: (3) הוא אינו משמש לצורכי עסק או מסחר.",
+  "effect": "הנכה משלם בעד הרכב אגרת רישיון לפי הוראת הנכים.",
+  "limits": "נבדקת רק תקנת משנה (א). disabledPerson מציין נכה כמשמעותו בתקנות. singleVehicle מציין שההטבה מבוקשת לרכב אחד. privateCar מציין רכב נוסעים פרטי, minibusOrMotorcycle אוטובוס זעיר פרטי או אופנוע, ו-commercialVehicle רכב מסחרי שמשקלו הכולל grossKg עד 5,000 ק\"ג. registeredAsRequired מציין רישום רק על שם מי שמנוי בפסקה (2), כולל תנאי החכר המימון. businessUse מציין שימוש לעסק או למסחר. גובה האגרה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "disabledPerson": "Bool",
+    "singleVehicle": "Bool",
+    "privateCar": "Bool",
+    "minibusOrMotorcycle": "Bool",
+    "commercialVehicle": "Bool",
+    "grossKg": "Nat",
+    "registeredAsRequired": "Bool",
+    "businessUse": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(disabledPerson and singleVehicle and (privateCar or minibusOrMotorcycle or (commercialVehicle and grossKg <= 5000)) and registeredAsRequired and not businessUse) and not otherArrangement",
+  "requires": "disabledPerson",
+  "examples": [
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabledPerson": false,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": false,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": false,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": false,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": false,
+        "minibusOrMotorcycle": true,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": false,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": true,
+        "grossKg": 5000,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": false,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": true,
+        "grossKg": 5001,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": false,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": true,
+        "grossKg": 4999,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 5001,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disabledPerson": true,
+        "singleVehicle": true,
+        "privateCar": true,
+        "minibusOrMotorcycle": false,
+        "commercialVehicle": false,
+        "grossKg": 1500,
+        "registeredAsRequired": true,
+        "businessUse": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

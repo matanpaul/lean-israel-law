@@ -1,0 +1,187 @@
+{
+  "source": "R2931004L239:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "השר, או מי שהוא הסמיך לכך, רשאי לאשר הפעלת שירותי רווחה על בסיס ניסיוני לבחינת תועלתם, ובלבד שעלות הפעלתם הכוללת לא תעלה על 5% מהתקציב למתן שירותי הרווחה כהגדרתו [[בסעיף 27]].",
+  "effect": "Tests whether an approval to run welfare services on an experimental basis is within §36: the right approver, an experimental run to examine their benefit, and total operating cost of at most 5% of the welfare services budget.",
+  "limits": "Sufficient condition for one approval. A false result only means this rule does not establish that the approval is within §36. All facts concern that approval and the services it covers. approverIsMinister is the Minister of Welfare and Social Security; approverAuthorisedByMinister means the Minister authorised this approver to give such approvals. servicesUnderThisLaw means welfare services under this Law (§1). onExperimentalBasis means these services are to run as an experiment, and toExamineBenefit means the purpose of that run is to examine their benefit. includesExcludedDayCare means the approval reaches the rehabilitation day-care service that a toddler with a disability is entitled to under the Rehabilitation Day Care Law, which §38 takes out of this Law. Amounts are in new shekels. totalCostNis is the whole operating cost, over their full running time, of all services approved on an experimental basis under §36, including these. The text does not say whether the 5% is counted per approval or together, or per year or over the whole run; this model takes the stricter reading on both points. servicesBudgetNis is the budget for giving welfare services as defined in §27, for the budget year of the approval, not the whole Welfare Ministry budget. A later fall in that budget is not tested. approvalDay and commencementDay (§42: 18 months after publication; date not in the source) are day numbers counted from one common origin date. Whether approval may be given before commencement is not decided, so the rule claims nothing then. Phased provision (§43) and the funding framework (§4) are otherwise not modeled. Fictional inputs only.",
+  "facts": {
+    "approverIsMinister": "Bool",
+    "approverAuthorisedByMinister": "Bool",
+    "servicesUnderThisLaw": "Bool",
+    "includesExcludedDayCare": "Bool",
+    "onExperimentalBasis": "Bool",
+    "toExamineBenefit": "Bool",
+    "totalCostNis": "Nat",
+    "servicesBudgetNis": "Nat",
+    "approvalDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "(approverIsMinister or approverAuthorisedByMinister) and servicesUnderThisLaw and not includesExcludedDayCare and onExperimentalBasis and toExamineBenefit and totalCostNis * 20 <= servicesBudgetNis and approvalDay >= commencementDay",
+  "requires": "totalCostNis * 20 <= servicesBudgetNis and onExperimentalBasis and toExamineBenefit",
+  "examples": [
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 5000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 5000001,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": false,
+        "approverAuthorisedByMinister": true,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsMinister": false,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": false,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": true,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": false,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": false,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1200,
+        "commencementDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 1000,
+        "commencementDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsMinister": true,
+        "approverAuthorisedByMinister": false,
+        "servicesUnderThisLaw": true,
+        "includesExcludedDayCare": false,
+        "onExperimentalBasis": true,
+        "toExamineBenefit": true,
+        "totalCostNis": 4000000,
+        "servicesBudgetNis": 100000000,
+        "approvalDay": 999,
+        "commencementDay": 1000
+      },
+      "supports": false
+    }
+  ]
+}

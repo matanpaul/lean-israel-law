@@ -1,0 +1,117 @@
+{
+  "source": "R3085783L592:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "(ב) יבואן מסחרי –\n:: (1) ימסור למנהל, לא יאוחר מ־31 ביולי בכל שנה, או – אם המנהל אישר לו זאת – לא יאוחר מ־31 בדצמבר, אישור רואה חשבון המבוסס על דוחות כספיים מבוקרים לגבי השנה שקדמה למועד הגשת האישור, המעיד כי יש בידו הון עצמי כאמור בתנאים למתן רישיונו לפי חוק זה וכי הוא עומד בעקרון עסק חי;\n:: (2) ידווח למנהל על כל אירוע שעלול, לדעת רואה חשבון, להביא לירידה בהון העצמי הנדרש ממנו לפי חוק זה או לפגיעה בעקרון עסק חי; חלה ירידה בהון העצמי כאמור, רשאי המנהל לאפשר לו להשלים את ההון העצמי המזערי הנדרש בתוך 30 ימי עבודה ממועד הדיווח, או להעמיד ערבות בנקאית או ערבות מנותן ערבות אחר, בגובה ההון העצמי הנדרש עד להשלמת ההון העצמי; דיווח לפי פסקה זו יימסר בהקדם האפשרי ולא יאוחר משבעה ימים לאחר המועד שבו נודע ליבואן על אירוע כאמור.",
+  "effect": "היבואן המסחרי איחר בדיווח למנהל על האירוע.",
+  "limits": "נבדקת רק פסקה (2) של סעיף קטן (ב). commercialImporter מציין יבואן מסחרי. mayReduceEquity ו-mayHarmGoingConcern מציינים שהאירוע עלול, לדעת רואה חשבון, להביא לירידה בהון העצמי הנדרש או לפגיעה בעקרון עסק חי; די באחד. reported מציין שהדיווח נמסר עד היום הנבדק. daysSinceKnown הוא מספר הימים מאז שנודע ליבואן; המועד האחרון הוא שבעה. החובה לדווח מוקדם ככל האפשר, השלמת ההון ושאר הדיווחים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "commercialImporter": "Bool",
+    "mayReduceEquity": "Bool",
+    "mayHarmGoingConcern": "Bool",
+    "reported": "Bool",
+    "daysSinceKnown": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(commercialImporter and (mayReduceEquity or mayHarmGoingConcern) and not reported and daysSinceKnown > 7) and not otherArrangement",
+  "requires": "commercialImporter",
+  "examples": [
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialImporter": false,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": false,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": true,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": false,
+        "mayHarmGoingConcern": true,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 7,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 6,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 9,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialImporter": true,
+        "mayReduceEquity": true,
+        "mayHarmGoingConcern": false,
+        "reported": false,
+        "daysSinceKnown": 8,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

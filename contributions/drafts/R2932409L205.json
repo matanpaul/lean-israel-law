@@ -1,0 +1,107 @@
+{
+  "source": "R2932409L205:6dc31212ffce730ef91d333b690cb18b1e32a3c5e0d33e4b3a54b5474fe816e2",
+  "quote": "תיעשה תוך היוון (קפיטליזציה) של קצבאות בהתאם לתקנות שהותקנו לפי [[#333|סעיף 70 לחוק]] ולפי שער החליפין הרשמי להעברת כספים על ידי מי שאינו תושב ישראל לתושב ישראל",
+  "effect": "Tests whether a determination of the difference under regulation 35 departs from the method in regulation 36: capitalising a pension under the regulations made under section 70 of the law, or converting at the official exchange rate for transfers of money by a non-resident of Israel to a resident of Israel.",
+  "limits": "All facts concern one determination for one worker and one injury. determinationForReg35Difference means it determines the difference the Institute owes a worker abroad under regulation 35. partBPensionInDetermination means a pension under part B of the law enters that determination; whether a periodic payment under foreign law must be capitalised in the same way is left open. pensionCapitalisedUnderSection70Regulations means that pension was capitalised as those regulations provide; their content is not in the source. currencyConversionNeeded means an amount in the determination has to be converted from one currency to another. officialNonResidentToResidentRateUsed means the conversion used the official rate the text describes, not a market rate or a rate for transfers in another direction. The day whose rate applies is not stated, and what rate answers that description today is not checked. False does not mean the determination or its amount is correct. The text states no commencement date; current validity is not checked.",
+  "facts": {
+    "determinationForReg35Difference": "Bool",
+    "partBPensionInDetermination": "Bool",
+    "pensionCapitalisedUnderSection70Regulations": "Bool",
+    "currencyConversionNeeded": "Bool",
+    "officialNonResidentToResidentRateUsed": "Bool"
+  },
+  "when": "determinationForReg35Difference and ((partBPensionInDetermination and not pensionCapitalisedUnderSection70Regulations) or (currencyConversionNeeded and not officialNonResidentToResidentRateUsed))",
+  "requires": "determinationForReg35Difference and (partBPensionInDetermination or currencyConversionNeeded)",
+  "examples": [
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": true,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": true,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": false,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": true,
+        "currencyConversionNeeded": false,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": false,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": true,
+        "partBPensionInDetermination": false,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "determinationForReg35Difference": false,
+        "partBPensionInDetermination": true,
+        "pensionCapitalisedUnderSection70Regulations": false,
+        "currencyConversionNeeded": true,
+        "officialNonResidentToResidentRateUsed": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L2886:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "משולמת גמלה, ולפני תשלומה שולמו על חשבון אותה גמלה מקדמה או תשלום אחר שיש לנכות מהגמלה (בסעיף זה - מקדמה), תנוכה המקדמה, אם חלף חודש קלנדרי מלא מהחודש שבו שולמה המקדמה, כשהיא מעודכנת בשיעור שבו עלה המדד שפורסם לאחרונה לפני החודש שבו מבוצע הניכוי לעומת המדד שפורסם לאחרונה בחודש שבו שולמה המקדמה, ולגבי ניכוי לפי [[סעיף 114]] - לעומת המדד שפורסם לאחרונה לפני החודש שבו נעשה הנכה זכאי לקצבה.",
+  "effect": "יש לנכות את המקדמה כשהיא מעודכנת לפי עליית המדד.",
+  "limits": "benefitPaid מציין שמשולמת גמלה. advanceOnAccount מציין שלפני התשלום שולמו על חשבון אותה גמלה מקדמה או תשלום אחר, ו-mustBeDeducted שיש לנכות אותם ממנה. fullCalendarMonths הוא מספר החודשים הקלנדריים המלאים שחלפו מהחודש שבו שולמה המקדמה; נדרש אחד לפחות. indexRose מציין שהמדד עלה בתקופה הקובעת. הנוסח אינו אומר במפורש כיצד מנכים מקדמה כשלא חלף חודש מלא, והכלל אינו מכריע בכך. מדד הבסיס המיוחד לניכוי לפי סעיף 114 נבדק מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitPaid": "Bool",
+    "advanceOnAccount": "Bool",
+    "mustBeDeducted": "Bool",
+    "fullCalendarMonths": "Nat",
+    "indexRose": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitPaid and advanceOnAccount and mustBeDeducted and fullCalendarMonths >= 1 and indexRose) and not otherArrangement",
+  "requires": "benefitPaid and advanceOnAccount",
+  "examples": [
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaid": false,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": false,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": false,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 1,
+        "indexRose": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 0,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 2,
+        "indexRose": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaid": true,
+        "advanceOnAccount": true,
+        "mustBeDeducted": true,
+        "fullCalendarMonths": 1,
+        "indexRose": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

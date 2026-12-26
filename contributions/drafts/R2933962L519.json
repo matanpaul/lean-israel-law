@@ -1,0 +1,231 @@
+{
+  "source": "R2933962L519:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "הגיש מפעיל של מעון יום לפעוטות שפעל ערב מועד ההחלה בקשה לקבלת רישיון הפעלה בתוך תקופה שקבע השר, יהיה המפעיל רשאי להמשיך ולהפעיל את מעון היום לפעוטות גם לאחר מועד ההחלה עד למתן החלטת הממונה בבקשה כאמור.",
+  "effect": "Tests whether section 77(a) lets this operator keep running this toddler day care on the tested day, after the application date and despite the licence requirement of section 4(a), while the operator's licence application is still undecided.",
+  "limits": "All facts concern one operator, one toddler day care and that operator's operating-licence application for it. operatorRanThisDaycareOnEve refers to the eve of the application date set for this day care. All day inputs are calendar days on one shared scale: applicationDateDay is that application date (set in regulations, not in the source); periodFirstDay and periodLastDay are the first and effective last day of the period the Minister set, which is not in the source; applicationFiledDay is the day the application was actually filed. Only days after the application date are claimed; the date itself is left open. A day before the filing is not supported. supervisorDecidedByTestedDay is true once the supervisor has given a decision on this application, including on the tested day itself, which is a cautious reading of 'until'. closureOrderInForce means an administrative or judicial closure or use-restriction order under sections 32 to 34 in force against this day care on the tested day; section 77(a) overrides only section 4(a). excludedUnderSection61 covers section 61(a) and (b). A false result does not say that running the day care is unlawful: a licence, a temporary licence or an initial approval may apply. Not modelled: other legal duties while operating, and the exemption regulations under section 77(b) to (d).",
+  "facts": {
+    "excludedUnderSection61": "Bool",
+    "operatorRanThisDaycareOnEve": "Bool",
+    "periodFirstDay": "Nat",
+    "periodLastDay": "Nat",
+    "applicationFiledDay": "Nat",
+    "applicationDateDay": "Nat",
+    "testedDay": "Nat",
+    "supervisorDecidedByTestedDay": "Bool",
+    "closureOrderInForce": "Bool"
+  },
+  "when": "not excludedUnderSection61 and operatorRanThisDaycareOnEve and applicationFiledDay >= periodFirstDay and applicationFiledDay <= periodLastDay and testedDay >= applicationFiledDay and testedDay > applicationDateDay and not supervisorDecidedByTestedDay and not closureOrderInForce",
+  "requires": "testedDay > applicationDateDay and applicationFiledDay <= periodLastDay and not supervisorDecidedByTestedDay",
+  "examples": [
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": true,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": false,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 100,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 99,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 250,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 251,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 201,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 200,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 180,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 230,
+        "applicationDateDay": 200,
+        "testedDay": 210,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 230,
+        "applicationDateDay": 200,
+        "testedDay": 230,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": true,
+        "closureOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 260,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedUnderSection61": false,
+        "operatorRanThisDaycareOnEve": true,
+        "periodFirstDay": 100,
+        "periodLastDay": 250,
+        "applicationFiledDay": 150,
+        "applicationDateDay": 200,
+        "testedDay": 900,
+        "supervisorDecidedByTestedDay": false,
+        "closureOrderInForce": false
+      },
+      "supports": true
+    }
+  ]
+}

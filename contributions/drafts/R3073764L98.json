@@ -1,0 +1,287 @@
+{
+  "source": "R3073764L98:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "(א) מי שנדון למאסר בשל עבירת רצח או ניסיון לרצח בנסיבות טרור לא יהיה זכאי לגמלה המשולמת לפי חוק זה, הוא לא יובא בחשבון כבן זוג לעניין גמלה לפי חוק זה, למעט לעניין [[סעיף 11]], ובן זוגו לא ייחשב הורה עצמאי לעניין חוק זה.\n: (ב) על מי ששוחרר ממאסר במסגרת שחרור שבויים ישראליים או משא ומתן מדיני לאחר שהורשע בעבירת ביטחון ונגזרו עליו עשר שנות מאסר לפחות, יחולו הוראות סעיף קטן (א) עד תום תקופת המאסר שנגזרה עליו.",
+  "effect": "Unless the Institute has accepted non-terror circumstances, a person is not entitled to a benefit under this Law on a day when section 3C applies and the person has been sentenced to imprisonment for murder or attempted murder in terror circumstances. The same holds, until the imposed term ends, for a person released in a release of Israeli captives or political negotiations after conviction of a security offence with at least ten years' imprisonment.",
+  "limits": "Tests only that the convicted person is not entitled. The other effects of section 3C(a), not counting the person as a spouse except for section 11 and the partner not being a single parent, are not tested, nor is payment to a partner under section 6(e)(2). A false result does not mean the person is entitled. All facts are about one person, the one whose benefit is tested, and one day. sectionApplies means the amendment that added section 3C was in force on the benefit day and applies to this person's sentence and release; the staged text gives no commencement or transition rule. benefitDay and termLastDay are calendar dates written yyyymmdd; benefits are monthly and the treatment of a part month is not tested. sentencedTerrorMurder means that by the benefit day the person had been sentenced to imprisonment for murder or attempted murder in terror circumstances. releasedInCaptiveRelease and releasedInPoliticalTalks mean that by the benefit day the person had been released from imprisonment in that framework. securityOffence means the person was convicted of a security offence before that release. The offence terms are defined in section 326 of the National Insurance Law, which this rule does not restate. nonTerrorAccepted means the case concerns a security terror offence sentenced in a military court and the Institute was persuaded that it was committed in non-terror circumstances, under section 21A(2) of this Law read with sections 326(g) and 326A(d) of the National Insurance Law; the rule then claims nothing. Whether section 21A(2) also carries over the delay of payment while a judgment is not final, in section 326(e), is not modelled. securityTermYears is the whole years of imprisonment imposed for the security offence, rounded down, and termLastDay is the last day of that imposed term, not the day of release. Life sentences, commutations and the adding up of several sentences are not modelled. One reading is left open: a person sentenced for terror murder or attempt who was released in such a release after a security term of at least ten years that has since ended. Section 3C(a) sets no end date, while section 3C(b) applies it to released prisoners only until the term ends, so the rule claims nothing for that person after the term.",
+  "facts": {
+    "sectionApplies": "Bool",
+    "nonTerrorAccepted": "Bool",
+    "benefitDay": "Nat",
+    "sentencedTerrorMurder": "Bool",
+    "releasedInCaptiveRelease": "Bool",
+    "releasedInPoliticalTalks": "Bool",
+    "securityOffence": "Bool",
+    "securityTermYears": "Nat",
+    "termLastDay": "Nat"
+  },
+  "when": "sectionApplies and not nonTerrorAccepted and (sentencedTerrorMurder and not ((releasedInCaptiveRelease or releasedInPoliticalTalks) and securityOffence and securityTermYears >= 10 and benefitDay > termLastDay) or (releasedInCaptiveRelease or releasedInPoliticalTalks) and securityOffence and securityTermYears >= 10 and benefitDay <= termLastDay)",
+  "requires": "sectionApplies and not nonTerrorAccepted and (sentencedTerrorMurder or benefitDay <= termLastDay)",
+  "examples": [
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 0,
+        "termLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": false,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 0,
+        "termLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": true,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 0,
+        "termLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": true,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": true,
+        "securityOffence": true,
+        "securityTermYears": 15,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 0,
+        "termLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 10,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": true,
+        "securityOffence": true,
+        "securityTermYears": 15,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320101,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 10,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 10,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 9,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 12,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": false,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 12,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20260601,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 20,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320101,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 20,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 10,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": true,
+        "securityOffence": true,
+        "securityTermYears": 20,
+        "termLastDay": 20320101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 9,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": true,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": false,
+        "securityTermYears": 12,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionApplies": true,
+        "nonTerrorAccepted": false,
+        "benefitDay": 20320102,
+        "sentencedTerrorMurder": true,
+        "releasedInCaptiveRelease": false,
+        "releasedInPoliticalTalks": false,
+        "securityOffence": true,
+        "securityTermYears": 12,
+        "termLastDay": 20320101
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "source": "R3082725L346:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(ג) לא נמצא מקום לכל אותם נוסעים או טובין, תהיה עדיפות לנוסעים שרכשו כרטיסיהם למרחק הגדול ביותר, ומבין הנוסעים שרכשו כרטיסים למרחק אחד תהא עדיפות לפי סדר הרכישה; והוא הדין לענין טובין.\n: (ד) לחיילים בתפקיד, לשקי דואר ולדברי דואר תהיה עדיפות על פני הציבור להסעה במסילה, ללא התחשבות במרחק או בסדר האמורים בסעיף קטן (ג).",
+  "effect": "Tests whether, when a train has no room for all its passengers, passenger A comes ahead of passenger B. That is so if A is a soldier on duty and B is not, or if neither is, both bought tickets, and A's ticket is for a longer distance, or for the same distance and bought earlier.",
+  "limits": "All facts are about two different people, A and B, who each want a place on the same particular train. A soldier on duty is a soldier who is on duty for this journey; anyone else, including a soldier off duty, is treated as the public. The ticket facts and numbers matter only between two members of the public. aTicketDistance and bTicketDistance are the distances for which each ticket was bought, in the same unit. aPurchaseSequence and bPurchaseSequence are the places of the two purchases in one time order, counted from the first sale; a lower number is earlier. The order of purchase is read as earlier buyer first. §18(ד) states no ticket condition, so none is tested for a soldier. Between two soldiers on duty the rule claims nothing, because the text does not say whether the §18(ג) order applies between them. Mail bags and mail items also have priority over the public (§18(ד)), and §18(ג) applies the same order to goods, which here include parcels and live animals (§18(א)); neither is modelled. Coming ahead of B does not show that A gets a place. The §18(ב) condition on which fares are taken, and any remedy for breaking it, is not tested. §46ב applies the Ordinance to local railways with changes required by the line's features, which are not tested. Assumes the current wording was in force at the time; commencement dates are not in this source. A false result does not show that B comes ahead of A.",
+  "facts": {
+    "aAndBSeekPlacesOnTheSameTrain": "Bool",
+    "trainHasNoRoomForAllPassengers": "Bool",
+    "aIsSoldierOnDuty": "Bool",
+    "bIsSoldierOnDuty": "Bool",
+    "aAndBEachBoughtTicketForThatTrain": "Bool",
+    "aTicketDistance": "Nat",
+    "bTicketDistance": "Nat",
+    "aPurchaseSequence": "Nat",
+    "bPurchaseSequence": "Nat"
+  },
+  "when": "aAndBSeekPlacesOnTheSameTrain and trainHasNoRoomForAllPassengers and not bIsSoldierOnDuty and (aIsSoldierOnDuty or (aAndBEachBoughtTicketForThatTrain and (aTicketDistance > bTicketDistance or (aTicketDistance == bTicketDistance and aPurchaseSequence < bPurchaseSequence))))",
+  "requires": "trainHasNoRoomForAllPassengers and not bIsSoldierOnDuty and (aIsSoldierOnDuty or aTicketDistance >= bTicketDistance)",
+  "examples": [
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 50,
+        "bTicketDistance": 30,
+        "aPurchaseSequence": 9,
+        "bPurchaseSequence": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 31,
+        "bTicketDistance": 30,
+        "aPurchaseSequence": 9,
+        "bPurchaseSequence": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 30,
+        "bTicketDistance": 50,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 40,
+        "bTicketDistance": 40,
+        "aPurchaseSequence": 3,
+        "bPurchaseSequence": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 40,
+        "bTicketDistance": 40,
+        "aPurchaseSequence": 4,
+        "bPurchaseSequence": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 40,
+        "bTicketDistance": 40,
+        "aPurchaseSequence": 3,
+        "bPurchaseSequence": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": true,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 10,
+        "bTicketDistance": 60,
+        "aPurchaseSequence": 8,
+        "bPurchaseSequence": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": true,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": false,
+        "aTicketDistance": 10,
+        "bTicketDistance": 60,
+        "aPurchaseSequence": 8,
+        "bPurchaseSequence": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": true,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 60,
+        "bTicketDistance": 10,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": true,
+        "bIsSoldierOnDuty": true,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 60,
+        "bTicketDistance": 10,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": false,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 50,
+        "bTicketDistance": 30,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": false,
+        "aIsSoldierOnDuty": true,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 10,
+        "bTicketDistance": 60,
+        "aPurchaseSequence": 8,
+        "bPurchaseSequence": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": false,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": true,
+        "aTicketDistance": 50,
+        "bTicketDistance": 30,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aAndBSeekPlacesOnTheSameTrain": true,
+        "trainHasNoRoomForAllPassengers": true,
+        "aIsSoldierOnDuty": false,
+        "bIsSoldierOnDuty": false,
+        "aAndBEachBoughtTicketForThatTrain": false,
+        "aTicketDistance": 50,
+        "bTicketDistance": 30,
+        "aPurchaseSequence": 1,
+        "bPurchaseSequence": 2
+      },
+      "supports": false
+    }
+  ]
+}

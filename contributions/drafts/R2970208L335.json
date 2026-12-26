@@ -1,0 +1,87 @@
+{
+  "source": "R2970208L335:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "טיפולי הפריה חוץ-גופית.",
+  "effect": "Tests whether informed consent to a patient's in vitro fertilisation treatment must be given in a written document that summarises the explanation given to the patient. This is First Schedule item 5 applied through section 14(b).",
+  "limits": "Tests only the form of consent, not whether it is informed (section 13), the patient's capacity, who may consent for the patient, or whether treatment may go ahead. False does not mean that no consent or record is needed: a patient prevented from consenting in writing consents before two witnesses with a written record (section 14(c)); in a medical emergency consent may be oral and recorded soon after (section 14(d)), and section 15(3) has its own rule for urgent treatment without consent. Other law may add requirements (section 29(1)). Only the pinned Schedule is tested (the Minister may change it, section 31); the source gives no commencement dates for later amendments. Does not decide whose consent an in vitro fertilisation procedure needs. Facts: inVitroFertilisation is whether the proposed treatment of this patient is in vitro (outside the body) fertilisation treatment, not another fertility treatment; monthsFromPublication is completed months from the day the Law was published to the day of consent (commencement is three months, section 36; the publication date is not in the source); medicalEmergency is whether that patient is then in a medical emergency as section 2 defines it; preventedFromWritingConsent is whether that patient is prevented from giving informed consent in writing; givenOverObjectionUnderSection15 is whether this treatment is given against that patient's will with ethics committee approval under section 15(2).",
+  "facts": {
+    "monthsFromPublication": "Nat",
+    "inVitroFertilisation": "Bool",
+    "medicalEmergency": "Bool",
+    "preventedFromWritingConsent": "Bool",
+    "givenOverObjectionUnderSection15": "Bool"
+  },
+  "when": "monthsFromPublication >= 3 and inVitroFertilisation and not medicalEmergency and not preventedFromWritingConsent and not givenOverObjectionUnderSection15",
+  "requires": "inVitroFertilisation and not medicalEmergency",
+  "examples": [
+    {
+      "input": {
+        "monthsFromPublication": 12,
+        "inVitroFertilisation": true,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 3,
+        "inVitroFertilisation": true,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsFromPublication": 2,
+        "inVitroFertilisation": true,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 12,
+        "inVitroFertilisation": false,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 12,
+        "inVitroFertilisation": true,
+        "medicalEmergency": true,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 12,
+        "inVitroFertilisation": true,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": true,
+        "givenOverObjectionUnderSection15": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsFromPublication": 12,
+        "inVitroFertilisation": true,
+        "medicalEmergency": false,
+        "preventedFromWritingConsent": false,
+        "givenOverObjectionUnderSection15": true
+      },
+      "supports": false
+    }
+  ]
+}

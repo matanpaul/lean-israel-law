@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L951:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "כביש שנחסם או שנשאר בו מקום לתנועה בכיוון אחד בלבד, יציית עובר דרך לסימון הניתן על-ידי שוטר, אתת או תמרור; לא היה בו אחד מאלה יתן עובר דרך שנתיב תנועתו נחסם, זכות קדימה לבא כנגדו.",
+  "effect": "עובר הדרך שנתיבו נחסם חייב לתת זכות קדימה לבא כנגדו.",
+  "limits": "roadwayBlocked מציין כביש שנחסם, ו-onlyOneDirectionPassable כביש שנשאר בו מקום לתנועה בכיוון אחד בלבד. ownLaneBlocked מציין שנתיב התנועה של עובר הדרך הזה הוא שנחסם, ו-oncomingRoadUser שיש מי שבא כנגדו. officerSignallerOrSign מציין שוטר, אתת או תמרור במקום; אז יש לציית לסימון שלהם וברירת המחדל אינה חלה. כשנתיבי שני הצדדים נחסמו הנוסח אינו מכריע ביניהם, והמצב הזה מסומן ב-otherArrangement. otherArrangement מציין הוראה גוברת או פטור, למשל הוראת שוטר (תקנה 23), תמרור או סימון שונה, פטור לרכב ביטחון (תקנה 94), פטור לעוסקים בתיקון דרך (תקנה 167) או פטור של המפקח הארצי על התעבורה (תקנה 16(2)), לפי העניין; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "roadwayBlocked": "Bool",
+    "onlyOneDirectionPassable": "Bool",
+    "ownLaneBlocked": "Bool",
+    "oncomingRoadUser": "Bool",
+    "officerSignallerOrSign": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(roadwayBlocked or onlyOneDirectionPassable) and ownLaneBlocked and oncomingRoadUser and not officerSignallerOrSign and not otherArrangement",
+  "requires": "ownLaneBlocked and oncomingRoadUser and not officerSignallerOrSign",
+  "examples": [
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": true,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": false,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": true,
+        "ownLaneBlocked": false,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": true,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": false,
+        "officerSignallerOrSign": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": true,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadwayBlocked": true,
+        "onlyOneDirectionPassable": false,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadwayBlocked": false,
+        "onlyOneDirectionPassable": true,
+        "ownLaneBlocked": true,
+        "oncomingRoadUser": true,
+        "officerSignallerOrSign": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

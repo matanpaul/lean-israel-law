@@ -1,0 +1,247 @@
+{
+  "source": "R2933962L396:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "נמסרה למפר התראה מינהלית לפי הוראות [[סימן זה]] והמפר חזר והפר את ההוראה שבשלה נמסרה לו ההתראה, בתוך שנתיים מיום מסירת ההתראה, יראו את ההפרה הנוספת כאמור כהפרה חוזרת לעניין [[סעיף 42(ב)]], והממונה ימסור למפר הודעה על כוונת חיוב בשל ההפרה החוזרת",
+  "effect": "Tests whether a new breach of the warned provision by the same violator, within two years of the delivery of an administrative warning, is treated under section 50(b) as a repeat violation for section 42(b), so that the officer is to deliver a notice of intent to charge for it.",
+  "limits": "Tests only subsection (b); the continuing violation of subsection (a) is not tested. All facts concern one violator, one warning, the provision that warning was about and one new breach. The officer is the sanctions officer of section 36. warningDeliveredToViolatorUnderChapter7: an administrative warning under Chapter 7, Sign B was delivered to this violator. warningCancelled: the officer cancelled it under section 49(b) or a court did; treating a cancelled warning as no warning is a reading, and a pending request or petition is not treated as a cancellation. warnedBreachEndedBeforeNewBreach separates a new breach from one that simply went on. indictmentFiledForNewBreach reflects section 54(c). warningDay, newBreachDay and twoYearLastDay are day numbers on one shared count: the day the warning was delivered, the day of the new breach, and the last day of the two calendar years counted from the delivery day, worked out by the caller and 730 or 731 days after warningDay. A new breach on the delivery day itself is not claimed. Chapter 7 starts one year after the first regulations under section 7 came into force (section 74); that day is not in the source, so chapter7InForceOnWarningDay is an input. dayCareExcludedBySection61: the day care concerned falls within section 61(a) or (b). Not modelled: whether the warning was properly issued under section 48, the amount added under section 42(b), and a repeat violation that follows an earlier sanction or conviction under that section. A false result does not mean that the breach is not a repeat violation.",
+  "facts": {
+    "chapter7InForceOnWarningDay": "Bool",
+    "dayCareExcludedBySection61": "Bool",
+    "warningDeliveredToViolatorUnderChapter7": "Bool",
+    "warningCancelled": "Bool",
+    "warnedBreachEndedBeforeNewBreach": "Bool",
+    "sameViolatorBreachedWarnedProvisionAgain": "Bool",
+    "indictmentFiledForNewBreach": "Bool",
+    "warningDay": "Nat",
+    "newBreachDay": "Nat",
+    "twoYearLastDay": "Nat"
+  },
+  "when": "chapter7InForceOnWarningDay and not dayCareExcludedBySection61 and warningDeliveredToViolatorUnderChapter7 and not warningCancelled and warnedBreachEndedBeforeNewBreach and sameViolatorBreachedWarnedProvisionAgain and not indictmentFiledForNewBreach and twoYearLastDay >= warningDay + 730 and twoYearLastDay <= warningDay + 731 and newBreachDay > warningDay and newBreachDay <= twoYearLastDay",
+  "requires": "newBreachDay > warningDay and newBreachDay <= warningDay + 731",
+  "examples": [
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1001,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1000,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1730,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1731,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1731,
+        "twoYearLastDay": 1731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1732,
+        "twoYearLastDay": 1732
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1729
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": false,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": true,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": false,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": true,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": false,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": false,
+        "indictmentFiledForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapter7InForceOnWarningDay": true,
+        "dayCareExcludedBySection61": false,
+        "warningDeliveredToViolatorUnderChapter7": true,
+        "warningCancelled": false,
+        "warnedBreachEndedBeforeNewBreach": true,
+        "sameViolatorBreachedWarnedProvisionAgain": true,
+        "indictmentFiledForNewBreach": true,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    }
+  ]
+}

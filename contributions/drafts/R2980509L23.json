@@ -1,0 +1,127 @@
+{
+  "source": "R2980509L23:b8b44637ff3bf5fc2f6d2ff48c5bef96972f77a62f7ced53543bbc9e6e5f2a43",
+  "quote": "(א) הפסיק אדם לעבוד בעבודה מועדפת בשל שירות מילואים או בשל מחלה או בשל אבל במשפחה, תצורף תקופת עבודתו בעבודה מועדפת עובר להפסקה, לתקופת עבודה מועדפת אחרי ההפסקה, ובלבד שחזר ועבד בעבודה מועדפת תוך 7 ימים מיום שחרורו משירות המילואים או מיום החלמתו או מיום סיום ימי האבל, לפי הענין.",
+  "effect": "יש לצרף את תקופת העבודה שלפני ההפסקה לתקופה שאחריה.",
+  "limits": "נבדקת רק תקנת משנה (א). preferredWorkBefore מציין עבודה מועדפת עובר להפסקה. dueToReserveDuty, dueToIllness ו-dueToMourning מציינים הפסקה בשל שירות מילואים, מחלה או אבל במשפחה; די באחת. returnedToPreferredWork מציין שהאדם חזר לעבודה מועדפת. daysUntilReturn הוא מספר הימים מהשחרור, מההחלמה או מתום האבל ועד החזרה, עד שבעה. תום התקופה הקובעת ושבוע של חמישה ימים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "preferredWorkBefore": "Bool",
+    "dueToReserveDuty": "Bool",
+    "dueToIllness": "Bool",
+    "dueToMourning": "Bool",
+    "returnedToPreferredWork": "Bool",
+    "daysUntilReturn": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(preferredWorkBefore and (dueToReserveDuty or dueToIllness or dueToMourning) and returnedToPreferredWork and daysUntilReturn <= 7) and not otherArrangement",
+  "requires": "preferredWorkBefore",
+  "examples": [
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preferredWorkBefore": false,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": false,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": false,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": false,
+        "dueToIllness": true,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": false,
+        "dueToIllness": false,
+        "dueToMourning": true,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 6,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preferredWorkBefore": true,
+        "dueToReserveDuty": true,
+        "dueToIllness": false,
+        "dueToMourning": false,
+        "returnedToPreferredWork": true,
+        "daysUntilReturn": 7,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3082725L194:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "אין בהגשת עתירה מינהלית לבית המשפט לעניינים מינהליים על החלטת הוועדה כדי לעכב את החלטתה, אלא אם כן בית המשפט הורה אחרת.",
+  "effect": "The Committee's decision stays in force while an administrative petition against it is pending.",
+  "limits": "Covers only the Committee's decision under §14ו. Does not address whether the decision is final, what the petition's merits are, or how the decision is enforced. Assumes the petition is filed in the administrative court against this decision. The exception is a court order that says otherwise; the text does not say how such an order is obtained or its timing, and this draft does not model it beyond the courtOrderedOtherwise fact. Other statutory provisions, such as §14ז(ו) on extension of the eviction period, are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "committeeDecisionIssued": "Bool",
+    "petitionAgainstDecision": "Bool",
+    "courtOrderedOtherwise": "Bool"
+  },
+  "when": "committeeDecisionIssued and petitionAgainstDecision and not courtOrderedOtherwise",
+  "requires": "committeeDecisionIssued",
+  "examples": [
+    {
+      "input": {
+        "committeeDecisionIssued": true,
+        "petitionAgainstDecision": true,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeDecisionIssued": true,
+        "petitionAgainstDecision": true,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecisionIssued": true,
+        "petitionAgainstDecision": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecisionIssued": false,
+        "petitionAgainstDecision": true,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecisionIssued": true,
+        "petitionAgainstDecision": false,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeDecisionIssued": true,
+        "petitionAgainstDecision": true,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    }
+  ]
+}

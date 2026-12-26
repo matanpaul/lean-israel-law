@@ -1,0 +1,175 @@
+{
+  "source": "R2933962L453:e78ef2becd9552745d7a2530e788e27f59401fe228bf56dbe3ce60bd9242c0ee",
+  "quote": "פרטי האדם שמונה כאמור הכוללים את שמו ופרטי ההתקשרות עמו, לרבות מספר הטלפון וכתובת הדואר האלקטרוני, יפורסמו באתר האינטרנט של המשרד ויצוינו על גבי כל רישיון הפעלה.",
+  "effect": "Tests whether an operating licence fails to carry what section 59 requires to be noted on it: the name, telephone number and e-mail address of the person the Supervisor (הממונה) appointed to handle public inquiries.",
+  "limits": "Covers only the notation on one operating licence. The duty to appoint the person and the publication of the details on the Ministry website are not tested, so a false result does not mean section 59 was met. All facts concern one licence and the person holding the appointment on the day that licence was issued. isOperatingLicence means a licence under section 6; a temporary licence under section 18 is not one, and whether section 76(c) carries this duty to an initial approval is left open, so both are entered false and nothing is claimed for them. dayCareExcludedBySection61 means section 61 takes the licensed place outside this Law. Days are yyyymmdd. licenceIssueDayYmd is the day the licence was issued; 20190901 is the commencement day in section 74. appointmentDayYmd is the day that appointee was appointed, or 0 if nobody held the appointment. Nothing is claimed for a licence issued before or on the appointment day, and whether an older licence must be updated, for example after the appointee or a detail changes, is left open. The three licenceStates facts ask whether the licence states that person's current name, telephone number and e-mail address as they stood on the issue day. The section says details including these; other contact details are not checked. The section states no sanction and no effect on the validity of the licence.",
+  "facts": {
+    "licenceIssueDayYmd": "Nat",
+    "isOperatingLicence": "Bool",
+    "dayCareExcludedBySection61": "Bool",
+    "appointmentDayYmd": "Nat",
+    "licenceStatesAppointeeName": "Bool",
+    "licenceStatesAppointeePhone": "Bool",
+    "licenceStatesAppointeeEmail": "Bool"
+  },
+  "when": "licenceIssueDayYmd >= 20190901 and isOperatingLicence and not dayCareExcludedBySection61 and appointmentDayYmd > 0 and appointmentDayYmd < licenceIssueDayYmd and not (licenceStatesAppointeeName and licenceStatesAppointeePhone and licenceStatesAppointeeEmail)",
+  "requires": "isOperatingLicence and (not licenceStatesAppointeeName or not licenceStatesAppointeePhone or not licenceStatesAppointeeEmail)",
+  "examples": [
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": false,
+        "licenceStatesAppointeeEmail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": false,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": false,
+        "licenceStatesAppointeePhone": false,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": false,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": true,
+        "appointmentDayYmd": 20200105,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 0,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20240302,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20240301,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20240301,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20240229,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20190901,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20190801,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIssueDayYmd": 20190831,
+        "isOperatingLicence": true,
+        "dayCareExcludedBySection61": false,
+        "appointmentDayYmd": 20190801,
+        "licenceStatesAppointeeName": true,
+        "licenceStatesAppointeePhone": true,
+        "licenceStatesAppointeeEmail": false
+      },
+      "supports": false
+    }
+  ]
+}

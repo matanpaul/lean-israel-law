@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L3281:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) לא תשולם גמלה לשוהה שלא כדין, כמשמעותו [[בסעיף 13 בחוק הכניסה לישראל]] (בסעיף זה - שוהה שלא כדין) בעד תקופת שהותו כאמור.\n: (ב) על אף הוראות סעיף קטן (א), מי שמשתלמת לו גמלה ונעשה שוהה שלא כדין, יופסק לו תשלום הגמלה בעד תקופת שהותו שלא כדין לפי הוראות הסעיף הקטן האמור, החל בתום 30 ימים מיום שנעשה שוהה שלא כדין.",
+  "effect": "אין לשלם לאדם גמלה בעד היום הנבדק.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). unlawfulStayer מציין שביום הנבדק האדם שוהה שלא כדין לפי סעיף 13 לחוק הכניסה לישראל. benefitAlreadyPaid מציין שכבר השתלמה לו גמלה כשנעשה כזה; אז התשלום נפסק רק מתום 30 ימים. testedDay הוא היום הנבדק, ו-stopDay היום שבו חלה ההפסקה בתום 30 הימים, כפי שחושב מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "unlawfulStayer": "Bool",
+    "benefitAlreadyPaid": "Bool",
+    "testedDay": "Nat",
+    "stopDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(unlawfulStayer and (not benefitAlreadyPaid or testedDay >= stopDay)) and not otherArrangement",
+  "requires": "unlawfulStayer",
+  "examples": [
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": true,
+        "testedDay": 30,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlawfulStayer": false,
+        "benefitAlreadyPaid": true,
+        "testedDay": 30,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": true,
+        "testedDay": 29,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": true,
+        "testedDay": 28,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": true,
+        "testedDay": 31,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": false,
+        "testedDay": 1,
+        "stopDay": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlawfulStayer": true,
+        "benefitAlreadyPaid": true,
+        "testedDay": 30,
+        "stopDay": 30,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

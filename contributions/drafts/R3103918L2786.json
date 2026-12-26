@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L2786:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "חטוף או נעדר שהעסקתו כעובד הסתיימה בחמשת החודשים שקדמו למועד החטיפה או למועד תחילת ההיעדרות או שהעסקתו הסתיימה אחרי מועד כאמור, יעביר אוצר המדינה, באמצעות המוסד, את התשלומים שהמעסיק או המעסיק והעובד נהגו לשלם לקופת גמל לקצבה, לאותה קופת גמל לקצבה, בעד התקופה שבה היה חטוף או נעדר, לשם הבטחת זכויותיו בקופת הגמל לקצבה, והכול בשיעורים ולפי שכר העבודה ששולם לו לאחרונה לפני מועד סיום העסקתו, ושהיה משולם לו אילו הוסיף לעבוד באותה תקופה.",
+  "effect": "על אוצר המדינה להעביר את התשלומים לקופת הגמל.",
+  "limits": "captiveOrMissing מציין חטוף או נעדר שהיה עובד. employmentEnded מציין שהעסקתו הסתיימה. endedAfterDate מציין שהסתיימה אחרי מועד החטיפה או תחילת ההיעדרות. אם הסתיימה לפניו, monthsBeforeDate הוא מספר החודשים ביניהם, חמישה לכל היותר. paymentsWereCustomary מציין שהמעסיק, או המעסיק והעובד, נהגו לשלם לקופת גמל לקצבה. השיעורים והשכר הקובע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "captiveOrMissing": "Bool",
+    "employmentEnded": "Bool",
+    "endedAfterDate": "Bool",
+    "monthsBeforeDate": "Nat",
+    "paymentsWereCustomary": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(captiveOrMissing and employmentEnded and (endedAfterDate or monthsBeforeDate <= 5) and paymentsWereCustomary) and not otherArrangement",
+  "requires": "captiveOrMissing",
+  "examples": [
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 5,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "captiveOrMissing": false,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 5,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": false,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 5,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 5,
+        "paymentsWereCustomary": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 6,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 4,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": true,
+        "monthsBeforeDate": 6,
+        "paymentsWereCustomary": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "captiveOrMissing": true,
+        "employmentEnded": true,
+        "endedAfterDate": false,
+        "monthsBeforeDate": 5,
+        "paymentsWereCustomary": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

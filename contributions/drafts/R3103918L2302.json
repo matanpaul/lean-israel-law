@@ -1,0 +1,107 @@
+{
+  "source": "R3103918L2302:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) הגיל לקצבת אזרח ותיק הוא -\n:: (1) בגבר - שבעים שנים ואם הכנסתו בשנת מס אינה עולה על ההכנסה המרבית - גיל הפרישה;",
+  "effect": "הגבר הגיע לגיל לקצבת אזרח ותיק.",
+  "limits": "נבדק רק סעיף קטן (א), ובו רק פסקה (1), על גבר; הגיל באישה לפי פסקה (2) אינו נבדק. insuredMan מציין מבוטח גבר. ageMonths ו-retirementAgeMonths הם גילו וגיל הפרישה החל עליו, בחודשים מלאים; 840 חודשים הם שבעים שנה. incomeWithinMaximum מציין שהכנסתו בשנת המס אינה עולה על ההכנסה המרבית כהגדרתה בסעיף קטן (ג), ואז די בגיל הפרישה. קצבה יחסית כשההכנסה גבוהה יותר, לפי (ב), ותקופת האכשרה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredMan": "Bool",
+    "ageMonths": "Nat",
+    "retirementAgeMonths": "Nat",
+    "incomeWithinMaximum": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredMan and (ageMonths >= 840 or (incomeWithinMaximum and ageMonths >= retirementAgeMonths))) and not otherArrangement",
+  "requires": "insuredMan",
+  "examples": [
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 804,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredMan": false,
+        "ageMonths": 804,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 804,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 803,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 805,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 840,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 839,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 841,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredMan": true,
+        "ageMonths": 804,
+        "retirementAgeMonths": 804,
+        "incomeWithinMaximum": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

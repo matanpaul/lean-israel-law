@@ -1,0 +1,279 @@
+{
+  "source": "R2931004L138:ef9840e29366c923f30eb6f4c9cfff69ca529898a39b40705e90dfcd79c4381a",
+  "quote": "שירותי רווחה מותאמים יינתנו לזכאי לפי תוכנית מענים אישית או לפי הסדר אחר שקבע השר שהזכאי רשאי לבחור, והכול בהתאם להוראות שקבע השר.\n: (ב) שירותי רווחה מותאמים שייכללו בתוכנית המענים האישית או בהסדר האחר יאושרו בידי משרד הרווחה או בידי מחלקה לשירותים חברתיים, כפי שקבע השר.",
+  "effect": "Tests whether one adapted welfare service meets section 19 for being given to one zakai: it is in a personal response plan the zakai formulated, or under another arrangement the Minister set that the zakai chose, it was approved by the body the Minister named, and it is given by the Minister's instructions.",
+  "limits": "All inputs concern one service, one zakai and one day of provision. serviceDay is the day the service is given and commencementDay is the commencement day under section 42 (18 months from publication), both as day numbers on one calendar count. The source file does not give the publication date, so no date is computed. isZakai: he is an Israeli resident who was recognized under chapter 5 and is entitled to services (section 1), or an Israeli resident treated as a zakai under section 44(a) or (b); the rule claims nothing for a non-resident. openUnderPhaseIn: under section 43, either the five years from the commencement day have ended, or an order under section 43(a) covers this service for him on that day. withinSection18Bounds: as section 18 requires, the service is within the scope of the support level set for him, consistent with sections 2 and 3 and within the chapter 9 funding framework. toddlerRehabDayCare: it is a rehabilitative day-care service that he, as a toddler with a disability, is entitled to receive under the Rehabilitative Day Care Law, which section 38 says is given under that law only. zakaiFormulatedPlan: the service is included in a personal response plan that he himself formulated. representativeLeftOut: he has a representative (guardian or holder of a power of attorney) who did not take part in formulating it. chosenHelperLeftOut: he chose to formulate it also with the treating factor or a Welfare Ministry representative, and that one did not take part. Participation by a helper he did not choose is not tested. inChosenArrangement: the service is included in another arrangement the Minister set, which he may choose and did choose. approvedByNamedBody: the service was approved by the Welfare Ministry or by a social services department, whichever the Minister named. followsMinisterInstructions: giving the service complies with the instructions the Minister set. The instructions, arrangements, named body and phase-in orders are outside the source. The plan route needs the zakai to formulate the plan, so a case where he cannot take part is left open. Section 44(c), which preserves earlier services while no support level is set, is not modelled. A false result does not decide that no service may be given. Appeals under section 20 are not tested.",
+  "facts": {
+    "isZakai": "Bool",
+    "serviceDay": "Nat",
+    "commencementDay": "Nat",
+    "openUnderPhaseIn": "Bool",
+    "withinSection18Bounds": "Bool",
+    "toddlerRehabDayCare": "Bool",
+    "zakaiFormulatedPlan": "Bool",
+    "representativeLeftOut": "Bool",
+    "chosenHelperLeftOut": "Bool",
+    "inChosenArrangement": "Bool",
+    "approvedByNamedBody": "Bool",
+    "followsMinisterInstructions": "Bool"
+  },
+  "when": "isZakai and serviceDay >= commencementDay and openUnderPhaseIn and withinSection18Bounds and not toddlerRehabDayCare and (zakaiFormulatedPlan and not representativeLeftOut and not chosenHelperLeftOut or inChosenArrangement) and approvedByNamedBody and followsMinisterInstructions",
+  "requires": "approvedByNamedBody and serviceDay >= commencementDay and (zakaiFormulatedPlan or inChosenArrangement)",
+  "examples": [
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": false,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": true,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": false,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": true,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": true,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": false,
+        "representativeLeftOut": true,
+        "chosenHelperLeftOut": true,
+        "inChosenArrangement": true,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": false,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": false,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": true,
+        "approvedByNamedBody": false,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": false,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 600,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 599,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": false,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": false,
+        "toddlerRehabDayCare": false,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isZakai": true,
+        "serviceDay": 900,
+        "commencementDay": 600,
+        "openUnderPhaseIn": true,
+        "withinSection18Bounds": true,
+        "toddlerRehabDayCare": true,
+        "zakaiFormulatedPlan": true,
+        "representativeLeftOut": false,
+        "chosenHelperLeftOut": false,
+        "inChosenArrangement": false,
+        "approvedByNamedBody": true,
+        "followsMinisterInstructions": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "source": "R3081404L634:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(ה1) ראה שר הבריאות כי לא תוקן ליקוי שבשלו נתן הוראה לפי סעיף קטן (ה), בתוך 14 ימים ממועד מתן ההוראה כאמור, רשאי הוא לנקוט אחד או יותר מהאמצעים האלה:\n:: (1) להשעות נושא משרה של קופת החולים לתקופה שיקבע; הושעה נושא משרה כאמור, ימונה אחר תחתיו לתקופת ההשעיה, בהתאם להוראות חוק זה ולתקנון קופת החולים;\n:: (1א) להורות לקופה, בהסכמת שר האוצר, שלא להוציא כספים לצורכי פרסום, שיווק וקידום מכירות, לתקופה שיקבע בהוראה; הוראה שניתנה לפי פסקה זו תגבר על קביעה לפי [[סעיף 29ב(ב)(2)]];\n:: (1ב) להורות למוסד, בהסכמת שר האוצר, על עיכוב של סכום מכספי מקדמות כמשמעותן לפי [[סעיף 16(ב)(2)]], לתקופה שיקבע בהוראה, ובלבד שהסכום המצטבר המעוכב על פי פסקה זו לא יעלה על 2.5% מן הסכום שהועבר לקופת החולים על ידי המוסד בחודש הקלנדרי שקדם לחודש שבו ניתנה הוראת העיכוב; נסתיימה תקופת העיכוב יחזיר המוסד את הסכום שעוכב לקופת החולים בצירוף ריבית חשב כללי כמשמעותה בהודעה בדבר שיעורי ריבית החשב הכללי כפי שהיא מתפרסמת ברשומות;\n:: (1ג) למנות לקופת חולים חשב מלווה אף אם לא התקיימו התנאים למינויו לפי [[סעיף 37א(א)]];\n:: (2) למנות מנהל מורשה שינהל את קופת החולים במקום הנהלתה או שיפקח עליה (להלן - מנהל מורשה), ורשאי הוא לפרט את תפקידי הניהול והפיקוח ואת סמכויות המנהל המורשה;\n:: (3) למנות לקופת החולים ועדה שתייעץ למנהל המורשה;\n:: (4) לבטל את ההכרה בקופת החולים (להלן - ביטול הכרה) ולקבוע את מועד הביטול, ובלבד שהועדה הבודקת המליצה על כך.",
+  "effect": "Section 37(ה1)(4): the Health Minister may cancel a health fund's recognition when a defect for which he gave an instruction under subsection (ה) was not fixed within 14 days of that instruction and the investigative committee recommended cancellation.",
+  "limits": "All facts concern one body, one inquiry, one instruction under subsection (ה) and one decision to cancel recognition. instructionYear is the calendar year of the instruction; the section's last listed amendment is from 5762 (2001-2002) and the source gives no commencement or transition date, so instructions before 2003 are left outside the rule. fundOrDentalCorporation means a recognised health fund, or a dedicated dental corporation read in through s.32ו. findingsMadeAfterHearing means an investigative committee appointed under (ג)(1), after the steps in (א) to (ג), made findings under (ד) after giving the body a chance to be heard; its membership, the period set for it and the validity of the earlier steps are external judgments. instructedUnderSubsectionE means the Minister, having read the findings, saw a failure listed in (ה) and instructed the director general to publish them; the defect in (ה1) is read as the one that led to that instruction. Days are whole days counted from the day of the instruction, which is day 0. lastDayOfPeriod is the effective last day of the 14-day period, after any lawful deferral such as for rest days; the rule does not compute deferrals and claims nothing for a value under 14. measureDay is the day the Minister cancels recognition. defectFixed and fixDay say whether and on which day the defect was fixed, as the Minister assesses it; fixDay is ignored if it was not. A fix made only after the last day leaves the textual condition met; whether it should affect the Minister's discretion is not decided. The power is discretionary: reasonableness, proportionality, any further hearing required by administrative law, the date set for cancellation, notice and publication under (ו), arrangements under (ח) and the appeal and stay under s.53 are not tested. Section 52(5) mentions a Health Council role under s.37 that the text of s.37 does not spell out; no consultation is tested. A false result does not rule out other measures, such as those in (ה1)(1) to (3).",
+  "facts": {
+    "instructionYear": "Nat",
+    "fundOrDentalCorporation": "Bool",
+    "findingsMadeAfterHearing": "Bool",
+    "instructedUnderSubsectionE": "Bool",
+    "committeeRecommendedCancellation": "Bool",
+    "lastDayOfPeriod": "Nat",
+    "measureDay": "Nat",
+    "defectFixed": "Bool",
+    "fixDay": "Nat"
+  },
+  "when": "instructionYear >= 2003 and fundOrDentalCorporation and findingsMadeAfterHearing and instructedUnderSubsectionE and committeeRecommendedCancellation and lastDayOfPeriod >= 14 and measureDay > lastDayOfPeriod and (not defectFixed or fixDay > lastDayOfPeriod)",
+  "requires": "committeeRecommendedCancellation and measureDay > 14 and (not defectFixed or fixDay > 14)",
+  "examples": [
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 14,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 20,
+        "defectFixed": true,
+        "fixDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 20,
+        "defectFixed": true,
+        "fixDay": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 16,
+        "measureDay": 17,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 16,
+        "measureDay": 16,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 16,
+        "measureDay": 20,
+        "defectFixed": true,
+        "fixDay": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 13,
+        "measureDay": 20,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": false,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": false,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": false,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2026,
+        "fundOrDentalCorporation": false,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionYear": 2003,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionYear": 2002,
+        "fundOrDentalCorporation": true,
+        "findingsMadeAfterHearing": true,
+        "instructedUnderSubsectionE": true,
+        "committeeRecommendedCancellation": true,
+        "lastDayOfPeriod": 14,
+        "measureDay": 15,
+        "defectFixed": false,
+        "fixDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

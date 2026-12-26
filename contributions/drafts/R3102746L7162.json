@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L7162:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "כל חומר שממנו בנוי פנים המרכב יתאים לאחד מתקנים אלה:\n: (1) FMVSS 302 או CMVSS 302;\n: (2) מפמ\"כ 373 או 400.\n: הערה: בדיקת החומר תיעשה לפי תקן ISO 3795 כאשר מהירות הבעירה של החומר לא תעלה על 250 מ\"מ לדקה.",
+  "effect": "חומר פנים המרכב אינו עומד בדרישות.",
+  "limits": "interiorMaterial מציין חומר שממנו בנוי פנים המרכב. mvss302 מציין התאמה ל-FMVSS 302 או CMVSS 302, ו-mpmc373or400 התאמה למפמ\"כ 373 או 400; די באחד. burnMmPerMinute היא מהירות הבעירה בבדיקה לפי ISO 3795, עד 250 מ\"מ לדקה. הבדיקה אם המוצר מתאים לתקן מסוים נעשית מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "interiorMaterial": "Bool",
+    "mvss302": "Bool",
+    "mpmc373or400": "Bool",
+    "burnMmPerMinute": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(interiorMaterial and (not (mvss302 or mpmc373or400) or burnMmPerMinute > 250)) and not otherArrangement",
+  "requires": "interiorMaterial",
+  "examples": [
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": false,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 250,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interiorMaterial": false,
+        "mvss302": false,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 250,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": true,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 250,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": false,
+        "mpmc373or400": true,
+        "burnMmPerMinute": 250,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": true,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 251,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": true,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 249,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMaterial": true,
+        "mvss302": false,
+        "mpmc373or400": false,
+        "burnMmPerMinute": 250,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

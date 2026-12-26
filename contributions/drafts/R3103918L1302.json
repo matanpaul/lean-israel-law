@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L1302:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "תושב ישראל שמלאו לו 18 שנים, וטרם הגיע לגיל פרישה",
+  "effect": "The person is an insured (מבוטח) under this chapter.",
+  "limits": "Applies only to the term as defined 'בפרק זה' (within this chapter). Assumes the person is a resident of Israel, has completed 18 years, and has not reached retirement age; none of these terms is defined in this passage. 'Resident' (תושב) and 'retirement age' (גיל פרישה) are taken as Boolean inputs, so the draft does not model their legal content or any statutory retirement age. Does not cover the test for loss of working capacity (אבדן כושר התפקוד), which is set by the minister under regulations, nor the entitlement rules in §151 onward. The 'שמלאו לו 18 שנים' wording is read as having completed 18 years. The amendment notes are ignored.",
+  "facts": {
+    "residentOfIsrael": "Bool",
+    "ageYears": "Nat",
+    "reachedRetirementAge": "Bool"
+  },
+  "when": "residentOfIsrael and ageYears >= 18 and not reachedRetirementAge",
+  "requires": "ageYears >= 18",
+  "examples": [
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "ageYears": 18,
+        "reachedRetirementAge": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "ageYears": 17,
+        "reachedRetirementAge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": false,
+        "ageYears": 40,
+        "reachedRetirementAge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "ageYears": 40,
+        "reachedRetirementAge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "ageYears": 65,
+        "reachedRetirementAge": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "ageYears": 18,
+        "reachedRetirementAge": true
+      },
+      "supports": false
+    }
+  ]
+}

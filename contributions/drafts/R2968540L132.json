@@ -1,0 +1,139 @@
+{
+  "source": "R2968540L132:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "בהפרה חוזרת ייתוסף על העיצום הכספי, שניתן היה להטיל בשלה כאמור בסעיף קטן (א) רישה, סכום השווה למחצית העיצום האמור; לענין זה, \"הפרה חוזרת\" - הפרה כאמור בסעיף קטן (א) בתוך שנה מיום ההפרה הקודמת של ההוראה האמורה, ואם נמשכה ההפרה האמורה - מן היום האחרון שבו נמשכה.",
+  "effect": "Tests whether an insurer's later failure to give information to the databases is a repeat breach under section 11ב(b), so that half of the sanction available for it under the first part of subsection (a) is added.",
+  "limits": "All facts concern one insurer as defined in section 1 (a company, cooperative society or underwriter authorized under section 7). laterFailureToGiveInformation means it did not give the databases information as section 11א and the regulations under it require. earlierBreachSameProvision means this same insurer committed such a breach of the same provision before; no sanction need have been imposed for it. Day 0 is the day of the earlier breach or, if it continued, the last day it continued. laterBreachDay is the number of days after day 0 on which the insurer had to give the later information and did not. A later breach on day 0 or before it, including one while the earlier breach still continued, is left open: enter 0, and the rule claims nothing. yearLastDay is the last day, in days after day 0, of the year running from day 0: at least 365, with the exact calendar day decided by the caller. Section 51א takes use of a competitive vehicle holding a competitive vehicle licence out of the Ordinance, except such use in sport driving on a connecting section or in non-sport driving that was permitted under section 12(d) of the Sport Driving Law. excludedCompetitiveVehicleMatter is true when either breach concerns only information about such excluded use. Connecting-section sport driving without that permission is also entered as true, because whether it needs the permission is left open. The added half is read as half of the base amount at the fine rate, not of the monthly additions. Not modelled: the amounts (the Penal Law fine is outside the source), monthly additions, updating under subsection (c), and the demand, hearing and appeal under section 11ג. A false result does not exclude a sanction without the addition.",
+  "facts": {
+    "breacherIsInsurer": "Bool",
+    "laterFailureToGiveInformation": "Bool",
+    "earlierBreachSameProvision": "Bool",
+    "excludedCompetitiveVehicleMatter": "Bool",
+    "laterBreachDay": "Nat",
+    "yearLastDay": "Nat"
+  },
+  "when": "breacherIsInsurer and laterFailureToGiveInformation and earlierBreachSameProvision and not excludedCompetitiveVehicleMatter and laterBreachDay >= 1 and yearLastDay >= 365 and laterBreachDay <= yearLastDay",
+  "requires": "earlierBreachSameProvision and laterBreachDay <= yearLastDay",
+  "examples": [
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 200,
+        "yearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 1,
+        "yearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 0,
+        "yearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 365,
+        "yearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 366,
+        "yearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 366,
+        "yearLastDay": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 200,
+        "yearLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": false,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 200,
+        "yearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": false,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 200,
+        "yearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": false,
+        "excludedCompetitiveVehicleMatter": false,
+        "laterBreachDay": 200,
+        "yearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breacherIsInsurer": true,
+        "laterFailureToGiveInformation": true,
+        "earlierBreachSameProvision": true,
+        "excludedCompetitiveVehicleMatter": true,
+        "laterBreachDay": 200,
+        "yearLastDay": 365
+      },
+      "supports": false
+    }
+  ]
+}

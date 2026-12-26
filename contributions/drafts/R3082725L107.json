@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L107:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יניח ולא יעביר אדם תיל חשמלי או תעלת ניקוז או צינור להזרמת גז, נפט, מים או אויר דחוס, על פני מסילה או מתחתיה או מעליה, אלא אם ביקש לפני כן רשות לעשות את העבודה ומסר למנהל תכניות וידיעות כפי שדרש; העבודה תיעשה לפי דרישות המנהל לגבי מועד הביצוע ודרך הביצוע",
+  "effect": "Placing such an item over, under or on a railway without both a prior permission request and the plans and information the Manager asked for is not allowed under §13(a).",
+  "limits": "Models only the prohibition in §13(a) and its exception. The exception is read conjunctively: the text requires both a request for permission and delivery of the demanded plans and information. The text requires a request, not a grant, so a refused request still satisfies the exception here. Timing of the request ('before') is not modeled beyond the boolean. Items are treated as one class (electric wire, drainage channel, or pipe for gas, oil, water or compressed air); the list is assumed exhaustive as written. 'Over, under or on' is collapsed into one fact. Not modeled: the Manager's power to refuse and do the work himself at the requester's cost (§13(b)), the Manager's power to order removal or alteration (§13(c)), the requirement that work follow the Manager's timing and method demands, any penalty (found elsewhere in the law), and transitional rules for items placed before the amendment. The effect is the prohibition only; it does not say what sanction follows. A failed test leaves other grounds open.",
+  "facts": {
+    "coveredItem": "Bool",
+    "nearRailway": "Bool",
+    "askedPermission": "Bool",
+    "gavePlans": "Bool"
+  },
+  "when": "coveredItem and nearRailway and not (askedPermission and gavePlans)",
+  "requires": "coveredItem and nearRailway",
+  "examples": [
+    {
+      "input": {
+        "coveredItem": true,
+        "nearRailway": true,
+        "askedPermission": false,
+        "gavePlans": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredItem": true,
+        "nearRailway": true,
+        "askedPermission": true,
+        "gavePlans": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredItem": true,
+        "nearRailway": true,
+        "askedPermission": false,
+        "gavePlans": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredItem": true,
+        "nearRailway": true,
+        "askedPermission": true,
+        "gavePlans": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredItem": false,
+        "nearRailway": true,
+        "askedPermission": false,
+        "gavePlans": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredItem": true,
+        "nearRailway": false,
+        "askedPermission": false,
+        "gavePlans": false
+      },
+      "supports": false
+    }
+  ]
+}

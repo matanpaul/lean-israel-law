@@ -1,0 +1,381 @@
+{
+  "source": "R3081404L358:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "(ב) המוסד יחשב לכל קופת חולים, במועדים ועל פי הנתונים כמפורט להלן, שיעור מהסכום לחלוקה על פי כללי ההקצאה שנקבעו לפי [[סעיף 17]]:\n:: (1) ב-1 בינואר, ב-1 באפריל, ב-1 ביולי וב-1 באוקטובר של כל שנה - על פי הנתונים המעודכנים שבידיו;\n:: (2) ב-1 בכל חודש שאינו אחד מהחודשים המפורטים בפסקה (1) - על פי הנתונים ששימשו לצורך החישוב לפי אותה הפסקה, תוך התאמת הנתונים כאמור בדבר גיל המבוטחים למועד החישוב, וכן על פי הנתונים המעודכנים שבידיו בענינים אלה:\n::: (א) לידות ופטירות;\n::: (ב) מבוטחים חדשים;\n::: (ג) כל נתון אחר שיקבע שר הבריאות, בהסכמת שר האוצר, לאחר ששר הרווחה אישר כי בידי המוסד הכלים לעדכון אותו נתון, ובאישור ועדת הבריאות של הכנסת;",
+  "effect": "Section 18(b)(1)-(2): when the National Insurance Institute calculates a health fund's rate on the 1st of a month, it uses the updated data it holds in January, April, July and October, and in other months takes updated data only on births and deaths, new insured persons and items the Health Minister added with the required approvals. The rule tests whether one data item must be taken as updated in one such calculation.",
+  "limits": "All facts concern one calculation of one recognised health fund's rate and one item of data used by the s.17 allocation rules. calcYear, calcMonth (1 to 12) and calcDay give the calendar date of the calculation. toolsConfirmedDate is the date, as yyyymmdd, on which the Welfare Minister confirmed that the Institute has the tools to update this item. itemSetDate is the date, as yyyymmdd, on which the Health Minister set this item for monthly updating. Each is 0 if that never happened. financeMinisterConsented and knessetHealthCommitteeApproved concern that setting, given before the calculation. The confirmation must be before the setting, and the setting before the calculation day; same-day cases are left undecided. updatedDataHeldForFund means that on the calculation date the Institute holds an updated figure of this item for this fund's calculation. expectedExpenditureData means the item is data the Health Minister gives for the s.17(a1) rules (s.18(b)(3)); the rule claims nothing about it. wordingInForce means s.18(b) as staged applied on the calculation date. The first calculation, for January 1995, followed s.68(e) and is outside the rule. In other months the older figures, with insured ages adjusted to the calculation date, are not tested, so a false result does not say which figure to use. The s.17 allocation rules, the amount for distribution, the month for which the rate holds (s.18(c)) and calculations on other days are not tested.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "calcYear": "Nat",
+    "calcMonth": "Nat",
+    "calcDay": "Nat",
+    "updatedDataHeldForFund": "Bool",
+    "expectedExpenditureData": "Bool",
+    "birthsOrDeathsData": "Bool",
+    "newInsuredData": "Bool",
+    "toolsConfirmedDate": "Nat",
+    "itemSetDate": "Nat",
+    "financeMinisterConsented": "Bool",
+    "knessetHealthCommitteeApproved": "Bool"
+  },
+  "when": "wordingInForce and calcYear * 100 + calcMonth >= 199502 and calcMonth >= 1 and calcMonth <= 12 and calcDay == 1 and updatedDataHeldForFund and not expectedExpenditureData and (calcMonth == 1 or calcMonth == 4 or calcMonth == 7 or calcMonth == 10 or birthsOrDeathsData or newInsuredData or (toolsConfirmedDate > 0 and itemSetDate > toolsConfirmedDate and itemSetDate < calcYear * 10000 + calcMonth * 100 + 1 and financeMinisterConsented and knessetHealthCommitteeApproved))",
+  "requires": "calcDay == 1 and updatedDataHeldForFund and not expectedExpenditureData",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 1,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 4,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 7,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 10,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 2,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 2,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": true,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 12,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": true,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 20250301,
+        "itemSetDate": 20260430,
+        "financeMinisterConsented": true,
+        "knessetHealthCommitteeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 20250301,
+        "itemSetDate": 20260501,
+        "financeMinisterConsented": true,
+        "knessetHealthCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 20250301,
+        "itemSetDate": 20250301,
+        "financeMinisterConsented": true,
+        "knessetHealthCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 20250401,
+        "financeMinisterConsented": true,
+        "knessetHealthCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 20250301,
+        "itemSetDate": 20250401,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 5,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 20250301,
+        "itemSetDate": 20250401,
+        "financeMinisterConsented": true,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 1,
+        "calcDay": 2,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 1,
+        "calcDay": 1,
+        "updatedDataHeldForFund": false,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 1,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": true,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "calcYear": 2026,
+        "calcMonth": 1,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 1995,
+        "calcMonth": 1,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 1995,
+        "calcMonth": 2,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": true,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 13,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": true,
+        "newInsuredData": false,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "calcYear": 2026,
+        "calcMonth": 0,
+        "calcDay": 1,
+        "updatedDataHeldForFund": true,
+        "expectedExpenditureData": false,
+        "birthsOrDeathsData": false,
+        "newInsuredData": true,
+        "toolsConfirmedDate": 0,
+        "itemSetDate": 0,
+        "financeMinisterConsented": false,
+        "knessetHealthCommitteeApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

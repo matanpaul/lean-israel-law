@@ -1,0 +1,71 @@
+{
+  "source": "R3102746L559:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג אדם במכונה ניידת במהירות העולה על 40 קמ\"ש",
+  "effect": "Driving this mobile machine above 40 km/h is prohibited unless a written police permit applies.",
+  "limits": "Applies to a mobile machine (מכונה ניידת) as defined in the regulations. The definition is not checked; the input is assumed to fall under it. Speed means actual speed in whole km/h, not the manufacturer's rated maximum, which is governed by subsection (א). The written-permit exception under subsection (ד) is modeled only as a fact that removes the prohibition. The permit's conditions and whether it lifts this specific cap are assumed, not verified. Subsections (ב) to (ט), the cross-referenced regulations (§85(ז), §279, §313), and penalties are omitted. Subsection (ה) is repealed and not relied on. A failed test leaves other grounds open.",
+  "facts": {
+    "mobileMachine": "Bool",
+    "speedKmh": "Nat",
+    "policePermit": "Bool"
+  },
+  "when": "mobileMachine and speedKmh > 40 and not policePermit",
+  "requires": "mobileMachine",
+  "examples": [
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 41,
+        "policePermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 40,
+        "policePermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 30,
+        "policePermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mobileMachine": false,
+        "speedKmh": 50,
+        "policePermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 100,
+        "policePermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 50,
+        "policePermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mobileMachine": true,
+        "speedKmh": 0,
+        "policePermit": false
+      },
+      "supports": false
+    }
+  ]
+}

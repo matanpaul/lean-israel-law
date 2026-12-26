@@ -1,0 +1,115 @@
+{
+  "source": "R2970208L269:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "קבלת תלונות של מטופלים, בדיקתן והטיפול בהן, ובכלל זה תלונות לעניין אישור מקבל החלטות זמני; תלונות שענינן איכות הטיפול הרפואי יועברו לטיפולו של מנהל המוסד הרפואי",
+  "effect": "A patient's complaint about the quality of medical care, received by the patient rights officer of a medical institution, is to be passed to the director of that institution for handling.",
+  "limits": "All facts concern one complaint and one institution. Only the last clause of paragraph (2) is tested. institutionIsHospital means a hospital within section 24 of the Public Health Ordinance. institutionIsOrdinanceClinic means a clinic within section 34 of that Ordinance; section 2 counts it as a clinic only if at least five therapists (מטפלים, as section 2 defines them) give medical care there. therapistsGivingCareAtClinic is that number of people, taken on the day the complaint is received (the text fixes no day). receivedByAppointedRightsOfficer means the employee whom the director of this institution, or the director's substitute, appointed as responsible for patient rights received this complaint. complainantIsPatient means the complainant is a patient as section 2 defines it (ill, or seeking or receiving medical care); a complaint lodged by a relative or representative is not claimed. aboutQualityOfCareGivenThere means the complaint concerns the quality of medical care given at this institution; care given elsewhere is not claimed, and a mixed complaint is not split. currentWordingGoverns means this wording applies to the complaint: the Law started three months after publication, and the section notes an amendment of 5784 (תשפ\"ד-2) whose start date is not in the source. Section 27 does not list section 25 among the sections that treat the army, police and Prison Service medical services as medical institutions; whether their chief medical officers must appoint such an officer is not decided. Not modelled: the duty to appoint, the officer's other roles, how soon the complaint is passed on, what the director does with it and any inquiry committee. A false result claims nothing.",
+  "facts": {
+    "currentWordingGoverns": "Bool",
+    "institutionIsHospital": "Bool",
+    "institutionIsOrdinanceClinic": "Bool",
+    "therapistsGivingCareAtClinic": "Nat",
+    "receivedByAppointedRightsOfficer": "Bool",
+    "complainantIsPatient": "Bool",
+    "aboutQualityOfCareGivenThere": "Bool"
+  },
+  "when": "currentWordingGoverns and (institutionIsHospital or (institutionIsOrdinanceClinic and therapistsGivingCareAtClinic >= 5)) and receivedByAppointedRightsOfficer and complainantIsPatient and aboutQualityOfCareGivenThere",
+  "requires": "aboutQualityOfCareGivenThere and (institutionIsHospital or therapistsGivingCareAtClinic >= 5)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": true,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 0,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": false,
+        "institutionIsOrdinanceClinic": true,
+        "therapistsGivingCareAtClinic": 5,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": false,
+        "institutionIsOrdinanceClinic": true,
+        "therapistsGivingCareAtClinic": 4,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": false,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 12,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": true,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 0,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": true,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 0,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": false,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": true,
+        "institutionIsHospital": true,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 0,
+        "receivedByAppointedRightsOfficer": false,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingGoverns": false,
+        "institutionIsHospital": true,
+        "institutionIsOrdinanceClinic": false,
+        "therapistsGivingCareAtClinic": 0,
+        "receivedByAppointedRightsOfficer": true,
+        "complainantIsPatient": true,
+        "aboutQualityOfCareGivenThere": true
+      },
+      "supports": false
+    }
+  ]
+}

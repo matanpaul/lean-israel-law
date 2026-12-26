@@ -1,0 +1,175 @@
+{
+  "source": "R3082725L1101:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "מצא השר כי מסילת ברזל אינה מופעלת להנחת דעתו, או לאחר שקבע כי שיקולי מדיניות תחבורתית מחייבים זאת, רשאי הוא, באישור הממשלה, להורות בצו כי מסילת ברזל או חלק ממנה, תנוהל או תופעל בידי מי שנקבע בצו ובהתאם לאמור בו.",
+  "effect": "Tests whether §48A's conditions are met for the Minister to order that a railway, or part of it, that is not a local railway be managed or operated by a person named in the order.",
+  "limits": "All facts concern one railway or part and one order. localRailway: a local railway as defined in §46 (public transport service and not a national railway); under §46ב(6) §48A does not apply to it. The grounds are alternatives about this railway and precede the order: foundUnsatisfactory, the Minister found it is not operated to his satisfaction; determinedPolicyNeed, he determined that transport-policy considerations require the order. Their merits and reasonableness are not tested. governmentApproved: the Government approved this order before it was given; treating later approval as not enough is a cautious reading. orderNamesOperator: the direction is an order (צו) stating who will manage or operate. heardInterestedParties: the interested parties (בעלי ענין) were given an opportunity to make their claims; who they are is external. hearingDay is the day that opportunity was completed for the last of them and orderDay the day the order was given, both whole-day numbers on one calendar count; the same day is left open. otherLawBarsOrder: an external finding that another law, preserved by §58, prevents this order. Not modeled: expropriation of rights under (b)(2), compensation under (c), the order's other terms, publication, and commencement of the amendments. False means only that this test does not establish the power; the effect of a defect on an order already given is not decided.",
+  "facts": {
+    "localRailway": "Bool",
+    "foundUnsatisfactory": "Bool",
+    "determinedPolicyNeed": "Bool",
+    "governmentApproved": "Bool",
+    "orderNamesOperator": "Bool",
+    "heardInterestedParties": "Bool",
+    "hearingDay": "Nat",
+    "orderDay": "Nat",
+    "otherLawBarsOrder": "Bool"
+  },
+  "when": "not localRailway and (foundUnsatisfactory or determinedPolicyNeed) and governmentApproved and orderNamesOperator and heardInterestedParties and hearingDay < orderDay and not otherLawBarsOrder",
+  "requires": "not localRailway and governmentApproved and heardInterestedParties and hearingDay < orderDay",
+  "examples": [
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": false,
+        "determinedPolicyNeed": true,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": false,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": true,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": false,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": false,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": false,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 19,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 20,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 21,
+        "orderDay": 20,
+        "otherLawBarsOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localRailway": false,
+        "foundUnsatisfactory": true,
+        "determinedPolicyNeed": false,
+        "governmentApproved": true,
+        "orderNamesOperator": true,
+        "heardInterestedParties": true,
+        "hearingDay": 10,
+        "orderDay": 20,
+        "otherLawBarsOrder": true
+      },
+      "supports": false
+    }
+  ]
+}

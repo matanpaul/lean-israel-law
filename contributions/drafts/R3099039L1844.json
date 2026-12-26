@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L1844:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "התאריך, היום בשבוע והשעה שבה אירעה התאונה.",
+  "effect": "חסר פרט במידע שמסרה המשטרה על התאונה.",
+  "limits": "reportableAccident מציין תאונת דרכים שסעיף 83(א) חל עליה, שבה נהרג אדם או נחבל חבלה של ממש. dateGiven, weekdayGiven ו-hourGiven מציינים שנמסרו התאריך, היום בשבוע והשעה שבה אירעה התאונה. פרט שאינו מצוי בידי המשטרה אותה עת נחשב כאן כאילו נמסר, לפי סעיף 83(א)(1). מועד המסירה והשלמת מידע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "reportableAccident": "Bool",
+    "dateGiven": "Bool",
+    "weekdayGiven": "Bool",
+    "hourGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(reportableAccident and not (dateGiven and weekdayGiven and hourGiven)) and not otherArrangement",
+  "requires": "reportableAccident",
+  "examples": [
+    {
+      "input": {
+        "reportableAccident": true,
+        "dateGiven": false,
+        "weekdayGiven": true,
+        "hourGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": false,
+        "dateGiven": false,
+        "weekdayGiven": true,
+        "hourGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "dateGiven": true,
+        "weekdayGiven": true,
+        "hourGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "dateGiven": true,
+        "weekdayGiven": false,
+        "hourGiven": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "dateGiven": true,
+        "weekdayGiven": true,
+        "hourGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportableAccident": true,
+        "dateGiven": false,
+        "weekdayGiven": true,
+        "hourGiven": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

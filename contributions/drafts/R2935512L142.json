@@ -1,0 +1,139 @@
+{
+  "source": "R2935512L142:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
+  "quote": "גובה ההכנסה מעבודה שהזוכה עובד בה, או שינוי שחל בה, אם השינוי כאמור עולה על 9% מהסכום הבסיסי לגבי יחיד, או 13% מהסכום הבסיסי לגבי מי שיש עמו ילד או בן זוג.",
+  "effect": "הפרט נמנה עם הפרטים המשפיעים על הזכאות או על שיעורה.",
+  "limits": "workIncome מציין הכנסה מעבודה שהזוכה עובד בה. amountInfo מציין מידע על גובה ההכנסה. changed מציין שחל בו שינוי, ו-changeHundredths את גודל השינוי במאיות האחוז מהסכום הבסיסי. withChildOrSpouse מציין שיש עם הזוכה ילד או בן זוג. הסף הוא יותר מ-9% (900) ליחיד ויותר מ-13% (1,300) למי שיש עמו ילד או בן זוג. לפי הקריאה כאן הסף חל רק על שינוי. הרשימה היא לעניין סעיף 17(ב) לחוק המזונות (הבטחת תשלום). חובת הדיווח, המועד והסנקציה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "workIncome": "Bool",
+    "amountInfo": "Bool",
+    "changed": "Bool",
+    "changeHundredths": "Nat",
+    "withChildOrSpouse": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(workIncome and (amountInfo or (changed and ((withChildOrSpouse and changeHundredths > 1300) or (not withChildOrSpouse and changeHundredths > 900))))) and not otherArrangement",
+  "requires": "workIncome",
+  "examples": [
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": true,
+        "changed": false,
+        "changeHundredths": 0,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workIncome": false,
+        "amountInfo": true,
+        "changed": false,
+        "changeHundredths": 0,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": false,
+        "changeHundredths": 0,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 899,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 900,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 901,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 1299,
+        "withChildOrSpouse": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 1300,
+        "withChildOrSpouse": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": true,
+        "changeHundredths": 1301,
+        "withChildOrSpouse": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": false,
+        "changed": false,
+        "changeHundredths": 1400,
+        "withChildOrSpouse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workIncome": true,
+        "amountInfo": true,
+        "changed": false,
+        "changeHundredths": 0,
+        "withChildOrSpouse": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

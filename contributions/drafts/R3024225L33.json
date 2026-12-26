@@ -1,0 +1,95 @@
+{
+  "source": "R3024225L33:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "פעולה משפטית של קטין שהיא רכישת נכס באשראי או במקח־אגב־שכירות, שכירות נכס או קבלת שירות באשראי, אין לה תוקף, על אף האמור [[בסעיפים 5]] [[ו־6]], כל עוד לא באה עליה הסכמת נציגו; לענין סעיף זה, \"אשראי\" - לרבות תשלום בשיעורים.",
+  "effect": "לפעולה אין תוקף כל עוד נציג הקטין לא הסכים לה.",
+  "limits": "minorsLegalAct מציין פעולה משפטית של קטין. creditPurchase מציין רכישת נכס באשראי, לרבות בתשלומים, או במקח אגב שכירות; assetRental שכירות נכס; creditService קבלת שירות באשראי. די באחת מהן. הביטוי 'באשראי' נקרא כמתייחס לשירות ולא לשכירות נכס, וזו קריאה הטעונה בדיקה. representativeConsented מציין שנציגו של הקטין הסכים. ההסדר גובר על סעיפים 5 ו-6. השבה ותוצאות כספיות אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "minorsLegalAct": "Bool",
+    "creditPurchase": "Bool",
+    "assetRental": "Bool",
+    "creditService": "Bool",
+    "representativeConsented": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(minorsLegalAct and (creditPurchase or assetRental or creditService) and not representativeConsented) and not otherArrangement",
+  "requires": "minorsLegalAct and not representativeConsented",
+  "examples": [
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": true,
+        "assetRental": false,
+        "creditService": false,
+        "representativeConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsLegalAct": false,
+        "creditPurchase": true,
+        "assetRental": false,
+        "creditService": false,
+        "representativeConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": false,
+        "assetRental": false,
+        "creditService": false,
+        "representativeConsented": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": true,
+        "assetRental": false,
+        "creditService": false,
+        "representativeConsented": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": false,
+        "assetRental": true,
+        "creditService": false,
+        "representativeConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": false,
+        "assetRental": false,
+        "creditService": true,
+        "representativeConsented": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "minorsLegalAct": true,
+        "creditPurchase": true,
+        "assetRental": false,
+        "creditService": false,
+        "representativeConsented": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

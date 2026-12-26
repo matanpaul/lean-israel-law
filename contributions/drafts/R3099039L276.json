@@ -1,0 +1,77 @@
+{
+  "source": "R3099039L276:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) לא יסיע אדם נוסע, במונית, בקו שירות למוניות או בקו שירות מותאם ביקוש למוניות, בנסיעה שבעבורה משלם כל נוסע בנפרד, אלא אם כן נתן המפקח על התעבורה רישיון לכך, לגבי אותה מונית, לפי סעיף זה, ויפעילה בהתאם לתנאי הרישיון.",
+  "effect": "אסור להסיע את הנוסע בנסיעת השירות.",
+  "limits": "נבדק רק סעיף קטן (א). serviceLineRide מציין הסעה במונית בקו שירות או בקו שירות מותאם ביקוש. separatePayment מציין שכל נוסע משלם בנפרד. licenceForThisTaxi מציין רישיון לנסיעת שירות שנתן המפקח על התעבורה לגבי אותה מונית. followsTerms מציין הפעלה לפי תנאי הרישיון; שני התנאים האחרונים נדרשים. נסיעה מיוחדת אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "serviceLineRide": "Bool",
+    "separatePayment": "Bool",
+    "licenceForThisTaxi": "Bool",
+    "followsTerms": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(serviceLineRide and separatePayment and (not licenceForThisTaxi or not followsTerms)) and not otherArrangement",
+  "requires": "serviceLineRide",
+  "examples": [
+    {
+      "input": {
+        "serviceLineRide": true,
+        "separatePayment": true,
+        "licenceForThisTaxi": false,
+        "followsTerms": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceLineRide": false,
+        "separatePayment": true,
+        "licenceForThisTaxi": false,
+        "followsTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceLineRide": true,
+        "separatePayment": false,
+        "licenceForThisTaxi": false,
+        "followsTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceLineRide": true,
+        "separatePayment": true,
+        "licenceForThisTaxi": true,
+        "followsTerms": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceLineRide": true,
+        "separatePayment": true,
+        "licenceForThisTaxi": true,
+        "followsTerms": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceLineRide": true,
+        "separatePayment": true,
+        "licenceForThisTaxi": false,
+        "followsTerms": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

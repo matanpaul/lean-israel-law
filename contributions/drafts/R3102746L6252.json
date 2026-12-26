@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L6252:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד רישיון נהיגה או בעד חידושו לתקופה של שש שנים - 317 שקלים חדשים",
+  "effect": "The base fee of item 2ו, 317 new shekels as stated in the pinned text, applies to this driving licence issue or renewal.",
+  "limits": "317 is the figure printed in the pinned revision; updates under regulation 15א are not modelled, so the amount currently collected may differ. The term is counted as exactly 72 months; other terms, including partial years under item 8, are not covered. Active reserve service confirmed by the IDF is excluded because item 9ג sets a different fee notwithstanding items 2ב to 9ב. Fee exemption is an external legal determination under these regulations (item 9ד refers to exempt persons and sets a separate handling fee). Cases where item 8א reduces the fee by a proportional part already paid when a licence grade is added are excluded. Additional charges, such as item 9ב for repeat issue through a clerk, are not modelled and may be added on top. Eligibility for a licence or for a six-year term is not decided. A false result does not mean that no fee, or a different total, is due.",
+  "facts": {
+    "licenseIssueOrRenewal": "Bool",
+    "termMonths": "Nat",
+    "idfConfirmedActiveReservist": "Bool",
+    "exemptFromLicenseFee": "Bool",
+    "addedGradeCreditApplies": "Bool"
+  },
+  "when": "licenseIssueOrRenewal and termMonths == 72 and not idfConfirmedActiveReservist and not exemptFromLicenseFee and not addedGradeCreditApplies",
+  "requires": "licenseIssueOrRenewal and termMonths == 72",
+  "examples": [
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 72,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": false,
+        "termMonths": 72,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 71,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 73,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 72,
+        "idfConfirmedActiveReservist": true,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 72,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": true,
+        "addedGradeCreditApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssueOrRenewal": true,
+        "termMonths": 72,
+        "idfConfirmedActiveReservist": false,
+        "exemptFromLicenseFee": false,
+        "addedGradeCreditApplies": true
+      },
+      "supports": false
+    }
+  ]
+}

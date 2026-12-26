@@ -1,0 +1,117 @@
+{
+  "source": "R2970208L306:77a22dcc582981b764e5e9065b38f9b7f4a5d91954a9e47f51e326bf601ec5e6",
+  "quote": "חוק זה יחול גם על המדינה.",
+  "effect": "Tests whether a provision of this law that is in force reaches a State body, since the law applies to the State too. Section 6א, on a companion during care, does not reach the Israel Police or the Prison Service.",
+  "limits": "All facts are about one body, one provision of this law and one event. bodyIsState: the body asked to comply is the State or an organ of it, such as a State-run hospital, the IDF, the police or the Prison Service. reliesOnCompanionRight: the provision relied on is s.6א. bodyIsPolice and bodyIsPrisonService: that same body is the Israel Police, or the Prison Service (s.27(b)). eventDay and provisionStartDay are day numbers on one common calendar: the day of the care or conduct in question, and the day the relied-on provision took effect (for the original text, s.36: three months after publication; for later additions, the amending law's own date). The source gives neither a publication date nor those amendment dates, and amending laws' transition provisions were not read. For the IDF, police and Prison Service, s.27(a) applies the law with adaptations (who counts as a medical institution or manager for listed sections, and internal orders, including army orders on companions). A supported result says only that the provision applies, not in what adapted form. It does not decide whether the provision's own conditions are met, or any breach, offence, penalty or civil remedy. A false result only means this rule does not establish application; s.30 says nothing that removes the law from non-State bodies.",
+  "facts": {
+    "bodyIsState": "Bool",
+    "reliesOnCompanionRight": "Bool",
+    "bodyIsPolice": "Bool",
+    "bodyIsPrisonService": "Bool",
+    "eventDay": "Nat",
+    "provisionStartDay": "Nat"
+  },
+  "when": "bodyIsState and not (reliesOnCompanionRight and (bodyIsPolice or bodyIsPrisonService)) and eventDay >= provisionStartDay",
+  "requires": "not (reliesOnCompanionRight and (bodyIsPolice or bodyIsPrisonService)) and eventDay >= provisionStartDay",
+  "examples": [
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": false,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": true,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": false,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": true,
+        "bodyIsPrisonService": false,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": true,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": true,
+        "bodyIsPolice": true,
+        "bodyIsPrisonService": false,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": true,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": true,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsState": false,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": false,
+        "eventDay": 200,
+        "provisionStartDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": false,
+        "eventDay": 100,
+        "provisionStartDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsState": true,
+        "reliesOnCompanionRight": false,
+        "bodyIsPolice": false,
+        "bodyIsPrisonService": false,
+        "eventDay": 99,
+        "provisionStartDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

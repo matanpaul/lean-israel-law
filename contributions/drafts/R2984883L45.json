@@ -1,0 +1,77 @@
+{
+  "source": "R2984883L45:25a93fcfc1a9d27711c75a691c58b8a0e2137af1d4b74ee695d8070c5b857468",
+  "quote": "על אף הוראות [[סעיפים 4]] [[ו־9]], פקח לא יעשה שימוש בסמכויות הנתונות לו לפי הסעיפים האמורים, אלא לשם אכיפת עבירת תעבורה כאמור [[בטור ב׳ לתוספת השנייה]], הנעברת בידי עובר דרך המנוי לצדה [[בטור א׳ לתוספת השנייה]], ובכפוף להתקיימות התנאים המפורטים לגבי אותה עבירה [[בטור ג׳ לתוספת השנייה]], אם מפורטים תנאים כאמור.",
+  "effect": "אסור לפקח להשתמש בסמכות.",
+  "limits": "inspectorUsesPower מציין שפקח מבקש להשתמש בסמכות לפי סעיף 4 או 9. scheduledOffence מציין שהאכיפה היא של עבירת תעבורה שבטור ב' לתוספת השנייה. matchingRoadUser מציין שעובר הדרך הוא מהסוג שמנוי לצדה בטור א'. conditionsMet מציין שהתקיימו התנאים שבטור ג'; אם לא פורטו תנאים, יש לסמן שהתנאי מתקיים. תוכן התוספת אינו חלק מהמודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "inspectorUsesPower": "Bool",
+    "scheduledOffence": "Bool",
+    "matchingRoadUser": "Bool",
+    "conditionsMet": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(inspectorUsesPower and (not scheduledOffence or not matchingRoadUser or not conditionsMet)) and not otherArrangement",
+  "requires": "inspectorUsesPower",
+  "examples": [
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "scheduledOffence": false,
+        "matchingRoadUser": true,
+        "conditionsMet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesPower": false,
+        "scheduledOffence": false,
+        "matchingRoadUser": true,
+        "conditionsMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "scheduledOffence": true,
+        "matchingRoadUser": true,
+        "conditionsMet": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "scheduledOffence": true,
+        "matchingRoadUser": false,
+        "conditionsMet": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "scheduledOffence": true,
+        "matchingRoadUser": true,
+        "conditionsMet": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesPower": true,
+        "scheduledOffence": false,
+        "matchingRoadUser": true,
+        "conditionsMet": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

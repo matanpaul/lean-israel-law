@@ -1,0 +1,127 @@
+{
+  "source": "R3102686L361:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "(א) במרחק שאינו קטן מ-5 מטרים ואינו גדול מ-25 מטרים ממפגש מדרכה עם שביל ציבורי שמוביל לבניין שניתן בו שירות בריאות, תימצא הנמכת מדרכה.\n: (ב) בהנמכת מדרכה יתקיימו הוראות ת\"י 1918 חלק 2 סעיף 2.6.4.2 הדן בהנמכת מדרכה; על אף האמור, היתה קיימת הנמכת מדרכה ערב יום התחילה, יש בה אפשרות עלייה וירידה למדרכה בשיפוע שלא יעלה על 10%.\n: (ג) הוראת פרט זה לא תחול במקרה שבמרחק שאינו עולה על 25 מטרים ממפגש כאמור יש מעבר חצייה שכולל הנמכת מדרכה.",
+  "effect": "חסרה הנמכת מדרכה במרחק הנדרש.",
+  "limits": "נבדקים רק פרטי משנה (א) ו-(ג). pathMeetsPavement מציין מפגש מדרכה עם שביל ציבורי המוביל לבניין שניתן בו שירות בריאות. loweredKerb מציין שקיימת הנמכת מדרכה, ו-distanceM את מרחקה מהמפגש במטרים, 5 עד 25. crossingNearby מציין מעבר חצייה עם הנמכה בתוך 25 מטרים, ואז החובה אינה חלה. שיפוע ההנמכה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "pathMeetsPavement": "Bool",
+    "loweredKerb": "Bool",
+    "distanceM": "Nat",
+    "crossingNearby": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(pathMeetsPavement and not (loweredKerb and distanceM >= 5 and distanceM <= 25) and not crossingNearby) and not otherArrangement",
+  "requires": "pathMeetsPavement",
+  "examples": [
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": false,
+        "distanceM": 10,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pathMeetsPavement": false,
+        "loweredKerb": false,
+        "distanceM": 10,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 10,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": false,
+        "distanceM": 10,
+        "crossingNearby": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 4,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 5,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 6,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 24,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 25,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": true,
+        "distanceM": 26,
+        "crossingNearby": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pathMeetsPavement": true,
+        "loweredKerb": false,
+        "distanceM": 10,
+        "crossingNearby": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

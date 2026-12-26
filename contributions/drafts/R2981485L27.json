@@ -1,0 +1,97 @@
+{
+  "source": "R2981485L27:cbc75e4268846c466668bdac69c6ad3825b1c9328b405c7110703c42ff10acb4",
+  "quote": ": בעד ניהול הליכים לפי [[החוק]] ישולם מנכסי קופת הנשייה לממונה סכום השווה לשיעור של עשרים אחוזים משכר הטרחה של נאמן או מנהל ההסדר, לפי העניין, שמונו בהליך כאמור; בעד ניהול הליכים המתנהלים לפני רשם ההוצאה לפועל ישולם הסכום האמור למערכת ההוצאה לפועל.",
+  "effect": "התשלום המוצע מהקופה לממונה בעד ניהול ההליך שווה לעשרים אחוזים משכר הנאמן.",
+  "limits": "שכר הטרחה והתשלום נמדדים במספרים שלמים באותה יחידת מידה, קטנה מספיק כדי לייצג במדויק את שני הסכומים ואת שיעור 20% ללא עיגול או פטור. לדוגמה, שכר של 101 יחידות ותשלום של 20.2 יחידות מיוצגים בחמישיות יחידה כ-505 ו-101, בהתאמה; תשלום של 20 או 21 יחידות שלמות אינו מתאים לשיעור המדויק. בהליך לפני רשם התשלום למערכת ההוצאה לפועל. שכר מנהל הסדר נפרד.",
+  "facts": {
+    "appointedTrustee": "Bool",
+    "beforeRegistrar": "Bool",
+    "fee": "Nat",
+    "remittance": "Nat"
+  },
+  "when": "appointedTrustee and not beforeRegistrar and remittance * 5 == fee",
+  "requires": "remittance <= fee",
+  "examples": [
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 100,
+        "remittance": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 100,
+        "remittance": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 100,
+        "remittance": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 200,
+        "remittance": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": true,
+        "fee": 100,
+        "remittance": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": false,
+        "beforeRegistrar": false,
+        "fee": 100,
+        "remittance": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 101,
+        "remittance": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 101,
+        "remittance": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "beforeRegistrar": false,
+        "fee": 505,
+        "remittance": 101
+      },
+      "supports": true
+    }
+  ]
+}

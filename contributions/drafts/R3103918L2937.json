@@ -1,0 +1,95 @@
+{
+  "source": "R3103918L2937:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) השתלמה גמלת ילד נכה לפי [[סימן ו' לפרק ט']], בעד ילד נכה שהושם באומנה, בסמוך לפני השמתו באומנה, יודיע המפקח הארצי על האומנה או מי מטעמו למוסד על השמתו של הילד באומנה, והגמלה לפי [[אותו סימן]] תשולם לאומן של הילד החל ב-1 בחודש שלאחר קבלת ההודעה כאמור על ידי המוסד, בעד התקופה שבה הילד הושם אצלו באומנה.",
+  "effect": "גמלת הילד הנכה תשולם לאומן בעד היום הנבדק.",
+  "limits": "נבדק רק סעיף קטן (א), על גמלה שכבר השתלמה סמוך לפני ההשמה. benefitPaidBefore מציין זאת. noticeReceived מציין שהמוסד קיבל הודעה של המפקח הארצי על האומנה, או מי מטעמו, על ההשמה. testedDay ו-firstPaymentDay הם מספרי ימים רצופים מאותה נקודת מוצא: היום הנבדק, וה-1 בחודש שאחרי קבלת ההודעה. placedWithFosterCarer מציין שביום הנבדק הילד מושם אצל אותו אומן. סיום התשלום לפי (ג), תביעה חדשה לפי (ב) והגדלה לשני ילדים לפי (ד) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitPaidBefore": "Bool",
+    "noticeReceived": "Bool",
+    "testedDay": "Nat",
+    "firstPaymentDay": "Nat",
+    "placedWithFosterCarer": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitPaidBefore and noticeReceived and testedDay >= firstPaymentDay and placedWithFosterCarer) and not otherArrangement",
+  "requires": "benefitPaidBefore and noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": true,
+        "testedDay": 100,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidBefore": false,
+        "noticeReceived": true,
+        "testedDay": 100,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": false,
+        "testedDay": 100,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": true,
+        "testedDay": 100,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": true,
+        "testedDay": 99,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": true,
+        "testedDay": 101,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidBefore": true,
+        "noticeReceived": true,
+        "testedDay": 100,
+        "firstPaymentDay": 100,
+        "placedWithFosterCarer": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
