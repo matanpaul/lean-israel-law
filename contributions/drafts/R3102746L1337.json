@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L1337:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג רכב מן הסוג המנוי בהגדרה \"רכב ביטחון\" או כל הנוסע בו, לא יפיץ אור מהבהב בפנס שהותקן בו לפי [[תקנה 62]] ולא ישמיע אות אזעקה בסירנה, אלא בשעת מילוי תפקידו ובלבד שהדבר דרוש לשם מילוי התפקיד.",
+  "effect": "Flashing the light or sounding the siren in a security vehicle is not permitted when the vehicle is not on duty or the signal is not needed for the duty.",
+  "limits": "Covers only a driver or passenger of a vehicle within the defined category 'רכב ביטחון', as the caller establishes this; the §1 definition is not reproduced here and is assumed to match. 'Duty' (תפקיד) and 'needed for the duty' are not defined in this passage and are left as external judgments. Assumes the flashing lamp is the one installed under regulation 62. Models only the conjunctive exception (on duty AND needed), not other exemptions in other regulations or statutes for emergency vehicles. Does not address sanctions or enforcement. Assumes the pinned revision (oldid 3102746, last amended 2018) is the current text.",
+  "facts": {
+    "securityVehicle": "Bool",
+    "driverOrPassenger": "Bool",
+    "usesSignal": "Bool",
+    "onDuty": "Bool",
+    "dutyNeedsSignal": "Bool"
+  },
+  "when": "securityVehicle and driverOrPassenger and usesSignal and (not onDuty or not dutyNeedsSignal)",
+  "requires": "usesSignal",
+  "examples": [
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": true,
+        "usesSignal": true,
+        "onDuty": true,
+        "dutyNeedsSignal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": true,
+        "usesSignal": true,
+        "onDuty": true,
+        "dutyNeedsSignal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": true,
+        "usesSignal": true,
+        "onDuty": false,
+        "dutyNeedsSignal": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": true,
+        "usesSignal": true,
+        "onDuty": false,
+        "dutyNeedsSignal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": true,
+        "usesSignal": false,
+        "onDuty": false,
+        "dutyNeedsSignal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityVehicle": false,
+        "driverOrPassenger": true,
+        "usesSignal": true,
+        "onDuty": false,
+        "dutyNeedsSignal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityVehicle": true,
+        "driverOrPassenger": false,
+        "usesSignal": true,
+        "onDuty": false,
+        "dutyNeedsSignal": false
+      },
+      "supports": false
+    }
+  ]
+}
