@@ -1,0 +1,127 @@
+{
+  "source": "R2962156L1034:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "לא תדון אסיפה כללית בנושא שלא נכלל בסדר יומה, אלא אם כל בעלי הדירות הסכימו שהענין יעמוד לדיון בה",
+  "effect": "Supports that a general meeting of apartment owners may not discuss an item that is outside its agenda, unless every apartment owner agreed that the item will be discussed.",
+  "limits": "Only the ban in §9(c) of the model by-laws (the schedule to the Land Law, applied by §64) is modeled. True means only that this by-law does not allow discussion of the item. It does not decide whether a decision taken on such an item is void. It does not decide who may sue or what remedy exists. Binding: all facts concern one general meeting of one joint house and one item. registeredBylawCoversAgendaDiscussion is true if the by-laws registered for the house under §62 have a provision on agenda items or discussion of items outside the agenda. §64 applies the model by-laws only where no by-law was registered or where the registered by-law is silent on the point. That is an external judgment. An item is inside the agenda if it was listed in the meeting notice (§9(a)) or if an owner added it under §9(b). The added item counts only if notice of the addition was delivered to all the other owners at least two days before the meeting, in the way notice of a meeting is delivered. Delivery follows §7. Treating a validly added item as inside the agenda is a reading of §9(c). itemListedInNotice is true if the item appeared in the notice of the meeting. addedByOwner is true if an owner added it later. addedNoticeToAllOtherOwners is true if notice of the addition reached every other owner. addedNoticeDays is the whole number of days between that notice and the meeting. Whether a notice reached an owner is an external judgment. The deemed delivery of §7(b) is not modeled. Whether an item that only touches an agenda item is a new item is an external judgment. totalOwners counts apartment owners as defined in §1 of the model by-laws. A lessee under a lease of more than 25 years counts as the owner, unless the lease says otherwise. Co-owners of one apartment are not counted separately. ownersAgreed counts the owners who agreed that the item will be discussed. The text requires all of them. The by-law does not state a form, a time or a way to prove the agreement. Agreement by a representative (§14) is assumed to count as the owner's agreement. Those questions are not modeled. If a registered by-law, a court order or another statute changes the rule, this passage alone does not decide the case. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "registeredBylawCoversAgendaDiscussion": "Bool",
+    "itemListedInNotice": "Bool",
+    "addedByOwner": "Bool",
+    "addedNoticeToAllOtherOwners": "Bool",
+    "addedNoticeDays": "Nat",
+    "totalOwners": "Nat",
+    "ownersAgreed": "Nat"
+  },
+  "when": "not registeredBylawCoversAgendaDiscussion and not itemListedInNotice and not (addedByOwner and addedNoticeToAllOtherOwners and addedNoticeDays >= 2) and totalOwners > 0 and ownersAgreed < totalOwners",
+  "requires": "not itemListedInNotice and ownersAgreed < totalOwners",
+  "examples": [
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": true,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": true,
+        "addedNoticeToAllOtherOwners": true,
+        "addedNoticeDays": 2,
+        "totalOwners": 5,
+        "ownersAgreed": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": true,
+        "addedNoticeToAllOtherOwners": true,
+        "addedNoticeDays": 1,
+        "totalOwners": 5,
+        "ownersAgreed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": true,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 3,
+        "totalOwners": 5,
+        "ownersAgreed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": true,
+        "itemListedInNotice": false,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredBylawCoversAgendaDiscussion": false,
+        "itemListedInNotice": false,
+        "addedByOwner": false,
+        "addedNoticeToAllOtherOwners": false,
+        "addedNoticeDays": 0,
+        "totalOwners": 5,
+        "ownersAgreed": 6
+      },
+      "supports": false
+    }
+  ]
+}
