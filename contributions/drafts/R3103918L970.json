@@ -1,0 +1,63 @@
+{
+  "source": "R3103918L970:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ייקבעו בהסכם שאישר השר במידה שלא קבע אותם בתקנות",
+  "effect": "The minister-approved agreement governs the institute's relations with the in-kind benefit provider.",
+  "limits": "Covers only providers who deliver in-kind benefits under this chapter (section 91 refers to 'סימן זה'). Assumes the agreement exists and was approved by the minister. The phrase 'במידה שלא קבע אותם בתקנות' can be read as 'to the extent that' regulations are silent, which would allow partial coverage. The draft treats regulations as all-or-nothing (regulationsSetRelations is one Bool), so partially regulated relations are not decided. The rule does not say what applies if no agreement exists, what the agreement's content or binding force is, or what the mutual rights and duties are. Regulations under this chapter were not reviewed, so any special rule there is not captured.",
+  "facts": {
+    "providerDeliversInKindBenefits": "Bool",
+    "regulationsSetRelations": "Bool",
+    "ministerApprovedAgreement": "Bool"
+  },
+  "when": "providerDeliversInKindBenefits and not regulationsSetRelations and ministerApprovedAgreement",
+  "requires": "providerDeliversInKindBenefits",
+  "examples": [
+    {
+      "input": {
+        "providerDeliversInKindBenefits": true,
+        "regulationsSetRelations": false,
+        "ministerApprovedAgreement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerDeliversInKindBenefits": true,
+        "regulationsSetRelations": true,
+        "ministerApprovedAgreement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerDeliversInKindBenefits": true,
+        "regulationsSetRelations": false,
+        "ministerApprovedAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerDeliversInKindBenefits": false,
+        "regulationsSetRelations": false,
+        "ministerApprovedAgreement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerDeliversInKindBenefits": true,
+        "regulationsSetRelations": true,
+        "ministerApprovedAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerDeliversInKindBenefits": false,
+        "regulationsSetRelations": true,
+        "ministerApprovedAgreement": false
+      },
+      "supports": false
+    }
+  ]
+}
