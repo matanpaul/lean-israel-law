@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L640:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מבוטחת שהיא הורה במשפחת אומנה שקיבלה לביתה, לתקופה העולה על שישה חודשים, ילד עד גיל 10, תהיה זכאית לדמי לידה",
+  "effect": "The foster-parent mother is entitled to birth benefits under section 57B(b) for this placement.",
+  "limits": "Assumes the mother is insured for birth benefits (the fact insured stands in for the insured-mother condition of subsection (a)). The definition of foster parent comes from the Foster Care for Children Law 2016, which is not modeled; fosterMother is an input. Does not compute the amount or the period (subsection (b)(1) or (b)(2), including the four-week limit for children aged 3 or older). Section 49(a) is displaced, but the Section 3 rules apply with the necessary changes, and their details are not modeled. Subsection (c) (employees and self-employed persons under section 40(b)(1)) and the rate rule of section 49(d) are omitted. Subsection (d) (choice between spouses, and the 21-day minimum) is omitted, so a spouse's entitlement may change the outcome. Child age and placement length are taken at the relevant time (the receipt day as defined in subsection (b)); the rule does not model how that day is fixed. A failed test leaves other grounds open.",
+  "facts": {
+    "fosterMother": "Bool",
+    "insured": "Bool",
+    "childAgeYears": "Nat",
+    "placementMonths": "Nat"
+  },
+  "when": "fosterMother and insured and childAgeYears < 10 and placementMonths > 6",
+  "requires": "placementMonths > 6",
+  "examples": [
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": true,
+        "childAgeYears": 2,
+        "placementMonths": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": true,
+        "childAgeYears": 2,
+        "placementMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": true,
+        "childAgeYears": 9,
+        "placementMonths": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": true,
+        "childAgeYears": 10,
+        "placementMonths": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterMother": false,
+        "insured": true,
+        "childAgeYears": 2,
+        "placementMonths": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": false,
+        "childAgeYears": 2,
+        "placementMonths": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterMother": true,
+        "insured": true,
+        "childAgeYears": 0,
+        "placementMonths": 12
+      },
+      "supports": true
+    }
+  ]
+}
