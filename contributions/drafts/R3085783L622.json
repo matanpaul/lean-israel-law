@@ -1,0 +1,70 @@
+{
+  "source": "R3085783L622:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "מתן שירות לכלי רכב שיובאו על ידי היבואן בלבד",
+  "effect": "A commercial importer may not make its contract with a service garage conditional on the garage servicing only vehicles the importer imported.",
+  "limits": "Covers only the clause in §59(a)(2). The lead-in of §59(a) prohibits conditioning the contract on any of the listed conditions, but this draft does not test clauses (1) or (3). The exemption in §59(b) for products and maintenance under warranty (per §49(c)), for serial safety defect repairs, and for cases the minister sets is modeled as one Bool (exemptCase). It is not checked against the text of §49(c) or any ministerial regulation, and it is unclear whether warranty work on importer-brought vehicles falls wholly outside §59(a)(2). The draft assumes 'commercial importer' and 'service garage of the importer' carry their ordinary meaning; the section does not define 'service garage'. Does not address reporting or data-access prohibitions in the lead-in, nor §131 or any sanction. A failed test would leave other grounds open.",
+  "facts": {
+    "isCommercialImporter": "Bool",
+    "conditionsServiceContract": "Bool",
+    "servicesOnlyImporterVehicles": "Bool",
+    "exemptCase": "Bool"
+  },
+  "when": "isCommercialImporter and conditionsServiceContract and servicesOnlyImporterVehicles and not exemptCase",
+  "requires": "isCommercialImporter",
+  "examples": [
+    {
+      "input": {
+        "isCommercialImporter": true,
+        "conditionsServiceContract": true,
+        "servicesOnlyImporterVehicles": true,
+        "exemptCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommercialImporter": false,
+        "conditionsServiceContract": true,
+        "servicesOnlyImporterVehicles": true,
+        "exemptCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommercialImporter": true,
+        "conditionsServiceContract": false,
+        "servicesOnlyImporterVehicles": true,
+        "exemptCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommercialImporter": true,
+        "conditionsServiceContract": true,
+        "servicesOnlyImporterVehicles": false,
+        "exemptCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommercialImporter": true,
+        "conditionsServiceContract": true,
+        "servicesOnlyImporterVehicles": true,
+        "exemptCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommercialImporter": false,
+        "conditionsServiceContract": false,
+        "servicesOnlyImporterVehicles": false,
+        "exemptCase": false
+      },
+      "supports": false
+    }
+  ]
+}
