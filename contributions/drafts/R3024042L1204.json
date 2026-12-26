@@ -1,0 +1,70 @@
+{
+  "source": "R3024042L1204:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "התפטר עורך משנה לפני מתן ההיתר, לא ייתן מורשה להיתר היתר כל עוד לא הוחלף עורך המשנה, אלא אם כן עורך הבקשה נתן את הסכמתו לשמש עורך משנה לאותו העניין.",
+  "effect": "The licensing authorizer (מורשה להיתר) must not grant the permit, because of an unfilled sub-editor resignation.",
+  "limits": "Whether a person is a sub-editor (עורך משנה), whether they resigned, when the permit was given, whether a replacement is complete and whether consent was validly given are external inputs. Assumes the licensing-authorizer route of Part 12-1 applies. 'That matter' (לאותו העניין) is read as the matter the resigned sub-editor was responsible for, and consent must cover that matter. Models a single resigned sub-editor. Does not model the form or timing of consent, termination other than resignation (such as incapacity or dismissal), resignation after the permit, or the general resignation rules of regulation 119נ. A false result does not mean the permit may or must be granted, since other requirements still apply.",
+  "facts": {
+    "subEditorResigned": "Bool",
+    "resignationBeforePermitGranted": "Bool",
+    "subEditorReplaced": "Bool",
+    "applicationEditorConsentedToActAsSubEditor": "Bool"
+  },
+  "when": "subEditorResigned and resignationBeforePermitGranted and not subEditorReplaced and not applicationEditorConsentedToActAsSubEditor",
+  "requires": "subEditorResigned and not subEditorReplaced",
+  "examples": [
+    {
+      "input": {
+        "subEditorResigned": true,
+        "resignationBeforePermitGranted": true,
+        "subEditorReplaced": false,
+        "applicationEditorConsentedToActAsSubEditor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subEditorResigned": true,
+        "resignationBeforePermitGranted": true,
+        "subEditorReplaced": true,
+        "applicationEditorConsentedToActAsSubEditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subEditorResigned": true,
+        "resignationBeforePermitGranted": true,
+        "subEditorReplaced": false,
+        "applicationEditorConsentedToActAsSubEditor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subEditorResigned": true,
+        "resignationBeforePermitGranted": false,
+        "subEditorReplaced": false,
+        "applicationEditorConsentedToActAsSubEditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subEditorResigned": false,
+        "resignationBeforePermitGranted": false,
+        "subEditorReplaced": false,
+        "applicationEditorConsentedToActAsSubEditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subEditorResigned": true,
+        "resignationBeforePermitGranted": true,
+        "subEditorReplaced": true,
+        "applicationEditorConsentedToActAsSubEditor": true
+      },
+      "supports": false
+    }
+  ]
+}
