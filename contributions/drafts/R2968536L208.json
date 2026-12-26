@@ -1,0 +1,49 @@
+{
+  "source": "R2968536L208:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "הקרן תעביר למוסד לביטוח לאומי את הסכומים שקיבלה לפי [[סעיף 12ה]] מיד לאחר קבלתם אצלה.",
+  "effect": "A Fund transfer of an amount received under section 12ה to the National Insurance Institute is non-compliant if it is made after the day of receipt.",
+  "limits": "Reads 'מיד לאחר קבלתם' (immediately after receipt) as requiring no delay beyond the day of receipt; the passage sets no day count, so this reading is an assumption. Covers only the Fund's duty in subsection (א). Subsection (ב) on the Institute's transfer to health funds, and the Minister's orders under subsection (ג), are omitted. Assumes the amount was in fact received under section 12ה. Does not model whether the Fund has any other lawful reason to delay. A failed test leaves other grounds open.",
+  "facts": {
+    "receivedUnder12he": "Bool",
+    "transferDelayDays": "Nat"
+  },
+  "when": "receivedUnder12he and transferDelayDays > 0",
+  "requires": "receivedUnder12he",
+  "examples": [
+    {
+      "input": {
+        "receivedUnder12he": true,
+        "transferDelayDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnder12he": true,
+        "transferDelayDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedUnder12he": true,
+        "transferDelayDays": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedUnder12he": false,
+        "transferDelayDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnder12he": false,
+        "transferDelayDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
