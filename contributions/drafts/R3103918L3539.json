@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L3539:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "ישלם מקדמה כאילו הכנסתו היתה הסכום המזערי האמור לגביו [[בלוח י\"א]] או ההכנסה האחרונה שעל פיה חושבו לאחרונה המקדמות שהוא חייב בהן, כשהיא מקודמת כאמור בסעיף קטן (ב)(1), לפי הגבוהה ביניהן.",
+  "effect": "Advances are charged on the higher of the table-11 minimum and the last income used for advances.",
+  "limits": "Covers only an insured with no final assessment, no filed report, and no amount fixed under §357. Table 11 figures are not in the passage, so the tableMinimum fact must come from that table. 'Last income' is read as the last income on which advances were computed, after the progression in (ב)(1). Regulations under (ו) may set special rules and are not modelled. The rule states how the advance base is set; it does not model the advance amount itself. Ties are treated as supporting the effect. A failed test leaves other grounds open.",
+  "facts": {
+    "noAssessment": "Bool",
+    "noReport": "Bool",
+    "noSection357Amount": "Bool",
+    "tableMinimum": "Nat",
+    "lastAdvanceIncome": "Nat",
+    "advanceBase": "Nat"
+  },
+  "when": "noAssessment and noReport and noSection357Amount and advanceBase >= tableMinimum and advanceBase >= lastAdvanceIncome and (advanceBase == tableMinimum or advanceBase == lastAdvanceIncome)",
+  "requires": "noAssessment",
+  "examples": [
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 90,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 80,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAssessment": false,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": false,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": false,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 80,
+        "advanceBase": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAssessment": true,
+        "noReport": true,
+        "noSection357Amount": true,
+        "tableMinimum": 50,
+        "lastAdvanceIncome": 0,
+        "advanceBase": 50
+      },
+      "supports": true
+    }
+  ]
+}
