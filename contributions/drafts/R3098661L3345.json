@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L3345:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במרתף ובעליית גג של דירת מגורים, תחול חובת בניית משטח אופקי לפחות מצד אחד של הדלת, בתנאי שהדלת לא תיפתח לכיוון המדרגות",
+  "effect": "In a basement or attic of a residential apartment, where the door does not open toward the stairs, a horizontal landing on at least one side of the door meets this item's landing duty.",
+  "limits": "Covers only the landing at a door addressed by item 3.8.5.5, and assumes such a door at a stair flight or stairwell exists. Item 3.2.2.10(4), which this item overrides, is not formalized. Drawing 3.8.5.5 is not formalized, so which side of the door carries the landing and any shape or dimensions shown there are not checked. Whether a space is a basement, an attic or part of a residential apartment, and which way the door opens, are external determinations. 'Opens toward the stairs' is read as the door's swing direction. A failed test does not by itself establish a violation: when the door opens toward the stairs, or the space is not covered, other provisions govern. Does not determine compliance with other fire safety or stair requirements.",
+  "facts": {
+    "inResidentialApartment": "Bool",
+    "inBasement": "Bool",
+    "inAttic": "Bool",
+    "doorOpensTowardStairs": "Bool",
+    "doorSidesWithLanding": "Nat"
+  },
+  "when": "inResidentialApartment and (inBasement or inAttic) and not doorOpensTowardStairs and doorSidesWithLanding >= 1 and doorSidesWithLanding <= 2",
+  "requires": "doorSidesWithLanding > 0 and not doorOpensTowardStairs",
+  "examples": [
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": true,
+        "inAttic": false,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": false,
+        "inAttic": true,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": true,
+        "inAttic": false,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": true,
+        "inAttic": false,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": true,
+        "inAttic": false,
+        "doorOpensTowardStairs": true,
+        "doorSidesWithLanding": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialApartment": true,
+        "inBasement": false,
+        "inAttic": false,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialApartment": false,
+        "inBasement": true,
+        "inAttic": false,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialApartment": false,
+        "inBasement": false,
+        "inAttic": true,
+        "doorOpensTowardStairs": false,
+        "doorSidesWithLanding": 2
+      },
+      "supports": false
+    }
+  ]
+}
