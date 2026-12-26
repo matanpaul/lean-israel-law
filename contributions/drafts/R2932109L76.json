@@ -1,0 +1,63 @@
+{
+  "source": "R2932109L76:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "תוקף הרישיון הוא לשנתיים מיום נתינתו, זולת אם נקבע בו מועד קצר יותר.",
+  "effect": "A granted license with no shorter fixed term set in it is in force while fewer than 24 months have passed since it was granted.",
+  "limits": "Assumes the license was granted under §5(א) and that the months count runs from the grant date. Does not cover revocation, renewal, temporary licenses under §5(ג), or the notice duty in §5(ה). Does not determine what the shorter date must be or whether it is binding. Treats the two-year term as the default, so a failed test leaves other grounds open.",
+  "facts": {
+    "licenseIssued": "Bool",
+    "shorterTermSet": "Bool",
+    "monthsSinceGrant": "Nat"
+  },
+  "when": "licenseIssued and not shorterTermSet and monthsSinceGrant < 24",
+  "requires": "licenseIssued",
+  "examples": [
+    {
+      "input": {
+        "licenseIssued": true,
+        "shorterTermSet": false,
+        "monthsSinceGrant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseIssued": true,
+        "shorterTermSet": false,
+        "monthsSinceGrant": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseIssued": true,
+        "shorterTermSet": false,
+        "monthsSinceGrant": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseIssued": true,
+        "shorterTermSet": false,
+        "monthsSinceGrant": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssued": true,
+        "shorterTermSet": true,
+        "monthsSinceGrant": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseIssued": false,
+        "shorterTermSet": false,
+        "monthsSinceGrant": 5
+      },
+      "supports": false
+    }
+  ]
+}
