@@ -1,0 +1,147 @@
+{
+  "source": "R3099041L3996:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "וכן קנס נוסף על עבירה נמשכת לכל יום שבו נמשכה העבירה מיום שהומצאה לנאשם התראה בכתב על ביצוע אותה עבירה, מיום שהומצא לו צו לפי [[פרק זה]] או מיום הגשת כתב האישום, לפי המוקדם",
+  "effect": "The given day counts as a day for which the additional continuing-offence fine under section 244(b) applies.",
+  "limits": "Covers only which days count for the additional continuing-offence fine in §244(b). Whether the use is a prohibited use under a permit that does not conform to a plan, and whether it continued on that day, are external legal and factual judgments. Liability requires conviction; criminal-law elements, defences and limitation are not modelled, and the court's sentencing decision is not decided. The amount of the daily fine, the two-year imprisonment or fine under Penal Law §61(a)(4), the fines under §245 and the work offence in §244(a) are omitted. Days are numbers on one common timeline. The trigger day itself is included, reading 'מיום' as inclusive. The warning must be in writing, concern the same offence and be served on the accused; the order must be under this chapter and be served on the accused. A day number is ignored when its event did not occur. A false result does not negate other penalties.",
+  "facts": {
+    "prohibitedUseUnderNonConformingPermit": "Bool",
+    "useContinuedOnDay": "Bool",
+    "day": "Nat",
+    "writtenWarningServed": "Bool",
+    "warningServiceDay": "Nat",
+    "chapterOrderServed": "Bool",
+    "orderServiceDay": "Nat",
+    "indictmentFiled": "Bool",
+    "indictmentDay": "Nat"
+  },
+  "when": "prohibitedUseUnderNonConformingPermit and useContinuedOnDay and ((writtenWarningServed and day >= warningServiceDay) or (chapterOrderServed and day >= orderServiceDay) or (indictmentFiled and day >= indictmentDay))",
+  "requires": "useContinuedOnDay and (writtenWarningServed or chapterOrderServed or indictmentFiled)",
+  "examples": [
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 10,
+        "writtenWarningServed": true,
+        "warningServiceDay": 10,
+        "chapterOrderServed": false,
+        "orderServiceDay": 0,
+        "indictmentFiled": false,
+        "indictmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 9,
+        "writtenWarningServed": true,
+        "warningServiceDay": 10,
+        "chapterOrderServed": false,
+        "orderServiceDay": 0,
+        "indictmentFiled": false,
+        "indictmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 10,
+        "writtenWarningServed": true,
+        "warningServiceDay": 20,
+        "chapterOrderServed": true,
+        "orderServiceDay": 5,
+        "indictmentFiled": false,
+        "indictmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 14,
+        "writtenWarningServed": false,
+        "warningServiceDay": 0,
+        "chapterOrderServed": true,
+        "orderServiceDay": 15,
+        "indictmentFiled": false,
+        "indictmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 30,
+        "writtenWarningServed": false,
+        "warningServiceDay": 0,
+        "chapterOrderServed": false,
+        "orderServiceDay": 0,
+        "indictmentFiled": true,
+        "indictmentDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 29,
+        "writtenWarningServed": false,
+        "warningServiceDay": 0,
+        "chapterOrderServed": false,
+        "orderServiceDay": 0,
+        "indictmentFiled": true,
+        "indictmentDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": true,
+        "day": 100,
+        "writtenWarningServed": false,
+        "warningServiceDay": 1,
+        "chapterOrderServed": false,
+        "orderServiceDay": 1,
+        "indictmentFiled": false,
+        "indictmentDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": true,
+        "useContinuedOnDay": false,
+        "day": 40,
+        "writtenWarningServed": true,
+        "warningServiceDay": 10,
+        "chapterOrderServed": false,
+        "orderServiceDay": 0,
+        "indictmentFiled": true,
+        "indictmentDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prohibitedUseUnderNonConformingPermit": false,
+        "useContinuedOnDay": true,
+        "day": 40,
+        "writtenWarningServed": true,
+        "warningServiceDay": 10,
+        "chapterOrderServed": true,
+        "orderServiceDay": 20,
+        "indictmentFiled": true,
+        "indictmentDay": 30
+      },
+      "supports": false
+    }
+  ]
+}
