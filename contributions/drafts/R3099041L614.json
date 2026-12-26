@@ -1,0 +1,77 @@
+{
+  "source": "R3099041L614:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תחדל בתום חמש שנים למינויו, אך לא לפני שימונה חבר אחר במקומו או לפני שהוא עצמו ימונה שנית",
+  "effect": "Under section 21, the term of a non-ministerial member of a multi-authority local committee ends once five years have passed and a successor has been appointed or the member reappointed.",
+  "limits": "Ministers' representatives are excluded by the text. A council's right to recommend a replacement earlier than five years is left out, as is resignation or removal.",
+  "facts": {
+    "multiAuthorityCommittee": "Bool",
+    "isMinisterRepresentative": "Bool",
+    "yearsSinceAppointment": "Nat",
+    "successorAppointed": "Bool",
+    "reappointed": "Bool"
+  },
+  "when": "multiAuthorityCommittee and not isMinisterRepresentative and yearsSinceAppointment >= 5 and (successorAppointed or reappointed)",
+  "requires": "yearsSinceAppointment >= 5",
+  "examples": [
+    {
+      "input": {
+        "multiAuthorityCommittee": true,
+        "isMinisterRepresentative": false,
+        "yearsSinceAppointment": 5,
+        "successorAppointed": true,
+        "reappointed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "multiAuthorityCommittee": true,
+        "isMinisterRepresentative": false,
+        "yearsSinceAppointment": 6,
+        "successorAppointed": false,
+        "reappointed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "multiAuthorityCommittee": true,
+        "isMinisterRepresentative": false,
+        "yearsSinceAppointment": 4,
+        "successorAppointed": true,
+        "reappointed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multiAuthorityCommittee": true,
+        "isMinisterRepresentative": false,
+        "yearsSinceAppointment": 5,
+        "successorAppointed": false,
+        "reappointed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multiAuthorityCommittee": true,
+        "isMinisterRepresentative": true,
+        "yearsSinceAppointment": 5,
+        "successorAppointed": true,
+        "reappointed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multiAuthorityCommittee": false,
+        "isMinisterRepresentative": false,
+        "yearsSinceAppointment": 5,
+        "successorAppointed": true,
+        "reappointed": false
+      },
+      "supports": false
+    }
+  ]
+}
