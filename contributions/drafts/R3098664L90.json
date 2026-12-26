@@ -1,0 +1,79 @@
+{
+  "source": "R3098664L90:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "גוף ציבורי שהוא מעסיק כהגדרתו [[בסעיף 9(ד)]] או חברה ממשלתית גדולה ימנו ממונה תעסוקה לאנשים עם מוגבלות",
+  "effect": "The entity must appoint an employment officer for persons with disabilities.",
+  "limits": "Applies only to a public body that is an employer under section 9(ד) or to a large government company. The text of section 9(ד) is not in this passage, so the employer status is taken as an input. The large-company threshold (100 or more employees) comes from the definition in section 9ב(א), which applies to this chapter; this draft assumes it is read into 9א. The passage does not say what happens if no officer is appointed. Excludes the ministry and attached-unit carve-out in the employer definition, which is in section 1 and not in this passage. Does not model the additional-duties clause or the duties of the officer. A failed test leaves other grounds open.",
+  "facts": {
+    "isPublicBody": "Bool",
+    "isEmployerUnder9d": "Bool",
+    "isGovernmentCompany": "Bool",
+    "governmentCompanyEmployees": "Nat"
+  },
+  "when": "(isPublicBody and isEmployerUnder9d) or (isGovernmentCompany and governmentCompanyEmployees >= 100)",
+  "requires": "isPublicBody or isGovernmentCompany",
+  "examples": [
+    {
+      "input": {
+        "isPublicBody": true,
+        "isEmployerUnder9d": true,
+        "isGovernmentCompany": false,
+        "governmentCompanyEmployees": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBody": true,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": false,
+        "governmentCompanyEmployees": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBody": false,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": true,
+        "governmentCompanyEmployees": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBody": false,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": true,
+        "governmentCompanyEmployees": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBody": false,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": false,
+        "governmentCompanyEmployees": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBody": true,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": false,
+        "governmentCompanyEmployees": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBody": false,
+        "isEmployerUnder9d": false,
+        "isGovernmentCompany": true,
+        "governmentCompanyEmployees": 150
+      },
+      "supports": true
+    }
+  ]
+}
