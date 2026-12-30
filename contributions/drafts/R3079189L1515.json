@@ -1,0 +1,70 @@
+{
+  "source": "R3079189L1515:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מי שהחזיק כאמור [[בסעיף 32(א)]] ערב יום התחילה יותר מעשרה אחוזים מסוג מסויים של אמצעי שליטה במבטח, זכאי להיתר לפי [[אותו סעיף]].",
+  "effect": "A person who held more than 10% of a control type in the insurer before the commencement day is entitled to a permit under section 32(a).",
+  "limits": "Covers only §88(a): holders of more than 10% of a type of control means in an insurer. §88(b) (persons who controlled the insurer under §32(b)) is omitted. The text of §32 is not in this draft, so the meaning of 'control means' and the scope of the §32(a) permit are unverified. Assumes that holding on the commencement day is the relevant time and that the percentage is measured per type. stakePercent is a whole number, so fractional percentages are not modeled. The upper bound of 100% is a validity guard added to the condition, not a rule of the text. The rule grants entitlement to a permit, not a permit itself. §92(a) deems a six-month non-application as a waiver for §§85-87 and 89 but does not list §88, so that waiver is not modeled here. §92(b), which lets the Commissioner attach conditions to §88 permits, is also not modeled. The commencement day is defined elsewhere in the Act and is treated as an input. A failed test leaves other grounds open.",
+  "facts": {
+    "heldBeforeStart": "Bool",
+    "stakePercent": "Nat"
+  },
+  "when": "heldBeforeStart and stakePercent > 10 and stakePercent <= 100",
+  "requires": "stakePercent > 10",
+  "examples": [
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldBeforeStart": true,
+        "stakePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldBeforeStart": false,
+        "stakePercent": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldBeforeStart": false,
+        "stakePercent": 5
+      },
+      "supports": false
+    }
+  ]
+}
