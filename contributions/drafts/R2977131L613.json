@@ -2,9 +2,10 @@
   "source": "R2977131L613:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
   "quote": "(א) יצוינו הסכום והשיעור מסך הכנסות התאגיד, של הכנסות הנובעות מכל קבוצת מוצרים או שירותים דומים, אם שיעורן כאמור מהווה 10% או יותר מסך ההכנסות כאמור.",
   "effect": "יש לציין בתשקיף את סכום ההכנסות מקבוצת המוצרים או השירותים ואת שיעורן.",
-  "limits": "נבדק סעיף קטן (א) בלבד. isProspectus מציין שמדובר בתשקיף שהתקנות חלות עליו. similarGroup מציין שמדובר בקבוצת מוצרים או שירותים דומים. groupRevenue הוא ההכנסות הנובעות ממנה ו-totalRevenue הוא סך הכנסות התאגיד באותה תקופת דיווח מלאה; שניהם בשקלים חדשים שלמים. alreadyIncluded מציין שהפרט כבר כלול בתשקיף כנדרש, במישרין או בהפניה מותרת. otherReportSuffices מציין שהמנפיק הוא תאגיד מדווח שעמד בדרישה בדרך הקבועה בתקנה 44(א1). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק סעיף קטן (א) בלבד. isProspectus מציין שמדובר בתשקיף שהתקנות חלות עליו. isMaterial מציין שהפרט נוגע לעסקי המנפיק ומהותי להצגתם הנאותה, כנדרש בתקנה 6. similarGroup מציין שמדובר בקבוצת מוצרים או שירותים דומים. groupRevenue הוא ההכנסות הנובעות ממנה ו-totalRevenue הוא סך הכנסות התאגיד באותה תקופת דיווח מלאה; שניהם בשקלים חדשים שלמים. alreadyIncluded מציין שהפרט כבר כלול בתשקיף כנדרש, במישרין או בהפניה מותרת. otherReportSuffices מציין שהמנפיק הוא תאגיד מדווח שעמד בדרישה בדרך הקבועה בתקנה 44(א1). groupRevenue אינו יכול לעלות על totalRevenue, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "isProspectus": "Bool",
+    "isMaterial": "Bool",
     "similarGroup": "Bool",
     "groupRevenue": "Nat",
     "totalRevenue": "Nat",
@@ -12,12 +13,13 @@
     "otherReportSuffices": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "isProspectus and similarGroup and (totalRevenue >= 1 and groupRevenue * 10 >= totalRevenue) and not alreadyIncluded and not otherReportSuffices and not otherArrangement",
+  "when": "groupRevenue <= totalRevenue and (isProspectus and isMaterial and similarGroup and (totalRevenue >= 1 and groupRevenue * 10 >= totalRevenue) and not alreadyIncluded and not otherReportSuffices and not otherArrangement)",
   "requires": "isProspectus",
   "examples": [
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -29,7 +31,21 @@
     },
     {
       "input": {
+        "isProspectus": true,
+        "isMaterial": false,
+        "similarGroup": true,
+        "groupRevenue": 100,
+        "totalRevenue": 1000,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "isProspectus": false,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -42,6 +58,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": false,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -54,6 +71,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -66,6 +84,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -78,6 +97,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 100,
         "totalRevenue": 1000,
@@ -90,6 +110,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 99,
         "totalRevenue": 1000,
@@ -102,6 +123,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 101,
         "totalRevenue": 1000,
@@ -114,6 +136,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 0,
         "totalRevenue": 1000,
@@ -126,6 +149,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 0,
         "totalRevenue": 0,
@@ -138,9 +162,36 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "similarGroup": true,
         "groupRevenue": 1,
         "totalRevenue": 1,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "similarGroup": true,
+        "groupRevenue": 1001,
+        "totalRevenue": 1000,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "similarGroup": true,
+        "groupRevenue": 1000,
+        "totalRevenue": 1000,
         "alreadyIncluded": false,
         "otherReportSuffices": false,
         "otherArrangement": false

@@ -2,7 +2,7 @@
   "source": "R3085744L759:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
   "quote": "(ב1) שווי נייר ערך שהוציא תאגיד ריאלי משמעותי, למעט איגרת חוב, שיחזיק מנהל קרן, לרבות בקרנות שבניהולו, לא יעלה על עשרה אחוזים מהשווי הרשום למסחר של נייר הערך שהוציא התאגיד; לעניין שיעור ההחזקה כאמור, לא יימנו החזקות של גוף פיננסי שבשליטת מנהל הקרן; בסעיף קטן זה -\n::- \"שווי רשום למסחר של נייר ערך\" - שווי נייר הערך לסוף יום המסחר כשהוא מוכפל בכמות הרשומה למסחר של נייר הערך;",
   "effect": "שווי ההחזקה של מנהל הקרן בנייר הערך עולה על השיעור המרבי המותר.",
-  "limits": "נבדק סעיף קטן (ב1) בלבד. significantRealCorporation מציין שנייר הערך הוצא על ידי תאגיד ריאלי משמעותי כהגדרתו בסעיף 23ב2. heldValue הוא שווי נייר הערך שמחזיק מנהל הקרן, לרבות בקרנות שבניהולו, בלי החזקות של גוף פיננסי שבשליטתו. registeredValue הוא השווי הרשום למסחר של אותו נייר ערך לסוף אותו יום מסחר. שניהם בשקלים חדשים שלמים. isBond מציין שנייר הערך הוא איגרת חוב. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק סעיף קטן (ב1) בלבד. significantRealCorporation מציין שנייר הערך הוצא על ידי תאגיד ריאלי משמעותי כהגדרתו בסעיף 23ב2. heldValue הוא שווי נייר הערך שמחזיק מנהל הקרן, לרבות בקרנות שבניהולו, בלי החזקות של גוף פיננסי שבשליטתו. registeredValue הוא השווי הרשום למסחר של אותו נייר ערך לסוף אותו יום מסחר. שניהם בשקלים חדשים שלמים. isBond מציין שנייר הערך הוא איגרת חוב. heldValue אינו יכול לעלות על registeredValue, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "significantRealCorporation": "Bool",
     "heldValue": "Nat",
@@ -10,7 +10,7 @@
     "isBond": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "significantRealCorporation and (registeredValue >= 1 and heldValue * 10 > registeredValue) and not isBond and not otherArrangement",
+  "when": "heldValue <= registeredValue and (significantRealCorporation and (registeredValue >= 1 and heldValue * 10 > registeredValue) and not isBond and not otherArrangement)",
   "requires": "significantRealCorporation",
   "examples": [
     {
@@ -88,6 +88,26 @@
         "significantRealCorporation": true,
         "heldValue": 1,
         "registeredValue": 1,
+        "isBond": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "significantRealCorporation": true,
+        "heldValue": 1001,
+        "registeredValue": 1000,
+        "isBond": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "significantRealCorporation": true,
+        "heldValue": 1000,
+        "registeredValue": 1000,
         "isBond": false,
         "otherArrangement": false
       },

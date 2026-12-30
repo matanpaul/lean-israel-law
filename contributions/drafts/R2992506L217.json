@@ -2,7 +2,7 @@
   "source": "R2992506L217:77d98cea33f0bcb8b0f7225c0a84f4ae5add79b60b93495ff1f71cc4129fda00",
   "quote": "(ב) היה מספר התלמידים שלמדו בשנת תשי\"ג במוסד מסויים, שהוריהם הודיעו כאמור, שני שלישים או יותר מכלל התלמידים שלמדו אותה שנה במוסד, תמסור רשות החינוך המקומית דין וחשבון לשר על התכנית ועל מספר התלמידים שהוריהם בחרו בה.",
   "effect": "רשות החינוך המקומית חייבת למסור לשר דין וחשבון על התכנית ועל מספר התלמידים.",
-  "limits": "נבדק רק סעיף קטן (ב), שהוא הוראה היסטורית. officialInstitution מציין מוסד חינוך רשמי שבו למדו התלמידים בשנת תשי\"ג. noticesValid מציין שההודעות שנספרו נמסרו בכתב ובמועד לפי (א). totalStudents הוא מספר כלל התלמידים שלמדו שם באותה שנה, ו-studentsWithNotice מספר התלמידים שהוריהם הודיעו; נדרשים שני שלישים לפחות. החלטת השר והקצאת המשאבים אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב), שהוא הוראה היסטורית. officialInstitution מציין מוסד חינוך רשמי שבו למדו התלמידים בשנת תשי\"ג. noticesValid מציין שההודעות שנספרו נמסרו בכתב ובמועד לפי (א). totalStudents הוא מספר כלל התלמידים שלמדו שם באותה שנה, ו-studentsWithNotice מספר התלמידים שהוריהם הודיעו; נדרשים שני שלישים לפחות. החלטת השר והקצאת המשאבים אינן נבדקות. totalStudents חייב להיות חיובי כדי לחשב את השיעור. studentsWithNotice אינו יכול לעלות על totalStudents, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "officialInstitution": "Bool",
     "noticesValid": "Bool",
@@ -10,7 +10,7 @@
     "studentsWithNotice": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(officialInstitution and noticesValid and studentsWithNotice + studentsWithNotice + studentsWithNotice >= totalStudents + totalStudents) and not otherArrangement",
+  "when": "totalStudents >= 1 and studentsWithNotice <= totalStudents and ((officialInstitution and noticesValid and studentsWithNotice + studentsWithNotice + studentsWithNotice >= totalStudents + totalStudents) and not otherArrangement)",
   "requires": "officialInstitution",
   "examples": [
     {
@@ -92,6 +92,46 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "officialInstitution": true,
+        "noticesValid": true,
+        "totalStudents": 300,
+        "studentsWithNotice": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialInstitution": true,
+        "noticesValid": true,
+        "totalStudents": 300,
+        "studentsWithNotice": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialInstitution": true,
+        "noticesValid": true,
+        "totalStudents": 0,
+        "studentsWithNotice": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialInstitution": true,
+        "noticesValid": true,
+        "totalStudents": 1,
+        "studentsWithNotice": 1,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

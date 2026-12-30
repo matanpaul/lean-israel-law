@@ -2,14 +2,14 @@
   "source": "R2934082L260:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
   "quote": "הוראות חוק זה לא יחולו על אלה:\n: (1) מעון יום לפעוטות הפועל במקום המשמש גם למגורים;\n: (2) מעון יום לפעוטות [[שחוק פיקוח על מעונות יום לפעוטות]] לא חל עליו בשל הוראות [[סעיף 61 לחוק האמור]], למעט מעון יום שיקומי;\n: (3) מעון יום לפעוטות ש-70% מהורי הפעוטות השוהים בו התנגדו בכתב להפעלת מצלמות במעון בהתאם להוראות חוק זה.",
   "effect": "החוק אינו חל על המעון בשל התנגדות ההורים.",
-  "limits": "נבדקת רק פסקה (3). writtenUnderLaw מציין שההתנגדויות להפעלת מצלמות ניתנו בכתב ולפי הוראות החוק. objected הוא מספר ההורים שהתנגדו, ו-parents מספר כל הורי הפעוטות השוהים במעון, אחד לפחות. נדרשים 70% לפחות, ולכן עשר פעמים המתנגדים אינן פחותות משבע פעמים כלל ההורים. מעון במגורים או פטור לפי סעיף 61 אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק פסקה (3). writtenUnderLaw מציין שההתנגדויות להפעלת מצלמות ניתנו בכתב ולפי הוראות החוק. objected הוא מספר ההורים שהתנגדו, ו-parents מספר כל הורי הפעוטות השוהים במעון, אחד לפחות. נדרשים 70% לפחות, ולכן עשר פעמים המתנגדים אינן פחותות משבע פעמים כלל ההורים. מעון במגורים או פטור לפי סעיף 61 אינם נבדקים. parents חייב להיות חיובי כדי לחשב את השיעור. objected אינו יכול לעלות על parents, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "writtenUnderLaw": "Bool",
     "objected": "Nat",
     "parents": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(writtenUnderLaw and objected + objected + objected + objected + objected + objected + objected + objected + objected + objected >= parents + parents + parents + parents + parents + parents + parents) and not otherArrangement",
+  "when": "parents >= 1 and objected <= parents and ((writtenUnderLaw and objected + objected + objected + objected + objected + objected + objected + objected + objected + objected >= parents + parents + parents + parents + parents + parents + parents) and not otherArrangement)",
   "requires": "writtenUnderLaw",
   "examples": [
     {
@@ -92,6 +92,42 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "writtenUnderLaw": true,
+        "objected": 11,
+        "parents": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenUnderLaw": true,
+        "objected": 10,
+        "parents": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenUnderLaw": true,
+        "objected": 0,
+        "parents": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenUnderLaw": true,
+        "objected": 1,
+        "parents": 1,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
