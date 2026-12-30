@@ -1,0 +1,139 @@
+{
+  "source": "R2966973L132:9c2de35e22cd11151e2c8e7e993899aaf64dd2c1ce103ccb377454698b4cc6ea",
+  "quote": "תקפו של היתר הוא לארבע שנים; לא נפתח המוסד תוך ארבע שנים מיום מתן ההיתר, או לא הוכר לפי [[סעיף 9]], הכרה מלאה, חלקית זמנית או מותנית, רשאית המועצה להאריך את תוקף ההיתר לתקופות נוספות שלא יעלו בסך הכל על ארבע שנים.",
+  "effect": "המועצה רשאית להאריך את תוקף ההיתר לתקופה המבוקשת.",
+  "limits": "permitGiven מציין שניתן היתר לפתיחת מוסד. newMonths היא ההארכה המבוקשת ו-previousMonths הוא סך ההארכות הקודמות, שתיהן בחודשים שלמים; יחד אינן עולות על ארבע שנים, שהן 48 חודשים. הטעם: notOpened המוסד לא נפתח תוך ארבע שנים מיום מתן ההיתר; notRecognised בתוך אותה תקופה הוא לא הוכר לפי סעיף 9, גם לא הכרה חלקית, זמנית או מותנית; די באחד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "permitGiven": "Bool",
+    "notOpened": "Bool",
+    "notRecognised": "Bool",
+    "newMonths": "Nat",
+    "previousMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "permitGiven and ((notOpened or notRecognised) and (newMonths >= 1 and previousMonths + newMonths <= 48)) and not otherArrangement",
+  "requires": "permitGiven",
+  "examples": [
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGiven": false,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": false,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": false,
+        "notRecognised": true,
+        "newMonths": 12,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 0,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 1,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 48,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 49,
+        "previousMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 36,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGiven": true,
+        "notOpened": true,
+        "notRecognised": false,
+        "newMonths": 12,
+        "previousMonths": 37,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
