@@ -1,0 +1,247 @@
+{
+  "source": "R3099011L1157:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "עירייה רשאית להתקשר בלא מכרז עם יזם בהסכם פיתוח, לפי החלטת המועצה, ובלבד שיתקיימו כל אלה:",
+  "effect": "The tender requirement of section 197 does not apply to this development agreement with a developer.",
+  "limits": "Simplifies §198א(ב) to a single sufficient condition: all six listed conditions plus council approval. Plan-size thresholds (100 housing units or 5,000 sqm) and the developer definition (hold at least half the plan's plots, or a written joint agreement among such holders) are reduced to Bool inputs. Condition (2) is modeled as 'prior contracts not over half the estimate OR works on the developer's own plots'. The 'customary price' in (3) and 'savings and efficiency' finding in (6) are external judgments reduced to Bool. The estimate-sourcing requirement in (4)(א), the 18-month window, the (4)(ד) levy estimate, the publication duties in (ד), and the quality/liability detail in (5) are not modeled beyond the Bool. Assumes no other statute or regulation (e.g., joint tender rules or regulations under §198) imposes an additional tender or quorum requirement. §198א(ג) on payment by set-off is out of scope. A failed test leaves other grounds open. The input committeeYesVotes is part of committeeSize. A larger value is rejected as inconsistent.",
+  "facts": {
+    "planSizeQualifies": "Bool",
+    "developerQualifies": "Bool",
+    "worksServePlanPlots": "Bool",
+    "priorContractsOverHalfEstimate": "Bool",
+    "worksOnDeveloperPlots": "Bool",
+    "priceWithinCustomary": "Bool",
+    "estimatesAndOpinionsPresented": "Bool",
+    "qualityAndLiabilityTerms": "Bool",
+    "committeeSize": "Nat",
+    "committeeYesVotes": "Nat",
+    "councilApproved": "Bool"
+  },
+  "when": "planSizeQualifies and developerQualifies and worksServePlanPlots and (not priorContractsOverHalfEstimate or worksOnDeveloperPlots) and priceWithinCustomary and estimatesAndOpinionsPresented and qualityAndLiabilityTerms and committeeYesVotes * 2 > committeeSize and councilApproved and committeeYesVotes <= committeeSize",
+  "requires": "councilApproved",
+  "examples": [
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 2,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 3,
+        "committeeYesVotes": 2,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": true,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": true,
+        "worksOnDeveloperPlots": true,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planSizeQualifies": false,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": false,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": false,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": false,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": false,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": false,
+        "committeeSize": 4,
+        "committeeYesVotes": 3,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 4,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planSizeQualifies": true,
+        "developerQualifies": true,
+        "worksServePlanPlots": true,
+        "priorContractsOverHalfEstimate": false,
+        "worksOnDeveloperPlots": false,
+        "priceWithinCustomary": true,
+        "estimatesAndOpinionsPresented": true,
+        "qualityAndLiabilityTerms": true,
+        "committeeSize": 4,
+        "committeeYesVotes": 5,
+        "councilApproved": true
+      },
+      "supports": false
+    }
+  ]
+}
