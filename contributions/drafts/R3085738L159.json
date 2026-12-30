@@ -1,0 +1,139 @@
+{
+  "source": "R3085738L159:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "(ב) החלטותיה של הוועדה יתקבלו ברוב דעות החברים הנוכחים והמצביעים בישיבה; היו הדעות שקולות תכריע דעתו של יושב ראש הוועדה.",
+  "effect": "ההחלטה התקבלה בוועדה המייעצת.",
+  "limits": "votedAtMeeting מציין שההצעה הועמדה להצבעה בישיבה של הוועדה המייעצת לפי סעיף 6, ושהישיבה התקיימה לפי סדרי הדיון החלים עליה. votesFor ו-votesAgainst הם מספר החברים הנוכחים שהצביעו בעד ונגד; נמנעים אינם נספרים, ובוועדה חמישה חברים לכל היותר. chairSupports מציין שיושב ראש הוועדה הצביע בעד; דעתו מכריעה רק כשהקולות שקולים. conflictedVote מציין שהצביע חבר שהיה עליו להימנע בשל ניגוד עניינים לפי סעיף 7. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "votedAtMeeting": "Bool",
+    "chairSupports": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat",
+    "conflictedVote": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "votedAtMeeting and (votesFor >= 1 and votesFor + votesAgainst <= 5 and (votesFor > votesAgainst or (votesFor == votesAgainst and chairSupports))) and not conflictedVote and not otherArrangement",
+  "requires": "votedAtMeeting",
+  "examples": [
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votedAtMeeting": false,
+        "chairSupports": false,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "conflictedVote": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "conflictedVote": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": true,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": true,
+        "votesFor": 1,
+        "votesAgainst": 2,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": true,
+        "votesFor": 0,
+        "votesAgainst": 0,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 1,
+        "votesAgainst": 0,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votedAtMeeting": true,
+        "chairSupports": false,
+        "votesFor": 4,
+        "votesAgainst": 2,
+        "conflictedVote": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
