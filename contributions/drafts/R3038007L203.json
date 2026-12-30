@@ -1,0 +1,70 @@
+{
+  "source": "R3038007L203:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "רשאי שר האוצר, בהסכמת שר הפנים, למנות מנהל מורשה מטעמו",
+  "effect": "The Minister of Finance may appoint an authorized manager for this local authority.",
+  "limits": "Permissive rule: it grants a power, not a duty. Models only the first route in §6ח(ב)(1), which requires the notice under §6ח(א) and an elapsed period (including any reset period) without the stage being performed. The Interior Minister's consent is a boolean input; the fallback where consent is not given within 30 days and the appointment goes to government approval is not modeled, so a false interiorConsent here does not mean no appointment can occur. Omits the qualification rules in §6ח(ב)(2) and the conflict-of-interest rule in §6ח(ב)(3). Assumes the local authority has no company, as the section heading requires. The notice's content and sufficiency are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "localAuthorityNoCompany": "Bool",
+    "noticeIssued": "Bool",
+    "periodElapsed": "Bool",
+    "interiorConsent": "Bool"
+  },
+  "when": "localAuthorityNoCompany and noticeIssued and periodElapsed and interiorConsent",
+  "requires": "noticeIssued",
+  "examples": [
+    {
+      "input": {
+        "localAuthorityNoCompany": true,
+        "noticeIssued": true,
+        "periodElapsed": true,
+        "interiorConsent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthorityNoCompany": false,
+        "noticeIssued": true,
+        "periodElapsed": true,
+        "interiorConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthorityNoCompany": true,
+        "noticeIssued": false,
+        "periodElapsed": true,
+        "interiorConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthorityNoCompany": true,
+        "noticeIssued": true,
+        "periodElapsed": false,
+        "interiorConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthorityNoCompany": true,
+        "noticeIssued": true,
+        "periodElapsed": true,
+        "interiorConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthorityNoCompany": false,
+        "noticeIssued": false,
+        "periodElapsed": false,
+        "interiorConsent": false
+      },
+      "supports": false
+    }
+  ]
+}
