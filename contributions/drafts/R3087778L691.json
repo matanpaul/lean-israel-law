@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L691:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא הוגשה לבית המשפט תביעה או בקשה לפיצויים בשל נזק שנגרם עקב מתן הסעד הזמני, בתוך תשעים ימים ממועד פקיעת הסעד הזמני, תוחזר למבקש הערובה",
+  "effect": "The applicant's security is returned when no damages claim or application was filed in court within ninety days after the interim remedy expired.",
+  "limits": "Covers only the return of security under the first clause of §101, not its realization (the heading mentions realization, but the quoted text does not address it). Assumes the security was posted by the applicant and the interim remedy has expired. Day counting from expiry is not defined in this passage; the boundary at exactly 90 days is unresolved, so the draft uses 'more than 90' and does not test day 90 as a support case. The court's power to extend the period for special reasons is treated conservatively: any extension makes the rule unsupported, though the length of an extension is unknown. Does not cover definitions of 'interim remedy' or 'expiry', which appear elsewhere in the regulations. Based on the 2018 text in the pinned Wikisource revision; later amendments were not checked.",
+  "facts": {
+    "securityPosted": "Bool",
+    "daysSinceExpiry": "Nat",
+    "damagesFiledInPeriod": "Bool",
+    "periodExtended": "Bool"
+  },
+  "when": "securityPosted and daysSinceExpiry > 90 and not damagesFiledInPeriod and not periodExtended",
+  "requires": "securityPosted",
+  "examples": [
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 120,
+        "damagesFiledInPeriod": false,
+        "periodExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 60,
+        "damagesFiledInPeriod": false,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 120,
+        "damagesFiledInPeriod": true,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 120,
+        "damagesFiledInPeriod": false,
+        "periodExtended": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityPosted": false,
+        "daysSinceExpiry": 120,
+        "damagesFiledInPeriod": false,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 91,
+        "damagesFiledInPeriod": false,
+        "periodExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityPosted": true,
+        "daysSinceExpiry": 90,
+        "damagesFiledInPeriod": false,
+        "periodExtended": false
+      },
+      "supports": false
+    }
+  ]
+}
