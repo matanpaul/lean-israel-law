@@ -1,0 +1,71 @@
+{
+  "source": "R3104361L795:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "חוק זה יפורסם תוך שלושים ימים מיום קבלתו בכנסת",
+  "effect": "Publication within 30 days after Knesset passage meets the §55 publication deadline.",
+  "limits": "States only a publication deadline. §55 does not say that late publication voids the law, so this rule makes no claim about validity or consequences of lateness. Assumes calendar days and treats the passage day as day 0; the text does not settle this. 'Passage' is read as the Knesset's final vote. Does not model presidential signature, the publication venue, or any later amendment to §55. A failed test leaves other readings open.",
+  "facts": {
+    "passedByKnesset": "Bool",
+    "published": "Bool",
+    "daysAfterPassage": "Nat"
+  },
+  "when": "passedByKnesset and published and daysAfterPassage <= 30",
+  "requires": "passedByKnesset",
+  "examples": [
+    {
+      "input": {
+        "passedByKnesset": true,
+        "published": true,
+        "daysAfterPassage": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passedByKnesset": true,
+        "published": true,
+        "daysAfterPassage": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passedByKnesset": true,
+        "published": true,
+        "daysAfterPassage": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passedByKnesset": true,
+        "published": true,
+        "daysAfterPassage": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "passedByKnesset": true,
+        "published": false,
+        "daysAfterPassage": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passedByKnesset": false,
+        "published": true,
+        "daysAfterPassage": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "passedByKnesset": false,
+        "published": false,
+        "daysAfterPassage": 0
+      },
+      "supports": false
+    }
+  ]
+}
