@@ -1,0 +1,63 @@
+{
+  "source": "R3085782L505:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "לא יבצע מנהל תיקים עסקה עם לקוח ולא יפיק טובת הנאה מנכסי לקוח, אלא אם כן הסכים הלקוח מראש בכתב לאותה עסקה או לאותה טובת הנאה.",
+  "effect": "The manager may not execute a transaction with the client without the client's prior written consent to that transaction.",
+  "limits": "Covers only the transaction-with-client prohibition in clause (ב). The benefit-from-client-assets prohibition in the same clause and clause (א) on use of client assets are not modeled. Assumes the consent is specific to the transaction, given in writing, and given before execution; whether a consent is informed or valid is not checked. The passage does not define 'transaction with a client', so the transactsWithClient fact is a reading of that phrase. Assumes the actor is a portfolio manager under this law. Ignores any other statute, regulation, or exemption that might permit such a transaction. A failed test leaves other grounds open.",
+  "facts": {
+    "managerIsPortfolioManager": "Bool",
+    "transactsWithClient": "Bool",
+    "priorWrittenConsent": "Bool"
+  },
+  "when": "managerIsPortfolioManager and transactsWithClient and not priorWrittenConsent",
+  "requires": "managerIsPortfolioManager",
+  "examples": [
+    {
+      "input": {
+        "managerIsPortfolioManager": true,
+        "transactsWithClient": true,
+        "priorWrittenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerIsPortfolioManager": true,
+        "transactsWithClient": true,
+        "priorWrittenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsPortfolioManager": true,
+        "transactsWithClient": false,
+        "priorWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsPortfolioManager": false,
+        "transactsWithClient": true,
+        "priorWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsPortfolioManager": true,
+        "transactsWithClient": false,
+        "priorWrittenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsPortfolioManager": true,
+        "transactsWithClient": true,
+        "priorWrittenConsent": false
+      },
+      "supports": true
+    }
+  ]
+}
