@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L349:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לא יקנה ולא ימכור נייר ערך הנסחר בבורסה אלא במהלך המסחר בבורסה, על פי הוראה בכתב שנתן לפחות יום אחד לפני ביצוע הקניה או המכירה",
+  "effect": "The trade satisfies the timing and written-instruction conditions of section 21(a)(1) and the single-broker condition of section 21(a)(2).",
+  "limits": "Applies only to a director of a fund manager or an investment committee member, and under section 21(ה) to their spouse. Covers only exchange-listed securities traded by the person themself, not the employee rules in 21(ג). Does not apply the blind-trust route or other conditions set by regulations under 21(ב), which may change the outcome. Does not apply the 21(ד)(2) exemption for non-resident staff trading foreign securities issued by unregistered companies. Treats 'at least one day before' as a whole-day count of writtenInstructionDaysBefore; the source does not define how days are counted. Assumes the listed conditions are cumulative. A false result here does not mean the trade breaches the law: when a security is not exchange-listed, section 21(a)(1) does not govern the trade at all. The rule does not establish that the instruction was actually given in writing or that the broker branch rule was followed in fact; those are factual inputs. A failed test leaves other grounds open.",
+  "facts": {
+    "isDirectorOrCommitteeMember": "Bool",
+    "listedOnExchange": "Bool",
+    "duringExchangeSession": "Bool",
+    "writtenInstructionDaysBefore": "Nat",
+    "instructionsViaOneBroker": "Bool"
+  },
+  "when": "isDirectorOrCommitteeMember and listedOnExchange and duringExchangeSession and instructionsViaOneBroker and writtenInstructionDaysBefore >= 1",
+  "requires": "writtenInstructionDaysBefore >= 1",
+  "examples": [
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 1,
+        "instructionsViaOneBroker": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 0,
+        "instructionsViaOneBroker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 2,
+        "instructionsViaOneBroker": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": false,
+        "writtenInstructionDaysBefore": 1,
+        "instructionsViaOneBroker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": false,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 1,
+        "instructionsViaOneBroker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": false,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 1,
+        "instructionsViaOneBroker": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 5,
+        "instructionsViaOneBroker": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirectorOrCommitteeMember": true,
+        "listedOnExchange": true,
+        "duringExchangeSession": true,
+        "writtenInstructionDaysBefore": 1,
+        "instructionsViaOneBroker": false
+      },
+      "supports": false
+    }
+  ]
+}
