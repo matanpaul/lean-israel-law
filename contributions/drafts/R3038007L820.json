@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L820:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "הדירקטוריון לא ימנה מנהל כללי מי שהוא חבר מועצה או עובד של רשות מקומית כלשהי",
+  "effect": "The board may not appoint this person as general manager.",
+  "limits": "Covers only the ground in section 68(b) that bars a council member or an employee of any local authority from being appointed general manager. Does not cover the other ground in 68(b) (criminal conviction and the ten-year wait), the outsourcing alternative in 68(a), the first-manager deadline in 68(a1), the incorporated 16A and 37 rules in 68(c) and 68(d), or the removal duty in 68(e). Assumes the company is a water or sewage corporation under this law and that candidateProposed means the board is considering this person for the post. Does not resolve how the phrase local authority is defined, or whether indirect employment counts. The flag localCouncilMemberOrEmployee is a single combined input, so the rule does not separate the two sub-grounds. A failed test leaves other grounds open.",
+  "facts": {
+    "waterCorporation": "Bool",
+    "candidateProposed": "Bool",
+    "localCouncilMemberOrEmployee": "Bool"
+  },
+  "when": "waterCorporation and candidateProposed and localCouncilMemberOrEmployee",
+  "requires": "waterCorporation",
+  "examples": [
+    {
+      "input": {
+        "waterCorporation": true,
+        "candidateProposed": true,
+        "localCouncilMemberOrEmployee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "waterCorporation": true,
+        "candidateProposed": true,
+        "localCouncilMemberOrEmployee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterCorporation": false,
+        "candidateProposed": true,
+        "localCouncilMemberOrEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterCorporation": true,
+        "candidateProposed": false,
+        "localCouncilMemberOrEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterCorporation": true,
+        "candidateProposed": false,
+        "localCouncilMemberOrEmployee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterCorporation": false,
+        "candidateProposed": false,
+        "localCouncilMemberOrEmployee": false
+      },
+      "supports": false
+    }
+  ]
+}
