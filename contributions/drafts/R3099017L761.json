@@ -1,0 +1,77 @@
+{
+  "source": "R3099017L761:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "להיכנס לכל מקום שבעל רישיון, סוכן דואר או מי מטעמם פועל בו או מנהל את עסקיו, לרבות לכלי תחבורה כשהוא נייח, ובלבד שלא ייכנס למקום המשמש למגורים אלא על פי צו של בית משפט",
+  "effect": "An inspector may enter such a place without a court order, if it is not a dwelling.",
+  "limits": "Covers only §88כג(2)(א), the entry power for supervising compliance with this law, excluding financial services. Does not cover (1), (2)(ב), (2)(ג), or the (3) powers over the subsidiary. Assumes the inspector is a פקח, not the supervisor, since the lead-in gives the supervisor only (1) and (3). The requires fact combines the §88כה conditions (on duty, visible badge, certificate) into one input. Does not analyze the definition of a dwelling (מקום המשמש למגורים), mixed-use places, or entry by court order, which the rule does not require here. Does not model other laws on search or privacy. Based on the text at the pinned revision (amended תשפ\"ב).",
+  "facts": {
+    "supervisionPurpose": "Bool",
+    "onDutyWithBadgeAndCertificate": "Bool",
+    "placeOfBusiness": "Bool",
+    "dwellingPlace": "Bool",
+    "financialServicesMatter": "Bool"
+  },
+  "when": "supervisionPurpose and onDutyWithBadgeAndCertificate and placeOfBusiness and not dwellingPlace and not financialServicesMatter",
+  "requires": "onDutyWithBadgeAndCertificate",
+  "examples": [
+    {
+      "input": {
+        "supervisionPurpose": true,
+        "onDutyWithBadgeAndCertificate": true,
+        "placeOfBusiness": true,
+        "dwellingPlace": false,
+        "financialServicesMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisionPurpose": true,
+        "onDutyWithBadgeAndCertificate": true,
+        "placeOfBusiness": true,
+        "dwellingPlace": true,
+        "financialServicesMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisionPurpose": true,
+        "onDutyWithBadgeAndCertificate": true,
+        "placeOfBusiness": true,
+        "dwellingPlace": false,
+        "financialServicesMatter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisionPurpose": true,
+        "onDutyWithBadgeAndCertificate": true,
+        "placeOfBusiness": false,
+        "dwellingPlace": false,
+        "financialServicesMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisionPurpose": true,
+        "onDutyWithBadgeAndCertificate": false,
+        "placeOfBusiness": true,
+        "dwellingPlace": false,
+        "financialServicesMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisionPurpose": false,
+        "onDutyWithBadgeAndCertificate": true,
+        "placeOfBusiness": true,
+        "dwellingPlace": false,
+        "financialServicesMatter": false
+      },
+      "supports": false
+    }
+  ]
+}
