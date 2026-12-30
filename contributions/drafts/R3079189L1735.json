@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1735:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "הממונה רשאי להאריך, לסוג מקרים או למקרה מסויים, כל מועד שנקבע בחוק זה או בתקנות לפיו",
+  "effect": "The Commissioner may extend the deadline.",
+  "limits": "Assumes the Commissioner (הממונה) is the Commissioner of Insurance under this law. The quote omits the exception clause of the same section: deadlines set in sections 29(c), 81, 102, or in regulations under section 102 are excluded. That exclusion is modeled as the excludedDeadline fact, taken from the source text. The rule does not state the procedure, timing of the request, required reasons, or whether an extension can be granted after the deadline has passed; none of these are modeled. Deadlines set in other statutes are not covered. The phrase 'for a category of cases or a specific case' is treated as the scope of the power, not as a condition. The source is pinned revision 3079189 (2016 amendment note); later amendments were not checked.",
+  "facts": {
+    "deadlineInLawOrRegs": "Bool",
+    "excludedDeadline": "Bool",
+    "commissionerDecides": "Bool"
+  },
+  "when": "deadlineInLawOrRegs and not excludedDeadline and commissionerDecides",
+  "requires": "deadlineInLawOrRegs",
+  "examples": [
+    {
+      "input": {
+        "deadlineInLawOrRegs": true,
+        "excludedDeadline": false,
+        "commissionerDecides": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": true,
+        "excludedDeadline": true,
+        "commissionerDecides": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": true,
+        "excludedDeadline": true,
+        "commissionerDecides": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": true,
+        "excludedDeadline": false,
+        "commissionerDecides": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": false,
+        "excludedDeadline": false,
+        "commissionerDecides": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": true,
+        "excludedDeadline": false,
+        "commissionerDecides": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deadlineInLawOrRegs": false,
+        "excludedDeadline": true,
+        "commissionerDecides": true
+      },
+      "supports": false
+    }
+  ]
+}
