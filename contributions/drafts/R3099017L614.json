@@ -1,0 +1,63 @@
+{
+  "source": "R3099017L614:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "מדי שישה חודשים תשלח החברה (((החל מהמועד הקובע: הבת))) לכל בעל חשבון שבמהלך ששת החודשים שחלפו נגבו ממנו תשלומים בעד שירותים כספיים שקיבל, הודעה ובה מידע מרוכז וסיכום של כל התשלומים שנגבו ממנו; קיבל בעל חשבון הודעה כאמור באמצעות מחשב, תהיה החברה (((החל מהמועד הקובע: הבת))) פטורה מהחובה לשלחה לבעל החשבון.",
+  "effect": "The company must send this account holder a six-monthly summary notice of fees charged.",
+  "limits": "Covers only subsection (ג), the six-monthly summary duty. Subsections (א) and (ב), and the duties in section 88ה5 referred to in (א), are not modeled. The marker (((החל מהמועד הקובע: הבת))) is a temporal rule: it is assumed to apply, meaning the company is the regulated entity from the determining date. The duty is read as triggered per six-month cycle, and the exact timing of sending is not modeled. 'בעל חשבון' is assumed to match accountHolder. 'באמצעות מחשב' is ambiguous (online account, email, or other electronic delivery); it is modeled only as receivedByComputer. The content of the summary is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "accountHolder": "Bool",
+    "chargedInLastSixMonths": "Bool",
+    "receivedByComputer": "Bool"
+  },
+  "when": "accountHolder and chargedInLastSixMonths and not receivedByComputer",
+  "requires": "chargedInLastSixMonths",
+  "examples": [
+    {
+      "input": {
+        "accountHolder": true,
+        "chargedInLastSixMonths": true,
+        "receivedByComputer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accountHolder": true,
+        "chargedInLastSixMonths": false,
+        "receivedByComputer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountHolder": false,
+        "chargedInLastSixMonths": true,
+        "receivedByComputer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountHolder": true,
+        "chargedInLastSixMonths": true,
+        "receivedByComputer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountHolder": false,
+        "chargedInLastSixMonths": false,
+        "receivedByComputer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountHolder": true,
+        "chargedInLastSixMonths": false,
+        "receivedByComputer": true
+      },
+      "supports": false
+    }
+  ]
+}
