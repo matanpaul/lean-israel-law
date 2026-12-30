@@ -1,0 +1,63 @@
+{
+  "source": "R3088468L893:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "לא שולם עיצום כספי במועד, ייווספו עליו לתקופת הפיגור ריבית שקלית ודמי פיגורים, עד לתשלומו",
+  "effect": "An administrative fine that was not paid by its deadline accrues shekel interest and late fees until it is paid.",
+  "limits": "Passage only covers the accrual of interest and late fees on an unpaid administrative fine under this chapter. It does not compute the amounts. The rates and mechanics come from the Interest and Linkage Law (חוק פסיקת ריבית והצמדה), which applies only 'with the necessary changes' (בשינויים המחויבים); those changes are not formalized here. The payment deadline (במועד) is set by other provisions not in this passage. The passage does not say whether accrual starts on the day after the deadline or on another date. The fineAmount > 0 condition is an assumption that a fine has a positive amount. The fineImposed fact assumes the fine was imposed under this chapter's administrative fine section. Section 59 (court petition) may affect collection and is not analysed here. The draft does not cover fines under other laws.",
+  "facts": {
+    "fineImposed": "Bool",
+    "fineAmount": "Nat",
+    "paidByDeadline": "Bool"
+  },
+  "when": "fineImposed and fineAmount > 0 and not paidByDeadline",
+  "requires": "fineAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "fineImposed": true,
+        "fineAmount": 1000,
+        "paidByDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "fineAmount": 1000,
+        "paidByDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "fineAmount": 500,
+        "paidByDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineImposed": false,
+        "fineAmount": 1000,
+        "paidByDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "fineAmount": 0,
+        "paidByDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": false,
+        "fineAmount": 0,
+        "paidByDeadline": false
+      },
+      "supports": false
+    }
+  ]
+}
