@@ -1,0 +1,63 @@
+{
+  "source": "R2970724L622:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "מי שנתן תמורה בניגוד [[לסעיפים 126]] [[או 127]], רשאי לתבוע החזרתה תוך שנה מהיום שהתמורה ניתנה.",
+  "effect": "A person who gave a consideration in breach of section 126 or 127 may claim its refund within one year of payment.",
+  "limits": "Covers only the refund claim in section 128. Whether a payment breached section 126 or 127 is decided under those sections, which are not formalized here. Facts are taken as given. 'Within one year' is modeled as at most 364 days after payment; leap-year counting and the exact start of the day are unresolved. The rule gives no standing rules beyond the claimant being the person who gave the payment (heirs, assignees, and the recipient's position are not addressed). It does not set the amount recoverable, interest, or other remedies. It does not address limitation rules in other statutes or whether the period is a limitation or a forfeiture. Examples are fictional.",
+  "facts": {
+    "paidInViolation": "Bool",
+    "daysSincePayment": "Nat",
+    "amountPaid": "Nat"
+  },
+  "when": "paidInViolation and daysSincePayment <= 364 and amountPaid > 0",
+  "requires": "amountPaid > 0",
+  "examples": [
+    {
+      "input": {
+        "paidInViolation": true,
+        "daysSincePayment": 100,
+        "amountPaid": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidInViolation": true,
+        "daysSincePayment": 0,
+        "amountPaid": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidInViolation": true,
+        "daysSincePayment": 364,
+        "amountPaid": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidInViolation": true,
+        "daysSincePayment": 400,
+        "amountPaid": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInViolation": false,
+        "daysSincePayment": 10,
+        "amountPaid": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInViolation": true,
+        "daysSincePayment": 10,
+        "amountPaid": 0
+      },
+      "supports": false
+    }
+  ]
+}
