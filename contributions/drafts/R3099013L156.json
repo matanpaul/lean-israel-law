@@ -1,0 +1,97 @@
+{
+  "source": "R3099013L156:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "מנהל מערכת ההוצאה לפועל או מי שהוא הסמיכו לכך, רשאי, באופן מיידי, להתלות אישור של בעל תפקיד לתקופה שלא תעלה על 30 ימים",
+  "effect": "The enforcement system director or an authorized delegate may immediately suspend an official's approval for up to 30 days.",
+  "limits": "Assumes the official holds an approval (בעל תפקיד) under this law. The hearing requirement is read as given before the suspension takes effect, although the text says 'immediately'. The reasonable-fear test is a judgment not defined here. The grounds in §5ו(3) or (4) are referenced but not restated in this passage, so this draft does not check whether those grounds are met. The 30-day limit is read as a cap per suspension; renewal, extension and the interaction with the complaint route in §5ז(א) are not addressed. Who counts as an authorized delegate depends on the director's authorization, which is not modeled. Other sanctions and cancellation under §5ו are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "authorizedSuspender": "Bool",
+    "officialHasApproval": "Bool",
+    "heardOfficial": "Bool",
+    "reasonableFear": "Bool",
+    "suspensionDays": "Nat"
+  },
+  "when": "authorizedSuspender and officialHasApproval and heardOfficial and reasonableFear and suspensionDays >= 1 and suspensionDays <= 30",
+  "requires": "officialHasApproval",
+  "examples": [
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedSuspender": false,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": false,
+        "reasonableFear": true,
+        "suspensionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": true,
+        "heardOfficial": true,
+        "reasonableFear": false,
+        "suspensionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedSuspender": true,
+        "officialHasApproval": false,
+        "heardOfficial": true,
+        "reasonableFear": true,
+        "suspensionDays": 10
+      },
+      "supports": false
+    }
+  ]
+}
