@@ -1,0 +1,77 @@
+{
+  "source": "R3088554L756:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מחזיק בתעודות התחייבות שהוא בעל שליטה במנפיק, בן משפחתו או תאגיד בשליטת מי מהם, לא יובאו בחשבון לצורך קביעת המניין החוקי באסיפת מחזיקים, וקולותיהם לא יובאו במניין הקולות בהצבעה באסיפה כאמור.",
+  "effect": "המחזיק לא יובא בחשבון במניין החוקי של אסיפת המחזיקים, וקולותיו לא יובאו במניין הקולות.",
+  "limits": "bondHolder מציין שמדובר במחזיק בתעודות התחייבות של המנפיק. הוא: controller בעל שליטה במנפיק; relative בן משפחתו של בעל השליטה; controlledCorporation תאגיד בשליטת מי מהם; די באחד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "bondHolder": "Bool",
+    "controller": "Bool",
+    "relative": "Bool",
+    "controlledCorporation": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "bondHolder and (controller or relative or controlledCorporation) and not otherArrangement",
+  "requires": "bondHolder",
+  "examples": [
+    {
+      "input": {
+        "bondHolder": true,
+        "controller": true,
+        "relative": false,
+        "controlledCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bondHolder": false,
+        "controller": true,
+        "relative": false,
+        "controlledCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bondHolder": true,
+        "controller": true,
+        "relative": false,
+        "controlledCorporation": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bondHolder": true,
+        "controller": false,
+        "relative": false,
+        "controlledCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bondHolder": true,
+        "controller": false,
+        "relative": true,
+        "controlledCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bondHolder": true,
+        "controller": false,
+        "relative": false,
+        "controlledCorporation": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
