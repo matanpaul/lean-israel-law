@@ -1,0 +1,88 @@
+{
+  "source": "R3104289L2012:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "וזאת בלבד שהתקיימו כל התנאים המפורטים בטור ג' לצידם, אם מפורטים",
+  "effect": "Under the ת\"י 139 row, a claimed product gets no deemed compliance if it exceeds the boron limit or lacks the required pH test report.",
+  "limits": "Models only column C of the ת\"י 139 row (hand dishwashing liquid) and only the failure direction of the 'only if' wording in the quote; it does not state that meeting every condition always yields deemed compliance. Boron limit read as 0.5 g/kg = 500 mg/kg, inclusive. pH is stored in tenths; 'PH 10 או יותר' is read as pH >= 10 and 'PH קטן מ-4' as pH < 4. The annex A test report is treated as a valid alternative when attached and is not checked for content. Column D document duties (safety data sheet, manufacturer documents, child-resistant packaging certificate, biodegradability and surfactant statements) and the EC 1272/2008 and EC 648/2004 substance tests are not modeled. Other rows of the table, section 9(a)(5)(ג) and (ד), and any other route to compliance are omitted. The claimsRow139 fact assumes the producer relies on this row; the requires line is therefore partly implied by when, and is kept as the explicit scope condition.",
+  "facts": {
+    "claimsRow139": "Bool",
+    "boronMgPerKg": "Nat",
+    "phTenths": "Nat",
+    "annexAReport": "Bool"
+  },
+  "when": "claimsRow139 and (boronMgPerKg > 500 or ((phTenths < 40 or phTenths >= 100) and not annexAReport))",
+  "requires": "claimsRow139",
+  "examples": [
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 501,
+        "phTenths": 70,
+        "annexAReport": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 500,
+        "phTenths": 70,
+        "annexAReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 300,
+        "phTenths": 100,
+        "annexAReport": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 300,
+        "phTenths": 100,
+        "annexAReport": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 300,
+        "phTenths": 30,
+        "annexAReport": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 300,
+        "phTenths": 40,
+        "annexAReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsRow139": false,
+        "boronMgPerKg": 600,
+        "phTenths": 70,
+        "annexAReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimsRow139": true,
+        "boronMgPerKg": 300,
+        "phTenths": 70,
+        "annexAReport": false
+      },
+      "supports": false
+    }
+  ]
+}
