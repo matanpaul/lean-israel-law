@@ -1,0 +1,63 @@
+{
+  "source": "R2992743L284:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "יתקיימו בחירות רק לראש הרשות",
+  "effect": "Only a mayor-only special election is held for this vacancy.",
+  "limits": "Covers only sub-section (א) paragraphs (1) to (4) and the 'more than a year before the election' cutoff. The day count approximates a year as 365 days and ignores leap years and the exact election date set under §3. Ignores §24ב (vacancy within one year, where the council elects a replacement) and §24ב1 (vacancy by ministerial order), both excluded by listedReason being false. Assumes the election date is fixed and known. Does not check the exceptions in sub-section (ב) or any quorum rules. A failed test leaves other grounds open.",
+  "facts": {
+    "mayorCeasedOffice": "Bool",
+    "listedReason": "Bool",
+    "daysBeforeElection": "Nat"
+  },
+  "when": "mayorCeasedOffice and listedReason and daysBeforeElection > 365",
+  "requires": "daysBeforeElection > 0",
+  "examples": [
+    {
+      "input": {
+        "mayorCeasedOffice": true,
+        "listedReason": true,
+        "daysBeforeElection": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorCeasedOffice": true,
+        "listedReason": true,
+        "daysBeforeElection": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorCeasedOffice": true,
+        "listedReason": true,
+        "daysBeforeElection": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorCeasedOffice": true,
+        "listedReason": true,
+        "daysBeforeElection": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorCeasedOffice": true,
+        "listedReason": false,
+        "daysBeforeElection": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorCeasedOffice": false,
+        "listedReason": true,
+        "daysBeforeElection": 400
+      },
+      "supports": false
+    }
+  ]
+}
