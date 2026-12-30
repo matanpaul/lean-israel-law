@@ -1,0 +1,63 @@
+{
+  "source": "R3024580L309:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "החלטות הרשות יתקבלו ברוב דעות של החברים הנוכחים המצביעים באותה ישיבה",
+  "effect": "A decision of the Authority is adopted when more members present and voting vote for it than against it.",
+  "limits": "Assumes the quorum in §25(a) is met; quorumMet is an input taken from that rule and this passage does not establish it. Assumes abstaining members are not counted as voting, which is a reading of 'המצביעים' and not an explicit rule. Does not model the chairman's extra vote in a tie under the second sentence of §25(b), so a tie gives supports=false even though the decision may still be adopted. Does not cover §25(c), where the Authority may set its own working procedures, which could alter voting rules. Does not cover §25(d), under which the minister may require further discussion and suspension of a decision, and §25(d)(3) excludes tariff decisions from that review. Does not cover whether a meeting was properly convened under §24. A failed test leaves other grounds open.",
+  "facts": {
+    "quorumMet": "Bool",
+    "forVotes": "Nat",
+    "againstVotes": "Nat"
+  },
+  "when": "quorumMet and forVotes > againstVotes",
+  "requires": "forVotes > 0",
+  "examples": [
+    {
+      "input": {
+        "quorumMet": true,
+        "forVotes": 3,
+        "againstVotes": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "forVotes": 2,
+        "againstVotes": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "forVotes": 1,
+        "againstVotes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "forVotes": 0,
+        "againstVotes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "forVotes": 2,
+        "againstVotes": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": false,
+        "forVotes": 3,
+        "againstVotes": 1
+      },
+      "supports": false
+    }
+  ]
+}
