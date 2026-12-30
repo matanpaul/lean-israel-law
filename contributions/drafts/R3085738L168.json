@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L168:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "מחזור עסקים העולה על 30 מיליון שקלים חדשים",
+  "effect": "Turnover above 30 million NIS makes a financial-asset service activity extensive scope under this chapter.",
+  "limits": "Applies only to the definition of extensive scope in chapter 3 for the financial-asset service (clause 1). Clause 2 (credit) is not formalized here. Turnover (מחזור עסקים) is not defined in this section, so how it is measured is left open. The minister, with Finance Committee approval, may set a higher amount; the rule is modeled as unsupported in that case (ministerRaisedThreshold). The text does not say whether a lower amount can be set, so none is assumed. The definition of financial-asset service is not formalized. Rules in other sections that attach licensing consequences to extensive scope are not modeled. The 'exceeds' wording is read as strict, so exactly 30 million does not qualify. A failed test leaves other grounds open.",
+  "facts": {
+    "financialServiceActivity": "Bool",
+    "turnoverNIS": "Nat",
+    "ministerRaisedThreshold": "Bool"
+  },
+  "when": "financialServiceActivity and not ministerRaisedThreshold and turnoverNIS > 30000000",
+  "requires": "turnoverNIS > 0",
+  "examples": [
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 30000001,
+        "ministerRaisedThreshold": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 30000000,
+        "ministerRaisedThreshold": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 10000000,
+        "ministerRaisedThreshold": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialServiceActivity": false,
+        "turnoverNIS": 50000000,
+        "ministerRaisedThreshold": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 50000000,
+        "ministerRaisedThreshold": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 40000000,
+        "ministerRaisedThreshold": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialServiceActivity": true,
+        "turnoverNIS": 0,
+        "ministerRaisedThreshold": false
+      },
+      "supports": false
+    }
+  ]
+}
