@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L1833:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "המועצה לא תטיל ארנונה על קווי תשתית ומיתקני חיבור",
+  "effect": "The council may not impose arnona on this infrastructure line or connection item.",
+  "limits": "Covers only the infrastructure line or connection item itself under §274ב(ג)(1). Other property on the same land stays taxable under the same sentence and is not decided here. Does not model the land strips included in the definition of infrastructure line (6 m each side, plus 21 m or 15 m for power lines), so land measures are not decided here. Does not cover generation, transformation or storage facilities, or the safety-margin land under §274ב(ג)(2), which has a capped rate. The caller must classify an item as a connection item. The 32 square meter limit applies to the ground under the base of a single item. An item above 32 square meters is outside this rule, which says nothing about it. The telecom reference is read through the incorporated Communications Law. Repealed §274ב(א) and (ב) are ignored. Tests have not been run.",
+  "facts": {
+    "isInfrastructureLine": "Bool",
+    "isConnectionItem": "Bool",
+    "baseSqm": "Nat"
+  },
+  "when": "isInfrastructureLine or (isConnectionItem and baseSqm <= 32)",
+  "requires": "isInfrastructureLine or isConnectionItem",
+  "examples": [
+    {
+      "input": {
+        "isInfrastructureLine": true,
+        "isConnectionItem": false,
+        "baseSqm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInfrastructureLine": true,
+        "isConnectionItem": false,
+        "baseSqm": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInfrastructureLine": false,
+        "isConnectionItem": true,
+        "baseSqm": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInfrastructureLine": false,
+        "isConnectionItem": true,
+        "baseSqm": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInfrastructureLine": false,
+        "isConnectionItem": true,
+        "baseSqm": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInfrastructureLine": false,
+        "isConnectionItem": false,
+        "baseSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInfrastructureLine": false,
+        "isConnectionItem": false,
+        "baseSqm": 20
+      },
+      "supports": false
+    }
+  ]
+}
