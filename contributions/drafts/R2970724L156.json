@@ -1,0 +1,87 @@
+{
+  "source": "R2970724L156:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "החזיק אדם בנכס כשהוא בעלו או חוכרו-לדורות, או אחד הבעלים או החוכרים-לדורות, ופקעה זכותו בנכס מחמת מכירתו בהוצאה לפועל של פסק דין או של משכנתה או בפשיטת רגל",
+  "effect": "A holder who held the property as owner or long-term lessee and lost it through a forced sale becomes a tenant of the new owner.",
+  "limits": "Covers only the first sentence of §33(a) for sale by execution of a judgment, mortgage enforcement, or bankruptcy. Omitted: loss by partition, land settlement, or condominium registration (the rest of §33(a)); inheritance (§33(b)); co-owner sale (§33(d)). The §33(c) exception is modeled only for mortgage enforcement: a mortgage registered before תשט\"ו (about 1955) or a mortgage deed that excludes protection blocks the rule. Sales by judgment or bankruptcy are not blocked by that exception. Assumes 'forced sale' is the sale by execution, mortgage enforcement, or bankruptcy named in the clause. Assumes the new owner acquired title through that sale. Does not address §33(e) (duty to keep the property as before) or §37 (tenant's rights to change use). A failed test leaves other grounds open.",
+  "facts": {
+    "heldAsOwner": "Bool",
+    "soldByForcedProcess": "Bool",
+    "mortgageSale": "Bool",
+    "mortgageBefore1955": "Bool",
+    "mortgageWaivesProtection": "Bool"
+  },
+  "when": "heldAsOwner and soldByForcedProcess and not (mortgageSale and (mortgageBefore1955 or mortgageWaivesProtection))",
+  "requires": "heldAsOwner",
+  "examples": [
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": true,
+        "mortgageSale": false,
+        "mortgageBefore1955": false,
+        "mortgageWaivesProtection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": true,
+        "mortgageSale": true,
+        "mortgageBefore1955": true,
+        "mortgageWaivesProtection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": true,
+        "mortgageSale": true,
+        "mortgageBefore1955": false,
+        "mortgageWaivesProtection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": true,
+        "mortgageSale": true,
+        "mortgageBefore1955": false,
+        "mortgageWaivesProtection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldAsOwner": false,
+        "soldByForcedProcess": true,
+        "mortgageSale": false,
+        "mortgageBefore1955": false,
+        "mortgageWaivesProtection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": false,
+        "mortgageSale": false,
+        "mortgageBefore1955": false,
+        "mortgageWaivesProtection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAsOwner": true,
+        "soldByForcedProcess": true,
+        "mortgageSale": false,
+        "mortgageBefore1955": true,
+        "mortgageWaivesProtection": true
+      },
+      "supports": true
+    }
+  ]
+}
