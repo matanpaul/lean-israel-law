@@ -1,0 +1,70 @@
+{
+  "source": "R2907268L116:7ecb010b10c2ce2d67eac9ff4a195c52dda73f0742370eb5209a4448c7a5d4a1",
+  "quote": "מתווך במקרקעין לא יגבה דמי תיווך מלקוח בעד עסקה במקרקעין שבה קיימת לו זכות במקרקעין.",
+  "effect": "A real-estate broker may not collect a brokerage fee from the client for a real-estate deal in which the broker holds a property right.",
+  "limits": "Covers only brokerage fees charged to the client, not fees from the other party or other payments (those fall under §26). Does not define 'property right' (זכות במקרקעין); the facts treat it as a yes/no input. Assumes the broker is a real-estate broker under the regulations and that the regulations are in force (§28: effective 9.3.2025); the test does not check the effective date. Does not model disclosure, consent, or any other exception, since the passage states none. A failed test leaves other grounds, such as §26, open.",
+  "facts": {
+    "actsAsRealEstateBroker": "Bool",
+    "dealIsRealEstate": "Bool",
+    "brokerHasPropertyRight": "Bool",
+    "feeIsBrokerageFromClient": "Bool"
+  },
+  "when": "actsAsRealEstateBroker and dealIsRealEstate and brokerHasPropertyRight and feeIsBrokerageFromClient",
+  "requires": "feeIsBrokerageFromClient",
+  "examples": [
+    {
+      "input": {
+        "actsAsRealEstateBroker": true,
+        "dealIsRealEstate": true,
+        "brokerHasPropertyRight": true,
+        "feeIsBrokerageFromClient": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actsAsRealEstateBroker": true,
+        "dealIsRealEstate": true,
+        "brokerHasPropertyRight": false,
+        "feeIsBrokerageFromClient": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsAsRealEstateBroker": true,
+        "dealIsRealEstate": true,
+        "brokerHasPropertyRight": true,
+        "feeIsBrokerageFromClient": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsAsRealEstateBroker": true,
+        "dealIsRealEstate": false,
+        "brokerHasPropertyRight": true,
+        "feeIsBrokerageFromClient": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsAsRealEstateBroker": false,
+        "dealIsRealEstate": true,
+        "brokerHasPropertyRight": true,
+        "feeIsBrokerageFromClient": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsAsRealEstateBroker": true,
+        "dealIsRealEstate": true,
+        "brokerHasPropertyRight": true,
+        "feeIsBrokerageFromClient": false
+      },
+      "supports": false
+    }
+  ]
+}
