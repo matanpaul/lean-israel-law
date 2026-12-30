@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L1453:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "שיעור החשיפה ללווה מסוים, למניות שאינן רשומות למסחר בבורסה שהוצעו על ידי תאגיד מסוים או לזכויות במקרקעין מסוימים, לא יעלה על 12% בכל אחד מהם, אלא אם כן שר האוצר קבע בתקנות שיעור גבוה יותר",
+  "effect": "Exposure above 12% of the fund to a single borrower, unlisted shares of a single issuer, or specific real estate rights is not permitted.",
+  "limits": "Applies only to a private trust fund (קרן השקעות פרטיות בנאמנות) from 2.2.2027, per the section's lead-in. The passage does not define the base for the percentage; this draft assumes percent of fund assets. The 12% cap is per category (each item separately), and the draft does not test aggregation across categories or connected borrowers. The exception is modelled only as a yes/no fact that the Finance Minister has set a higher rate in regulations; the draft does not check the content or validity of any such regulation. Section 62(b) itself is not reviewed here. The fact exposureCategory collapses the three listed categories into one Bool. A failed test leaves other grounds open.",
+  "facts": {
+    "fundIsPrivateTrustFund": "Bool",
+    "fromFeb2Of2027": "Bool",
+    "exposureCategory": "Bool",
+    "exposurePercent": "Nat",
+    "ministerRateSet": "Bool"
+  },
+  "when": "fundIsPrivateTrustFund and fromFeb2Of2027 and exposureCategory and not ministerRateSet and exposurePercent > 12",
+  "requires": "exposurePercent > 0",
+  "examples": [
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 15,
+        "ministerRateSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 12,
+        "ministerRateSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 13,
+        "ministerRateSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 15,
+        "ministerRateSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": false,
+        "exposureCategory": true,
+        "exposurePercent": 15,
+        "ministerRateSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": false,
+        "exposurePercent": 15,
+        "ministerRateSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": false,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 15,
+        "ministerRateSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundIsPrivateTrustFund": true,
+        "fromFeb2Of2027": true,
+        "exposureCategory": true,
+        "exposurePercent": 0,
+        "ministerRateSet": false
+      },
+      "supports": false
+    }
+  ]
+}
