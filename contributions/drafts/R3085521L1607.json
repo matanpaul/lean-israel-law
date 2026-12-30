@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L1607:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא העבירה המועצה את חוות דעתה בתוך המועד האמור, יתפרש הדבר כהסכמת המועצה לשינוי המוצע",
+  "effect": "If the regional council does not transmit its opinion to the minister within the 21-day period, its consent to the proposed change is deemed given.",
+  "limits": "Covers only the deemed-consent sentence in subsection (ג), for a change the minister proposes under subsection (א) to a detail of the First Schedule concerning a regional council. Does not cover the council's own proposals under (ד) or the notice and comment steps in (ב) and (ד). Excludes changes tied to a municipal boundary change with an inquiry committee under (ה), as the rule itself provides. daysElapsed counts calendar days from the day the council received the proposal. The text says 'not later than the twenty-first day after' receipt, so the test treats day 21 as still open and deemed consent only after day 21; this counting is an interpretation. Ignores the holiday extension in §231, which may move a deadline that falls on a rest day; unresolved. Does not decide what the minister does after deemed consent, since he decides under (ג). Treats an opinion sent after day 21 as not sent within the period, following the text; not checked against case law or later amendments. Assumes the date of receipt is known.",
+  "facts": {
+    "receivedProposal": "Bool",
+    "boundaryChangeWithInquiry": "Bool",
+    "opinionSentInTime": "Bool",
+    "daysElapsed": "Nat"
+  },
+  "when": "receivedProposal and not boundaryChangeWithInquiry and not opinionSentInTime and daysElapsed > 21",
+  "requires": "receivedProposal",
+  "examples": [
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": false,
+        "daysElapsed": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": false,
+        "daysElapsed": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": true,
+        "daysElapsed": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": true,
+        "opinionSentInTime": false,
+        "daysElapsed": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedProposal": false,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": false,
+        "daysElapsed": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": false,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedProposal": true,
+        "boundaryChangeWithInquiry": false,
+        "opinionSentInTime": false,
+        "daysElapsed": 45
+      },
+      "supports": true
+    }
+  ]
+}
