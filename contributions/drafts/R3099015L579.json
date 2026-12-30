@@ -1,0 +1,147 @@
+{
+  "source": "R3099015L579:6120839197fc7b78ac8c9331b0c6d349eb25468fc077a9be6606c2e1c5fdaf81",
+  "quote": "תכנון ובנייה - החלטה של רשות לפי [[=חוק תכנון ערים|חוק תכנון ערים, כפרים ובניינים, מס' 79 לשנת 1966]] (בפרט זה - חוק תכנון ערים), לפי [[=צו תכנון ערים|צו בדבר חוק תכנון ערים, כפרים ובניינים (יהודה והשומרון) (מס' 418), התשל\"א-1971]] (בפרט זה - צו תכנון ערים), או לפי [[צו בדבר מתן היתרים לעבודות בשטחים תפוסים לצרכים צבאיים (יהודה והשומרון) (מס' 997), התשמ\"ב-1982]], ולמעט -",
+  "effect": "A planning-and-building decision made under the listed statutes or orders falls within §2 unless one of its exclusions applies.",
+  "limits": "Models only the first sentence of §2 and its five exclusions. Assumes each flag means the decision is made by an authority, as the Hebrew requires. Does not model the definitions of 'Supreme Planning Council' (via §2 of the Planning Law) or the cross-referenced sections 37B, 38, 7(4) and 5A, which are treated as opaque facts. Exclusion (5) is modeled as applying to any council decision under §7(4) of the Order. Exclusion (4) is modeled as applying only to Civil Administration head decisions under regulation 3. Exclusion (3) is read as excluding commander decisions except those under §38 of the Planning Law. The 'and' between the statute list and the exclusions is read as applying to the whole list. A failed test leaves other grounds open.",
+  "facts": {
+    "decisionUnderPlanningLaw": "Bool",
+    "decisionUnderPlanningOrder": "Bool",
+    "decisionUnderOrder997": "Bool",
+    "criminalMatter": "Bool",
+    "planScheme": "Bool",
+    "militaryCommanderDecision": "Bool",
+    "commanderUnderSection38": "Bool",
+    "civilAdminHeadUnderReg3": "Bool",
+    "supremeCouncilUnderSection74": "Bool"
+  },
+  "when": "(decisionUnderPlanningLaw or decisionUnderPlanningOrder or decisionUnderOrder997) and not criminalMatter and not planScheme and (not militaryCommanderDecision or commanderUnderSection38) and not civilAdminHeadUnderReg3 and not supremeCouncilUnderSection74",
+  "requires": "decisionUnderPlanningLaw or decisionUnderPlanningOrder or decisionUnderOrder997",
+  "examples": [
+    {
+      "input": {
+        "decisionUnderPlanningLaw": true,
+        "decisionUnderPlanningOrder": false,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": false,
+        "decisionUnderOrder997": true,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": true,
+        "decisionUnderPlanningOrder": false,
+        "decisionUnderOrder997": false,
+        "criminalMatter": true,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": true,
+        "decisionUnderPlanningOrder": false,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": true,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": true,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": true,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": true,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": true,
+        "commanderUnderSection38": true,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": false,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": true,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": false,
+        "supremeCouncilUnderSection74": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderPlanningLaw": false,
+        "decisionUnderPlanningOrder": true,
+        "decisionUnderOrder997": false,
+        "criminalMatter": false,
+        "planScheme": false,
+        "militaryCommanderDecision": false,
+        "commanderUnderSection38": false,
+        "civilAdminHeadUnderReg3": true,
+        "supremeCouncilUnderSection74": false
+      },
+      "supports": false
+    }
+  ]
+}
