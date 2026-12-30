@@ -1,0 +1,61 @@
+{
+  "source": "R3079189L1396:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "סבר הממונה, בהתבסס על נתונים שהציג לפניו מבטח, אחד או יותר, כי מחירו של ניתוח מסוג מסוים כולל הוצאות הניתוח, לפי הסדר ניתוח של המבטח, נמוך מהמחיר של ניתוח מאותו סוג לפי תעריפון משרד הבריאות, רשאי הממונה להמליץ לשר האוצר לקבוע",
+  "effect": "The Commissioner may recommend to the Minister of Finance a lower insurer-arranged surgery price.",
+  "limits": "Permissive only: the Commissioner may recommend but is not obliged to, and the Minister of Finance may refuse under the next subsection. This rule does not model the Minister's order under subsection (b), the Health Minister's consent, or the procedure in subsections (c) and (d). Assumes the comparison is for the same type of surgery. The conditions 'insurer data presented' and 'price reasonable in the circumstances' are simplified to Bool facts; the Commissioner's belief and reasonableness judgment are external. Does not model one-or-more insurers, the requirement to attach the data as a separate test, or the effect of the resulting price on payments under section 78כד. A failed test leaves other grounds open.",
+  "facts": {
+    "insurerDataPresented": "Bool",
+    "insurerPriceBelowTariff": "Bool",
+    "priceReasonable": "Bool",
+    "dataAttached": "Bool"
+  },
+  "when": "insurerDataPresented and insurerPriceBelowTariff and priceReasonable and dataAttached",
+  "requires": "insurerDataPresented",
+  "examples": [
+    {
+      "input": {
+        "insurerDataPresented": true,
+        "insurerPriceBelowTariff": true,
+        "priceReasonable": true,
+        "dataAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerDataPresented": true,
+        "insurerPriceBelowTariff": true,
+        "priceReasonable": false,
+        "dataAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerDataPresented": true,
+        "insurerPriceBelowTariff": true,
+        "priceReasonable": true,
+        "dataAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerDataPresented": true,
+        "insurerPriceBelowTariff": false,
+        "priceReasonable": true,
+        "dataAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerDataPresented": false,
+        "insurerPriceBelowTariff": true,
+        "priceReasonable": true,
+        "dataAttached": true
+      },
+      "supports": false
+    }
+  ]
+}
