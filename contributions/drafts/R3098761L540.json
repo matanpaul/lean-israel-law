@@ -1,0 +1,79 @@
+{
+  "source": "R3098761L540:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "אוחדו תיקיו של חייב שהוכרז מוגבל באמצעים, כאמור [[בסעיף 69ו לחוק]], יתנהל תיק האיחוד בלשכה שבה נפתחו מרבית תיקי ההוצאה לפועל נגדו, כאמור [[בתקנה 29(א)]].",
+  "effect": "This office runs the consolidated file for the debtor.",
+  "limits": "Applies only where the debtor was declared of limited means under section 69ו and the files were consolidated. Treats 'מרבית' as a plurality: this office must have strictly more files than any single other office. If 'מרבית' means an absolute majority, the rule is narrower, and the case of a plurality without a majority is unresolved. filesAtOtherOffices is the largest count at any single other office. The rule does not say how files are consolidated or who decides it. Regulation 29(a), which the text cross-references, is not reproduced, so its criteria and any exceptions are unchecked. A tie is not decided by this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "debtorDeclaredLimited": "Bool",
+    "filesConsolidated": "Bool",
+    "filesAtThisOffice": "Nat",
+    "filesAtOtherOffices": "Nat"
+  },
+  "when": "debtorDeclaredLimited and filesConsolidated and filesAtThisOffice > filesAtOtherOffices",
+  "requires": "filesAtThisOffice > 0",
+  "examples": [
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 3,
+        "filesAtOtherOffices": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 2,
+        "filesAtOtherOffices": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 2,
+        "filesAtOtherOffices": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": false,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 3,
+        "filesAtOtherOffices": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": false,
+        "filesAtThisOffice": 3,
+        "filesAtOtherOffices": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 1,
+        "filesAtOtherOffices": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorDeclaredLimited": true,
+        "filesConsolidated": true,
+        "filesAtThisOffice": 0,
+        "filesAtOtherOffices": 0
+      },
+      "supports": false
+    }
+  ]
+}
