@@ -1,0 +1,127 @@
+{
+  "source": "R3099011L991:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא יפוטר היועץ המשפטי לעיריה, או מהנדס העיריה שהוא עובד העיריה, או הגזבר, אלא לפי המלצת ראש העיריה ובאישור המועצה ברוב של שני שלישים מחבריה",
+  "effect": "The modeled recommendation, notice and two-thirds vote requirements for dismissal of a covered senior official are met.",
+  "limits": "Covered officials are the legal adviser, the city engineer if he is a city employee, and the treasurer. The fact coveredOfficial encodes this scope and is assumed true when the official falls in it. Two-thirds is read as at least 2/3 of total council membership (members), with the exact rounding for non-integer thresholds left open; the when clause uses approving * 3 >= members * 2. The when clause also requires members > 0, so that the requirement approving > 0 follows from it. approving is assumed to count only members voting in favour at a meeting that complied with the rules. Notice is reduced to a single Bool noticeGiven; the text requires notice to all council members that the dismissal will be discussed at that meeting, which is not modelled further. Omitted: the right of the official to address the council before a decision (subsection (ג)); the treasurer-specific appeal committee and its override route (subsection (ג1)), which can dismiss a treasurer by a majority of members present, so this effect does not cover that route; suspension under subsection (ד); the disciplinary-tribunal route under subsection (ה); and section 171א for other employees. Section 167 appointment status is assumed. A failed test leaves other grounds open.",
+  "facts": {
+    "coveredOfficial": "Bool",
+    "mayorRecommended": "Bool",
+    "noticeGiven": "Bool",
+    "members": "Nat",
+    "approving": "Nat"
+  },
+  "when": "coveredOfficial and mayorRecommended and noticeGiven and members > 0 and approving <= members and approving * 3 >= members * 2",
+  "requires": "approving > 0",
+  "examples": [
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 14,
+        "approving": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 3,
+        "approving": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 2,
+        "approving": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 0,
+        "approving": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": false,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": false,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": false,
+        "members": 15,
+        "approving": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredOfficial": true,
+        "mayorRecommended": true,
+        "noticeGiven": true,
+        "members": 15,
+        "approving": 15
+      },
+      "supports": true
+    }
+  ]
+}
