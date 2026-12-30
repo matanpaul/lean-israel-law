@@ -1,0 +1,77 @@
+{
+  "source": "R3038378L305:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "נותן שירות לא יקבל טובת הנאה, במישרין או בעקיפין, בקשר עם מתן שירות מידע פיננסי; הוראות סעיף זה לא יחולו -\n: (1) לעניין תמורה והחזר הוצאות המשולמים ישירות מאת הלקוח;\n: (2) לעניין תמורה המתקבלת מאחר, בקשר עם מתן השירות ללקוח, בהתאם להוראות שקבע מאסדר נותן השירות, בהוראות מאסדר, כדי למנוע חשש לניגוד עניינים.",
+  "effect": "אסור לנותן השירות לקבל את טובת ההנאה.",
+  "limits": "isServiceProvider מציין שמדובר בנותן שירות מידע פיננסי. linkedToService מציין שטובת ההנאה, במישרין או בעקיפין, קשורה למתן השירות. paidByClient מציין שזו תמורה או החזר הוצאות המשולמים ישירות מאת הלקוח. allowedByRegulator מציין שזו תמורה מאחר, המתקבלת בקשר עם מתן השירות ללקוח ובהתאם להוראות המאסדר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isServiceProvider": "Bool",
+    "linkedToService": "Bool",
+    "paidByClient": "Bool",
+    "allowedByRegulator": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "isServiceProvider and linkedToService and not paidByClient and not allowedByRegulator and not otherArrangement",
+  "requires": "isServiceProvider",
+  "examples": [
+    {
+      "input": {
+        "isServiceProvider": true,
+        "linkedToService": true,
+        "paidByClient": false,
+        "allowedByRegulator": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceProvider": false,
+        "linkedToService": true,
+        "paidByClient": false,
+        "allowedByRegulator": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "linkedToService": false,
+        "paidByClient": false,
+        "allowedByRegulator": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "linkedToService": true,
+        "paidByClient": true,
+        "allowedByRegulator": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "linkedToService": true,
+        "paidByClient": false,
+        "allowedByRegulator": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "linkedToService": true,
+        "paidByClient": false,
+        "allowedByRegulator": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
