@@ -1,0 +1,88 @@
+{
+  "source": "R2970724L125:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "(א) דייר של בית עסק שחדל להחזיק בו בגלל שזנח בן-זוגו, יהיה בן-זוגו לדייר, ובלבד שהשנים היו בני-זוג לפחות ששה חדשים סמוך ליום שהדייר חדל להחזיק בבית העסק והיו מתגוררים יחד תקופה זו.",
+  "effect": "The spouse of a business tenant who left the premises because he abandoned the spouse becomes the tenant, provided the couple were spouses for at least six months before the tenant left and lived together throughout that period.",
+  "limits": "Covers only subsection (a) of section 25, which concerns business premises (בית עסק). Subsection (b), on children and parents, is not modeled. Does not decide whether the spouse otherwise qualifies under sections 20 to 28, nor the continuation-of-business condition in section 26 or the limits in section 27. Assumes the tenant's leaving was caused by abandonment; whether abandonment caused the departure is a factual question for the court. 'Six months immediately before the day the tenant left' is modeled as a count of whole months ending on that day. 'Lived together throughout that period' is modeled as a single Bool. Assumes the person is a spouse at the relevant time and does not model divorce or separation timing. The court's discretion in section 28 is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "businessPremises": "Bool",
+    "tenantLeftBecauseAbandonedSpouse": "Bool",
+    "monthsSpousesBeforeLeaving": "Nat",
+    "livedTogetherThatPeriod": "Bool"
+  },
+  "when": "businessPremises and tenantLeftBecauseAbandonedSpouse and monthsSpousesBeforeLeaving >= 6 and livedTogetherThatPeriod",
+  "requires": "businessPremises",
+  "examples": [
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 6,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 5,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 12,
+        "livedTogetherThatPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": false,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 8,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": false,
+        "monthsSpousesBeforeLeaving": 8,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 0,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 24,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "tenantLeftBecauseAbandonedSpouse": true,
+        "monthsSpousesBeforeLeaving": 7,
+        "livedTogetherThatPeriod": true
+      },
+      "supports": true
+    }
+  ]
+}
