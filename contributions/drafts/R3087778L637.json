@@ -1,0 +1,61 @@
+{
+  "source": "R3087778L637:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "יטיל בית המשפט את תשלום שכרו והוצאותיו של המומחה שמינה בית המשפט על הנתבע שהורשע",
+  "effect": "In a civil claim under section 108A, the court must impose the court-appointed expert's fees on the convicted defendant.",
+  "limits": "Covers only the default in §92(א1). It does not model the court's power under §92(א) to apportion fees generally, nor the court's order on each party's share when special reasons are shown, which the passage leaves to the court. 'Special reasons' (מטעמים מיוחדים) is treated as a boolean input without interpretation. It is assumed that 'convicted' means a conviction the court treats as established for this purpose. The content of section 108A of the referenced statute was not checked and is assumed to be a civil claim tied to a criminal conviction. The rule does not apply to an expert the parties appointed themselves. A failed test leaves other grounds open.",
+  "facts": {
+    "civilClaimUnder108A": "Bool",
+    "courtAppointedExpert": "Bool",
+    "defendantConvicted": "Bool",
+    "specialReasonsShown": "Bool"
+  },
+  "when": "civilClaimUnder108A and courtAppointedExpert and defendantConvicted and not specialReasonsShown",
+  "requires": "courtAppointedExpert",
+  "examples": [
+    {
+      "input": {
+        "civilClaimUnder108A": true,
+        "courtAppointedExpert": true,
+        "defendantConvicted": true,
+        "specialReasonsShown": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimUnder108A": true,
+        "courtAppointedExpert": true,
+        "defendantConvicted": true,
+        "specialReasonsShown": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnder108A": true,
+        "courtAppointedExpert": true,
+        "defendantConvicted": false,
+        "specialReasonsShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnder108A": false,
+        "courtAppointedExpert": true,
+        "defendantConvicted": true,
+        "specialReasonsShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnder108A": true,
+        "courtAppointedExpert": false,
+        "defendantConvicted": true,
+        "specialReasonsShown": false
+      },
+      "supports": false
+    }
+  ]
+}
