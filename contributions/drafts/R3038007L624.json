@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L624:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "הממונה יתן את החלטתו בתוך 30 ימים מקבלת טענות הצדדים, או מהיום שבו היה עליהם להגיש את טענותיהם, לפי המוקדם",
+  "effect": "The Director's decision on the authorization request is within the 30-day period.",
+  "limits": "Counts 30 days from the earlier of two dates: receipt of the parties' submissions, or the date they were due. The fact decisionDaysAfterEarlierTrigger must be computed from that earlier date by the user. The clause sets a deadline only; it states no consequence for a late decision, so the examples do not assume one. It does not regulate the content of the decision (grant, conditions, or refusal). It assumes §45 applies and that the Director gave both parties the chance to file written submissions, as §46 requires. Extensions, appeals under §47, and any other procedural rules are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "requestOrObjectionFiled": "Bool",
+    "partiesGivenChance": "Bool",
+    "decisionDaysAfterEarlierTrigger": "Nat"
+  },
+  "when": "requestOrObjectionFiled and partiesGivenChance and decisionDaysAfterEarlierTrigger <= 30",
+  "requires": "partiesGivenChance",
+  "examples": [
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": false,
+        "partiesGivenChance": true,
+        "decisionDaysAfterEarlierTrigger": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestOrObjectionFiled": true,
+        "partiesGivenChance": false,
+        "decisionDaysAfterEarlierTrigger": 10
+      },
+      "supports": false
+    }
+  ]
+}
