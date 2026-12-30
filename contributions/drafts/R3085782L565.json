@@ -1,0 +1,70 @@
+{
+  "source": "R3085782L565:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "מניין חוקי בישיבת ועדת הביקורת הוא שלושה חברים לפחות, ובהם דירקטור חיצוני",
+  "effect": "The audit committee meeting has a legal quorum.",
+  "limits": "Reads the count as members attending the meeting. Covers only the general quorum; omits the urgent-case exception, under which a two-member quorum including an external director applies when a director cannot attend. A meeting relying on that exception is not covered. Assumes the company is a large investment management company under the chapter. Omits the six-month exemption in section 24י, which disapplies the chapter for the first six months. Assumes the quorum rule is not modified by the company's articles or other rules. A failed test leaves other grounds open. The input attendingExternal is part of attendingMembers. A larger value is rejected as inconsistent.",
+  "facts": {
+    "attendingMembers": "Nat",
+    "attendingExternal": "Nat"
+  },
+  "when": "attendingMembers >= 3 and attendingExternal >= 1 and attendingExternal <= attendingMembers",
+  "requires": "attendingMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "attendingMembers": 3,
+        "attendingExternal": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "attendingMembers": 3,
+        "attendingExternal": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attendingMembers": 2,
+        "attendingExternal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attendingMembers": 4,
+        "attendingExternal": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "attendingMembers": 5,
+        "attendingExternal": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attendingMembers": 0,
+        "attendingExternal": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attendingMembers": 3,
+        "attendingExternal": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "attendingMembers": 3,
+        "attendingExternal": 4
+      },
+      "supports": false
+    }
+  ]
+}
