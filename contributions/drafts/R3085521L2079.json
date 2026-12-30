@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L2079:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "מנהל המחסן או רשם המצאי, לפי הענין, יזהה את הטובין שבאחריותו ויגדירם לפי הקטלוג האחיד.",
+  "effect": "The warehouse manager or inventory registrar must identify goods under their responsibility and define them per the uniform catalogue.",
+  "limits": "This is a duty on the role holder, not a condition for a legal outcome; it says nothing about sanctions or what happens if the duty is breached. 'As applicable' (לפי הענין) is not resolved here: the text does not say which role applies to which store, so both roles are modelled as alternatives. 'Responsibility' (אחריות) is assumed to be fixed by other sections not modelled here. The uniform catalogue (הקטלוג האחיד) is referenced but not defined in this passage, so its content and the method of classification are not formalized. No deadline or frequency is stated. Sections 17 onward (identification marks, entry certificates) are omitted. A failed test would indicate the when-condition is too broad or that the role disjunction misreads the text.",
+  "facts": {
+    "isWarehouseManager": "Bool",
+    "isInventoryRegistrar": "Bool",
+    "goodsUnderCharge": "Bool"
+  },
+  "when": "goodsUnderCharge and (isWarehouseManager or isInventoryRegistrar)",
+  "requires": "isWarehouseManager or isInventoryRegistrar",
+  "examples": [
+    {
+      "input": {
+        "isWarehouseManager": true,
+        "isInventoryRegistrar": false,
+        "goodsUnderCharge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWarehouseManager": false,
+        "isInventoryRegistrar": true,
+        "goodsUnderCharge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWarehouseManager": true,
+        "isInventoryRegistrar": false,
+        "goodsUnderCharge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWarehouseManager": false,
+        "isInventoryRegistrar": false,
+        "goodsUnderCharge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWarehouseManager": true,
+        "isInventoryRegistrar": true,
+        "goodsUnderCharge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWarehouseManager": false,
+        "isInventoryRegistrar": false,
+        "goodsUnderCharge": false
+      },
+      "supports": false
+    }
+  ]
+}
