@@ -1,0 +1,70 @@
+{
+  "source": "R3087778L709:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא ביקש המבקש את אישור העיקול, העיקול בטל בתום ארבעה עשר הימים האמורים, לגבי כל נכס שהמחזיק לא הודה שהוא מצוי בידו",
+  "effect": "The temporary attachment lapses for property the holder did not admit holding, if no confirmation request is filed within fourteen days.",
+  "limits": "Covers only the lapse sentence of §105(א). Assumes the attachment is in force under this subchapter and the holder did not admit holding the property (including objection on any ground or no reply, per the first part of §105(א)). daysElapsed is counted from the start event named in the rule (service of the holder's reply or the end of the period under §104(א)); the passage does not say which of the two controls when they differ, so the draft treats daysElapsed as measured from the applicable start event. Counting rules (calendar vs. business days, service mechanics, extensions of time) are not in the passage. confirmationRequested means a request filed within the fourteen days. The rule does not address whether the court may extend the period, nor §105(ב)-(ג) (treatment of the holder as defendant, and the court's power to hear the request at any stage). It says nothing about what happens to property the holder did admit holding.",
+  "facts": {
+    "attachmentInForce": "Bool",
+    "holderDidNotAdmit": "Bool",
+    "confirmationRequested": "Bool",
+    "daysElapsed": "Nat"
+  },
+  "when": "attachmentInForce and holderDidNotAdmit and not confirmationRequested and daysElapsed >= 14",
+  "requires": "attachmentInForce",
+  "examples": [
+    {
+      "input": {
+        "attachmentInForce": true,
+        "holderDidNotAdmit": true,
+        "confirmationRequested": false,
+        "daysElapsed": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "attachmentInForce": true,
+        "holderDidNotAdmit": true,
+        "confirmationRequested": false,
+        "daysElapsed": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attachmentInForce": true,
+        "holderDidNotAdmit": true,
+        "confirmationRequested": true,
+        "daysElapsed": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attachmentInForce": true,
+        "holderDidNotAdmit": false,
+        "confirmationRequested": false,
+        "daysElapsed": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attachmentInForce": false,
+        "holderDidNotAdmit": true,
+        "confirmationRequested": false,
+        "daysElapsed": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attachmentInForce": true,
+        "holderDidNotAdmit": true,
+        "confirmationRequested": false,
+        "daysElapsed": 15
+      },
+      "supports": true
+    }
+  ]
+}
