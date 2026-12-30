@@ -1,0 +1,77 @@
+{
+  "source": "R3099011L2275:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "מחזיקו של בנין, בהתאם להוראות [[סעיף 269]], המסרב לתת לדייר משנה קבלה לפי הוראות הפקודה על תשלום ששילם בשל ארנונות, דינו - קנס 300 לירות או מאסר שלושה חדשים",
+  "effect": "A building holder who refuses a sub-tenant a receipt for arnona paid commits an offence under this section.",
+  "limits": "Assumes the actor is a 'holder of a building' under section 269, which is not in the passage and is not modelled beyond the holderOfBuilding fact. Assumes the receipt is one required by the Ordinance (receiptRequiredByOrdinance); the receipt rules themselves are omitted. Penalty amounts (300 lira fine or three months' imprisonment) are not encoded and may be outdated, since the currency and fine levels may have been amended. Criminal-law defences, mental-element requirements and the general penal provisions are not modelled. Partial payments and the treatment of sub-tenants who are not payers are not analysed. Based on pinned revision 3099011; later amendments are not checked.",
+  "facts": {
+    "holderOfBuilding": "Bool",
+    "subTenant": "Bool",
+    "arnonaPaid": "Bool",
+    "receiptRequiredByOrdinance": "Bool",
+    "refusedReceipt": "Bool"
+  },
+  "when": "holderOfBuilding and subTenant and arnonaPaid and receiptRequiredByOrdinance and refusedReceipt",
+  "requires": "refusedReceipt",
+  "examples": [
+    {
+      "input": {
+        "holderOfBuilding": true,
+        "subTenant": true,
+        "arnonaPaid": true,
+        "receiptRequiredByOrdinance": true,
+        "refusedReceipt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderOfBuilding": true,
+        "subTenant": true,
+        "arnonaPaid": true,
+        "receiptRequiredByOrdinance": true,
+        "refusedReceipt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderOfBuilding": false,
+        "subTenant": true,
+        "arnonaPaid": true,
+        "receiptRequiredByOrdinance": true,
+        "refusedReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderOfBuilding": true,
+        "subTenant": false,
+        "arnonaPaid": true,
+        "receiptRequiredByOrdinance": true,
+        "refusedReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderOfBuilding": true,
+        "subTenant": true,
+        "arnonaPaid": false,
+        "receiptRequiredByOrdinance": true,
+        "refusedReceipt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderOfBuilding": true,
+        "subTenant": true,
+        "arnonaPaid": true,
+        "receiptRequiredByOrdinance": false,
+        "refusedReceipt": true
+      },
+      "supports": false
+    }
+  ]
+}
