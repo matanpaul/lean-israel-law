@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L450:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "אלא בפעילות חיונית ובפעילויות נוספות בתחום החברה, הכל לפי הרישיונות שניתנו לה לפי חוק זה, וכן בפעולות נלוות הקשורות במישרין בפעילויות כאמור",
+  "effect": "The activity falls within the categories listed in §22(א) for a licensed company.",
+  "limits": "Assumes the company is a company under this Act and that its licence scope is known from its licences. 'Vital activity' and 'additional activities in the company's domain' are defined by the licences and other sections of the Act, not by this section, and are modelled here only as a Bool. 'Incidental' and 'directly related' are not defined in this section and are modelled as a single Bool. Ignores section 22(b) and (c): when a doubt or dispute arises, the Supervisor decides whether the activity is permitted and may attach conditions, so a true result here does not override a pending Supervisor determination. Ignores section 22(d) (supplier-to-supplier requests) and the subcontracting limits in section 25. Ignores any licence conditions that narrow the licence scope. Test draft: the company_licensed fact is a necessary condition in every supporting example. A failed test leaves other grounds open.",
+  "facts": {
+    "companyLicensed": "Bool",
+    "activityInLicenseScope": "Bool",
+    "incidentalDirect": "Bool"
+  },
+  "when": "companyLicensed and (activityInLicenseScope or incidentalDirect)",
+  "requires": "companyLicensed",
+  "examples": [
+    {
+      "input": {
+        "companyLicensed": true,
+        "activityInLicenseScope": true,
+        "incidentalDirect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyLicensed": true,
+        "activityInLicenseScope": false,
+        "incidentalDirect": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyLicensed": true,
+        "activityInLicenseScope": false,
+        "incidentalDirect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyLicensed": true,
+        "activityInLicenseScope": true,
+        "incidentalDirect": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyLicensed": false,
+        "activityInLicenseScope": true,
+        "incidentalDirect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyLicensed": false,
+        "activityInLicenseScope": false,
+        "incidentalDirect": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyLicensed": false,
+        "activityInLicenseScope": true,
+        "incidentalDirect": true
+      },
+      "supports": false
+    }
+  ]
+}
