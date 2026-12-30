@@ -1,0 +1,87 @@
+{
+  "source": "R3079189L1492:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "נסתיימה תקופת הביטוח על פי חוזה ביטוח תוך תקופת ההפסקה, רואים אותה כאילו הוארכה בהסכמת הצדדים עד לתום 30 ימים מיום ביטול האכרזה, זולת אם קודם לאכרזה גילה אחד הצדדים לחוזה כי אין בדעתו להמשיך בהתקשרות או אם המבוטח התקשר בחוזה ביטוח עם מבטח אחר",
+  "effect": "A policy whose term ended during the suspension period is deemed extended by agreement to 30 days after the proclamation is cancelled.",
+  "limits": "Quote stops before the clause on premium payment for the extension period (לגבי תקופת ההארכה...), which is not formalized here. Assumes the suspension period and proclamation are defined in earlier sections of the chapter, which are not modeled. Both exceptions are treated as plain yes/no facts; the passage does not say what form the pre-proclamation notice must take, so any notice is treated as satisfying the first exception. The second exception is treated as applying regardless of when the insured bought the other policy. Does not model whether the insured can refuse the extension, how the extension interacts with other chapters, or §84. A failed test leaves other grounds open.",
+  "facts": {
+    "hasInsuranceContract": "Bool",
+    "endedDuringSuspension": "Bool",
+    "proclamationCancelled": "Bool",
+    "noContinuationNoticeBeforeProclamation": "Bool",
+    "insuredBoughtFromOtherInsurer": "Bool"
+  },
+  "when": "hasInsuranceContract and endedDuringSuspension and proclamationCancelled and not noContinuationNoticeBeforeProclamation and not insuredBoughtFromOtherInsurer",
+  "requires": "proclamationCancelled",
+  "examples": [
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": false,
+        "insuredBoughtFromOtherInsurer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasInsuranceContract": false,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": false,
+        "insuredBoughtFromOtherInsurer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": false,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": false,
+        "insuredBoughtFromOtherInsurer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": false,
+        "noContinuationNoticeBeforeProclamation": false,
+        "insuredBoughtFromOtherInsurer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": true,
+        "insuredBoughtFromOtherInsurer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": false,
+        "insuredBoughtFromOtherInsurer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasInsuranceContract": true,
+        "endedDuringSuspension": true,
+        "proclamationCancelled": true,
+        "noContinuationNoticeBeforeProclamation": true,
+        "insuredBoughtFromOtherInsurer": true
+      },
+      "supports": false
+    }
+  ]
+}
