@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L1387:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "בית המשפט רשאי להאריך את תוקפו של הצו לתקופות נוספות שלא יעלו על 90 ימים, כל אחת, אם שוכנע כי הגבלת השימוש במקום חיונית למניעת המשך ביצוע העבירה שבשלה הוצא הצו",
+  "effect": "The court may extend a judicial restriction order by a further period of up to 90 days if it is persuaded the restriction is essential to prevent continued commission of the offense.",
+  "limits": "Covers only the extension clause of section 119(b). It does not cover the cap on the initial term in the first sentence of 119(b), which is also 90 days, and the initial term is not modelled. Assumes the order was validly issued under 119(a) with the 118(a) conditions met. The essentiality finding is a judicial judgment, modelled as a Bool input and not checked. Omitted: notice and hearing duties in 119(d) and (f), the modification and cancellation rules in (g) and (h), the appeal in (i), and the rule in (j) that chapter provisions apply to extensions. Does not address whether the court may extend after the order has expired. Chapter 17 is a temporary provision (הוראת שעה). A failed test leaves other grounds open.",
+  "facts": {
+    "isJudicialRestrictionOrder": "Bool",
+    "persuadedEssential": "Bool",
+    "extensionDays": "Nat"
+  },
+  "when": "isJudicialRestrictionOrder and persuadedEssential and extensionDays >= 1 and extensionDays <= 90",
+  "requires": "persuadedEssential",
+  "examples": [
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": true,
+        "extensionDays": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": true,
+        "extensionDays": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": true,
+        "extensionDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": false,
+        "extensionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": false,
+        "persuadedEssential": true,
+        "extensionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": true,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isJudicialRestrictionOrder": true,
+        "persuadedEssential": true,
+        "extensionDays": 1
+      },
+      "supports": true
+    }
+  ]
+}
