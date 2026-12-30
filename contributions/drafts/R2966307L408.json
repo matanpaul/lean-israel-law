@@ -1,0 +1,63 @@
+{
+  "source": "R2966307L408:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "מותר להתחיל בהליכים לפני בית הדין אף לאחר שפרש העובד מהשירות, ובלבד שהתובענה תוגש תוך שנתיים מיום הפרישה",
+  "effect": "Disciplinary proceedings may be started against a retired employee if the claim is filed within two years of retirement.",
+  "limits": "Assumes the claim is authorized: filed on instruction of the Attorney General or the State Service Commissioner, or at the employee's request; the text is read as requiring one of these. The section also allows filing within one year after the end of the police investigation or criminal proceedings, whichever is later; that alternative can extend the deadline beyond two years and is not modeled, so the 24-month window is only a sufficient condition. Months are used as an approximation of the retirement interval; the exact date counting rule is not stated. Assumes the person was a state employee subject to this law. Tribunal jurisdiction, procedure, and the continuation rule in §65 are omitted. Amendment history and effective date are not checked against sources beyond the pinned revision.",
+  "facts": {
+    "retired": "Bool",
+    "monthsSinceRetirement": "Nat",
+    "authorizedInitiation": "Bool"
+  },
+  "when": "retired and monthsSinceRetirement <= 24 and authorizedInitiation",
+  "requires": "retired",
+  "examples": [
+    {
+      "input": {
+        "retired": true,
+        "monthsSinceRetirement": 18,
+        "authorizedInitiation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retired": true,
+        "monthsSinceRetirement": 24,
+        "authorizedInitiation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retired": true,
+        "monthsSinceRetirement": 25,
+        "authorizedInitiation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retired": true,
+        "monthsSinceRetirement": 6,
+        "authorizedInitiation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retired": false,
+        "monthsSinceRetirement": 0,
+        "authorizedInitiation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retired": true,
+        "monthsSinceRetirement": 0,
+        "authorizedInitiation": true
+      },
+      "supports": true
+    }
+  ]
+}
