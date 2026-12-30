@@ -1,0 +1,55 @@
+{
+  "source": "R3099028L2251:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "שיעור התמלוגים יהיה 11% מן ההכנסות האמורות בסעיף קטן (ב), למעט מס ערך מוסף, אלא אם כן נקבע בתקנות לפי סעיף קטן (ב) שיעור אחר לשירותים המנויים בהם כולם או חלקם.",
+  "effect": "For a licensed supplier, the statutory 11% royalty rate applies to prescribed service revenue when no other rate is set by regulation.",
+  "limits": "Models only the default rate in subsection (ג). Assumes the service is one determined under subsection (ב) by the Minister and the Finance Minister; that determination is a fact supplied by the user, not checked. Revenue is treated as excluding VAT, per the rule, and the rule does not define how revenue is measured. otherRateSetByRegulation must be checked against current regulations under subsection (ב), which may set a different rate for all or some of the listed services; the editorial notes in double parentheses (a 1994 order reducing the rate to 8%, and 2001 regulations setting 0% for a licensee from 2013) are not statute text and are not modeled here. Subsections (ה) (late-payment interest and collection costs) and §54א (collection under the Tax Collection Ordinance) are omitted. A failed test leaves other grounds for royalty open.",
+  "facts": {
+    "isLicensedSupplier": "Bool",
+    "servicePrescribed": "Bool",
+    "otherRateSetByRegulation": "Bool"
+  },
+  "when": "isLicensedSupplier and servicePrescribed and not otherRateSetByRegulation",
+  "requires": "isLicensedSupplier",
+  "examples": [
+    {
+      "input": {
+        "isLicensedSupplier": true,
+        "servicePrescribed": true,
+        "otherRateSetByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensedSupplier": true,
+        "servicePrescribed": true,
+        "otherRateSetByRegulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedSupplier": false,
+        "servicePrescribed": true,
+        "otherRateSetByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedSupplier": true,
+        "servicePrescribed": false,
+        "otherRateSetByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedSupplier": false,
+        "servicePrescribed": false,
+        "otherRateSetByRegulation": true
+      },
+      "supports": false
+    }
+  ]
+}
