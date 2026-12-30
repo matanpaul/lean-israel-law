@@ -1,0 +1,79 @@
+{
+  "source": "R3085738L1427:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "המנהל כהגדרתו [[בסעיף 117]] ידווח לוועדת הכספים של הכנסת מדי שנה",
+  "effect": "The administrator must report to the Finance Committee for the current year.",
+  "limits": "Assumes the administrator is the person defined in section 117, which is not in the pinned passage, so isAdministrator117 is taken as an input. The text says 'every year from publication' but does not say when the first report falls due (at publication, at the first anniversary, or at a fixed date); the formalization leaves the timing of yearOfPeriod as an unresolved reading. reportSubmittedThisYear is a simplification: the text sets no deadline inside the year and no rule on what counts as a submitted report. The period end is defined by section 125, which is not formalized; periodUnderSection125 is an input that already reflects any extension under section 125(b). The content of the report (actions taken under this chapter) is not modeled. No sanction or enforcement rule is modeled. A failed test does not show the duty is absent, only that the narrow when-clause does not hold.",
+  "facts": {
+    "isAdministrator117": "Bool",
+    "periodUnderSection125": "Bool",
+    "yearOfPeriod": "Nat",
+    "reportSubmittedThisYear": "Bool"
+  },
+  "when": "isAdministrator117 and periodUnderSection125 and yearOfPeriod >= 1 and not reportSubmittedThisYear",
+  "requires": "periodUnderSection125",
+  "examples": [
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 1,
+        "reportSubmittedThisYear": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 3,
+        "reportSubmittedThisYear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator117": false,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 1,
+        "reportSubmittedThisYear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": false,
+        "yearOfPeriod": 1,
+        "reportSubmittedThisYear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 0,
+        "reportSubmittedThisYear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 5,
+        "reportSubmittedThisYear": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAdministrator117": true,
+        "periodUnderSection125": true,
+        "yearOfPeriod": 2,
+        "reportSubmittedThisYear": true
+      },
+      "supports": false
+    }
+  ]
+}
