@@ -1,0 +1,63 @@
+{
+  "source": "R3085738L615:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "בעל רישיון למתן שירותי פיקדון ואשראי לא ישלוט בתאגיד ולא יהיה בעל עניין בו, אלא באישור המפקח",
+  "effect": "Such control of the corporation is not permitted.",
+  "limits": "Covers only control of a corporation. The parallel bar on being an interested party (בעל עניין) is not formalized here. The definitions of שליטה and בעל עניין are in other sections of the Act and are not in this passage, so controlsCorp is treated as a given input. Assumes the target is a תאגיד and that approval comes from the supervisor (המפקח). Does not model whether approval can be conditional or retroactive, or the consequences of a breach. Assumes no other exemption applies. A failed test leaves other grounds open.",
+  "facts": {
+    "depositCreditLicense": "Bool",
+    "controlsCorp": "Bool",
+    "supervisorApproved": "Bool"
+  },
+  "when": "depositCreditLicense and controlsCorp and not supervisorApproved",
+  "requires": "depositCreditLicense",
+  "examples": [
+    {
+      "input": {
+        "depositCreditLicense": true,
+        "controlsCorp": true,
+        "supervisorApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositCreditLicense": true,
+        "controlsCorp": true,
+        "supervisorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositCreditLicense": true,
+        "controlsCorp": false,
+        "supervisorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositCreditLicense": false,
+        "controlsCorp": true,
+        "supervisorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositCreditLicense": true,
+        "controlsCorp": false,
+        "supervisorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositCreditLicense": true,
+        "controlsCorp": true,
+        "supervisorApproved": false
+      },
+      "supports": true
+    }
+  ]
+}
