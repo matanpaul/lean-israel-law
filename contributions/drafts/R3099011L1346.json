@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L1346:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "תתבע העיריה בדין את הסכום כאמור",
+  "effect": "The municipality must sue for the charged amount.",
+  "limits": "Covers only the municipality's duty to sue under §224. It does not decide whether the suit succeeds (see §225) or whether the municipality may be replaced by a court-appointed plaintiff when it refuses or is negligent (see §226). The Hebrew text says 'shall sue' and is read as a mandatory duty. The deadline is one month from notice of the charge, or from notice of the minister's decision if a request under §222 was filed. The fact paidWithinDeadline abstracts this and does not compute notice dates. 'To the accountant's satisfaction' is treated as a single paid-to-satisfaction fact. The sued amount may be the reduced amount set by the minister under §222; this draft does not model the amount. chargeCancelled is read as cancellation upon a §222 request. Other cancellation routes are not modelled. requires restates that a charge must exist; the when clause also tests it, so requires adds no independent condition beyond the when clause.",
+  "facts": {
+    "chargeImposed": "Bool",
+    "chargeCancelled": "Bool",
+    "paidWithinDeadline": "Bool"
+  },
+  "when": "chargeImposed and not chargeCancelled and not paidWithinDeadline",
+  "requires": "chargeImposed",
+  "examples": [
+    {
+      "input": {
+        "chargeImposed": true,
+        "chargeCancelled": false,
+        "paidWithinDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "chargeCancelled": true,
+        "paidWithinDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "chargeCancelled": false,
+        "paidWithinDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "chargeCancelled": true,
+        "paidWithinDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": false,
+        "chargeCancelled": false,
+        "paidWithinDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": false,
+        "chargeCancelled": true,
+        "paidWithinDeadline": true
+      },
+      "supports": false
+    }
+  ]
+}
