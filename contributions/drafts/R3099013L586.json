@@ -1,0 +1,88 @@
+{
+  "source": "R3099013L586:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "לא יימכרו המיטלטלין אלא בתום 14 ימים מיום הוצאתם ממקום הימצאם",
+  "effect": "A sale of the debtor's seized movables is barred before 14 days have passed since they were removed from their location.",
+  "limits": "Based only on the 14-day rule in §27(א), line 587 of the pinned source. Assumes the movables belong to the debtor, as the section states. The stay-order clause ('אלא אם כן ציווה... על השהיית המכירה') is unclear: it may only allow a longer postponement, not an earlier sale. This draft treats the bar as holding regardless of a stay order, and the stay-order status is not a fact here. The insolvency exemption in §27(ג) is modeled as a Bool, but it covers only the cases named in the text (an insolvency opening order under the Insolvency Law, and a proceeding stayed by a court under that law). Not checked: whether 14 days means calendar days, how removal from location is proven, and any other statute that governs sales of movables. §28 (ownership doubts) and §30 (transaction voidness) are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "saleOrdered": "Bool",
+    "movablesOfDebtor": "Bool",
+    "daysSinceRemoval": "Nat",
+    "insolvencyExempt": "Bool"
+  },
+  "when": "saleOrdered and movablesOfDebtor and daysSinceRemoval < 14 and not insolvencyExempt",
+  "requires": "movablesOfDebtor",
+  "examples": [
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 10,
+        "insolvencyExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 13,
+        "insolvencyExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 0,
+        "insolvencyExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 14,
+        "insolvencyExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 20,
+        "insolvencyExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleOrdered": false,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 5,
+        "insolvencyExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": false,
+        "daysSinceRemoval": 5,
+        "insolvencyExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleOrdered": true,
+        "movablesOfDebtor": true,
+        "daysSinceRemoval": 5,
+        "insolvencyExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
