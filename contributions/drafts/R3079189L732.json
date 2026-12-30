@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L732:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "משטרת ישראל הודיעה, בתוך שלושה חודשים מפנייתו של הממונה אליה, כי היא אינה מתנגדת להסמכתו מטעמים של ביטחון הציבור, לרבות בשל עברו הפלילי",
+  "effect": "A person cannot be authorized as an inspector when the police did not notify within three months of the commissioner's request that they do not object.",
+  "limits": "Models only condition (1) of section 49B(b), the police non-objection notice. Conditions (2) training and (3) additional fitness requirements, and the requirement that the request be made under 49B(a), are omitted, so passing this test does not establish that authorization is available. Assumes the authorization is the one under 49B(a) and that all listed conditions are cumulative (the text says 'all of these'). Reads silence as failure to notify, which is an interpretation of 'הודיעה'. Does not model whether a late notice can cure the defect, or the grounds on which police may object (public safety, including criminal record), which are left to the notice. Facts are procedural inputs only; no judgment about the substance of an objection is modeled.",
+  "facts": {
+    "authorizationSought": "Bool",
+    "policeAsked": "Bool",
+    "policeNoObjectionInTime": "Bool"
+  },
+  "when": "authorizationSought and policeAsked and not policeNoObjectionInTime",
+  "requires": "policeAsked",
+  "examples": [
+    {
+      "input": {
+        "authorizationSought": true,
+        "policeAsked": true,
+        "policeNoObjectionInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationSought": true,
+        "policeAsked": true,
+        "policeNoObjectionInTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationSought": false,
+        "policeAsked": true,
+        "policeNoObjectionInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationSought": true,
+        "policeAsked": false,
+        "policeNoObjectionInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationSought": false,
+        "policeAsked": false,
+        "policeNoObjectionInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationSought": true,
+        "policeAsked": true,
+        "policeNoObjectionInTime": false
+      },
+      "supports": true
+    }
+  ]
+}
