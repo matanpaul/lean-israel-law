@@ -1,0 +1,95 @@
+{
+  "source": "R3085782L509:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "לא יתנה מנהל תיקים את שכרו ברווח שהפיק הלקוח מעסקה, או במספר העסקאות שבוצעו עבור הלקוח.",
+  "effect": "אסור למנהל התיקים להתנות את שכרו כאמור.",
+  "limits": "licensedManager מציין שמדובר במנהל תיקים בעל רישיון; מי שפועל כדין בלא רישיון אינו נבדק, משום שהחוק מוציא את סעיף 24 מההוראות החלות עליו. qualifiedClient מציין שהשירות ניתן ללקוח כשיר כאמור בסעיף 3(ג), שסעיף 24 אינו חל לגביו. feeConditioned מציין שהשכר עבור ניהול תיקו של הלקוח הנבדק מותנה במה שמפורט להלן: onTransactionProfit ברווח שהפיק הלקוח מעסקה, או onNumberOfTransactions במספר העסקאות שבוצעו עבור הלקוח; די באחד. שכר לפי שווי התיק או לפי תשואתו הכוללת נשאר פתוח. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "licensedManager": "Bool",
+    "feeConditioned": "Bool",
+    "onTransactionProfit": "Bool",
+    "onNumberOfTransactions": "Bool",
+    "qualifiedClient": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "licensedManager and feeConditioned and (onTransactionProfit or onNumberOfTransactions) and not qualifiedClient and not otherArrangement",
+  "requires": "licensedManager",
+  "examples": [
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": true,
+        "onTransactionProfit": true,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedManager": false,
+        "feeConditioned": true,
+        "onTransactionProfit": true,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": false,
+        "onTransactionProfit": true,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": true,
+        "onTransactionProfit": true,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": true,
+        "onTransactionProfit": true,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": true,
+        "onTransactionProfit": false,
+        "onNumberOfTransactions": false,
+        "qualifiedClient": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedManager": true,
+        "feeConditioned": true,
+        "onTransactionProfit": false,
+        "onNumberOfTransactions": true,
+        "qualifiedClient": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
