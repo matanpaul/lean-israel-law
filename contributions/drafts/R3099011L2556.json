@@ -1,0 +1,106 @@
+{
+  "source": "R3099011L2556:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "יהווה שליש מחברי המועצה מניין חוקי",
+  "effect": "After half an hour from the scheduled time with no quorum present, one third of council members forms a legal quorum.",
+  "limits": "Covers only the first step of §22(a), which applies when no majority quorum under §21 was present at the scheduled start and half an hour has passed since that time. Requires a council with at least one member. Does not cover the second step (three members, one week later), the 17-member rule that allows any number of members after a further half hour, or the notice and same-day rules in §22(b) and (c). Reads 'members' as council members and does not decide whether the mayor or members who leave during the meeting are counted. Assumes §1 applies and no special statute or regulation for the council changes the quorum. A failed test leaves other grounds open. The input presentMembers is part of councilMembers. A larger value is rejected as inconsistent.",
+  "facts": {
+    "noQuorumAtStart": "Bool",
+    "halfHourPassed": "Bool",
+    "councilMembers": "Nat",
+    "presentMembers": "Nat"
+  },
+  "when": "noQuorumAtStart and halfHourPassed and councilMembers > 0 and presentMembers * 3 >= councilMembers and presentMembers <= councilMembers",
+  "requires": "presentMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noQuorumAtStart": false,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": false,
+        "councilMembers": 9,
+        "presentMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 10,
+        "presentMembers": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 3,
+        "presentMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 0,
+        "presentMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noQuorumAtStart": true,
+        "halfHourPassed": true,
+        "councilMembers": 9,
+        "presentMembers": 10
+      },
+      "supports": false
+    }
+  ]
+}
