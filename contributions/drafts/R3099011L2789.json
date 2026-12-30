@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L2789:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא עשתה כן, יקבע השר את מספר חברי הועדה תוך עשרים יום מתום המועד להגשת דרישה כאמור.",
+  "effect": "When the council did not fix the number of committee members, the minister fixes it.",
+  "limits": "Models only the fallback clause after the council fails to act, not the council's own 22-day deadline from publication of the farmers list, which is omitted. Assumes the phrase 'the demand deadline' ('המועד להגשת דרישה כאמור') refers to the demand under section 8, and that the 20-day window is counted in calendar days from the end of that deadline. The passage does not say what happens if the minister also fails to act within 20 days, so the rule is silent there. Assumes the minister's fixing is valid in form and that the council did not fix the number by any other act. The 2012 amendment history and any regulations are not checked. A failed test would leave the minister's power under other sections open.",
+  "facts": {
+    "councilFixedCount": "Bool",
+    "daysAfterDemandDeadline": "Nat"
+  },
+  "when": "not councilFixedCount and daysAfterDemandDeadline <= 20",
+  "requires": "not councilFixedCount",
+  "examples": [
+    {
+      "input": {
+        "councilFixedCount": true,
+        "daysAfterDemandDeadline": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFixedCount": false,
+        "daysAfterDemandDeadline": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilFixedCount": false,
+        "daysAfterDemandDeadline": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilFixedCount": false,
+        "daysAfterDemandDeadline": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilFixedCount": false,
+        "daysAfterDemandDeadline": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFixedCount": true,
+        "daysAfterDemandDeadline": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFixedCount": true,
+        "daysAfterDemandDeadline": 25
+      },
+      "supports": false
+    }
+  ]
+}
