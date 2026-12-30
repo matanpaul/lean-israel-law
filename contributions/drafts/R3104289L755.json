@@ -1,0 +1,55 @@
+{
+  "source": "R3104289L755:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "לא יסמן אדם כל חומר וכל מוצר בתו תקן אלא בתוקף היתר שניתן כאמור בסעיף קטן (ב) או לפי צו על פי [[סעיף 9(ב)]].",
+  "effect": "Marking a product with the standards mark is not permitted unless a valid institute license or a covering order is in place.",
+  "limits": "Covers only the prohibition in §11(ג) on marking with the תו תקן (not the תו התעדה in §11ב). Treats 'בתוקף' as meaning the license is valid and in force; §11(ב) and (ב1) govern how licenses are granted and revoked, and those rules are not modelled here. The content of any order under §9(ב) is not in the passage, so coveringOrderInForce is an external input that must be checked against that order. Does not decide whether the product meets the standard, nor penalties or enforcement. Assumes the marking is of a material or product covered by the section. A failed test leaves other grounds open.",
+  "facts": {
+    "marksWithStandardMark": "Bool",
+    "instituteLicenseValid": "Bool",
+    "coveringOrderInForce": "Bool"
+  },
+  "when": "marksWithStandardMark and not instituteLicenseValid and not coveringOrderInForce",
+  "requires": "marksWithStandardMark",
+  "examples": [
+    {
+      "input": {
+        "marksWithStandardMark": true,
+        "instituteLicenseValid": true,
+        "coveringOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksWithStandardMark": true,
+        "instituteLicenseValid": false,
+        "coveringOrderInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksWithStandardMark": true,
+        "instituteLicenseValid": false,
+        "coveringOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "marksWithStandardMark": false,
+        "instituteLicenseValid": false,
+        "coveringOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksWithStandardMark": true,
+        "instituteLicenseValid": true,
+        "coveringOrderInForce": true
+      },
+      "supports": false
+    }
+  ]
+}
