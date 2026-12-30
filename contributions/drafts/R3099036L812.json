@@ -1,0 +1,70 @@
+{
+  "source": "R3099036L812:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "הכרעה סופית של הוועדה ליישוב סכסוכים ניתנת לערעור בשאלה משפטית בלבד לפני בית המשפט לעניינים מינהליים, אם ניתנה רשות לכך מאת שופט בית המשפט לעניינים מינהליים; בקשת רשות ערעור לפי סעיף זה תוגש בתוך שלושים ימים ממועד המצאת הכרעת הוועדה; ניתנה רשות ערעור יראו את כתב הבקשה ככתב ערעור.",
+  "effect": "An appeal against the conflict committee's final decision is admissible.",
+  "limits": "Assumes the decision is a final decision of the conflict committee under this chapter and that the appeal is brought by a party entitled to appeal. Admissibility requires leave from an administrative court judge, a legal question only, and filing within 30 days of service of the committee's decision. The 30-day count is measured from service (המצאה), which is modeled here as a day count the caller supplies; service rules and any extension or late-filing discretion are not covered. The meaning of 'legal question' (שאלה משפטית) is not defined in the passage and is treated as an input. The rule does not address the merits, the leave standard, the procedure after leave is granted beyond the deemed-appeal sentence, or other routes such as a petition to the High Court of Justice. It also does not say whether leave may be granted for a late application. A failed test does not show that the appeal would fail on the merits.",
+  "facts": {
+    "finalCommitteeDecision": "Bool",
+    "legalQuestionOnly": "Bool",
+    "leaveGranted": "Bool",
+    "filingDaysAfterService": "Nat"
+  },
+  "when": "finalCommitteeDecision and legalQuestionOnly and leaveGranted and filingDaysAfterService <= 30",
+  "requires": "finalCommitteeDecision",
+  "examples": [
+    {
+      "input": {
+        "finalCommitteeDecision": true,
+        "legalQuestionOnly": true,
+        "leaveGranted": true,
+        "filingDaysAfterService": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalCommitteeDecision": true,
+        "legalQuestionOnly": true,
+        "leaveGranted": true,
+        "filingDaysAfterService": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalCommitteeDecision": true,
+        "legalQuestionOnly": true,
+        "leaveGranted": true,
+        "filingDaysAfterService": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalCommitteeDecision": true,
+        "legalQuestionOnly": true,
+        "leaveGranted": false,
+        "filingDaysAfterService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalCommitteeDecision": true,
+        "legalQuestionOnly": false,
+        "leaveGranted": true,
+        "filingDaysAfterService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalCommitteeDecision": false,
+        "legalQuestionOnly": true,
+        "leaveGranted": true,
+        "filingDaysAfterService": 10
+      },
+      "supports": false
+    }
+  ]
+}
