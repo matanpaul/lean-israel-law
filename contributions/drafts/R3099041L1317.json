@@ -1,0 +1,139 @@
+{
+  "source": "R3099041L1317:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תקבע התכנית כי לפחות 20% מיחידות הדיור הכלולות בה יהיו דירות קטנות",
+  "effect": "The plan must provide that at least 20% of its housing units will be small flats, meaning flats with a total building area of no more than 80 square metres.",
+  "limits": "Covers the duty in (ב) and the exception in (ג). It does not test whether a given plan meets the 20% share. Density of at least seven units per dunam is calculated as unitsForDensity * 1000 >= densityAreaSquareMetres * 7, to avoid rounding. The section does not say which units and which area (gross, net or residential plots only) to use, so both are external inputs. Whether a plan is an urban renewal plan is also external. §63ב does not define the term, and the definition in §11א4, with its minimum of 70 new units, is stated to apply to that section. reasonedExceptionGranted means the planning body gave a reasoned decision to approve fewer small flats after being satisfied that a ground in (ג)(1) or (2) exists. The adequacy of those reasons is not reviewed. Omitted: changes to an existing small-flats provision within seven years under (ד), special rules elsewhere in the law such as §62א, and which version applies to a plan already in progress. A false result does not rule out a small-flats duty from another source.",
+  "facts": {
+    "landDesignatedResidential": "Bool",
+    "newHousingUnits": "Nat",
+    "isUrbanRenewalPlan": "Bool",
+    "unitsForDensity": "Nat",
+    "densityAreaSquareMetres": "Nat",
+    "reasonedExceptionGranted": "Bool"
+  },
+  "when": "landDesignatedResidential and (newHousingUnits >= 100 or isUrbanRenewalPlan) and densityAreaSquareMetres > 0 and unitsForDensity * 1000 >= densityAreaSquareMetres * 7 and not reasonedExceptionGranted",
+  "requires": "newHousingUnits >= 100 or isUrbanRenewalPlan",
+  "examples": [
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 100,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 100,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 99,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 99,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 80,
+        "isUrbanRenewalPlan": true,
+        "unitsForDensity": 80,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 140,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 140,
+        "densityAreaSquareMetres": 20000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 140,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 140,
+        "densityAreaSquareMetres": 20001,
+        "reasonedExceptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 140,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 139,
+        "densityAreaSquareMetres": 20000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 150,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 150,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": false,
+        "newHousingUnits": 150,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 150,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 150,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 150,
+        "densityAreaSquareMetres": 0,
+        "reasonedExceptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 150,
+        "isUrbanRenewalPlan": true,
+        "unitsForDensity": 150,
+        "densityAreaSquareMetres": 10000,
+        "reasonedExceptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landDesignatedResidential": true,
+        "newHousingUnits": 120,
+        "isUrbanRenewalPlan": false,
+        "unitsForDensity": 120,
+        "densityAreaSquareMetres": 1,
+        "reasonedExceptionGranted": false
+      },
+      "supports": true
+    }
+  ]
+}

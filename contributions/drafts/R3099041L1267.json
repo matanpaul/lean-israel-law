@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L1267:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הוועדה המחוזית לא תחליט על הפקדת תכנית לפי סעיף זה אלא לאחר שנתנה הזדמנות לרשות המקומית שהתכנית בתחומה להביא לפני הוועדה את עמדתה ושקלה את העמדה האמורה",
+  "effect": "The district committee may not yet decide to deposit the plan, because the hearing condition in §62א2(ה) for the local authority is not met.",
+  "limits": "Models only subsection (ה). Whether the plan is one under §62א2 (a district-level plan that sets an enlarged building area subject to the Sixth Schedule) is an external input. The text requires the committee to give an opportunity and to weigh the position. This draft reads the weighing duty as arising only if the local authority actually stated a position, so an authority that stays silent after a real opportunity does not block the decision. That reading needs human review. What counts as an adequate opportunity or genuine weighing is not modeled. Omitted: the conditions in (א), including §63ג, and the professional adviser's opinion in (ב) with its exception where the opinion was not submitted at least seven days before the hearing. A false result means only that (ה) does not block the decision. It does not mean the deposit is lawful. The consequence of a decision made in breach is not modeled.",
+  "facts": {
+    "planUnderSection62A2": "Bool",
+    "localAuthorityGivenOpportunity": "Bool",
+    "localAuthorityStatedPosition": "Bool",
+    "committeeWeighedPosition": "Bool"
+  },
+  "when": "planUnderSection62A2 and (not localAuthorityGivenOpportunity or (localAuthorityStatedPosition and not committeeWeighedPosition))",
+  "requires": "not localAuthorityGivenOpportunity or not committeeWeighedPosition",
+  "examples": [
+    {
+      "input": {
+        "planUnderSection62A2": true,
+        "localAuthorityGivenOpportunity": false,
+        "localAuthorityStatedPosition": false,
+        "committeeWeighedPosition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planUnderSection62A2": true,
+        "localAuthorityGivenOpportunity": true,
+        "localAuthorityStatedPosition": true,
+        "committeeWeighedPosition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planUnderSection62A2": true,
+        "localAuthorityGivenOpportunity": true,
+        "localAuthorityStatedPosition": true,
+        "committeeWeighedPosition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planUnderSection62A2": true,
+        "localAuthorityGivenOpportunity": true,
+        "localAuthorityStatedPosition": false,
+        "committeeWeighedPosition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planUnderSection62A2": false,
+        "localAuthorityGivenOpportunity": false,
+        "localAuthorityStatedPosition": false,
+        "committeeWeighedPosition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planUnderSection62A2": false,
+        "localAuthorityGivenOpportunity": true,
+        "localAuthorityStatedPosition": true,
+        "committeeWeighedPosition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planUnderSection62A2": true,
+        "localAuthorityGivenOpportunity": false,
+        "localAuthorityStatedPosition": true,
+        "committeeWeighedPosition": true
+      },
+      "supports": true
+    }
+  ]
+}
