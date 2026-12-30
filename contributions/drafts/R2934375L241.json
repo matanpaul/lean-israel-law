@@ -1,0 +1,71 @@
+{
+  "source": "R2934375L241:f7689bf096145098eb633beae2ef3f06648803316d53d6826aea1d2b9322b459",
+  "quote": "ניתן צו במעמד צד אחד יתקיים הדיון בנוכחות שני הצדדים בהקדם האפשרי ולא יאוחר משבעה ימים מיום מתן הצו",
+  "effect": "The seven-day deadline for a hearing with both parties after an ex parte protection order has passed without such a hearing.",
+  "limits": "Models only the outer deadline in §4(א), not the duty to hold the hearing as soon as possible, which is not modeled. Assumes 'יתקיים' is read as mandatory and that a hearing counts only if actually held, not merely scheduled. The statute states no sanction, so the effect says nothing about the validity of the order. Day counting follows daysSinceOrder counted from the day of the order; the Interpretation Law's counting rules were not checked. Ignores postponements, adjournments caused by either party, and any extension a court may grant in practice. Does not model §4(ב) (extension or variation after a hearing held) or the temporary provision in §4(ג) about attendance and technological monitoring orders. Assumes the order is an ex parte order under §4(א).",
+  "facts": {
+    "exParteOrder": "Bool",
+    "bothPartyHearingHeld": "Bool",
+    "daysSinceOrder": "Nat"
+  },
+  "when": "exParteOrder and not bothPartyHearingHeld and daysSinceOrder > 7",
+  "requires": "daysSinceOrder > 0",
+  "examples": [
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": false,
+        "daysSinceOrder": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": false,
+        "daysSinceOrder": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": true,
+        "daysSinceOrder": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exParteOrder": false,
+        "bothPartyHearingHeld": false,
+        "daysSinceOrder": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": false,
+        "daysSinceOrder": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": false,
+        "daysSinceOrder": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exParteOrder": true,
+        "bothPartyHearingHeld": true,
+        "daysSinceOrder": 3
+      },
+      "supports": false
+    }
+  ]
+}
