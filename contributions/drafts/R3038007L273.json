@@ -1,0 +1,103 @@
+{
+  "source": "R3038007L273:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "הכנסתה של חברה אשר רשות מקומית, אחת או יותר, מחזיקה בכל אמצעי השליטה בה, תהיה פטורה ממס חברות",
+  "effect": "For a listed tax year in the temporary window, a company whose control means are all held by one or more local authorities is exempt from corporate tax.",
+  "limits": "Temporary provision (הוראת שעה). Covers only corporate tax as defined by section 126 of the Income Tax Ordinance (לפקודת מס הכנסה); other taxes are not addressed. The window is modeled as tax years 2011 to 2022 inclusive and 2025 to 2026 inclusive; tax years 2023 and 2024 and all others are treated as outside it, as the text states. 'Control means' (אמצעי שליטה) is not defined in this section and is assumed to be read under the general company law; the rule is modeled as a single Boolean fact, so partial or indirect holdings are not analyzed. 'Local authority' is assumed to cover every entity the phrase 'רשות מקומית' reaches; regional councils and other bodies are not separately examined. The rule is not tested against other tax exemptions, the company's own licensing under section 13 and following, or amendment history beyond the header. Assumes the company qualifies as 'חברה' under the Companies Law. A failed check does not affect other provisions of this law.",
+  "facts": {
+    "taxYear": "Nat",
+    "isCompany": "Bool",
+    "allControlByLocalAuthorities": "Bool"
+  },
+  "when": "isCompany and allControlByLocalAuthorities and ((taxYear >= 2011 and taxYear <= 2022) or taxYear == 2025 or taxYear == 2026)",
+  "requires": "taxYear > 2010",
+  "examples": [
+    {
+      "input": {
+        "taxYear": 2015,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxYear": 2010,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxYear": 2011,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxYear": 2022,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxYear": 2023,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxYear": 2024,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxYear": 2025,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxYear": 2026,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taxYear": 2027,
+        "isCompany": true,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxYear": 2015,
+        "isCompany": true,
+        "allControlByLocalAuthorities": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxYear": 2015,
+        "isCompany": false,
+        "allControlByLocalAuthorities": true
+      },
+      "supports": false
+    }
+  ]
+}
