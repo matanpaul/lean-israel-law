@@ -1,0 +1,97 @@
+{
+  "source": "R3079189L507:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "רשאי המבטח להנהיג את תכנית הביטוח או את השינוי בתכנית הביטוח, לפי העניין, החל במועד המבוקש",
+  "effect": "The insurer may launch the insurance plan or its change on the requested date when notice was given at least 30 working days ahead and no objection arrived by the eve of that date.",
+  "limits": "Models only the permission in subsection (b) with its timing rule from subsection (a). Assumes the plan meets the definition in subsection (i) (standard terms for many unidentified insureds, or a group policy, or an expansion or reduction with special terms offered to the public). Assumes the working-day count follows the definition in subsection (i). Does not model the content requirements of the notice. Subsection (c) lets the supervisor set other notice timing, waive notice under conditions, or require prior written approval; the fact supervisorOrdersOtherwise stands in for any such order and is not analysed further. Subsections (d) and (e) let the supervisor later order the insurer to stop a plan or apply a change, including to existing policies; this rule does not decide those cases. Subsection (g) lets a conflicting provision yield to the Insurance Contract Law, which is not modelled. Unresolved reading: whether an objection counts only when formally delivered or also when communicated informally by a subordinate. Nothing is said about plans not in the definition.",
+  "facts": {
+    "isInsurancePlan": "Bool",
+    "noticeGiven": "Bool",
+    "noticeWorkingDays": "Nat",
+    "objectionFiledByEve": "Bool",
+    "supervisorOrdersOtherwise": "Bool"
+  },
+  "when": "isInsurancePlan and noticeGiven and noticeWorkingDays >= 30 and not objectionFiledByEve and not supervisorOrdersOtherwise",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": true,
+        "noticeWorkingDays": 30,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": true,
+        "noticeWorkingDays": 45,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": true,
+        "noticeWorkingDays": 29,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": true,
+        "noticeWorkingDays": 30,
+        "objectionFiledByEve": true,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": false,
+        "noticeWorkingDays": 0,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": true,
+        "noticeWorkingDays": 30,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurancePlan": false,
+        "noticeGiven": true,
+        "noticeWorkingDays": 30,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurancePlan": true,
+        "noticeGiven": false,
+        "noticeWorkingDays": 30,
+        "objectionFiledByEve": false,
+        "supervisorOrdersOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
