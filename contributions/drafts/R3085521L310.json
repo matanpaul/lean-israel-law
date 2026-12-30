@@ -1,0 +1,95 @@
+{
+  "source": "R3085521L310:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "במקום חבר המועצה שחדל לכהן או שפקעה כהונתו יבוא המועמד ששמו רשום ברשימת המועמדים שמטעמה נבחר אותו חבר אחרי שמות המועמדים שנבחרו מתוכה בבחירות האחרונות למועצה",
+  "effect": "The first unelected candidate on the departed member's list fills the vacancy when that candidate is eligible, has not declined in writing, and has not already entered the council this way.",
+  "limits": "Covers only subsection (א). Assumes the departed member was elected from a candidate list and that the vacancy is one of the grounds in the Ordinance. The passage does not state the grounds for ceasing to serve (those are in §37ד), so the vacancy is taken as an input. Subsection (א) says that if the next candidate is ineligible, has declined, or has already entered this way, the seat passes to the following candidate on the list. The draft does not cover that chain: it only supports the case where the first unelected candidate is ready to take the seat. Does not cover subsection (ב) (appointment by the minister when the list is exhausted). Does not check whether the candidate accepts the seat in fact. Based on the 1958 text as amended in תשנ״ז and תשס״א, as shown on the pinned Wikisource revision; current amendments were not checked.",
+  "facts": {
+    "vacancyArose": "Bool",
+    "seatFromList": "Bool",
+    "candidateExists": "Bool",
+    "candidateIneligible": "Bool",
+    "candidateSeatedThisWay": "Bool",
+    "candidateDeclined": "Bool"
+  },
+  "when": "vacancyArose and seatFromList and candidateExists and not candidateIneligible and not candidateSeatedThisWay and not candidateDeclined",
+  "requires": "candidateExists",
+  "examples": [
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": true,
+        "candidateExists": true,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": true,
+        "candidateExists": true,
+        "candidateIneligible": true,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": true,
+        "candidateExists": true,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": true,
+        "candidateExists": true,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": true,
+        "candidateDeclined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": true,
+        "candidateExists": false,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": false,
+        "seatFromList": true,
+        "candidateExists": true,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacancyArose": true,
+        "seatFromList": false,
+        "candidateExists": true,
+        "candidateIneligible": false,
+        "candidateSeatedThisWay": false,
+        "candidateDeclined": false
+      },
+      "supports": false
+    }
+  ]
+}
