@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L1241:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "לצד כל סכום בדוח על המצב הכספי יוצג הסכום המקביל לו בדוח על המצב הכספי של הרבעון המקביל בשנת הדיווח ושל שנת הדיווח כולה",
+  "effect": "Each balance-sheet amount in a quarterly report must be shown beside its counterpart for the corresponding quarter.",
+  "limits": "Covers only the balance-sheet comparative in §41(א). Does not cover §41(ב), which concerns items under §40(ד), or §42. Excludes banks, insurers and credit-card companies, which §43 subjects to supervisor rules that are not modeled. The wording 'הרבעון המקביל בשנת הדיווח' is ambiguous about which period the counterpart comes from, and the draft does not fix the period. Assumes the item is a balance-sheet amount as the report defines it. Does not model the Authority head's power under §40ב to disapply provisions, or cases where no prior-year figure exists. The quarterlyReport fact is taken as given.",
+  "facts": {
+    "quarterlyReport": "Bool",
+    "balanceSheetAmount": "Bool",
+    "financialInstitution": "Bool"
+  },
+  "when": "quarterlyReport and balanceSheetAmount and not financialInstitution",
+  "requires": "quarterlyReport",
+  "examples": [
+    {
+      "input": {
+        "quarterlyReport": true,
+        "balanceSheetAmount": true,
+        "financialInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quarterlyReport": false,
+        "balanceSheetAmount": true,
+        "financialInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quarterlyReport": true,
+        "balanceSheetAmount": false,
+        "financialInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quarterlyReport": true,
+        "balanceSheetAmount": true,
+        "financialInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quarterlyReport": false,
+        "balanceSheetAmount": false,
+        "financialInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quarterlyReport": true,
+        "balanceSheetAmount": false,
+        "financialInstitution": true
+      },
+      "supports": false
+    }
+  ]
+}
