@@ -1,0 +1,71 @@
+{
+  "source": "R3098761L1462:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "להוצאות שפסק רשם ההוצאה לפועל לפי [[פרק זה]] ייווספו ריבית שקלית ודמי פיגורים לפי [[חוק פסיקת ריבית והצמדה]], מהיום שבו נפסקו עד יום התשלום, אלא אם כן קבע הרשם מועד אחר.",
+  "effect": "Statutory interest and arrears accrue on registrar-awarded costs from the award date until payment.",
+  "limits": "The passage does not state the interest or arrears rate; it defers to the Interest and Linkage Law (חוק פסיקת ריבית והצמדה), which is not formalized here. Assumes 'מהיום שבו נפסקו' means the date the registrar awarded the costs. The registrar's power to set another date is modeled only as a Boolean that switches the default off; the rule does not say what date applies then, so the effect is not claimed in that case. Assumes the awarded amount is a positive shekel sum. Does not cover paragraphs (ב) to (ה), which deal with set-off, enforcement against third parties, and payment to the state treasury. Does not address costs awarded by a court or outside this chapter, or whether an appeal affects the award.",
+  "facts": {
+    "costsAwardedUnderChapter": "Bool",
+    "otherDateSet": "Bool",
+    "awardedAmount": "Nat"
+  },
+  "when": "costsAwardedUnderChapter and not otherDateSet and awardedAmount > 0",
+  "requires": "awardedAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "costsAwardedUnderChapter": true,
+        "otherDateSet": false,
+        "awardedAmount": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": true,
+        "otherDateSet": true,
+        "awardedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": false,
+        "otherDateSet": false,
+        "awardedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": true,
+        "otherDateSet": false,
+        "awardedAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": true,
+        "otherDateSet": false,
+        "awardedAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": false,
+        "otherDateSet": true,
+        "awardedAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "costsAwardedUnderChapter": true,
+        "otherDateSet": true,
+        "awardedAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
