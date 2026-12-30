@@ -1,0 +1,139 @@
+{
+  "source": "R3099013L578:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) נאמן אשר ללא הצדק סביר לא מילא חובה מחובותיו לפי [[סעיף 24]], רשאי רשם ההוצאה לפועל לחייבו בתשלום החוב הפסוק, כולו או מקצתו, במידה שלא שילמו החייב או שלא נגבה בהליכים לפי חוק זה, ובלבד שחיוב זה לא יעלה על שווי המיטלטלין שהועמד נאמן עליהם.",
+  "effect": "רשם ההוצאה לפועל רשאי לחייב את הנאמן בתשלום הסכום הנבדק מן החוב הפסוק.",
+  "limits": "isTrustee מציין שהאדם הועמד כדין נאמן על המיטלטלין המעוקלים לפי סעיף 24. dutyBreached מציין שלא מילא חובה מחובותיו לפי אותו סעיף. reasonableExcuse מציין שהיה לכך הצדק סביר. chargeSum הוא סכום החיוב, unpaidDebt הוא יתרת החוב הפסוק שהחייב לא שילם ולא נגבתה בהליכים, ו-goodsValue הוא שווי המיטלטלין שהועמד עליהם; כולם בשקלים חדשים שלמים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isTrustee": "Bool",
+    "dutyBreached": "Bool",
+    "chargeSum": "Nat",
+    "unpaidDebt": "Nat",
+    "goodsValue": "Nat",
+    "reasonableExcuse": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "isTrustee and dutyBreached and (chargeSum >= 1 and chargeSum <= unpaidDebt and chargeSum <= goodsValue) and not reasonableExcuse and not otherArrangement",
+  "requires": "isTrustee",
+  "examples": [
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1000,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTrustee": false,
+        "dutyBreached": true,
+        "chargeSum": 1000,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": false,
+        "chargeSum": 1000,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1000,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1000,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 0,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1001,
+        "unpaidDebt": 2000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1001,
+        "unpaidDebt": 1000,
+        "goodsValue": 2000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1,
+        "unpaidDebt": 1000,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTrustee": true,
+        "dutyBreached": true,
+        "chargeSum": 1000,
+        "unpaidDebt": 0,
+        "goodsValue": 1000,
+        "reasonableExcuse": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
