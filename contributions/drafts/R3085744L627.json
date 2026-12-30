@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L627:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "להורות, לאחר התייעצות עם יושב ראש דירקטוריון הבורסה בישראל, דרך כלל או לסוגי קרנות, על הפסקה של הצעת היחידות של קרן פתוחה או פדיונן, לתקופה שלא תעלה על שלושה ימי מסחר, אם לא נתקיים מסחר או אם תוצאות המסחר שיבשו באופן חמור את היכולת לקנות או למכור ניירות ערך בעד קרן, או לחשב את מחיר הקניה ואת מחיר המכירה של נכסי קרן;",
+  "effect": "The Authority chairman may suspend issuing and redeeming units of an open fund for up to three trading days, after consulting the Tel Aviv Stock Exchange chairman, when no trading took place or trading results seriously disrupted the fund's ability to buy or sell securities or to compute its buy and sell prices.",
+  "limits": "Covers only the power in §48(a)(1), which is discretionary ('may'). Does not cover the trustee-approved redemption-only suspension in §48(a)(2), the insurance-regulator route in §48(a)(3) (seven days), or the extensions in §48(b), which need Finance Minister approval and are capped at 60 consecutive days in total. Does not cover the duty to publish notice in §48(c). The fact marketDisrupted merges two grounds: no trading occurred, and trading severely impaired the ability to trade or price the fund. The passage does not define 'severely', 'trading day', or 'consultation', so these are treated as given. chairmanOrder assumes the chairman actually issues the order. The rule is read as applying to an open fund; §46 is overridden by the words 'notwithstanding'. Based on the amendment markings in the pinned revision, the text may have changed after this revision.",
+  "facts": {
+    "chairmanOrder": "Bool",
+    "exchangeConsulted": "Bool",
+    "marketDisrupted": "Bool",
+    "requestedDays": "Nat"
+  },
+  "when": "chairmanOrder and exchangeConsulted and marketDisrupted and requestedDays >= 1 and requestedDays <= 3",
+  "requires": "requestedDays > 0",
+  "examples": [
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": true,
+        "marketDisrupted": true,
+        "requestedDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": true,
+        "marketDisrupted": true,
+        "requestedDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": true,
+        "marketDisrupted": true,
+        "requestedDays": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": true,
+        "marketDisrupted": true,
+        "requestedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": true,
+        "marketDisrupted": false,
+        "requestedDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairmanOrder": true,
+        "exchangeConsulted": false,
+        "marketDisrupted": true,
+        "requestedDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairmanOrder": false,
+        "exchangeConsulted": true,
+        "marketDisrupted": true,
+        "requestedDays": 2
+      },
+      "supports": false
+    }
+  ]
+}
