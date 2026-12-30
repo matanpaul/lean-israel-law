@@ -1,0 +1,63 @@
+{
+  "source": "R3079007L1175:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "עבירת משמעת לפי פקודת עורכי הדין, 1938, והתקנות שהותקנו לפיה, שנעברה לפני יום תחילתו של חוק זה, והמועצה המשפטית לא התחילה לדון בה לפני אותו יום, תידון לפני בתי הדין המשמעתיים של הלשכה כאילו היתה עבירת משמעת לפי חוק זה שנעברה אחרי תחילתו.",
+  "effect": "A disciplinary offense under the 1938 Ordinance or its regulations, committed before this law took effect and not yet heard by the Legal Council before that day, is heard by the Bar's disciplinary courts as if committed after this law took effect.",
+  "limits": "Covers only the forum and the 'as if' treatment stated in the text. It does not state the applicable penalty, limitation period, or appeal route. 'Started to hear' is read as the Legal Council having begun proceedings before the commencement day; the text does not define when proceedings start. Models the commencement-day boundary as a Bool fact, so the exact day is not modelled. Assumes the offense falls under the Ordinance or its regulations; the transfer rules in §111 and regulations under it are not modelled. Does not decide whether the conduct is still an offense under current law.",
+  "facts": {
+    "offenseUnderOrdinance": "Bool",
+    "committedBeforeEffective": "Bool",
+    "councilStartedHearing": "Bool"
+  },
+  "when": "offenseUnderOrdinance and committedBeforeEffective and not councilStartedHearing",
+  "requires": "offenseUnderOrdinance",
+  "examples": [
+    {
+      "input": {
+        "offenseUnderOrdinance": true,
+        "committedBeforeEffective": true,
+        "councilStartedHearing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseUnderOrdinance": true,
+        "committedBeforeEffective": false,
+        "councilStartedHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseUnderOrdinance": true,
+        "committedBeforeEffective": true,
+        "councilStartedHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseUnderOrdinance": false,
+        "committedBeforeEffective": true,
+        "councilStartedHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseUnderOrdinance": false,
+        "committedBeforeEffective": false,
+        "councilStartedHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseUnderOrdinance": true,
+        "committedBeforeEffective": false,
+        "councilStartedHearing": true
+      },
+      "supports": false
+    }
+  ]
+}
