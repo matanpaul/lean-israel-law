@@ -1,0 +1,97 @@
+{
+  "source": "R3098761L450:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "ראה רשם ההוצאה לפועל כי הזוכה הגיש לביצוע בתיקים נפרדים כמה שטרות נגד חייב אחד, רשאי הוא להורות, מיוזמתו או על פי בקשת החייב, כי שכר טרחתו של בא כוח הזוכה בכל התיקים לא יעלה על שכר הטרחה שהיה מגיע לו אילו הגיש את השטרות לביצוע בתיק אחד.",
+  "effect": "The registrar may order that the creditor's attorney fee across the separate files does not exceed the fee due had the bills been filed in one file.",
+  "limits": "Models only the registrar's discretionary power ('may') to cap the attorney fee across separate files; it is a power, not a duty. Does not model the creditor's primary duty to file together 'as far as possible' (ככל הניתן), the separate rule for fixed-sum claims in §28ב, or the fee schedule used to compute the cap. Treats the registrar's finding, the separate filings and the single debtor as given inputs; does not model how the finding is made, whether the debtor's request is needed for the cap, or whether the order is reviewable. Does not model what happens if the creditor files together or the registrar does not act. Based on the pinned revision only; amendment history not checked. 'requires' is a necessary condition of the modeled rule, not a separate legal test.",
+  "facts": {
+    "registrarFound": "Bool",
+    "separateFiles": "Bool",
+    "singleDebtor": "Bool",
+    "billsCount": "Nat"
+  },
+  "when": "registrarFound and separateFiles and singleDebtor and billsCount > 1",
+  "requires": "singleDebtor and billsCount > 1",
+  "examples": [
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": true,
+        "singleDebtor": true,
+        "billsCount": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarFound": false,
+        "separateFiles": true,
+        "singleDebtor": true,
+        "billsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": true,
+        "singleDebtor": false,
+        "billsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": true,
+        "singleDebtor": true,
+        "billsCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": true,
+        "singleDebtor": true,
+        "billsCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarFound": false,
+        "separateFiles": false,
+        "singleDebtor": true,
+        "billsCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": true,
+        "singleDebtor": true,
+        "billsCount": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarFound": false,
+        "separateFiles": true,
+        "singleDebtor": false,
+        "billsCount": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFound": true,
+        "separateFiles": false,
+        "singleDebtor": true,
+        "billsCount": 3
+      },
+      "supports": false
+    }
+  ]
+}
