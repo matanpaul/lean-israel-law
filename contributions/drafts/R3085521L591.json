@@ -1,0 +1,70 @@
+{
+  "source": "R3085521L591:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "כל הכספים השייכים לקופת המועצה או מתקבלים למענה או לחשבונה ישולמו מיד לחשבון המועצה בבנק שהיא תקבע לכך",
+  "effect": "Council funds must be paid immediately into the council's designated bank account, unless the treasurer is allowed to hold a daily-expense sum.",
+  "limits": "Models a regional council in a locality that has a bank. Treats 'belongs to the council, or is received for it or on its account' as one Bool (fundsOfCouncil). Treats 'the bank the council determines' as accountDesignated. Does not quantify the treasurer's daily-expense sum under clause (1); the effect is restricted to the case where no such permission is given. Does not cover clause (2), where no bank exists in the council's area and funds may be held in another safe form approved by the council; the bankInArea fact excludes that case. Does not interpret 'immediately' (מיד) beyond its plain meaning. Ignores §78 (repealed) and the minister's general instructions under §79, which may further regulate the account. The amendment note (תשע\"ח-6) is noted but its effect on wording is not checked against the current consolidated text.",
+  "facts": {
+    "fundsOfCouncil": "Bool",
+    "accountDesignated": "Bool",
+    "bankInArea": "Bool",
+    "treasurerFloat": "Bool"
+  },
+  "when": "fundsOfCouncil and accountDesignated and bankInArea and not treasurerFloat",
+  "requires": "accountDesignated",
+  "examples": [
+    {
+      "input": {
+        "fundsOfCouncil": true,
+        "accountDesignated": true,
+        "bankInArea": true,
+        "treasurerFloat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundsOfCouncil": true,
+        "accountDesignated": true,
+        "bankInArea": true,
+        "treasurerFloat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsOfCouncil": false,
+        "accountDesignated": true,
+        "bankInArea": true,
+        "treasurerFloat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsOfCouncil": true,
+        "accountDesignated": true,
+        "bankInArea": false,
+        "treasurerFloat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsOfCouncil": true,
+        "accountDesignated": false,
+        "bankInArea": true,
+        "treasurerFloat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsOfCouncil": false,
+        "accountDesignated": false,
+        "bankInArea": false,
+        "treasurerFloat": false
+      },
+      "supports": false
+    }
+  ]
+}
