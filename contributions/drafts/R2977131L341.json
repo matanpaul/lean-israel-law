@@ -1,0 +1,161 @@
+{
+  "source": "R2977131L341:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "תיאור כללי של עיקר עיסוקיה של כל חברה-בת של המנפיק ושל חברה קשורה שלו, בציון רווחיה, לפני הפרשה למס ואחריה, בשתי שנות הכספים האחרונות שלה שהסתיימו לפני תאריך התשקיף, ויצויינו הדיבידנד, הריבית ודמי הניהול שקיבל המנפיק או שהוא זכאי לקבל מכל חברה כאמור לגבי התקופה האמורה וכל תשלום כאמור לגבי התקופה שלאחר מכן.",
+  "effect": "יש לכלול את הפרט בתשקיף.",
+  "limits": "isProspectus מציין שמדובר בתשקיף שהתקנות חלות עליו. החברה היא: subsidiary חברה בת של המנפיק, או relatedCompany חברה קשורה שלו; די באחת. הפרט: mainBusiness תיאור כללי של עיקר עיסוקיה, profits רווחיה לפני מס ואחריו בשתי שנות הכספים האחרונות שלה שהסתיימו לפני תאריך התשקיף, או payments הדיבידנד, הריבית ודמי הניהול שהמנפיק קיבל או זכאי לקבל ממנה לתקופה זו ולאחריה; כל אחד מהם נדרש. isMaterial מציין שהפרט נוגע לעסקי המנפיק ומהותי להצגתם הנאותה, כנדרש בתקנה 6. alreadyIncluded מציין שהפרט כבר כלול כנדרש, במישרין או בהפניה מותרת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isProspectus": "Bool",
+    "isMaterial": "Bool",
+    "subsidiary": "Bool",
+    "relatedCompany": "Bool",
+    "mainBusiness": "Bool",
+    "profits": "Bool",
+    "payments": "Bool",
+    "alreadyIncluded": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "isProspectus and isMaterial and ((subsidiary or relatedCompany) and (mainBusiness or profits or payments)) and not alreadyIncluded and not otherArrangement",
+  "requires": "isProspectus",
+  "examples": [
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProspectus": false,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": false,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": false,
+        "relatedCompany": false,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": false,
+        "relatedCompany": true,
+        "mainBusiness": true,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": false,
+        "profits": false,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": false,
+        "profits": true,
+        "payments": false,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "subsidiary": true,
+        "relatedCompany": false,
+        "mainBusiness": false,
+        "profits": false,
+        "payments": true,
+        "alreadyIncluded": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
