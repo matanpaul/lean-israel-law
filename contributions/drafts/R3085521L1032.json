@@ -1,0 +1,187 @@
+{
+  "source": "R3085521L1032:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "(א) המנין החוקי בישיבה של ועדת הבחירות הוא שליש מחברי הועדה וביניהם היושב ראש ובלבד שכל חברי הועדה הוזמנו בכתב לישיבה 24 שעות מראש לפחות; לא נוכח מנין כאמור במועד שנקבע לישיבה, תתקיים הישיבה כעבור שעה ותהיה חוקית בכל מספר של נוכחים והמבוגר שבהם ימלא את תפקיד היושב ראש עד בואו של היושב ראש.",
+  "effect": "יש מניין חוקי בפתיחת הישיבה של ועדת הבחירות.",
+  "limits": "נבדק סעיף קטן (א), במועד שנקבע לישיבה. committeeMembers הוא מספר חברי הוועדה, ו-presentMembers הוא מספר הנוכחים מהם, לרבות ממלא מקום של חבר נעדר. chairPresent מציין שהיושב ראש ביניהם. invitedInWriting מציין שכל חברי הוועדה הוזמנו בכתב. noticeHours הוא מספר השעות השלמות שבין ההזמנה לישיבה. closeToElection מציין שהישיבה היא ביומיים שלפני יום הבחירות או ביום הבחירות, שאז חל סעיף קטן (א1). ישיבה שמתקיימת כעבור שעה בלא מניין אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "chairPresent": "Bool",
+    "invitedInWriting": "Bool",
+    "committeeMembers": "Nat",
+    "presentMembers": "Nat",
+    "noticeHours": "Nat",
+    "closeToElection": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "chairPresent and invitedInWriting and (presentMembers >= 1 and presentMembers <= committeeMembers and presentMembers * 3 >= committeeMembers and noticeHours >= 24) and not closeToElection and not otherArrangement",
+  "requires": "chairPresent",
+  "examples": [
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": false,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": false,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 3,
+        "presentMembers": 1,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 2,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 9,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 10,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 10,
+        "presentMembers": 3,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 10,
+        "presentMembers": 4,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 23,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 9,
+        "presentMembers": 3,
+        "noticeHours": 25,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresent": true,
+        "invitedInWriting": true,
+        "committeeMembers": 0,
+        "presentMembers": 0,
+        "noticeHours": 24,
+        "closeToElection": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
