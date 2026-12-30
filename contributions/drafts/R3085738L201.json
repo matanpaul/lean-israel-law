@@ -1,0 +1,63 @@
+{
+  "source": "R3085738L201:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא יעסוק אדם במתן שירות בנכס פיננסי או במתן אשראי אלא אם כן בידו רישיון למתן שירות בנכס פיננסי או רישיון למתן אשראי",
+  "effect": "Providing credit without a credit licence is prohibited by this section.",
+  "limits": "Covers only the general licensing duty in §12(a) for credit. Does not model the expanded-scope licence duty in §12(b)-(c), the transitional 30-day filing rule, or the exemptions in §13, which appear only as an input fact and are not evaluated. Assumes the licence is valid and its conditions are met, as §12(a) requires. Assumes 'credit' has its statutory meaning, which is not reproduced here. Treats 'לפי העניין' as requiring a credit licence for credit activity. A failed test leaves other grounds open.",
+  "facts": {
+    "providesCredit": "Bool",
+    "holdsCreditLicense": "Bool",
+    "exemptUnder13": "Bool"
+  },
+  "when": "providesCredit and not holdsCreditLicense and not exemptUnder13",
+  "requires": "providesCredit",
+  "examples": [
+    {
+      "input": {
+        "providesCredit": true,
+        "holdsCreditLicense": false,
+        "exemptUnder13": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "holdsCreditLicense": true,
+        "exemptUnder13": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "holdsCreditLicense": false,
+        "exemptUnder13": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": false,
+        "holdsCreditLicense": false,
+        "exemptUnder13": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "holdsCreditLicense": true,
+        "exemptUnder13": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": false,
+        "holdsCreditLicense": true,
+        "exemptUnder13": false
+      },
+      "supports": false
+    }
+  ]
+}
