@@ -1,0 +1,70 @@
+{
+  "source": "R3085738L501:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא תבוא במניין הקולות באותה הצבעה",
+  "effect": "A vote cast with control instruments held without a permit is excluded from the tally of that vote.",
+  "limits": "Applies only when the supervisor has actually issued this order under §29(a)(3) after a hearing. Assumes the consultation with the committee required by §29(a) took place, since that is not modeled as a fact. Assumes the holder acted without a permit under §26; §26 is not in this passage, so its thresholds and exemptions are not modeled. Says nothing about whether the vote is otherwise valid, whether the other votes stand, or whether the holder is affected in other ways under §29(a)(1), (2), (4). Assumes the instruments cast in the vote are the ones held without a permit. The order's timing and form are not modeled.",
+  "facts": {
+    "orderIssued": "Bool",
+    "hearingGiven": "Bool",
+    "unpermittedHolding": "Bool",
+    "votedWithThoseInstruments": "Bool"
+  },
+  "when": "orderIssued and hearingGiven and unpermittedHolding and votedWithThoseInstruments",
+  "requires": "hearingGiven",
+  "examples": [
+    {
+      "input": {
+        "orderIssued": true,
+        "hearingGiven": true,
+        "unpermittedHolding": true,
+        "votedWithThoseInstruments": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": false,
+        "hearingGiven": true,
+        "unpermittedHolding": true,
+        "votedWithThoseInstruments": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "hearingGiven": false,
+        "unpermittedHolding": true,
+        "votedWithThoseInstruments": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "hearingGiven": true,
+        "unpermittedHolding": false,
+        "votedWithThoseInstruments": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "hearingGiven": true,
+        "unpermittedHolding": true,
+        "votedWithThoseInstruments": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": false,
+        "hearingGiven": false,
+        "unpermittedHolding": false,
+        "votedWithThoseInstruments": false
+      },
+      "supports": false
+    }
+  ]
+}
