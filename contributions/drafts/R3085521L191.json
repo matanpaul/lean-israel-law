@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L191:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "התפטר מועמד לראשות המועצה ביום ה-10 שלפני יום הבחירות או לפני כן, רשאי מי שהציע את מועמדותו, לא יאוחר מהיום ה-7 שלפני יום הבחירות, להציע במקומו מועמד אחר הזכאי להיבחר לראש המועצה.",
+  "effect": "The original proposer may propose a replacement eligible candidate after a candidate resigns, when the resignation and the replacement proposal fall within the stated day counts.",
+  "limits": "Covers only the resignation-replacement path in §27 of the Regional Councils order (צו המועצות המקומיות (מועצות אזוריות), תשי\"ח-1958). Does not cover death of a candidate (§28), the sole-candidate rule (§29), or the mechanics of the proposal itself (§26). Treats the proposer as a single party; the text says 'מי שהציע', which may be a group of voters or council members under §26. Day counts are read as days before election day; whether the 10-day and 7-day boundaries are inclusive is an unresolved reading. Eligibility of the replacement is taken as a given fact; its content is set by §4(ב) of the head-selection law and is not checked here. Does not decide whether the resignation itself is valid under §6א of that law. Source is the 1997-amended text at the pinned revision; later amendments were not checked. A failed test leaves other grounds for the replacement open.",
+  "facts": {
+    "proposerIsOriginal": "Bool",
+    "resignedDaysBefore": "Nat",
+    "proposedDaysBefore": "Nat",
+    "replacementEligible": "Bool"
+  },
+  "when": "proposerIsOriginal and resignedDaysBefore >= 10 and proposedDaysBefore >= 7 and replacementEligible",
+  "requires": "proposerIsOriginal",
+  "examples": [
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 10,
+        "proposedDaysBefore": 7,
+        "replacementEligible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 20,
+        "proposedDaysBefore": 7,
+        "replacementEligible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 9,
+        "proposedDaysBefore": 7,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 10,
+        "proposedDaysBefore": 6,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginal": false,
+        "resignedDaysBefore": 12,
+        "proposedDaysBefore": 8,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 12,
+        "proposedDaysBefore": 8,
+        "replacementEligible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginal": true,
+        "resignedDaysBefore": 10,
+        "proposedDaysBefore": 7,
+        "replacementEligible": false
+      },
+      "supports": false
+    }
+  ]
+}
