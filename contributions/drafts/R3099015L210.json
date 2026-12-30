@@ -1,0 +1,97 @@
+{
+  "source": "R3099015L210:6120839197fc7b78ac8c9331b0c6d349eb25468fc077a9be6606c2e1c5fdaf81",
+  "quote": "החלטה של רשות בענין דיור ציבורי",
+  "effect": "The decision is a public housing matter listed in item 13 of the First Schedule.",
+  "limits": "The quote is the plain-text lead clause only. The rest of the definition appears in the source as wiki links (law names and a section reference), so those parts are modeled through the facts and the when clause, not quoted. The passage defines a term inside the First Schedule. It does not itself grant jurisdiction; the link to section 5(1) and to court competence is outside this passage. Assumes the word for authority and the word for decision have the meanings given in section 1, which is not in the passage. The phrase for any procedure is read as any administrative procedure; its exact scope is unresolved. Only the exclusion of section 12 of the Public Housing (Purchase Rights) Law is modeled; other exclusions and the statute's own definitions were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "decisionByAuthority": "Bool",
+    "purchaseRightsMatter": "Bool",
+    "purchaseSection12": "Bool",
+    "tenantRightsMatter": "Bool",
+    "otherHousingProcedure": "Bool"
+  },
+  "when": "decisionByAuthority and ((purchaseRightsMatter and not purchaseSection12) or tenantRightsMatter or otherHousingProcedure)",
+  "requires": "decisionByAuthority",
+  "examples": [
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": true,
+        "purchaseSection12": false,
+        "tenantRightsMatter": false,
+        "otherHousingProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": true,
+        "purchaseSection12": true,
+        "tenantRightsMatter": false,
+        "otherHousingProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": true,
+        "purchaseSection12": true,
+        "tenantRightsMatter": true,
+        "otherHousingProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByAuthority": false,
+        "purchaseRightsMatter": true,
+        "purchaseSection12": false,
+        "tenantRightsMatter": true,
+        "otherHousingProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": false,
+        "purchaseSection12": false,
+        "tenantRightsMatter": false,
+        "otherHousingProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": false,
+        "purchaseSection12": false,
+        "tenantRightsMatter": false,
+        "otherHousingProcedure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": false,
+        "purchaseSection12": false,
+        "tenantRightsMatter": true,
+        "otherHousingProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByAuthority": true,
+        "purchaseRightsMatter": false,
+        "purchaseSection12": true,
+        "tenantRightsMatter": false,
+        "otherHousingProcedure": false
+      },
+      "supports": false
+    }
+  ]
+}
