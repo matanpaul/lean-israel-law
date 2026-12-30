@@ -1,0 +1,63 @@
+{
+  "source": "R3085738L1306:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "ימסור השר לוועדת הכספים של הכנסת דיווח על ההיערכות ליישומו",
+  "effect": "The responsible minister must report to the Finance Committee on implementation preparations once eight months have passed since publication.",
+  "limits": "Covers only subsection (א). 'השר' is defined elsewhere in the law (likely §1); the draft assumes the responsible minister is supplied as a fact and does not verify the definition. 'מיום פרסומו' is read as the publication date, and month counting is treated as a plain Nat. 'בתום' is read as the duty arising at eight months; the passage sets no deadline for submission after that. Examples with more than eight months treat the duty as still outstanding. The model does not capture whether a report was actually delivered, its content beyond 'the preparations for implementation', or consequences of non-delivery. Subsections (ב) through (ד) are not formalized.",
+  "facts": {
+    "lawPublished": "Bool",
+    "ministerIsResponsible": "Bool",
+    "monthsSincePublication": "Nat"
+  },
+  "when": "lawPublished and ministerIsResponsible and monthsSincePublication >= 8",
+  "requires": "lawPublished",
+  "examples": [
+    {
+      "input": {
+        "lawPublished": true,
+        "ministerIsResponsible": true,
+        "monthsSincePublication": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawPublished": true,
+        "ministerIsResponsible": true,
+        "monthsSincePublication": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawPublished": true,
+        "ministerIsResponsible": true,
+        "monthsSincePublication": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawPublished": true,
+        "ministerIsResponsible": false,
+        "monthsSincePublication": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawPublished": false,
+        "ministerIsResponsible": true,
+        "monthsSincePublication": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawPublished": true,
+        "ministerIsResponsible": true,
+        "monthsSincePublication": 0
+      },
+      "supports": false
+    }
+  ]
+}
