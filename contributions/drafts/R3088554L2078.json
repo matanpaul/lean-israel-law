@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L2078:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "ריווח הנובע לאדם מעסקה שעשה הוא או אחר תוך שימוש במידע פנים, רשאית החברה שבנייר הערך שלה נעשתה העסקה לתבעו מאותו אדם.",
+  "effect": "The company whose security was traded may sue the person to whom a profit arose from a transaction made using inside information.",
+  "limits": "Models only the standing of the company to sue. Assumes the profit is the amount defined in subsection (ב) (difference between the trade price and the price shortly after the inside information became public), entered as a whole-number amount. Does not model the exemption in §52ב(ב), which bars corporations from liability under §52ח in certain cases where a director or employee had inside information but did not decide on the trade; whether that exemption limits a claim against a company is not addressed here. Does not model who inside the company may bring the claim, limitation periods, procedure, or defenses, none of which are in this passage. 'הוא או אחר' is read as covering profit to the person even when another person made the trade; the rule does not say how the profit is attributed between them. The rule does not itself establish that the defendant is an insider or that the information was material; those are assumed to be inputs.",
+  "facts": {
+    "usedInsideInfo": "Bool",
+    "profitArises": "Bool",
+    "profit": "Nat"
+  },
+  "when": "usedInsideInfo and profitArises and profit > 0",
+  "requires": "usedInsideInfo",
+  "examples": [
+    {
+      "input": {
+        "usedInsideInfo": true,
+        "profitArises": true,
+        "profit": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedInsideInfo": false,
+        "profitArises": true,
+        "profit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedInsideInfo": true,
+        "profitArises": false,
+        "profit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedInsideInfo": true,
+        "profitArises": true,
+        "profit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedInsideInfo": true,
+        "profitArises": true,
+        "profit": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedInsideInfo": false,
+        "profitArises": false,
+        "profit": 0
+      },
+      "supports": false
+    }
+  ]
+}
