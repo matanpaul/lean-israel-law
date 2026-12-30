@@ -1,0 +1,77 @@
+{
+  "source": "R3099017L81:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא ייתן אדם שירותי דואר בתחום המוסדר, אלא אם כן קיבל מאת השר רישיון לפי חוק זה או שהוא פועל לפי היתר שהוענק לפי חוק זה, ובהתאם לתנאי הרישיון או ההיתר, לפי הענין.",
+  "effect": "Providing postal services in the regulated domain without a licence or permit, and outside the §1א(ג) exemptions, is prohibited.",
+  "limits": "Covers the main wording of §1א(ב) only (source line 83). Assumes the person is not the State (§1א(א)). Whether a service is in the regulated domain (בתחום המוסדר) is defined elsewhere in the Act and is an input here, not modelled. The later wording at source line 84 (general permit היתר כללי, effective from a prescribed date) is not modelled; hasPermit is treated as covering both. exemptCarriage collapses the three categories in §1א(ג) (own-affairs carriage by an employee, court documents, goods-attached items with no extra charge) into one flag. The restriction in §1א(ד) on collecting exempt items is not modelled. Licence conditions under §1ב are not modelled; a licence or permit is treated as lawful cover regardless of compliance with its terms. The section states no sanction for breach, so the effect says only 'prohibited'. A failed test leaves other grounds open.",
+  "facts": {
+    "postalServiceProvided": "Bool",
+    "regulatedDomain": "Bool",
+    "hasLicence": "Bool",
+    "hasPermit": "Bool",
+    "exemptCarriage": "Bool"
+  },
+  "when": "postalServiceProvided and regulatedDomain and not hasLicence and not hasPermit and not exemptCarriage",
+  "requires": "regulatedDomain",
+  "examples": [
+    {
+      "input": {
+        "postalServiceProvided": true,
+        "regulatedDomain": true,
+        "hasLicence": false,
+        "hasPermit": false,
+        "exemptCarriage": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "postalServiceProvided": true,
+        "regulatedDomain": true,
+        "hasLicence": true,
+        "hasPermit": false,
+        "exemptCarriage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "postalServiceProvided": true,
+        "regulatedDomain": true,
+        "hasLicence": false,
+        "hasPermit": true,
+        "exemptCarriage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "postalServiceProvided": true,
+        "regulatedDomain": true,
+        "hasLicence": false,
+        "hasPermit": false,
+        "exemptCarriage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "postalServiceProvided": true,
+        "regulatedDomain": false,
+        "hasLicence": false,
+        "hasPermit": false,
+        "exemptCarriage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "postalServiceProvided": false,
+        "regulatedDomain": true,
+        "hasLicence": false,
+        "hasPermit": false,
+        "exemptCarriage": false
+      },
+      "supports": false
+    }
+  ]
+}
