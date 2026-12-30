@@ -1,0 +1,87 @@
+{
+  "source": "R3099017L754:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא יוסמך פקח לפי הוראות סעיף קטן (א), אלא אם כן מתקיימים בו כל אלה",
+  "effect": "The minister may not appoint this person as an inspector under §88כב(א).",
+  "limits": "Models only the bar in §88כב(ב) for a proposed appointment under subsection (א). The minister's judgment that an offense is unsuitable for an inspector is taken as a given input and not reviewed. The 'additional conditions' the minister may set under paragraph (3) are unspecified, so extraConditionsMet is an opaque input. Meeting all three conditions is not modelled as sufficient for appointment, because subsection (א) grants the minister discretion ('רשאי'). The rule of §88כב(א) that the candidate be chosen from the minister's own ministry staff is omitted. Revocation, the Reshumot publication requirement, the ID-badge and certificate rules of §88כה, and amendments are not covered. The requirement that the offense be 'of the same kind' (כאמור) is simplified to one Bool per disqualifier. A failed test leaves other grounds for refusal open.",
+  "facts": {
+    "appointmentProposed": "Bool",
+    "unsuitableConviction": "Bool",
+    "unsuitableIndictment": "Bool",
+    "trained": "Bool",
+    "extraConditionsMet": "Bool"
+  },
+  "when": "appointmentProposed and (unsuitableConviction or unsuitableIndictment or not trained or not extraConditionsMet)",
+  "requires": "appointmentProposed",
+  "examples": [
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": true,
+        "unsuitableIndictment": false,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": false,
+        "unsuitableIndictment": false,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": false,
+        "unsuitableIndictment": true,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": false,
+        "unsuitableIndictment": false,
+        "trained": false,
+        "extraConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": false,
+        "unsuitableIndictment": false,
+        "trained": true,
+        "extraConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentProposed": false,
+        "unsuitableConviction": true,
+        "unsuitableIndictment": false,
+        "trained": true,
+        "extraConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentProposed": true,
+        "unsuitableConviction": false,
+        "unsuitableIndictment": false,
+        "trained": false,
+        "extraConditionsMet": false
+      },
+      "supports": true
+    }
+  ]
+}
