@@ -1,0 +1,71 @@
+{
+  "source": "R2935027L16:eb8a9f4521f35c6c3f50a3a5bf8a5ebe2f887fdb49233092edced0308d6107f4",
+  "quote": "הזמן להגשת ערר הוא שלושים יום מיום שהודעה לעורר החלטת המשיב, אם ניתנה בנוכחותו, או מהיום שנמסרה לו החלטת המשיב, אם ניתנה שלא בנוכחותו.",
+  "effect": "An appeal filed within thirty days of notice or delivery of the respondent's decision is in time under this rule.",
+  "limits": "Assumes the appeal is against a decision of the respondent (the registrar under §1 of the regulations and §2 of the Act). Treats notice in the appellant's presence and delivery outside it as the same start event (noticeOrDeliveryMade). Does not model how days are counted (the passage does not say whether the start day is excluded; the Interpretation Law, not in this passage, is assumed to apply). Does not cover the chair's power under §7 to extend the deadline for a reasonable cause, so a late filing may still be valid. Does not model the filing method (six copies to the committee secretary or registered mail). Silent on the consequence of a missed deadline beyond the §7 extension. A failed test leaves other grounds, such as §7 or other statutes, open.",
+  "facts": {
+    "appealsRegistrarDecision": "Bool",
+    "noticeOrDeliveryMade": "Bool",
+    "daysSinceReceipt": "Nat"
+  },
+  "when": "appealsRegistrarDecision and noticeOrDeliveryMade and daysSinceReceipt <= 30",
+  "requires": "appealsRegistrarDecision",
+  "examples": [
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": true,
+        "noticeOrDeliveryMade": false,
+        "daysSinceReceipt": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsRegistrarDecision": false,
+        "noticeOrDeliveryMade": true,
+        "daysSinceReceipt": 5
+      },
+      "supports": false
+    }
+  ]
+}
