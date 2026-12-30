@@ -1,0 +1,79 @@
+{
+  "source": "R2972154L174:9aeb593363e620a6e243e1eb7609203865e91926f72cf875109797035f1ca0eb",
+  "quote": "תוגש בהקדם האפשרי, ולא יאוחר מסיום הדיון המוקדם בעתירה; ציווה בית המשפט על הגשת כתב תשובה בלי לקיים דיון מוקדם בעתירה, תוגש הבקשה לא יאוחר מהמועד שנקבע להגשת כתב התשובה.",
+  "effect": "A transfer request by a respondent or the Attorney General is timely under the rule's latest-filing deadline.",
+  "limits": "Models only the latest permitted filing time in 21(ב). The 'as soon as possible' duty is not modeled, so a request within the deadline may still be late under that standard. Assumes the request is a transfer request under 21(ב), not a petitioner's request under 21(א). Assumes the flags reflect the court's actual orders and the preliminary-hearing schedule. Does not model the written-form requirement in 21(ג), the court's discretion to allow late requests in 21(ו), or the response procedure in 21(ד)-(ה). A failed test does not show the request is invalid, only that this deadline is not met.",
+  "facts": {
+    "requestByRespondentOrAG": "Bool",
+    "responseOrderedWithoutHearing": "Bool",
+    "filedByPreliminaryHearingEnd": "Bool",
+    "filedByResponseDeadline": "Bool"
+  },
+  "when": "requestByRespondentOrAG and ((not responseOrderedWithoutHearing and filedByPreliminaryHearingEnd) or (responseOrderedWithoutHearing and filedByResponseDeadline))",
+  "requires": "requestByRespondentOrAG",
+  "examples": [
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": false,
+        "filedByPreliminaryHearingEnd": true,
+        "filedByResponseDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": false,
+        "filedByPreliminaryHearingEnd": false,
+        "filedByResponseDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": false,
+        "responseOrderedWithoutHearing": false,
+        "filedByPreliminaryHearingEnd": true,
+        "filedByResponseDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": true,
+        "filedByPreliminaryHearingEnd": false,
+        "filedByResponseDeadline": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": true,
+        "filedByPreliminaryHearingEnd": true,
+        "filedByResponseDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": false,
+        "filedByPreliminaryHearingEnd": false,
+        "filedByResponseDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByRespondentOrAG": true,
+        "responseOrderedWithoutHearing": true,
+        "filedByPreliminaryHearingEnd": false,
+        "filedByResponseDeadline": false
+      },
+      "supports": false
+    }
+  ]
+}
