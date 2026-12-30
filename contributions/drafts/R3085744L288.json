@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L288:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לדון בעסקה מחוץ לבורסה או בעסקה מחוץ לשוק מוסדר, ששר האוצר קבע כי היא מסוג העסקאות כאמור שיש לדון בהן",
+  "effect": "The fund manager's board must discuss an off-exchange transaction that the Minister of Finance has designated as a type to be discussed.",
+  "limits": "Covers only the duty to discuss the transaction, not any approval or outcome. Treats 'off-exchange or outside a regulated market' as one Bool. Whether a transaction is of a Minister-designated type depends on regulations that were not reviewed here. Assumes the fund manager has a board of directors. Does not model §78(b) or other sections. The §18 list is introduced by 'בין השאר' (among other things), so this does not claim the list is exhaustive. A failed test leaves other grounds open.",
+  "facts": {
+    "boardExists": "Bool",
+    "offExchangeTransaction": "Bool",
+    "ministerDesignatedType": "Bool"
+  },
+  "when": "boardExists and offExchangeTransaction and ministerDesignatedType",
+  "requires": "boardExists",
+  "examples": [
+    {
+      "input": {
+        "boardExists": true,
+        "offExchangeTransaction": true,
+        "ministerDesignatedType": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardExists": true,
+        "offExchangeTransaction": true,
+        "ministerDesignatedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardExists": true,
+        "offExchangeTransaction": false,
+        "ministerDesignatedType": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardExists": false,
+        "offExchangeTransaction": true,
+        "ministerDesignatedType": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardExists": true,
+        "offExchangeTransaction": false,
+        "ministerDesignatedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardExists": false,
+        "offExchangeTransaction": false,
+        "ministerDesignatedType": true
+      },
+      "supports": false
+    }
+  ]
+}
