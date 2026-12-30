@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L426:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "תתקיים בהיוועדות חזותית, אלא אם כן החליט בית המשפט, מיוזמתו או בעקבות פניית בעל דין, שישיבה בנוכחות הצדדים נדרשת בנסיבות העניין",
+  "effect": "The pre-trial hearing is held by video conference by default for a bodily-injury damages claim that is not a medical negligence claim.",
+  "limits": "Reads the clause in (ג1) as covering the bodily-injury damages category only. The clause lists three categories (fast-track proceeding except a Regulation 81A hearing; bodily-injury damages except medical negligence; traffic-accident claims under the Traffic Accident Victims Compensation Law), and the grouping of the list is ambiguous. The fast-track and traffic-accident categories are omitted and not tested. Assumes the hearing is a pre-trial hearing under §61 and that defenceFiled reflects the §61(א) precondition. The default yields to a court decision, on its own initiative or on a party's request, that presence is required; the timing rule for that decision is not modelled. Does not model the consent requirement for unrepresented parties in (ג1) or the rules in (ג2) and (ג3) about recording and filings. Does not define 'bodily injury' or 'medical negligence'; the facts are taken as given.",
+  "facts": {
+    "defenceFiled": "Bool",
+    "bodilyInjuryDamages": "Bool",
+    "medicalNegligence": "Bool",
+    "courtRequiresPresence": "Bool"
+  },
+  "when": "defenceFiled and bodilyInjuryDamages and not medicalNegligence and not courtRequiresPresence",
+  "requires": "defenceFiled",
+  "examples": [
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": true,
+        "medicalNegligence": false,
+        "courtRequiresPresence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": true,
+        "medicalNegligence": true,
+        "courtRequiresPresence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": true,
+        "medicalNegligence": false,
+        "courtRequiresPresence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": false,
+        "medicalNegligence": false,
+        "courtRequiresPresence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenceFiled": false,
+        "bodilyInjuryDamages": true,
+        "medicalNegligence": false,
+        "courtRequiresPresence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": false,
+        "medicalNegligence": true,
+        "courtRequiresPresence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenceFiled": true,
+        "bodilyInjuryDamages": true,
+        "medicalNegligence": false,
+        "courtRequiresPresence": false
+      },
+      "supports": true
+    }
+  ]
+}
