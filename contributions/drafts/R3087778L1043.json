@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L1043:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "אם זה המסמך הראשון המוגש בתיק או כתב תביעה, יומצא לנמען שאינו בית המשפט בדואר או במסירה אישית, זולת אם היתה הסכמה אחרת בכתב של הנמען",
+  "effect": "Electronic service does not apply to a first document or statement of claim sent to a non-court recipient without written consent.",
+  "limits": "Covers only exception (1) of §162. Assumes §162 governs when electronic service is allowed. Does not model the mail or personal-delivery method that the quote requires, the self-represented-party consent form in item (2), or exceptions (3) and (4). Treats 'written consent' as a single Bool with no check of form or timing. Does not decide what counts as the 'first document filed in a case', or how a statement of claim is distinguished from other documents. A failed test leaves other grounds open.",
+  "facts": {
+    "firstDocOrClaim": "Bool",
+    "recipientIsCourt": "Bool",
+    "writtenConsent": "Bool"
+  },
+  "when": "firstDocOrClaim and not recipientIsCourt and not writtenConsent",
+  "requires": "not recipientIsCourt",
+  "examples": [
+    {
+      "input": {
+        "firstDocOrClaim": true,
+        "recipientIsCourt": false,
+        "writtenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstDocOrClaim": true,
+        "recipientIsCourt": false,
+        "writtenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDocOrClaim": false,
+        "recipientIsCourt": false,
+        "writtenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDocOrClaim": true,
+        "recipientIsCourt": true,
+        "writtenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDocOrClaim": true,
+        "recipientIsCourt": true,
+        "writtenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDocOrClaim": false,
+        "recipientIsCourt": false,
+        "writtenConsent": true
+      },
+      "supports": false
+    }
+  ]
+}
