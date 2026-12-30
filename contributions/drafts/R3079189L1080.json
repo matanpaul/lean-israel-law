@@ -1,0 +1,203 @@
+{
+  "source": "R3079189L1080:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "(ב) מנהל מיוחד או חבר מינהלה יחדל לכהן לפני תום תקופת כהונתו באחת מאלה:\n:: (1) התפטר במסירת כתב התפטרות לממונה;\n:: (2) נבצר ממנו דרך קבע למלא את תפקידו והממונה, באישור הועדה הציבורית, העביר אותו מכהונתו בהודעה בכתב;\n:: (3) הורשע בעבירה שלדעת הממונה בשל חומרתה, מהותה או נסיבותיה אין הוא ראוי לכהן בתפקידו;\n:: (4) הממונה קבע, באישור הועדה הציבורית, כי אינו ממלא את תפקידו כראוי או באופן המקדם את מטרותיו של [[פרק זה]], או כי פעל, במעשה או במחדל, בדרך הסותרת את הוראות הממונה והנחיותיו שניתנו לפי הוראות [[פרק זה]];\n:: (5) הממונה קבע כי אין צורך בהמשך כהונתם של מנהל מיוחד או של מינהלה של קרן, שלגביה הורה, לפי [[סעיף 78יג]], כי תפעולה יהיה משותף עם קרן אחרת.",
+  "effect": "המנהל המיוחד או חבר המינהלה חדל לכהן.",
+  "limits": "inOffice מציין שהאדם כיהן כמנהל מיוחד או כחבר מינהלה, ושתקופת כהונתו טרם תמה. העילה, ודי באחת: resigned מסר לממונה כתב התפטרות; permanentIncapacity נבצר ממנו דרך קבע למלא את תפקידו; unfitConviction הורשע בעבירה שלדעת הממונה, בשל חומרתה, מהותה או נסיבותיה, אינו ראוי בגללה לכהן; failedInRole הממונה קבע כי אינו ממלא את תפקידו כראוי או באופן המקדם את מטרות הפרק, או כי פעל בדרך הסותרת את הוראות הממונה והנחיותיו לפי הפרק; jointOperation הממונה קבע שאין צורך בהמשך הכהונה בקרן שהורה לגביה, לפי סעיף 78יג, על תפעול משותף. removedInWriting מציין שהממונה העביר אותו מכהונתו בהודעה בכתב, ונדרש רק בנבצרות. committeeApproved מציין שהועדה הציבורית אישרה את ההעברה או את הקביעה, ונדרש בנבצרות ובאי-מילוי התפקיד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "inOffice": "Bool",
+    "resigned": "Bool",
+    "permanentIncapacity": "Bool",
+    "unfitConviction": "Bool",
+    "failedInRole": "Bool",
+    "jointOperation": "Bool",
+    "removedInWriting": "Bool",
+    "committeeApproved": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "inOffice and ((resigned or permanentIncapacity or unfitConviction or failedInRole or jointOperation) and ((not permanentIncapacity or (removedInWriting and committeeApproved)) and (not failedInRole or committeeApproved))) and not otherArrangement",
+  "requires": "inOffice",
+  "examples": [
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": true,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": false,
+        "resigned": true,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": true,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": true,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": true,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": true,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": true,
+        "removedInWriting": true,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": true,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": false,
+        "committeeApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": true,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": false,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": true,
+        "unfitConviction": false,
+        "failedInRole": false,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": true,
+        "jointOperation": false,
+        "removedInWriting": true,
+        "committeeApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inOffice": true,
+        "resigned": false,
+        "permanentIncapacity": false,
+        "unfitConviction": false,
+        "failedInRole": true,
+        "jointOperation": false,
+        "removedInWriting": false,
+        "committeeApproved": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
