@@ -1,0 +1,71 @@
+{
+  "source": "R3079007L989:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "רשאית הלשכה להוציא בכל חודש, כל עוד לא נקבע התקציב כאמור, סכום השווה לחלק ה-12 מהתקציב השנתי הקודם",
+  "effect": "The chamber may spend this month an amount up to one-twelfth of the previous annual budget.",
+  "limits": "Models only the permission in §95(ז) to spend a monthly amount while the council has not set the budget after the fiscal year has started. Assumes 'budgetAdopted' means the council set this year's budget under §95(א). Does not model the cap amount itself, the priority rule (first §2 duties and contract obligations, with the remainder limited to services in the prior budget), or the deemed dissolution in §95(ח) after the third month. The passage does not say what happens when no prior annual budget exists, so 'priorYearBudgetExists' is a required external assumption. Does not apply to district committee budgets under §95(ג)-(ד). A failed test leaves other grounds open.",
+  "facts": {
+    "yearStarted": "Bool",
+    "budgetAdopted": "Bool",
+    "priorYearBudgetExists": "Bool"
+  },
+  "when": "yearStarted and not budgetAdopted and priorYearBudgetExists",
+  "requires": "priorYearBudgetExists",
+  "examples": [
+    {
+      "input": {
+        "yearStarted": true,
+        "budgetAdopted": false,
+        "priorYearBudgetExists": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "yearStarted": true,
+        "budgetAdopted": true,
+        "priorYearBudgetExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yearStarted": false,
+        "budgetAdopted": false,
+        "priorYearBudgetExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yearStarted": true,
+        "budgetAdopted": false,
+        "priorYearBudgetExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yearStarted": false,
+        "budgetAdopted": true,
+        "priorYearBudgetExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "yearStarted": true,
+        "budgetAdopted": false,
+        "priorYearBudgetExists": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "yearStarted": true,
+        "budgetAdopted": true,
+        "priorYearBudgetExists": false
+      },
+      "supports": false
+    }
+  ]
+}
