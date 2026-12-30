@@ -1,0 +1,95 @@
+{
+  "source": "R3099011L2493:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בלי לגרוע מהאמור בסעיף קטן (ב), לא תכונס ישיבה שלא מן המניין יותר מפעם אחת בכל חודש אלא אם כן הוגשה דרישה מיוחדת בכתב חתומה בידי שני שלישים לפחות מחברי המועצה.",
+  "effect": "A second extraordinary council meeting in the same month is allowed when a written special demand is signed by at least two-thirds of council members.",
+  "limits": "Assumes the meeting is an extraordinary meeting under §9 and an earlier extraordinary meeting already took place in the same calendar month. Counts signers and members as given; does not check that signers are current council members or that the demand meets the content rules of §9(a). Two-thirds is read as signers * 3 >= members * 2 (at least two-thirds). Does not address the seven-day deadline in §9(a), the alternative in §9(b), ministerial convening under §10, or what 'month' means for non-calendar terms. Requires members > 0. A failed test leaves other grounds open. The input signers is part of members. A larger value is rejected as inconsistent.",
+  "facts": {
+    "writtenSpecialDemand": "Bool",
+    "members": "Nat",
+    "signers": "Nat"
+  },
+  "when": "writtenSpecialDemand and members > 0 and signers * 3 >= members * 2 and signers <= members",
+  "requires": "members > 0",
+  "examples": [
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 15,
+        "signers": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 15,
+        "signers": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 9,
+        "signers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 10,
+        "signers": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": false,
+        "members": 15,
+        "signers": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 0,
+        "signers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 15,
+        "signers": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 3,
+        "signers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 15,
+        "signers": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSpecialDemand": true,
+        "members": 15,
+        "signers": 16
+      },
+      "supports": false
+    }
+  ]
+}
