@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L607:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "בחלוקת המנדטים ישתתפו רק רשימות המועמדים שקיבלו, כל אחת, קולות כשרים במספר שאינו פחות מ-75% מהמכסה",
+  "effect": "A candidate list whose valid votes are below 75% of the quota does not take part in the seat division under section 67.",
+  "limits": "Uses the integer quota from section 67(1), as the law defines it, and compares valid votes for one list against 75% of that quota. Assumes the valid-vote count is already fixed under section 66 and the list is a candidate list in this election. Does not cover section 68, under which linked lists are treated as one list for paragraphs (4) to (7); the 75% test in paragraph (2) still applies to each list on its own, as section 68(a) states. Does not cover section 70א (deposit forfeiture) or any other rule that might affect a list's status. A failed test leaves other grounds open.",
+  "facts": {
+    "isCandidateList": "Bool",
+    "validVotes": "Nat",
+    "quota": "Nat"
+  },
+  "when": "isCandidateList and validVotes * 4 < quota * 3",
+  "requires": "quota > 0",
+  "examples": [
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 74,
+        "quota": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 75,
+        "quota": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 76,
+        "quota": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 1,
+        "quota": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 3,
+        "quota": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 0,
+        "quota": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCandidateList": false,
+        "validVotes": 10,
+        "quota": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCandidateList": true,
+        "validVotes": 0,
+        "quota": 1
+      },
+      "supports": true
+    }
+  ]
+}
