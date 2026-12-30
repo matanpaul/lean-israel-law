@@ -1,0 +1,77 @@
+{
+  "source": "R3038007L737:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "רשאית מועצת הרשות המקומית הנוגעת בדבר למנות את המועמד לדירקטור כך שיכהן עד לקבלת החלטתה של הוועדה בעניינו",
+  "effect": "The local authority council may provisionally appoint a director candidate when the committee missed its decision period and both listed conditions hold.",
+  "limits": "Covers only the provisional appointment in subsection (ה)(1) for a director candidate, not general manager candidates. 'Missed the period' is a simplified input standing for the committee not deciding within the 45-day period in (ב)(1), or the extended period in (ג), counted from when all documents were filed. The two conditions are the supervisor's confirmation that the local authority transferred all documents the committee requested, and the company's legal adviser's written opinion that the candidate meets eligibility conditions and the board-composition rules of this law. The board-composition rules themselves are not modeled. The subsection states it is in force only until 2 Nisan 5785 (31 March 2025), so as of the draft date it is expired by its own terms unless a later amendment, outside this passage, extended it; the beforeSunset fact models that cutoff. The passage does not say what happens if the committee rejects the candidate, and this rule does not address that case. Other grounds for appointment are not excluded.",
+  "facts": {
+    "directorCandidate": "Bool",
+    "committeeMissedDeadline": "Bool",
+    "supervisorConfirmedDocs": "Bool",
+    "legalAdviserConfirmed": "Bool",
+    "beforeSunset": "Bool"
+  },
+  "when": "directorCandidate and committeeMissedDeadline and supervisorConfirmedDocs and legalAdviserConfirmed and beforeSunset",
+  "requires": "directorCandidate",
+  "examples": [
+    {
+      "input": {
+        "directorCandidate": true,
+        "committeeMissedDeadline": true,
+        "supervisorConfirmedDocs": true,
+        "legalAdviserConfirmed": true,
+        "beforeSunset": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directorCandidate": false,
+        "committeeMissedDeadline": true,
+        "supervisorConfirmedDocs": true,
+        "legalAdviserConfirmed": true,
+        "beforeSunset": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorCandidate": true,
+        "committeeMissedDeadline": false,
+        "supervisorConfirmedDocs": true,
+        "legalAdviserConfirmed": true,
+        "beforeSunset": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorCandidate": true,
+        "committeeMissedDeadline": true,
+        "supervisorConfirmedDocs": false,
+        "legalAdviserConfirmed": true,
+        "beforeSunset": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorCandidate": true,
+        "committeeMissedDeadline": true,
+        "supervisorConfirmedDocs": true,
+        "legalAdviserConfirmed": false,
+        "beforeSunset": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorCandidate": true,
+        "committeeMissedDeadline": true,
+        "supervisorConfirmedDocs": true,
+        "legalAdviserConfirmed": true,
+        "beforeSunset": false
+      },
+      "supports": false
+    }
+  ]
+}
