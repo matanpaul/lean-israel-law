@@ -1,0 +1,97 @@
+{
+  "source": "R3104361L332:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "לא מכר התאגיד הבנקאי את אמצעי השליטה כאמור בהוראת המפקח לפי סעיפים קטנים (א) או (ב), רשאי בית המשפט המחוזי, לבקשת המפקח, למנות כונס נכסים למכירת אמצעי השליטה.",
+  "effect": "The District Court may appoint a receiver to sell the control means.",
+  "limits": "Covers only the court's power under subsection (ג) after a supervisor's order under (א) or (ב). Assumes the supervisor issued that order and that the sale period it set has expired; the text does not define when a period expires, so saleWindowExpired is an inference. Assumes the bank holds the control means, since there is nothing to sell otherwise. Does not decide whether the means were held unlawfully, does not address the hearing required under (ב), and does not cover other enforcement tools. 'רשאי' is read as a discretionary power ('may'), not a duty. A failed test leaves the other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "supervisorOrderIssued": "Bool",
+    "saleWindowExpired": "Bool",
+    "bankSoldAsOrdered": "Bool",
+    "supervisorRequest": "Bool",
+    "bankHoldsControlMeans": "Bool"
+  },
+  "when": "supervisorOrderIssued and saleWindowExpired and not bankSoldAsOrdered and supervisorRequest and bankHoldsControlMeans",
+  "requires": "bankHoldsControlMeans",
+  "examples": [
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": false,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": true,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": false,
+        "bankHoldsControlMeans": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": false,
+        "saleWindowExpired": false,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": true,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": true,
+        "supervisorRequest": false,
+        "bankHoldsControlMeans": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOrderIssued": false,
+        "saleWindowExpired": true,
+        "bankSoldAsOrdered": false,
+        "supervisorRequest": true,
+        "bankHoldsControlMeans": true
+      },
+      "supports": false
+    }
+  ]
+}
