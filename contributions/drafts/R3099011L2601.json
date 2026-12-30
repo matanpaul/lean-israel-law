@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L2601:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "נעדרו ראש העיריה וכל סגניו, חבר מועצה שהוסמך, כאמור בסעיף קטן (א), או סירבו לנהל את הישיבה, יפתח הוותיק מבין חברי המועצה הנוכחים את הישיבה",
+  "effect": "The most senior council member present opens the meeting.",
+  "limits": "Applies only when the mayor, all deputies, and the council member authorized under §31(א) are absent or refuse to chair. Does not model who counts as authorized under section 130 of the Ordinance, nor what happens if no member was authorized. Seniority is a given input: the rule counts continuous and non-continuous service, and ties go to the older member; that ranking is not formalized here. The rule that the members then choose a chair from among themselves is not modelled. Assumes the meeting is a council meeting under this schedule. Quorum and other procedural requirements are not modelled. Absent and refusing are treated as the same input. A failed test leaves other grounds open.",
+  "facts": {
+    "mayorAbsentOrRefuses": "Bool",
+    "allDeputiesAbsentOrRefuse": "Bool",
+    "authorizedMemberAbsentOrRefuses": "Bool",
+    "presentMembers": "Nat"
+  },
+  "when": "mayorAbsentOrRefuses and allDeputiesAbsentOrRefuse and authorizedMemberAbsentOrRefuses and presentMembers > 0",
+  "requires": "presentMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "mayorAbsentOrRefuses": true,
+        "allDeputiesAbsentOrRefuse": true,
+        "authorizedMemberAbsentOrRefuses": true,
+        "presentMembers": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAbsentOrRefuses": true,
+        "allDeputiesAbsentOrRefuse": true,
+        "authorizedMemberAbsentOrRefuses": true,
+        "presentMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAbsentOrRefuses": true,
+        "allDeputiesAbsentOrRefuse": true,
+        "authorizedMemberAbsentOrRefuses": true,
+        "presentMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAbsentOrRefuses": false,
+        "allDeputiesAbsentOrRefuse": true,
+        "authorizedMemberAbsentOrRefuses": true,
+        "presentMembers": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAbsentOrRefuses": true,
+        "allDeputiesAbsentOrRefuse": false,
+        "authorizedMemberAbsentOrRefuses": true,
+        "presentMembers": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAbsentOrRefuses": true,
+        "allDeputiesAbsentOrRefuse": true,
+        "authorizedMemberAbsentOrRefuses": false,
+        "presentMembers": 5
+      },
+      "supports": false
+    }
+  ]
+}
