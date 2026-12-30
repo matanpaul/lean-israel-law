@@ -1,0 +1,55 @@
+{
+  "source": "R3099011L1278:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לקבוע לכל העיריות בדרך כלל סוגים של העברות כספים מסעיף הוצאה בתקציב למשנהו שבאותו פרק, ללא אישור השר.",
+  "effect": "A transfer of funds between expense items in the same budget chapter needs no Minister approval when its type is set by a general order for all municipalities.",
+  "limits": "Covers only the Minister's power in subsection (1) to fix transfer types by order for all municipalities. Assumes such an order exists and covers the specific transfer type; the 1959 order cited in the passage is not checked. Does not model subsection (2), which lets the Minister cap amounts for a specific municipality, nor any council approval requirement or the approval rules of the preceding section 211. Does not cover transfers across chapters. Same chapter is read as the budget chapter (פרק) of the surrounding text. A failed test leaves other grounds open.",
+  "facts": {
+    "transferOccurs": "Bool",
+    "sameChapter": "Bool",
+    "generalOrderType": "Bool"
+  },
+  "when": "transferOccurs and sameChapter and generalOrderType",
+  "requires": "transferOccurs",
+  "examples": [
+    {
+      "input": {
+        "transferOccurs": true,
+        "sameChapter": true,
+        "generalOrderType": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferOccurs": true,
+        "sameChapter": true,
+        "generalOrderType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferOccurs": true,
+        "sameChapter": false,
+        "generalOrderType": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferOccurs": false,
+        "sameChapter": true,
+        "generalOrderType": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferOccurs": true,
+        "sameChapter": false,
+        "generalOrderType": false
+      },
+      "supports": false
+    }
+  ]
+}
