@@ -1,0 +1,79 @@
+{
+  "source": "R3103626L78:4f985e14e3c9e431b5f255a5f06b104929b960344241b3775b1f85ee56253a9b",
+  "quote": "נציג ציבור שהחל בדיון ותקופת מינויו לכהונה הסתיימה יהיה מוסמך לסיים את הדיון בתוך שישה חודשים מיום סיום הכהונה",
+  "effect": "The former public representative may finish the hearing they began.",
+  "limits": "Covers only the power to finish a hearing begun before the term ended, within six months of term end. monthsSinceTermEnd is treated as whole calendar months; how partial months are counted is unresolved. removedOrSuspended is coded only for removal under 15(ה)(1)(ב) or 15(ז) and suspension under 15א(א) or (ב), the exceptions named in the sentence. Other sanctions, such as a reprimand under 15(ה)(1)(א), are not coded and are treated as not excluding the power. Does not decide whether a term that ended by resignation under §13 also qualifies, what happens after six months, or whether a former representative may begin new hearings. Assumes the pinned text reflects the law in force.",
+  "facts": {
+    "startedHearing": "Bool",
+    "termEnded": "Bool",
+    "monthsSinceTermEnd": "Nat",
+    "removedOrSuspended": "Bool"
+  },
+  "when": "startedHearing and termEnded and monthsSinceTermEnd <= 6 and not removedOrSuspended",
+  "requires": "startedHearing",
+  "examples": [
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": true,
+        "monthsSinceTermEnd": 3,
+        "removedOrSuspended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": true,
+        "monthsSinceTermEnd": 6,
+        "removedOrSuspended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": true,
+        "monthsSinceTermEnd": 7,
+        "removedOrSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": true,
+        "monthsSinceTermEnd": 0,
+        "removedOrSuspended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": true,
+        "monthsSinceTermEnd": 3,
+        "removedOrSuspended": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": false,
+        "termEnded": true,
+        "monthsSinceTermEnd": 2,
+        "removedOrSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedHearing": true,
+        "termEnded": false,
+        "monthsSinceTermEnd": 0,
+        "removedOrSuspended": false
+      },
+      "supports": false
+    }
+  ]
+}
