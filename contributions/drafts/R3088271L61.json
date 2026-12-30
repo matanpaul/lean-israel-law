@@ -1,0 +1,163 @@
+{
+  "source": "R3088271L61:9028c06ba59084d5f642bbc820b8d058d32fd3178ac51f3061a83f8eb702aea4",
+  "quote": "(2) הפעלת מערכת האזעקה לא תגרום לרעש שמפלסו, במרחק של מטר אחד ממקור הרעש, וכאשר המדידה נעשית במצב מדידה ”מהיר”, עולה על –\n::: (1) 87dB(A)‎ – באיזור מגורים;\n::: (2) 95dB(A)‎ – באזור שאינו אזור מגורים;",
+  "effect": "מפלס הרעש של מערכת האזעקה עולה על המותר.",
+  "limits": "propertyAlarm מציין שמדובר ברעש מהפעלת מערכת אזעקה בנכס. measuredAsRequired מציין שהרעש נמדד במרחק של מטר אחד ממקורו ובמצב מדידה \"מהיר\". heardOutside מציין שהרעש נשמע מחוץ לתחום רשות היחיד של הגורם לו. levelDb הוא המפלס ב-dB(A), וחלק מיחידה מעוגל כלפי מטה. האזור: residentialArea אזור מגורים, או otherArea אזור שאינו אזור מגורים; די באחד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "propertyAlarm": "Bool",
+    "measuredAsRequired": "Bool",
+    "heardOutside": "Bool",
+    "residentialArea": "Bool",
+    "otherArea": "Bool",
+    "levelDb": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "propertyAlarm and measuredAsRequired and heardOutside and ((residentialArea or otherArea) and ((not residentialArea or levelDb > 87) and (not otherArea or levelDb > 95))) and not otherArrangement",
+  "requires": "propertyAlarm",
+  "examples": [
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "propertyAlarm": false,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": false,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": false,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": false,
+        "otherArea": false,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": false,
+        "otherArea": true,
+        "levelDb": 96,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 87,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 88,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": false,
+        "otherArea": true,
+        "levelDb": 95,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": false,
+        "otherArea": true,
+        "levelDb": 88,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyAlarm": true,
+        "measuredAsRequired": true,
+        "heardOutside": true,
+        "residentialArea": true,
+        "otherArea": false,
+        "levelDb": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
