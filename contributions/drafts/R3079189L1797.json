@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L1797:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "בעבירה נמשכת רשאי בית המשפט להטיל לכל יום שבו נמשכת העבירה, בנוסף לכל עונש אחר, קנס בשיעור החלק החמישים של הקנס שהוא רשאי להטיל על אותה עבירה.",
+  "effect": "The court may impose a per-day fine for each day a continuing offense persists.",
+  "limits": "Permissive rule: the court has discretion and may impose nothing. The daily fine is one-fiftieth of the fine the court may impose for the offense itself, which this draft does not compute. It is in addition to any other penalty. This section does not define 'continuing offense' (בעבירה נמשכת); the draft takes that classification as an input. It does not say whether each day counts as a separate offense for limitation or other purposes. Assumes the base offense carries a fine that the court may impose (fineAvailable). A failed test leaves other grounds open.",
+  "facts": {
+    "continuingOffense": "Bool",
+    "fineAvailable": "Bool",
+    "daysPersisting": "Nat"
+  },
+  "when": "continuingOffense and fineAvailable and daysPersisting >= 1",
+  "requires": "fineAvailable",
+  "examples": [
+    {
+      "input": {
+        "continuingOffense": true,
+        "fineAvailable": true,
+        "daysPersisting": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingOffense": false,
+        "fineAvailable": true,
+        "daysPersisting": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "fineAvailable": false,
+        "daysPersisting": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "fineAvailable": true,
+        "daysPersisting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "fineAvailable": true,
+        "daysPersisting": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "fineAvailable": false,
+        "daysPersisting": 0
+      },
+      "supports": false
+    }
+  ]
+}
