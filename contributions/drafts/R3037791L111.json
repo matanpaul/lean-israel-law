@@ -1,0 +1,63 @@
+{
+  "source": "R3037791L111:dffd408893b4652450f95795ce91dc96b80a3d658eef14670d948ad131284de5",
+  "quote": "תקופת ההתיישנות של תביעה בתובענה שהגיש נפגע, בשל עובדות המהוות עבירה כמפורט להלן שבוצעה בו, נגד הפוגע בו שהוגש נגדו כתב אישום בעבירה כאמור, לא תסתיים לפני שעברה שנה מהיום שבו פסק הדין בהליך הפלילי הפך לחלוט",
+  "effect": "The limitation period for this victim's claim cannot end before one year after the criminal judgment becomes final.",
+  "limits": "Models the floor only, not the full limitation period, which is set by other sections. Treats the covered-offense list (§368ג, §§345, 346(a), 348(a),(b),(c1),(d), 351 Penal Law, and §75 Military Justice Law) as one Bool, and omits the definition of responsible adult in §18א(b). Assumes the claim is brought by the victim against the person indicted for the covered offense, with the facts constituting the offense committed against the claimant. Does not address cases with no indictment, acquittal, or a judgment that never becomes final, and does not resolve what 'final' (חלוט) means in procedure. Based on the 2026 pinned text, with amendments by 2007, 2023 and 2025 not checked against other versions.",
+  "facts": {
+    "victimClaim": "Bool",
+    "offenderIndicted": "Bool",
+    "coveredOffense": "Bool"
+  },
+  "when": "victimClaim and offenderIndicted and coveredOffense",
+  "requires": "offenderIndicted",
+  "examples": [
+    {
+      "input": {
+        "victimClaim": true,
+        "offenderIndicted": true,
+        "coveredOffense": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "victimClaim": false,
+        "offenderIndicted": true,
+        "coveredOffense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimClaim": true,
+        "offenderIndicted": false,
+        "coveredOffense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimClaim": true,
+        "offenderIndicted": true,
+        "coveredOffense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimClaim": false,
+        "offenderIndicted": false,
+        "coveredOffense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimClaim": true,
+        "offenderIndicted": false,
+        "coveredOffense": false
+      },
+      "supports": false
+    }
+  ]
+}
