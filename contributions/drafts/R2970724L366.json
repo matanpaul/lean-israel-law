@@ -1,0 +1,87 @@
+{
+  "source": "R2970724L366:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "תיקון המצריך עבודות בניה יסודיות והוא דרוש למניעת סכנת חיים, הרשות בידי הדייר לעשותו, ובלבד שיודיע בכתב לבעל הבית, אם מענו ידוע, תוך זמן סביר לפני עשיית התיקון, על כוונתו לעשותו, ושיעשה אותו לפי דיני הבניה.",
+  "effect": "The tenant may carry out this life-safety structural repair himself.",
+  "limits": "Models only the permission in subsection (a). Assumes the tenancy falls under the Act's scope (section 1 not checked). Notice rule: written notice is required only if the landlord's address is known, and it must be given within a reasonable time before the work. 'Reasonable time' is not quantified, so the timing fact is a judgment call. 'Life danger' (סכנת חיים) and 'structural work' (עבודות בניה יסודיות) are legal thresholds applied by the user as facts, not computed. Assumes the work complies with building regulations (דיני הבניה); the model does not check that compliance. Omits subsection (b), under which the court may order the landlord to refund part of the cost, and subsection (c), which allows the tenant to request a building permit and enter premises despite any other statute. The rule is a permission against the landlord and creates no duty to repair. Does not address whether the landlord may dispute the danger or the cost after the fact. Source is a consolidated Wikisource text, not the official Reshumot publication.",
+  "facts": {
+    "structuralRepair": "Bool",
+    "lifeDangerRepair": "Bool",
+    "buildingRulesFollowed": "Bool",
+    "landlordAddressKnown": "Bool",
+    "writtenNoticeInTime": "Bool"
+  },
+  "when": "structuralRepair and lifeDangerRepair and buildingRulesFollowed and (not landlordAddressKnown or writtenNoticeInTime)",
+  "requires": "structuralRepair and lifeDangerRepair",
+  "examples": [
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": true,
+        "writtenNoticeInTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": false,
+        "writtenNoticeInTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": true,
+        "writtenNoticeInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": false,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": true,
+        "writtenNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralRepair": false,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": true,
+        "writtenNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": false,
+        "landlordAddressKnown": true,
+        "writtenNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralRepair": true,
+        "lifeDangerRepair": true,
+        "buildingRulesFollowed": true,
+        "landlordAddressKnown": false,
+        "writtenNoticeInTime": true
+      },
+      "supports": true
+    }
+  ]
+}
