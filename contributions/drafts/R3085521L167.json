@@ -1,0 +1,87 @@
+{
+  "source": "R3085521L167:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "כל קבוצת אנשים הרשומה בפנקס בוחרים של אזור והמונה שני אחוזים לפחות ממספר בעלי זכות הבחירה באזור אך לא פחות מחמישה אנשים, רשאית להגיש רשימת מועמדים בבחירות לנציגי אותו אזור במועצה",
+  "effect": "A group registered on the region's voter register that reaches both the 2% and the five-person thresholds may file a candidate list for the region's council seats.",
+  "limits": "Reads 'at least 2% of the region's voters, but not fewer than five persons' as the larger of the two thresholds. Assumes 'registered' means the group's members appear on the regional voter register. Rounding of the 2% figure is not stated in this passage. The filing procedure is in chapter 15, which is not formalized here, so signature, deadline and validity rules are omitted. Covers council elections for regional councils only, not the direct election of the head of council (§24-27). A failed test leaves other grounds open.",
+  "facts": {
+    "groupOnRegister": "Bool",
+    "groupSize": "Nat",
+    "regionVoters": "Nat"
+  },
+  "when": "groupOnRegister and groupSize >= 5 and groupSize * 100 >= regionVoters * 2 and groupSize <= regionVoters",
+  "requires": "regionVoters > 0",
+  "examples": [
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 5,
+        "regionVoters": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 4,
+        "regionVoters": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 6,
+        "regionVoters": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 5,
+        "regionVoters": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupOnRegister": false,
+        "groupSize": 5,
+        "regionVoters": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 10,
+        "regionVoters": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 200,
+        "regionVoters": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 199,
+        "regionVoters": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupOnRegister": true,
+        "groupSize": 5,
+        "regionVoters": 5
+      },
+      "supports": true
+    }
+  ]
+}
