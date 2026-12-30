@@ -1,0 +1,70 @@
+{
+  "source": "R3099028L2212:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "הוסכם בהסכם התקשרות על תשלום לשיעורין בעבור ציוד קצה שרכש המנוי מספק מורשה או ממפעיל רט״ן, וביטל המנוי את הסכם ההתקשרות, לא יהיה רשאי הספק המורשה או מפעיל הרט״ן, לפי העניין, להעמיד לפירעון מיידי את יתרת התשלומים של המנוי בעבור ציוד הקצה שרכש כאמור",
+  "effect": "The supplier or operator may not demand immediate payment of the remaining equipment installments after the subscriber cancels the service agreement.",
+  "limits": "Applies only where the installment payment for end-user equipment was agreed inside the service agreement and the equipment was bought from an authorized supplier or RETN operator. Treats the subscriber's termination as the cancellation the text describes; does not assess whether the termination was lawful. Does not cover collection of installments as they fall due, nor other remedies such as suing for debt. Section 51ג(ב) refers to collecting the equipment balance 'as stated in section 51ה', which may permit some collection; that reading is unresolved here. The definitions in section 51ד(א) are assumed, not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "installmentPlanInServiceAgreement": "Bool",
+    "equipmentBoughtFromLicensee": "Bool",
+    "subscriberCancelledService": "Bool",
+    "remainingInstallments": "Nat"
+  },
+  "when": "installmentPlanInServiceAgreement and equipmentBoughtFromLicensee and subscriberCancelledService and remainingInstallments > 0",
+  "requires": "remainingInstallments > 0",
+  "examples": [
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": true,
+        "equipmentBoughtFromLicensee": true,
+        "subscriberCancelledService": true,
+        "remainingInstallments": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": true,
+        "equipmentBoughtFromLicensee": true,
+        "subscriberCancelledService": true,
+        "remainingInstallments": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": false,
+        "equipmentBoughtFromLicensee": true,
+        "subscriberCancelledService": true,
+        "remainingInstallments": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": true,
+        "equipmentBoughtFromLicensee": false,
+        "subscriberCancelledService": true,
+        "remainingInstallments": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": true,
+        "equipmentBoughtFromLicensee": true,
+        "subscriberCancelledService": false,
+        "remainingInstallments": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentPlanInServiceAgreement": true,
+        "equipmentBoughtFromLicensee": true,
+        "subscriberCancelledService": true,
+        "remainingInstallments": 0
+      },
+      "supports": false
+    }
+  ]
+}
