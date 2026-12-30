@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1698:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "שילמו הבעלים מראש את מלוא ההוצאות כאמור, לא יחוייבו בהוצאות נוספות כלשהן שיהיו לעיריה בגין סלילת המדרכה.",
+  "effect": "Owners who prepaid the full estimated paving cost owe no further paving expenses for that sidewalk.",
+  "limits": "Applies only where the municipality decided to pave and charge owners under subsection (ג), and owners were notified and given the choice of advance payment. Does not decide whether owners owe other levies, such as the self-paving duty in (א)(1) or the levy in (א)(3). Reads 'כאמור' as referring to the full estimated cost in the decision and notice. Assumes the advance equals or exceeds the estimate that was notified. Does not address refunds of an unused advance, which subsection (ב) covers only for a sidewalk not paved within one year. Based on a Wikisource transcription of the consolidated text, not the official Reshumot publication. Not legal advice.",
+  "facts": {
+    "chargedByMunicipality": "Bool",
+    "choiceOfferedToOwners": "Bool",
+    "advancePaid": "Nat",
+    "estimatedCost": "Nat"
+  },
+  "when": "chargedByMunicipality and choiceOfferedToOwners and estimatedCost > 0 and advancePaid >= estimatedCost",
+  "requires": "advancePaid > 0",
+  "examples": [
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 100,
+        "estimatedCost": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 99,
+        "estimatedCost": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 150,
+        "estimatedCost": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedByMunicipality": false,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 100,
+        "estimatedCost": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": false,
+        "advancePaid": 100,
+        "estimatedCost": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 0,
+        "estimatedCost": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMunicipality": true,
+        "choiceOfferedToOwners": true,
+        "advancePaid": 60,
+        "estimatedCost": 100
+      },
+      "supports": false
+    }
+  ]
+}
