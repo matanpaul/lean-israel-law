@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L812:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשאי הוא להטיל על החייב הגבלה כמפורט להלן, אחת או יותר",
+  "effect": "The registrar may impose one or more restrictions on the debtor when the section 66B conditions are met, the registrar is satisfied the restriction is justified, and a judgment debt exists.",
+  "limits": "Discretionary power, not a duty: the passage says the registrar may impose restrictions, so this draft supports only that the power exists. The section 66B conditions are not encoded; they are reduced to the external flag conditionsMet, which must be judged by hand (including the 500 and 2,500 NIS thresholds in 66B(a)(1) and (a)(3) and the maintenance route in 66B(a)(2)). The flag justified stands for the registrar's own conclusion that the restriction is justified given the harm to the debtor and other enforcement steps. judgmentDebtNis > 0 is a proxy for the debt requirement, since 66B(a)(2) sets no amount threshold. Not modeled: whether the restriction is on the registrar's own initiative or at a creditor's request; the choice among the restrictions in paragraphs (1) to (5) and their specific carve-outs (health exception in (1) and (2), the card-service rules in (4)); the duration and conditions the registrar sets; and the carve-outs for debit and credit cards in 66A1, which the passage incorporates by reference. The text cross-references 66(a)(4), which may be a typo for 66A(4). The draft relies on a Wikisource revision and may not match the current consolidated statute.",
+  "facts": {
+    "conditionsMet": "Bool",
+    "justified": "Bool",
+    "judgmentDebtNis": "Nat"
+  },
+  "when": "conditionsMet and justified and judgmentDebtNis > 0",
+  "requires": "judgmentDebtNis > 0",
+  "examples": [
+    {
+      "input": {
+        "conditionsMet": true,
+        "justified": true,
+        "judgmentDebtNis": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionsMet": false,
+        "justified": true,
+        "judgmentDebtNis": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsMet": true,
+        "justified": false,
+        "judgmentDebtNis": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsMet": true,
+        "justified": true,
+        "judgmentDebtNis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsMet": true,
+        "justified": true,
+        "judgmentDebtNis": 2600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionsMet": false,
+        "justified": false,
+        "judgmentDebtNis": 0
+      },
+      "supports": false
+    }
+  ]
+}
