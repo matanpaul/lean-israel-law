@@ -1,0 +1,95 @@
+{
+  "source": "R3088227L2216:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "קיבלה חברה החלטה על פירוק מרצון, יודיע על כך הנאמן, בכתב, לנושים הידועים לו, ובכלל זה לנושים שהחוב כלפיהם שנוי במחלוקת, בתוך 21 ימים מיום קבלת ההחלטה.",
+  "effect": "על הנאמן להודיע לנושה בכתב על הפירוק מרצון, בתוך 21 ימים מיום קבלת ההחלטה.",
+  "limits": "windingResolution מציין שהחברה קיבלה החלטה על פירוק מרצון. knownCreditor מציין שהנאמן יודע על הנושה. החוב כלפי הנושה: undisputedDebt אינו שנוי במחלוקת, או disputedDebt שנוי במחלוקת; די באחד. alreadyNotified מציין שההודעה כבר נמסרה לנושה בכתב. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "windingResolution": "Bool",
+    "knownCreditor": "Bool",
+    "undisputedDebt": "Bool",
+    "disputedDebt": "Bool",
+    "alreadyNotified": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "windingResolution and knownCreditor and (undisputedDebt or disputedDebt) and not alreadyNotified and not otherArrangement",
+  "requires": "windingResolution",
+  "examples": [
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": true,
+        "undisputedDebt": true,
+        "disputedDebt": false,
+        "alreadyNotified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windingResolution": false,
+        "knownCreditor": true,
+        "undisputedDebt": true,
+        "disputedDebt": false,
+        "alreadyNotified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": false,
+        "undisputedDebt": true,
+        "disputedDebt": false,
+        "alreadyNotified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": true,
+        "undisputedDebt": true,
+        "disputedDebt": false,
+        "alreadyNotified": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": true,
+        "undisputedDebt": true,
+        "disputedDebt": false,
+        "alreadyNotified": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": true,
+        "undisputedDebt": false,
+        "disputedDebt": false,
+        "alreadyNotified": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingResolution": true,
+        "knownCreditor": true,
+        "undisputedDebt": false,
+        "disputedDebt": true,
+        "alreadyNotified": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
