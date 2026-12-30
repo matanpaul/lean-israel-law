@@ -1,0 +1,95 @@
+{
+  "source": "R3099011L853:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "והוא חייב לקרוא לישיבה על פי החלטת הועדה או על פי בקשת שליש חבריה",
+  "effect": "The committee chair must convene a meeting when at least one third of the committee's members request it.",
+  "limits": "Applies to a committee of the council (ועדה של המועצה). Assumes the chair is in office and the request concerns a meeting the committee can hold. 'שליש חבריה' is read as one third of the committee's members, with the count taken against all members, not those present. Whether the request must be in writing, and how fractions are rounded, is not stated and is handled here by requiring requesting * 3 >= members. The clause also lists other triggers (committee decision, council request, mayor request), which this rule does not model. Section 166(אא) on mandatory committees and the chair's duty to convene, and any rule in another statute that overrides the committee's own procedure under 166(ב), are omitted. A failed test leaves other grounds open. The input requestingMembers is part of members. A larger value is rejected as inconsistent.",
+  "facts": {
+    "committeeOfCouncil": "Bool",
+    "members": "Nat",
+    "requestingMembers": "Nat"
+  },
+  "when": "committeeOfCouncil and members > 0 and requestingMembers * 3 >= members and requestingMembers <= members",
+  "requires": "requestingMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 6,
+        "requestingMembers": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 6,
+        "requestingMembers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 7,
+        "requestingMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 7,
+        "requestingMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 3,
+        "requestingMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 4,
+        "requestingMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 0,
+        "requestingMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeOfCouncil": false,
+        "members": 6,
+        "requestingMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 6,
+        "requestingMembers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeOfCouncil": true,
+        "members": 6,
+        "requestingMembers": 7
+      },
+      "supports": false
+    }
+  ]
+}
