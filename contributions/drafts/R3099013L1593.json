@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L1593:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "אין לבצע צו להוצאת מעוקלים מחצרים, אם במקום נמצא קטין שטרם מלאו לו 16 שנים, ולא נמצא עמו הורהו או אדם בגיר אחר שנחזה להיות אחראי עליו, זולת אם קבע רשם ההוצאה לפועל כי בשים לב לנסיבות לא ניתן לבצע את הצו בדרך אחרת.",
+  "effect": "The order to remove seized goods from the premises may not be executed.",
+  "limits": "Covers only the removal of seized goods (מעוקלים) from premises under a removal order. Does not govern other enforcement steps, entry under §79(a), or liability under §79(b). Assumes the minor's presence and the minor's age (under 16) are known or established; the text gives no rule on proving age. Whether a person is a responsible adult (אדם בגיר שנחזה להיות אחראי עליו) is read as an appearance test; the text does not define it further. The registrar's determination is treated as already made and as a complete override; the text does not say how, when, or whether it may be made after an attempted execution. Other laws restricting execution are not considered. Booleans simplify the age condition; the boundary at 16 is taken as stated.",
+  "facts": {
+    "removalOrder": "Bool",
+    "minorUnder16Present": "Bool",
+    "responsibleAdultPresent": "Bool",
+    "registrarOverride": "Bool"
+  },
+  "when": "removalOrder and minorUnder16Present and not responsibleAdultPresent and not registrarOverride",
+  "requires": "removalOrder",
+  "examples": [
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": true,
+        "responsibleAdultPresent": false,
+        "registrarOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": true,
+        "responsibleAdultPresent": true,
+        "registrarOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": true,
+        "responsibleAdultPresent": false,
+        "registrarOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": false,
+        "responsibleAdultPresent": false,
+        "registrarOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removalOrder": false,
+        "minorUnder16Present": true,
+        "responsibleAdultPresent": false,
+        "registrarOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": true,
+        "responsibleAdultPresent": true,
+        "registrarOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "removalOrder": true,
+        "minorUnder16Present": false,
+        "responsibleAdultPresent": true,
+        "registrarOverride": false
+      },
+      "supports": false
+    }
+  ]
+}
