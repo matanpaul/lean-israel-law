@@ -1,0 +1,71 @@
+{
+  "source": "R3099028L1390:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "ולפי פרסומי הלמ״ס השתנו גבולות האזור הסטטיסטי או שהאזור פוצל לכמה אזורים סטטיסטיים, תחול חובת הפריסה בהתאם לרישיון או להוראת המינהל, על אותו אזור לפי הגבולות החדשים או על כל האזורים שפוצלו, לפי העניין",
+  "effect": "A coverage duty fixed for a statistical area follows that area's changed boundaries, or the split areas, under CBS publications, absent a ministerial deviation.",
+  "limits": "Models only the case where the duty was fixed under §14ב(ב), §14ד(ו) or §14ה(ג) and CBS publications changed the boundaries or split the area. The duty was assumed to be fixed for the area in question; the rule does not say what the new duty content is. The 'as applicable' choice between the same area (new boundaries) and all split areas is not modeled. The §14ו(ג) ministerial deviation is reduced to a single Bool and its own conditions (reduced area, knock-on change, non-overlapping split area) are not modeled. The sentence does not address areas whose boundaries did not change. The rules of §14ב, §14ד and §14ה were not read and may add conditions. A failed test leaves other grounds open.",
+  "facts": {
+    "dutySetForArea": "Bool",
+    "boundariesChanged": "Bool",
+    "ministerDeviation": "Bool"
+  },
+  "when": "dutySetForArea and boundariesChanged and not ministerDeviation",
+  "requires": "boundariesChanged",
+  "examples": [
+    {
+      "input": {
+        "dutySetForArea": true,
+        "boundariesChanged": true,
+        "ministerDeviation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutySetForArea": false,
+        "boundariesChanged": true,
+        "ministerDeviation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutySetForArea": true,
+        "boundariesChanged": false,
+        "ministerDeviation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutySetForArea": true,
+        "boundariesChanged": true,
+        "ministerDeviation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutySetForArea": true,
+        "boundariesChanged": true,
+        "ministerDeviation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutySetForArea": false,
+        "boundariesChanged": false,
+        "ministerDeviation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutySetForArea": true,
+        "boundariesChanged": false,
+        "ministerDeviation": true
+      },
+      "supports": false
+    }
+  ]
+}
