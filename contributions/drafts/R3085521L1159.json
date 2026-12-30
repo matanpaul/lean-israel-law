@@ -1,0 +1,150 @@
+{
+  "source": "R3085521L1159:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "(א) קבע מנהל הבחירות שרשימת מועמדים או הצעת מועמד הוגשה שלא בהתאם להוראות [[סימן זה]], אולם לא נמצא ברשימה או בהצעה פגם מן הפגמים האמורים [[בסעיף 161]], יודיע מנהל הבחירות, בכתב, לבא כוח הרשימה או ההצעה ולממלאי מקומם, לא יאוחר מהיום ה-30 שלפני יום הבחירות, כי קיים ליקוי ברשימה או בהצעה וכי הם רשאים לתקנו לא יאוחר מהיום ה-28 שלפני יום הבחירות; מנהל הבחירות יפרט בהודעתו את מהות הליקוי; נגע הליקוי למועמד, ישלח מנהל הבחירות גם לו העתק מההודעה ואף המועמד האמור יהיה רשאי לתקן את הליקוי.",
+  "effect": "רשאי האדם לתקן את הליקוי ברשימה או בהצעה.",
+  "limits": "submittedOnTime מציין שרשימת המועמדים או הצעת המועמד הוגשה במועד. foundDefective מציין שמנהל הבחירות קבע שהיא הוגשה שלא בהתאם להוראות הסימן. clearOf161 מציין שמנהל הבחירות בדק ולא מצא בה פגם מן הפגמים האמורים בסעיף 161. daysBefore הוא מספר הימים שבין התיקון ליום הבחירות. המתקן: listAgent בא כוח הרשימה או ההצעה, deputyAgent ממלא מקומו, או concernedCandidate המועמד שהליקוי נוגע לו; די באחד. פסילת חתימות וסירוב לכינוי או לסימון, לפי סעיפים קטנים (ב) ו-(ג), אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "submittedOnTime": "Bool",
+    "foundDefective": "Bool",
+    "clearOf161": "Bool",
+    "listAgent": "Bool",
+    "deputyAgent": "Bool",
+    "concernedCandidate": "Bool",
+    "daysBefore": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "submittedOnTime and foundDefective and clearOf161 and ((listAgent or deputyAgent or concernedCandidate) and (daysBefore >= 28)) and not otherArrangement",
+  "requires": "submittedOnTime",
+  "examples": [
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnTime": false,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": false,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": false,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": false,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": false,
+        "deputyAgent": true,
+        "concernedCandidate": false,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": false,
+        "deputyAgent": false,
+        "concernedCandidate": true,
+        "daysBefore": 29,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 28,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnTime": true,
+        "foundDefective": true,
+        "clearOf161": true,
+        "listAgent": true,
+        "deputyAgent": false,
+        "concernedCandidate": false,
+        "daysBefore": 27,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
