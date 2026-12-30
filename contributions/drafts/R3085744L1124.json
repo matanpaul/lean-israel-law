@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L1124:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "המועד שבו קרן מחקה שהיא קרן פתוחה תהפוך לקרן סל לפי הוראות סעיף קטן (ה) לא יקדם לתום 14 ימים מהיום שבו הגיש מנהל הקרן את הדוח כאמור בסעיף קטן (ה)(2).",
+  "effect": "A conversion of an open index fund into an ETF under subsection (ה) that takes effect less than 14 days after the (ה)(2) report was filed is premature.",
+  "limits": "Reads the source's 'לא יקדם' as 'לא יוקדם' (apparent typo); the quote is kept verbatim. Counts 14 whole calendar days from the filing date of the (ה)(2) report. The day-counting convention ('מהיום') is not resolved, so the boundary day is uncertain; examples follow the plain reading that 14 days must fully elapse. Models only this timing constraint. Ignores the (ה)(1) prospectus, the (ה)(3) notice to unitholders, the content the Authority requires in the report, and the general court-approval route in subsections (א) to (ד). Assumes the fund is an open index fund converting under (ה). An unfiled report is treated as outside this rule, since other rules block the conversion. A failed test leaves other grounds open.",
+  "facts": {
+    "mahkehConversion": "Bool",
+    "reportFiled": "Bool",
+    "daysSinceReport": "Nat"
+  },
+  "when": "mahkehConversion and reportFiled and daysSinceReport < 14",
+  "requires": "reportFiled",
+  "examples": [
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": true,
+        "daysSinceReport": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": true,
+        "daysSinceReport": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": true,
+        "daysSinceReport": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": true,
+        "daysSinceReport": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": true,
+        "daysSinceReport": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mahkehConversion": false,
+        "reportFiled": true,
+        "daysSinceReport": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mahkehConversion": true,
+        "reportFiled": false,
+        "daysSinceReport": 5
+      },
+      "supports": false
+    }
+  ]
+}
