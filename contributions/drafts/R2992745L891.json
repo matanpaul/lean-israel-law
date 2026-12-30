@@ -1,0 +1,55 @@
+{
+  "source": "R2992745L891:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "המזייף רשימת בוחרים שנמסרה על ידי השר למנהל הבחירות או שנמסרה על ידי מנהל הבחירות לועדת קלפי",
+  "effect": "A forged voter list delivered in the official chain, by a person outside the listed roles, carries up to seven years imprisonment.",
+  "limits": "Forgery is taken in its ordinary sense; the Penal Law definition of forgery is not checked. The delivery chain (minister to election manager, or election manager to polling committee) is treated as one input, without modelling each step. The rule covers forgery only; altering or destroying such a list is omitted. The aggravated fourteen-year clause for committee members, candidate-list representatives, observers, and polling-station order keepers is excluded by the not-listed-role condition, not modelled. The alternative fine of 10,000 lira is omitted, and the amount is historical and not inflation-adjusted. The draft reads the pinned amendment (תשס\"ג-4) and does not check later amendments or the interaction with section 86 or general penal provisions. Assumes the list was actually delivered as described. A failed test leaves other grounds open.",
+  "facts": {
+    "forgedVoterList": "Bool",
+    "deliveredInOfficialChain": "Bool",
+    "offenderInListedRole": "Bool"
+  },
+  "when": "forgedVoterList and deliveredInOfficialChain and not offenderInListedRole",
+  "requires": "forgedVoterList",
+  "examples": [
+    {
+      "input": {
+        "forgedVoterList": true,
+        "deliveredInOfficialChain": true,
+        "offenderInListedRole": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forgedVoterList": false,
+        "deliveredInOfficialChain": true,
+        "offenderInListedRole": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forgedVoterList": true,
+        "deliveredInOfficialChain": false,
+        "offenderInListedRole": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forgedVoterList": true,
+        "deliveredInOfficialChain": true,
+        "offenderInListedRole": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forgedVoterList": true,
+        "deliveredInOfficialChain": false,
+        "offenderInListedRole": true
+      },
+      "supports": false
+    }
+  ]
+}
