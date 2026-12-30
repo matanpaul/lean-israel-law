@@ -1,0 +1,187 @@
+{
+  "source": "R2991092L640:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "(א1) היה השינוי במספר המניות בהון המונפק נמוך מ-1% מההון המונפק של התאגיד, ייעשה הדיווח בדרך של דוח מרכז שיוגש בין ה-1 ל-5 בכל חודש שלאחר החודש שבו חל השינוי כאמור (בתקנה זו - דוח מרכז); בדוח המרכז יובאו הפרטים לגבי כל שינוי בנפרד; ואולם במקרים אלה יוגש הדוח במועדים הקבועים [[בתקנה 30]], גם אם טרם הגיע המועד להגשת הדוח המרכז הזה:\n:: (1) השינוי המצטבר מאז הגשת הדוח המרכז הקודם הגיע כדי 1% מההון המונפק של התאגיד;\n:: (2) חל מועד קובע שלגביו נדרש אישור בעלות כמשמעו [[בתקנות החברות (הוכחת בעלות במניה לצורך הצבעה באסיפה כללית), התש\"ס-2000]], או מועד קובע לענין זכאות לריבית, פדיון, דיבידנד, זכויות, הטבה או כל זכות אחרת;\n:: (3) סך השינוי המצטבר בהון החברה בעקבות הגדלת ההון המונפק או הקטנתו מאז הגשת הדוח המרכזי הקודם הגיע כדי מיליון שקלים חדשים.",
+  "effect": "הדיווח על השינוי ייעשה בדוח מרכז, שיוגש בין ה-1 ל-5 בחודש שלאחר החודש שבו חל השינוי.",
+  "limits": "issuedCapitalChanged מציין שחל שינוי בהון המונפק של תאגיד החייב בדוחות מיידיים. changedShares הוא מספר המניות שבהן השתנה ההון המונפק בשינוי הנבדק. issuedShares הוא מספר המניות בהון המונפק. cumulativeShares הוא סכום השינויים במספר המניות מאז הדוח המרכז הקודם, כולל השינוי הנבדק ובלי לקזז עליות כנגד ירידות. cumulativeCapital הוא סך השינוי המצטבר בהון החברה מאז אותו דוח בשל הגדלת ההון המונפק או הקטנתו, בשקלים חדשים. recordDateOccurred מציין שלפני הגשת הדוח המרכז חל מועד קובע כאמור בתקנה 31(א1)(2). כל הנתונים נבדקים במועד הגשת הדוח המרכז. מניות רדומות, תעודות התחייבות וכתבי אופציה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "issuedCapitalChanged": "Bool",
+    "changedShares": "Nat",
+    "issuedShares": "Nat",
+    "cumulativeShares": "Nat",
+    "cumulativeCapital": "Nat",
+    "recordDateOccurred": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "issuedCapitalChanged and (changedShares >= 1 and changedShares <= cumulativeShares and changedShares * 100 < issuedShares and cumulativeShares * 100 < issuedShares and cumulativeCapital < 1000000) and not recordDateOccurred and not otherArrangement",
+  "requires": "issuedCapitalChanged",
+  "examples": [
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": false,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 0,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 1,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 900,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 901,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 999,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 1000,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 1000,
+        "issuedShares": 100000,
+        "cumulativeShares": 1000,
+        "cumulativeCapital": 900000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 0,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 999999,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedCapitalChanged": true,
+        "changedShares": 500,
+        "issuedShares": 100000,
+        "cumulativeShares": 900,
+        "cumulativeCapital": 1000000,
+        "recordDateOccurred": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
