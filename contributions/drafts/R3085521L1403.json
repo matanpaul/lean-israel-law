@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L1403:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "במעמד ספירת הקולות רשאים להימצא במקום הקלפי רק המנויים [[בסעיף 193(א)]], למעט בוחרים.",
+  "effect": "A person outside the listed categories or attending only as a voter may not be present at the polling station while votes are counted.",
+  "limits": "Only the text of section 199 is pinned; section 193(a), which defines the listed persons, is not in this draft, so the rule's reach depends on that list being read correctly. Treats 'במקום הקלפי' as the polling station and the counting as the period of section 198 counting. solelyAsVoter means the only claimed basis is attendance as a voter. A person who also holds a distinct role in section 193(a) is assessed in that role. The rule leaves such cases open. Does not state consequences of a breach, who enforces the rule, or whether the election committee may admit others by its own decision. Does not address amendments beyond the revision markers in the heading. A failed test leaves other grounds open.",
+  "facts": {
+    "countingInProgress": "Bool",
+    "atPollingStation": "Bool",
+    "listedIn193a": "Bool",
+    "solelyAsVoter": "Bool"
+  },
+  "when": "countingInProgress and atPollingStation and (not listedIn193a or solelyAsVoter)",
+  "requires": "countingInProgress",
+  "examples": [
+    {
+      "input": {
+        "countingInProgress": true,
+        "atPollingStation": true,
+        "listedIn193a": false,
+        "solelyAsVoter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "countingInProgress": true,
+        "atPollingStation": true,
+        "listedIn193a": false,
+        "solelyAsVoter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "countingInProgress": true,
+        "atPollingStation": true,
+        "listedIn193a": true,
+        "solelyAsVoter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countingInProgress": true,
+        "atPollingStation": true,
+        "listedIn193a": true,
+        "solelyAsVoter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "countingInProgress": false,
+        "atPollingStation": true,
+        "listedIn193a": false,
+        "solelyAsVoter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countingInProgress": true,
+        "atPollingStation": false,
+        "listedIn193a": false,
+        "solelyAsVoter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countingInProgress": false,
+        "atPollingStation": true,
+        "listedIn193a": false,
+        "solelyAsVoter": true
+      },
+      "supports": false
+    }
+  ]
+}
