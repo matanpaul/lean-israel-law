@@ -1,0 +1,87 @@
+{
+  "source": "R3079007L626:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "לא יקבל על עצמו את הייצוג אלא אם כן ההליך הוא הליך קשור להליך קודם שבו ייצג עורך הדין את אותו צד או שבית המשפט התיר את הייצוג לפי בקשה שהגיש עורך הדין",
+  "effect": "The lawyer may not accept this court representation.",
+  "limits": "Covers only the prohibition in subsection (א) first clause, triggered by ground (1) (family or close relationship between the assigned judge and the lawyer). Ground (2) (material financial or personal interest) is not modeled. 'Close relationship' (קירבה ממשית אחרת) is reduced to the single Bool familyTie, which assumes the relationship qualifies. The lawyer's 'reasonable basis to believe' (יסוד להניח) is taken as the Bool reasonToExpectRecusal. The court is assumed to be a 'בית משפט' as defined in subsection (ב), including labor, military, rabbinic, Sharia and Druze courts. The exceptions are modeled as relatedProceeding (ההליך קשור להליך קודם) and courtPermitted (court allowed the representation on the lawyer's request). The effect is only the ethical prohibition; disciplinary consequences, §53A and other rules, and how a court assesses disqualification are not modeled. Whether the judge would in fact be disqualified is assumed, not tested.",
+  "facts": {
+    "familyTie": "Bool",
+    "reasonToExpectRecusal": "Bool",
+    "courtProceeding": "Bool",
+    "relatedProceeding": "Bool",
+    "courtPermitted": "Bool"
+  },
+  "when": "familyTie and reasonToExpectRecusal and courtProceeding and not relatedProceeding and not courtPermitted",
+  "requires": "courtProceeding",
+  "examples": [
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": true,
+        "relatedProceeding": false,
+        "courtPermitted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": true,
+        "relatedProceeding": true,
+        "courtPermitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": true,
+        "relatedProceeding": false,
+        "courtPermitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": true,
+        "relatedProceeding": true,
+        "courtPermitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyTie": false,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": true,
+        "relatedProceeding": false,
+        "courtPermitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": false,
+        "courtProceeding": true,
+        "relatedProceeding": false,
+        "courtPermitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyTie": true,
+        "reasonToExpectRecusal": true,
+        "courtProceeding": false,
+        "relatedProceeding": false,
+        "courtPermitted": false
+      },
+      "supports": false
+    }
+  ]
+}
