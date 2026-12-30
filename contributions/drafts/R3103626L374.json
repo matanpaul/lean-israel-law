@@ -1,0 +1,63 @@
+{
+  "source": "R3103626L374:4f985e14e3c9e431b5f255a5f06b104929b960344241b3775b1f85ee56253a9b",
+  "quote": "ליתן פסק דין במעמד צד אחד למחיקת תובענה או בקשה כשהתובע או המבקש אינו מתייצב לדיון, למעט בהליך של סכסוך קיבוצי",
+  "effect": "The court may give a one-sided judgment deleting the claim or application when the plaintiff or applicant fails to attend the hearing.",
+  "limits": "Grants a power (may), not a duty. Covers only the case where the claimant or applicant is absent from the hearing; the respondent's presence is not modeled. Collective dispute proceedings are excluded and modeled as a Bool, but the definition of collective dispute is not formalized. Claims and applications are treated alike. Assumes the hearing was duly summoned and that the claim is still pending. Does not model whether absence was excused, whether the claimant was properly notified, or any later setting aside of the judgment (see item 6 of the same schedule). Does not cover voluntary deletion on the claimant's request (item 8). The schedule's path cites sections 18(ד), 18(ו) and 20(ב); which judicial officer holds this power under those sections is an unresolved reading and is not modeled. Attendance is read as presence at the hearing; whether appearance through counsel counts is not resolved by this passage alone.",
+  "facts": {
+    "claimPending": "Bool",
+    "plaintiffAbsent": "Bool",
+    "collectiveDispute": "Bool"
+  },
+  "when": "claimPending and plaintiffAbsent and not collectiveDispute",
+  "requires": "claimPending",
+  "examples": [
+    {
+      "input": {
+        "claimPending": true,
+        "plaintiffAbsent": true,
+        "collectiveDispute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "plaintiffAbsent": false,
+        "collectiveDispute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "plaintiffAbsent": true,
+        "collectiveDispute": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": false,
+        "plaintiffAbsent": true,
+        "collectiveDispute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": false,
+        "plaintiffAbsent": false,
+        "collectiveDispute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "plaintiffAbsent": false,
+        "collectiveDispute": true
+      },
+      "supports": false
+    }
+  ]
+}
