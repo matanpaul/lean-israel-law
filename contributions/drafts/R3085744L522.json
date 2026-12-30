@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L522:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "בקרן סגורה שאינה קרן סל תחל התקופה בתום שבעה ימים מתאריך התשקיף, ותסתיים לא יאוחר מחודש לאחר התאריך האמור.",
+  "effect": "For a closed fund that is not an ETF, the offer period ends no later than one month after the prospectus date.",
+  "limits": "Covers only the end bound of §32(a)(3). Does not cover the start rule (begins seven days after the prospectus date) or §32(c), which bars offering units outside the period. 'Month' is read as a calendar month and modeled as whole months elapsed, so the day-level boundary is unresolved. 'Closed fund that is not an ETF' relies on the definitions in §1, which are not in this passage; closedNonEtf is treated as an external judgment. §32(b) lets the Authority chairman extend the period by up to six months on the manager's request, so the effect does not hold where that extension was granted. The rule is silent on prospectusDated; it is required because the period is measured from the prospectus date. A failed test leaves other grounds open.",
+  "facts": {
+    "closedNonEtf": "Bool",
+    "prospectusDated": "Bool",
+    "monthsToEnd": "Nat"
+  },
+  "when": "closedNonEtf and prospectusDated and monthsToEnd <= 1",
+  "requires": "prospectusDated",
+  "examples": [
+    {
+      "input": {
+        "closedNonEtf": true,
+        "prospectusDated": true,
+        "monthsToEnd": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedNonEtf": true,
+        "prospectusDated": true,
+        "monthsToEnd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedNonEtf": true,
+        "prospectusDated": true,
+        "monthsToEnd": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedNonEtf": true,
+        "prospectusDated": false,
+        "monthsToEnd": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedNonEtf": false,
+        "prospectusDated": true,
+        "monthsToEnd": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedNonEtf": false,
+        "prospectusDated": true,
+        "monthsToEnd": 3
+      },
+      "supports": false
+    }
+  ]
+}
