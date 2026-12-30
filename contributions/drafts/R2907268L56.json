@@ -1,0 +1,63 @@
+{
+  "source": "R2907268L56:7ecb010b10c2ce2d67eac9ff4a195c52dda73f0742370eb5209a4448c7a5d4a1",
+  "quote": "מתווך במקרקעין לא יעשה שימוש במידע שהובא לידיעתו על ידי הלקוח או מי מטעמו",
+  "effect": "The broker may not use the client's information for a purpose other than the one it was given for, without the client's explicit consent.",
+  "limits": "Covers only the first clause of §10(a): information brought to the broker's knowledge by the client or someone on the client's behalf. The quoted fragment states the prohibition. The purpose exception (use not needed for the purpose for which the information was given, and no explicit consent) comes from the same sentence but is modeled here as facts. The rule does not define the 'purpose for which given' or what counts as 'need', so usedForGivenPurpose is a simplified yes/no set by the broker. Does not model §10(b) reuse of contact details, the Privacy Law §7 definition (incorporated by reference, not analyzed), withdrawal of consent, or form requirements for explicit consent (treated as a Bool). Does not cover information from third parties. A failed test leaves other grounds open.",
+  "facts": {
+    "infoFromClient": "Bool",
+    "usedForGivenPurpose": "Bool",
+    "clientExplicitConsent": "Bool"
+  },
+  "when": "infoFromClient and not usedForGivenPurpose and not clientExplicitConsent",
+  "requires": "infoFromClient",
+  "examples": [
+    {
+      "input": {
+        "infoFromClient": true,
+        "usedForGivenPurpose": false,
+        "clientExplicitConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infoFromClient": true,
+        "usedForGivenPurpose": false,
+        "clientExplicitConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromClient": true,
+        "usedForGivenPurpose": true,
+        "clientExplicitConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromClient": true,
+        "usedForGivenPurpose": true,
+        "clientExplicitConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromClient": false,
+        "usedForGivenPurpose": false,
+        "clientExplicitConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infoFromClient": false,
+        "usedForGivenPurpose": false,
+        "clientExplicitConsent": true
+      },
+      "supports": false
+    }
+  ]
+}
