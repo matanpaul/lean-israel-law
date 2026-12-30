@@ -1,0 +1,70 @@
+{
+  "source": "R3079189L1260:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "(א) הוראות [[פרק זה]] למעט הוראות [[סעיף 78יד(ד)]], לא יחולו על קרן ותיקה שאינה קרן גרעונית, אם היא אחת מאלה:",
+  "effect": "Chapter 7.1 (except §78יד(ד)) does not apply to a non-deficit pension fund that meets the first alternative of §78טז(א)(1).",
+  "limits": "Covers only §78טז(א)(1), the no-deficit-on-31-Dec-2001 route. Route (2) for funds with a deficit below 10% or company funds is omitted. The discretion in §78טז(ב) to switch the chapter back on is omitted. Assumes 'non-deficit fund' (קרן שאינה קרן גרעונית) matches the defined term in §78כא, which is not in the passage, so isDeficitFund is an external input. Dates are reduced to Bool facts (applied before 1 Aug 2003, mechanism set before 1 Jan 2004, no deficit on 31 Dec 2001), so date arithmetic is not checked. §78יד(ד) stays applicable, and §78טז(ג) is not modelled. Other chapters and the general override in §78יח are not considered. A failed test would leave other exemption routes open.",
+  "facts": {
+    "isDeficitFund": "Bool",
+    "noDeficitOn2001": "Bool",
+    "appliedBeforeAug2003": "Bool",
+    "mechanismSetBeforeJan2004": "Bool"
+  },
+  "when": "not isDeficitFund and noDeficitOn2001 and appliedBeforeAug2003 and mechanismSetBeforeJan2004",
+  "requires": "mechanismSetBeforeJan2004",
+  "examples": [
+    {
+      "input": {
+        "isDeficitFund": false,
+        "noDeficitOn2001": true,
+        "appliedBeforeAug2003": true,
+        "mechanismSetBeforeJan2004": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDeficitFund": true,
+        "noDeficitOn2001": true,
+        "appliedBeforeAug2003": true,
+        "mechanismSetBeforeJan2004": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDeficitFund": false,
+        "noDeficitOn2001": false,
+        "appliedBeforeAug2003": true,
+        "mechanismSetBeforeJan2004": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDeficitFund": false,
+        "noDeficitOn2001": true,
+        "appliedBeforeAug2003": false,
+        "mechanismSetBeforeJan2004": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDeficitFund": false,
+        "noDeficitOn2001": true,
+        "appliedBeforeAug2003": true,
+        "mechanismSetBeforeJan2004": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDeficitFund": false,
+        "noDeficitOn2001": true,
+        "appliedBeforeAug2003": false,
+        "mechanismSetBeforeJan2004": false
+      },
+      "supports": false
+    }
+  ]
+}
