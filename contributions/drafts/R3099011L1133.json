@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1133:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "כל הכספים השייכים לקופת העיריה, או המתקבלים בשבילה ועל חשבונה ישולמו מיד לחשבון העיריה בבנק שהמועצה תקבע באישורו של הממונה",
+  "effect": "Treasury funds must be paid without delay into the municipality's council-designated bank account.",
+  "limits": "Covers only the first clause of section 193, not the holdback proviso's full terms or the no-bank safekeeping rule, which the test treats as outside the duty. Assumes the council has designated a bank with the Supervisor's approval, which the test models as a bool. Holdback is modeled only as a yes/no council permission; the amount limit tied to daily expenses is not checked. Ignores the treasurer's liability under section 192 and the related regulation cited as see-also. The source is a consolidated Wikisource text and may not reflect current amendments.",
+  "facts": {
+    "treasuryFunds": "Bool",
+    "bankInArea": "Bool",
+    "holdbackApplies": "Bool",
+    "bankDesignated": "Bool"
+  },
+  "when": "treasuryFunds and bankInArea and not holdbackApplies and bankDesignated",
+  "requires": "treasuryFunds",
+  "examples": [
+    {
+      "input": {
+        "treasuryFunds": true,
+        "bankInArea": true,
+        "holdbackApplies": false,
+        "bankDesignated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "treasuryFunds": false,
+        "bankInArea": true,
+        "holdbackApplies": false,
+        "bankDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasuryFunds": true,
+        "bankInArea": true,
+        "holdbackApplies": true,
+        "bankDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasuryFunds": true,
+        "bankInArea": false,
+        "holdbackApplies": false,
+        "bankDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasuryFunds": true,
+        "bankInArea": true,
+        "holdbackApplies": false,
+        "bankDesignated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasuryFunds": true,
+        "bankInArea": true,
+        "holdbackApplies": true,
+        "bankDesignated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasuryFunds": false,
+        "bankInArea": false,
+        "holdbackApplies": true,
+        "bankDesignated": false
+      },
+      "supports": false
+    }
+  ]
+}
