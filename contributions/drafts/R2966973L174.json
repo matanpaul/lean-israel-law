@@ -1,0 +1,87 @@
+{
+  "source": "R2966973L174:9c2de35e22cd11151e2c8e7e993899aaf64dd2c1ce103ccb377454698b4cc6ea",
+  "quote": "לא יהיה זכאי לקבל סיוע לפי סעיף קטן (א) כל עוד מתקיים בו האמור",
+  "effect": "A student who is an obligated discharged soldier that did not report for regular service without sufficient excuse, or who is a deserter, is not entitled to state aid under subsection (א).",
+  "limits": "Applies only to aid under subsection (א) (the state aid scheme), not to other benefits. The disqualification lasts only while the condition persists (כל עוד); the rule says nothing about reinstatement once it ends. Obligation to report, sufficient excuse ('צידוק מספיק') and desertion ('עריק') are defined by the army orders and the cited laws (Security Service Law, Military Justice Law), which are not in this passage and were not checked. The rule is read so that desertion disqualifies regardless of excuse, since the 'בלא צידוק מספיק' qualifier is attached only to the non-reporting clause; this is a reading, not a settled point. 'Student' is taken as a precondition from the section's scope and is not defined here. The rule does not say what entitlement a student has otherwise, so it is only a disqualifier. A failed test leaves other grounds for eligibility open.",
+  "facts": {
+    "isStudent": "Bool",
+    "obligatedToReport": "Bool",
+    "reportedForService": "Bool",
+    "sufficientExcuse": "Bool",
+    "deserter": "Bool"
+  },
+  "when": "isStudent and ((obligatedToReport and not reportedForService and not sufficientExcuse) or deserter)",
+  "requires": "isStudent",
+  "examples": [
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": true,
+        "reportedForService": false,
+        "sufficientExcuse": false,
+        "deserter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": true,
+        "reportedForService": false,
+        "sufficientExcuse": true,
+        "deserter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": true,
+        "reportedForService": true,
+        "sufficientExcuse": false,
+        "deserter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": false,
+        "reportedForService": false,
+        "sufficientExcuse": false,
+        "deserter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": false,
+        "reportedForService": false,
+        "sufficientExcuse": false,
+        "deserter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudent": true,
+        "obligatedToReport": true,
+        "reportedForService": false,
+        "sufficientExcuse": true,
+        "deserter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStudent": false,
+        "obligatedToReport": true,
+        "reportedForService": false,
+        "sufficientExcuse": false,
+        "deserter": false
+      },
+      "supports": false
+    }
+  ]
+}
