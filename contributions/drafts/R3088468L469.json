@@ -1,0 +1,95 @@
+{
+  "source": "R3088468L469:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "דרש מנהל המערכת כאמור, לא יראו את הפעלת יחידת הייצור המוגבלת בהתאם לדרישה כהפרת התנאי בהיתר הפליטה לעניין פרק הזמן המותר להפעלתה",
+  "effect": "Operating a limited generating unit beyond its permitted period under a valid system-manager demand is not a breach of the emission permit's time condition.",
+  "limits": "Covers only the demand under §25א(ב)(1)(א), not the fault-at-power-station demand under (ב)(1)(ב). Assumes the unit is a limited unit as defined in (א). Models the 21-day validity limit of (ח)(1) as one Bool (withinValidity), which covers the extension regime, the minister's written approval, and expiry under (ח)(4)-(6) only in simplified form. Does not model the other permit conditions, emission values, the (יא) rule for faulted units, or the (יד) cancellation notice. Public notice (יב) and reporting duties (ו) are not modeled. The 5.9.2027 amendments that transfer the Supervisor's functions to the System Manager are ignored. The operatedAsDemanded fact simplifies the scope question of whether operation matched the demand. Risk-decision and document-delivery are treated as Bool facts without checking their content or timing.",
+  "facts": {
+    "limitedUnit": "Bool",
+    "demandGiven": "Bool",
+    "riskDecisionMade": "Bool",
+    "riskDocumentDelivered": "Bool",
+    "withinValidity": "Bool",
+    "operatedAsDemanded": "Bool"
+  },
+  "when": "limitedUnit and demandGiven and riskDecisionMade and riskDocumentDelivered and withinValidity and operatedAsDemanded",
+  "requires": "riskDecisionMade",
+  "examples": [
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": true,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": true,
+        "withinValidity": true,
+        "operatedAsDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "limitedUnit": false,
+        "demandGiven": true,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": true,
+        "withinValidity": true,
+        "operatedAsDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": false,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": true,
+        "withinValidity": true,
+        "operatedAsDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": true,
+        "riskDecisionMade": false,
+        "riskDocumentDelivered": true,
+        "withinValidity": true,
+        "operatedAsDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": true,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": false,
+        "withinValidity": true,
+        "operatedAsDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": true,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": true,
+        "withinValidity": false,
+        "operatedAsDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedUnit": true,
+        "demandGiven": true,
+        "riskDecisionMade": true,
+        "riskDocumentDelivered": true,
+        "withinValidity": true,
+        "operatedAsDemanded": false
+      },
+      "supports": false
+    }
+  ]
+}
