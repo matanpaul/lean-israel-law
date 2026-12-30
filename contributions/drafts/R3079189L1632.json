@@ -1,0 +1,301 @@
+{
+  "source": "R3079189L1632:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "שר האוצר רשאי, בצו, בהסכמת שר המשפטים ובאישור ועדת הכספים של הכנסת, לשנות את [[התוספת השלישית]] ואת [[התוספת הרביעית]], ובלבד שסכומי העיצום הכספי לפי [[התוספת הרביעית]] לא יעלו על הסכומים כמפורט להלן, לפי העניין:\n: (1) לעניין מבטח - 2,000,000 שקלים חדשים;\n: (2) לעניין תאגיד שאינו מבטח - 1,500,000 שקלים חדשים;\n: (3) לעניין יחיד שהוא נושא משרה או מחזיק אמצעי שליטה במבטח או בסוכן תאגיד או מי שפועל בלא רישיון - 150,000 שקלים חדשים;\n: (4) לעניין יחיד שהוא סוכן יחיד או בעל רישיון שאינו עובד שכיר - 27,000 שקלים חדשים;\n: (5) לעניין יחיד שהוא עובד שכיר של תאגיד ואינו נושא משרה או שותף בו - 18,000 שקלים חדשים;\n: בסעיף זה, \"נושא משרה\" - כהגדרתו [[בחוק החברות]] וכן חבר ועדת השקעות.",
+  "effect": "שר האוצר רשאי לשנות בצו את סכום העיצום הכספי שבתוספת הרביעית לסכום הנבדק.",
+  "limits": "justiceMinisterAgreed מציין ששר המשפטים הסכים. financeCommitteeApproved מציין שוועדת הכספים של הכנסת אישרה. newSum הוא הסכום החדש בשקלים חדשים שלמים. הסכום נקבע לעניין: insurer מבטח; otherCorporation תאגיד שאינו מבטח; officerOrHolder יחיד שהוא נושא משרה, לרבות חבר ועדת השקעות, או מחזיק אמצעי שליטה, במבטח או בסוכן תאגיד, או מי שפועל בלא רישיון; soleAgent יחיד שהוא סוכן יחיד או בעל רישיון שאינו עובד שכיר; salariedEmployee יחיד שהוא עובד שכיר של תאגיד ואינו נושא משרה או שותף בו. אם התקיימו כמה סוגים, נדרש שהסכום לא יעלה על כל אחת מהתקרות שלהם. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "justiceMinisterAgreed": "Bool",
+    "financeCommitteeApproved": "Bool",
+    "insurer": "Bool",
+    "otherCorporation": "Bool",
+    "officerOrHolder": "Bool",
+    "soleAgent": "Bool",
+    "salariedEmployee": "Bool",
+    "newSum": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "justiceMinisterAgreed and financeCommitteeApproved and ((insurer or otherCorporation or officerOrHolder or soleAgent or salariedEmployee) and (newSum >= 1 and (not insurer or newSum <= 2000000) and (not otherCorporation or newSum <= 1500000) and (not officerOrHolder or newSum <= 150000) and (not soleAgent or newSum <= 27000) and (not salariedEmployee or newSum <= 18000))) and not otherArrangement",
+  "requires": "justiceMinisterAgreed",
+  "examples": [
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": false,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": false,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": true,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": true,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": true,
+        "salariedEmployee": false,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": true,
+        "newSum": 18000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 2000000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": true,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 2000001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": true,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 1500000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": true,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 1500001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": true,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 150000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": true,
+        "soleAgent": false,
+        "salariedEmployee": false,
+        "newSum": 150001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": true,
+        "salariedEmployee": false,
+        "newSum": 27000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": true,
+        "salariedEmployee": false,
+        "newSum": 27001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterAgreed": true,
+        "financeCommitteeApproved": true,
+        "insurer": false,
+        "otherCorporation": false,
+        "officerOrHolder": false,
+        "soleAgent": false,
+        "salariedEmployee": true,
+        "newSum": 18001,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
