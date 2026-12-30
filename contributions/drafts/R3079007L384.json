@@ -1,0 +1,77 @@
+{
+  "source": "R3079007L384:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "ייצוג אדם אחר וכל טיעון ופעולה אחרת בשמו לפני בתי משפט, בתי דין, בוררים וגופים ואנשים בעלי סמכות שיפוטית או מעין שיפוטית;",
+  "effect": "A non-lawyer may not represent another person before a court or tribunal as a business or for payment.",
+  "limits": "Covers only item (1) of §20 read with its chapeau, which reserves the listed acts to advocates when done as a business or for payment. Unpaid, non-business representation falls outside the chapeau and is not covered. Assumes the act is representation before a court, tribunal, arbitrator or quasi-judicial body. The passage does not define 'as a business' (דרך עיסוק) or 'for payment' (בתמורה); the facts treat them as given. §21 is only partly modeled: the fact representationRegulatedByStatute reflects §21(3) and is treated as a given boolean, without checking whether the body's representation is in fact regulated by statute. §21(1), (2), (4) and (5) are omitted, including the Attorney General's powers and representation before religious and military courts. Item (2) (registries and administrative bodies) and item (3) (drafting) are not covered. The passage states no penalty, so the consequence of breach is outside the rule. A failed test leaves other grounds open.",
+  "facts": {
+    "courtRepresentation": "Bool",
+    "doneAsBusiness": "Bool",
+    "forPayment": "Bool",
+    "actorIsLawyer": "Bool",
+    "representationRegulatedByStatute": "Bool"
+  },
+  "when": "courtRepresentation and (doneAsBusiness or forPayment) and not actorIsLawyer and not representationRegulatedByStatute",
+  "requires": "courtRepresentation and not actorIsLawyer",
+  "examples": [
+    {
+      "input": {
+        "courtRepresentation": true,
+        "doneAsBusiness": true,
+        "forPayment": false,
+        "actorIsLawyer": false,
+        "representationRegulatedByStatute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtRepresentation": true,
+        "doneAsBusiness": false,
+        "forPayment": true,
+        "actorIsLawyer": false,
+        "representationRegulatedByStatute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtRepresentation": true,
+        "doneAsBusiness": false,
+        "forPayment": false,
+        "actorIsLawyer": false,
+        "representationRegulatedByStatute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRepresentation": true,
+        "doneAsBusiness": true,
+        "forPayment": false,
+        "actorIsLawyer": true,
+        "representationRegulatedByStatute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRepresentation": true,
+        "doneAsBusiness": true,
+        "forPayment": false,
+        "actorIsLawyer": false,
+        "representationRegulatedByStatute": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRepresentation": false,
+        "doneAsBusiness": true,
+        "forPayment": false,
+        "actorIsLawyer": false,
+        "representationRegulatedByStatute": false
+      },
+      "supports": false
+    }
+  ]
+}
