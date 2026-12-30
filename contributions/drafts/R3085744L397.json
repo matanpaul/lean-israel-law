@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L397:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "תאגיד ריאלי משמעותי או השולט בו לא ישלוט במנהל קרן שהוא גוף פיננסי משמעותי ולא יחזיק יותר מעשרה אחוזים מסוג מסוים של אמצעי שליטה במנהל קרן כאמור",
+  "effect": "A holding above ten percent of a control-instrument class in this significant fund manager is not permitted.",
+  "limits": "Applies only to the holding limit in the second clause of subsection (ב); the rule against control in the same sentence is not modeled. sharePercent is assumed to be the already-computed percentage of one class of control instruments in the fund manager, with the attribution and exclusion rules of subsection (ג) not modeled. realCorpSignificant, managerSignificant and holderIsRealCorpOrController are taken as given. Significance depends on the publication lists under sections 29 and 30 of the competition law (and their definitions), which are not modeled. The Minister may set a lower threshold, not below five percent, on the proposal of or after consulting the Authority; this only tightens the limit, so the effect still holds under any permitted threshold, but a holding of six to ten percent may be prohibited under a lower threshold and is not captured here. Whether a permit under section 23ב can authorise a holding above the limit is unresolved and not modeled. Sections 23ג and 23ד and the divestiture duty in subsection (ד) are not modeled.",
+  "facts": {
+    "realCorpSignificant": "Bool",
+    "managerSignificant": "Bool",
+    "holderIsRealCorpOrController": "Bool",
+    "sharePercent": "Nat"
+  },
+  "when": "sharePercent <= 100 and (realCorpSignificant and managerSignificant and holderIsRealCorpOrController and sharePercent > 10)",
+  "requires": "sharePercent > 0",
+  "examples": [
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realCorpSignificant": false,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": false,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": false,
+        "sharePercent": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "realCorpSignificant": true,
+        "managerSignificant": true,
+        "holderIsRealCorpOrController": true,
+        "sharePercent": 101
+      },
+      "supports": false
+    }
+  ]
+}
