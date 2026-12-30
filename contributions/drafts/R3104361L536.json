@@ -1,0 +1,70 @@
+{
+  "source": "R3104361L536:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "ימסור לתאגיד הבנקאי או לתאגיד ההחזקה הבנקאית, לפי הענין, ביום 1 באפריל של כל שנה ובמועדים אחרים שיקבע המפקח, דין וחשבון על החזקת אמצעי השליטה האמורים שבידיו",
+  "effect": "A holder of more than 5% of a class of control shares in a bank, or bank holding company, controlled by a permit holder must give the bank an annual report by April 1.",
+  "limits": "Models only the first sentence of subsection (א). Assumes the bank or holding company is controlled by someone who received a permit under §34(ב); the controlling-permit fact is a reading of 'הנשלט בידי מי שקיבל היתר', not a checked definition. Omits §36(ב) and (ב1), which cover other banks (1% threshold and supervisor orders), §36(ג) and (ג1), the supervisor's other report dates, and §36(ד), which extends the duty to holders of pledged control shares; a pledge holder is therefore not excluded. Omits §35(ז), which exempts foreign-bank control shares unless the holder is an Israeli resident. 'Class' ('סוג מסוים') and 'control' are taken from the defined terms elsewhere in the law, not tested here. The rule states a duty; supporting the effect does not show the report was filed or is correct. The 2026 amendment marker (תשפ\"ו) is not checked against current text. A failed test leaves other grounds open.",
+  "facts": {
+    "stakePercent": "Nat",
+    "controlledByPermitHolder": "Bool"
+  },
+  "when": "stakePercent <= 100 and (controlledByPermitHolder and stakePercent > 5)",
+  "requires": "stakePercent > 5",
+  "examples": [
+    {
+      "input": {
+        "stakePercent": 6,
+        "controlledByPermitHolder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stakePercent": 5,
+        "controlledByPermitHolder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stakePercent": 6,
+        "controlledByPermitHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stakePercent": 0,
+        "controlledByPermitHolder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stakePercent": 30,
+        "controlledByPermitHolder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stakePercent": 100,
+        "controlledByPermitHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stakePercent": 100,
+        "controlledByPermitHolder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stakePercent": 101,
+        "controlledByPermitHolder": true
+      },
+      "supports": false
+    }
+  ]
+}
