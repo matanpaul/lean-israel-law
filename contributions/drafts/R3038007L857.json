@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L857:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "החלטות הדירקטוריון והאסיפה הכללית של חברה אזורית או של חברת ביוב משותפת בנושאים אלה יתקבלו ברוב של שני שלישים:",
+  "effect": "A decision on a listed matter must be taken by a two-thirds majority.",
+  "limits": "Applies only to decisions of the board or the general meeting of a regional company or a joint sewage company on the three listed matters in §73א(א)(1)-(3): profit designation, transaction approval under section 270(1) of the Companies Law, and transaction approval under section 63(a)(6) that needs no audit committee approval. The listed-matter fact is a single Bool that stands for all three items, so the three items are not separately modeled. Decisions on other matters are not covered. §73א(ב) lets the Council set rules for further decisions; those are not modeled. The text does not define 'two-thirds' (of votes cast, of all shares, or of directors), so the test is not specified here. Two-body decisions such as item (1), where the board decides with general meeting approval, are treated as one decision. Interaction with §74 to §77 and with the Companies Law thresholds is not evaluated. The draft uses the pinned 2001 text with the amendments noted in its heading. A failed test leaves other grounds open.",
+  "facts": {
+    "regionalOrJointCompany": "Bool",
+    "listedMatter": "Bool",
+    "boardOrGeneralMeeting": "Bool"
+  },
+  "when": "regionalOrJointCompany and listedMatter and boardOrGeneralMeeting",
+  "requires": "boardOrGeneralMeeting",
+  "examples": [
+    {
+      "input": {
+        "regionalOrJointCompany": true,
+        "listedMatter": true,
+        "boardOrGeneralMeeting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": true,
+        "listedMatter": true,
+        "boardOrGeneralMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": false,
+        "listedMatter": true,
+        "boardOrGeneralMeeting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": true,
+        "listedMatter": false,
+        "boardOrGeneralMeeting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": false,
+        "listedMatter": false,
+        "boardOrGeneralMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": true,
+        "listedMatter": true,
+        "boardOrGeneralMeeting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalOrJointCompany": false,
+        "listedMatter": true,
+        "boardOrGeneralMeeting": false
+      },
+      "supports": false
+    }
+  ]
+}
