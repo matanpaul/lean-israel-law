@@ -1,0 +1,56 @@
+{
+  "source": "R2992745L329:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "הוגשה רשימת מועמדים על ידי קבוצת בוחרים, כל החתימות אחרי 250 הראשונות לא יתחשבו בהן לצורך סעיף זה",
+  "effect": "A signature ranked after the 250th on a voter-group candidate list is disregarded for §35.",
+  "limits": "Applies only to lists filed by a voter group (קבוצת בוחרים). Party, Knesset faction and outgoing-council faction lists are outside this rule. Assumes 'order' means position in the signature list on the filed form, since the passage does not define the ordering. Does not decide whether the first 250 signatures are otherwise valid; §35(ג) affidavit requirements and §35(ד) voiding of double-signers are not modeled. Assumes the 200-voter threshold in §35(א) is counted only from the first 250 signatures, which the passage does not state explicitly. Makes no claim about effects outside §35.",
+  "facts": {
+    "groupSubmitted": "Bool",
+    "signatureOrder": "Nat"
+  },
+  "when": "groupSubmitted and signatureOrder > 250",
+  "requires": "signatureOrder >= 1",
+  "examples": [
+    {
+      "input": {
+        "groupSubmitted": true,
+        "signatureOrder": 251
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupSubmitted": true,
+        "signatureOrder": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupSubmitted": true,
+        "signatureOrder": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupSubmitted": true,
+        "signatureOrder": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupSubmitted": false,
+        "signatureOrder": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupSubmitted": false,
+        "signatureOrder": 251
+      },
+      "supports": false
+    }
+  ]
+}
