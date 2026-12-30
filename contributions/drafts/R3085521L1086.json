@@ -1,0 +1,119 @@
+{
+  "source": "R3085521L1086:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "רשימות המועמדים והצעות מועמדים יוגשו למנהל הבחירות ביום ה-41 שלפני יום הבחירות, בין השעות 9 ו-11 לפני הצוהריים או ביום ה-40 שלפני יום הבחירות, בין השעות 3 אחרי הצוהריים ו-9 בערב.",
+  "effect": "A filing made to the election administrator within the section 150(a) windows is timely.",
+  "limits": "Timing only. Ignores the place of filing (section 150(d)), the candidate consent and signature rules (sections 153-154), and all other requirements for a valid list. Treats daysBeforeElection as whole calendar days before election day and hour as a whole hour on a 24-hour clock, ignoring minutes. The endpoints are unresolved: the rule is read as 9:00 up to 11:00 and 15:00 up to 21:00, and the examples with hour 11 and hour 21 represent filings at 11:30 and 21:30, after each ordinary window. Filings exactly at closing time are left open. Section 150(c) lets the election administrator, with the minister's approval, change the hours, provided the total hours are not less than those in 150(a); this rule does not model such changes, so a filing outside these windows may still be timely under an approved change. Section 150(b) is repealed and is not used. The source is a Wikisource revision (oldid 3085521) and has not been checked against the current official text. Assumes no other statute sets a different deadline.",
+  "facts": {
+    "submittedToAdministrator": "Bool",
+    "daysBeforeElection": "Nat",
+    "hour": "Nat"
+  },
+  "when": "submittedToAdministrator and ((daysBeforeElection == 41 and hour >= 9 and hour < 11) or (daysBeforeElection == 40 and hour >= 15 and hour < 21))",
+  "requires": "submittedToAdministrator and daysBeforeElection >= 40",
+  "examples": [
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 41,
+        "hour": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 41,
+        "hour": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 41,
+        "hour": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 41,
+        "hour": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 40,
+        "hour": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 40,
+        "hour": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 40,
+        "hour": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 40,
+        "hour": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 39,
+        "hour": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 42,
+        "hour": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": false,
+        "daysBeforeElection": 41,
+        "hour": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 41,
+        "hour": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToAdministrator": true,
+        "daysBeforeElection": 40,
+        "hour": 21
+      },
+      "supports": false
+    }
+  ]
+}
