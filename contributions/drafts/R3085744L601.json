@@ -1,0 +1,42 @@
+{
+  "source": "R3085744L601:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מנהל קרן פתוחה ימכור את היחידות ויפדה אותן רק בימים שלגביהם עליו לחשב את מחיר הקניה ומחיר המכירה של נכסי הקרן",
+  "effect": "The manager may not sell or redeem units on this day under §46(a).",
+  "limits": "Applies only to open funds (קרן פתוחה). Assumes the caller can determine whether the day is one for which the manager must compute purchase and sale prices; the list of such days comes from regulations under §46(e), which are not in this passage. Covers only the timing bar in §46(a). Does not address §46(b) redemption instructions, §46(c) order timing, §46(d) payment days, §46(f) suspension of offerings, or §47 fixed-date funds beyond their cross-reference. The passage does not state the consequence of a breach, so this draft does not conclude that a transaction is void.",
+  "facts": {
+    "isOpenFund": "Bool",
+    "isValuationDay": "Bool"
+  },
+  "when": "isOpenFund and not isValuationDay",
+  "requires": "isOpenFund",
+  "examples": [
+    {
+      "input": {
+        "isOpenFund": true,
+        "isValuationDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOpenFund": true,
+        "isValuationDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOpenFund": false,
+        "isValuationDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOpenFund": false,
+        "isValuationDay": true
+      },
+      "supports": false
+    }
+  ]
+}
