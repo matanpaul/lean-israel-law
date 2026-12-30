@@ -1,0 +1,97 @@
+{
+  "source": "R3088554L152:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "(ד) שר האוצר רשאי לבטל את מינויו של חבר הרשות שנעדר, ללא סיבה מוצדקת לדעת השר, מארבע ישיבות רצופות של הרשות או משש ישיבות תוך שנת כספים אחת, אחרי שניתנה לחבר הרשות הזדמנות נאותה להשמיע טענותיו; הוראות סעיף קטן (ג) לא יחולו על חבר הרשות שמינויו בוטל כאמור.",
+  "effect": "שר האוצר רשאי לבטל את מינויו של חבר הרשות.",
+  "limits": "authorityMember מציין שהאדם מכהן כחבר הרשות. memberHeard מציין שניתנה לו הזדמנות נאותה להשמיע את טענותיו. consecutiveMissed הוא מספר הישיבות הרצופות של הרשות שמהן נעדר, ו-missedInYear הוא מספר הישיבות שמהן נעדר תוך שנת כספים אחת; נספרות רק היעדרויות בלא סיבה מוצדקת, לדעת השר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "authorityMember": "Bool",
+    "memberHeard": "Bool",
+    "consecutiveMissed": "Nat",
+    "missedInYear": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "authorityMember and memberHeard and (consecutiveMissed >= 4 or missedInYear >= 6) and not otherArrangement",
+  "requires": "authorityMember",
+  "examples": [
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityMember": false,
+        "memberHeard": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": false,
+        "consecutiveMissed": 4,
+        "missedInYear": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 4,
+        "missedInYear": 4,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 3,
+        "missedInYear": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 3,
+        "missedInYear": 5,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 1,
+        "missedInYear": 6,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityMember": true,
+        "memberHeard": true,
+        "consecutiveMissed": 0,
+        "missedInYear": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
