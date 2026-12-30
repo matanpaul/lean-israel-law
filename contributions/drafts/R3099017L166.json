@@ -1,0 +1,106 @@
+{
+  "source": "R3099017L166:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "החברה רשאית לתת שירות חדש אם הודיעה לשר על כך 14 ימים לפחות לפני תחילת מתן השירות החדש, ובלבד שאין במתן השירות החדש כדי לפגוע במתן שירותי הדואר והשירותים הכספיים באורח תקין וסדיר או כדי לפגוע בתחרות בתחום שירותי הדואר",
+  "effect": "The company may start this new service under section 5A1(b).",
+  "limits": "Models only subsection (b). Assumes the company is the general licensee under section 5 and that additionalToListed means the service is beyond those listed in section 5A(a); the text of section 5A(a) is not in the packet, so that list is not checked. Excludes printing services (governed by section 5A2) and financial services, as the definition in (a) does. The minister's power under (c) to bar or condition a new service is not modeled: the permission is assumed not to have been overridden. Whether the service harms regular postal or financial services, or competition, is an evaluative judgment supplied as the input harmsServices, not derived from the rule. noticeDays is assumed to be the number of days between the notice and the start of the service, and the notice is assumed to be validly given (form and manner not modeled). Subsection (d), which preserves services allowed under the old section 5A(c), is not modeled. Regulations or licence terms that add conditions are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "companyIsPostalCompany": "Bool",
+    "additionalToListed": "Bool",
+    "isPrintingService": "Bool",
+    "isFinancialService": "Bool",
+    "noticeDays": "Nat",
+    "harmsServices": "Bool"
+  },
+  "when": "companyIsPostalCompany and additionalToListed and not isPrintingService and not isFinancialService and noticeDays >= 14 and not harmsServices",
+  "requires": "companyIsPostalCompany",
+  "examples": [
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 14,
+        "harmsServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 13,
+        "harmsServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 30,
+        "harmsServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 30,
+        "harmsServices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": true,
+        "isFinancialService": false,
+        "noticeDays": 30,
+        "harmsServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": true,
+        "noticeDays": 30,
+        "harmsServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": true,
+        "additionalToListed": false,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 30,
+        "harmsServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsPostalCompany": false,
+        "additionalToListed": true,
+        "isPrintingService": false,
+        "isFinancialService": false,
+        "noticeDays": 30,
+        "harmsServices": false
+      },
+      "supports": false
+    }
+  ]
+}
