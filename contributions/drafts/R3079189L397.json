@@ -1,0 +1,77 @@
+{
+  "source": "R3079189L397:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מי שמחזיק אמצעי שליטה בתאגיד מבטח או בסוכן תאגיד, לא יעביר אותם לאחר ביודעו שהנעבר זקוק להיתר לפי [[סעיף 32]] ואין בידו ההיתר.",
+  "effect": "A transfer of control means by their holder to a transferee who needs a section 32 permit and lacks one is prohibited, when the holder knows this.",
+  "limits": "Applies only to control means in an insurer or an insurance agent corporation, as the section states. The knowledge element is read as actual knowledge (ביודעו); constructive knowledge is not modelled. The section does not state whether a prohibited transfer is void, and consequences are not modelled. The transferee's own liability is not modelled. Whether the permit is still missing at the moment of transfer, or was obtained in time, is assumed to be captured by the 'lacks one' fact. Definitions of 'control means' (אמצעי שליטה) and 'transfer' are taken from other sections and not checked here. Section 34(b) statutory transfers are not transfers by the holder and are outside this rule. Remedies under sections 33a and 34 are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "holdsControlMeans": "Bool",
+    "insurerOrAgentTarget": "Bool",
+    "transfereeNeedsPermit": "Bool",
+    "transfereeHasPermit": "Bool",
+    "transferorKnows": "Bool"
+  },
+  "when": "holdsControlMeans and insurerOrAgentTarget and transfereeNeedsPermit and not transfereeHasPermit and transferorKnows",
+  "requires": "transfereeNeedsPermit",
+  "examples": [
+    {
+      "input": {
+        "holdsControlMeans": true,
+        "insurerOrAgentTarget": true,
+        "transfereeNeedsPermit": true,
+        "transfereeHasPermit": false,
+        "transferorKnows": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsControlMeans": true,
+        "insurerOrAgentTarget": true,
+        "transfereeNeedsPermit": true,
+        "transfereeHasPermit": false,
+        "transferorKnows": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsControlMeans": true,
+        "insurerOrAgentTarget": true,
+        "transfereeNeedsPermit": true,
+        "transfereeHasPermit": true,
+        "transferorKnows": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsControlMeans": true,
+        "insurerOrAgentTarget": true,
+        "transfereeNeedsPermit": false,
+        "transfereeHasPermit": false,
+        "transferorKnows": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsControlMeans": false,
+        "insurerOrAgentTarget": true,
+        "transfereeNeedsPermit": true,
+        "transfereeHasPermit": false,
+        "transferorKnows": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsControlMeans": true,
+        "insurerOrAgentTarget": false,
+        "transfereeNeedsPermit": true,
+        "transfereeHasPermit": false,
+        "transferorKnows": true
+      },
+      "supports": false
+    }
+  ]
+}
