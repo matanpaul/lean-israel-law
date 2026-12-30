@@ -1,0 +1,88 @@
+{
+  "source": "R3099017L1010:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "ובלבד שמספר התשלומים לא יעלה על 12 תשלומים חודשיים",
+  "effect": "Spreading the monetary sanction into monthly payments is permitted, up to 12 installments.",
+  "limits": "The section gives the administrator or inspector discretion ('may'). The weighing factors (sanction amount and other special circumstances) are not modeled. The draft does not model the deemed-void consequence of a missed payment in subsection (ב), or the guarantee-based spreading route in §109ז(ב). Assumes the 12-installment cap is the only numeric limit that applies. Assumes the sanction was imposed under this chapter and that 'monthly' means one installment per month. A failed test leaves other grounds open. One installment is a test of the positive count accepted by the numerical model. It does not establish a separate right to defer payment.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "requestedByViolator": "Bool",
+    "authorityDecided": "Bool",
+    "installments": "Nat"
+  },
+  "when": "sanctionImposed and requestedByViolator and authorityDecided and installments >= 1 and installments <= 12",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": false,
+        "authorityDecided": true,
+        "installments": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": false,
+        "installments": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "requestedByViolator": true,
+        "authorityDecided": true,
+        "installments": 1
+      },
+      "supports": true
+    }
+  ]
+}
