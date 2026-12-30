@@ -1,0 +1,115 @@
+{
+  "source": "R3099036L518:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "למילוי תפקידיה רשאית הרשות לדרוש מחברה ממשלתית או מחברה מעורבת, ובלבד שיותר מרבע כוח ההצבעה באסיפה הכללית או הזכות למנות יותר מרבע ממספר הדירקטורים שלה הם בידי המדינה וכן מדירקטור מטעם המדינה, מהמנהל הכללי של חברה ממשלתית, ובאמצעותו מכל מי שעובד בחברה או מועסק בשירותה, מידע וחומר בעניני החברה",
+  "effect": "The Authority may demand information and material from this company for performing its functions, if the state holds more than a quarter of the votes or of the director appointment rights.",
+  "limits": "The quoted clause is the threshold condition and the grant of the demand power. It is read as conditioning the whole demand, including demands on directors, the general manager and employees; the sentence structure allows this reading but does not force it. The effect covers only demands directed at the company itself. Demands on employees, the general manager and state directors are not modeled. The record-inspection power in the following sentence is not modeled. The 'more than a quarter' threshold is treated as strictly greater than 25 percent, with percentages as whole numbers. The definition of 'mixed company' is taken as given and not formalized. Delegation to examiners under the Finance Minister's rules is not modeled. The 1993 and 2003 amendments are assumed to be reflected in the pinned text. The condition 'for performing its functions' is an external judgment about the purpose of the demand, not a checkable legal test.",
+  "facts": {
+    "govOrMixedCompany": "Bool",
+    "forAuthorityFunctions": "Bool",
+    "statePercentVotes": "Nat",
+    "statePercentDirectors": "Nat"
+  },
+  "when": "statePercentVotes <= 100 and statePercentDirectors <= 100 and (govOrMixedCompany and forAuthorityFunctions and (statePercentVotes > 25 or statePercentDirectors > 25))",
+  "requires": "govOrMixedCompany",
+  "examples": [
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 30,
+        "statePercentDirectors": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 20,
+        "statePercentDirectors": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 25,
+        "statePercentDirectors": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": false,
+        "statePercentVotes": 60,
+        "statePercentDirectors": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "govOrMixedCompany": false,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 40,
+        "statePercentDirectors": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 10,
+        "statePercentDirectors": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 26,
+        "statePercentDirectors": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 100,
+        "statePercentDirectors": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 101,
+        "statePercentDirectors": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 30,
+        "statePercentDirectors": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "govOrMixedCompany": true,
+        "forAuthorityFunctions": true,
+        "statePercentVotes": 30,
+        "statePercentDirectors": 101
+      },
+      "supports": false
+    }
+  ]
+}
