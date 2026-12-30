@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L1015:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "החלטות מועצת הרשות הממשלתית יתקבלו ברוב דעות של החברים הנוכחים המצביעים באותה ישיבה",
+  "effect": "A council decision taken at a meeting is adopted when more present voting members vote for it than against it.",
+  "limits": "Models only the voting threshold, not the quorum in §124יח(ב), which requires at least three members including the administrator and is not checked here. Abstentions and absent members are treated as not voting, following the text's 'המצביעים'. A tie is not supported by this rule, and the text does not say what happens on a tie. The rule says nothing about decisions taken outside a meeting or by written procedure, so councilSitting must be true. It does not address a chair's casting vote, if any, or the continuity rule in §124יח(ג1). Assumes the council is validly constituted under §124יח(ג1) and §124יח(ה) does not set a different voting rule.",
+  "facts": {
+    "councilSitting": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "councilSitting and votesFor > votesAgainst",
+  "requires": "votesFor + votesAgainst > 0",
+  "examples": [
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 3,
+        "votesAgainst": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 2,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 1,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 1,
+        "votesAgainst": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilSitting": true,
+        "votesFor": 4,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilSitting": false,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    }
+  ]
+}
