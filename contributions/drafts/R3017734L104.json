@@ -1,0 +1,97 @@
+{
+  "source": "R3017734L104:c6f78fe825cf52b84a9089e8b562bb95f39459ac8a70c3c6eae64c8e99454697",
+  "quote": "ובלבד שסכום הקנס לא יעלה על עשרה אחוזים מסכום הקנס המרבי הקבוע לאותה עבירה",
+  "effect": "The proposed increase meets the quantitative conditions for a higher fine under this section, assuming the requisite ministerial consent.",
+  "limits": "Reads the 10% cap as applying to the total fine set, not to the increase over the default. Assumes the default fine is the amount under section 221(b) of the criminal procedure law, which the excerpt cites but does not state. Does not model the required consent of the other minister (בהסכמת השר) or who that minister is, since the excerpt does not name them. Does not check the amount in the published order (צו) referenced in the publication note. Does not model the separate treatment of repeat, continuing or additional fine offences beyond the fineOffence fact. If the default already exceeds 10% of the maximum, this rule permits no increase. Also assumes the maximum fine is the one fixed for that offence under this law. A failed check leaves other grounds open.",
+  "facts": {
+    "setUnderSection": "Bool",
+    "fineOffence": "Bool",
+    "proposedFine": "Nat",
+    "defaultFine": "Nat",
+    "maxFine": "Nat"
+  },
+  "when": "setUnderSection and fineOffence and proposedFine > defaultFine and proposedFine * 10 <= maxFine",
+  "requires": "proposedFine > 0",
+  "examples": [
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 800,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 1000,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 1001,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 400,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setUnderSection": false,
+        "fineOffence": true,
+        "proposedFine": 800,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": false,
+        "proposedFine": 800,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 800,
+        "defaultFine": 500,
+        "maxFine": 8000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setUnderSection": true,
+        "fineOffence": true,
+        "proposedFine": 500,
+        "defaultFine": 500,
+        "maxFine": 10000
+      },
+      "supports": false
+    }
+  ]
+}
