@@ -1,0 +1,117 @@
+{
+  "source": "R3088554L2210:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "שר האוצר רשאי, בצו, על פי הצעת הרשות או בהתייעצות עמה, בהסכמת שר המשפטים ובאישור ועדת הכספים של הכנסת, לשנות את [[התוספת החמישית]] ואת [[התוספת השישית]], ובלבד שסכומי העיצום הכספי לפי [[התוספת השישית]] לא יעלו על הסכומים כמפורט להלן, לפי העניין:",
+  "effect": "An order changing the sixth schedule under §52ל(a) is valid for the fine it sets when all required approvals are obtained and the fine does not exceed the listed nominal cap.",
+  "limits": "Models one category with one nominal cap (capNominal) as listed in §52ל(a); the schedule has four categories and the fifth schedule is not modeled. Indexation under §52כא(ב)-(ג), referenced in §52ל(b), is not modeled; the 2026 figures in parentheses are not used. The disjunction 'on the Authority's proposal or after consulting it' is collapsed into one Bool. Assumes the Finance Minister's order is the only amendment route. The approvals are taken as given inputs; this draft does not check how they are obtained or whether they were timely. A zero cap is treated as no valid category, so the rule requires a positive cap. Does not address judicial review, constitutional limits, or any other statute that sets fines.",
+  "facts": {
+    "financeMinisterOrder": "Bool",
+    "proposalOrConsultation": "Bool",
+    "justiceConsent": "Bool",
+    "committeeApproval": "Bool",
+    "proposedFine": "Nat",
+    "capNominal": "Nat"
+  },
+  "when": "financeMinisterOrder and proposalOrConsultation and justiceConsent and committeeApproval and capNominal > 0 and proposedFine <= capNominal",
+  "requires": "capNominal > 0",
+  "examples": [
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 1000000,
+        "capNominal": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 1000001,
+        "capNominal": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 320000,
+        "capNominal": 320000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": false,
+        "proposedFine": 100000,
+        "capNominal": 320000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": false,
+        "committeeApproval": true,
+        "proposedFine": 12000,
+        "capNominal": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMinisterOrder": false,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 5000,
+        "capNominal": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": false,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 5000,
+        "capNominal": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 2000000,
+        "capNominal": 2000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMinisterOrder": true,
+        "proposalOrConsultation": true,
+        "justiceConsent": true,
+        "committeeApproval": true,
+        "proposedFine": 0,
+        "capNominal": 0
+      },
+      "supports": false
+    }
+  ]
+}
