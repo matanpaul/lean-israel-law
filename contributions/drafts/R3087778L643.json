@@ -1,0 +1,95 @@
+{
+  "source": "R3087778L643:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "בעל דין שלא צירף חוות דעת בעניין שברפואה לכתב טענותיו ובית המשפט לא פטר אותו מכך, לא רשאי להשמיע עדות של מומחה רפואי ולא יוכל להוכיח עניין שבמומחיות רפואית מטעמו לעניין הנדון, זולת אם היתה זו חוות דעת נגדית או אם בית המשפט סבר כי יש לאפשר לו לעשות כן מטעמים מיוחדים.",
+  "effect": "A party who did not attach a medical expert opinion to its pleading, and whom the court did not exempt, may not present its own medical expert testimony on the medical matter.",
+  "limits": "Covers only subsection (א) of §93, not subsection (ב). The bar is on the party's own medical expert testimony and on proving the medical matter through its own expertise; it does not address the court's expert. The exceptions are a counter-opinion (חוות דעת נגדית) and a court finding of special reasons; this draft treats them as plain Bools and does not define them. Assumes the Hebrew text is read as written and the English labels are faithful translations. Does not decide whether a later-filed opinion cures the default, whether 'pleading' includes amended pleadings, or what counts as a medical matter at the margins. Does not address non-medical expert evidence. The requires fact is implied by the when clause; it is kept as a stated necessary condition.",
+  "facts": {
+    "pleadingFiled": "Bool",
+    "medicalMatter": "Bool",
+    "opinionAttached": "Bool",
+    "courtExempted": "Bool",
+    "counterOpinion": "Bool",
+    "specialReasons": "Bool"
+  },
+  "when": "pleadingFiled and medicalMatter and not opinionAttached and not courtExempted and not counterOpinion and not specialReasons",
+  "requires": "pleadingFiled",
+  "examples": [
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": true,
+        "opinionAttached": false,
+        "courtExempted": false,
+        "counterOpinion": false,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": true,
+        "opinionAttached": true,
+        "courtExempted": false,
+        "counterOpinion": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": true,
+        "opinionAttached": false,
+        "courtExempted": true,
+        "counterOpinion": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": true,
+        "opinionAttached": false,
+        "courtExempted": false,
+        "counterOpinion": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": true,
+        "opinionAttached": false,
+        "courtExempted": false,
+        "counterOpinion": false,
+        "specialReasons": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pleadingFiled": true,
+        "medicalMatter": false,
+        "opinionAttached": false,
+        "courtExempted": false,
+        "counterOpinion": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pleadingFiled": false,
+        "medicalMatter": true,
+        "opinionAttached": false,
+        "courtExempted": false,
+        "counterOpinion": false,
+        "specialReasons": false
+      },
+      "supports": false
+    }
+  ]
+}
