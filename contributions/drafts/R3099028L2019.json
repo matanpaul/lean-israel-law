@@ -1,0 +1,70 @@
+{
+  "source": "R3099028L2019:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "לא ימונה מפקח לפי הוראות סעיף קטן (א) אלא אם כן מתקיימים בו כל אלה",
+  "effect": "Section 37יא(ב) does not bar appointing this ministry employee as an inspector.",
+  "limits": "Only the statutory bar in subsection (b) is covered. Subsection (b) states necessary conditions; it does not make eligibility sufficient for appointment, because subsection (a) gives the minister discretion (\"רשאי\"). Condition (1) turns on the minister's judgment that an offense makes a person unfit. The fact unfitRecord is a simplification: it is true only when there is a conviction or an indictment for an offense the minister deems disqualifying, and the minister's judgment must be supplied as input. It is unresolved whether a pending indictment for a minor offense counts; the model assumes the minister's judgment decides. Condition (2) training scope and condition (3) additional criteria are set by the minister (with consent or consultation of the Minister of Internal Security) in rules outside this section, so extraCriteriaMet and trainingCompleted are external inputs. The employeeOfMinistry fact reflects subsection (a), which limits inspectors to employees of the minister's ministry; it is part of the condition and also the requires fact. Sections 37יב-37יד and any later amendments are omitted. A failed test does not show that appointment is unlawful on other grounds.",
+  "facts": {
+    "employeeOfMinistry": "Bool",
+    "unfitRecord": "Bool",
+    "trainingCompleted": "Bool",
+    "extraCriteriaMet": "Bool"
+  },
+  "when": "employeeOfMinistry and not unfitRecord and trainingCompleted and extraCriteriaMet",
+  "requires": "employeeOfMinistry",
+  "examples": [
+    {
+      "input": {
+        "employeeOfMinistry": true,
+        "unfitRecord": false,
+        "trainingCompleted": true,
+        "extraCriteriaMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeOfMinistry": true,
+        "unfitRecord": true,
+        "trainingCompleted": true,
+        "extraCriteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOfMinistry": true,
+        "unfitRecord": false,
+        "trainingCompleted": false,
+        "extraCriteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOfMinistry": true,
+        "unfitRecord": false,
+        "trainingCompleted": true,
+        "extraCriteriaMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOfMinistry": false,
+        "unfitRecord": false,
+        "trainingCompleted": true,
+        "extraCriteriaMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeOfMinistry": true,
+        "unfitRecord": false,
+        "trainingCompleted": false,
+        "extraCriteriaMet": false
+      },
+      "supports": false
+    }
+  ]
+}
