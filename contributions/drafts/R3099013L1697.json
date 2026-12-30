@@ -1,0 +1,97 @@
+{
+  "source": "R3099013L1697:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "מי שהגיע אליו מידע על חייב או על זוכה לפי חוק זה לא יעשה בו כל שימוש ולא יגלה אותו לאחר, אלא במידה הנדרשת לביצוע הוראות חוק זה או על פי צו של בית משפט.",
+  "effect": "Using or disclosing such information is prohibited when it is neither needed to carry out this law nor done under a court order.",
+  "limits": "Covers only information about a debtor or creditor that was received under this law. Assumes no other statute overrides the duty. 'To the extent necessary' is a matter of degree, but the boolean neededForLawExecution treats any use as wholly necessary or wholly unnecessary, so partial over-disclosure is not modeled. 'Use' is read to include internal use, not only disclosure to others. The scope of 'court order' (which court, which orders) is not defined in the passage. Section 81ג(ד) provides a separate criminal penalty with different wording ('במידה העולה על הנדרש'), which is not modeled here. The effect states a prohibition only and does not determine civil or criminal consequences. The examples are fictional and based on the text.",
+  "facts": {
+    "receivedUnderThisLaw": "Bool",
+    "aboutDebtorOrCreditor": "Bool",
+    "usedOrDisclosed": "Bool",
+    "neededForLawExecution": "Bool",
+    "byCourtOrder": "Bool"
+  },
+  "when": "receivedUnderThisLaw and aboutDebtorOrCreditor and usedOrDisclosed and not neededForLawExecution and not byCourtOrder",
+  "requires": "receivedUnderThisLaw",
+  "examples": [
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": false,
+        "byCourtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": true,
+        "byCourtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": false,
+        "byCourtOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": false,
+        "neededForLawExecution": false,
+        "byCourtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": false,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": false,
+        "byCourtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": false,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": false,
+        "byCourtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": true,
+        "byCourtOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderThisLaw": true,
+        "aboutDebtorOrCreditor": true,
+        "usedOrDisclosed": true,
+        "neededForLawExecution": false,
+        "byCourtOrder": false
+      },
+      "supports": true
+    }
+  ]
+}
