@@ -1,0 +1,95 @@
+{
+  "source": "R3098761L519:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "בוטל איחוד תיקים, ישלח מנהל לשכת ההוצאה לפועל הודעה על כך לכל התיקים שאוחדו, וכן לחייב ולזוכים שנכללו באיחוד.",
+  "effect": "על מנהל לשכת ההוצאה לפועל לשלוח הודעה על ביטול האיחוד.",
+  "limits": "consolidationCancelled מציין שאיחוד התיקים בוטל. נבדקת הודעה אל: joinedFile תיק שאוחד; debtor החייב; includedCreditor זוכה שנכלל באיחוד; די באחד. alreadySent מציין שההודעה אליו כבר נשלחה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "consolidationCancelled": "Bool",
+    "joinedFile": "Bool",
+    "debtor": "Bool",
+    "includedCreditor": "Bool",
+    "alreadySent": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "consolidationCancelled and (joinedFile or debtor or includedCreditor) and not alreadySent and not otherArrangement",
+  "requires": "consolidationCancelled",
+  "examples": [
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": true,
+        "debtor": false,
+        "includedCreditor": false,
+        "alreadySent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidationCancelled": false,
+        "joinedFile": true,
+        "debtor": false,
+        "includedCreditor": false,
+        "alreadySent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": true,
+        "debtor": false,
+        "includedCreditor": false,
+        "alreadySent": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": true,
+        "debtor": false,
+        "includedCreditor": false,
+        "alreadySent": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": false,
+        "debtor": false,
+        "includedCreditor": false,
+        "alreadySent": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": false,
+        "debtor": true,
+        "includedCreditor": false,
+        "alreadySent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidationCancelled": true,
+        "joinedFile": false,
+        "debtor": false,
+        "includedCreditor": true,
+        "alreadySent": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
