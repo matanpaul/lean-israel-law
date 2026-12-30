@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L1331:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "סכום העיצום הכספי שיוטל לפי [[פרק זה]] על מפר שהוא מנהל קרן או נאמן, ייקבע לפי [[התוספת השנייה]] בהתאם לשווי הנקי של נכסי כל הקרנות שבניהולו או שהוא משמש נאמן שלהן",
+  "effect": "A fund manager or trustee violator's penalty is set by the second schedule using the net value of all funds they manage or serve as trustee for.",
+  "limits": "Covers only the choice of measure in subsection (b) for penalties imposed under this chapter. The schedule amounts in the second schedule are not in the passage and are not modeled. Assumes the violator holds the manager or trustee role. Net value is measured on the last trading day of the month before the violation, which is not modeled. Section 116 reductions, section 117 aggregation of identical violations across funds, and section 118 amendments are omitted. Zero funds is excluded by the condition fundsCount >= 1 because the text does not say how a zero net value is handled. Subsection (a) for other violators is not covered.",
+  "facts": {
+    "violatorIsManagerOrTrustee": "Bool",
+    "penaltyUnderChapter": "Bool",
+    "fundsCount": "Nat"
+  },
+  "when": "violatorIsManagerOrTrustee and penaltyUnderChapter and fundsCount >= 1",
+  "requires": "penaltyUnderChapter",
+  "examples": [
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": true,
+        "penaltyUnderChapter": true,
+        "fundsCount": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": true,
+        "penaltyUnderChapter": true,
+        "fundsCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": false,
+        "penaltyUnderChapter": true,
+        "fundsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": true,
+        "penaltyUnderChapter": false,
+        "fundsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": true,
+        "penaltyUnderChapter": true,
+        "fundsCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violatorIsManagerOrTrustee": false,
+        "penaltyUnderChapter": true,
+        "fundsCount": 0
+      },
+      "supports": false
+    }
+  ]
+}
