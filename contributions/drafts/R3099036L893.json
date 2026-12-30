@@ -1,0 +1,189 @@
+{
+  "source": "R3099036L893:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "(א) מי שנתמנה לפני תחילת חוק זה דירקטור מטעם המדינה בחברה ממשלתית, בחברת בת ממשלתית, בחברה מעורבת או בחברת חוץ, יחדל לכהן לא יאוחר משמונה עשר חודש לאחר תחילת חוק זה, זולת אם נתמנה שנית לפי הוראות חוק זה.",
+  "effect": "הדירקטור חדל לכהן.",
+  "limits": "stateDirector מציין שהאדם נתמנה דירקטור מטעם המדינה. beforeAct מציין שהוא נתמנה לפני תחילת החוק. monthsSinceStart הוא מספר החודשים המלאים שחלפו מתחילת החוק. החברה: governmentCompany ממשלתית, governmentSubsidiary חברת בת ממשלתית, mixedCompany מעורבת, או foreignCompany חברת חוץ; די באחת. reappointed מציין שהוא נתמנה שנית לפי הוראות החוק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "stateDirector": "Bool",
+    "beforeAct": "Bool",
+    "governmentCompany": "Bool",
+    "governmentSubsidiary": "Bool",
+    "mixedCompany": "Bool",
+    "foreignCompany": "Bool",
+    "monthsSinceStart": "Nat",
+    "reappointed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "stateDirector and beforeAct and ((governmentCompany or governmentSubsidiary or mixedCompany or foreignCompany) and (monthsSinceStart >= 18)) and not reappointed and not otherArrangement",
+  "requires": "stateDirector",
+  "examples": [
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateDirector": false,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": false,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": true,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": false,
+        "mixedCompany": true,
+        "foreignCompany": false,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": false,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": true,
+        "monthsSinceStart": 20,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 18,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 17,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateDirector": true,
+        "beforeAct": true,
+        "governmentCompany": true,
+        "governmentSubsidiary": false,
+        "mixedCompany": false,
+        "foreignCompany": false,
+        "monthsSinceStart": 0,
+        "reappointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
