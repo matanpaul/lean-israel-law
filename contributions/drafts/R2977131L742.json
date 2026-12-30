@@ -1,0 +1,70 @@
+{
+  "source": "R2977131L742:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "יובא תיאור תמציתי של עיקרי ההסכמים המהותיים, שלא במהלך העסקים הרגיל, אשר הוא צד להם, או שלמיטב ידיעתו הוא זכאי לפיהם, כולל הסכמים שהיו בתוקף בתקופה המתוארת בתשקיף או שהשפיעו על פעילות התאגיד באותה תקופה.",
+  "effect": "A material agreement outside the ordinary course, to which the company is a party or is entitled, and which was in force in the described period or affected operations in that period, must be briefly described in the prospectus.",
+  "limits": "Materiality is not defined in this passage and is an external judgment, encoded here as a single fact. 'Ordinary course' (העסקים הרגיל) is also undefined here and is an external judgment. 'Entitled' depends on what the company knows (למיטב ידיעתו), which is encoded in partyOrEntitled as a yes/no input. The passage requires a concise description but does not set its length or content beyond that. The rule covers only the disclosure of the agreement's existence and main points, not confidentiality exemptions or other prospectus rules that may apply. Whether a non-material agreement can be omitted is left to the materiality input. Other sections of the regulations and the Securities Authority's practice may add exceptions or requirements that this draft does not cover. A failed test would leave the effect unsupported by this passage.",
+  "facts": {
+    "partyOrEntitled": "Bool",
+    "ordinaryCourse": "Bool",
+    "materialAgreement": "Bool",
+    "inForceOrAffecting": "Bool"
+  },
+  "when": "partyOrEntitled and not ordinaryCourse and materialAgreement and inForceOrAffecting",
+  "requires": "partyOrEntitled",
+  "examples": [
+    {
+      "input": {
+        "partyOrEntitled": true,
+        "ordinaryCourse": false,
+        "materialAgreement": true,
+        "inForceOrAffecting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyOrEntitled": true,
+        "ordinaryCourse": true,
+        "materialAgreement": true,
+        "inForceOrAffecting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyOrEntitled": false,
+        "ordinaryCourse": false,
+        "materialAgreement": true,
+        "inForceOrAffecting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyOrEntitled": true,
+        "ordinaryCourse": false,
+        "materialAgreement": false,
+        "inForceOrAffecting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyOrEntitled": true,
+        "ordinaryCourse": false,
+        "materialAgreement": true,
+        "inForceOrAffecting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyOrEntitled": true,
+        "ordinaryCourse": false,
+        "materialAgreement": true,
+        "inForceOrAffecting": true
+      },
+      "supports": true
+    }
+  ]
+}
