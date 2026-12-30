@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L704:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "מי שמכהנים בישוב שיתופי, במועד פלוני, כחברי ועד ההנהלה של האגודה השיתופית יכהנו גם כחברי הועד המקומי של הישוב",
+  "effect": "A person serving on the cooperative association's executive committee at the reference date also serves on the settlement's local committee, unless a §91A or §91B exception applies.",
+  "limits": "Assumes the settlement is a cooperative (shitufi) settlement and that the reference date (במועד פלוני) is fixed elsewhere; the passage does not define it. The exception is limited to the cases §91(א) names (§91A and §91B). §91B1 (settlement whose cooperative association is in liquidation, receivership or trustee proceedings) is not named in §91(א) and is treated here as outside the draft; it is not modeled. The exceptionApplies fact is a real-world input meaning that §91A or §91B applies, and the draft does not check the conditions of those sections. The draft does not model §91(ב) (cessation of shitufi status) or elections under §91A. Amendment notes in the heading are not checked against the current consolidated text. A failed test leaves other grounds open.",
+  "facts": {
+    "inShitufiSettlement": "Bool",
+    "servesOnExecutive": "Bool",
+    "exceptionApplies": "Bool"
+  },
+  "when": "inShitufiSettlement and servesOnExecutive and not exceptionApplies",
+  "requires": "servesOnExecutive",
+  "examples": [
+    {
+      "input": {
+        "inShitufiSettlement": true,
+        "servesOnExecutive": true,
+        "exceptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inShitufiSettlement": true,
+        "servesOnExecutive": false,
+        "exceptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inShitufiSettlement": false,
+        "servesOnExecutive": true,
+        "exceptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inShitufiSettlement": true,
+        "servesOnExecutive": true,
+        "exceptionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inShitufiSettlement": true,
+        "servesOnExecutive": false,
+        "exceptionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inShitufiSettlement": false,
+        "servesOnExecutive": false,
+        "exceptionApplies": false
+      },
+      "supports": false
+    }
+  ]
+}
