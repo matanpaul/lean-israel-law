@@ -1,0 +1,70 @@
+{
+  "source": "R3099017L482:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "בעל רישיון כללי אחראי לדבר דואר שנשלח על ידו - למעט חבילה - הנשלח לישראל או ממנה",
+  "effect": "The general licensee is liable for this non-parcel postal item sent by it to or from Israel.",
+  "limits": "Liability exists only within the limits and conditions set for postal-administration liability under the Universal Postal Convention in force at the time, and only if notice of those conditions was published in Reshumot. The model does not check the content of those conditions or the notice. It does not decide the amount or extent of liability, which the convention and later sections (such as the limits in §85 and the time limits in §84) may govern. Parcels fall under §83 and are excluded here. Domestic items fall under §77 and others and are excluded here. The reading of 'sent by it' as 'sent through the licensee' is an assumption. The 'conditionsPublished' fact is a modelling simplification of the published-notice requirement.",
+  "facts": {
+    "sentByLicensee": "Bool",
+    "toOrFromIsrael": "Bool",
+    "isParcel": "Bool",
+    "conditionsPublished": "Bool"
+  },
+  "when": "sentByLicensee and toOrFromIsrael and not isParcel and conditionsPublished",
+  "requires": "sentByLicensee",
+  "examples": [
+    {
+      "input": {
+        "sentByLicensee": true,
+        "toOrFromIsrael": true,
+        "isParcel": false,
+        "conditionsPublished": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentByLicensee": true,
+        "toOrFromIsrael": true,
+        "isParcel": true,
+        "conditionsPublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByLicensee": true,
+        "toOrFromIsrael": false,
+        "isParcel": false,
+        "conditionsPublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByLicensee": false,
+        "toOrFromIsrael": true,
+        "isParcel": false,
+        "conditionsPublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByLicensee": true,
+        "toOrFromIsrael": true,
+        "isParcel": false,
+        "conditionsPublished": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByLicensee": true,
+        "toOrFromIsrael": false,
+        "isParcel": true,
+        "conditionsPublished": false
+      },
+      "supports": false
+    }
+  ]
+}
