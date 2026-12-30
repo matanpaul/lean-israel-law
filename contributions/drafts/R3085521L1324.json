@@ -1,0 +1,95 @@
+{
+  "source": "R3085521L1324:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ביום הבחירות בשעה שבה מצוי מצביע בקלפי ובעת ספירת הקולות לא יתקשר אדם ממכשיר טלפון נייד או מכשיר קשר לרבות זימונית ולא יקבל בו שיחות, בחדר שבו פועלת ועדת קלפי, אלא לצורך ניהול ההצבעה בקלפי או במקרי חירום",
+  "effect": "Placing a call from a mobile phone or communication device in the polling-committee room is prohibited.",
+  "limits": "Covers only the prohibition on placing a call from a mobile phone or communication device in the room where the polling committee operates, on election day, while a voter is in the booth or votes are counted. Does not model the separate prohibitions on receiving calls or keeping a working radio or TV in the room, which the same sentence contains. The exceptions 'managing the vote at the polling station' and 'emergencies' are undefined in this passage; the draft takes them as given facts. Does not model the penalty, the scope of 'room' (whether it means the whole station), or §193 on who may be present. Assumes the pinned Wikisource revision (oldid 3085521) matches the official text and that no later amendment changes this section. Not checked against Reshumot.",
+  "facts": {
+    "electionDay": "Bool",
+    "voterInBoothOrCounting": "Bool",
+    "inPollingRoom": "Bool",
+    "placesCall": "Bool",
+    "forVoteManagement": "Bool",
+    "emergency": "Bool"
+  },
+  "when": "electionDay and voterInBoothOrCounting and inPollingRoom and placesCall and not forVoteManagement and not emergency",
+  "requires": "placesCall",
+  "examples": [
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": true,
+        "placesCall": true,
+        "forVoteManagement": false,
+        "emergency": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionDay": false,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": true,
+        "placesCall": true,
+        "forVoteManagement": false,
+        "emergency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": false,
+        "inPollingRoom": true,
+        "placesCall": true,
+        "forVoteManagement": false,
+        "emergency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": false,
+        "placesCall": true,
+        "forVoteManagement": false,
+        "emergency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": true,
+        "placesCall": false,
+        "forVoteManagement": false,
+        "emergency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": true,
+        "placesCall": true,
+        "forVoteManagement": true,
+        "emergency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionDay": true,
+        "voterInBoothOrCounting": true,
+        "inPollingRoom": true,
+        "placesCall": true,
+        "forVoteManagement": false,
+        "emergency": true
+      },
+      "supports": false
+    }
+  ]
+}
