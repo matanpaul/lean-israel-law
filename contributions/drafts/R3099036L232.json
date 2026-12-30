@@ -1,0 +1,88 @@
+{
+  "source": "R3099036L232:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "נעדר מארבע ישיבות רצופות של הדירקטוריון או משש ישיבות תוך שנה, זולת אם השרים, לאחר התייעצות עם הרשות, קבעו, בהודעה לחברה, שהיתה סיבה מוצדקת להיעדרות",
+  "effect": "A director ceases to serve before the term ends after four consecutive board absences, absent a recorded justified-absence determination.",
+  "limits": "Models only the four-consecutive-meetings branch of §22(a)(2). The alternative branch (six meetings within a year) is omitted, so a false result here does not show the director keeps serving. Assumes the absences are counted as consecutive board meetings the director was required to attend. Treats the absence of a ministers' determination (made after consulting the Authority and notified to the company) as a fact; the timing of such a determination, and whether it can be made retroactively, are unresolved. Whether cessation is automatic or requires a further act is read as automatic from the text but not confirmed. Does not model §21 term rules, §22(a)(1) to (7) other grounds, or the company's own rules. A failed test leaves other grounds open.",
+  "facts": {
+    "isDirector": "Bool",
+    "termRunning": "Bool",
+    "consecutiveMissed": "Nat",
+    "justifiedAbsenceDetermined": "Bool"
+  },
+  "when": "isDirector and termRunning and consecutiveMissed >= 4 and not justifiedAbsenceDetermined",
+  "requires": "isDirector",
+  "examples": [
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 4,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 3,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 4,
+        "justifiedAbsenceDetermined": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 6,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirector": false,
+        "termRunning": true,
+        "consecutiveMissed": 4,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": false,
+        "consecutiveMissed": 4,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 0,
+        "justifiedAbsenceDetermined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirector": true,
+        "termRunning": true,
+        "consecutiveMissed": 5,
+        "justifiedAbsenceDetermined": true
+      },
+      "supports": false
+    }
+  ]
+}
