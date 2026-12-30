@@ -1,0 +1,183 @@
+{
+  "source": "R3099017L1098:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "(א) החברה תעביר לקרן לצבירת תשלומי גמלאות לעובדי החברה שתאושר בידי שר האוצר (בסעיף זה - הקרן), שיעור מתוך הכנסות החברה כלהלן:\n:: (1) בשנת 2005 - 1.5%;\n:: (2) בשנים 2006 ו-2007 - 2.5%;\n:: (3) החל בשנת 2008 ועד הפקדת יתרת הגירעון האקטוארי - 3.5%.",
+  "effect": "שיעור ההעברה לקרן הוא השיעור שהסעיף קובע לאותה שנה.",
+  "limits": "fromCompanyIncome מציין שהשיעור מחושב מתוך הכנסות החברה כמשמעותן בסעיף 37א(א). approvedFund מציין שההעברה היא לקרן לצבירת תשלומי גמלאות שאישר שר האוצר. year היא השנה הנבדקת. rateTenths הוא השיעור בעשיריות האחוז, כך ש-1.5% הוא 15. deficitDeposited מציין שכבר הופקדה יתרת הגירעון האקטוארי, ומאותה עת השיעור לשנת 2008 ואילך אינו חל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "fromCompanyIncome": "Bool",
+    "approvedFund": "Bool",
+    "deficitDeposited": "Bool",
+    "year": "Nat",
+    "rateTenths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "fromCompanyIncome and approvedFund and ((year == 2005 and rateTenths == 15) or ((year == 2006 or year == 2007) and rateTenths == 25) or (year >= 2008 and rateTenths == 35 and not deficitDeposited)) and not otherArrangement",
+  "requires": "fromCompanyIncome",
+  "examples": [
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 15,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCompanyIncome": false,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 15,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": false,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 15,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 15,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2004,
+        "rateTenths": 15,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2004,
+        "rateTenths": 35,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2007,
+        "rateTenths": 35,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 14,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2006,
+        "rateTenths": 15,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2006,
+        "rateTenths": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2007,
+        "rateTenths": 25,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2008,
+        "rateTenths": 25,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2008,
+        "rateTenths": 35,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": true,
+        "year": 2008,
+        "rateTenths": 35,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCompanyIncome": true,
+        "approvedFund": true,
+        "deficitDeposited": false,
+        "year": 2005,
+        "rateTenths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
