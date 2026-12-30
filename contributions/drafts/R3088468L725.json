@@ -1,0 +1,70 @@
+{
+  "source": "R3088468L725:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "הממונה רשאי ליתן לאדם או לגוף המנוי [[בתוספת הרביעית]], שהוא בעל מקור פליטה, הוראות לשם מניעה וצמצום של זיהום האוויר ממקור הפליטה",
+  "effect": "The Supervisor may issue directions to a listed person who owns an emission source, aimed at preventing or reducing air pollution.",
+  "limits": "Assumes 'the Supervisor' (הממונה) is defined elsewhere in the law and the issuer is that official; the definition is not in this passage. The list of persons in the Fourth Schedule (בתוספת הרביעית) is not reproduced here, so addresseeListed is a real-world input that must be checked against that schedule. 'Owner of an emission source' is taken at face value; its definition is not in this passage. The power is discretionary ('רשאי'), so the effect says nothing about any duty to issue directions. The airPollutionPurpose fact collapses the wording 'to prevent and reduce air pollution from the source and to advance the purposes of this law' into one Bool, which loses detail. The subsection (ב) considerations, the limit in §43(ב) on acting against the State, the content and procedure of directions, and the Minister's power under (ה) to amend the schedule are all omitted. Subsection (ג), which preserves the Supervisor's powers despite other legislation, is not part of this effect. A failed test leaves other grounds open.",
+  "facts": {
+    "issuerIsSupervisor": "Bool",
+    "addresseeListed": "Bool",
+    "addresseeOwnsSource": "Bool",
+    "airPollutionPurpose": "Bool"
+  },
+  "when": "issuerIsSupervisor and addresseeListed and addresseeOwnsSource and airPollutionPurpose",
+  "requires": "issuerIsSupervisor",
+  "examples": [
+    {
+      "input": {
+        "issuerIsSupervisor": true,
+        "addresseeListed": true,
+        "addresseeOwnsSource": true,
+        "airPollutionPurpose": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsSupervisor": false,
+        "addresseeListed": true,
+        "addresseeOwnsSource": true,
+        "airPollutionPurpose": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisor": true,
+        "addresseeListed": false,
+        "addresseeOwnsSource": true,
+        "airPollutionPurpose": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisor": true,
+        "addresseeListed": true,
+        "addresseeOwnsSource": false,
+        "airPollutionPurpose": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisor": true,
+        "addresseeListed": true,
+        "addresseeOwnsSource": true,
+        "airPollutionPurpose": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisor": true,
+        "addresseeListed": false,
+        "addresseeOwnsSource": false,
+        "airPollutionPurpose": false
+      },
+      "supports": false
+    }
+  ]
+}
