@@ -1,0 +1,139 @@
+{
+  "source": "R3079189L1814:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "(ד)(1) הגיש מבטח תביעה נגד צד שלישי בניגוד להוראות סעיף קטן (ב), רשאי בית המשפט שדן בתביעה לפסוק הוצאות לטובת הצד השלישי בסכום שימצא לנכון בנסיבות העניין שלא יפחת מ־1,000 שקלים חדשים ולא יעלה על 5,000 שקלים חדשים, וכן רשאי הוא להורות על מחיקת התביעה, והכול אלא אם כן הוכיח המבטח כי אם היה שולח הודעה בהתאם להוראות אותו סעיף קטן, תביעתו היתה מתיישנת.",
+  "effect": "בית המשפט רשאי לפסוק לטובת הצד השלישי הוצאות בסכום הנבדק.",
+  "limits": "claimFiled מציין שמבטח הגיש נגד הצד השלישי תביעה לפיצוי, לשיפוי או לתחלוף בקשר לתגמולי ביטוח ששילם למבוטח. noTimelyNotice מציין שהמבטח לא שלח לצד השלישי הודעה בכתב על כוונתו לתבוע 30 ימים לפחות לפני הגשת התביעה. costs הוא סכום ההוצאות בשקלים חדשים שלמים. provedTimeBar מציין שהמבטח הוכיח שאילו שלח הודעה כנדרש, תביעתו היתה מתיישנת. joinedLater מציין שהצד השלישי צורף לתביעה כנתבע נוסף, ולכן לא נדרשה הודעה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "claimFiled": "Bool",
+    "noTimelyNotice": "Bool",
+    "costs": "Nat",
+    "provedTimeBar": "Bool",
+    "joinedLater": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "claimFiled and noTimelyNotice and (costs >= 1000 and costs <= 5000) and not provedTimeBar and not joinedLater and not otherArrangement",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 3000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "noTimelyNotice": true,
+        "costs": 3000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": false,
+        "costs": 3000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 3000,
+        "provedTimeBar": true,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 3000,
+        "provedTimeBar": false,
+        "joinedLater": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 3000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 999,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 1000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 5000,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 5001,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "noTimelyNotice": true,
+        "costs": 0,
+        "provedTimeBar": false,
+        "joinedLater": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
