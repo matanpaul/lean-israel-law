@@ -1,0 +1,147 @@
+{
+  "source": "R3088554L3082:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לעניין תאגיד שעיקר עיסוקו הנפקת מוצרים פיננסיים -\n{| width=\"650px\"\n! width=\"300px\" | שווי התחייבות נטו (בשקלים חדשים) !! width=\"40px\" | דרגה !! width=\"300px\" | סכום העיצום הכספי (בשקלים חדשים)\n|-\n| עד 536,372,000 || א' || 322,000\n|-\n| מ-536,372,001 עד 2,144,022,000 || ב' || מכפלת שווי ההתחייבויות נטו ב-6/10,000\n|-\n| מעל 2,144,022,000 || ג' || 1,286,000\n|}",
+  "effect": "סכום העיצום הכספי שבתוספת לדרגה זו הוא הסכום הנבדק.",
+  "limits": "productIssuer מציין שהמפר הוא תאגיד שעיקר עיסוקו הנפקת מוצרים פיננסיים. currentAmounts מציין שהסכומים שבתוספת הם המעודכנים למועד הנבדק. netValue הוא שווי ההתחייבויות נטו שנקבע לפי סעיף 52טו(ב)(3), על פי הדוחות האחרונים שהוגשו לפני ההפרה, ו-sanctionSum הוא סכום העיצום, שניהם בשקלים חדשים שלמים. בדרגה ב' הסכום הוא 6/10,000 מהשווי, ונבדק רק כשהמכפלה היא סכום שלם. שווי העולה על מיליארד שקלים חדשים אינו נבדק כאן ונשאר פתוח, אף שדרגה ב' נמשכת עד 2,144,022,000. תוספת בשל הפרה נמשכת או חוזרת והפחתה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "productIssuer": "Bool",
+    "currentAmounts": "Bool",
+    "netValue": "Nat",
+    "sanctionSum": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "productIssuer and currentAmounts and ((netValue <= 536372000 and sanctionSum == 322000) or (netValue > 536372000 and netValue <= 1000000000 and sanctionSum * 10000 == netValue * 6)) and not otherArrangement",
+  "requires": "productIssuer",
+  "examples": [
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536372000,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productIssuer": false,
+        "currentAmounts": true,
+        "netValue": 536372000,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": false,
+        "netValue": 536372000,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536372000,
+        "sanctionSum": 322000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 0,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536372001,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536372000,
+        "sanctionSum": 321999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 1000000000,
+        "sanctionSum": 600000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 1000000000,
+        "sanctionSum": 600001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 1000000000,
+        "sanctionSum": 599999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 1000000000,
+        "sanctionSum": 322000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536375000,
+        "sanctionSum": 321825,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productIssuer": true,
+        "currentAmounts": true,
+        "netValue": 536370000,
+        "sanctionSum": 321822,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
