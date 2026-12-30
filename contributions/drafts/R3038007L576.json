@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L576:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "רשאים לערור עליה, בתוך 30 ימים מיום שניתנה, לפני בית הדין לענייני מים",
+  "effect": "The company or other provider named in a section 40 order may appeal it to the Water Court within 30 days of the order being given.",
+  "limits": "Assumes the order was actually issued under section 40 and that the appellant is the company or the other water or sewage provider named in the order. Does not address whether other persons may appeal. Does not say whether an appeal suspends the order. Whether day 0 and day 30 are counted inclusively is an unresolved reading; the draft treats day 30 as within time. The meaning of 'given' (date of issue versus date of notice) is not settled by the text. The Water Court's jurisdiction and procedure come from the Water Law, which is not formalized here. The text of subsection (ג) refers to subsection (א) where (ב) appears to be meant; this draft does not rely on (ג). Subsections (ב), (ד) and (ה) on conditions and fees are not assessed. Fictional examples only. A failed test leaves the appeal-deadline question open.",
+  "facts": {
+    "orderIssued": "Bool",
+    "appellantIsParty": "Bool",
+    "daysSinceOrder": "Nat"
+  },
+  "when": "orderIssued and appellantIsParty and daysSinceOrder <= 30",
+  "requires": "orderIssued",
+  "examples": [
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": true,
+        "daysSinceOrder": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": true,
+        "daysSinceOrder": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": true,
+        "daysSinceOrder": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": true,
+        "daysSinceOrder": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": false,
+        "daysSinceOrder": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": false,
+        "appellantIsParty": true,
+        "daysSinceOrder": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "appellantIsParty": false,
+        "daysSinceOrder": 45
+      },
+      "supports": false
+    }
+  ]
+}
