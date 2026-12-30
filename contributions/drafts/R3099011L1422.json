@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1422:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "שר הפנים רשאי להתיר לעירייה לפעול מחוץ לתחומה לשם סיוע לרשות מקומית במילוי חובה, תפקיד או סמכות חיוניים",
+  "effect": "The minister may lawfully grant permission for this outside-area assistance.",
+  "limits": "Covers only the preconditions in §233א(א)-(ב) that are modelled as facts. Emergency is treated as a Bool that is true when either §233א(א)(1) or (2) is met; the definitions in Police Ordinance §90א and the Civil Defence Law are not checked. 'Essential service' and 'material harm' are undefined in the passage and are taken as given Bool inputs. The minister's conditions (תנאים שקבע) are omitted. Permission is discretionary (רשאי), so the draft does not state that the minister must grant it. The section overrides §233 (territorial limit) but that is not modelled as a fact. Consultation with the chair of the Knesset Interior and Environment Committee is a Bool assumed to be completed. The notification duty in (ג), the indemnity power, and the §234 supervisory rule are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "emergencyCondition": "Bool",
+    "assistedCannotServe": "Bool",
+    "noMaterialHarm": "Bool",
+    "committeeConsulted": "Bool"
+  },
+  "when": "emergencyCondition and assistedCannotServe and noMaterialHarm and committeeConsulted",
+  "requires": "emergencyCondition",
+  "examples": [
+    {
+      "input": {
+        "emergencyCondition": true,
+        "assistedCannotServe": true,
+        "noMaterialHarm": true,
+        "committeeConsulted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emergencyCondition": false,
+        "assistedCannotServe": true,
+        "noMaterialHarm": true,
+        "committeeConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencyCondition": true,
+        "assistedCannotServe": false,
+        "noMaterialHarm": true,
+        "committeeConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencyCondition": true,
+        "assistedCannotServe": true,
+        "noMaterialHarm": false,
+        "committeeConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencyCondition": true,
+        "assistedCannotServe": true,
+        "noMaterialHarm": true,
+        "committeeConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencyCondition": false,
+        "assistedCannotServe": false,
+        "noMaterialHarm": false,
+        "committeeConsulted": false
+      },
+      "supports": false
+    }
+  ]
+}
