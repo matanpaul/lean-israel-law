@@ -1,0 +1,79 @@
+{
+  "source": "R3079189L822:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא יעשה מבטח או סוכן ביטוח - במעשה או במחדל, בכתב, בעל פה או בכל דרך אחרת - דבר שיש בו משום ניצול מצוקתו של מבוטח, חולשתו השכלית או הגופנית, בורותו, אי ידיעתו את השפה או חוסר נסיונו, או הפעלת השפעה בלתי הוגנת עליו, הכל כדי לקשור עסקה של ביטוח בתנאים בלתי סבירים או כדי לקבל תמורה העולה על התמורה המקובלת.",
+  "effect": "An insurer or insurance agent may not engage in conduct that exploits a policyholder's weakness in order to bind an insurance deal on unreasonable terms or to obtain consideration above the customary amount.",
+  "limits": "Assumes the actor is an insurer or insurance agent acting in that role. 'Exploiting distress, mental or physical weakness, ignorance, language barrier, inexperience, or unfair influence' is open-textured; the exploitsWeakness fact is a judgment about whether the conduct has the character of exploitation ('שיש בו משום ניצול'). 'Unreasonable terms' and 'customary consideration' are not defined in this section, so aimBindUnreasonable and aimExcessConsideration require outside judgment. The 'כדי' purpose element is read as satisfied when either aim is present; whether a mixed purpose suffices is unresolved. The section states a prohibition and does not say whether a contract is void or which sanction applies; other sections were not checked. Omissions are covered by the 'במחדל' wording. Does not cover §59 or §59א.",
+  "facts": {
+    "isInsurerOrAgent": "Bool",
+    "exploitsWeakness": "Bool",
+    "aimBindUnreasonable": "Bool",
+    "aimExcessConsideration": "Bool"
+  },
+  "when": "isInsurerOrAgent and exploitsWeakness and (aimBindUnreasonable or aimExcessConsideration)",
+  "requires": "exploitsWeakness",
+  "examples": [
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": true,
+        "aimBindUnreasonable": true,
+        "aimExcessConsideration": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": true,
+        "aimBindUnreasonable": false,
+        "aimExcessConsideration": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": true,
+        "aimBindUnreasonable": true,
+        "aimExcessConsideration": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": true,
+        "aimBindUnreasonable": false,
+        "aimExcessConsideration": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": false,
+        "aimBindUnreasonable": true,
+        "aimExcessConsideration": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": true,
+        "exploitsWeakness": false,
+        "aimBindUnreasonable": false,
+        "aimExcessConsideration": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurerOrAgent": false,
+        "exploitsWeakness": true,
+        "aimBindUnreasonable": true,
+        "aimExcessConsideration": true
+      },
+      "supports": false
+    }
+  ]
+}
