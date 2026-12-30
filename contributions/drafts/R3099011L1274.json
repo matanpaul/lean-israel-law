@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1274:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "העברת כספים כאמור באותו סעיף קטן בעירייה איתנה אינה טעונה אישור השר, ובלבד שניתנה חוות דעת של גזבר העירייה שלפיה לא יהיה בהעברה כדי ליצור גירעון בסעיף ההוצאה שממנו יועברו הכספים.",
+  "effect": "The minister's approval is not required for this transfer.",
+  "limits": "Applies only to a transfer of funds from one expense item to another under §211(a), by the mayor with council approval. Assumes the municipality is 'איתנה' (solvent) under a definition not in the pinned excerpt, so that definition is not verified here. Assumes the treasurer's opinion is given before the transfer; the timing rule is not in the excerpt. The total-budget and no-conflict-with-law requirements of §211(a) are modeled only as the single fact lawfulWithinTotalBudget. Does not remove council approval, which the requires clause keeps, and does not decide whether other approvals or orders under §212 apply. A failed test leaves other grounds open.",
+  "facts": {
+    "solventMunicipality": "Bool",
+    "councilApproved": "Bool",
+    "treasurerNoDeficitOpinion": "Bool",
+    "lawfulWithinTotalBudget": "Bool"
+  },
+  "when": "solventMunicipality and councilApproved and treasurerNoDeficitOpinion and lawfulWithinTotalBudget",
+  "requires": "councilApproved",
+  "examples": [
+    {
+      "input": {
+        "solventMunicipality": true,
+        "councilApproved": true,
+        "treasurerNoDeficitOpinion": true,
+        "lawfulWithinTotalBudget": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "solventMunicipality": false,
+        "councilApproved": true,
+        "treasurerNoDeficitOpinion": true,
+        "lawfulWithinTotalBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "solventMunicipality": true,
+        "councilApproved": true,
+        "treasurerNoDeficitOpinion": false,
+        "lawfulWithinTotalBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "solventMunicipality": true,
+        "councilApproved": false,
+        "treasurerNoDeficitOpinion": true,
+        "lawfulWithinTotalBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "solventMunicipality": true,
+        "councilApproved": true,
+        "treasurerNoDeficitOpinion": true,
+        "lawfulWithinTotalBudget": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "solventMunicipality": false,
+        "councilApproved": false,
+        "treasurerNoDeficitOpinion": false,
+        "lawfulWithinTotalBudget": false
+      },
+      "supports": false
+    }
+  ]
+}
