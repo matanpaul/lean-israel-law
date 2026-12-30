@@ -1,0 +1,55 @@
+{
+  "source": "R3079189L776:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "ובלבד שנוכח כי הידיעה או המסמך מתבקשים לצורך מילוי תפקידיו של הגוף הנעבר",
+  "effect": "A disclosure by the Commissioner to a listed body is permitted under this section when the information is needed for that body's functions.",
+  "limits": "Covers only the disclosure permission in §50B(a) for the bodies named in that subsection (securities authority, the financial services licensing supervisor, Bank of Israel, the Financial Stability Committee, and the banking supervisor). Assumes the Commissioner holds the information under this Law. The 'needed for functions' finding is modeled as a Bool and is the Commissioner's judgment, not a checkable fact. Does not model the recipient-side confidentiality duty in §50B(b), the foreign-regulator rules in §50C, or the 'הוראות סעיף 50א' override as a standalone rule. Does not address whether the Commissioner must give reasons. Relies on the Hebrew text as pinned; later amendments are not checked.",
+  "facts": {
+    "commissionerHolds": "Bool",
+    "recipientListed": "Bool",
+    "neededForFunctions": "Bool"
+  },
+  "when": "commissionerHolds and recipientListed and neededForFunctions",
+  "requires": "commissionerHolds",
+  "examples": [
+    {
+      "input": {
+        "commissionerHolds": true,
+        "recipientListed": true,
+        "neededForFunctions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerHolds": true,
+        "recipientListed": false,
+        "neededForFunctions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerHolds": true,
+        "recipientListed": true,
+        "neededForFunctions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerHolds": false,
+        "recipientListed": true,
+        "neededForFunctions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerHolds": false,
+        "recipientListed": false,
+        "neededForFunctions": false
+      },
+      "supports": false
+    }
+  ]
+}
