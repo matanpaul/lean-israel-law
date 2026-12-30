@@ -22,7 +22,7 @@ def approved_edges():
     """Read directions directly from authored inputs, independently of the publisher."""
     folder = ROOT / "contributions/consequences"
     edges = {(row["winner"], row["loser"])
-             for path in [*folder.glob("*-links.json"), folder.parent/"expansion29/links.json"]
+             for path in [*folder.glob("*-links.json"), *folder.parent.glob("expansion*/links.json")]
              for row in json.loads(path.read_text(encoding="utf-8"))
              if row["basis"] == "express"}
     for filename in ("review.json", "scope.json"):
@@ -53,7 +53,8 @@ class PriorityVectors(unittest.TestCase):
     def setUpClass(cls):
         data = json.loads((ROOT / "site-src/consequences-data.json").read_text(encoding="utf-8"))
         cls.groups = defaultdict(list)
-        cls.added = (len(data["followup"]["pairs"]) + len(data["history"]["wave"]["pairs"])
+        cls.added = (len(data["history"]["investigations"]["wave"]["pairs"])
+                     + len(data["followup"]["pairs"]) + len(data["history"]["wave"]["pairs"])
                      + len(data["investigation"]["pairs"]) + len(data["unmatched"]["pairs"])
                      + len(data["overlaps"]["pairs"]) + len(data["wave"]["pairs"]))
         cls.links = defaultdict(list)

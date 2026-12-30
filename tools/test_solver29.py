@@ -13,7 +13,7 @@ from validation import ROOT
 class SolverCertificates(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.archive = ZipFile(ROOT / "site-src/consequences-evidence.zip")
+        cls.archive = ZipFile(ROOT / "contributions/history/15013.zip")
         cls.addClassCleanup(cls.archive.close)
         cls.audit = json.loads(cls.archive.read("audit.json"))
 

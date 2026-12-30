@@ -12,7 +12,7 @@ class ConsequencesPublication(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.site = ROOT / "site-src"
-        cls.book = ZipFile(cls.site / "consequences-evidence.zip")
+        cls.book = ZipFile(ROOT / "contributions/history/15013.zip")
         cls.addClassCleanup(cls.book.close)
         cls.data = json.loads(cls.book.read("audit.json"))
 
@@ -20,7 +20,8 @@ class ConsequencesPublication(unittest.TestCase):
         history = ROOT / "contributions/history/10639.zip"
         self.assertEqual(sha256(history.read_bytes()).hexdigest(),
                          "0aad10894b12844cea6a9f430bc5dabbf2b15adc29e02b72941ac30e41d01cac")
-        self.assertEqual(self.book.read("audit.json"), (self.site / "consequences-data.json").read_bytes())
+        self.assertEqual(sha256((ROOT/"contributions/history/15013.zip").read_bytes()).hexdigest(),
+                         "83b91d792a3036b68acdd4cde94fc5d2ff3c22f62394fe985719ff2b92c27b15")
         with ZipFile(history) as z:
             previous = json.loads(z.read("audit.json"))
             self.assertEqual(previous["revision"], self.data["wave"]["previous"])
