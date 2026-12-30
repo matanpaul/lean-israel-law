@@ -1,0 +1,56 @@
+{
+  "source": "R2992743L24:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "קצין צבא הגנה לישראל בדרגת אלוף ומעלה וכן קצין משטרה בדרגת רב פקד ומעלה, לא יהיו זכאים להיבחר כראש רשות זולת אם חדלו להיות קצינים כאמור 100 ימים לפחות לפני יום הבחירות.",
+  "effect": "A senior military or police officer who has not ceased office at least 100 days before election day is not eligible to be elected head of authority under §4(c).",
+  "limits": "Covers only the officer bar in §4(c), not the general eligibility in §4(b) or the conviction bar in §4(d), which must be checked separately. Assumes the rank thresholds (Aluf or above for the IDF, Rav Pakad or above for police) are met by the facts given. daysSinceCeasedOfficer is 0 for a person still serving, and the rule is read as counting calendar days. The text does not say whether the 100 days is counted inclusively or how a day-of-election edge case is handled, so the boundary is an interpretation. Does not address how ranks are verified or any other statutory exception.",
+  "facts": {
+    "seniorRankOfficer": "Bool",
+    "daysSinceCeasedOfficer": "Nat"
+  },
+  "when": "seniorRankOfficer and daysSinceCeasedOfficer < 100",
+  "requires": "seniorRankOfficer",
+  "examples": [
+    {
+      "input": {
+        "seniorRankOfficer": true,
+        "daysSinceCeasedOfficer": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seniorRankOfficer": true,
+        "daysSinceCeasedOfficer": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seniorRankOfficer": true,
+        "daysSinceCeasedOfficer": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorRankOfficer": true,
+        "daysSinceCeasedOfficer": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorRankOfficer": false,
+        "daysSinceCeasedOfficer": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorRankOfficer": false,
+        "daysSinceCeasedOfficer": 50
+      },
+      "supports": false
+    }
+  ]
+}
