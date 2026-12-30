@@ -1,0 +1,139 @@
+{
+  "source": "R2992743L92:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "(א) היו שני מועמדים או יותר, המועמד שקיבל את המספר הגדול ביותר של קולות כשרים הוא הנבחר, ובלבד שקיבל לפחות 40% מאותם קולות.",
+  "effect": "המועמד נבחר לראש הרשות.",
+  "limits": "נבדק סעיף קטן (א) בלבד, בבחירות הראשונות. severalCandidates מציין שהיו שני מועמדים או יותר. firstElection מציין שאלה הבחירות הראשונות ולא בחירות חוזרות. candidateVotes הוא מספר הקולות הכשרים שקיבל המועמד, nextVotes הוא המספר הגבוה ביותר שקיבל מועמד אחר, ו-validVotes הוא מספר כל הקולות הכשרים. נדרשים המספר הגדול ביותר ולפחות 40%. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "severalCandidates": "Bool",
+    "firstElection": "Bool",
+    "candidateVotes": "Nat",
+    "nextVotes": "Nat",
+    "validVotes": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "severalCandidates and firstElection and (candidateVotes + nextVotes <= validVotes and candidateVotes > nextVotes and candidateVotes * 5 >= validVotes * 2) and not otherArrangement",
+  "requires": "severalCandidates",
+  "examples": [
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 400,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalCandidates": false,
+        "firstElection": true,
+        "candidateVotes": 400,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": false,
+        "candidateVotes": 400,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 400,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 399,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 400,
+        "nextVotes": 400,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 401,
+        "nextVotes": 400,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 700,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 650,
+        "nextVotes": 350,
+        "validVotes": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 0,
+        "nextVotes": 0,
+        "validVotes": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalCandidates": true,
+        "firstElection": true,
+        "candidateVotes": 1,
+        "nextVotes": 0,
+        "validVotes": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
