@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L132:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מנהל קרן יגיש את הסכם הקרן לרשות לרישום טרם הוצאת היחידה הראשונה",
+  "effect": "The fund manager's submission satisfies the duty to submit the fund agreement for registration before the first unit is issued.",
+  "limits": "Covers only the original fund agreement, submitted before the first unit is issued. Does not cover amended agreements (the second sentence of (א), which requires submission before the amendment takes effect), public inspection under (ב), or the copy duty and trustee-set fee under (ג). Does not state the consequence of late submission or whether the Authority must act on it. Assumes the submission was complete and accepted. Days are a modelling simplification for before/after timing; same-day submission is treated as not before. The case where no unit has been issued (firstUnitDay = 0) is not modelled and is not supported by this rule. Assumes the actor is the fund manager (מנהל הקרן), as the quoted text is the fund manager's duty.",
+  "facts": {
+    "fundManager": "Bool",
+    "submissionDay": "Nat",
+    "firstUnitDay": "Nat"
+  },
+  "when": "fundManager and submissionDay > 0 and submissionDay < firstUnitDay",
+  "requires": "submissionDay > 0",
+  "examples": [
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 5,
+        "firstUnitDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 9,
+        "firstUnitDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 1,
+        "firstUnitDay": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 10,
+        "firstUnitDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 12,
+        "firstUnitDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManager": true,
+        "submissionDay": 0,
+        "firstUnitDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManager": false,
+        "submissionDay": 5,
+        "firstUnitDay": 10
+      },
+      "supports": false
+    }
+  ]
+}
