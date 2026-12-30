@@ -1,0 +1,88 @@
+{
+  "source": "R3087778L532:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "תביעה שסכומה או שווי נושאה אינו עולה על 75,000 שקלים חדשים, זולת כל אלה",
+  "effect": "A claim whose amount or value does not exceed 75,000 NIS and that is outside the listed exceptions falls under the fast-track chapter under §78(a)(1).",
+  "limits": "Covers only §78(a)(1). Omits the other grounds in §78: eviction claims (a)(2), the temporary declaratory-relief ground (a)(3), the court's power to assign a claim to fast track (b), and its power to move a claim out of fast track (c). Treats the three exceptions (a) class-action certification request, (b) traffic-accident claim under the Road Accident Compensation Act, and (c) bodily-injury claim, including insurance-policy claims, as single Boolean flags; the exact scope of each is not modeled. Assumes the claim is in a court where this chapter is operative and that the amount is in whole NIS. Does not model how the amount or value is determined. Does not model amendments or temporary provisions in force at other dates; the pinned revision is the only source. A failed test leaves other grounds open.",
+  "facts": {
+    "claimAmount": "Nat",
+    "classAction": "Bool",
+    "trafficAccident": "Bool",
+    "bodilyInjury": "Bool"
+  },
+  "when": "claimAmount <= 75000 and not classAction and not trafficAccident and not bodilyInjury",
+  "requires": "claimAmount <= 75000",
+  "examples": [
+    {
+      "input": {
+        "claimAmount": 75000,
+        "classAction": false,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimAmount": 75001,
+        "classAction": false,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmount": 1000,
+        "classAction": false,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimAmount": 50000,
+        "classAction": true,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmount": 50000,
+        "classAction": false,
+        "trafficAccident": true,
+        "bodilyInjury": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmount": 50000,
+        "classAction": false,
+        "trafficAccident": false,
+        "bodilyInjury": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmount": 80000,
+        "classAction": false,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmount": 75000,
+        "classAction": true,
+        "trafficAccident": false,
+        "bodilyInjury": false
+      },
+      "supports": false
+    }
+  ]
+}
