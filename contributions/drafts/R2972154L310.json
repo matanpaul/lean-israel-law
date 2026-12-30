@@ -1,0 +1,63 @@
+{
+  "source": "R2972154L310:9aeb593363e620a6e243e1eb7609203865e91926f72cf875109797035f1ca0eb",
+  "quote": "המועד להגשת ערעור בזכות על פסק דין של בית המשפט הוא שישים ימים.",
+  "effect": "The filing deadline for an appeal as of right against a court judgment is sixty days, so a filing made within sixty days is timely under this clause.",
+  "limits": "Covers only the appeal-as-of-right clause (33(a)), not leave-to-appeal (33(b), thirty days) or 33(c). The passage does not say when the sixty days start to run (the judgment date, service, or another trigger); daysElapsed is assumed to be counted from that unstated trigger. Counting rules, extensions, and the incorporation of Civil Procedure Regulations via section 34 are not analysed. Assumes the Administrative Courts procedure regulations apply to the proceeding. A failed test leaves other timeliness grounds open.",
+  "facts": {
+    "appealOfRight": "Bool",
+    "againstJudgment": "Bool",
+    "daysElapsed": "Nat"
+  },
+  "when": "appealOfRight and againstJudgment and daysElapsed <= 60",
+  "requires": "againstJudgment",
+  "examples": [
+    {
+      "input": {
+        "appealOfRight": true,
+        "againstJudgment": true,
+        "daysElapsed": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealOfRight": true,
+        "againstJudgment": true,
+        "daysElapsed": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealOfRight": true,
+        "againstJudgment": true,
+        "daysElapsed": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealOfRight": true,
+        "againstJudgment": true,
+        "daysElapsed": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealOfRight": true,
+        "againstJudgment": false,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealOfRight": false,
+        "againstJudgment": true,
+        "daysElapsed": 10
+      },
+      "supports": false
+    }
+  ]
+}
