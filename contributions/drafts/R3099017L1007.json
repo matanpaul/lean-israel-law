@@ -1,0 +1,63 @@
+{
+  "source": "R3099017L1007:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא שולם עיצום כספי במועד, ייווספו לו, לגבי תקופת הפיגור, ריבית שקלית ודמי פיגורים",
+  "effect": "Interest and arrears charges are added to an administrative penalty that was not paid by its deadline, for the period of delay.",
+  "limits": "Applies only to a penalty imposed under this law that is unpaid when its deadline passes. The deadline itself is set elsewhere (§109ה1: 30 days from the payment demand, or an installment schedule under §109ו1) and is modeled only as the input deadlinePassed. The passage does not state the interest rate or how the amounts are computed; those come from the Interest and Linkage Law (חוק פסיקת ריבית והצמדה), applied with necessary changes, which this draft does not analyze. Not modeled: partial payments, the collection regime in §109ז, and §109ו1(ב), under which a missed installment makes the remaining debt due immediately. Treats paidOnTime as full payment by the deadline. The draft does not decide whether interest runs from the deadline or from another date.",
+  "facts": {
+    "penaltyImposed": "Bool",
+    "deadlinePassed": "Bool",
+    "paidOnTime": "Bool"
+  },
+  "when": "penaltyImposed and deadlinePassed and not paidOnTime",
+  "requires": "penaltyImposed",
+  "examples": [
+    {
+      "input": {
+        "penaltyImposed": true,
+        "deadlinePassed": true,
+        "paidOnTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "penaltyImposed": false,
+        "deadlinePassed": true,
+        "paidOnTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "penaltyImposed": true,
+        "deadlinePassed": false,
+        "paidOnTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "penaltyImposed": true,
+        "deadlinePassed": true,
+        "paidOnTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "penaltyImposed": true,
+        "deadlinePassed": false,
+        "paidOnTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "penaltyImposed": true,
+        "deadlinePassed": true,
+        "paidOnTime": false
+      },
+      "supports": true
+    }
+  ]
+}
