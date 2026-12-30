@@ -1,0 +1,88 @@
+{
+  "source": "R2970724L512:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "יידחה הדיון בבקשת הרשות עד לאחר מתן פסק דין בתביעת הפינוי",
+  "effect": "The tribunal postpones the hearing on the leave request until judgment in the landlord's eviction suit.",
+  "limits": "Covers only subsection (א). Subsection (ב), where the suit was filed less than three months before the request, is not formalized. Assumes the eviction suit is one the landlord filed against the outgoing tenant and that the leave request is the one this section governs; the translation of בקשת רשות as 'leave request' is an assumption. 'Three months or more' is read as suitLeadMonths >= 3 with months counted as whole months; the text does not say how partial months count. The exception applies only when the court has actually decided, on the tenant's application, that no prima facie basis exists for an eviction judgment; a pending application is not modeled. The rule does not say what happens after the eviction judgment, nor how a partial or interlocutory judgment is treated. Other procedural provisions, including section 100 on joining the hearings, are not modeled. A failed test would leave other grounds open.",
+  "facts": {
+    "leaveRequestPending": "Bool",
+    "suitLeadMonths": "Nat",
+    "judgmentConditionalOnAlternative": "Bool",
+    "courtFoundNoPrimaFacie": "Bool"
+  },
+  "when": "leaveRequestPending and suitLeadMonths >= 3 and not judgmentConditionalOnAlternative and not courtFoundNoPrimaFacie",
+  "requires": "leaveRequestPending",
+  "examples": [
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 3,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 2,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 12,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 4,
+        "judgmentConditionalOnAlternative": true,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 5,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaveRequestPending": false,
+        "suitLeadMonths": 3,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 0,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaveRequestPending": true,
+        "suitLeadMonths": 3,
+        "judgmentConditionalOnAlternative": false,
+        "courtFoundNoPrimaFacie": true
+      },
+      "supports": false
+    }
+  ]
+}
