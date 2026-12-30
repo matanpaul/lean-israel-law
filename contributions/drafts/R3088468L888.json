@@ -1,0 +1,79 @@
+{
+  "source": "R3088468L888:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "העיצום הכספי יהיה לפי סכומו המעודכן ביום מסירת דרישת התשלום",
+  "effect": "The fine is set at its updated amount on the day the payment demand is delivered.",
+  "limits": "Covers only the general date rule in §57(a) for a violator who submitted arguments under §51. Does not cover a violator who did not submit arguments under §51, for whom the notice-of-intent date governs. Does not cover the court-stay case, where the text says the decision date governs; the draft treats that case as outside the rule, and the text does not say explicitly whether the stay clause overrides the §51 clause. Does not cover the indexation mechanism in §57(b) or the publication duty in §57(c). Assumes a fine was imposed under §53 (fineImposed) and §51 applies. The meaning of 'updated amount' depends on §57(b), which is not formalized here. A failed test leaves other grounds open.",
+  "facts": {
+    "fineImposed": "Bool",
+    "paymentDemandDelivered": "Bool",
+    "submittedArguments": "Bool",
+    "courtStayOrdered": "Bool"
+  },
+  "when": "fineImposed and paymentDemandDelivered and submittedArguments and not courtStayOrdered",
+  "requires": "fineImposed",
+  "examples": [
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": true,
+        "submittedArguments": true,
+        "courtStayOrdered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": true,
+        "submittedArguments": false,
+        "courtStayOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": true,
+        "submittedArguments": true,
+        "courtStayOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": false,
+        "submittedArguments": true,
+        "courtStayOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": false,
+        "paymentDemandDelivered": true,
+        "submittedArguments": true,
+        "courtStayOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": false,
+        "submittedArguments": false,
+        "courtStayOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "paymentDemandDelivered": true,
+        "submittedArguments": false,
+        "courtStayOrdered": true
+      },
+      "supports": false
+    }
+  ]
+}
