@@ -1,0 +1,106 @@
+{
+  "source": "R3085521L608:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "כל סכום המגיע למועצה שתשלומו נתאחר לא פחות משלוש שנים והוא נראה כחוב אבוד, רשאית המועצה על פי החלטה מיוחדת לוותר עליו ולמחקו מהפנקסים אם היתה סבורה שהדבר לטובת הציבור",
+  "effect": "The council may write off the debt without ministerial approval.",
+  "limits": "Scope follows the title of the order, which concerns regional councils (מועצות אזוריות); the section text itself is general. Assumes the amount is owed to the council and that the three-year overdue period is measured from the due date. The passage does not define 'lost debt' (כחוב אבוד), how the overdue period is counted, or what a special decision (החלטה מיוחדת) requires in quorum or vote, so those are taken as given facts. Treats 'בכל מקרה אחר' as covering every case that fails any of the listed conditions, which then requires the minister's approval. Does not address the accounting or record-keeping consequences of deletion, nor any other statute or regulation that may restrict write-offs. A failed test leaves other grounds open, and the rule does not say what happens to the minister's approval requirement in the non-qualifying case beyond the general clause.",
+  "facts": {
+    "isCouncilDebt": "Bool",
+    "debtAmount": "Nat",
+    "yearsOverdue": "Nat",
+    "looksLost": "Bool",
+    "specialDecision": "Bool",
+    "councilBelievesPublicInterest": "Bool"
+  },
+  "when": "isCouncilDebt and debtAmount > 0 and yearsOverdue >= 3 and looksLost and specialDecision and councilBelievesPublicInterest",
+  "requires": "debtAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 3,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 4,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 2,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 3,
+        "looksLost": false,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 3,
+        "looksLost": true,
+        "specialDecision": false,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 5000,
+        "yearsOverdue": 3,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilDebt": false,
+        "debtAmount": 5000,
+        "yearsOverdue": 3,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilDebt": true,
+        "debtAmount": 0,
+        "yearsOverdue": 3,
+        "looksLost": true,
+        "specialDecision": true,
+        "councilBelievesPublicInterest": true
+      },
+      "supports": false
+    }
+  ]
+}
