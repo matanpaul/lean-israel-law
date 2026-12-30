@@ -1,0 +1,63 @@
+{
+  "source": "R3085782L514:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "והכל למעט חברה השולטת בחברת ניהול תיקים גדולה וחברה בשליטת חברה כאמור",
+  "effect": "A company that controls a large portfolio management company, or is controlled by such a controlling company, is not a financial body for this chapter.",
+  "limits": "Only the exclusion clause is formalized; the list of financial-body types is an input (isListedType), not checked. 'Large portfolio management company' and 'control' are defined in the First Schedule A and the Companies Law, which are not in this passage, so controlsLargePM and controlledByLargePMController are external inputs. The phrase 'a company controlled by such a company' is read as one level of control only. The rule removes financial-body status for this chapter only; it does not decide whether the company has other regulatory duties. A failed test leaves other readings open.",
+  "facts": {
+    "isListedType": "Bool",
+    "controlsLargePM": "Bool",
+    "controlledByLargePMController": "Bool"
+  },
+  "when": "isListedType and (controlsLargePM or controlledByLargePMController)",
+  "requires": "isListedType",
+  "examples": [
+    {
+      "input": {
+        "isListedType": true,
+        "controlsLargePM": true,
+        "controlledByLargePMController": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isListedType": true,
+        "controlsLargePM": false,
+        "controlledByLargePMController": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isListedType": true,
+        "controlsLargePM": true,
+        "controlledByLargePMController": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isListedType": true,
+        "controlsLargePM": false,
+        "controlledByLargePMController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isListedType": false,
+        "controlsLargePM": true,
+        "controlledByLargePMController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isListedType": false,
+        "controlsLargePM": false,
+        "controlledByLargePMController": true
+      },
+      "supports": false
+    }
+  ]
+}
