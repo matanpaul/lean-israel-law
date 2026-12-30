@@ -1,0 +1,150 @@
+{
+  "source": "R3088554L3071:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לעניין תאגיד שהוא חתם -\n{| width=\"650px\"\n! width=\"300px\" | היקף התחייבויות חיתומיות בשנה שהסתיימה לפני מועד מסירת דרישת התשלום (בשקלים חדשים) !! width=\"40px\" | דרגה !! width=\"300px\" | סכום העיצום הכספי (בשקלים חדשים)\n|-\n| עד 90,031,000 || א' || 26,000\n|-\n| מ-90,031,001 עד 257,231,000 || ב' || מכפלת היקף התחייבויות חיתומיות בשנה שהסתיימה לפני מועד מסירת התשלום ב-3/10,000 (([ככל הנראה צ\"ל 8/10,000]))\n|-\n| מעל 257,231,000 || ג' || 206,000\n|}",
+  "effect": "סכום העיצום הכספי שבתוספת לדרגה זו הוא הסכום הנבדק.",
+  "limits": "נבדקות דרגות א' ו-ג' בלבד; דרגה ב', שבנוסחה סומן חשש לטעות, נשארת פתוחה. underwriter מציין שהמפר הוא תאגיד שהוא חתם. currentAmounts מציין שהסכומים שבתוספת הם המעודכנים למועד הנבדק. commitments הוא היקף ההתחייבויות החיתומיות בשנה שהסתיימה לפני מועד מסירת דרישת התשלום. sameTier מציין שגם לפי הדוח האחרון שהגיש החתם לרשות לפני ההפרה, שלפיו נקבעת הדרגה בסעיף 52טו(ב)(2), וגם לפי השנה שהסתיימה לפני מסירת דרישת התשלום, מתקבלת אותה דרגה; חתם שלא נדרש להגיש דוח אינו נבדק. sanctionSum הוא סכום העיצום. שני הסכומים בשקלים חדשים שלמים. תוספת בשל הפרה נמשכת או חוזרת והפחתה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "underwriter": "Bool",
+    "currentAmounts": "Bool",
+    "sameTier": "Bool",
+    "commitments": "Nat",
+    "sanctionSum": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "underwriter and currentAmounts and sameTier and ((commitments <= 90031000 and sanctionSum == 26000) or (commitments > 257231000 and sanctionSum == 206000)) and not otherArrangement",
+  "requires": "underwriter",
+  "examples": [
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underwriter": false,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": false,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": false,
+        "commitments": 90031000,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 26000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 0,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031001,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 25999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 90031000,
+        "sanctionSum": 206000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 257231000,
+        "sanctionSum": 206000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 257231001,
+        "sanctionSum": 206000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underwriter": true,
+        "currentAmounts": true,
+        "sameTier": true,
+        "commitments": 257231001,
+        "sanctionSum": 26000,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
