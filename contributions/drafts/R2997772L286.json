@@ -1,0 +1,87 @@
+{
+  "source": "R2997772L286:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "אישור האסיפה הכללית למיזוג בכל אחד מהתאגידים המתמזגים טעון הסכמה של 75% מהנוכחים והמשתתפים בהצבעה, למעט הנמענים, אלא אם כן נקבע בתקנון התאגיד המתמזג רוב אחר לעניין זה",
+  "effect": "The general assembly approves the merger when 75% of those present and voting, excluding recipients, consent, if the bylaws set no other majority.",
+  "limits": "Covers only the 75% general assembly threshold in §34ז(5). It does not model the other majority that bylaws may set; the value is unknown, so a bylaws majority is treated as an exception and the effect is not claimed. presentVoting is assumed to count attendees present and voting, excluding recipients; the text does not say whether abstentions enter the base. Assumes §34ז applies to a merger under this chapter. Does not model board or committee approval (1), the consideration duties (2) and (4), the Minister's additional rules, court approval, or the floating-charge rule (9). Exactly 75% is treated as meeting the threshold. A failed test leaves other grounds open.",
+  "facts": {
+    "bylawsOtherMajority": "Bool",
+    "inFavor": "Nat",
+    "presentVoting": "Nat"
+  },
+  "when": "not bylawsOtherMajority and inFavor > 0 and inFavor <= presentVoting and inFavor * 4 >= presentVoting * 3",
+  "requires": "presentVoting > 0",
+  "examples": [
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 3,
+        "presentVoting": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 2,
+        "presentVoting": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 0,
+        "presentVoting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": true,
+        "inFavor": 2,
+        "presentVoting": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 5,
+        "presentVoting": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 6,
+        "presentVoting": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 7,
+        "presentVoting": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": false,
+        "inFavor": 6,
+        "presentVoting": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bylawsOtherMajority": true,
+        "inFavor": 3,
+        "presentVoting": 4
+      },
+      "supports": false
+    }
+  ]
+}
