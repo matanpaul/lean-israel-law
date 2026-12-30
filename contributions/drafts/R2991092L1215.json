@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L1215:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "בדוח רבעוני יובאו כל שינוי או חידוש מהותיים אשר אירעו בעסקי התאגיד בכל ענין שיש לתארו בדוח התקופתי.",
+  "effect": "The quarterly report must include a material change in the company's business when the matter must be described in the periodic report.",
+  "limits": "Covers only quarterly reports; annual and other reports are outside this rule. Materiality is not defined in this passage and is an external judgment. Whether a matter must be described in the periodic report depends on periodic-report rules outside this section, so describableInPeriodic is treated as an input. Assumes the change occurred in the company's business, as the text requires. Does not state the consequence of omission or any exceptions. Innovation (חידוש) is translated as 'innovation' and may need a narrower reading. The 2004 amendment note was not checked against prior versions. A failed test leaves other grounds for quarterly disclosure open.",
+  "facts": {
+    "isQuarterlyReport": "Bool",
+    "materialChanges": "Nat",
+    "describableInPeriodic": "Bool"
+  },
+  "when": "isQuarterlyReport and materialChanges > 0 and describableInPeriodic",
+  "requires": "materialChanges > 0",
+  "examples": [
+    {
+      "input": {
+        "isQuarterlyReport": true,
+        "materialChanges": 1,
+        "describableInPeriodic": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isQuarterlyReport": false,
+        "materialChanges": 1,
+        "describableInPeriodic": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isQuarterlyReport": true,
+        "materialChanges": 0,
+        "describableInPeriodic": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isQuarterlyReport": true,
+        "materialChanges": 2,
+        "describableInPeriodic": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isQuarterlyReport": true,
+        "materialChanges": 3,
+        "describableInPeriodic": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isQuarterlyReport": false,
+        "materialChanges": 0,
+        "describableInPeriodic": false
+      },
+      "supports": false
+    }
+  ]
+}
