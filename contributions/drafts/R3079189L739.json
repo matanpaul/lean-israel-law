@@ -1,0 +1,70 @@
+{
+  "source": "R3079189L739:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "להיכנס למקום שאינו משמש בית מגורים בלבד אשר יש לו יסוד להניח כי פועל בו מבטח או סוכן ביטוח",
+  "effect": "An identified supervisor may enter a non-residential place where there is reason to believe an insurer or insurance agent operates.",
+  "limits": "Covers only the entry power in paragraph (2). It does not cover the demand power in paragraph (1), which is a separate rule. The seizure restriction in paragraph (2) is omitted: documents may not be seized if a copy suffices, and seized documents must be returned within six months. Section 49D search and court-order rules are omitted. 'Supervisor' is simplified to the Commissioner or an authorized supervisor (מוסמך פיקוח). Section 49E identification is simplified to one Bool; its badge and certificate sub-conditions are not modelled. 'Reason to believe' (יסוד להניח) is treated as a given input, not assessed. The exclusion covers only places used solely as a residence; mixed-use places are treated as non-residential. Whether vehicles or other spaces count as 'places' is unresolved. The purpose clause (oversight of compliance with the law) is assumed satisfied. The text gives no explicit court-order requirement for this entry power, so none is assumed.",
+  "facts": {
+    "isSupervisor": "Bool",
+    "identifiedPer49h": "Bool",
+    "residenceOnly": "Bool",
+    "reasonToBelieveInsurer": "Bool"
+  },
+  "when": "isSupervisor and identifiedPer49h and not residenceOnly and reasonToBelieveInsurer",
+  "requires": "identifiedPer49h",
+  "examples": [
+    {
+      "input": {
+        "isSupervisor": true,
+        "identifiedPer49h": true,
+        "residenceOnly": false,
+        "reasonToBelieveInsurer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "identifiedPer49h": true,
+        "residenceOnly": true,
+        "reasonToBelieveInsurer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "identifiedPer49h": true,
+        "residenceOnly": false,
+        "reasonToBelieveInsurer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "identifiedPer49h": false,
+        "residenceOnly": false,
+        "reasonToBelieveInsurer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": false,
+        "identifiedPer49h": true,
+        "residenceOnly": false,
+        "reasonToBelieveInsurer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "identifiedPer49h": true,
+        "residenceOnly": false,
+        "reasonToBelieveInsurer": true
+      },
+      "supports": true
+    }
+  ]
+}
