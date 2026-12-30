@@ -1,0 +1,63 @@
+{
+  "source": "R2977131L201:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "מוענקים למחזיקי ניירות הערך המוצעים פטור או הקלה מתשלום מס או מהוראות הפיקוח על מטבע חוץ בקשר לניירות הערך האמורים - יובאו פרטי ההקלה או הפטור, בציון הוראות הדין או בצירוף נוסח האישור, הכל לפי הענין.",
+  "effect": "The prospectus must state the details of a tax or foreign-currency-control exemption or relief granted to holders of the offered securities in connection with those securities.",
+  "limits": "Covers only subsection (א). Subsection (ב), which concerns relief granted for securities issued before the prospectus date that remains in force, is a separate ground and is not modeled, so cases resting only on (ב) are marked false here. Assumes the prospectus is subject to these regulations and the regulation text is current. The text does not define 'connected to the offered securities' precisely; the model treats it as a plain Bool input. The text leaves the form of disclosure open (citing the law or attaching the approval text, 'as the case requires'); the model does not check that form, only that disclosure is required. It does not decide whether the relief is valid or was properly granted.",
+  "facts": {
+    "reliefGranted": "Bool",
+    "holderOfOfferedSecurities": "Bool",
+    "connectedToOffer": "Bool"
+  },
+  "when": "reliefGranted and holderOfOfferedSecurities and connectedToOffer",
+  "requires": "holderOfOfferedSecurities",
+  "examples": [
+    {
+      "input": {
+        "reliefGranted": true,
+        "holderOfOfferedSecurities": true,
+        "connectedToOffer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefGranted": false,
+        "holderOfOfferedSecurities": true,
+        "connectedToOffer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGranted": true,
+        "holderOfOfferedSecurities": false,
+        "connectedToOffer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGranted": true,
+        "holderOfOfferedSecurities": true,
+        "connectedToOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGranted": false,
+        "holderOfOfferedSecurities": false,
+        "connectedToOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGranted": false,
+        "holderOfOfferedSecurities": true,
+        "connectedToOffer": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3024580L213:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "לא ירכוש ולא יחזיק אמצעי שליטה בבעל רשיון נוסף, אלא באישור הרשות",
+  "effect": "Without Authority approval, a licensee or control holder may not acquire control of another licensee.",
+  "limits": "Models only the acquisition prohibition in §13(א), not the holding prohibition. 'Control' (אמצעי שליטה) is defined in §1, which is not in this passage, so its meaning is assumed. Assumes the acquirer is a licensee or a holder of control in a licensee, and that the target is a different licensee. Indirect acquisitions are not modelled. §13(ד) excludes the State, which is encoded as isState. The consequences in §13(ג) and §15 (voidness, no exercise of rights) are not encoded. Approval standards and procedure under the Authority are not assessed. §13(ב) on essential service providers and the §12 cross-reference are omitted. A failed test does not affect the other grounds.",
+  "facts": {
+    "holdsLicenseOrControl": "Bool",
+    "acquiresAnotherControl": "Bool",
+    "authorityApproved": "Bool",
+    "isState": "Bool"
+  },
+  "when": "holdsLicenseOrControl and acquiresAnotherControl and not authorityApproved and not isState",
+  "requires": "acquiresAnotherControl",
+  "examples": [
+    {
+      "input": {
+        "holdsLicenseOrControl": true,
+        "acquiresAnotherControl": true,
+        "authorityApproved": false,
+        "isState": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsLicenseOrControl": true,
+        "acquiresAnotherControl": true,
+        "authorityApproved": true,
+        "isState": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLicenseOrControl": false,
+        "acquiresAnotherControl": true,
+        "authorityApproved": false,
+        "isState": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLicenseOrControl": true,
+        "acquiresAnotherControl": false,
+        "authorityApproved": false,
+        "isState": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLicenseOrControl": true,
+        "acquiresAnotherControl": true,
+        "authorityApproved": false,
+        "isState": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsLicenseOrControl": true,
+        "acquiresAnotherControl": true,
+        "authorityApproved": false,
+        "isState": false
+      },
+      "supports": true
+    }
+  ]
+}

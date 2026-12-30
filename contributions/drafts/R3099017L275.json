@@ -1,0 +1,215 @@
+{
+  "source": "R3099017L275:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "(ג) בעל רישיון כללי יפרסם את אמות המידה וכל שינוי שלהן באתר האינטרנט שלו, וימסור הודעה על הפרסום לשר או לעובד משרד התקשורת שהשר הסמיכו לכך, והכול 14 ימים לפחות לפני יום הכניסה לתוקף של אמות המידה או השינוי, לפי העניין; לא פרסם בעל רישיון את אמות המידה או שינוי שלהן או לא מסר הודעה על פרסומם בהתאם להוראות סעיף קטן זה, לא ייכנסו אמות המידה או השינוי לתוקף, ובעל הרישיון לא יהיה רשאי לתת הנחות ללקוח עסקי אלא אם כן הורה לו השר אחרת.",
+  "effect": "אמות המידה או השינוי שלהן לא ייכנסו לתוקף ביום שנקבע לכך.",
+  "limits": "isGeneralLicensee מציין שבעל רישיון כללי למתן שירותי דואר קבע אמות מידה להנחה ללקוח עסקי, או שינוי שלהן. effectiveDaySet מציין שנקבע יום לכניסתן לתוקף. published מציין שהן פורסמו באתר האינטרנט שלו, ו-publishedDaysBefore את מספר הימים שבין הפרסום ליום זה. notified מציין שנמסרה הודעה על הפרסום לשר או לעובד משרד התקשורת שהוסמך לכך, ו-notifiedDaysBefore את מספר הימים שבין ההודעה ליום זה. daysLeft הוא מספר הימים שבין יום הבדיקה ליום הכניסה לתוקף; כשטרם היה פרסום או טרם נמסרה הודעה, רק אם נותרו פחות מ-14 ימים כבר אי אפשר לעמוד במועד. מתן הנחות לפי הוראה אחרת של השר אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isGeneralLicensee": "Bool",
+    "effectiveDaySet": "Bool",
+    "published": "Bool",
+    "notified": "Bool",
+    "publishedDaysBefore": "Nat",
+    "notifiedDaysBefore": "Nat",
+    "daysLeft": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "isGeneralLicensee and effectiveDaySet and (((not published or not notified) and daysLeft < 14) or (published and publishedDaysBefore < 14) or (notified and notifiedDaysBefore < 14)) and not otherArrangement",
+  "requires": "isGeneralLicensee",
+  "examples": [
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 13,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": false,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 13,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": false,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 13,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 13,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 13,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": false,
+        "notified": true,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": false,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 30,
+        "notifiedDaysBefore": 20,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 0,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": true,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 0,
+        "daysLeft": 10,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": false,
+        "notified": true,
+        "publishedDaysBefore": 0,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 14,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": false,
+        "notified": true,
+        "publishedDaysBefore": 0,
+        "notifiedDaysBefore": 14,
+        "daysLeft": 13,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": false,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 0,
+        "daysLeft": 14,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralLicensee": true,
+        "effectiveDaySet": true,
+        "published": true,
+        "notified": false,
+        "publishedDaysBefore": 14,
+        "notifiedDaysBefore": 0,
+        "daysLeft": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

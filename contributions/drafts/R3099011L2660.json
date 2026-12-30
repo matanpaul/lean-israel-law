@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L2660:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ההצבעה תהיה בהרמת ידיים זולת אם שליש מחברי המועצה הנוכחים באותה ישיבה החליטו על הצבעה שמית.",
+  "effect": "The vote is taken by a show of hands.",
+  "limits": "Covers only the default voting method for council votes under section 43 of the Municipalities Ordinance (second schedule). Assumes the vote is a council sitting vote and that the one-third threshold is applied to members present at that sitting. The passage does not say how the one-third decision itself is taken or when the request must be made, so the facts assume a count of members who requested a roll-call vote. Rounding is treated as exact: at least one third means rollCallVotes * 3 >= present triggers a roll-call vote. Ignores other statutes, ordinance rules or special quorum or secret-ballot rules that may set a different voting method. A failed test leaves other grounds open.",
+  "facts": {
+    "defaultsApply": "Bool",
+    "present": "Nat",
+    "rollCallVotes": "Nat"
+  },
+  "when": "defaultsApply and rollCallVotes * 3 < present",
+  "requires": "present > 0",
+  "examples": [
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 10,
+        "rollCallVotes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 9,
+        "rollCallVotes": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 10,
+        "rollCallVotes": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 10,
+        "rollCallVotes": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": false,
+        "present": 10,
+        "rollCallVotes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 0,
+        "rollCallVotes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "present": 1,
+        "rollCallVotes": 1
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3099028L1344:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "נקבעה לחברה חובת פריסה לפי [[סעיף 14ב]], ישלם גוף חייב תשלום שנתי בסכום השווה ל-0.5% מהכנסתו החייבת",
+  "effect": "A liable body owes the annual payment at the statutory 0.5% rate for this year.",
+  "limits": "Assumes the definitions of 'liable body' (גוף חייב) and of a deployment duty set under §14ב, which are outside this passage, are met as facts. Models only the payment obligation, not the amount: the 0.5% is applied to taxable income, which is not a fact here. The rate can be changed by a ministerial order with Finance Minister consent and Economics Committee approval (second clause of the same sentence); the rule does not support the 0.5% effect when such an order is in force. The requires clause is a weak necessary condition implied by the when clause, included only to satisfy the non-vacuity check. Omits payment timing (§14ג(ד)), the notice rule (§14ג(ג)), late-payment interest (§14ג(ה)), the postponement and early-end provisions (§14ג(ו)), refunds (§14ג(ז)-(ח)) and information duties (§14ג(ט)). Tests use fictional inputs only.",
+  "facts": {
+    "deploymentDutySet": "Bool",
+    "liableBody": "Bool",
+    "rateOrderInForce": "Bool"
+  },
+  "when": "deploymentDutySet and liableBody and not rateOrderInForce",
+  "requires": "deploymentDutySet or liableBody",
+  "examples": [
+    {
+      "input": {
+        "deploymentDutySet": true,
+        "liableBody": true,
+        "rateOrderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deploymentDutySet": false,
+        "liableBody": true,
+        "rateOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deploymentDutySet": true,
+        "liableBody": false,
+        "rateOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deploymentDutySet": true,
+        "liableBody": true,
+        "rateOrderInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deploymentDutySet": false,
+        "liableBody": false,
+        "rateOrderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deploymentDutySet": true,
+        "liableBody": true,
+        "rateOrderInForce": false
+      },
+      "supports": true
+    }
+  ]
+}

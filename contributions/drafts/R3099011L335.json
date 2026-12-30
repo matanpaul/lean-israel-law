@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L335:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא ישתתף בדיונים על החוזה או העסק במועצה או בועדה ולא יצביע בהצבעה על כל שאלה בקשר להם",
+  "effect": "A council member with a direct or indirect interest in a deal with the municipality may not take part in deliberations or votes on that deal.",
+  "limits": "Covers only the participation bar in §122(א)(2). Not modeled: the written-notice duty in §122(א)(1), the timing of notice before the first meeting, and the penalty in §122(ג). The separate, stricter prohibition in §122א is not covered. 'Relative' (קרוב) is defined by reference to the Betterment Tax Act, which is not in this passage, so the relative-based interest is taken as an input fact. The 'indirect' interest scope (בעקיפין) is not defined in the passage. The resident-services exception is taken as a single input fact. corporateStakeOnly bundles the three conditions of §122(ב): holding shares or membership only, no manager or responsible-officer role, and a stake of at most one twentieth. Whether later amendments or ministerial rules change the text is unverified; the source is the Wikisource revision 3099011.",
+  "facts": {
+    "councilMember": "Bool",
+    "directOrIndirectInterest": "Bool",
+    "residentServiceContract": "Bool",
+    "corporateStakeOnly": "Bool"
+  },
+  "when": "councilMember and directOrIndirectInterest and not residentServiceContract and not corporateStakeOnly",
+  "requires": "councilMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": true,
+        "residentServiceContract": false,
+        "corporateStakeOnly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": false,
+        "residentServiceContract": false,
+        "corporateStakeOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": true,
+        "residentServiceContract": true,
+        "corporateStakeOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": true,
+        "residentServiceContract": false,
+        "corporateStakeOnly": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "directOrIndirectInterest": true,
+        "residentServiceContract": false,
+        "corporateStakeOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": false,
+        "residentServiceContract": true,
+        "corporateStakeOnly": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "directOrIndirectInterest": true,
+        "residentServiceContract": true,
+        "corporateStakeOnly": true
+      },
+      "supports": false
+    }
+  ]
+}

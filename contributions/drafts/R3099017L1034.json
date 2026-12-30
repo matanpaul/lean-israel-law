@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L1034:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "בתוך שנתיים מיום מסירת ההתראה, יראו את ההפרה הנוספת כאמור כהפרה חוזרת לעניין [[סעיף 109ד(ב)]]",
+  "effect": "A further violation of the same instruction within two years of delivery of the warning counts as a repeat violation for §109ד(ב).",
+  "limits": "Applies only to a warning given under this chapter (סימן ב') and to a new violation of the same instruction, not a continuing one. The continuing case is governed by §109ז4(א) and §109ד(א); the text does not expressly say the two cases are mutually exclusive, so treating them as exclusive is an unresolved reading. The two-year limit is modeled as monthsAfterWarning <= 24; how partial months are counted, and whether the boundary is inclusive, is not stated. The model assumes the violation occurs after delivery of the warning. It does not capture the notice of intent to impose a charge under §109ב1, the representations under §109ז4(ג), or the sanction itself under §109ד(ב). It also does not capture §109ח on criminal liability or the rule in §109ז5. Whether a violation is the 'same instruction' is a factual judgment the model takes as an input.",
+  "facts": {
+    "warningGiven": "Bool",
+    "sameInstruction": "Bool",
+    "continuing": "Bool",
+    "monthsAfterWarning": "Nat"
+  },
+  "when": "warningGiven and sameInstruction and not continuing and monthsAfterWarning <= 24",
+  "requires": "warningGiven",
+  "examples": [
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": true,
+        "continuing": false,
+        "monthsAfterWarning": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": true,
+        "continuing": false,
+        "monthsAfterWarning": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": true,
+        "continuing": false,
+        "monthsAfterWarning": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": false,
+        "continuing": false,
+        "monthsAfterWarning": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningGiven": false,
+        "sameInstruction": true,
+        "continuing": false,
+        "monthsAfterWarning": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": true,
+        "continuing": true,
+        "monthsAfterWarning": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningGiven": true,
+        "sameInstruction": true,
+        "continuing": false,
+        "monthsAfterWarning": 1
+      },
+      "supports": true
+    }
+  ]
+}

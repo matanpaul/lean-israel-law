@@ -1,0 +1,117 @@
+{
+  "source": "R3099017L381:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "החברה רשאית לדרוש מבעל שירות (להלן - בעל שירות נדרש), בהודעה בכתב, שהחל ביום הנקוב בהודעה יוביל ויעביר שקי דואר בימים ובשעות הנהוגים בקו, כפי שתורה החברה, ובלבד שמשקל השקים ומספרם לא יעלה על הקבוע בתקנות לענין זה.",
+  "effect": "The company may require carriage of the mail bags on the route’s usual days and hours from the date stated in its written notice.",
+  "limits": "Models only the power to demand carriage by written notice under the stated proviso. The 'service provider' status is taken as a given input, since the definition in section 60 is not modeled here. allowedBags is the regulatory bag-count limit. weightWithinLimit records whether the weight of the bags also complies with the applicable regulations. The model assumes the demand concerns the usual days and hours on the line and does not check the actual start date or route schedule. Section 63 (subject to licence terms and other law), section 64 (liability for loss) and section 65 (fair payment) are not applied. A failed test leaves other grounds open.",
+  "facts": {
+    "isServiceProvider": "Bool",
+    "writtenNotice": "Bool",
+    "noticeDateStated": "Bool",
+    "bags": "Nat",
+    "allowedBags": "Nat",
+    "weightWithinLimit": "Bool"
+  },
+  "when": "weightWithinLimit and (isServiceProvider and writtenNotice and noticeDateStated and bags <= allowedBags)",
+  "requires": "writtenNotice",
+  "examples": [
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 5,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 10,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 11,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": false,
+        "noticeDateStated": true,
+        "bags": 5,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": false,
+        "bags": 5,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": false,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 5,
+        "allowedBags": 10,
+        "weightWithinLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 0,
+        "allowedBags": 0,
+        "weightWithinLimit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": false,
+        "noticeDateStated": false,
+        "bags": 0,
+        "allowedBags": 0,
+        "weightWithinLimit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceProvider": true,
+        "writtenNotice": true,
+        "noticeDateStated": true,
+        "bags": 5,
+        "allowedBags": 10,
+        "weightWithinLimit": false
+      },
+      "supports": false
+    }
+  ]
+}

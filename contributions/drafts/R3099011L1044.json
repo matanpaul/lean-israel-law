@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L1044:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בעל מניות בחברה, או חבר באגודה שיתופית, שהיא צד לחוזה עם העיריה או מבצעת עבודות למענה, ואיננו מנהל, מנהל עסקים, פקיד או סוכן של אותה חברה או אגודה שיתופית",
+  "effect": "A shareholder or cooperative member of a company or cooperative that contracts with the municipality or performs works for it, and who is not its manager, business manager, clerk or agent, is not disqualified merely for that interest.",
+  "limits": "Covers only the disqualification 'merely for that reason' (משום כך בלבד) under the exception opening with 'על אף האמור בסעיף 174'. Section 174 is not in the quoted passage, so its disqualification grounds are assumed, not verified. The rule does not say the person may take part in any decision on the contract; other grounds of disqualification or fine remain open. Treats the company and the cooperative as one 'entity' fact, and assumes 'contract' and 'performs works' are both captured by one Bool. Does not analyse item (2) on leases. Assumes the person is a municipal official covered by §174. Definitions in §176 and later amendments were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "isShareholderOrMember": "Bool",
+    "companyContractsWithMunicipality": "Bool",
+    "isManagerOrAgent": "Bool"
+  },
+  "when": "isShareholderOrMember and companyContractsWithMunicipality and not isManagerOrAgent",
+  "requires": "companyContractsWithMunicipality",
+  "examples": [
+    {
+      "input": {
+        "isShareholderOrMember": true,
+        "companyContractsWithMunicipality": true,
+        "isManagerOrAgent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isShareholderOrMember": true,
+        "companyContractsWithMunicipality": true,
+        "isManagerOrAgent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholderOrMember": true,
+        "companyContractsWithMunicipality": false,
+        "isManagerOrAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholderOrMember": false,
+        "companyContractsWithMunicipality": true,
+        "isManagerOrAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholderOrMember": false,
+        "companyContractsWithMunicipality": false,
+        "isManagerOrAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholderOrMember": true,
+        "companyContractsWithMunicipality": false,
+        "isManagerOrAgent": true
+      },
+      "supports": false
+    }
+  ]
+}

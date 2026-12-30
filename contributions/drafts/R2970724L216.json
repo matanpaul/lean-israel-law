@@ -1,0 +1,97 @@
+{
+  "source": "R2970724L216:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "(ג)(1) התקנות המשנות יכול שיקבעו תוספת לדמי השכירות היסודיים שלא תעלה על שיעור עליית המדד ולא תפחת מ-70% מעליית המדד; תקנות אלה תחילתן ב-1 בחודש שלאחר תום שלושים ימים ביום פרסומן ברשומות, אם לא בוטלו לפני כן בהחלטת הכנסת;\n:: (2) בסעיף קטן זה, \"עליית המדד\" - העליה במדד המחירים לצרכן שפרסמה הלשכה המרכזית לסטטיסטיקה, מן המדד האחרון שלפני התקנת התקנות המשנות הקודמות עד המדד האחרון שלפני התקנת התקנות המשנות החדשות.",
+  "effect": "שיעור התוספת לדמי השכירות היסודיים הוא בתחום המותר.",
+  "limits": "נבדק סעיף קטן (ג) בלבד. inAmendingRegulations מציין שהתוספת נקבעת בתקנות משנות. riseHundredths היא עליית המדד, כהגדרתה בסעיף, ו-additionHundredths היא התוספת; שתיהן במאיות האחוז, כך ש-10% הם 1000. התוספת לא תעלה על עליית המדד ולא תפחת מ-70% ממנה. תחילת התקנות וביטולן בידי הכנסת אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "inAmendingRegulations": "Bool",
+    "riseHundredths": "Nat",
+    "additionHundredths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "inAmendingRegulations and (riseHundredths >= 1 and additionHundredths <= riseHundredths and additionHundredths * 100 >= riseHundredths * 70) and not otherArrangement",
+  "requires": "inAmendingRegulations",
+  "examples": [
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAmendingRegulations": false,
+        "riseHundredths": 1000,
+        "additionHundredths": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 1001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 700,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 699,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1000,
+        "additionHundredths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 0,
+        "additionHundredths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inAmendingRegulations": true,
+        "riseHundredths": 1,
+        "additionHundredths": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L2561:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "יהא המשך ישיבה כדין כל עוד משתתפים בה שלושה או חמישה מחברי המועצה, לפי העניין",
+  "effect": "A meeting lawfully opened under section 21 may continue while at least the applicable threshold of council members stay present.",
+  "limits": "Covers only subsection (א). Subsection (ב) excludes a postponed meeting under the proviso of section 22(a), and the rule does not apply there. The passage says 'three or five, as the case may be' (לפי העניין) but does not say which council gets which number; the threshold fact is an external input and must be set from other provisions. 'Participate' (משתתפים) is read as physical or present attendance, not voting, and this is an unresolved reading. The rule says nothing about quorum for votes, about ending a meeting, or about what happens when attendance falls below the threshold. Assumes the opening under section 21 was itself lawful, which is taken as a fact. A threshold of zero is treated as outside the rule, since the passage names three or five.",
+  "facts": {
+    "openedUnderS21": "Bool",
+    "postponedUnderS22": "Bool",
+    "presentMembers": "Nat",
+    "threshold": "Nat"
+  },
+  "when": "openedUnderS21 and not postponedUnderS22 and threshold > 0 and presentMembers >= threshold",
+  "requires": "threshold > 0",
+  "examples": [
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 3,
+        "threshold": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 2,
+        "threshold": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 5,
+        "threshold": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 4,
+        "threshold": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 6,
+        "threshold": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openedUnderS21": false,
+        "postponedUnderS22": false,
+        "presentMembers": 5,
+        "threshold": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": true,
+        "presentMembers": 3,
+        "threshold": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openedUnderS21": true,
+        "postponedUnderS22": false,
+        "presentMembers": 0,
+        "threshold": 0
+      },
+      "supports": false
+    }
+  ]
+}

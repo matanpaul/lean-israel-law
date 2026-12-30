@@ -1,0 +1,79 @@
+{
+  "source": "R2992743L204:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "לא יחולו בתקופת ששת החודשים הראשונים לכהונתו של ראש רשות או סגן ראש רשות לגבי עסק או עיסוק שבו החל לעסוק לפני תחילת כהונתו",
+  "effect": "Section 15B does not apply to a business or occupation the official began before taking office, during the first six months of office.",
+  "limits": "The passage does not contain the text of section 15B, so the content of the disapplied rule is not verified here. The exception for section 15B(c) is not modeled in the facts; governedBy15bC is an external classification the drafter must supply, and the draft assumes that a matter under 15B(c) is outside this effect. Assumes whole months counted from the start of office; the boundary at exactly six months is read as outside the period (monthsIntoTenure < 6). 'Started before taking office' is taken as a yes/no fact and does not resolve how to identify a business or occupation or when someone 'began' it. Holding office as head or deputy is taken as a precondition. The rule says nothing about what applies after six months. No rule about the official's conduct beyond this disapplication is established.",
+  "facts": {
+    "holdsOfficeOrDeputy": "Bool",
+    "monthsIntoTenure": "Nat",
+    "startedBeforeTenure": "Bool",
+    "governedBy15bC": "Bool"
+  },
+  "when": "holdsOfficeOrDeputy and monthsIntoTenure < 6 and startedBeforeTenure and not governedBy15bC",
+  "requires": "holdsOfficeOrDeputy",
+  "examples": [
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 0,
+        "startedBeforeTenure": true,
+        "governedBy15bC": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 5,
+        "startedBeforeTenure": true,
+        "governedBy15bC": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 6,
+        "startedBeforeTenure": true,
+        "governedBy15bC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 3,
+        "startedBeforeTenure": false,
+        "governedBy15bC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 3,
+        "startedBeforeTenure": true,
+        "governedBy15bC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": false,
+        "monthsIntoTenure": 3,
+        "startedBeforeTenure": true,
+        "governedBy15bC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOfficeOrDeputy": true,
+        "monthsIntoTenure": 12,
+        "startedBeforeTenure": true,
+        "governedBy15bC": false
+      },
+      "supports": false
+    }
+  ]
+}

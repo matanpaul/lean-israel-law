@@ -1,0 +1,87 @@
+{
+  "source": "R2992745L695:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "לא ידרוש ולא יקבל אדם, בעד השכרה של אולם לשם אסיפת בחירות, שכר העולה על השכר הממוצע שקיבל בשנה שקדמה לשנת הבחירות בעד השכרת אותו אולם למטרות דומות.",
+  "effect": "אסור לדרוש או לקבל את השכר.",
+  "limits": "forElectionMeeting מציין שהאולם מושכר לשם אסיפת בחירות. comparableRentals מציין שאותו אולם הושכר למטרות דומות בשנה שקדמה לשנת הבחירות. feeAgorot הוא השכר הנדרש או המתקבל, ו-averageAgorot הוא השכר הממוצע שהתקבל באותה שנה בעד השכרות אלה; שניהם באגורות שלמות ולהשכרה דומה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "forElectionMeeting": "Bool",
+    "comparableRentals": "Bool",
+    "feeAgorot": "Nat",
+    "averageAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "forElectionMeeting and comparableRentals and (feeAgorot > averageAgorot) and not otherArrangement",
+  "requires": "forElectionMeeting",
+  "examples": [
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": true,
+        "feeAgorot": 100001,
+        "averageAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forElectionMeeting": false,
+        "comparableRentals": true,
+        "feeAgorot": 100001,
+        "averageAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": false,
+        "feeAgorot": 100001,
+        "averageAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": true,
+        "feeAgorot": 100001,
+        "averageAgorot": 100000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": true,
+        "feeAgorot": 100000,
+        "averageAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": true,
+        "feeAgorot": 0,
+        "averageAgorot": 100000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forElectionMeeting": true,
+        "comparableRentals": true,
+        "feeAgorot": 1,
+        "averageAgorot": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

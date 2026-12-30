@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L2476:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ישיבת המועצה תתחיל לא לפני השעה 18:00, זולת אם הסכימו כל חברי המועצה לשעה אחרת.",
+  "effect": "Starting the council meeting before 18:00 is permitted.",
+  "limits": "Covers only the default start-time rule in section 6(b) of the second schedule (a council meeting may not start before 18:00 unless all council members agreed to another time). Assumes the meeting is a regular council meeting under this chapter, not a special meeting under section 58 or a meeting called under other provisions. Assumes startHour is the scheduled start hour on a 24-hour clock in local time. Does not address whether the agreement must be in writing or when it must be given. Does not cover section 6(d), which lets all members agree in advance and in writing to a different date and time for a specific meeting, nor section 5 of the bylaws, which may impose further conditions. Does not model the consequences of a non-compliant start time. A failed test leaves other grounds open.",
+  "facts": {
+    "councilMeeting": "Bool",
+    "allMembersAgreed": "Bool",
+    "startHour": "Nat"
+  },
+  "when": "councilMeeting and allMembersAgreed and startHour < 18",
+  "requires": "councilMeeting",
+  "examples": [
+    {
+      "input": {
+        "councilMeeting": true,
+        "allMembersAgreed": true,
+        "startHour": 17
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMeeting": true,
+        "allMembersAgreed": false,
+        "startHour": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMeeting": true,
+        "allMembersAgreed": true,
+        "startHour": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMeeting": false,
+        "allMembersAgreed": true,
+        "startHour": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMeeting": true,
+        "allMembersAgreed": true,
+        "startHour": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMeeting": true,
+        "allMembersAgreed": false,
+        "startHour": 18
+      },
+      "supports": false
+    }
+  ]
+}

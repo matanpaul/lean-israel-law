@@ -1,0 +1,77 @@
+{
+  "source": "R3024580L438:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "מורשה יושב ראש הרשות, ביחד עם חשב הרשות, לייצג את הממשלה בעסקאות כאמור",
+  "effect": "The authority's chairman, acting together with the authority's accountant, is authorized to represent the government in transactions under sections 4 and 5 of the State Property Law, other than real estate transactions, when the purpose is carrying out this law.",
+  "limits": "Models only the representation authority in the quoted clause. Does not model the signing authority for documents on such transactions, which is a separate part of the same sentence. Treats 'acting together' as both officials participating; the rule does not say whether either can act alone, so that case is left open. The 'real estate' exclusion is modeled as a single flag without defining real estate. The scope of 'transactions under sections 4 and 5 of the State Property Law' is taken as given and the State Property Law text was not checked. The purpose limit ('for carrying out the provisions of this law') is modeled as a flag and not evaluated. The Wikisource page contains an editorial correction marker in the cross-reference, which is not part of the quote. Assumes the person is the chairman of the Electricity Authority. A failed test leaves other grounds open.",
+  "facts": {
+    "electricityChairman": "Bool",
+    "forThisLaw": "Bool",
+    "accountantJoined": "Bool",
+    "transactionUnderSec45": "Bool",
+    "realEstate": "Bool"
+  },
+  "when": "electricityChairman and forThisLaw and accountantJoined and transactionUnderSec45 and not realEstate",
+  "requires": "electricityChairman",
+  "examples": [
+    {
+      "input": {
+        "electricityChairman": true,
+        "forThisLaw": true,
+        "accountantJoined": true,
+        "transactionUnderSec45": true,
+        "realEstate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electricityChairman": true,
+        "forThisLaw": true,
+        "accountantJoined": false,
+        "transactionUnderSec45": true,
+        "realEstate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricityChairman": true,
+        "forThisLaw": true,
+        "accountantJoined": true,
+        "transactionUnderSec45": true,
+        "realEstate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricityChairman": true,
+        "forThisLaw": true,
+        "accountantJoined": true,
+        "transactionUnderSec45": false,
+        "realEstate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricityChairman": false,
+        "forThisLaw": true,
+        "accountantJoined": true,
+        "transactionUnderSec45": true,
+        "realEstate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electricityChairman": true,
+        "forThisLaw": false,
+        "accountantJoined": true,
+        "transactionUnderSec45": true,
+        "realEstate": false
+      },
+      "supports": false
+    }
+  ]
+}

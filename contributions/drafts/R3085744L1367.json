@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L1367:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "חוזה לביטוח למקרה ביטוח של הליך - בטל",
+  "effect": "An insurance contract that covers a proceeding under this chapter is void.",
+  "limits": "Covers only the rule in subsection (א)(2). The 'על אף האמור בכל דין' override is assumed to apply. The exception in subsection (ב)(1) is modeled only as two loss types: a payment to an injured party under section 52ND(a)(1)(a) of the Securities Law, and reasonable expenses of a proceeding against the insured (including attorney fees). Those two loss types are the only exceptions modeled. Not modeled: the indemnity prohibitions in (א)(1), (א)(3) and (א)(4), the articles-of-association requirement in (ב)(2) for officers, and the 'הליך' definition, which is assumed to cover proceedings under this chapter and chapters י and ו-י\"א1. The rule is read as applying to the insured natural person named in (ב)(1). Whether a corporate insured can use the exception is unresolved. Whether 'expenses' includes penalties is not decided here, since the exception names only expenses and payments to injured parties. The effect is about contract validity only, not about any indemnity clause.",
+  "facts": {
+    "insuresProceeding": "Bool",
+    "injuredPartyPayment": "Bool",
+    "litigationExpenses": "Bool"
+  },
+  "when": "insuresProceeding and not injuredPartyPayment and not litigationExpenses",
+  "requires": "insuresProceeding",
+  "examples": [
+    {
+      "input": {
+        "insuresProceeding": true,
+        "injuredPartyPayment": false,
+        "litigationExpenses": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuresProceeding": true,
+        "injuredPartyPayment": false,
+        "litigationExpenses": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuresProceeding": true,
+        "injuredPartyPayment": true,
+        "litigationExpenses": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuresProceeding": true,
+        "injuredPartyPayment": true,
+        "litigationExpenses": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuresProceeding": false,
+        "injuredPartyPayment": false,
+        "litigationExpenses": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuresProceeding": false,
+        "injuredPartyPayment": true,
+        "litigationExpenses": true
+      },
+      "supports": false
+    }
+  ]
+}

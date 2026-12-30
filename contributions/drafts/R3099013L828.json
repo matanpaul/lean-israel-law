@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L828:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "החוב הפסוק נובע ממזונות המגיעים לפי פסק דין למזונות, למעט חוב מזונות שגובה המוסד לביטוח לאומי",
+  "effect": "Condition (2) of §66ב(א) is met for this debt, so the gate for imposing a §66א restriction is satisfied.",
+  "limits": "Covers only the clause (2) gate in §66ב(א). §66ב(א) says restrictions may be imposed only if at least one listed condition holds; it does not by itself make a restriction mandatory or authorize it without other requirements. §66א (the restriction itself), §66ג (30-day warning or the in-person exception) and §66ד (cancellation) are not modeled and still apply. Assumes the debt is a final judgment debt for maintenance ('פסוק' read as a final judgment). Assumes the debt is not collected by the National Insurance Institute under the Maintenance Law (הבטחת תשלום), 1972. The text does not say how a partly collected debt is treated, so the model treats any NII collection as excluding the debt. No minimum amount applies under clause (2); the model only requires a positive debt amount. Clauses (1) and (3) and the Minister's power to amend amounts under §66ב(ב) are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "maintenanceJudgmentDebt": "Bool",
+    "collectedByNationalInsurance": "Bool",
+    "judgmentDebtNis": "Nat"
+  },
+  "when": "maintenanceJudgmentDebt and not collectedByNationalInsurance and judgmentDebtNis > 0",
+  "requires": "judgmentDebtNis > 0",
+  "examples": [
+    {
+      "input": {
+        "maintenanceJudgmentDebt": true,
+        "collectedByNationalInsurance": false,
+        "judgmentDebtNis": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": true,
+        "collectedByNationalInsurance": true,
+        "judgmentDebtNis": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": false,
+        "collectedByNationalInsurance": false,
+        "judgmentDebtNis": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": true,
+        "collectedByNationalInsurance": false,
+        "judgmentDebtNis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": true,
+        "collectedByNationalInsurance": false,
+        "judgmentDebtNis": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": false,
+        "collectedByNationalInsurance": true,
+        "judgmentDebtNis": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "maintenanceJudgmentDebt": true,
+        "collectedByNationalInsurance": true,
+        "judgmentDebtNis": 0
+      },
+      "supports": false
+    }
+  ]
+}

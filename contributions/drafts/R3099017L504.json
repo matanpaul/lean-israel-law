@@ -1,0 +1,117 @@
+{
+  "source": "R3099017L504:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא יעיד בהליך משפטי או בחקירה לפני אדם או גוף המוסמך בחוק לאסוף ראיות, על תכנו של מברק",
+  "effect": "Once the minister issues the certificate, a post office clerk employed by a general licensee may not testify about a telegram's content, unless an exception in subsection (b) applies.",
+  "limits": "Assumes the minister's certificate exists and was validly issued; the draft does not check its form or publication. Covers only testimony about telegram content before a court or an evidence-gathering body. The bar on producing the original signed telegram, also in subsection (a), is not modeled. The definition of general licensee is omitted and employment is a simple Bool. The three exceptions in subsection (b) are treated as exhaustive. Consent is modeled as one Bool for written consent from sender or addressee to the licensee. The offense exception is modeled as a Bool for an offense punishable by death or more than one year. The rule does not address testimony by the sender or addressee themselves, and it does not address interaction with other statutes.",
+  "facts": {
+    "ministerCertificate": "Bool",
+    "clerkEmployedByGeneralLicensee": "Bool",
+    "telegramHandledByLicensee": "Bool",
+    "offensePunishableByDeathOrOverOneYear": "Bool",
+    "senderOrAddresseeConsentedInWriting": "Bool",
+    "courtOrdered": "Bool"
+  },
+  "when": "ministerCertificate and clerkEmployedByGeneralLicensee and telegramHandledByLicensee and not offensePunishableByDeathOrOverOneYear and not senderOrAddresseeConsentedInWriting and not courtOrdered",
+  "requires": "telegramHandledByLicensee",
+  "examples": [
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerCertificate": false,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": false,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": false,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": true,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": true,
+        "courtOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": true,
+        "clerkEmployedByGeneralLicensee": true,
+        "telegramHandledByLicensee": true,
+        "offensePunishableByDeathOrOverOneYear": true,
+        "senderOrAddresseeConsentedInWriting": true,
+        "courtOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerCertificate": false,
+        "clerkEmployedByGeneralLicensee": false,
+        "telegramHandledByLicensee": false,
+        "offensePunishableByDeathOrOverOneYear": false,
+        "senderOrAddresseeConsentedInWriting": false,
+        "courtOrdered": false
+      },
+      "supports": false
+    }
+  ]
+}

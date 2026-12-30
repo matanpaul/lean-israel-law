@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L2182:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לא שולם עיצום כספי במועד, יתווספו עליו, לתקופת הפיגור, ריבית שקלית ודמי פיגורים",
+  "effect": "An unpaid monetary sanction that was not paid on time accrues Shekel interest and arrears charges for the period of delay.",
+  "limits": "Formalizes only that interest and arrears charges are added while a monetary sanction remains unpaid after its due date. The rates, definitions and period come from the Interest and Linkage Law, which is not formalized here; that law applies with necessary modifications. The due date ('במועד') is set elsewhere in the statute or by the Authority's decision and is taken as an input. Installment rules from the preceding paragraph, and refunds under §52כו and §52כח, are not covered. Assumes sanctionAmount is the unpaid sanction in shekels and that the sanction was validly imposed. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "paidOnTime": "Bool",
+    "sanctionAmount": "Nat"
+  },
+  "when": "sanctionImposed and not paidOnTime and sanctionAmount > 0",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "sanctionAmount": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": true,
+        "sanctionAmount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidOnTime": false,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "sanctionAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidOnTime": true,
+        "sanctionAmount": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "sanctionAmount": 250000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidOnTime": false,
+        "sanctionAmount": 5000
+      },
+      "supports": false
+    }
+  ]
+}

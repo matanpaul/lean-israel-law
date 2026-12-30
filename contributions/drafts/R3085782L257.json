@@ -1,0 +1,115 @@
+{
+  "source": "R3085782L257:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "הרשות תעניק רשיון מנהל תיקים למבקש שהוא יחיד, אם ראתה שנתקיימו לגביו אלה",
+  "effect": "The authority must grant a portfolio-manager licence to this individual applicant.",
+  "limits": "Applies only to individual applicants; the rule for company applicants in §8(ב) is not covered. The authority's own satisfaction that the conditions are met is an input (authoritySatisfied). §8(ג) still allows refusal on suitability grounds (circumstances making the applicant unfit), which this draft does not model, so 'must grant' holds only where no such refusal ground applies. The passage does not capture §8(א)(4) and (5) details (exam subjects and procedures, training period and rules), which are set by regulations not in this passage. §8A exceptions for special reasons are not modelled. 'Convicted' is simplified to any conviction for any offence, as §8(א)(3) reads. Residency is modelled as residentOrProven, combining §8(א)(2)'s resident and proven-ability alternatives. Other licensing rules, such as scope limits under §6, fees, and other statutes, are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "isIndividual": "Bool",
+    "authoritySatisfied": "Bool",
+    "adult": "Bool",
+    "residentOrProven": "Bool",
+    "convicted": "Bool",
+    "examsPassed": "Bool",
+    "trainingCompleted": "Bool"
+  },
+  "when": "isIndividual and authoritySatisfied and adult and residentOrProven and not convicted and examsPassed and trainingCompleted",
+  "requires": "isIndividual",
+  "examples": [
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIndividual": false,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": false,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": false,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": false,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": true,
+        "examsPassed": true,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": false,
+        "trainingCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "authoritySatisfied": true,
+        "adult": true,
+        "residentOrProven": true,
+        "convicted": false,
+        "examsPassed": true,
+        "trainingCompleted": false
+      },
+      "supports": false
+    }
+  ]
+}

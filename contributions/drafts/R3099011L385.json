@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L385:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "חבר מועצה רשאי, בהודעה לראש העיריה, להתפטר מתפקידו; חברותו במועצה נפסקת כעבור 48 שעות לאחר שכתב התפטרותו הגיע לידי ראש העיריה זולת אם חזר בו מהתפטרותו לפני כן.",
+  "effect": "The council member's membership ends once the resignation letter has reached the mayor for 48 hours, if the member did not withdraw before then.",
+  "limits": "Assumes the resignation was given as a written letter, since the 48-hour clause refers to the letter reaching the mayor; oral notice is not covered. Hours are counted from receipt by the mayor. Withdrawal counts only if made before the 48 hours end; the passage does not say whether a later withdrawal has any effect. Does not cover the replacement of the member under §125, suspension under §124 or §125A, or other ways membership ends. Does not address how receipt is proven.",
+  "facts": {
+    "resignationReceived": "Bool",
+    "withdrawnBeforeEnd": "Bool",
+    "hoursSinceReceipt": "Nat"
+  },
+  "when": "resignationReceived and not withdrawnBeforeEnd and hoursSinceReceipt >= 48",
+  "requires": "resignationReceived",
+  "examples": [
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": false,
+        "hoursSinceReceipt": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": false,
+        "hoursSinceReceipt": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": false,
+        "hoursSinceReceipt": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": false,
+        "hoursSinceReceipt": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": true,
+        "hoursSinceReceipt": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationReceived": false,
+        "withdrawnBeforeEnd": false,
+        "hoursSinceReceipt": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationReceived": true,
+        "withdrawnBeforeEnd": true,
+        "hoursSinceReceipt": 10
+      },
+      "supports": false
+    }
+  ]
+}

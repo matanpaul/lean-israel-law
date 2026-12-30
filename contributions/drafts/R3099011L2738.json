@@ -1,0 +1,42 @@
+{
+  "source": "R3099011L2738:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בחרה המועצה לעצמה יושב ראש לפי [[סעיף 130 לפקודה]], יהיו בידי יושב ראש המועצה, בכפוף לאמור [[פרט 62|בסעיף 62 לתקנון זה]], סמכויות של ראש עיריה בעניין זימון ישיבות המועצה, קביעת סדר היום שלה וניהול ישיבותיה.",
+  "effect": "The council chairman holds the mayor's powers to convene council meetings, set the agenda and conduct the meetings.",
+  "limits": "Assumes the council elected its chairman under section 130 of the Ordinance; the 'elected' fact is a Bool and does not model the election itself. Treats 'subject to section 62' as meaning the rule does not apply when the council sits as the local planning and building committee, which is the only exclusion in s.62 and is a reading of the cross-reference. The effect covers only the three powers listed; it does not decide the scope of the mayor's powers in other areas, the separate duties in s.61(2)-(5) (for example, the mayor's right to demand an extra meeting within seven days, or the mayor's power to convene and chair it in the chairman's absence), or s.60 on filling the chairman's place. Section 61 opens with 'subject to any law', which is not modelled. The schedule's own procedural rules (the Tenakon) and any Ordinance provisions not in the pinned passage are omitted. A failed test does not rule out other grounds for the same power.",
+  "facts": {
+    "councilElectedChairman": "Bool",
+    "sittingAsPlanningCommittee": "Bool"
+  },
+  "when": "councilElectedChairman and not sittingAsPlanningCommittee",
+  "requires": "councilElectedChairman",
+  "examples": [
+    {
+      "input": {
+        "councilElectedChairman": true,
+        "sittingAsPlanningCommittee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilElectedChairman": false,
+        "sittingAsPlanningCommittee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilElectedChairman": true,
+        "sittingAsPlanningCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilElectedChairman": false,
+        "sittingAsPlanningCommittee": true
+      },
+      "supports": false
+    }
+  ]
+}

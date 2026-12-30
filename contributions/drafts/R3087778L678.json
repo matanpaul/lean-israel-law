@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L678:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לבקשת בעל דין רשאי בית המשפט לעיין מחדש בסעד זמני שניתן, או בתנאיו, אם סבר כי הדבר מוצדק בשל נסיבות שהשתנו או עובדות חדשות שהתגלו מאז מתן הצו ולא היה ניתן לגלותן בשקידה סבירה קודם לכן או בשל חלוף הזמן או אם מצא שיש מקום לשנות את היקפו או את התנאים שבהם ניתן.",
+  "effect": "A party's request lets the court re-examine a granted interim remedy when circumstances changed after the order was given.",
+  "limits": "Covers only the changed-circumstances ground after the order. Does not model the newly-discovered-facts ground, which also requires that the facts could not have been found with reasonable diligence earlier; the court's stated belief that re-examination is justified is treated as satisfied by the facts. Also omitted: lapse of time, the court's power to change scope or conditions, and re-examination on the court's own motion (the rule is tied to a party's request). Assumes the remedy is an interim remedy under the same regulations and that 'changed circumstances' means a material change after the order. Re-examination is discretionary ('רשאי'), so the rule grants power but does not require the court to act. A failed test leaves other grounds open.",
+  "facts": {
+    "partyRequest": "Bool",
+    "remedyGranted": "Bool",
+    "circumstancesChangedSinceOrder": "Bool"
+  },
+  "when": "partyRequest and remedyGranted and circumstancesChangedSinceOrder",
+  "requires": "remedyGranted",
+  "examples": [
+    {
+      "input": {
+        "partyRequest": true,
+        "remedyGranted": true,
+        "circumstancesChangedSinceOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyRequest": false,
+        "remedyGranted": true,
+        "circumstancesChangedSinceOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyRequest": true,
+        "remedyGranted": false,
+        "circumstancesChangedSinceOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyRequest": true,
+        "remedyGranted": true,
+        "circumstancesChangedSinceOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyRequest": true,
+        "remedyGranted": true,
+        "circumstancesChangedSinceOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyRequest": false,
+        "remedyGranted": false,
+        "circumstancesChangedSinceOrder": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L664:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "בתוך 45 ימים מיום שנמסרה לו",
+  "effect": "The appeal to the magistrates court is timely.",
+  "limits": "Covers only the 45-day filing limit in §52(b). Assumes the decision was made by the competent person under §52(a) and was delivered on the stated day. The passage does not say how days are counted, whether day of delivery is excluded, or whether the period can be extended, so the boundary at 45 days is read as inclusive. Does not decide which magistrates court is competent beyond the property-location rule, does not cover appeals from the company's original order without the §52(a) step, and does not address whether further appeal beyond the magistrates court is allowed (the text says only that it requires leave). Other procedural rules outside this passage are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "personAggrieved": "Bool",
+    "decisionByCompetent": "Bool",
+    "daysSinceDelivered": "Nat"
+  },
+  "when": "personAggrieved and decisionByCompetent and daysSinceDelivered <= 45",
+  "requires": "personAggrieved and decisionByCompetent",
+  "examples": [
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personAggrieved": false,
+        "decisionByCompetent": true,
+        "daysSinceDelivered": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personAggrieved": true,
+        "decisionByCompetent": false,
+        "daysSinceDelivered": 10
+      },
+      "supports": false
+    }
+  ]
+}

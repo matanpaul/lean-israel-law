@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L1966:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "רשאי להגיש תובענה נגד העיריה להחזרת הטובין או שוויים, עם או בלי פיצויים, או לתשלום פיצויים",
+  "effect": "The claimant may sue the municipality for return of the goods or their value, with or without damages, or for damages alone.",
+  "limits": "Covers only the claim right for the four listed harms (harmCode 1 to 4): 1 detention of goods, 2 damage to goods, 3 unlawful, unjust or excessive seizure, 4 trespass or damage to other movables or land. Assumes the goods were seized under this chapter, which is not modeled beyond the seizedUnderChapter fact. Does not model the municipality's separate liability for acts purportedly done under the chapter, limitation periods, burden of proof, procedure, defenses, or the amount of damages. Other grounds of claim remain open if this test fails.",
+  "facts": {
+    "seizedUnderChapter": "Bool",
+    "harmCode": "Nat"
+  },
+  "when": "seizedUnderChapter and harmCode >= 1 and harmCode <= 4",
+  "requires": "harmCode >= 1",
+  "examples": [
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderChapter": true,
+        "harmCode": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderChapter": false,
+        "harmCode": 2
+      },
+      "supports": false
+    }
+  ]
+}

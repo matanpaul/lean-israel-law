@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L939:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ישולמו בתחום הועד המקומי מסי ועד מקומי, בסכומים ובמועדים שנקבעו בשנה הקודמת",
+  "effect": "Last year's local-committee levy amounts and due dates apply for the fiscal year when no levy was decided or approved for it.",
+  "limits": "Covers two triggers in the text: the local committee made no decision on levies for the fiscal year, or the council did not approve them under §133(a). Reads 'או' as inclusive. Assumes levies were imposed in the prior year. Does not model the update to the prior amounts under general arnona rules ('כשהם מעודכנים ומחושבים על פי הדינים החלים על ארנונה כללית'), so the effect states only last year's amounts and dates. The exception applies only if cancellation or reduction was properly approved ('אלה אם אושרו כדין ביטולם או הפחתתם'); 'properly' is not formalized and is taken as a fact. Omits §133(ז) (council collection when committee fails to collect) and §133(ח) (mid-year supplement), and any rules on arnona reductions under the 1993 regulations.",
+  "facts": {
+    "noApprovedLevyThisYear": "Bool",
+    "levyLastYear": "Bool",
+    "cancelledOrReduced": "Bool"
+  },
+  "when": "noApprovedLevyThisYear and levyLastYear and not cancelledOrReduced",
+  "requires": "levyLastYear",
+  "examples": [
+    {
+      "input": {
+        "noApprovedLevyThisYear": true,
+        "levyLastYear": true,
+        "cancelledOrReduced": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noApprovedLevyThisYear": false,
+        "levyLastYear": true,
+        "cancelledOrReduced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noApprovedLevyThisYear": true,
+        "levyLastYear": false,
+        "cancelledOrReduced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noApprovedLevyThisYear": true,
+        "levyLastYear": true,
+        "cancelledOrReduced": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noApprovedLevyThisYear": false,
+        "levyLastYear": false,
+        "cancelledOrReduced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noApprovedLevyThisYear": true,
+        "levyLastYear": true,
+        "cancelledOrReduced": false
+      },
+      "supports": true
+    }
+  ]
+}

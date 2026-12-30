@@ -1,0 +1,79 @@
+{
+  "source": "R3099028L1448:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "השר, בהסכמת שר האוצר ובאישור ועדת הכספים של הכנסת, רשאי לקבוע בתקנות חובה ותנאים לתשלום ריבית פיגורים, הפרשי הצמדה והוצאות גביה על תשלומים המגיעים בעד שירותי בזק ואשר לא שולמו במועד שנקבע לכך.",
+  "effect": "Regulations may set arrears charges on overdue Bezeq service payments when the Finance Minister consents and the Finance Committee approves.",
+  "limits": "Section 16 is a delegation of regulation-making power. It does not itself impose any interest, linkage differences or collection expenses, and the rates, duties and conditions are in regulations not covered by this passage. Assumes the fee is a payment for Bezeq services under this law. Overdue means unpaid after the date set for it, measured here in days past that date; the source of that set date (regulation, contract or licence) is not stated. Does not cover the separate pricing powers in §§5, 15 and 17, or any other statute limiting interest or collection. The 'Finance Committee approval' is read as the Knesset Finance Committee. A failed test leaves other grounds open.",
+  "facts": {
+    "financeConsent": "Bool",
+    "committeeApproval": "Bool",
+    "feeIsBezeq": "Bool",
+    "overdueDays": "Nat"
+  },
+  "when": "financeConsent and committeeApproval and feeIsBezeq and overdueDays > 0",
+  "requires": "overdueDays > 0",
+  "examples": [
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": true,
+        "feeIsBezeq": true,
+        "overdueDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeConsent": false,
+        "committeeApproval": true,
+        "feeIsBezeq": true,
+        "overdueDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": false,
+        "feeIsBezeq": true,
+        "overdueDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": true,
+        "feeIsBezeq": false,
+        "overdueDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": true,
+        "feeIsBezeq": true,
+        "overdueDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": true,
+        "feeIsBezeq": true,
+        "overdueDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeConsent": true,
+        "committeeApproval": true,
+        "feeIsBezeq": true,
+        "overdueDays": 365
+      },
+      "supports": true
+    }
+  ]
+}

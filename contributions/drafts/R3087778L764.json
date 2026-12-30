@@ -1,0 +1,71 @@
+{
+  "source": "R3087778L764:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "הכונס יגיש לבית המשפט דין וחשבון על ביצוע הפעולות, חתום בידי הנוכחים בעת הביצוע, בתוך שבעה ימים ממועד הביצוע",
+  "effect": "A receiver who files the report more than seven days after execution breaches the filing duty in this rule.",
+  "limits": "Counts days from the execution date to the filing date. Assumes the receiver was appointed under this subsection and that execution took place. Does not cover the signature requirement, the copy requirement, the content requirements in subsection (b), any court extension of time, or sanctions for breach. Only the filing deadline is modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "receiverAppointed": "Bool",
+    "executionDone": "Bool",
+    "daysToFile": "Nat"
+  },
+  "when": "receiverAppointed and executionDone and daysToFile > 7",
+  "requires": "executionDone",
+  "examples": [
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": true,
+        "daysToFile": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": true,
+        "daysToFile": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": true,
+        "daysToFile": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": true,
+        "daysToFile": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": true,
+        "daysToFile": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAppointed": false,
+        "executionDone": true,
+        "daysToFile": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAppointed": true,
+        "executionDone": false,
+        "daysToFile": 10
+      },
+      "supports": false
+    }
+  ]
+}

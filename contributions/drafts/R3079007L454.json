@@ -1,0 +1,71 @@
+{
+  "source": "R3079007L454:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "ונותרו לו לא יותר משתי בחינות כדי למלא אחר דרישות הפקולטה לקבלת תעודת בוגר",
+  "effect": "A person who finished studies at a faculty under §25(1) with at most two exams still needed for the degree may register as a trainee.",
+  "limits": "Models only the faculty-completion route of §26(1). The degree-certificate route in the same paragraph, the routes in §26(2) and §26(3), and the Hebrew-proficiency requirements are not modeled. Assumes the faculty falls under §25(1); the same paragraph extends 'faculty' to include a law college under §25(1). 'examsRemaining' counts the exams still needed to meet the faculty's degree requirements. Does not model the Bar's power to refuse registration under §27, the exceptional rules under §26A, or any other condition in the Bar Association law or its regulations. A failed test leaves the other routes open.",
+  "facts": {
+    "facultyUnder25_1": "Bool",
+    "finishedStudies": "Bool",
+    "examsRemaining": "Nat"
+  },
+  "when": "facultyUnder25_1 and finishedStudies and examsRemaining <= 2",
+  "requires": "finishedStudies",
+  "examples": [
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": true,
+        "examsRemaining": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": true,
+        "examsRemaining": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": true,
+        "examsRemaining": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": true,
+        "examsRemaining": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "facultyUnder25_1": false,
+        "finishedStudies": true,
+        "examsRemaining": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": false,
+        "examsRemaining": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "facultyUnder25_1": true,
+        "finishedStudies": true,
+        "examsRemaining": 5
+      },
+      "supports": false
+    }
+  ]
+}

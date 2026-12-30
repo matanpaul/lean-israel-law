@@ -1,0 +1,117 @@
+{
+  "source": "R3088554L784:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "המניין החוקי לקיום אסיפת מחזיקים הוא נוכחות של לפחות שני מחזיקים בתעודות התחייבות שלהם 25 אחוזים לפחות מזכויות ההצבעה, בתוך מחצית השעה מהמועד שנקבע לפתיחת האסיפה",
+  "effect": "Attendance of at least two holders who together hold at least 25 percent of the voting rights, within half an hour of the set opening time, is a legal quorum for the bondholders meeting.",
+  "limits": "Counts distinct holders and treats the 25 percent as an aggregate across the attending holders, not a per-holder test. Assumes no other quorum rule applies: the clause opens with 'unless another requirement is set in this law', and §35יב19 lets the trust deed vary this rule, so both are modeled as facts that must be false. Clause (ב) on adjourning a meeting that lacks a quorum, and the quorum for an adjourned meeting in §35יב14, are not modeled. The calculation of voting rights and the meaning of 'set opening time' are taken from the wording without external sources. A failed test leaves other grounds for a quorum open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "holders": "Nat",
+    "votePercent": "Nat",
+    "withinHalfHour": "Bool",
+    "lawSetsOtherQuorum": "Bool",
+    "deedSetsOtherQuorum": "Bool"
+  },
+  "when": "holders >= 2 and votePercent >= 25 and votePercent <= 100 and withinHalfHour and not lawSetsOtherQuorum and not deedSetsOtherQuorum",
+  "requires": "votePercent <= 100",
+  "examples": [
+    {
+      "input": {
+        "holders": 2,
+        "votePercent": 25,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holders": 2,
+        "votePercent": 24,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 1,
+        "votePercent": 60,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 3,
+        "votePercent": 40,
+        "withinHalfHour": false,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 3,
+        "votePercent": 40,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": true,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 3,
+        "votePercent": 40,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 5,
+        "votePercent": 80,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holders": 0,
+        "votePercent": 0,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holders": 2,
+        "votePercent": 100,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holders": 2,
+        "votePercent": 101,
+        "withinHalfHour": true,
+        "lawSetsOtherQuorum": false,
+        "deedSetsOtherQuorum": false
+      },
+      "supports": false
+    }
+  ]
+}

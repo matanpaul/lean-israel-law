@@ -1,0 +1,87 @@
+{
+  "source": "R3085744L1142:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "חמישה בעלי יחידות לפחות המחזיקים בעשרה אחוזים לפחות מכלל היחידות של קרן סגורה רשאים להגיש לבית המשפט בקשה לפירוקה.",
+  "effect": "Five or more unit holders holding at least ten percent of all units may file a court petition to liquidate a closed fund.",
+  "limits": "Concerns only the standing to file a liquidation petition under §104(b). It does not decide whether the court grants the petition, which depends on §104(d) and other rules. The Authority's own petition under §104(a) is a separate ground and is not covered. Reads the ten percent as the combined holding of the filing group, since the subject is plural; a per-holder reading would change the result. Assumes the fund is a closed fund under the Act's definition, which is not restated here. Counts holders as distinct persons and measures the percentage against all units outstanding. A failed test leaves other grounds open.",
+  "facts": {
+    "closedFund": "Bool",
+    "holders": "Nat",
+    "holdingPercent": "Nat"
+  },
+  "when": "holdingPercent <= 100 and (closedFund and holders >= 5 and holdingPercent >= 10)",
+  "requires": "holders > 0",
+  "examples": [
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 5,
+        "holdingPercent": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 4,
+        "holdingPercent": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 5,
+        "holdingPercent": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFund": false,
+        "holders": 6,
+        "holdingPercent": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 7,
+        "holdingPercent": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 1,
+        "holdingPercent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 6,
+        "holdingPercent": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 5,
+        "holdingPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFund": true,
+        "holders": 5,
+        "holdingPercent": 101
+      },
+      "supports": false
+    }
+  ]
+}

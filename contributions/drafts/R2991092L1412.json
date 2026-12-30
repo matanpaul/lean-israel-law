@@ -1,0 +1,49 @@
+{
+  "source": "R2991092L1412:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "הנפקת ניירות ערך",
+  "effect": "The periodic report must explain funding obtained from securities issuance.",
+  "limits": "Assumes the schedule applies to the report (regulation 10(b)(1) context) and that isReportingCompany is an external fact. The lead-in says sources are explained 'בין היתר' (among others), so the list is not exhaustive and this rule says nothing about other sources. The passage sets no materiality threshold for item (א), unlike item (ה). The rule does not say whether 'issuance' must occur in the reporting year or whether it also covers existing capital; the issuanceCount > 0 trigger is a narrower sufficient condition chosen for this draft. Item (א1) is repealed text and is ignored. A failed test leaves other grounds open.",
+  "facts": {
+    "isReportingCompany": "Bool",
+    "issuanceCount": "Nat"
+  },
+  "when": "isReportingCompany and issuanceCount > 0",
+  "requires": "isReportingCompany",
+  "examples": [
+    {
+      "input": {
+        "isReportingCompany": true,
+        "issuanceCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "issuanceCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": false,
+        "issuanceCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "issuanceCount": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isReportingCompany": false,
+        "issuanceCount": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1123:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ובלבד שלא ישולם מקופת העיריה שום תשלום אלא אם הורשה על ידי התקציב השוטף או הורשה במיוחד על ידי המועצה באישורו של הממונה",
+  "effect": "A payment from the municipal fund is not barred when the current budget authorizes it, or when the council specially authorizes it with the Commissioner's approval.",
+  "limits": "Covers only the authorization condition in the closing clause of section 190. The first clause (expenses the municipality is bound to by law are charged to the fund) is not formalized. Assumes 'הממונה' means the Commissioner named in the Ordinance and that the payment is from the municipal fund. Does not decide whether the expense is lawful or whether the budget is validly adopted. Does not model when the special council authorization must be given (before or after payment), nor the Minister's role under other sections. Other laws, regulations and the rules of section 193 and later may impose further limits. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentFromFund": "Bool",
+    "inCurrentBudget": "Bool",
+    "councilSpecialAuth": "Bool",
+    "commissionerApproved": "Bool"
+  },
+  "when": "paymentFromFund and (inCurrentBudget or (councilSpecialAuth and commissionerApproved))",
+  "requires": "paymentFromFund",
+  "examples": [
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": true,
+        "councilSpecialAuth": false,
+        "commissionerApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": false,
+        "councilSpecialAuth": true,
+        "commissionerApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": false,
+        "councilSpecialAuth": true,
+        "commissionerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": false,
+        "councilSpecialAuth": false,
+        "commissionerApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": false,
+        "councilSpecialAuth": false,
+        "commissionerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentFromFund": false,
+        "inCurrentBudget": true,
+        "councilSpecialAuth": false,
+        "commissionerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentFromFund": true,
+        "inCurrentBudget": true,
+        "councilSpecialAuth": true,
+        "commissionerApproved": false
+      },
+      "supports": true
+    }
+  ]
+}

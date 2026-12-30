@@ -1,0 +1,63 @@
+{
+  "source": "R2932879L54:0238be9b8e31db5ebfb20b669ef48531f32b4d72badd78e667b510cd63b06814",
+  "quote": "על פי הנוסחה",
+  "effect": "For single-payment credit, the annual rate is computed by the formula rather than by a repayment schedule table.",
+  "limits": "Covers only item 1 of schedule 1, section 3 (line 54). The formula itself is at line 56, outside the assigned section, so this draft does not encode or check it. The formula's exponent and power operations are outside the allowed operators in any case. The conclusion is a method-selection rule only: it says nothing about the sign or size of the computed rate. It assumes the choice is binary between the formula (item 1) and the schedule table (item 2), and that months is a positive count. Item 2, the 1985 amendment note, and the deleted schedule table (marked הושמט) are not modeled. Whether any other rule in the regulations overrides this choice is unresolved. A failed test leaves other readings open.",
+  "facts": {
+    "singlePaymentCredit": "Bool",
+    "scheduleMethod": "Bool",
+    "months": "Nat"
+  },
+  "when": "singlePaymentCredit and months > 0 and not scheduleMethod",
+  "requires": "months > 0",
+  "examples": [
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "scheduleMethod": false,
+        "months": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "scheduleMethod": true,
+        "months": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": false,
+        "scheduleMethod": false,
+        "months": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "scheduleMethod": false,
+        "months": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "scheduleMethod": false,
+        "months": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": false,
+        "scheduleMethod": true,
+        "months": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "source": "R2991092L507:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "נרשמו למסחר בבורסה בשנת הדיווח ניירות ערך שהנפיק התאגיד, או הופסק המסחר בהם בתקופה זו - יצויינו סוג ניירות ערך האמורים ושוויים הנקוב",
+  "effect": "The periodic report must state the type and nominal value of the company's securities that were registered for trading on the exchange in the reporting year.",
+  "limits": "Covers only the registration limb of the sentence. The ceased-trading limb (או הופסק המסחר) and the reason for cessation under the same section are not modeled. Assumes the report is the periodic report under chapter ב' of these regulations and that the reporting year is the year covered by that report. Reads 'ניירות ערך שהנפיק התאגיד' as securities issued by the company itself, so securities of other issuers are excluded. Does not model the meaning of 'שוויים הנקוב' beyond nominal value, or any exemptions in other regulations or the Securities Law. A failed test leaves other reporting duties in §20 and elsewhere open.",
+  "facts": {
+    "periodicReport": "Bool",
+    "listedInYear": "Bool",
+    "issuedByCompany": "Bool"
+  },
+  "when": "periodicReport and listedInYear and issuedByCompany",
+  "requires": "periodicReport",
+  "examples": [
+    {
+      "input": {
+        "periodicReport": true,
+        "listedInYear": true,
+        "issuedByCompany": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "periodicReport": false,
+        "listedInYear": true,
+        "issuedByCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodicReport": true,
+        "listedInYear": false,
+        "issuedByCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodicReport": true,
+        "listedInYear": true,
+        "issuedByCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "periodicReport": true,
+        "listedInYear": false,
+        "issuedByCompany": false
+      },
+      "supports": false
+    }
+  ]
+}

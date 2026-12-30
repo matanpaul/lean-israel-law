@@ -1,0 +1,87 @@
+{
+  "source": "R2934375L238:f7689bf096145098eb633beae2ef3f06648803316d53d6826aea1d2b9322b459",
+  "quote": "השר לביטחון לאומי, בהסכמת שר האוצר, בהתייעצות עם שר המשפטים ובאישור הוועדה לביטחון לאומי של הכנסת, יקבע בצו מספר מרבי של אמצעי פיקוח טכנולוגי",
+  "effect": "The cap order is validly made under this section's procedure.",
+  "limits": "Assumes the National Security Minister is the one issuing the order and that the Knesset committee named is the National Security Committee. The text does not define 'consultation' (בהתייעצות) or say what happens if it is skipped, so the test treats it as a required input only as stated in the when clause. Consent (בהסכמה) and approval (באישור) are read as separate steps. The subsection is a temporary provision (הוראת שעה) for 3 years from 6.8.2024, so the test requires withinTemporaryPeriod. The rule says nothing about what the cap must contain beyond a maximum count, and the trailing clause about exceeding a prior cap is not formalized. Does not decide whether an order was actually issued or is in force. A failed test leaves other grounds open.",
+  "facts": {
+    "nsMinisterIssues": "Bool",
+    "financeConsent": "Bool",
+    "justiceConsulted": "Bool",
+    "committeeApproved": "Bool",
+    "withinTemporaryPeriod": "Bool"
+  },
+  "when": "nsMinisterIssues and financeConsent and justiceConsulted and committeeApproved and withinTemporaryPeriod",
+  "requires": "financeConsent",
+  "examples": [
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": true,
+        "justiceConsulted": true,
+        "committeeApproved": true,
+        "withinTemporaryPeriod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": false,
+        "justiceConsulted": true,
+        "committeeApproved": true,
+        "withinTemporaryPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": true,
+        "justiceConsulted": true,
+        "committeeApproved": false,
+        "withinTemporaryPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": true,
+        "justiceConsulted": false,
+        "committeeApproved": true,
+        "withinTemporaryPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nsMinisterIssues": false,
+        "financeConsent": true,
+        "justiceConsulted": true,
+        "committeeApproved": true,
+        "withinTemporaryPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": true,
+        "justiceConsulted": true,
+        "committeeApproved": true,
+        "withinTemporaryPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nsMinisterIssues": true,
+        "financeConsent": true,
+        "justiceConsulted": false,
+        "committeeApproved": false,
+        "withinTemporaryPeriod": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L842:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "הוראות תקנה זו לא יחולו על אירוע או ענין שהם מן המפורסמות, זולת אם יש להם השפעה מיוחדת על עסקי התאגיד.",
+  "effect": "The immediate-report duty under this regulation does not apply to this event.",
+  "limits": "Applies only to the immediate-report duty under regulation 36 (subsections (א) to (ה)); other regulations and the Securities Law are not analysed. Assumes the event already falls within the general description in subsection (א), which is captured by the eventWithinScope fact. 'מן המפורסמות' (notorious or common knowledge) is treated as a fact the filer can establish; its legal test is not formalised. 'השפעה מיוחדת על עסקי התאגיד' (special effect on the company's business) is an open judgment, modelled as a plain Bool. Assumes the company is subject to these regulations and no other exemption applies. A failed test leaves other grounds open.",
+  "facts": {
+    "eventWithinScope": "Bool",
+    "isNotorious": "Bool",
+    "specialEffect": "Bool"
+  },
+  "when": "eventWithinScope and isNotorious and not specialEffect",
+  "requires": "eventWithinScope",
+  "examples": [
+    {
+      "input": {
+        "eventWithinScope": true,
+        "isNotorious": true,
+        "specialEffect": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventWithinScope": true,
+        "isNotorious": true,
+        "specialEffect": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventWithinScope": true,
+        "isNotorious": false,
+        "specialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventWithinScope": true,
+        "isNotorious": false,
+        "specialEffect": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventWithinScope": false,
+        "isNotorious": true,
+        "specialEffect": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventWithinScope": false,
+        "isNotorious": false,
+        "specialEffect": false
+      },
+      "supports": false
+    }
+  ]
+}

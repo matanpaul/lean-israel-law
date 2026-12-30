@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L412:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "עד שלושים ימים לאחר שהחליפו בעלי הדין תצהירי גילוי מסמכים",
+  "effect": "Inspection completed within 30 days of the affidavit exchange meets the default deadline.",
+  "limits": "Counts days from the exchange of disclosure affidavits under §57. Assumes no court-set date applies; a court-set date is treated as outside this test, not as a failure. Does not cover the duty to allow photographing or scanning at the requesting party's cost, the §60 sanctions for non-compliance, or §59 disputes. The rule does not define the day-count convention (for example, whether the day of exchange counts) or when the exchange is complete if the parties exchange on different days; the draft assumes the exchange is complete when both affidavits have been exchanged. Unresolved: whether partial inspection within the window counts as completion.",
+  "facts": {
+    "affidavitsExchanged": "Bool",
+    "courtSetDate": "Bool",
+    "inspectionDays": "Nat"
+  },
+  "when": "affidavitsExchanged and not courtSetDate and inspectionDays <= 30",
+  "requires": "affidavitsExchanged",
+  "examples": [
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": false,
+        "inspectionDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": false,
+        "inspectionDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": false,
+        "inspectionDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": false,
+        "inspectionDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": true,
+        "inspectionDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "affidavitsExchanged": false,
+        "courtSetDate": false,
+        "inspectionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "affidavitsExchanged": false,
+        "courtSetDate": true,
+        "inspectionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "affidavitsExchanged": true,
+        "courtSetDate": true,
+        "inspectionDays": 30
+      },
+      "supports": false
+    }
+  ]
+}

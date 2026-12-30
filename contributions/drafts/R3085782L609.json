@@ -1,0 +1,71 @@
+{
+  "source": "R3085782L609:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "בעל רישיון ידווח לרשות על כתובת מקום עיסוקו כבעל רישיון ועל כל שינוי בה, בתוך שבעה ימים מהמועד שבו החל לעסוק כבעל רישיון באותה כתובת.",
+  "effect": "The licence holder has missed the seven-day deadline for reporting the work address.",
+  "limits": "Covers only a report still missing after more than seven days. A report filed late (reportedAddress true) is not covered, although the text also requires filing within seven days. Assumes the person is a licence holder who began working at the address. The passage does not say how days are counted (calendar or working days, whether the start day counts), so the rule assumes calendar days with the start day excluded. Does not cover the reporting channel in §27A, the sanctions, or the other reporting duties in §27 subsections (ג), (ג2), (ג3). Relies on the pinned Wikisource revision being the current text; amendment markers are not analysed.",
+  "facts": {
+    "licenseHolder": "Bool",
+    "reportedAddress": "Bool",
+    "daysSinceStart": "Nat"
+  },
+  "when": "licenseHolder and not reportedAddress and daysSinceStart > 7",
+  "requires": "licenseHolder",
+  "examples": [
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": false,
+        "daysSinceStart": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": false,
+        "daysSinceStart": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": false,
+        "daysSinceStart": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseHolder": false,
+        "reportedAddress": false,
+        "daysSinceStart": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": true,
+        "daysSinceStart": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": false,
+        "daysSinceStart": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseHolder": true,
+        "reportedAddress": false,
+        "daysSinceStart": 30
+      },
+      "supports": true
+    }
+  ]
+}

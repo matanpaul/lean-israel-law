@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1033:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "אדם שהוא קרוב משפחה של ראש העיריה או של אחד מסגניו לא יתקבל לעבודה בעיריה ולא יתמנה למשרה בה.",
+  "effect": "Without an exemption, the municipality may not hire or appoint a relative of the mayor or a deputy mayor.",
+  "limits": "Covers only subsection (א) on hiring and appointment. Subsections (ב) to (ד) and the extension to temporary and contract workers are not formalized. 'Relative' is defined in subsection (ז) (spouse, parent, child, sibling, in-law and similar, including step or adopted relatives), which is not encoded in the facts; relativeOfMayorOrDeputy is assumed to be decided under that definition. Subsection (ה) lets the Interior Minister and the service committee permit the hire in special circumstances stated in writing; exemptionGranted is a simplification that does not check who granted it or whether it was in writing. Assumes employerIsMunicipality refers to an עיריה under this Ordinance. Does not address continued employment after appointment, or the Ordinance text as amended in 2001. A failed test leaves other grounds open.",
+  "facts": {
+    "relativeOfMayorOrDeputy": "Bool",
+    "employerIsMunicipality": "Bool",
+    "hireOrAppointment": "Bool",
+    "exemptionGranted": "Bool"
+  },
+  "when": "relativeOfMayorOrDeputy and employerIsMunicipality and hireOrAppointment and not exemptionGranted",
+  "requires": "hireOrAppointment",
+  "examples": [
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": true,
+        "employerIsMunicipality": true,
+        "hireOrAppointment": true,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": false,
+        "employerIsMunicipality": true,
+        "hireOrAppointment": true,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": true,
+        "employerIsMunicipality": true,
+        "hireOrAppointment": false,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": true,
+        "employerIsMunicipality": false,
+        "hireOrAppointment": true,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": true,
+        "employerIsMunicipality": true,
+        "hireOrAppointment": true,
+        "exemptionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relativeOfMayorOrDeputy": false,
+        "employerIsMunicipality": false,
+        "hireOrAppointment": false,
+        "exemptionGranted": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L501:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "זוכה אינו זכאי לשכר טרחת עורך דין בתיק הוצאה לפועל במסלול מזונות",
+  "effect": "In a maintenance-track enforcement case, the creditor has no default entitlement to attorney's fees.",
+  "limits": "Covers only the default bar in section 20כא. The text says it applies despite sections 10 and 10ג, which are not formalized here. Assumes the case is in the enforcement office and on the maintenance track; track assignment is taken as a given fact. The registrar's exception is modeled only as a yes/no fact: it does not check whether representation is justified or the registrar's reasoning, and the exception applies only to non-institution creditors. A registrar decision for an institution creditor is not modeled as an entitlement, so the default bar still holds for it under this rule. Fee amounts, procedure, and sections 20כב and 20כג (reporting and regulations) are omitted. Amendment dates in the header were not checked against the current version.",
+  "facts": {
+    "caseInEnforcementOffice": "Bool",
+    "maintenanceTrack": "Bool",
+    "registrarDecidedOtherwise": "Bool",
+    "creditorIsInstitution": "Bool"
+  },
+  "when": "caseInEnforcementOffice and maintenanceTrack and (not registrarDecidedOtherwise or creditorIsInstitution)",
+  "requires": "caseInEnforcementOffice",
+  "examples": [
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": true,
+        "registrarDecidedOtherwise": false,
+        "creditorIsInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": true,
+        "registrarDecidedOtherwise": true,
+        "creditorIsInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": true,
+        "registrarDecidedOtherwise": true,
+        "creditorIsInstitution": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": true,
+        "registrarDecidedOtherwise": false,
+        "creditorIsInstitution": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": false,
+        "registrarDecidedOtherwise": false,
+        "creditorIsInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": false,
+        "maintenanceTrack": true,
+        "registrarDecidedOtherwise": false,
+        "creditorIsInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "caseInEnforcementOffice": true,
+        "maintenanceTrack": false,
+        "registrarDecidedOtherwise": true,
+        "creditorIsInstitution": true
+      },
+      "supports": false
+    }
+  ]
+}

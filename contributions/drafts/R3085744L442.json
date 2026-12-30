@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L442:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מנהל קרן לא יקבל לניהולו קרן ממנהל קרן אחר, למעט ממנהל קרן אחר שהוא חברה השולטת במנהל הקרן או חברה שבשליטת חברה כאמור (בסעיף זה - מנהל קרן אחר), בין בהסכם ובין בדרך אחרת, אם נתח השוק שלו יעלה, לאחר קבלת הניהול, על עשרים אחוזים",
+  "effect": "A fund manager may not accept management of a fund from a non-affiliated fund manager when its market share after acceptance exceeds 20%.",
+  "limits": "Models only the prohibition in §23ז(א) for a fund taken from another fund manager that is not a controlling company or a company under such control. The affiliate exception is modeled as the fromAffiliate fact. 'Market share' (נתח השוק) is not defined in this passage; the input sharePctAfter assumes the definition is applied elsewhere and is given as a whole percent. The threshold is strictly 'exceeds' 20, so exactly 20 is not covered. The requires entry is the acceptance fact itself, which every supporting case must satisfy. The passage does not state a sanction or whether a prohibited acceptance is void; the draft claims only that the acceptance is barred. Not modeled: §23ז(ב), which aggregates market share across all funds managed by a controlled manager; the Chairman's orders under §23ז(ג); the court's enforcement power under §23ז(ד); the 'by agreement or otherwise' scope; and the measurement date and period. A failed test leaves other grounds open.",
+  "facts": {
+    "acceptsFromOtherManager": "Bool",
+    "fromAffiliate": "Bool",
+    "sharePctAfter": "Nat"
+  },
+  "when": "sharePctAfter <= 100 and (acceptsFromOtherManager and not fromAffiliate and sharePctAfter > 20)",
+  "requires": "acceptsFromOtherManager",
+  "examples": [
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": false,
+        "sharePctAfter": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": false,
+        "sharePctAfter": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": false,
+        "sharePctAfter": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": false,
+        "sharePctAfter": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": true,
+        "sharePctAfter": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": true,
+        "sharePctAfter": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": false,
+        "fromAffiliate": false,
+        "sharePctAfter": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsFromOtherManager": true,
+        "fromAffiliate": false,
+        "sharePctAfter": 101
+      },
+      "supports": false
+    }
+  ]
+}

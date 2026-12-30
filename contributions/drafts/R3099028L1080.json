@@ -1,0 +1,77 @@
+{
+  "source": "R3099028L1080:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "לא ישודרו שידורי חדשות בשידורים של בעל רשיון לשידורי לווין או בשידורים של מפיק ערוץ עצמאי",
+  "effect": "News broadcasts within a satellite licensee's or independent channel producer's broadcasts are prohibited unless an exception applies.",
+  "limits": "Covers only the prohibition in subsection (א), not the Council's power in subsection (ב) to approve news transmission to subscribers, which is not modeled. Treats the national-news carve-out as a single Bool fact (nationalNewsByLaw) for broadcasts made under law; the scope of 'שידורים ארציים' and 'על פי דין' is not checked. Treats foreign-origin channels as a single Bool fact (foreignApprovedChannel) meaning the Council approved the channel; the approval procedure is not modeled. Assumes the operator is either a satellite licensee or an independent channel producer, as stated in the passage. The definition of 'חדשות ומהדורות חדשות' is taken as given. Does not address amendments or other laws that may apply. A failed test leaves other grounds open.",
+  "facts": {
+    "satelliteLicensee": "Bool",
+    "independentProducer": "Bool",
+    "newsBroadcast": "Bool",
+    "nationalNewsByLaw": "Bool",
+    "foreignApprovedChannel": "Bool"
+  },
+  "when": "(satelliteLicensee or independentProducer) and newsBroadcast and not nationalNewsByLaw and not foreignApprovedChannel",
+  "requires": "newsBroadcast",
+  "examples": [
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "independentProducer": false,
+        "newsBroadcast": true,
+        "nationalNewsByLaw": false,
+        "foreignApprovedChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "satelliteLicensee": false,
+        "independentProducer": true,
+        "newsBroadcast": true,
+        "nationalNewsByLaw": false,
+        "foreignApprovedChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "satelliteLicensee": false,
+        "independentProducer": false,
+        "newsBroadcast": true,
+        "nationalNewsByLaw": false,
+        "foreignApprovedChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "independentProducer": false,
+        "newsBroadcast": false,
+        "nationalNewsByLaw": false,
+        "foreignApprovedChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "independentProducer": false,
+        "newsBroadcast": true,
+        "nationalNewsByLaw": true,
+        "foreignApprovedChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "independentProducer": false,
+        "newsBroadcast": true,
+        "nationalNewsByLaw": false,
+        "foreignApprovedChannel": true
+      },
+      "supports": false
+    }
+  ]
+}

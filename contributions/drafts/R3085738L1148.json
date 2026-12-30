@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L1148:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "בכתב ההתחייבות יתחייב המפר להפסיק את הפרת ההוראה כאמור [[בסעיף 83]], ולהימנע מהפרה נוספת של אותה הוראה, בתוך תקופה שיקבע המפקח ושתחילתה ביום מסירת כתב ההתחייבות, ובלבד שהתקופה האמורה לא תעלה על שנתיים",
+  "effect": "A commitment period set by the supervisor under this section is lawful when it is at least 1 and at most 24 months.",
+  "limits": "Assumes the undertaking is given under §83 and this section, and that the period is set by the supervisor. Months are whole numbers; the statute says 'two years', read here as 24 calendar months. The text sets only a ceiling. It does not state a minimum, so 0 months is excluded by assumption, not by the text. The period starts on the day the undertaking is delivered; this is not modeled. Ignores §84(ב) extra conditions, §84(ג) deposit, §86 breach rules and §87 refund. Does not test whether the supervisor's choice within the cap is reasonable. A failed test leaves other grounds open.",
+  "facts": {
+    "undertakingUnderSection84": "Bool",
+    "supervisorSetPeriod": "Bool",
+    "periodMonths": "Nat"
+  },
+  "when": "undertakingUnderSection84 and supervisorSetPeriod and periodMonths > 0 and periodMonths <= 24",
+  "requires": "undertakingUnderSection84 and supervisorSetPeriod",
+  "examples": [
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": true,
+        "periodMonths": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": true,
+        "periodMonths": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": true,
+        "periodMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": true,
+        "periodMonths": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": true,
+        "periodMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": false,
+        "supervisorSetPeriod": true,
+        "periodMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingUnderSection84": true,
+        "supervisorSetPeriod": false,
+        "periodMonths": 12
+      },
+      "supports": false
+    }
+  ]
+}

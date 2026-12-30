@@ -1,0 +1,71 @@
+{
+  "source": "R2991092L1152:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "חל שינוי או חידוש מהותי במהלך התקופה שבין זימון האסיפה לכינוסה ביחס לפרט שנכלל או שיש לכלול בדוח ההסדר, יעדכן התאגיד את הדוח באופן מרוכז בדוח מעדכן שיפורסם ארבעה ימי עסקים לפני מועד כינוס האסיפה",
+  "effect": "The company must issue a consolidated updated report on the arrangement report.",
+  "limits": "Assumes 'material' change or renewal is a judgment the passage leaves undefined; the model treats it as a Bool input. 'Item included or to be included in the arrangement report' is reduced to one Bool. The four-business-day publication deadline, the content of the update, and the option to incorporate information by reference are not modeled. The rule is limited to arrangement reports under this Part; §37כה extends it to exchange offers based on financial difficulties, which is not modeled. Reads only the pinned revision 2991092. A failed test leaves other grounds open.",
+  "facts": {
+    "materialChange": "Bool",
+    "betweenNoticeAndMeeting": "Bool",
+    "affectsReportItem": "Bool"
+  },
+  "when": "materialChange and betweenNoticeAndMeeting and affectsReportItem",
+  "requires": "affectsReportItem",
+  "examples": [
+    {
+      "input": {
+        "materialChange": true,
+        "betweenNoticeAndMeeting": true,
+        "affectsReportItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialChange": false,
+        "betweenNoticeAndMeeting": true,
+        "affectsReportItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "betweenNoticeAndMeeting": false,
+        "affectsReportItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "betweenNoticeAndMeeting": true,
+        "affectsReportItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": false,
+        "betweenNoticeAndMeeting": false,
+        "affectsReportItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "betweenNoticeAndMeeting": false,
+        "affectsReportItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "betweenNoticeAndMeeting": true,
+        "affectsReportItem": true
+      },
+      "supports": true
+    }
+  ]
+}

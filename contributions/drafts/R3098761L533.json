@@ -1,0 +1,63 @@
+{
+  "source": "R3098761L533:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "הסכים מנהל לשכת ההוצאה לפועל לבקשה, יבצע התיקון או המחיקה המבוקשים במרשם, תוך שבעה ימים מיום שהסכים לבקשה.",
+  "effect": "Once the enforcement office manager agrees to a debtor's correction request, the correction is timely if entered in the register within seven days of agreement.",
+  "limits": "Covers only the seven-day deadline in clause (ג). Counts days as calendar days (the text says 'ימים' and does not specify working days). Assumes the request was made by the debtor under §69ה(ה) of the Law. Does not cover the written-form requirement or contents of the request (clause א), the hearing of creditors (clause ב), the notice to recipients of the incorrect data (clause ד), or the refusal notice (clause ה). Does not decide whether a late entry is invalid; the rule supports timeliness only. Assumes 'agreement' is a clear decision by the manager and that entry dates are recorded. Other statutory provisions may set different deadlines.",
+  "facts": {
+    "requestByDebtor": "Bool",
+    "managerAgreed": "Bool",
+    "daysToEnter": "Nat"
+  },
+  "when": "requestByDebtor and managerAgreed and daysToEnter <= 7",
+  "requires": "managerAgreed",
+  "examples": [
+    {
+      "input": {
+        "requestByDebtor": true,
+        "managerAgreed": true,
+        "daysToEnter": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestByDebtor": true,
+        "managerAgreed": true,
+        "daysToEnter": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByDebtor": true,
+        "managerAgreed": true,
+        "daysToEnter": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestByDebtor": true,
+        "managerAgreed": true,
+        "daysToEnter": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestByDebtor": true,
+        "managerAgreed": false,
+        "daysToEnter": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestByDebtor": false,
+        "managerAgreed": true,
+        "daysToEnter": 2
+      },
+      "supports": false
+    }
+  ]
+}

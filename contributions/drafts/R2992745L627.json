@@ -1,0 +1,87 @@
+{
+  "source": "R2992745L627:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "רשימת מועמדים שהוגשה על ידי קבוצת בוחרים ולא קיבלה 50% לפחות מהמודד כמשמעותו [[בסעיף 67(3)]], יחולט לקופת המועצה הערבון שניתן עם הגשתה.",
+  "effect": "A candidate list filed by a group of voters that receives less than 50% of the modad forfeits its deposit to the council treasury.",
+  "limits": "The 50% threshold is measured against the modad as defined in section 67(3), which is not checked here. percentOfModad is assumed to be a whole-number percentage under that definition, with no rounding rule stated. 'Group of voters' is read as a voter-group list, not a party list. The passage does not say when or by whom forfeiture is carried out, so the effect covers only the direction to forfeit. The condition depositGiven is part of the when clause because with no deposit there is nothing to forfeit. The requires clause (percentOfModad <= 100) is only a validity bound on a percentage and adds no substantive legal condition. Section 71A (return of a deposit that is not forfeitable under 70A) and any withdrawal rules are omitted. Amendment notes (1969, 2018) were not checked against the current text. A failed test leaves other grounds open.",
+  "facts": {
+    "submittedByVoterGroup": "Bool",
+    "percentOfModad": "Nat",
+    "depositGiven": "Bool"
+  },
+  "when": "submittedByVoterGroup and percentOfModad < 50 and depositGiven",
+  "requires": "percentOfModad <= 100",
+  "examples": [
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 49,
+        "depositGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 50,
+        "depositGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 0,
+        "depositGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": false,
+        "percentOfModad": 20,
+        "depositGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 30,
+        "depositGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 80,
+        "depositGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 100,
+        "depositGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": false,
+        "percentOfModad": 49,
+        "depositGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByVoterGroup": true,
+        "percentOfModad": 150,
+        "depositGiven": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L794:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לא יראו בכך הפרה של ההוראות לפי אותו סעיף",
+  "effect": "A fund manager's excess beyond section 65(a) is not treated as a breach of section 65(a).",
+  "limits": "Applies only to excesses from a credit transaction for the fund or credit taken to redeem units, made beyond section 65(a). Assumes the excess is corrected by the end of the second price-calculation day after the day it began, and that the number of excesses under section 65 in the period of twelve months is five or fewer, counting this excess. The 'price-calculation day' is not defined in the passage, and the twelve-month window placement is unclear; the draft assumes the count includes the current excess. Does not cover section 65(b) limits or the section 65(c) duty to reduce liabilities. Does not cover excesses under other sections, such as 65A orders. Does not address whether the Authority may still act. The '(([קטן]))' text in the source is an editorial artifact and is excluded from the quote. A failed test leaves other grounds open.",
+  "facts": {
+    "creditExcessMade": "Bool",
+    "correctedByDeadline": "Bool",
+    "breachesIn12Months": "Nat"
+  },
+  "when": "creditExcessMade and correctedByDeadline and breachesIn12Months <= 5",
+  "requires": "creditExcessMade",
+  "examples": [
+    {
+      "input": {
+        "creditExcessMade": true,
+        "correctedByDeadline": true,
+        "breachesIn12Months": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditExcessMade": true,
+        "correctedByDeadline": true,
+        "breachesIn12Months": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditExcessMade": true,
+        "correctedByDeadline": true,
+        "breachesIn12Months": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditExcessMade": true,
+        "correctedByDeadline": false,
+        "breachesIn12Months": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditExcessMade": true,
+        "correctedByDeadline": false,
+        "breachesIn12Months": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditExcessMade": false,
+        "correctedByDeadline": true,
+        "breachesIn12Months": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditExcessMade": false,
+        "correctedByDeadline": false,
+        "breachesIn12Months": 7
+      },
+      "supports": false
+    }
+  ]
+}

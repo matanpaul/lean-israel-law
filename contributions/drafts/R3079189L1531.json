@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1531:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "זכאי לרשיון או להיתר לפי [[סעיפים 85]], [[86]], [[87]] [[או 89]] שלא הגיש לממונה בקשה לכך תוך ששה חדשים לאחר יום התחילה, רואים אותו כאילו ויתר עליו.",
+  "effect": "An entitled person who files no application within six months after commencement is deemed to have waived the license or permit.",
+  "limits": "Covers only section 92(a), not 92(b). The commencement date (יום התחילה) is defined elsewhere in the law; this draft takes months since commencement as an input. Months are assumed to be calendar months. Entitlement under sections 85, 86, 87 and 89 is defined in those sections and in the prior law, and is not modeled here. The passage does not say what consequences follow from the deemed waiver. It does not address late applications the Supervisor may accept, or the conditions under 92(b). The requires condition assumes the six-month window has closed when the deemed waiver applies. Facts are real-world inputs: whether an application was filed within the window and how many months have passed.",
+  "facts": {
+    "entitledToPermit": "Bool",
+    "appliedWithinWindow": "Bool",
+    "monthsSinceCommencement": "Nat"
+  },
+  "when": "entitledToPermit and not appliedWithinWindow and monthsSinceCommencement >= 6",
+  "requires": "monthsSinceCommencement >= 6",
+  "examples": [
+    {
+      "input": {
+        "entitledToPermit": true,
+        "appliedWithinWindow": false,
+        "monthsSinceCommencement": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToPermit": true,
+        "appliedWithinWindow": false,
+        "monthsSinceCommencement": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToPermit": true,
+        "appliedWithinWindow": true,
+        "monthsSinceCommencement": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToPermit": false,
+        "appliedWithinWindow": false,
+        "monthsSinceCommencement": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToPermit": true,
+        "appliedWithinWindow": false,
+        "monthsSinceCommencement": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToPermit": true,
+        "appliedWithinWindow": true,
+        "monthsSinceCommencement": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToPermit": false,
+        "appliedWithinWindow": false,
+        "monthsSinceCommencement": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L204:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא הוגשה או לא אושרה שום הצעת מועמד לראשות המועצה או התפטר או נפטר מועמד יחיד לאחר היום ה-10 שלפני יום הבחירות, לא יהיו בחירות בקלפי והמועצה תבחר בראש המועצה מבין חבריה",
+  "effect": "No ballot is held for council head; the council elects the head from among its members.",
+  "limits": "Applies only to regional councils under this order (title). Covers only section 29; the procedure for council election of the head (section 6H of the head-election law) is not in the passage and is not formalized here. Trigger 1: no head candidate proposal was filed or approved. Trigger 2: the sole candidate withdrew or died after the 10th day before election day; modeled as daysBeforeElection < 10, reading 'after day 10' as 0 to 9 days before election (day 10 itself is excluded). The passage does not say who approves candidates, so approval is an input, not checked. Other causes of ineligibility or removal of a sole candidate are not covered. The effect of 'no ballot' is taken from the text; no ballot-related follow-up rules (sections 30 to 33) are modeled. Amendment history is ignored.",
+  "facts": {
+    "regionalCouncil": "Bool",
+    "noHeadCandidate": "Bool",
+    "soleCandidateLeft": "Bool",
+    "daysBeforeElection": "Nat"
+  },
+  "when": "regionalCouncil and (noHeadCandidate or (soleCandidateLeft and daysBeforeElection < 10))",
+  "requires": "regionalCouncil",
+  "examples": [
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": true,
+        "soleCandidateLeft": false,
+        "daysBeforeElection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncil": false,
+        "noHeadCandidate": true,
+        "soleCandidateLeft": false,
+        "daysBeforeElection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": false,
+        "soleCandidateLeft": true,
+        "daysBeforeElection": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": false,
+        "soleCandidateLeft": true,
+        "daysBeforeElection": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": false,
+        "soleCandidateLeft": true,
+        "daysBeforeElection": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": false,
+        "soleCandidateLeft": false,
+        "daysBeforeElection": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncil": true,
+        "noHeadCandidate": true,
+        "soleCandidateLeft": false,
+        "daysBeforeElection": 20
+      },
+      "supports": true
+    }
+  ]
+}

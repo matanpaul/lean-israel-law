@@ -1,0 +1,63 @@
+{
+  "source": "R2977131L972:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "אם נכס הנפט זניח והמחזיק או מי מקודמיו לא קיבל לגביו החלטת קידוח",
+  "effect": "For a negligible oil asset with no drilling decision, only the details under sections 11 and 16 are required.",
+  "limits": "Covers only the asset branch of §7, not the cluster branch (מקבץ נכסי נפט) after 'או'. 'Negligible' (זניח) is a defined term not reproduced in this passage; the draft treats it as an input. drillingDecision is read as: the holder or a predecessor received a drilling decision for this asset. heldByCorp is an assumed precondition that the asset is held by the corporation or a predecessor, and it is also part of the condition so every declared fact is used. The rule says what details are required, not that the other disclosure rules are absent; §10 exemptions and §9 extra disclosure are not modeled. Sections 11 and 16 are not evaluated. A failed test leaves other grounds open.",
+  "facts": {
+    "negligibleAsset": "Bool",
+    "drillingDecision": "Bool",
+    "heldByCorp": "Bool"
+  },
+  "when": "negligibleAsset and not drillingDecision and heldByCorp",
+  "requires": "heldByCorp",
+  "examples": [
+    {
+      "input": {
+        "negligibleAsset": true,
+        "drillingDecision": false,
+        "heldByCorp": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "negligibleAsset": true,
+        "drillingDecision": true,
+        "heldByCorp": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "negligibleAsset": false,
+        "drillingDecision": false,
+        "heldByCorp": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "negligibleAsset": true,
+        "drillingDecision": false,
+        "heldByCorp": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "negligibleAsset": false,
+        "drillingDecision": true,
+        "heldByCorp": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "negligibleAsset": true,
+        "drillingDecision": true,
+        "heldByCorp": false
+      },
+      "supports": false
+    }
+  ]
+}

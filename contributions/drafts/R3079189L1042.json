@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1042:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "החלטות הועדה הציבורית יתקבלו ברוב קולות",
+  "effect": "A public committee decision is adopted when votes for exceed votes against at a meeting with quorum.",
+  "limits": "Reads 'רוב קולות' as more votes for than votes against among votes cast; abstentions and absent members are not modelled. The tie rule (the chairman's extra vote) is outside this effect, so tied cases are tested as not supported. Quorum comes from §78ג(ו) (majority of members) and is treated as a fact; how it is counted is not modelled. Conflict-of-interest rules and other sections are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "quorumMet": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "quorumMet and votesFor > votesAgainst",
+  "requires": "votesFor > 0",
+  "examples": [
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 3,
+        "votesAgainst": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 2,
+        "votesAgainst": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 2,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": false,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 1,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumMet": true,
+        "votesFor": 5,
+        "votesAgainst": 4
+      },
+      "supports": true
+    }
+  ]
+}

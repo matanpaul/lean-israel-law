@@ -1,0 +1,97 @@
+{
+  "source": "R3088554L1481:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מערכת רב-צדדית שבאמצעותה מתנהל מסחר בניירות ערך, בדרך של הפגשת פקודות קנייה ופקודות מכירה של ניירות ערך ושכלול עסקאות בין קונים ומוכרים של ניירות ערך, הפועלת בלא הפעלת שיקול דעת, על פי כללים שנקבעו מראש",
+  "effect": "The system is a trading system under this definition.",
+  "limits": "Covers only the definition of 'מערכת למסחר בניירות ערך' for this chapter (בפרק זה). Does not decide whether the system needs a license under §45, and does not address the definitions of בורסה or מסלקה. 'רב-צדדית' (multilateral) is read here as at least three trading parties; the text does not state a count, so this threshold is my reading and may be contested. 'בלא הפעלת שיקול דעת' (without exercising discretion) is treated as a yes/no fact about the system's operation, and borderline cases where the operator intervenes are not resolved. Assumes the system's participants are the buyers and sellers counted in participants. Other rules in the chapter or other statutes may add conditions. A failed test leaves other grounds open.",
+  "facts": {
+    "multilateral": "Bool",
+    "matchesOrders": "Bool",
+    "usesDiscretion": "Bool",
+    "predefinedRules": "Bool",
+    "participants": "Nat"
+  },
+  "when": "multilateral and matchesOrders and not usesDiscretion and predefinedRules and participants >= 3",
+  "requires": "participants > 0",
+  "examples": [
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multilateral": false,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": false,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": true,
+        "predefinedRules": true,
+        "participants": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": false,
+        "participants": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "multilateral": true,
+        "matchesOrders": true,
+        "usesDiscretion": false,
+        "predefinedRules": true,
+        "participants": 0
+      },
+      "supports": false
+    }
+  ]
+}

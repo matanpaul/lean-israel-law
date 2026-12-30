@@ -1,0 +1,97 @@
+{
+  "source": "R3099011L837:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "10% לפחות מחבריה יהיו חברי המועצה ובלבד שמספר חברי המועצה בועדה לא יפחת מ-2 ואחד מהם יהיה היושב ראש",
+  "effect": "The council-member composition of the committee meets the minimum under §162(a).",
+  "limits": "Applies only to a council committee under §150 with no special composition under this ordinance or any other law (defaultsApply). Reads '10% לפחות' as at least one tenth of all committee members, and 'לא יפחת מ-2' as at least two council members. Counts only council members in the 10% and the 2-member floor; it does not check clause (ב) on other members, their eligibility under §120, party-recommendation rules, or the proportional party-balance duty, so a passing test says nothing about those. Assumes 'ואחד מהם יהיה היושב ראש' means the chair must be one of the council members. Ignores the amendment history in the heading. A failed test leaves other grounds open, including special composition rules and the other clauses of §162. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "defaultsApply": "Bool",
+    "members": "Nat",
+    "councilMembers": "Nat",
+    "chairIsCouncilMember": "Bool"
+  },
+  "when": "defaultsApply and councilMembers >= 2 and councilMembers <= members and councilMembers * 10 >= members and chairIsCouncilMember",
+  "requires": "members >= 2",
+  "examples": [
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 10,
+        "councilMembers": 2,
+        "chairIsCouncilMember": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 20,
+        "councilMembers": 2,
+        "chairIsCouncilMember": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 21,
+        "councilMembers": 2,
+        "chairIsCouncilMember": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 10,
+        "councilMembers": 1,
+        "chairIsCouncilMember": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 10,
+        "councilMembers": 2,
+        "chairIsCouncilMember": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": false,
+        "members": 10,
+        "councilMembers": 3,
+        "chairIsCouncilMember": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 5,
+        "councilMembers": 3,
+        "chairIsCouncilMember": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 2,
+        "councilMembers": 2,
+        "chairIsCouncilMember": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "members": 1,
+        "councilMembers": 2,
+        "chairIsCouncilMember": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L482:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "רשאי לערור על כך לבית הדין תוך 30 יום מיום שניתנה הודעה על החלטת מנהל הרשות הממשלתית בדבר מתן הרשיון או הסירוב לתיתו",
+  "effect": "The harmed person may appeal the decision to the court.",
+  "limits": "Covers only appeals under §44ט against a decision on granting or refusing an injection licence, or against a specification set or stated in it. Does not cover appeals under §44יא or §44יד(ד), which have other triggers and, in §44יד(ד), a 21-day deadline. 'Harmed' follows the text's self-perception wording ('רואה את עצמו נפגע'); the scope of standing beyond that is left to the court and is not formalized. The 30-day window is counted from notice, so the rule assumes notice was given; it says nothing about cases with no notice, about extending the deadline, or about how days are counted. Does not define the court's jurisdiction or procedure. Ignores general procedural rules on appeals.",
+  "facts": {
+    "harmedPerson": "Bool",
+    "licenceDecision": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "harmedPerson and licenceDecision and daysSinceNotice <= 30",
+  "requires": "licenceDecision",
+  "examples": [
+    {
+      "input": {
+        "harmedPerson": true,
+        "licenceDecision": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "harmedPerson": true,
+        "licenceDecision": true,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "harmedPerson": true,
+        "licenceDecision": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "harmedPerson": true,
+        "licenceDecision": true,
+        "daysSinceNotice": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "harmedPerson": false,
+        "licenceDecision": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "harmedPerson": true,
+        "licenceDecision": false,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "harmedPerson": false,
+        "licenceDecision": false,
+        "daysSinceNotice": 40
+      },
+      "supports": false
+    }
+  ]
+}

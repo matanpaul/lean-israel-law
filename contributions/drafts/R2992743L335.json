@@ -1,0 +1,71 @@
+{
+  "source": "R2992743L335:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "יכהן כראש הרשות האדם שנשא בכהונה זו ערב יום הבחירות למועצה",
+  "effect": "The person who held the head office on the eve of the council election serves as interim head.",
+  "limits": "Covers only the first limb of §27: while no head under §12 has started serving, and the incumbent is still serving. The incumbentStillServing fact is a single Bool that bundles three cases the text lists separately: inability to act, ceasing to hold office, and tenure expiring after the election. It is set by the user, not checked against the statute. If incumbentStillServing is false, the rule passes to the deputy under §14, and only if there is no deputy or he cannot act, to a council member appointed by the minister. Those fallbacks are not modelled. The text does not define 'unable to act' (נבצר לפעול), so that reading is left open. Assumes 'ערב יום הבחירות' means the day before election day, and 'בכהונה זו' means the head-of-authority role. §27א limits on the interim head are not modelled. The draft does not address a tenure that ended before election day, where the person is not the incumbent on the eve. A failed test leaves other grounds open.",
+  "facts": {
+    "noNewHeadYet": "Bool",
+    "heldOfficeOnEve": "Bool",
+    "incumbentStillServing": "Bool"
+  },
+  "when": "noNewHeadYet and heldOfficeOnEve and incumbentStillServing",
+  "requires": "noNewHeadYet",
+  "examples": [
+    {
+      "input": {
+        "noNewHeadYet": true,
+        "heldOfficeOnEve": true,
+        "incumbentStillServing": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noNewHeadYet": false,
+        "heldOfficeOnEve": true,
+        "incumbentStillServing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noNewHeadYet": true,
+        "heldOfficeOnEve": false,
+        "incumbentStillServing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noNewHeadYet": true,
+        "heldOfficeOnEve": true,
+        "incumbentStillServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noNewHeadYet": false,
+        "heldOfficeOnEve": false,
+        "incumbentStillServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noNewHeadYet": true,
+        "heldOfficeOnEve": false,
+        "incumbentStillServing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noNewHeadYet": false,
+        "heldOfficeOnEve": true,
+        "incumbentStillServing": false
+      },
+      "supports": false
+    }
+  ]
+}

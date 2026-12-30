@@ -1,0 +1,79 @@
+{
+  "source": "R2977131L368:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "ביחס לכל עסקה אשר התאגיד התקשר בה במהלך השנתיים שקדמו לתאריך התשקיף או שהיא עדיין בתוקף במועד התשקיף.",
+  "effect": "A controlling-shareholder transaction entered into within the two years before the prospectus date, or still in force at the prospectus date, must be detailed in the prospectus.",
+  "limits": "The quoted body text does not name the controlling shareholder. That link comes from the section heading (עסקאות עם בעל שליטה), so the draft assumes the transaction is one with a controlling shareholder. The disclosure is limited to details known to the company to the best of its knowledge (לפי מיטב ידיעתו). The meaning of a transaction is defined by reference to regulation 22 of the periodic and immediate reports regulations, which is not formalized here. The draft assumes monthsSinceEntered counts whole months from entry to the prospectus date, and that the two-year window is inclusive at 24 months. Day-level counting is not modeled. Transactions entered after the prospectus date are assumed out of scope. Other prospectus rules (for example regulation 55 or other disclosure duties) are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "prospectusInPreparation": "Bool",
+    "controllingTransaction": "Bool",
+    "monthsSinceEntered": "Nat",
+    "stillInForce": "Bool"
+  },
+  "when": "prospectusInPreparation and controllingTransaction and (monthsSinceEntered <= 24 or stillInForce)",
+  "requires": "prospectusInPreparation",
+  "examples": [
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 6,
+        "stillInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 24,
+        "stillInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 25,
+        "stillInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 36,
+        "stillInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": false,
+        "monthsSinceEntered": 6,
+        "stillInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusInPreparation": false,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 6,
+        "stillInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusInPreparation": true,
+        "controllingTransaction": true,
+        "monthsSinceEntered": 30,
+        "stillInForce": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L887:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ידרוש השר מהמועצה, בצו, כי תמנה גזבר",
+  "effect": "The Minister must order the council, by decree, to appoint a treasurer.",
+  "limits": "Reads 'ידרוש' (shall demand) as mandatory, not discretionary. 'Whichever is later' is read as requiring both the three-month period and the end of the acting treasurer's term to have passed; actingTermEnded is assumed true when no acting treasurer under §167(ה)(2) was appointed. monthsSinceCeased counts whole months from the date the treasurer ceased. Does not cover the 21-day deadline in the order, the Minister's own appointment if the council fails to comply, or the appointment rules in §167(ה) and §167(ה)(2). Does not decide whether a replacement appointment must itself be valid.",
+  "facts": {
+    "treasurerCeased": "Bool",
+    "replacementAppointed": "Bool",
+    "monthsSinceCeased": "Nat",
+    "actingTermEnded": "Bool"
+  },
+  "when": "treasurerCeased and not replacementAppointed and monthsSinceCeased >= 3 and actingTermEnded",
+  "requires": "treasurerCeased",
+  "examples": [
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 3,
+        "actingTermEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 2,
+        "actingTermEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 4,
+        "actingTermEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": true,
+        "monthsSinceCeased": 5,
+        "actingTermEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasurerCeased": false,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 5,
+        "actingTermEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 6,
+        "actingTermEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 3,
+        "actingTermEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "treasurerCeased": true,
+        "replacementAppointed": false,
+        "monthsSinceCeased": 0,
+        "actingTermEnded": true
+      },
+      "supports": false
+    }
+  ]
+}

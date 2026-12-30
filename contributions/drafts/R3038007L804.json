@@ -1,0 +1,71 @@
+{
+  "source": "R3038007L804:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "ישיבות הדירקטוריון יתקיימו לפחות אחת לחודשיים.",
+  "effect": "The board is not in compliance with the regular meeting frequency once more than two months have passed since its last meeting.",
+  "limits": "Assumes the company is governed by this Act and has a board. The text does not say how months are counted (calendar months or days), so the two-month threshold is read as a strict cut-off: exactly two months complies. Assumes a special meeting under subsection (ב) counts as a meeting for this rule; the text is silent. Does not check the scope provision of §1 or any transitional rule. Does not decide whether an invalid quorum under §66 means no meeting was held. A failed test leaves other grounds open.",
+  "facts": {
+    "isGovernedBySection65": "Bool",
+    "boardExists": "Bool",
+    "monthsSinceLastMeeting": "Nat"
+  },
+  "when": "isGovernedBySection65 and boardExists and monthsSinceLastMeeting > 2",
+  "requires": "boardExists",
+  "examples": [
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGovernedBySection65": false,
+        "boardExists": true,
+        "monthsSinceLastMeeting": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGovernedBySection65": true,
+        "boardExists": false,
+        "monthsSinceLastMeeting": 5
+      },
+      "supports": false
+    }
+  ]
+}

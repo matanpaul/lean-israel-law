@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L357:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא שילם השולח את דמי הדואר בעד משלוח דבר דואר או ששילם אותם בחסר, רשאי בעל רישיון כללי לגבות את כפל התשלום החסר מאת השולח",
+  "effect": "A general licensee may recover from the sender double the postage shortfall.",
+  "limits": "Reads כפל התשלום החסר as double the unpaid or short amount. The actual computation is left to 'הכללים', which the passage does not give. Collection costs (בצירוף ההוצאות) are not modelled. The addressee route ('או מאת הנמען') is excluded, so the rule does not cover claims against the addressee. 'רשאי' is read as a permission, not a duty. Assumes 'sender' and 'general licensee' carry their §1 meanings, and that amounts are in one currency. Procedural and evidence rules in §58-59 are not formalized. A failed test leaves other grounds open.",
+  "facts": {
+    "generalLicensee": "Bool",
+    "defendantIsSender": "Bool",
+    "amountDue": "Nat",
+    "amountPaid": "Nat"
+  },
+  "when": "generalLicensee and defendantIsSender and amountPaid < amountDue",
+  "requires": "amountDue > 0",
+  "examples": [
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": true,
+        "amountDue": 10,
+        "amountPaid": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": true,
+        "amountDue": 10,
+        "amountPaid": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": true,
+        "amountDue": 10,
+        "amountPaid": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": true,
+        "amountDue": 10,
+        "amountPaid": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": false,
+        "defendantIsSender": true,
+        "amountDue": 10,
+        "amountPaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": false,
+        "amountDue": 10,
+        "amountPaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "defendantIsSender": true,
+        "amountDue": 0,
+        "amountPaid": 0
+      },
+      "supports": false
+    }
+  ]
+}

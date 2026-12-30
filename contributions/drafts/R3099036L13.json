@@ -1,0 +1,111 @@
+{
+  "source": "R3099036L13:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "חברה שיותר ממחצית כוח ההצבעה באספותיה הכלליות או הזכות למנות יותר ממחצית מספר הדירקטורים שלה הם בידי המדינה או בידי המדינה יחד עם חברה ממשלתית או חברת בת ממשלתית",
+  "effect": "A company in which the State alone holds more than half of the voting power or more than half of the director appointment right is a government company.",
+  "limits": "Covers only the State-alone branch of the definition of 'government company' in §1(א). Omits the joint branch (State together with a government company or government subsidiary), which can also make a company governmental and is not tested here. Omits the attribution rule in §1(ב) (holdings direct or indirect, through a nominee or trustee), so the inputs must already be net holdings. Percentages are assumed to be whole numbers measured on the same base; 'more than half' is read as strictly greater than 50%. Assumes the company is a company covered by this law. Does not decide the other definitions in §1 (such as 'government subsidiary' or 'security-competitive company').",
+  "facts": {
+    "isCompany": "Bool",
+    "stateVotePct": "Nat",
+    "stateDirectorPct": "Nat"
+  },
+  "when": "stateVotePct <= 100 and stateDirectorPct <= 100 and (isCompany and (stateVotePct > 50 or stateDirectorPct > 50))",
+  "requires": "isCompany",
+  "examples": [
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 51,
+        "stateDirectorPct": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 50,
+        "stateDirectorPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 30,
+        "stateDirectorPct": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 40,
+        "stateDirectorPct": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCompany": false,
+        "stateVotePct": 80,
+        "stateDirectorPct": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 0,
+        "stateDirectorPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 100,
+        "stateDirectorPct": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 50,
+        "stateDirectorPct": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 100,
+        "stateDirectorPct": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 101,
+        "stateDirectorPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 51,
+        "stateDirectorPct": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCompany": true,
+        "stateVotePct": 51,
+        "stateDirectorPct": 101
+      },
+      "supports": false
+    }
+  ]
+}

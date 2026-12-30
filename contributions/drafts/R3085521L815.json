@@ -1,0 +1,107 @@
+{
+  "source": "R3085521L815:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "המועמד שיקבל למעלה ממחצית הקולות של כל חברי הועד הוא הנבחר",
+  "effect": "A member who receives more than half of all committee members' votes at the first sitting is elected head of the local committee.",
+  "limits": "Covers only the first sitting and the open-vote election of a head from among the committee's own members. Does not cover the runoff vote (majority of voting members), which applies when no candidate passes the threshold. Subject to section 129, which is not reviewed here; the rule is assumed to apply only when section129Applies is false. Assumes committeeMembers counts all members of the committee at the sitting; treatment of vacancies is unresolved. Does not cover the salary bar in section 105(b). A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "firstSitting": "Bool",
+    "candidateIsMember": "Bool",
+    "section129Applies": "Bool",
+    "votesForCandidate": "Nat",
+    "committeeMembers": "Nat"
+  },
+  "when": "firstSitting and candidateIsMember and not section129Applies and votesForCandidate <= committeeMembers and votesForCandidate * 2 > committeeMembers",
+  "requires": "committeeMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 4,
+        "committeeMembers": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 3,
+        "committeeMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 5,
+        "committeeMembers": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 7,
+        "committeeMembers": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstSitting": false,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 4,
+        "committeeMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": false,
+        "section129Applies": false,
+        "votesForCandidate": 4,
+        "committeeMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": true,
+        "votesForCandidate": 4,
+        "committeeMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 0,
+        "committeeMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstSitting": true,
+        "candidateIsMember": true,
+        "section129Applies": false,
+        "votesForCandidate": 8,
+        "committeeMembers": 7
+      },
+      "supports": false
+    }
+  ]
+}

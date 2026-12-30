@@ -1,0 +1,87 @@
+{
+  "source": "R2977122L98:a17ac3cad69a8a61003c2648ae15a239fd5127681316cf91a9a74ef3732aee05",
+  "quote": "אחרי תחילת ההקדש אין יוצרו רשאי לשנות את תנאיו, לגרוע מנכסיו או לבטלו, אלא אם שמר לעצמו זכות לכך בכתב ההקדש או שבאו על כך הסכמת הנהנים או אישור בית המשפט.",
+  "effect": "After the trust begins, the settlor may not unilaterally change, reduce or cancel it.",
+  "limits": "Covers only the settlor changing terms, removing assets or cancelling. Does not cover adding assets under section 18(a), which the settlor and a third party may do at any time. Trust start is taken from section 17(b) (transfer of control to the trustee); the input trustBegun is supplied by the user and not re-derived. The three exceptions are separate inputs: a reservation in the deed, beneficiary consent, or court approval. Unresolved: whether a reservation can exceed the deed text, and whose consent counts when beneficiaries differ. Omitted: pre-inception revocation under section 18(c), wills law, section 147 of the Inheritance Law, and court modification under section 23, which is not modeled. Does not decide whether acts by a third party count as settlor acts. A failed test leaves other grounds open.",
+  "facts": {
+    "settlorActs": "Bool",
+    "trustBegun": "Bool",
+    "reservedInDeed": "Bool",
+    "beneficiaryConsent": "Bool",
+    "courtApproval": "Bool"
+  },
+  "when": "settlorActs and trustBegun and not reservedInDeed and not beneficiaryConsent and not courtApproval",
+  "requires": "trustBegun",
+  "examples": [
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": true,
+        "reservedInDeed": false,
+        "beneficiaryConsent": false,
+        "courtApproval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": false,
+        "reservedInDeed": false,
+        "beneficiaryConsent": false,
+        "courtApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": true,
+        "reservedInDeed": true,
+        "beneficiaryConsent": false,
+        "courtApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": true,
+        "reservedInDeed": false,
+        "beneficiaryConsent": true,
+        "courtApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": true,
+        "reservedInDeed": false,
+        "beneficiaryConsent": false,
+        "courtApproval": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlorActs": false,
+        "trustBegun": true,
+        "reservedInDeed": false,
+        "beneficiaryConsent": false,
+        "courtApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlorActs": true,
+        "trustBegun": true,
+        "reservedInDeed": true,
+        "beneficiaryConsent": true,
+        "courtApproval": true
+      },
+      "supports": false
+    }
+  ]
+}

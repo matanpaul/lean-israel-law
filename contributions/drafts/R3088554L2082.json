@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L2082:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "עובד חבר הבורסה לא יקנה ולא ימכור נייר ערך אלא במהלך המסחר בבורסה, על פי הוראה בכתב שנתן לפחות יום לפני ביצוע הקניה או המכירה.",
+  "effect": "A trade by a covered employee meets the timing and written-instruction condition of §52ט(ב).",
+  "limits": "Covers only the condition in §52ט(ב) that a covered employee trades during exchange trading on a written instruction given at least one day earlier. Uses the covered-employee and listed-security definitions in §52ט(א). Does not decide whether the trade is otherwise lawful: insider-information rules, the account rule in §52ט(ג), the order-channel rule in §52ט(ד), or any regulation under §52ט(ה) banning trading. Assumes 'a day before' means a full calendar day before execution and that 'during trading' means the exchange's trading session. Treats the presence of a written instruction as sufficient for the 'written' element. A failed test leaves other grounds open.",
+  "facts": {
+    "coveredEmployee": "Bool",
+    "listedSecurity": "Bool",
+    "duringTrading": "Bool",
+    "writtenInstruction": "Bool",
+    "instructionDaysBefore": "Nat"
+  },
+  "when": "coveredEmployee and listedSecurity and duringTrading and writtenInstruction and instructionDaysBefore >= 1",
+  "requires": "listedSecurity",
+  "examples": [
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": true,
+        "duringTrading": true,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": true,
+        "duringTrading": true,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": true,
+        "duringTrading": true,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": true,
+        "duringTrading": false,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": true,
+        "duringTrading": true,
+        "writtenInstruction": false,
+        "instructionDaysBefore": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredEmployee": false,
+        "listedSecurity": true,
+        "duringTrading": true,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredEmployee": true,
+        "listedSecurity": false,
+        "duringTrading": true,
+        "writtenInstruction": true,
+        "instructionDaysBefore": 2
+      },
+      "supports": false
+    }
+  ]
+}

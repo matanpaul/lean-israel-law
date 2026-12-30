@@ -1,0 +1,71 @@
+{
+  "source": "R2977131L1274:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "נעשה שימוש בדוח במונחים טכניים או כאלו שאינם בעברית יובא מילון מונחים מתאים",
+  "effect": "A glossary of terms must be included in the report.",
+  "limits": "Assumes the report is a reserves or resources report to which Part D of the Third Schedule applies, which the facts model as reserveReport. Treats 'technical terms' and 'terms not in Hebrew' as judgments made by the preparer, not defined in the passage. Does not model the glossary quality standard (clear and concise explanation). Omits the separate duties in §32(1) (volume-unit key and conversion table) and §32(2) (explanation of resource types), which are not captured by this effect. Assumes no other provision exempts the report from the glossary duty. A failed test leaves other grounds open.",
+  "facts": {
+    "reserveReport": "Bool",
+    "usesTechnicalTerms": "Bool",
+    "usesNonHebrewTerms": "Bool"
+  },
+  "when": "reserveReport and (usesTechnicalTerms or usesNonHebrewTerms)",
+  "requires": "reserveReport",
+  "examples": [
+    {
+      "input": {
+        "reserveReport": true,
+        "usesTechnicalTerms": true,
+        "usesNonHebrewTerms": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveReport": true,
+        "usesTechnicalTerms": false,
+        "usesNonHebrewTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveReport": true,
+        "usesTechnicalTerms": true,
+        "usesNonHebrewTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reserveReport": true,
+        "usesTechnicalTerms": false,
+        "usesNonHebrewTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveReport": false,
+        "usesTechnicalTerms": true,
+        "usesNonHebrewTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveReport": false,
+        "usesTechnicalTerms": false,
+        "usesNonHebrewTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reserveReport": false,
+        "usesTechnicalTerms": false,
+        "usesNonHebrewTerms": false
+      },
+      "supports": false
+    }
+  ]
+}

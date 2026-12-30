@@ -1,0 +1,71 @@
+{
+  "source": "R3087778L99:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "ובתביעה שעניינה רשלנות רפואית, יוגש כתב ההגנה בתוך 120 ימים ממועד המצאת כתב התביעה לידי הנתבע",
+  "effect": "A defence filed within 120 days of service is timely in a medical negligence claim.",
+  "limits": "Covers only the 120-day period for medical negligence claims in §9(ב). The general 60-day period for other claims is not formalized here. The court may extend either period if it is satisfied that there are reasons justifying it; extensions are not modeled, so a defence filed late may still be timely by court order. Assumes the claim was served on the defendant (the period runs from service) and that the service rules are outside this passage. Assumes 'days' are calendar days. Assumes 'רשלנות רפואית' is the same as the medical negligence claim in the fact medicalMalpractice. A failed test leaves other grounds open.",
+  "facts": {
+    "claimServed": "Bool",
+    "medicalMalpractice": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "claimServed and medicalMalpractice and daysSinceService <= 120",
+  "requires": "claimServed",
+  "examples": [
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": true,
+        "daysSinceService": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": true,
+        "daysSinceService": 121
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": true,
+        "daysSinceService": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": true,
+        "daysSinceService": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": false,
+        "daysSinceService": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimServed": true,
+        "medicalMalpractice": false,
+        "daysSinceService": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimServed": false,
+        "medicalMalpractice": true,
+        "daysSinceService": 10
+      },
+      "supports": false
+    }
+  ]
+}

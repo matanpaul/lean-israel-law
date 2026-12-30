@@ -1,0 +1,70 @@
+{
+  "source": "R3017649L516:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ספק או מפיק רשאי להשתמש במים המוחדרים רק לאחר שהגיע להסדר עם המחדיר בדבר תשלום עבור חלקו במים המוחדרים ונתן התחייבות להסדרת התשלומים עבור המים המוחדרים, בתנאים שאושרו על-ידי מנהל הרשות הממשלתית.",
+  "effect": "A supplier or producer may not yet use the infiltrated water.",
+  "limits": "Reads the 'only after' clause as requiring both a settlement with the infiltrator and a payment undertaking, with terms approved by the Authority director. The second sentence (terms set by the director or the tribunal when no agreement is reached) is not used; it is unclear whether use is barred in that case, so the effect is stated only for the case where a settlement or undertaking is missing and the text supports the bar. Assumes 'supplier' and 'producer' carry their defined meanings in the Act; consumers are outside this rule, as the examples show. Does not model the director's approval of terms as a separate fact, the form of the undertaking, or any exceptions elsewhere in the Act (for example §44כא alternative plans). Uses the amended text as pinned in the source revision. A failed test would leave the reading of 'only after' open.",
+  "facts": {
+    "waterInfiltrated": "Bool",
+    "holderIsSupplierOrProducer": "Bool",
+    "settlementReached": "Bool",
+    "undertakingGiven": "Bool"
+  },
+  "when": "waterInfiltrated and holderIsSupplierOrProducer and not (settlementReached and undertakingGiven)",
+  "requires": "waterInfiltrated",
+  "examples": [
+    {
+      "input": {
+        "waterInfiltrated": true,
+        "holderIsSupplierOrProducer": true,
+        "settlementReached": false,
+        "undertakingGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "waterInfiltrated": true,
+        "holderIsSupplierOrProducer": true,
+        "settlementReached": true,
+        "undertakingGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "waterInfiltrated": true,
+        "holderIsSupplierOrProducer": true,
+        "settlementReached": false,
+        "undertakingGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "waterInfiltrated": true,
+        "holderIsSupplierOrProducer": true,
+        "settlementReached": true,
+        "undertakingGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterInfiltrated": true,
+        "holderIsSupplierOrProducer": false,
+        "settlementReached": false,
+        "undertakingGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterInfiltrated": false,
+        "holderIsSupplierOrProducer": true,
+        "settlementReached": false,
+        "undertakingGiven": false
+      },
+      "supports": false
+    }
+  ]
+}

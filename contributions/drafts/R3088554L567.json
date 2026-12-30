@@ -1,0 +1,70 @@
+{
+  "source": "R3088554L567:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "היא תעודה המקנה למחזיק בה זכות לקבלת תמורה הנגזרת ממחירם של מדד ניירות ערך, סחורות או חוזים עתידיים, או ממחירן של סחורות, למעט תעודה מסוג שקבע שר האוצר",
+  "effect": "The listed chapters of this Act (7'3, 8, 8'1, 6 to 9) do not apply to a joint-purpose debenture whose holder's return follows a securities index, commodity or futures price, and the Joint Investments Law applies instead.",
+  "limits": "Covers only sub-item (1) of section 35א1. Sub-item (2), the currency-linked case, is not modeled. 'Joint investment or joint profit purpose' is treated as a yes/no input; the passage does not define it. Assumes the certificate type is not one prescribed by the Finance Minister, which is an external regulation not in this passage. Whether the minister's list exists or is current is not checked. Does not analyze the Joint Investments Law itself or which of its provisions apply in detail. Reads 'ו-ט'' as chapters 6 through 9. Chapters outside the listed set still apply under this Act. A failed test leaves other grounds open.",
+  "facts": {
+    "debentureCertificate": "Bool",
+    "jointPurpose": "Bool",
+    "returnFromIndexOrCommodity": "Bool",
+    "finMinisterExcluded": "Bool"
+  },
+  "when": "debentureCertificate and jointPurpose and returnFromIndexOrCommodity and not finMinisterExcluded",
+  "requires": "jointPurpose",
+  "examples": [
+    {
+      "input": {
+        "debentureCertificate": true,
+        "jointPurpose": true,
+        "returnFromIndexOrCommodity": true,
+        "finMinisterExcluded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debentureCertificate": true,
+        "jointPurpose": true,
+        "returnFromIndexOrCommodity": false,
+        "finMinisterExcluded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debentureCertificate": true,
+        "jointPurpose": false,
+        "returnFromIndexOrCommodity": true,
+        "finMinisterExcluded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debentureCertificate": false,
+        "jointPurpose": true,
+        "returnFromIndexOrCommodity": true,
+        "finMinisterExcluded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debentureCertificate": true,
+        "jointPurpose": true,
+        "returnFromIndexOrCommodity": true,
+        "finMinisterExcluded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debentureCertificate": false,
+        "jointPurpose": false,
+        "returnFromIndexOrCommodity": false,
+        "finMinisterExcluded": false
+      },
+      "supports": false
+    }
+  ]
+}

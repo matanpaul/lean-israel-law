@@ -1,0 +1,70 @@
+{
+  "source": "R3099013L142:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "לא יעסוק בגבייה של חובות, במישרין או בעקיפין, לא בעצמו ולא על ידי קרובו או שלוחו, אלא מכוח הטלת תפקיד ביצוע על ידי מנהל לשכת הוצאה לפועל",
+  "effect": "Debt collection by a relative of the office holder is barred without an assignment by the office manager.",
+  "limits": "Models only the relative route. The agent route (שלוחו), the indirect-collection wording, and what counts as debt collection are not modeled. Relative means spouse, parent, sibling, or child, as defined in the same section; the fact relativeCollects is assumed to meet that definition. Assumes the act is not within a lawyer or trainee practice, which is the exception in subsection (ב). The text does not say explicitly whether a manager's assignment to the office holder also covers collection performed by a relative; this draft assumes it does not need a separate assignment to the relative. Section 5ח (termination of an assigned act when the certificate lapses) is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "officeHolder": "Bool",
+    "relativeCollects": "Bool",
+    "managerAssigned": "Bool",
+    "lawyerOrTraineeAct": "Bool"
+  },
+  "when": "officeHolder and relativeCollects and not managerAssigned and not lawyerOrTraineeAct",
+  "requires": "relativeCollects",
+  "examples": [
+    {
+      "input": {
+        "officeHolder": true,
+        "relativeCollects": true,
+        "managerAssigned": false,
+        "lawyerOrTraineeAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "relativeCollects": true,
+        "managerAssigned": true,
+        "lawyerOrTraineeAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "relativeCollects": true,
+        "managerAssigned": false,
+        "lawyerOrTraineeAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "relativeCollects": false,
+        "managerAssigned": false,
+        "lawyerOrTraineeAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": false,
+        "relativeCollects": true,
+        "managerAssigned": false,
+        "lawyerOrTraineeAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "relativeCollects": true,
+        "managerAssigned": true,
+        "lawyerOrTraineeAct": true
+      },
+      "supports": false
+    }
+  ]
+}

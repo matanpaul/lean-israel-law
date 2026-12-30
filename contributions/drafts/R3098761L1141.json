@@ -1,0 +1,71 @@
+{
+  "source": "R3098761L1141:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "תוך 20 ימים מיום המצאתה או תוך מועד קצר יותר שרשם ההוצאה לפועל קבע מטעמים מיוחדים",
+  "effect": "A mortgage enforcement warning gives the debtor 20 days from service to pay.",
+  "limits": "Covers only the payment period stated in the warning under §100(b). Assumes the warning is served as §7 of the Law requires; service mechanics, counting of days, and the text of §7 were not reviewed. The registrar's shorter-period power is modeled as a yes/no fact; the special reasons are not assessed. Does not cover what happens after the deadline (§101 sale order) or whether payment within the period stops enforcement. Assumes a mortgage enforcement request has been filed, since §100(a) applies only then.",
+  "facts": {
+    "mortgageRequestFiled": "Bool",
+    "warningServed": "Bool",
+    "registrarShortenedPeriod": "Bool"
+  },
+  "when": "mortgageRequestFiled and warningServed and not registrarShortenedPeriod",
+  "requires": "mortgageRequestFiled",
+  "examples": [
+    {
+      "input": {
+        "mortgageRequestFiled": true,
+        "warningServed": true,
+        "registrarShortenedPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": true,
+        "warningServed": false,
+        "registrarShortenedPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": true,
+        "warningServed": true,
+        "registrarShortenedPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": false,
+        "warningServed": true,
+        "registrarShortenedPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": false,
+        "warningServed": false,
+        "registrarShortenedPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": true,
+        "warningServed": false,
+        "registrarShortenedPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageRequestFiled": false,
+        "warningServed": true,
+        "registrarShortenedPeriod": true
+      },
+      "supports": false
+    }
+  ]
+}

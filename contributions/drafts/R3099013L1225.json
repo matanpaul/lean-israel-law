@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L1225:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "צו ההפטר יפטור את החייב מכל חוב, מלבד חוב שאינו בר-הפטר או חוב שאינו בר-תביעה",
+  "effect": "A discharge order releases a limited-means debtor from a debt unless the debt is non-dischargeable or non-claimable.",
+  "limits": "Covers only the release sentence of section 69י15. Assumes the debtor is a limited-means debtor under this chapter and the discharge order was validly issued. Whether a debt is non-dischargeable or non-claimable under section 72(1) of the Bankruptcy Ordinance is taken as a given input and is not modeled. The deeming clause (the debtor is treated as discharged under section 69 of the Ordinance, with necessary changes) is not formalized. Revocation under section 69י16 and registry deletion under section 69י19 are not addressed. Reads 'any debt' as all debts, with the two listed exceptions treated as exhaustive.",
+  "facts": {
+    "debtorLimitedMeans": "Bool",
+    "dischargeOrderIssued": "Bool",
+    "debtNonDischargeable": "Bool",
+    "debtNonClaimable": "Bool"
+  },
+  "when": "debtorLimitedMeans and dischargeOrderIssued and not debtNonDischargeable and not debtNonClaimable",
+  "requires": "debtorLimitedMeans",
+  "examples": [
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": false,
+        "debtNonClaimable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": true,
+        "debtNonClaimable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": false,
+        "debtNonClaimable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": false,
+        "debtNonDischargeable": false,
+        "debtNonClaimable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": false,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": false,
+        "debtNonClaimable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": true,
+        "debtNonClaimable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorLimitedMeans": true,
+        "dischargeOrderIssued": true,
+        "debtNonDischargeable": false,
+        "debtNonClaimable": false
+      },
+      "supports": true
+    }
+  ]
+}

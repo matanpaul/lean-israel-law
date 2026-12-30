@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L1853:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא תחול חובת תשלום ארנונה יותר מפעם אחת על נכס אחד לאותה שנת כספים.",
+  "effect": "A further arnona payment obligation on the same property for the same fiscal year does not apply.",
+  "limits": "Read alone, without the rest of Chapter 14 (ארנונה) or the Municipal Ordinance's definitions. 'Property' (נכס) and 'fiscal year' (שנת כספים) are not defined in this passage. Assumes chargesInYear counts obligations already imposed on this property for this fiscal year. Silent on split ownership or several payers of one property, corrected or re-issued bills for the same liability, supplementary or penalty charges, and interest. Does not say whether arrears from an earlier year can be charged in a later year. Other sections (for example §274ג on payment dates and §276 on the decision date) are not applied. A failed test leaves other grounds open.",
+  "facts": {
+    "sameProperty": "Bool",
+    "sameFiscalYear": "Bool",
+    "chargesInYear": "Nat"
+  },
+  "when": "sameProperty and sameFiscalYear and chargesInYear >= 1",
+  "requires": "sameProperty",
+  "examples": [
+    {
+      "input": {
+        "sameProperty": true,
+        "sameFiscalYear": true,
+        "chargesInYear": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameProperty": true,
+        "sameFiscalYear": true,
+        "chargesInYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProperty": false,
+        "sameFiscalYear": true,
+        "chargesInYear": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProperty": true,
+        "sameFiscalYear": false,
+        "chargesInYear": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProperty": true,
+        "sameFiscalYear": true,
+        "chargesInYear": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameProperty": false,
+        "sameFiscalYear": false,
+        "chargesInYear": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameProperty": true,
+        "sameFiscalYear": false,
+        "chargesInYear": 0
+      },
+      "supports": false
+    }
+  ]
+}

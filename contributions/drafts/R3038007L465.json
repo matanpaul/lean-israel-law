@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L465:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "חברה רשאית להתקשר עם אחר לביצוע פעולות שעליה לבצע לפי חוק זה ולפי הרישיונות, ובלבד שלא יהיה בכך כדי לגרוע מאחריותה לפי חוק זה ולפי הרישיונות.",
+  "effect": "The company may contract another party to perform its tasks while its responsibility is retained.",
+  "limits": "Applies only to tasks the company must perform under this law or its licenses. Section 25 opens with 'despite section 24' and governs contracts for all or core activity in the company's area, which require ministerial approval; this draft excludes them via coreOrAllActivity, but the section does not define 'core' (פעילות החיונית), so that boundary is an unresolved reading. Does not formalize section 25 or the regulatory approval paths for local authorities (section 26). 'Responsibility retained' is a fact about the contract terms, not a legal conclusion about liability; the draft does not model joint liability under section 25(ו). Says nothing about the validity of the contract under general contract law.",
+  "facts": {
+    "taskRequiredByLawOrLicense": "Bool",
+    "responsibilityRetained": "Bool",
+    "coreOrAllActivity": "Bool"
+  },
+  "when": "taskRequiredByLawOrLicense and responsibilityRetained and not coreOrAllActivity",
+  "requires": "responsibilityRetained",
+  "examples": [
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": true,
+        "responsibilityRetained": true,
+        "coreOrAllActivity": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": true,
+        "responsibilityRetained": false,
+        "coreOrAllActivity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": false,
+        "responsibilityRetained": true,
+        "coreOrAllActivity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": true,
+        "responsibilityRetained": true,
+        "coreOrAllActivity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": true,
+        "responsibilityRetained": false,
+        "coreOrAllActivity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taskRequiredByLawOrLicense": false,
+        "responsibilityRetained": false,
+        "coreOrAllActivity": false
+      },
+      "supports": false
+    }
+  ]
+}

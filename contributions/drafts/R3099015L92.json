@@ -1,0 +1,79 @@
+{
+  "source": "R3099015L92:6120839197fc7b78ac8c9331b0c6d349eb25468fc077a9be6606c2e1c5fdaf81",
+  "quote": "הוראות [[חוק בתי המשפט [נוסח משולב], התשמ\"ד-1984]], יחולו על הליך לפי חוק זה אם אין בחוק זה הוראה אחרת לענין הנדון ואם אין בענין הנדון או בהקשרו דבר שאינו מתיישב עם הוראות חוק זה.",
+  "effect": "A provision of the Courts Law (consolidated 1984) applies to a proceeding under this law on a matter this law does not address.",
+  "limits": "Assumes the proceeding falls under this law and that the consolidated 1984 Courts Law text is the one meant. 'Matter' (הנדון) and 'context' (הקשר) are undefined, so the facts are Booleans that stand in for contested judgments about them. The rule does not say which Courts Law provision applies. It does not address the transitional carve-out in §31 for petitions, appeals and actions filed before commencement, nor the commencement timing in §30; it assumes the law is in force. A judgment that this law 'addresses' a matter is itself open to dispute. A failed test leaves other grounds open.",
+  "facts": {
+    "proceedingUnderThisLaw": "Bool",
+    "courtsLawRuleOnMatter": "Bool",
+    "thisLawAddressesMatter": "Bool",
+    "contextConflicts": "Bool"
+  },
+  "when": "proceedingUnderThisLaw and courtsLawRuleOnMatter and not thisLawAddressesMatter and not contextConflicts",
+  "requires": "proceedingUnderThisLaw",
+  "examples": [
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "courtsLawRuleOnMatter": true,
+        "thisLawAddressesMatter": false,
+        "contextConflicts": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": false,
+        "courtsLawRuleOnMatter": true,
+        "thisLawAddressesMatter": false,
+        "contextConflicts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "courtsLawRuleOnMatter": false,
+        "thisLawAddressesMatter": false,
+        "contextConflicts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "courtsLawRuleOnMatter": true,
+        "thisLawAddressesMatter": true,
+        "contextConflicts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "courtsLawRuleOnMatter": true,
+        "thisLawAddressesMatter": false,
+        "contextConflicts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "courtsLawRuleOnMatter": true,
+        "thisLawAddressesMatter": true,
+        "contextConflicts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": false,
+        "courtsLawRuleOnMatter": false,
+        "thisLawAddressesMatter": true,
+        "contextConflicts": true
+      },
+      "supports": false
+    }
+  ]
+}

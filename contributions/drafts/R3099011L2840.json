@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L2840:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "התקציבים המוגשים לשר יהיו מלווים דברי הסבר לכל פריט שבו היוצא מגדר הרגיל ולהפרש שבכל פריט בין ההוצאה המוצעת או ההכנסה הצפויה לבין התקציב המאושר של השנה הקודמת, כפי שהוא נראה בטורים המקבילים.",
+  "effect": "An item of a budget submitted to the minister must be accompanied by an explanation when its proposed figure differs from the approved budget figure of the previous year.",
+  "limits": "Only the difference trigger is modeled. The separate trigger for items that are out of the ordinary (היוצא מגדר הרגיל) is omitted, so a supported result here does not exclude other triggers and an unsupported result does not mean no explanation is needed. The text does not define 'difference' or set a threshold; any non-zero difference is treated as a difference. The text covers both proposed expenditure and expected income with one word pair; the draft uses a single proposedAmount and does not separate the two. The minister is treated as the authority receiving the budget, as in the text. The municipalBudget fact stands for a budget of a municipality under this ordinance and is assumed, not derived from the text. Amounts are assumed to be in the same currency and comparable line items. The text says the explanation must accompany the budget but gives no standard of sufficiency, so the draft does not test quality. Facts are assumed to be the real-world values of the budget as submitted.",
+  "facts": {
+    "submittedToMinister": "Bool",
+    "municipalBudget": "Bool",
+    "proposedAmount": "Nat",
+    "priorYearApproved": "Nat"
+  },
+  "when": "submittedToMinister and municipalBudget and proposedAmount != priorYearApproved",
+  "requires": "municipalBudget",
+  "examples": [
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": true,
+        "proposedAmount": 500,
+        "priorYearApproved": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": true,
+        "proposedAmount": 400,
+        "priorYearApproved": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToMinister": false,
+        "municipalBudget": true,
+        "proposedAmount": 500,
+        "priorYearApproved": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": false,
+        "proposedAmount": 500,
+        "priorYearApproved": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": true,
+        "proposedAmount": 0,
+        "priorYearApproved": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": true,
+        "proposedAmount": 0,
+        "priorYearApproved": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedToMinister": true,
+        "municipalBudget": true,
+        "proposedAmount": 250,
+        "priorYearApproved": 400
+      },
+      "supports": true
+    }
+  ]
+}

@@ -2,9 +2,10 @@
   "source": "R2977131L621:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
   "quote": "(ב) לגבי כל לקוח שהכנסות התאגיד ממנו מהוות 10% או יותר מסך הכנסות התאגיד בדוחות המאוחדים, יצוינו אופי קשריו ומאפייני ההתקשרות עם התאגיד והכנסות התאגיד ממנו, ואם הכנסות התאגיד מאותו לקוח מהוות 20% או יותר מסך הכנסות התאגיד בדוחות המאוחדים - יצוין גם שמו.",
   "effect": "יש לציין בתשקיף את שמו של הלקוח.",
-  "limits": "נבדק סעיף קטן (ב), לעניין שם הלקוח בלבד. isProspectus מציין שמדובר בתשקיף שהתקנות חלות עליו. isCustomer מציין שמדובר בלקוח של התאגיד; לקוחות שרכישותיהם נעשות במשותף נחשבים לקוח יחיד. customerRevenue הוא הכנסות התאגיד מן הלקוח ו-totalRevenue הוא סך הכנסות התאגיד, שניהם לפי הדוחות המאוחדים לאותה תקופה ובשקלים חדשים שלמים. alreadyIncluded מציין שהפרט כבר כלול בתשקיף כנדרש, במישרין או בהפניה מותרת. otherReportSuffices מציין שהמנפיק הוא תאגיד מדווח שעמד בדרישה בדרך הקבועה בתקנה 44(א1). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק סעיף קטן (ב), לעניין שם הלקוח בלבד. isProspectus מציין שמדובר בתשקיף שהתקנות חלות עליו. isMaterial מציין שהפרט נוגע לעסקי המנפיק ומהותי להצגתם הנאותה, כנדרש בתקנה 6. isCustomer מציין שמדובר בלקוח של התאגיד; לקוחות שרכישותיהם נעשות במשותף נחשבים לקוח יחיד. customerRevenue הוא הכנסות התאגיד מן הלקוח ו-totalRevenue הוא סך הכנסות התאגיד, שניהם לפי הדוחות המאוחדים לאותה תקופה ובשקלים חדשים שלמים. alreadyIncluded מציין שהפרט כבר כלול בתשקיף כנדרש, במישרין או בהפניה מותרת. otherReportSuffices מציין שהמנפיק הוא תאגיד מדווח שעמד בדרישה בדרך הקבועה בתקנה 44(א1). customerRevenue אינו יכול לעלות על totalRevenue, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "isProspectus": "Bool",
+    "isMaterial": "Bool",
     "isCustomer": "Bool",
     "customerRevenue": "Nat",
     "totalRevenue": "Nat",
@@ -12,12 +13,13 @@
     "otherReportSuffices": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "isProspectus and isCustomer and (totalRevenue >= 1 and customerRevenue * 5 >= totalRevenue) and not alreadyIncluded and not otherReportSuffices and not otherArrangement",
+  "when": "customerRevenue <= totalRevenue and (isProspectus and isMaterial and isCustomer and (totalRevenue >= 1 and customerRevenue * 5 >= totalRevenue) and not alreadyIncluded and not otherReportSuffices and not otherArrangement)",
   "requires": "isProspectus",
   "examples": [
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -29,7 +31,21 @@
     },
     {
       "input": {
+        "isProspectus": true,
+        "isMaterial": false,
+        "isCustomer": true,
+        "customerRevenue": 200,
+        "totalRevenue": 1000,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "isProspectus": false,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -42,6 +58,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": false,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -54,6 +71,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -66,6 +84,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -78,6 +97,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 200,
         "totalRevenue": 1000,
@@ -90,6 +110,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 199,
         "totalRevenue": 1000,
@@ -102,6 +123,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 201,
         "totalRevenue": 1000,
@@ -114,6 +136,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 0,
         "totalRevenue": 1000,
@@ -126,6 +149,7 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 0,
         "totalRevenue": 0,
@@ -138,9 +162,36 @@
     {
       "input": {
         "isProspectus": true,
+        "isMaterial": true,
         "isCustomer": true,
         "customerRevenue": 1,
         "totalRevenue": 1,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "isCustomer": true,
+        "customerRevenue": 1001,
+        "totalRevenue": 1000,
+        "alreadyIncluded": false,
+        "otherReportSuffices": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProspectus": true,
+        "isMaterial": true,
+        "isCustomer": true,
+        "customerRevenue": 1000,
+        "totalRevenue": 1000,
         "alreadyIncluded": false,
         "otherReportSuffices": false,
         "otherArrangement": false

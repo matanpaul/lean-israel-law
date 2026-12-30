@@ -1,0 +1,77 @@
+{
+  "source": "R2970724L393:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "דייר יוצא זכאי לחלק בדמי המפתח הניתנים, או העשויים לינתן, מאת הדייר המוצע או בשבילו.",
+  "effect": "הדייר היוצא זכאי לחלק בדמי המפתח.",
+  "limits": "isOutgoingTenant מציין שמדובר בדייר יוצא. דמי המפתח באים מאת הדייר המוצע או בשבילו, והם: given ניתנים, או mayBeGiven עשויים להינתן; די באחד. noShareByRules מציין שלפי כללי החלוקה, כמו סעיף 77(א)(1) על מי שלא נתן דמי מפתח והחזיק עד שנה, אין לו חלק. גובה החלק אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isOutgoingTenant": "Bool",
+    "given": "Bool",
+    "mayBeGiven": "Bool",
+    "noShareByRules": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "isOutgoingTenant and (given or mayBeGiven) and not noShareByRules and not otherArrangement",
+  "requires": "isOutgoingTenant",
+  "examples": [
+    {
+      "input": {
+        "isOutgoingTenant": true,
+        "given": true,
+        "mayBeGiven": false,
+        "noShareByRules": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOutgoingTenant": false,
+        "given": true,
+        "mayBeGiven": false,
+        "noShareByRules": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOutgoingTenant": true,
+        "given": true,
+        "mayBeGiven": false,
+        "noShareByRules": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOutgoingTenant": true,
+        "given": true,
+        "mayBeGiven": false,
+        "noShareByRules": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOutgoingTenant": true,
+        "given": false,
+        "mayBeGiven": false,
+        "noShareByRules": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOutgoingTenant": true,
+        "given": false,
+        "mayBeGiven": true,
+        "noShareByRules": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3085521L513:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "תוקפה של החלטה שעליה נמסרה הודעה לפי סעיף קטן (א) יותלה עד שהחליטה המועצה בדיון החוזר או עד שחזר בו ראש המועצה מהודעתו, לפי המוקדם יותר.",
+  "effect": "The validity of a council decision is suspended once the head of council has given the notice under subsection (א).",
+  "limits": "Covers only the suspension in subsection (ג). Assumes the notice was given within 48 hours of the decision, that no re-debate has yet decided the matter, and that the head has not withdrawn the notice. The suspension ends at the earlier of a re-debate decision or withdrawal. The text does not say what happens if the re-debate meeting is not held within 10 days, or how notice delivery is proved. specialMajorityExempt stands for the subsection (ה) exception (a statute requires a special majority and the decision was adopted by that majority). The draft does not check that statute; it takes the flag as given. The wikisource text is a pinned revision and may not match the current consolidated law. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeGiven": "Bool",
+    "noticeHoursAfterDecision": "Nat",
+    "headWithdrew": "Bool",
+    "reDebateHeld": "Bool",
+    "specialMajorityExempt": "Bool"
+  },
+  "when": "noticeGiven and noticeHoursAfterDecision <= 48 and not headWithdrew and not reDebateHeld and not specialMajorityExempt",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 10,
+        "headWithdrew": false,
+        "reDebateHeld": false,
+        "specialMajorityExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 48,
+        "headWithdrew": false,
+        "reDebateHeld": false,
+        "specialMajorityExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 49,
+        "headWithdrew": false,
+        "reDebateHeld": false,
+        "specialMajorityExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": false,
+        "noticeHoursAfterDecision": 0,
+        "headWithdrew": false,
+        "reDebateHeld": false,
+        "specialMajorityExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 5,
+        "headWithdrew": true,
+        "reDebateHeld": false,
+        "specialMajorityExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 5,
+        "headWithdrew": false,
+        "reDebateHeld": true,
+        "specialMajorityExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "noticeHoursAfterDecision": 5,
+        "headWithdrew": false,
+        "reDebateHeld": false,
+        "specialMajorityExempt": true
+      },
+      "supports": false
+    }
+  ]
+}

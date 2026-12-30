@@ -1,0 +1,56 @@
+{
+  "source": "R3085521L1183:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אושרה הצעת מועמד אחת בלבד, יכריז מנהל הבחירות, ביום הבחירות, בהתייעצות עם ועדת הבחירות, שהמועמד אשר הוצע בהצעה האמורה הוא שנבחר לראש המועצה.",
+  "effect": "The single candidate approved for council head is declared elected head of the council.",
+  "limits": "Applies to the election of a council head under this order (regional councils). Assumes §1 applies. The rule covers the case of exactly one approved candidate for the post; it does not say how a candidate is approved, and it does not model the rule for multiple candidates. The declaration is made by the election manager on election day after consulting the election committee; this is modeled as a Bool fact and the timing requirement is not separately checked. Amendment status (תשנ\"ז-2) was not verified against the current text. Other statutes or regulations that could override this rule are not checked.",
+  "facts": {
+    "approvedCandidates": "Nat",
+    "electionCommitteeConsulted": "Bool"
+  },
+  "when": "approvedCandidates == 1 and electionCommitteeConsulted",
+  "requires": "approvedCandidates >= 1",
+  "examples": [
+    {
+      "input": {
+        "approvedCandidates": 1,
+        "electionCommitteeConsulted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedCandidates": 0,
+        "electionCommitteeConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedCandidates": 2,
+        "electionCommitteeConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedCandidates": 1,
+        "electionCommitteeConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedCandidates": 3,
+        "electionCommitteeConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedCandidates": 1,
+        "electionCommitteeConsulted": true
+      },
+      "supports": true
+    }
+  ]
+}

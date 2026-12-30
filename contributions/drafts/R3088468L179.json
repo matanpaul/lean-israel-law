@@ -1,0 +1,63 @@
+{
+  "source": "R3088468L179:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "תכין רשות באזור נפגע זיהום אוויר, שמספר תושביה הרשומים במרשם האוכלוסין עולה על 30,000, תכנית פעולה לנקיטת אמצעים בתחומה",
+  "effect": "The local authority must prepare an action plan under §12(a).",
+  "limits": "Assumes the minister has declared the area as a pollution-affected area under §11, and that the declaration is still in force under §11(b). Does not analyze the declaration itself. Population is read as the number registered in the population register, and the threshold is strictly greater than 30,000 (\"עולה על\"). Assumes 'authority in the area' means a local authority located within the declared area. Does not cover the plan's deadline (§12(e)), ministerial approval, the content duties in §12(d), metropolitan cooperation (§12(c)), the minister's power to order measures (§12(z)), or the transport provisions incorporated from §77A of the Traffic Ordinance. A failed test leaves other grounds open.",
+  "facts": {
+    "ministerDeclared": "Bool",
+    "authorityInArea": "Bool",
+    "residentsRegistered": "Nat"
+  },
+  "when": "ministerDeclared and authorityInArea and residentsRegistered > 30000",
+  "requires": "ministerDeclared",
+  "examples": [
+    {
+      "input": {
+        "ministerDeclared": true,
+        "authorityInArea": true,
+        "residentsRegistered": 35000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerDeclared": true,
+        "authorityInArea": true,
+        "residentsRegistered": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerDeclared": true,
+        "authorityInArea": true,
+        "residentsRegistered": 30001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerDeclared": false,
+        "authorityInArea": true,
+        "residentsRegistered": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerDeclared": true,
+        "authorityInArea": false,
+        "residentsRegistered": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerDeclared": true,
+        "authorityInArea": true,
+        "residentsRegistered": 12000
+      },
+      "supports": false
+    }
+  ]
+}

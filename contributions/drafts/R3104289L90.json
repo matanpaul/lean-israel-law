@@ -1,0 +1,71 @@
+{
+  "source": "R3104289L90:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "לא ימלא הסגן את מקומו של יושב ראש המכון לתקופה העולה על שישה חודשים",
+  "effect": "The deputy may not keep acting as chairman beyond six months in this case.",
+  "limits": "Applies only to the case where the chairman is permanently unable to serve or has ceased to serve, and no new chairman has been appointed. It does not cover a temporary absence under subsection (ב). Assumes monthsActing counts from when the chairman became unable or ceased, and that 'permanently unable' (דרך קבע) is read as longTermAbsence. Does not model the deputy's two-year term, the duty of the board to elect a new deputy after the period, or the rule that a new chairman's appointment ends the acting role. Month counting and partial months are not resolved by the text. A failed test leaves other grounds open.",
+  "facts": {
+    "longTermAbsence": "Bool",
+    "newChairmanAppointed": "Bool",
+    "monthsActing": "Nat"
+  },
+  "when": "longTermAbsence and not newChairmanAppointed and monthsActing > 6",
+  "requires": "longTermAbsence",
+  "examples": [
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": false,
+        "monthsActing": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": false,
+        "monthsActing": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": false,
+        "monthsActing": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": false,
+        "monthsActing": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": true,
+        "monthsActing": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "longTermAbsence": false,
+        "newChairmanAppointed": false,
+        "monthsActing": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "longTermAbsence": true,
+        "newChairmanAppointed": false,
+        "monthsActing": 0
+      },
+      "supports": false
+    }
+  ]
+}

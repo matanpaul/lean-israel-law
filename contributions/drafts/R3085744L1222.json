@@ -1,0 +1,137 @@
+{
+  "source": "R3085744L1222:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "יחידות המוחזקות בידי אדם השולט במנהל קרן, עובד של מנהל קרן, נושא משרה במנהל הקרן, אדם המועסק על ידי מנהל קרן בניהול תיק ההשקעות של הקרן, עובד של אדם המועסק כאמור ותאגיד בשליטתו של כל אחד מאלה, לא יקנו זכות הצבעה",
+  "effect": "Units held by a person in one of the insider categories listed in §111(ז) carry no vote at a general meeting of unit holders.",
+  "limits": "Applies only to general meetings of unit holders under §111. Assumes the holder is a unit holder as defined in §111(ה). The categories are read as the source lists them: a person controlling the fund manager, an employee or officer of the fund manager, a person employed by the fund manager in managing the fund's portfolio, an employee of such a person, and a corporation controlled by any of these. The text does not define 'controls' or 'officer', so those terms are taken from elsewhere in the law. Does not address the trustee (§111(ח)), the regulatory quorum change under §111(י), or any other section. The 'controlled corporation' limb is modelled as a single fact and may need a more precise test. A failed test leaves other grounds open.",
+  "facts": {
+    "meetingOfUnitHolders": "Bool",
+    "holderIsUnitHolder": "Bool",
+    "holderControlsManager": "Bool",
+    "holderIsManagerEmployee": "Bool",
+    "holderIsManagerOfficer": "Bool",
+    "holderManagesPortfolio": "Bool",
+    "holderIsEmployeeOfPortfolioManager": "Bool",
+    "holderControlledByInsider": "Bool"
+  },
+  "when": "meetingOfUnitHolders and holderIsUnitHolder and (holderControlsManager or holderIsManagerEmployee or holderIsManagerOfficer or holderManagesPortfolio or holderIsEmployeeOfPortfolioManager or holderControlledByInsider)",
+  "requires": "holderIsUnitHolder",
+  "examples": [
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": true,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": true,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": true,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": true,
+        "holderControlledByInsider": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": false,
+        "holderControlsManager": true,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": false,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": true,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": false,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingOfUnitHolders": true,
+        "holderIsUnitHolder": true,
+        "holderControlsManager": false,
+        "holderIsManagerEmployee": false,
+        "holderIsManagerOfficer": false,
+        "holderManagesPortfolio": true,
+        "holderIsEmployeeOfPortfolioManager": false,
+        "holderControlledByInsider": false
+      },
+      "supports": true
+    }
+  ]
+}

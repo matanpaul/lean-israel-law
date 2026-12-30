@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L407:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא יוגשו יותר משתי שאילתות מאת חבר המועצה לפני כל ישיבה מן המניין",
+  "effect": "A council member may not file another query before a regular meeting once two queries are already filed for it.",
+  "limits": "Covers only the cap in subsection (ג) on queries per regular meeting. Does not model the 7-day filing deadline in (א), the answer deferral rule, or the follow-up question in §54ב. Assumes the count is per upcoming regular meeting and that queries already filed for that meeting are counted, including answered or deferred ones. The passage does not say how a query filed earlier and counted toward a different meeting is treated, so the test assumes it is not counted. Special (non-regular) meetings are outside the rule. Assumes the filer is a council member as defined in the order and that no amendment after the pinned revision applies.",
+  "facts": {
+    "filerIsCouncilMember": "Bool",
+    "regularMeetingUpcoming": "Bool",
+    "queriesAlreadyFiled": "Nat"
+  },
+  "when": "filerIsCouncilMember and regularMeetingUpcoming and queriesAlreadyFiled >= 2",
+  "requires": "regularMeetingUpcoming",
+  "examples": [
+    {
+      "input": {
+        "filerIsCouncilMember": true,
+        "regularMeetingUpcoming": true,
+        "queriesAlreadyFiled": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filerIsCouncilMember": true,
+        "regularMeetingUpcoming": true,
+        "queriesAlreadyFiled": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filerIsCouncilMember": true,
+        "regularMeetingUpcoming": true,
+        "queriesAlreadyFiled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filerIsCouncilMember": true,
+        "regularMeetingUpcoming": true,
+        "queriesAlreadyFiled": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filerIsCouncilMember": false,
+        "regularMeetingUpcoming": true,
+        "queriesAlreadyFiled": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filerIsCouncilMember": true,
+        "regularMeetingUpcoming": false,
+        "queriesAlreadyFiled": 2
+      },
+      "supports": false
+    }
+  ]
+}

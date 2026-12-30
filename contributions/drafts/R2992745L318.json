@@ -1,0 +1,71 @@
+{
+  "source": "R2992745L318:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "החלטות של ועדת קלפי יתקבלו ברוב קולות של המשתתפים בהצבעה",
+  "effect": "A polling-committee decision is adopted when more participants vote for it than against it.",
+  "limits": "Assumes the meeting is legal under §34(א)(1); quorum is taken as the input meetingLegal and is not derived from the text. Counts only votes cast for and against; abstainers and non-participants are assumed not to count as participants in the vote, which is a reading, not stated. Does not cover the tie case, where the chair of the meeting decides under the same subsection, so a tie yields no support for this effect. Does not model observers under §34(ה), who are not voting participants. Does not cover decisions that another statute or regulation assigns a different majority. Assumes votes are recorded as for or against with a clear count. A failed test leaves other grounds open.",
+  "facts": {
+    "meetingLegal": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "meetingLegal and votesFor > votesAgainst",
+  "requires": "votesFor > 0",
+  "examples": [
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 3,
+        "votesAgainst": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 2,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 2,
+        "votesAgainst": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingLegal": false,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 1,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingLegal": true,
+        "votesFor": 5,
+        "votesAgainst": 4
+      },
+      "supports": true
+    }
+  ]
+}

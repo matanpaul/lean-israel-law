@@ -1,0 +1,79 @@
+{
+  "source": "R3085738L534:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "יכהנו שלושה חברים, לפחות",
+  "effect": "This provider must have a board with at least three members.",
+  "limits": "Source: section 33(a) of the Financial Services Regulation Law (Regulated Financial Services), 5776-2016, in the pinned Wikisource revision 3085738, text at line 535. The rule sets a minimum board size only. It does not test whether a given board has three members, so it does not show that any real provider complies. The 'corporation' fact is taken from the phrase 'תאגיד' (corporation) in the passage; forms other than a corporation are outside this draft. Reading of the second clause is unresolved: 'ולעניין בעל רישיון למתן שירותי פיקדון ואשראי - גם בבעל רישיון בסיסי' is modeled as extending the rule to a corporation holding a deposit-and-credit license together with a basic license. The draft does not decide whether a basic licensee without a deposit-and-credit license is covered (it is modeled as not covered). Omitted: section 33(b) lets the supervisor issue directions on board composition, quorum and decision rules, and section 33(b)(2) lets the minister add competence conditions. Those rules are not modeled here, and the draft does not address whether a supervisor direction could change the minimum. No exceptions are stated in the quoted sentence.",
+  "facts": {
+    "corporation": "Bool",
+    "extendedLicense": "Bool",
+    "depositCreditLicense": "Bool",
+    "basicLicense": "Bool"
+  },
+  "when": "corporation and (extendedLicense or (depositCreditLicense and basicLicense))",
+  "requires": "corporation",
+  "examples": [
+    {
+      "input": {
+        "corporation": true,
+        "extendedLicense": true,
+        "depositCreditLicense": false,
+        "basicLicense": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporation": false,
+        "extendedLicense": true,
+        "depositCreditLicense": false,
+        "basicLicense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporation": true,
+        "extendedLicense": false,
+        "depositCreditLicense": true,
+        "basicLicense": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporation": true,
+        "extendedLicense": false,
+        "depositCreditLicense": true,
+        "basicLicense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporation": true,
+        "extendedLicense": false,
+        "depositCreditLicense": false,
+        "basicLicense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporation": true,
+        "extendedLicense": true,
+        "depositCreditLicense": false,
+        "basicLicense": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporation": false,
+        "extendedLicense": false,
+        "depositCreditLicense": true,
+        "basicLicense": true
+      },
+      "supports": false
+    }
+  ]
+}

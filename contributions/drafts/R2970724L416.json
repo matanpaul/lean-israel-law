@@ -1,0 +1,63 @@
+{
+  "source": "R2970724L416:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "חלקו של בעל הבית בדמי המפתח יהיה הסכום העודף על חלקו של הדייר היוצא",
+  "effect": "The landlord's share of key money is positive.",
+  "limits": "Section 78 defines the landlord's share as the excess of total key money over the outgoing tenant's share as fixed under sections 75 to 77. Those sections are not in this draft; outgoingTenantShare is treated as an input already computed under them, in the same currency unit as keyMoneyTotal. The text does not say what happens when the total does not exceed the outgoing share. This draft assumes the landlord's share is then zero, not negative. Sections 83 and 84 let a written agreement override sections 75 to 80 or 81 in some cases, so the rule does not apply to those agreements. Sections 79 to 82 (end date of tenure, goodwill deduction under 81, improvement deduction under 82) are not modeled and may change the amounts. The rule does not compute the landlord's share amount, only whether it is positive. A failed test leaves other grounds open.",
+  "facts": {
+    "keyMoneyTotal": "Nat",
+    "outgoingTenantShare": "Nat"
+  },
+  "when": "keyMoneyTotal > outgoingTenantShare",
+  "requires": "keyMoneyTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "keyMoneyTotal": 100,
+        "outgoingTenantShare": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 60,
+        "outgoingTenantShare": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 50,
+        "outgoingTenantShare": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 0,
+        "outgoingTenantShare": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 1,
+        "outgoingTenantShare": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 200,
+        "outgoingTenantShare": 199
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keyMoneyTotal": 80,
+        "outgoingTenantShare": 0
+      },
+      "supports": true
+    }
+  ]
+}

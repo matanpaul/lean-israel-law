@@ -1,0 +1,79 @@
+{
+  "source": "R3104289L139:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "קיום הוועד הפועל, סמכויותיו ותוקף החלטותיו לא ייפגעו מחמת שהתפנה מקומו של חבר הוועד הפועל, או מחמת ליקוי במינויו או בהמשך כהונתו, ובלבד שרוב חבריו מכהנים כדין",
+  "effect": "A board action stays valid despite one member's vacated seat or appointment defect, if a strict majority of members serve lawfully.",
+  "limits": "Applies to the executive board (הוועד הפועל) of the Standards Institute under §3ח only. The majority test counts members serving lawfully against board size; the text does not define 'כדין', so the lawfulness test is assumed. Does not cover the search committee in §3י(ו), which has its own three-member rule. Does not decide whether a defective member's own votes count. Assumes the action is one of the board's powers or decisions. A failed test leaves other grounds open.",
+  "facts": {
+    "boardActs": "Bool",
+    "seatDefect": "Bool",
+    "boardSize": "Nat",
+    "lawfulMembers": "Nat"
+  },
+  "when": "boardActs and seatDefect and lawfulMembers <= boardSize and lawfulMembers * 2 > boardSize",
+  "requires": "boardActs",
+  "examples": [
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": true,
+        "boardSize": 5,
+        "lawfulMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": true,
+        "boardSize": 4,
+        "lawfulMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": true,
+        "boardSize": 4,
+        "lawfulMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": true,
+        "boardSize": 3,
+        "lawfulMembers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": true,
+        "boardSize": 1,
+        "lawfulMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardActs": false,
+        "seatDefect": true,
+        "boardSize": 5,
+        "lawfulMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardActs": true,
+        "seatDefect": false,
+        "boardSize": 5,
+        "lawfulMembers": 5
+      },
+      "supports": false
+    }
+  ]
+}

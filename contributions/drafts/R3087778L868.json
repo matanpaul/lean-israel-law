@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L868:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "עם הגשת הערעור יפקיד המערער ערובה להבטחת הוצאות המשיבים בסכום הנקוב [[בתוספת השלישית]] וימציא הודעה על כך למשיב.",
+  "effect": "The appellant must deposit security for respondents' costs when filing the appeal.",
+  "limits": "Models only the default duty in clause (א), not the amount, which is set by the Third Schedule (בתוספת השלישית) and is not modeled. Treats the deposit as due at filing, as the text says. Clause (ב) lets the court exempt the appellant or change the amount; this draft models exemption only as courtExempted and does not model amount changes, which still leave a security duty. The duty to notify the respondent is not modeled. Clause (ג), on consequences of non-compliance (striking the appeal or postponing the deposit date), is not modeled. Assumes respondents are distinct parties counted by respondents. Assumes this regulation governs the appeal.",
+  "facts": {
+    "appealFiled": "Bool",
+    "courtExempted": "Bool",
+    "respondents": "Nat"
+  },
+  "when": "appealFiled and not courtExempted and respondents > 0",
+  "requires": "appealFiled",
+  "examples": [
+    {
+      "input": {
+        "appealFiled": true,
+        "courtExempted": false,
+        "respondents": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtExempted": false,
+        "respondents": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtExempted": true,
+        "respondents": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "courtExempted": false,
+        "respondents": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtExempted": false,
+        "respondents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "courtExempted": true,
+        "respondents": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source": "R3098761L1091:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "על אף האמור בתקנות אלו בדבר מכירתם או מימושם של נכסים, רשאי רשם ההוצאה לפועל להורות בכל שלב של המכירה או המימוש כי הם יבוצעו על ידי כונס נכסים, אם ראה לעשות כן.",
+  "effect": "The registrar may order that a sale or realization of assets be carried out by a receiver.",
+  "limits": "Covers only the registrar's power under subsection (א) to order a receiver to carry out a sale or realization at any stage, notwithstanding the other rules of these regulations. The registrar's judgment ('if he sees fit') is treated as a Bool input and is not reviewed here. Does not cover subsection (ב), which restricts who may take part in such a sale and is not modeled. Does not define how a receiver is appointed or what a receiver's duties are; those rules lie outside this excerpt. 'Stage' is modeled as a Nat count, with 0 meaning no sale or realization has begun; the Hebrew text does not define stages. Assumes the asset sale or realization is under these regulations. Amendments noted in the heading (תשס\"ט, תשפ\"א) are not checked against the current text beyond the pinned revision. A failed test leaves other grounds open.",
+  "facts": {
+    "saleStage": "Nat",
+    "registrarSeesFit": "Bool"
+  },
+  "when": "saleStage >= 1 and registrarSeesFit",
+  "requires": "registrarSeesFit",
+  "examples": [
+    {
+      "input": {
+        "saleStage": 1,
+        "registrarSeesFit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "saleStage": 3,
+        "registrarSeesFit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "saleStage": 0,
+        "registrarSeesFit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleStage": 2,
+        "registrarSeesFit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleStage": 0,
+        "registrarSeesFit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleStage": 1,
+        "registrarSeesFit": false
+      },
+      "supports": false
+    }
+  ]
+}

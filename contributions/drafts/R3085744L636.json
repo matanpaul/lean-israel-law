@@ -1,0 +1,87 @@
+{
+  "source": "R3085744L636:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "השיעור הכולל של יחידות הקרן שיוחזקו בידי כל הגורמים המקורבים, מיד לאחר הרכישה, לא יעלה על עשרים וחמישה אחוזים",
+  "effect": "A related person's purchase of units of its related fund is barred by the 25% cap on total related-person holdings.",
+  "limits": "Covers only the 25% cap in §49(ג)(3), read together with the opening prohibition in §49(ג). Ignores the other conditions for purchase: the information duty in §49(ג)(1), the requirement that some units be held by non-related holders in §49(ג)(2), and the notice duty in §49(ב). Assumes the buyer is a related person and the fund is a related fund under §49(א). The exemption in §49(ג1) is modeled as navAtMostThreeTimesMinimum, which requires the caller to supply the minimum set under §46(ז) and to measure net asset value on the last day before the purchase. The percentage must be a whole number rounded up; a fractional value such as 25.4 must be entered as 26, otherwise the cap is wrongly passed. Does not model §49(ד), which applies when holdings exceed the cap through changes other than a purchase. The 2.2.2027 amendments in §49(ד) do not affect §49(ג).",
+  "facts": {
+    "relatedPersonBuysRelatedFund": "Bool",
+    "postPurchasePct": "Nat",
+    "navAtMostThreeTimesMinimum": "Bool"
+  },
+  "when": "postPurchasePct <= 100 and (relatedPersonBuysRelatedFund and postPurchasePct > 25 and not navAtMostThreeTimesMinimum)",
+  "requires": "relatedPersonBuysRelatedFund",
+  "examples": [
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 30,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 25,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 26,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 26,
+        "navAtMostThreeTimesMinimum": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": false,
+        "postPurchasePct": 40,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 10,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 100,
+        "navAtMostThreeTimesMinimum": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 100,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relatedPersonBuysRelatedFund": true,
+        "postPurchasePct": 101,
+        "navAtMostThreeTimesMinimum": false
+      },
+      "supports": false
+    }
+  ]
+}

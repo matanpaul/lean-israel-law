@@ -1,0 +1,71 @@
+{
+  "source": "R2977131L105:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "רשימה של סדרות איגרות החוב שהמנפיק הנפיק ושעדיין הן במחזור, בשלמותן או בחלקן, בתאריך התשקיף",
+  "effect": "The prospectus must list each bond series the issuer issued that remains outstanding at the prospectus date.",
+  "limits": "Counts bond series, not individual bonds. Per the quoted text, a series counts as outstanding if it is still in circulation in whole or in part at the prospectus date. The rule requires a list, not any particular content; the per-series details required by regulation 10(b)(13) of the periodic and immediate reports regulations (referenced in the same section) are omitted. The rule does not define 'issued' (e.g., private placements or series whose issuance date is unclear). Exemptions from the regulations and the related rules in sections 14 and 15 are not analyzed. The draft assumes the document is a prospectus under these regulations. The when condition treats the count of outstanding series as a subset of issued series; input pairs where outstanding exceeds issued are treated as not supporting the effect. A failed test leaves other grounds open.",
+  "facts": {
+    "prospectusFiled": "Bool",
+    "seriesIssued": "Nat",
+    "seriesStillCirculating": "Nat"
+  },
+  "when": "prospectusFiled and seriesStillCirculating > 0 and seriesStillCirculating <= seriesIssued",
+  "requires": "seriesIssued > 0",
+  "examples": [
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 3,
+        "seriesStillCirculating": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 2,
+        "seriesStillCirculating": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 1,
+        "seriesStillCirculating": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusFiled": false,
+        "seriesIssued": 2,
+        "seriesStillCirculating": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 0,
+        "seriesStillCirculating": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 4,
+        "seriesStillCirculating": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusFiled": true,
+        "seriesIssued": 2,
+        "seriesStillCirculating": 3
+      },
+      "supports": false
+    }
+  ]
+}

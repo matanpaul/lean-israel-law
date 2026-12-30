@@ -1,0 +1,87 @@
+{
+  "source": "R3099013L942:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשם ההוצאה לפועל רשאי, מיוזמתו או לפי בקשת החייב, לצוות על תשלום של חוב עבר במזונות, בשיעורים ובמועדים כפי שיקבע, ובלבד שמתקיימים כל אלה",
+  "effect": "The registrar may order installment payment of a past maintenance debt under subsection (b).",
+  "limits": "Models only the subsection (b) route: the registrar may act on his own initiative or on the debtor's request, and the order is discretionary (may, not must). Requires all of (b)(1) to (b)(3) as summarized in the facts. Treats 'currentPaidMonths' as consecutive on-schedule payments up to the decision date, as (b)(3) states; the text does not say whether the period ends at filing or at decision, and this draft assumes decision date. Treats a debtor with no current maintenance obligation as satisfying (b)(3). Abstracts 'justifiedInstallments' as the combined judgment in (b)(2) on the debtor's financial situation and possible harm to the creditor; this is not a mechanical test. Excludes: the exceptional-circumstances route in (c); court-set installments and the one-year rule in (d); agreed settlements in (g) and (z) (sections (ז) and (ט)); the statements and waiver required under (ו); the interim-payment duty in (ח); modification under (י); and debts recovered by the National Insurance Institute under (יב). Does not model whether the debt is 'past' under (א) beyond the pastDebtAmount fact. A failed test leaves other grounds open.",
+  "facts": {
+    "pastDebtAmount": "Nat",
+    "examinedAbility": "Bool",
+    "justifiedInstallments": "Bool",
+    "owesCurrentMaintenance": "Bool",
+    "currentPaidMonths": "Nat"
+  },
+  "when": "pastDebtAmount > 0 and examinedAbility and justifiedInstallments and (not owesCurrentMaintenance or currentPaidMonths >= 2)",
+  "requires": "pastDebtAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": true,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": false,
+        "currentPaidMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": false,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": false,
+        "currentPaidMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": true,
+        "justifiedInstallments": false,
+        "owesCurrentMaintenance": false,
+        "currentPaidMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": true,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": true,
+        "currentPaidMonths": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": true,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": true,
+        "currentPaidMonths": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pastDebtAmount": 5000,
+        "examinedAbility": true,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": true,
+        "currentPaidMonths": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pastDebtAmount": 0,
+        "examinedAbility": true,
+        "justifiedInstallments": true,
+        "owesCurrentMaintenance": false,
+        "currentPaidMonths": 0
+      },
+      "supports": false
+    }
+  ]
+}

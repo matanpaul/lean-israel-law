@@ -1,0 +1,79 @@
+{
+  "source": "R2966973L146:9c2de35e22cd11151e2c8e7e993899aaf64dd2c1ce103ccb377454698b4cc6ea",
+  "quote": "מוסד שנפתח או מתקיים ללא היתר כאמור [[בסעיף 21א]], או ללא רשיון כאמור [[בסעיף 25ג]], רשאי בית-המשפט המחוזי, על פי בקשת היועץ המשפטי לממשלה, לצוות על סגירתו במועד ובדרך שבית-המשפט יקבע, ובלבד שצו הסגירה לא ייכנס לתקפו לפני תום שלושים יום מתאריך הצו.",
+  "effect": "The district court may order closure of an institution operating without a required permit or license, on the Attorney General's application, with the order taking effect no earlier than 30 days after it is issued.",
+  "limits": "Covers only the court's power to order closure under this section. Does not define 'institution' (מוסד) or the permit and license rules in §21א and §25ג, which are not in this draft; the unpermittedOperation fact assumes those sections require a permit or license for the activity. The section says the court 'may' order closure, so it grants discretion and does not require an order. The time and manner of closure are left to the court. The 30-day proviso is read as a floor on the effective date, measured in calendar days from the order date. The draft does not address the standard of proof, appeals, interim relief, or other courts' jurisdiction. Based on the pinned revision only; the amendment notes (תשל\"ב, תשנ\"ח) are not reconciled with the current text.",
+  "facts": {
+    "unpermittedOperation": "Bool",
+    "agApplication": "Bool",
+    "districtCourt": "Bool",
+    "effectDays": "Nat"
+  },
+  "when": "unpermittedOperation and agApplication and districtCourt and effectDays >= 30",
+  "requires": "agApplication",
+  "examples": [
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": true,
+        "districtCourt": true,
+        "effectDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": true,
+        "districtCourt": true,
+        "effectDays": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": true,
+        "districtCourt": true,
+        "effectDays": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpermittedOperation": false,
+        "agApplication": true,
+        "districtCourt": true,
+        "effectDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": false,
+        "districtCourt": true,
+        "effectDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": true,
+        "districtCourt": false,
+        "effectDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpermittedOperation": true,
+        "agApplication": true,
+        "districtCourt": true,
+        "effectDays": 0
+      },
+      "supports": false
+    }
+  ]
+}

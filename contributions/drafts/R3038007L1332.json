@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L1332:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "הסמכת הממונה כאמור [[בסעיף 110]] – בתוך 60 ימים מיום פרסומו של חוק זה.",
+  "effect": "A first authorization of the supervisor under section 110 made within 60 days of publication of this law is timely under this transitional rule.",
+  "limits": "Covers only paragraph (3) of section 153, the deadline for the first supervisor authorization. Paragraphs (1) and (2), on council and manager appointments, are omitted. Assumes the authorization is the first one under this law and that the publication date is known and verified. The text does not say how the day count starts, so whether day 0 or day 60 counts as inside the window is an unresolved reading; the test uses inclusive 60. Does not check the content of section 110 or whether the authorization was otherwise valid. A failed test leaves other grounds open.",
+  "facts": {
+    "isFirstAuthorization": "Bool",
+    "lawPublished": "Bool",
+    "daysSincePublication": "Nat"
+  },
+  "when": "isFirstAuthorization and lawPublished and daysSincePublication <= 60",
+  "requires": "lawPublished",
+  "examples": [
+    {
+      "input": {
+        "isFirstAuthorization": true,
+        "lawPublished": true,
+        "daysSincePublication": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFirstAuthorization": true,
+        "lawPublished": true,
+        "daysSincePublication": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFirstAuthorization": true,
+        "lawPublished": true,
+        "daysSincePublication": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstAuthorization": true,
+        "lawPublished": true,
+        "daysSincePublication": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFirstAuthorization": false,
+        "lawPublished": true,
+        "daysSincePublication": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstAuthorization": true,
+        "lawPublished": false,
+        "daysSincePublication": 10
+      },
+      "supports": false
+    }
+  ]
+}

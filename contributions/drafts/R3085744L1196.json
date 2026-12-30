@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L1196:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "ממועד מינוי המפרק יחדלו חובותיהם, סמכויותיהם ואחריותם של מנהל הקרן והנאמן ביחס לקרן ויחדל תשלום שכרם, זולת אם קבע בית המשפט אחרת",
+  "effect": "The fund manager's and trustee's duties, powers and liability toward the fund end from the liquidator's appointment date.",
+  "limits": "Covers only the clause in §108(ב)(2) that ends the fund manager's and trustee's duties, powers and liability toward the fund once a liquidator who is not the fund manager is appointed. Does not cover §108(א), which keeps trustee and manager duties during liquidation by the manager, nor §108(ב)(1), which transfers fund assets and powers to the liquidator. Does not decide whether liability for acts before the appointment date survives. The court exception is modelled only as a Bool; the rule does not say how the court orders it. Pay stopping is not part of the effect. The deleted paragraph (ב)(3) is ignored. Assumes the liquidator was appointed for this fund under this law. A failed test leaves other grounds open.",
+  "facts": {
+    "liquidatorAppointed": "Bool",
+    "liquidatorIsManager": "Bool",
+    "courtOrderedOtherwise": "Bool"
+  },
+  "when": "liquidatorAppointed and not liquidatorIsManager and not courtOrderedOtherwise",
+  "requires": "liquidatorAppointed and not liquidatorIsManager",
+  "examples": [
+    {
+      "input": {
+        "liquidatorAppointed": true,
+        "liquidatorIsManager": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liquidatorAppointed": true,
+        "liquidatorIsManager": true,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liquidatorAppointed": true,
+        "liquidatorIsManager": false,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liquidatorAppointed": false,
+        "liquidatorIsManager": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liquidatorAppointed": true,
+        "liquidatorIsManager": true,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liquidatorAppointed": false,
+        "liquidatorIsManager": true,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    }
+  ]
+}

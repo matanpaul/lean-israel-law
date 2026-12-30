@@ -1,0 +1,106 @@
+{
+  "source": "R3079189L450:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מבטח לא יחזיק יותר מעשרה אחוזים מסוג מסוים של אמצעי שליטה בתאגיד ריאלי משמעותי",
+  "effect": "An insurer's holding above ten percent of one class of control means in a significant real corporation breaches the cap in section 36(d), after excluding holdings of financial bodies controlled by the insurer.",
+  "limits": "Covers only the ten-percent cap in section 36(d) for a single class of control means. Assumes the holder is a licensed insurer (isInsurer) and that the definitions of significant real corporation and financial body in section 32A are applied by the caller. The text excludes holdings of insurer-controlled financial bodies from the count; the test assumes the caller computed that amount as financialBodyPercent. Does not apply the Ministry's additional restrictions under section 36(c) or regulations under section 36(a), which may be stricter; the text says 36(d) applies without derogating from them. Does not decide whether an indirect holding counts toward holdsPercent. Each class of control means is counted separately. Percentages are assumed to be whole numbers. The text gives no exception to the cap itself.",
+  "facts": {
+    "isInsurer": "Bool",
+    "significantRealCorp": "Bool",
+    "holdsPercent": "Nat",
+    "financialBodyPercent": "Nat"
+  },
+  "when": "holdsPercent <= 100 and (isInsurer and significantRealCorp and holdsPercent > financialBodyPercent + 10)",
+  "requires": "isInsurer",
+  "examples": [
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 12,
+        "financialBodyPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 10,
+        "financialBodyPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 15,
+        "financialBodyPercent": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 16,
+        "financialBodyPercent": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 11,
+        "financialBodyPercent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": false,
+        "significantRealCorp": true,
+        "holdsPercent": 30,
+        "financialBodyPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": false,
+        "holdsPercent": 30,
+        "financialBodyPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 0,
+        "financialBodyPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 100,
+        "financialBodyPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "significantRealCorp": true,
+        "holdsPercent": 101,
+        "financialBodyPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R2991092L1259:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "השקעת התאגיד בחברה הכלולה, בערכה המוחלט, היא עשרים אחוזים או יותר מסך כל הנכסים בדוח על המצב הכספי של התאגיד",
+  "effect": "The associate company's interim report for the quarter is attached to the entity's quarterly report.",
+  "limits": "Models only ground (a)(1) of §44(a): investment at absolute value of 20% or more of total assets in the entity's balance sheet. Grounds (a)(2) to (a)(4) are omitted, so a failed test here does not exclude attachment. Assumes the entity is not a bank, insurer or credit card company, which §43 excludes from §44; that is modelled as isGeneralReportingEntity. The percentage is an integer Nat and assumed non-negative. The exceptions in (א1) are read as overriding (א) as a whole, and 'immaterial' (חסרי משמעות) is a judgment the facts must supply. §44(א2), §44(ב) and §44א are not modelled.",
+  "facts": {
+    "isGeneralReportingEntity": "Bool",
+    "investmentPctOfAssets": "Nat",
+    "statementsImmaterial": "Bool",
+    "ceasedBeingAssociate": "Bool"
+  },
+  "when": "isGeneralReportingEntity and investmentPctOfAssets >= 20 and not statementsImmaterial and not ceasedBeingAssociate",
+  "requires": "isGeneralReportingEntity",
+  "examples": [
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 25,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 19,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 20,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 30,
+        "statementsImmaterial": true,
+        "ceasedBeingAssociate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 30,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": false,
+        "investmentPctOfAssets": 30,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isGeneralReportingEntity": true,
+        "investmentPctOfAssets": 0,
+        "statementsImmaterial": false,
+        "ceasedBeingAssociate": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R2970724L310:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "יהיה הדייר החדש זכאי בתשלום דמי השכירות המופחתים עד תום תקופת ההפחתה",
+  "effect": "The incoming tenant is entitled to the reduced rent until the end of the reduction period.",
+  "limits": "Assumes the rent was reduced under §61(a) by regulations that this passage does not set out, so the reduction amount and period come from outside the rule. 'Lawful' (כדין) is not defined here and is treated as a single input. The passage lets the landlord redeem the incoming tenant's right by a one-time payment to the outgoing tenant, agreed between the parties or, failing agreement, set by the court. The model treats redemption as a final yes/no fact; it does not cover an agreed but unpaid redemption or a pending court decision. Omitted: the outgoing tenant's rights, the regulations' percentages and periods, and other Act provisions on maximum rent. A failed test leaves other grounds open.",
+  "facts": {
+    "rentReduced": "Bool",
+    "lawfulTransferInPeriod": "Bool",
+    "landlordRedeemed": "Bool"
+  },
+  "when": "rentReduced and lawfulTransferInPeriod and not landlordRedeemed",
+  "requires": "rentReduced",
+  "examples": [
+    {
+      "input": {
+        "rentReduced": true,
+        "lawfulTransferInPeriod": true,
+        "landlordRedeemed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rentReduced": true,
+        "lawfulTransferInPeriod": true,
+        "landlordRedeemed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rentReduced": false,
+        "lawfulTransferInPeriod": true,
+        "landlordRedeemed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rentReduced": true,
+        "lawfulTransferInPeriod": false,
+        "landlordRedeemed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rentReduced": true,
+        "lawfulTransferInPeriod": false,
+        "landlordRedeemed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rentReduced": false,
+        "lawfulTransferInPeriod": false,
+        "landlordRedeemed": false
+      },
+      "supports": false
+    }
+  ]
+}

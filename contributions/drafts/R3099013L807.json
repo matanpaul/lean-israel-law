@@ -1,0 +1,95 @@
+{
+  "source": "R3099013L807:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "הושלמה פעולת פינוי לפי [[סעיף 64]], והחייב או אדם אחר מטעמו חזר ותפש שלא כדין את המקרקעין שפונו, יחזור מנהל לשכת ההוצאה לפועל, לפי בקשתו של הזוכה, ויפנה את המקרקעין לשם ביצועו של פסק הדין; אין הוראה זו גורעת מאחריותו של החייב, או של האדם האחר, לפי כל דין.",
+  "effect": "על מנהל לשכת ההוצאה לפועל לחזור ולפנות את המקרקעין.",
+  "limits": "evictionCompleted מציין שהושלם פינוי המקרקעין לפי סעיף 64. unlawfulReturn מציין שמי שחזר תפס את המקרקעין שפונו שלא כדין, והוא עדיין תופס אותם. creditorRequested מציין שהזוכה ביקש לפנותם שוב. החוזר הוא: debtorReturned החייב, או agentReturned אדם אחר מטעמו; די באחד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "evictionCompleted": "Bool",
+    "unlawfulReturn": "Bool",
+    "creditorRequested": "Bool",
+    "debtorReturned": "Bool",
+    "agentReturned": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "evictionCompleted and unlawfulReturn and creditorRequested and (debtorReturned or agentReturned) and not otherArrangement",
+  "requires": "evictionCompleted",
+  "examples": [
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": true,
+        "creditorRequested": true,
+        "debtorReturned": true,
+        "agentReturned": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "evictionCompleted": false,
+        "unlawfulReturn": true,
+        "creditorRequested": true,
+        "debtorReturned": true,
+        "agentReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": false,
+        "creditorRequested": true,
+        "debtorReturned": true,
+        "agentReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": true,
+        "creditorRequested": false,
+        "debtorReturned": true,
+        "agentReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": true,
+        "creditorRequested": true,
+        "debtorReturned": true,
+        "agentReturned": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": true,
+        "creditorRequested": true,
+        "debtorReturned": false,
+        "agentReturned": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evictionCompleted": true,
+        "unlawfulReturn": true,
+        "creditorRequested": true,
+        "debtorReturned": false,
+        "agentReturned": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

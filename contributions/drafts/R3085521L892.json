@@ -1,0 +1,70 @@
+{
+  "source": "R3085521L892:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ימונה במקומו חבר אחר באותה הדרך בה נתמנה החבר שחדל לכהן",
+  "effect": "A vacancy left by an appointed local committee member is filled by appointing another member in the same manner as the predecessor was appointed.",
+  "limits": "Covers only subsection (א): a departing member who was appointed, not elected. Subsection (ב) governs elected members and representatives, using the candidate list. Subsection (ד) sends cooperative settlements to their own regulations, so the sharedSettlement exclusion is applied. Subsections (ג) and (ה), and the temporary provision for 2023-2028, govern fallback cases where no replacement is available; they are not addressed here. The rule does not define 'ceased to serve' (חדל לכהן), so ceasedService is taken as an input. The rule does not state who makes the appointment or how quickly; it only says the new member is appointed 'in the same way'. orderApplies is an assumed input that the regional council order governs the council in question. Fictional examples only.",
+  "facts": {
+    "orderApplies": "Bool",
+    "appointedMember": "Bool",
+    "ceasedService": "Bool",
+    "sharedSettlement": "Bool"
+  },
+  "when": "orderApplies and appointedMember and ceasedService and not sharedSettlement",
+  "requires": "orderApplies",
+  "examples": [
+    {
+      "input": {
+        "orderApplies": true,
+        "appointedMember": true,
+        "ceasedService": true,
+        "sharedSettlement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderApplies": true,
+        "appointedMember": false,
+        "ceasedService": true,
+        "sharedSettlement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderApplies": true,
+        "appointedMember": true,
+        "ceasedService": false,
+        "sharedSettlement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderApplies": true,
+        "appointedMember": true,
+        "ceasedService": true,
+        "sharedSettlement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderApplies": false,
+        "appointedMember": true,
+        "ceasedService": true,
+        "sharedSettlement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderApplies": true,
+        "appointedMember": true,
+        "ceasedService": false,
+        "sharedSettlement": true
+      },
+      "supports": false
+    }
+  ]
+}

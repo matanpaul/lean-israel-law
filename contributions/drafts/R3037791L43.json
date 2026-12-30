@@ -1,0 +1,63 @@
+{
+  "source": "R3037791L43:dffd408893b4652450f95795ce91dc96b80a3d658eef14670d948ad131284de5",
+  "quote": "הודה הנתבע, בכתב או בפני בית משפט, בין בתוך תקופת ההתיישנות ובין לאחריה, בקיום זכות התובע, תתחיל תקופת ההתיישנות מיום ההודאה",
+  "effect": "A written or in-court admission of the claimed right, made without a limitation defense, makes the limitation period run from the admission date.",
+  "limits": "Formalizes only the first sentence of §9. Covers admissions by the defendant made in writing or before a court; oral out-of-court admissions are not covered. The text allows the admission to fall inside or after the limitation period, so no timing fact is modeled. The partial-performance clause (an act performing part of the right counts as an admission) is omitted. The definition in the second paragraph excludes admissions made together with a limitation defense, which is modeled as limitationPlea. Does not model whether a later admission restarts the period again, the general period in §1, or the suspension rules in §§10-15. A failed test leaves other grounds open.",
+  "facts": {
+    "defendantAdmitted": "Bool",
+    "formalAdmission": "Bool",
+    "limitationPlea": "Bool"
+  },
+  "when": "defendantAdmitted and formalAdmission and not limitationPlea",
+  "requires": "defendantAdmitted",
+  "examples": [
+    {
+      "input": {
+        "defendantAdmitted": true,
+        "formalAdmission": true,
+        "limitationPlea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defendantAdmitted": true,
+        "formalAdmission": false,
+        "limitationPlea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantAdmitted": true,
+        "formalAdmission": true,
+        "limitationPlea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantAdmitted": false,
+        "formalAdmission": true,
+        "limitationPlea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantAdmitted": false,
+        "formalAdmission": false,
+        "limitationPlea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantAdmitted": true,
+        "formalAdmission": true,
+        "limitationPlea": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3017649L258:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "רשות מקומית - לגבי עבירה שנעברה בתחומה",
+  "effect": "A local authority may file a complaint for a water-pollution offense committed in its area.",
+  "limits": "Covers only the local-authority category in subsection (א)(2). It does not cover individuals under (א)(1) or listed public bodies under (א)(3). Assumes the complaint is brought under section 68 of the Criminal Procedure Law, as referenced in the section, and that the offense falls under chapter A1 (the reviewer classifies it as a water-pollution offense). Subsection (ב) is modeled as a conjunctive condition: notice to the Minister of Environmental Quality must have been given, and no indictment by the Attorney General may have been filed within sixty days after that notice. The text does not clearly say whether the complainant must wait the full sixty days before filing, so the draft does not require waiting. Treats 'in its area' as a plain boolean with no boundary analysis. Does not model court standing or other procedural rules. Relies on the Wikisource text at the pinned revision; amendments listed in the heading and any later changes were not checked.",
+  "facts": {
+    "waterPollutionOffense": "Bool",
+    "committedInArea": "Bool",
+    "localAuthority": "Bool",
+    "noticeGiven": "Bool",
+    "indictmentWithin60Days": "Bool"
+  },
+  "when": "waterPollutionOffense and committedInArea and localAuthority and noticeGiven and not indictmentWithin60Days",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": true,
+        "localAuthority": true,
+        "noticeGiven": true,
+        "indictmentWithin60Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": false,
+        "localAuthority": true,
+        "noticeGiven": true,
+        "indictmentWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": true,
+        "localAuthority": false,
+        "noticeGiven": true,
+        "indictmentWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterPollutionOffense": false,
+        "committedInArea": true,
+        "localAuthority": true,
+        "noticeGiven": true,
+        "indictmentWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": true,
+        "localAuthority": true,
+        "noticeGiven": false,
+        "indictmentWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": true,
+        "localAuthority": true,
+        "noticeGiven": true,
+        "indictmentWithin60Days": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "waterPollutionOffense": true,
+        "committedInArea": true,
+        "localAuthority": true,
+        "noticeGiven": false,
+        "indictmentWithin60Days": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R2991092L2196:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "אין חובה לכלול בדוח בדבר רכישת נכס נפט את הפרטים הנדרשים [[-#תוספת 3 פרט 22|בסעיף 22 האמור]]",
+  "effect": "The immediate report on an oil asset acquisition need not include the item 22 details.",
+  "limits": "Covers only the §18(b) carve-out for acquired assets with prospective resources. The general duty in §18(a) and the 60-day deferral for item 22 are not modeled. Assumes §36(a1) and the Third Schedule Part B duties otherwise apply. A decision under §4 of Part B of Schedule 11 is read as one made before the acquisition. The partner-disclosure branch (§16, 30-day timing, and the declaration exception) is not modeled; the when clause conservatively excludes all cases with prior partner disclosure, so it never supports the effect there. Prospective-resource classification follows the PRMS terms in §19, not checked against an external source. Conditional acquisitions count as acquisitions under §18(c). Based only on the pinned Wikisource revision, not checked against an official enacted text.",
+  "facts": {
+    "oilAssetAcquisition": "Bool",
+    "includesProspectiveResources": "Bool",
+    "decisionBeforeAcquisition": "Bool",
+    "partnerDisclosedBeforeAcquisition": "Bool"
+  },
+  "when": "oilAssetAcquisition and includesProspectiveResources and not decisionBeforeAcquisition and not partnerDisclosedBeforeAcquisition",
+  "requires": "oilAssetAcquisition",
+  "examples": [
+    {
+      "input": {
+        "oilAssetAcquisition": true,
+        "includesProspectiveResources": true,
+        "decisionBeforeAcquisition": false,
+        "partnerDisclosedBeforeAcquisition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "oilAssetAcquisition": true,
+        "includesProspectiveResources": false,
+        "decisionBeforeAcquisition": false,
+        "partnerDisclosedBeforeAcquisition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oilAssetAcquisition": true,
+        "includesProspectiveResources": true,
+        "decisionBeforeAcquisition": true,
+        "partnerDisclosedBeforeAcquisition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oilAssetAcquisition": true,
+        "includesProspectiveResources": true,
+        "decisionBeforeAcquisition": false,
+        "partnerDisclosedBeforeAcquisition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oilAssetAcquisition": false,
+        "includesProspectiveResources": true,
+        "decisionBeforeAcquisition": false,
+        "partnerDisclosedBeforeAcquisition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "oilAssetAcquisition": true,
+        "includesProspectiveResources": false,
+        "decisionBeforeAcquisition": true,
+        "partnerDisclosedBeforeAcquisition": true
+      },
+      "supports": false
+    }
+  ]
+}

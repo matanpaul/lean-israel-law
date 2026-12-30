@@ -1,0 +1,79 @@
+{
+  "source": "R3038007L631:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "רשאית החברה, וכל אדם שהוא הרשה, להשתמש בסמכויות המנויות [[בסעיף 42(א)]] אף ללא הסכמת בעל המקרקעין או מתן הודעה מראש לבעל המקרקעין",
+  "effect": "The company, or a person it authorized, may use the §42(a) powers without the owner's consent or prior notice.",
+  "limits": "Covers only the consent and prior-notice waiver in the emergency clause. Does not model the 'subject to §42(b)' limit (damage minimisation and compensation under §49), the daytime-hours point (the text says 'even outside daytime hours' and that is not modelled as a fact), or the 48-hour post-action notice duty to the owner and the regulator. Treats 'the General Manager saw a need' as a Bool input; whether the finding was reasonable is not assessed. Assumes the listed purposes are read as stated and that no other statute or court order governs the works. A failed test leaves other grounds open.",
+  "facts": {
+    "actorAuthorized": "Bool",
+    "gmFoundNeed": "Bool",
+    "listedPurpose": "Bool",
+    "delayIncreasesHarm": "Bool"
+  },
+  "when": "actorAuthorized and gmFoundNeed and listedPurpose and delayIncreasesHarm",
+  "requires": "gmFoundNeed",
+  "examples": [
+    {
+      "input": {
+        "actorAuthorized": true,
+        "gmFoundNeed": true,
+        "listedPurpose": true,
+        "delayIncreasesHarm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorAuthorized": true,
+        "gmFoundNeed": false,
+        "listedPurpose": true,
+        "delayIncreasesHarm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorAuthorized": true,
+        "gmFoundNeed": true,
+        "listedPurpose": true,
+        "delayIncreasesHarm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorAuthorized": true,
+        "gmFoundNeed": true,
+        "listedPurpose": false,
+        "delayIncreasesHarm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorAuthorized": false,
+        "gmFoundNeed": true,
+        "listedPurpose": true,
+        "delayIncreasesHarm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorAuthorized": true,
+        "gmFoundNeed": true,
+        "listedPurpose": true,
+        "delayIncreasesHarm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorAuthorized": false,
+        "gmFoundNeed": false,
+        "listedPurpose": false,
+        "delayIncreasesHarm": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L278:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "נוכח השר כי שיעור ההצבעה באזור קלפי פלוני בבחירות הכלליות הקודמות היה נמוך מ־5%, רשאי הוא להורות, על פי המלצת המפקח הארצי על הבחירות, לא יאוחר מהיום ה־30 שלפני יום הבחירות, כי אותו אזור קלפי יכלול יותר מ־900 בוחרים, אך לא יותר מ־4500 בוחרים.",
+  "effect": "The minister may order this polling area to include more than 900 and at most 4500 voters.",
+  "limits": "Assumes the minister has found, as §31ג(א) requires, that turnout in the previous general elections was below 5%. The facts take that finding and the supervisor's recommendation as given; the rule does not check whether the finding is sound or reasoned. Assumes the default cap of 900 voters comes from §11 of the Knesset Elections Law as applied by §10a, which the passage references but does not restate. The order must be made no later than the 30th day before election day, modeled as daysBeforeElection >= 30. Omitted: the duty in §31ג(ב) to publish notice on the Interior Ministry website no later than 26 days before election day; this draft does not decide what follows if publication is late or missing. Also omitted: §31ג(ג) on the polling-committee procedure, and the rules for the separate council elections in §31ב. A failed test would leave the minister's authority, and any other grounds for the order, open.",
+  "facts": {
+    "lowTurnoutPrevious": "Bool",
+    "supervisorRecommends": "Bool",
+    "daysBeforeElection": "Nat",
+    "areaVoters": "Nat"
+  },
+  "when": "lowTurnoutPrevious and supervisorRecommends and daysBeforeElection >= 30 and areaVoters > 900 and areaVoters <= 4500",
+  "requires": "supervisorRecommends",
+  "examples": [
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 30,
+        "areaVoters": 901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 30,
+        "areaVoters": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 30,
+        "areaVoters": 4501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 29,
+        "areaVoters": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 40,
+        "areaVoters": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": false,
+        "supervisorRecommends": true,
+        "daysBeforeElection": 30,
+        "areaVoters": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lowTurnoutPrevious": true,
+        "supervisorRecommends": false,
+        "daysBeforeElection": 35,
+        "areaVoters": 2000
+      },
+      "supports": false
+    }
+  ]
+}

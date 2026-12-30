@@ -1,0 +1,63 @@
+{
+  "source": "R3099036L470:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "השרים ימנו את בא-כוח המדינה להשתתפות ולהצבעה באספה הכללית של חברה ממשלתית מכוח המניות שהמדינה מחזיקה בה.",
+  "effect": "The ministers must appoint a state representative to attend and vote at the general meeting.",
+  "limits": "Covers subsection (א) only. The duty is stated for the ministers jointly and does not say how they choose the representative, how long the appointment lasts, or who may be appointed. Assumes the company is a government company under the Act's definition, which this passage does not set out. Assumes a general meeting has been called (generalMeetingCalled), which the passage does not state as a condition. Treats stateSharesHeld > 0 as the state holding shares in the company. Does not cover the notice rule in §50(ב) or the instructions rule in §50(ג). No exception appears in the passage. A failed test leaves other readings open.",
+  "facts": {
+    "governmentCompany": "Bool",
+    "stateSharesHeld": "Nat",
+    "generalMeetingCalled": "Bool"
+  },
+  "when": "governmentCompany and stateSharesHeld > 0 and generalMeetingCalled",
+  "requires": "stateSharesHeld > 0",
+  "examples": [
+    {
+      "input": {
+        "governmentCompany": true,
+        "stateSharesHeld": 30,
+        "generalMeetingCalled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentCompany": true,
+        "stateSharesHeld": 1,
+        "generalMeetingCalled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentCompany": true,
+        "stateSharesHeld": 0,
+        "generalMeetingCalled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentCompany": false,
+        "stateSharesHeld": 30,
+        "generalMeetingCalled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentCompany": true,
+        "stateSharesHeld": 30,
+        "generalMeetingCalled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentCompany": false,
+        "stateSharesHeld": 0,
+        "generalMeetingCalled": false
+      },
+      "supports": false
+    }
+  ]
+}

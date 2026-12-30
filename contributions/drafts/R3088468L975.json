@@ -1,0 +1,97 @@
+{
+  "source": "R3088468L975:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "לא תוגש קובלנה לפי סעיף קטן (א), אלא אם כן מסר הקובל הודעה לשר על כוונתו לעשות כן ולא הוגש, בתוך שישים ימים לאחר מכן, כתב אישום מטעם היועץ המשפטי לממשלה.",
+  "effect": "An individual may file this complaint once the notice and 60-day conditions are met.",
+  "limits": "Covers only the condition in subsection (b) together with the individual standing in subsection (a)(1). Assumes the complainant is a natural person and not a body listed in subsection (a)(2). Treats the private-domain or damage element as an input fact and does not decide it. Reads 'ולא הוגש, בתוך שישים ימים לאחר מכן' as: no AG indictment filed within 60 days after the notice; an indictment filed later is not modeled. Does not model the procedure of section 68 of the Criminal Procedure Law, which the passage cites but does not contain, nor any court approval or limitation period. Does not address whether the minister must respond or whether an AG indictment after a complaint bars it. Assumes the offense is under this law. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "offenseInOwnPremises": "Bool",
+    "causedHarm": "Bool",
+    "noticeGiven": "Bool",
+    "daysSinceNotice": "Nat",
+    "agIndictmentWithin60": "Bool"
+  },
+  "when": "(offenseInOwnPremises or causedHarm) and noticeGiven and daysSinceNotice >= 60 and not agIndictmentWithin60",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 60,
+        "agIndictmentWithin60": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": false,
+        "causedHarm": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 61,
+        "agIndictmentWithin60": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": false,
+        "causedHarm": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 90,
+        "agIndictmentWithin60": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": false,
+        "noticeGiven": false,
+        "daysSinceNotice": 0,
+        "agIndictmentWithin60": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 59,
+        "agIndictmentWithin60": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 60,
+        "agIndictmentWithin60": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 75,
+        "agIndictmentWithin60": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseInOwnPremises": true,
+        "causedHarm": false,
+        "noticeGiven": false,
+        "daysSinceNotice": 60,
+        "agIndictmentWithin60": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3038007L1306:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "(ד) בעל רישיון הולכה וטיפול שניתנה לו הוראה של הממונה לפי הוראות [[סימן ג׳ לפרק ב׳]], רשאי לערור עליה, בתוך 30 ימים מיום שניתנה, לפני בית הדין למים.",
+  "effect": "The licensee may appeal the Supervisor's instruction to the Water Court within 30 days of the day it was given.",
+  "limits": "Covers only holders of a bulk transmission and treatment licence (רישיון הולכה וטיפול); the licence definition is not in this section and is assumed. Assumes 30 days are calendar days counted from the day the instruction was given, per 'בתוך 30 ימים מיום שניתנה'. Does not address extensions, when the period starts if notice is delayed, or whether an appeal suspends the instruction. Does not decide the Water Court's procedure or outcome. The reference to סימן ג׳ לפרק ב׳ is taken as given; its contents are not checked and the test assumes the instruction falls under it when instructionUnderChapter3 is true.",
+  "facts": {
+    "licenseeHolder": "Bool",
+    "instructionReceived": "Bool",
+    "instructionUnderChapter3": "Bool",
+    "daysSinceInstruction": "Nat"
+  },
+  "when": "licenseeHolder and instructionReceived and instructionUnderChapter3 and daysSinceInstruction <= 30",
+  "requires": "instructionReceived and instructionUnderChapter3",
+  "examples": [
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": true,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": true,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": true,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeHolder": false,
+        "instructionReceived": true,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": true,
+        "instructionUnderChapter3": false,
+        "daysSinceInstruction": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": false,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeHolder": true,
+        "instructionReceived": true,
+        "instructionUnderChapter3": true,
+        "daysSinceInstruction": 0
+      },
+      "supports": true
+    }
+  ]
+}

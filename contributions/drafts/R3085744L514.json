@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L514:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "ואשר יהיה לא יאוחר מחמישה עשר ימים אחרי מתן ההיתר לפרסומו, זולת אם האריכה הרשות את התקופה האמורה.",
+  "effect": "The prospectus date is timely under the 15-day rule of section 31(a).",
+  "limits": "Counts whole days from the permit to the prospectus date; dates before the permit are not modeled (Nat facts cannot express them). Treats the Authority's extension as a yes/no fact. The text does not state the extension's length or conditions, so any extension is assumed to cover the date. Does not cover the publication duty in section 31(b), the publication-permit rule in section 31(c), or the separate 2.2.2027 wording in the amended text. Assumes the fund is one this chapter covers. A failed test leaves other grounds open.",
+  "facts": {
+    "prospectusDated": "Bool",
+    "daysAfterPermit": "Nat",
+    "authorityExtended": "Bool"
+  },
+  "when": "prospectusDated and (daysAfterPermit <= 15 or authorityExtended)",
+  "requires": "prospectusDated",
+  "examples": [
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 15,
+        "authorityExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 16,
+        "authorityExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 16,
+        "authorityExtended": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 0,
+        "authorityExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusDated": false,
+        "daysAfterPermit": 3,
+        "authorityExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 30,
+        "authorityExtended": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusDated": true,
+        "daysAfterPermit": 14,
+        "authorityExtended": false
+      },
+      "supports": true
+    }
+  ]
+}

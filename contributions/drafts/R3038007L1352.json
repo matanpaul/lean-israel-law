@@ -1,0 +1,128 @@
+{
+  "source": "R3038007L1352:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "”רווח תפעולי” – הרווח השנתי של חברה לפני הוצאות מימון ופחת על רכוש קבוע, בתוספת הכנסות אחרות ובניכוי השקעות דרושות;",
+  "effect": "הסכום הנבדק הוא הרווח התפעולי של החברה לאותה שנה.",
+  "limits": "נבדקת ההגדרה של \"רווח תפעולי\" שבתוספת בלבד. annualFigures מציין שכל הסכומים נוגעים לאותה חברה ולאותה שנה. profitShekels הוא הרווח השנתי לפני הוצאות מימון ופחת על רכוש קבוע, otherIncomeShekels הוא ההכנסות האחרות, investmentsShekels הוא ההשקעות הדרושות כהגדרתן בתוספת, ו-testedShekels הוא הסכום הנבדק; כולם בשקלים חדשים שלמים. הפסד, או תוצאה שלילית, אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "annualFigures": "Bool",
+    "profitShekels": "Nat",
+    "otherIncomeShekels": "Nat",
+    "investmentsShekels": "Nat",
+    "testedShekels": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "annualFigures and (testedShekels + investmentsShekels == profitShekels + otherIncomeShekels) and not otherArrangement",
+  "requires": "annualFigures",
+  "examples": [
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 900000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualFigures": false,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 900000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 900000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 899999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 900001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 300000,
+        "testedShekels": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 0,
+        "otherIncomeShekels": 0,
+        "investmentsShekels": 0,
+        "testedShekels": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 200000,
+        "investmentsShekels": 0,
+        "testedShekels": 1200000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 1000000,
+        "otherIncomeShekels": 0,
+        "investmentsShekels": 300000,
+        "testedShekels": 700000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualFigures": true,
+        "profitShekels": 100000,
+        "otherIncomeShekels": 0,
+        "investmentsShekels": 300000,
+        "testedShekels": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

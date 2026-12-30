@@ -1,0 +1,117 @@
+{
+  "source": "R2997772L504:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "ההחלטה טעונה רוב של שני שלישים מן המצביעים באסיפה",
+  "effect": "A two-thirds majority of votes cast at a general meeting suffices for a voluntary liquidation decision under §43(a).",
+  "limits": "Assumes the decision is taken at a general meeting (באסיפה כללית) and that the notice of 21 days was given in advance and stated the proposal to liquidate. Counts votes cast as the base for the two-thirds majority, which assumes abstentions and invalid votes are excluded; this is a reading of 'מן המצביעים' and not verified against case law. Does not model quorum rules for the meeting, stricter majorities in the association's bylaws, the requirement in §44 for a solvency declaration by a majority of the board, the start date under §43(c), or court-ordered liquidation under §48. A failed test leaves other grounds open, including any bylaw that sets a different threshold. The input votesFor is part of votesCast. A larger value is rejected as inconsistent.",
+  "facts": {
+    "generalMeeting": "Bool",
+    "noticeDays": "Nat",
+    "noticeStatesProposal": "Bool",
+    "votesFor": "Nat",
+    "votesCast": "Nat"
+  },
+  "when": "generalMeeting and noticeDays >= 21 and noticeStatesProposal and votesCast > 0 and votesFor * 3 >= votesCast * 2 and votesFor <= votesCast",
+  "requires": "generalMeeting",
+  "examples": [
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 2,
+        "votesCast": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 1,
+        "votesCast": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 20,
+        "noticeStatesProposal": true,
+        "votesFor": 3,
+        "votesCast": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": false,
+        "votesFor": 3,
+        "votesCast": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": false,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 3,
+        "votesCast": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 0,
+        "votesCast": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 30,
+        "noticeStatesProposal": true,
+        "votesFor": 4,
+        "votesCast": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 4,
+        "votesCast": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 3,
+        "votesCast": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalMeeting": true,
+        "noticeDays": 21,
+        "noticeStatesProposal": true,
+        "votesFor": 4,
+        "votesCast": 3
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3079189L860:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "משך ההמתנה לקבלת מענה אנושי מקצועי בסוגי השירותים המפורטים בסעיף קטן (א) לא יעלה על שש דקות מתחילת השיחה",
+  "effect": "The wait for a live professional answer on this call is within the six-minute limit.",
+  "limits": "Covers only the wait cap in §59ב(ג) for the three service types listed in §59ב(א): fault handling, account inquiry, and contract termination. Applies to insurers, not agents. Assumes the wait is measured in whole minutes from the start of the call, as the text says. Not modeled: §59ב(ד) lets the Commissioner permit exceeding the cap by share of calls or by period, so the cap may not bind where such an order applies. §59ב(ה) exempts a system-wide outage with regional scope, but only with a recorded notice giving the area and estimated repair time; the notice requirement is not modeled, so the outage fact is taken as given. §59ב(ב) lets the customer choose the service type before the human answer; that choice is not modeled. §59ב(ו) preserves any stricter legal or licence duty, which is not modeled. A failed test leaves the other rules in the section open.",
+  "facts": {
+    "automatedRouting": "Bool",
+    "listedService": "Bool",
+    "systemOutage": "Bool",
+    "waitMinutes": "Nat"
+  },
+  "when": "automatedRouting and listedService and not systemOutage and waitMinutes <= 6",
+  "requires": "automatedRouting",
+  "examples": [
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": false,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": false,
+        "systemOutage": false,
+        "waitMinutes": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": true,
+        "waitMinutes": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "automatedRouting": false,
+        "listedService": true,
+        "systemOutage": false,
+        "waitMinutes": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": false,
+        "systemOutage": false,
+        "waitMinutes": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "automatedRouting": true,
+        "listedService": true,
+        "systemOutage": true,
+        "waitMinutes": 5
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3038007L399:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "בטרם יעשה הממונה שימוש בסמכויותיו לפי סעיף קטן (א)",
+  "effect": "The pre-change procedure in §16(b) is satisfied: the company was heard, public notice was given at least 30 days ahead, and any controlling local authority received at least 30 days' notice.",
+  "limits": "Covers only the procedural steps before a change under §16(a). Does not assess whether the change is substantively valid or needed to achieve the Act's purposes. Assumes the Commissioner's change is made under §16(a) and that the §21א council rules are not in conflict. 'Means of control' in a company is not defined in this passage, so localControlAuthority is taken as a given fact. Assumes the 30-day periods are counted as the caller reports them. Does not model the duty to consider written positions beyond the reported facts. Does not check whether the hearing was adequate. Assumes the facts are truthfully reported, not merely planned.",
+  "facts": {
+    "companyHeard": "Bool",
+    "publicNoticeDays": "Nat",
+    "localControlAuthority": "Bool",
+    "localNoticeDays": "Nat"
+  },
+  "when": "companyHeard and (publicNoticeDays >= 30) and ((not localControlAuthority) or (localNoticeDays >= 30))",
+  "requires": "publicNoticeDays >= 30",
+  "examples": [
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 30,
+        "localControlAuthority": false,
+        "localNoticeDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyHeard": false,
+        "publicNoticeDays": 30,
+        "localControlAuthority": false,
+        "localNoticeDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 29,
+        "localControlAuthority": false,
+        "localNoticeDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 30,
+        "localControlAuthority": true,
+        "localNoticeDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 30,
+        "localControlAuthority": true,
+        "localNoticeDays": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 45,
+        "localControlAuthority": true,
+        "localNoticeDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 30,
+        "localControlAuthority": false,
+        "localNoticeDays": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyHeard": true,
+        "publicNoticeDays": 30,
+        "localControlAuthority": true,
+        "localNoticeDays": 0
+      },
+      "supports": false
+    }
+  ]
+}

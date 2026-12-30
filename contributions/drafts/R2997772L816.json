@@ -1,0 +1,63 @@
+{
+  "source": "R2997772L816:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "על אף האמור [[בתוספת זו]], רשאית עמותה שלא לרשום בדו\"ח הכספי שמו של תורם, למעט לגבי תרומות מישות מדינית זרה, אם צויינו בשובר הקבלה",
+  "effect": "The association may omit a donor's name from its financial report.",
+  "limits": "Covers only the donation-cap branch (1). Branch (2), the registrar's special approval, is not modeled, so a false amountWithinCap does not rule out omission under that branch. The cap amount is set by the minister outside this passage and is treated as a real-world input. 'Foreign political entity' is not defined in this passage and is taken as a Bool input. Assumes the schedule's general donor-name reporting duty applies, since the clause opens with 'notwithstanding'. The receipt must carry the words 'תרומה בעילום שם'; this is modeled as receiptMarked. The quote covers line 817 only; the cap clause is on line 818. The 2008 amendment and the linked 2009 and 2016 regulations were not checked.",
+  "facts": {
+    "receiptMarked": "Bool",
+    "foreignPoliticalEntity": "Bool",
+    "amountWithinCap": "Bool"
+  },
+  "when": "receiptMarked and not foreignPoliticalEntity and amountWithinCap",
+  "requires": "receiptMarked",
+  "examples": [
+    {
+      "input": {
+        "receiptMarked": true,
+        "foreignPoliticalEntity": false,
+        "amountWithinCap": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receiptMarked": false,
+        "foreignPoliticalEntity": false,
+        "amountWithinCap": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiptMarked": true,
+        "foreignPoliticalEntity": true,
+        "amountWithinCap": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiptMarked": true,
+        "foreignPoliticalEntity": false,
+        "amountWithinCap": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiptMarked": false,
+        "foreignPoliticalEntity": true,
+        "amountWithinCap": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiptMarked": true,
+        "foreignPoliticalEntity": true,
+        "amountWithinCap": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L278:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "למרחבים שבכל אחד מהם יתאפשר לתת רישיון חברת ביוב לחברת ביוב אחת בלבד",
+  "effect": "An area set by a published council division admits a sewage company licence for only one sewage company.",
+  "limits": "Assumes the division is the one the council publishes by notice in Reshumot under §13ב(א), and that supervisorRecommended records the Supervisor's recommendation required by that subsection. The passage does not say whether the recommendation binds the council, so the requires condition only checks that it was made. Does not model the council's duty to hear the public under §13ב(ב), the statutory purposes the division must take into account, or the publication reference in the footnote. Does not model the exceptions in §13ג (existing supply agreements and joint sewage companies), which may affect which entities can be served in an area. The passage does not define how licensesNamed should count companies named in a licence, so the count is assumed to be the number of sewage companies named for that area. A failed test leaves other readings open.",
+  "facts": {
+    "divisionPublished": "Bool",
+    "supervisorRecommended": "Bool",
+    "licensesNamed": "Nat"
+  },
+  "when": "divisionPublished and supervisorRecommended and licensesNamed <= 1",
+  "requires": "supervisorRecommended",
+  "examples": [
+    {
+      "input": {
+        "divisionPublished": true,
+        "supervisorRecommended": true,
+        "licensesNamed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "divisionPublished": true,
+        "supervisorRecommended": true,
+        "licensesNamed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "divisionPublished": true,
+        "supervisorRecommended": true,
+        "licensesNamed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "divisionPublished": false,
+        "supervisorRecommended": true,
+        "licensesNamed": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "divisionPublished": true,
+        "supervisorRecommended": false,
+        "licensesNamed": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "divisionPublished": true,
+        "supervisorRecommended": true,
+        "licensesNamed": 3
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3103626L377:4f985e14e3c9e431b5f255a5f06b104929b960344241b3775b1f85ee56253a9b",
+  "quote": "להאריך, מטעמים מיוחדים שיירשמו, מועד או זמן שנקבע בחיקוק או להאריך מועד שקבע בית הדין או רשם, לעשיית דבר שבסדר דין או שבנוהג",
+  "effect": "A judge may extend a deadline for a procedural act when special reasons are recorded.",
+  "limits": "Covers only item 10 of schedule 4 (line 377). I assume the schedule lists powers exercised by a judge sitting alone under §18(ד) and §18(ו) and §20(ב); the 'judgeAlone' fact encodes that assumption and the scope of those sections was not checked against the source. The quote says 'מועד או זמן', so the rule covers both a fixed date and a period; the draft does not separate them. 'מטעמים מיוחדים שיירשמו' is read as requiring special reasons that are recorded in the file; what counts as a special reason is not defined in this passage. 'דבר שבסדר דין או שבנוהג' is read as a procedural or customary act; the draft does not decide whether substantive acts are excluded or where the line falls. The passage gives no maximum length for an extension. Other sections (appeals, collective disputes, and rules on deadlines in other statutes) are not checked, and other grounds may apply. The examples are fictional. A failed test leaves other grounds open.",
+  "facts": {
+    "judgeAlone": "Bool",
+    "specialReasonsRecorded": "Bool",
+    "proceduralAct": "Bool",
+    "deadlineInStatute": "Bool",
+    "deadlineSetByCourt": "Bool"
+  },
+  "when": "judgeAlone and specialReasonsRecorded and proceduralAct and (deadlineInStatute or deadlineSetByCourt)",
+  "requires": "specialReasonsRecorded",
+  "examples": [
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": true,
+        "proceduralAct": true,
+        "deadlineInStatute": true,
+        "deadlineSetByCourt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": true,
+        "proceduralAct": true,
+        "deadlineInStatute": false,
+        "deadlineSetByCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": true,
+        "proceduralAct": true,
+        "deadlineInStatute": true,
+        "deadlineSetByCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": false,
+        "proceduralAct": true,
+        "deadlineInStatute": true,
+        "deadlineSetByCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": true,
+        "proceduralAct": false,
+        "deadlineInStatute": true,
+        "deadlineSetByCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgeAlone": true,
+        "specialReasonsRecorded": true,
+        "proceduralAct": true,
+        "deadlineInStatute": false,
+        "deadlineSetByCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgeAlone": false,
+        "specialReasonsRecorded": true,
+        "proceduralAct": true,
+        "deadlineInStatute": true,
+        "deadlineSetByCourt": false
+      },
+      "supports": false
+    }
+  ]
+}

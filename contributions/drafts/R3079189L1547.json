@@ -1,0 +1,70 @@
+{
+  "source": "R3079189L1547:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "תימסר למפר הודעה על כוונת הממונה כאמור",
+  "effect": "The Supervisor must deliver a notice of intent to the violator when the Supervisor has a reasonable basis to believe an order referred to in section 92A was violated and intends to impose a financial sanction.",
+  "limits": "Assumes the violated order is one referred to in section 92A and that the sanction falls under this chapter. The Hebrew phrase 'יסוד סביר להניח' is rendered as 'reasonable basis to believe'; the statute does not define it, so the test is an open judgment. Section 92A2(a) lets the Supervisor send a commitment notice instead of this notice; the commitment-route fact models that alternative as an exception. Section 92A2(d) requires a notice of intent later if no commitment is filed within 30 days; that later step is not covered here. Does not cover the required contents of the notice (section 92A1(b)), the 45-day right to argue (section 92A4), the right to information (section 92A5), the amount of the sanction, or whether a violation is actually proven. A failed test leaves other grounds open.",
+  "facts": {
+    "reasonableBasis": "Bool",
+    "orderCoveredBy92A": "Bool",
+    "intendsSanction": "Bool",
+    "commitmentNoticeUsed": "Bool"
+  },
+  "when": "reasonableBasis and orderCoveredBy92A and intendsSanction and not commitmentNoticeUsed",
+  "requires": "intendsSanction",
+  "examples": [
+    {
+      "input": {
+        "reasonableBasis": true,
+        "orderCoveredBy92A": true,
+        "intendsSanction": true,
+        "commitmentNoticeUsed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableBasis": false,
+        "orderCoveredBy92A": true,
+        "intendsSanction": true,
+        "commitmentNoticeUsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "orderCoveredBy92A": true,
+        "intendsSanction": false,
+        "commitmentNoticeUsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "orderCoveredBy92A": false,
+        "intendsSanction": true,
+        "commitmentNoticeUsed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "orderCoveredBy92A": true,
+        "intendsSanction": true,
+        "commitmentNoticeUsed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "orderCoveredBy92A": true,
+        "intendsSanction": true,
+        "commitmentNoticeUsed": false
+      },
+      "supports": true
+    }
+  ]
+}

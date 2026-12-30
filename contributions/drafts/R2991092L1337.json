@@ -1,0 +1,127 @@
+{
+  "source": "R2991092L1337:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "יסיים את חובת הדיווח החלה עליו בחלוף שישים ימים ממועד הגשת הדוח המיידי שפרסם לפי תקנת משנה (א)(2), אלא אם כן הוגשה בקשה לבית המשפט וזה נתן את החלטתו בעניין במהלך התקופה האמורה.",
+  "effect": "A company whose securities were delisted, with at most 35 public holders, ends its reporting obligation 60 days after its immediate report when no court application was filed.",
+  "limits": "Covers §51(ב) read with the §51(א) conditions. Models delisting, a point-in-time public-holder count at or below 35 (the public-holder definition at line 1334 is taken as given), an immediate report filed, 60 days elapsed, and no court application. Does not model the content of the §51(א)(2) immediate report, the separate count of share and convertible holders, the full-disclosure declaration, or the court process. Stricter than the quoted exception: any filed court application is treated as blocking, although the text exempts only applications decided within the period, and §51(ג)(2) may keep the obligation open while a request is pending. The text is silent on a later application, so that case is not covered. The §51(ד) full-tender-offer exclusion is modeled as an input. Does not cover §52 (200-holder threshold).",
+  "facts": {
+    "securitiesDelisted": "Bool",
+    "countPerformed": "Bool",
+    "publicHolders": "Nat",
+    "immediateReportFiled": "Bool",
+    "daysSinceReport": "Nat",
+    "courtApplicationFiled": "Bool",
+    "tenderOfferExit": "Bool"
+  },
+  "when": "securitiesDelisted and countPerformed and immediateReportFiled and publicHolders <= 35 and daysSinceReport >= 60 and not courtApplicationFiled and not tenderOfferExit",
+  "requires": "immediateReportFiled",
+  "examples": [
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 35,
+        "immediateReportFiled": true,
+        "daysSinceReport": 60,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 36,
+        "immediateReportFiled": true,
+        "daysSinceReport": 60,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 20,
+        "immediateReportFiled": true,
+        "daysSinceReport": 59,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 20,
+        "immediateReportFiled": true,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": true,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 20,
+        "immediateReportFiled": true,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": false,
+        "countPerformed": true,
+        "publicHolders": 20,
+        "immediateReportFiled": true,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 20,
+        "immediateReportFiled": false,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": true,
+        "publicHolders": 0,
+        "immediateReportFiled": true,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securitiesDelisted": true,
+        "countPerformed": false,
+        "publicHolders": 20,
+        "immediateReportFiled": true,
+        "daysSinceReport": 90,
+        "courtApplicationFiled": false,
+        "tenderOfferExit": false
+      },
+      "supports": false
+    }
+  ]
+}

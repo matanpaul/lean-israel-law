@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L2774:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "יראו לענין הבחירות כחקלאי כל שותף שהיה זכאי לשני דונם לפחות באדמה החקלאית אילו חולקה הבעלות או ההנאה בה בין השותפים",
+  "effect": "Each partner who would be entitled to at least two dunams under equal division counts as a farmer for the elections.",
+  "limits": "Covers only the first clause of §4 (the rule that each partner with at least two dunams is treated as a farmer). Assumes the land qualifies as agricultural land if one person held it, which is an external judgment based on §1 and the farmer definition, not on this passage. Reads 'אילו חולקה' as an equal division among partners, which the text does not state explicitly; an unequal division by actual shares could give different results. Uses the land area as a whole, ignoring fractional shares and rounding. Ownership, joint possession, and joint cultivation are treated alike. The second clause of §4 (partners named by the other partners or chosen by the election committee when no partner reaches two dunams) is not modeled. Does not decide whether a partner appears on the final list, which depends on the registration and appeal rules in §5 and §6. Based on the 2012 amended text in the pinned Wikisource revision. A failed test leaves other grounds open.",
+  "facts": {
+    "jointLand": "Bool",
+    "wouldBeFarmerAlone": "Bool",
+    "dunams": "Nat",
+    "partners": "Nat"
+  },
+  "when": "jointLand and wouldBeFarmerAlone and partners >= 2 and dunams >= partners * 2",
+  "requires": "dunams >= 2",
+  "examples": [
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 10,
+        "partners": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 5,
+        "partners": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 6,
+        "partners": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 4,
+        "partners": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 3,
+        "partners": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointLand": false,
+        "wouldBeFarmerAlone": true,
+        "dunams": 10,
+        "partners": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": false,
+        "dunams": 10,
+        "partners": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointLand": true,
+        "wouldBeFarmerAlone": true,
+        "dunams": 10,
+        "partners": 1
+      },
+      "supports": false
+    }
+  ]
+}

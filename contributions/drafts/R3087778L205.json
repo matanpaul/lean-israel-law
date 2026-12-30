@@ -1,0 +1,61 @@
+{
+  "source": "R3087778L205:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "תובע יאחד בכתב תביעה אחד את כל עילות התביעה כלפי נתבע בשל אותה מסכת עובדתית",
+  "effect": "The plaintiff must plead the other causes against this defendant that arise from the same facts in the same statement of claim.",
+  "limits": "Applies only to a plaintiff (תובע). 'Same factual matrix' (אותה מסכת עובדתית) is not defined in the passage and is left to the court's judgment; the draft treats it as a Bool input. The duty is subject to subject-matter jurisdiction (סמכות עניינית) only; territorial jurisdiction and other conditions are not modelled. The second sentence of the section, which permits joining other causes against the same defendant, is a permission and is not formalised; a false result here does not mean joinder is prohibited. The passage does not state a sanction for non-compliance; §25 (splitting of remedies) and the court's discretion are not modelled. Assumes the 2018 text is the operative version. Parties joinder (§26) and facts pleading (§27) are separate sections.",
+  "facts": {
+    "partyIsPlaintiff": "Bool",
+    "sameFactualMatrix": "Bool",
+    "sameDefendant": "Bool",
+    "withinJurisdiction": "Bool"
+  },
+  "when": "partyIsPlaintiff and sameFactualMatrix and sameDefendant and withinJurisdiction",
+  "requires": "partyIsPlaintiff",
+  "examples": [
+    {
+      "input": {
+        "partyIsPlaintiff": true,
+        "sameFactualMatrix": true,
+        "sameDefendant": true,
+        "withinJurisdiction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsPlaintiff": true,
+        "sameFactualMatrix": false,
+        "sameDefendant": true,
+        "withinJurisdiction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsPlaintiff": true,
+        "sameFactualMatrix": true,
+        "sameDefendant": false,
+        "withinJurisdiction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsPlaintiff": true,
+        "sameFactualMatrix": true,
+        "sameDefendant": true,
+        "withinJurisdiction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsPlaintiff": false,
+        "sameFactualMatrix": true,
+        "sameDefendant": true,
+        "withinJurisdiction": true
+      },
+      "supports": false
+    }
+  ]
+}

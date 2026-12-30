@@ -1,0 +1,107 @@
+{
+  "source": "R3088271L46:9028c06ba59084d5f642bbc820b8d058d32fd3178ac51f3061a83f8eb702aea4",
+  "quote": "לא יבצע אדם ולא ירשה לאחר, באזור מגורים, בין השעות 22.00 ל־6.00 למחרת ובימי מנוחה, לבצע פעולות פריקה וטעינה או טלטול מכלים לרבות מכלי אשפה, חביות, מכלי גז מיטלטלים, סחורות וכיוצא באלה, באופן הגורם או העלול לגרום לרעש.",
+  "effect": "Unloading, loading or moving containers or goods in a residential area during the restricted hours or on a rest day, in a manner that causes or is likely to cause noise, is prohibited by §6.",
+  "limits": "Covers only the person who performs the handling or permits another to perform it. Hours are read as whole hours (22:30 counts as hour 22; 6:30 counts as hour 6, outside the window; 5:59 counts as hour 5, inside). The 22:00 start is treated as inclusive and the 06:00 end as exclusive; the text does not say explicitly. 'Rest day' (יום מנוחה) and 'residential area' (אזור מגורים) are defined elsewhere and are not evaluated here; the draft takes them as given facts. 'Likely to cause noise' is an external judgment without a decibel threshold in this section, unlike §5 and §9. The list of containers and goods ends with 'וכיוצא באלה', so the list is open-ended and an enforcer must decide what falls within it. This section does not cover operating machines (§5) or advertising sound (§7). General exceptions or other regulations not in the passage are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "inResidentialArea": "Bool",
+    "restDay": "Bool",
+    "hour": "Nat",
+    "handlesContainersOrGoods": "Bool",
+    "noiseCausedOrLikely": "Bool"
+  },
+  "when": "inResidentialArea and (restDay or hour >= 22 or hour < 6) and handlesContainersOrGoods and noiseCausedOrLikely",
+  "requires": "inResidentialArea",
+  "examples": [
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 23,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 12,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": true,
+        "hour": 12,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 5,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 6,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 22,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 23,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": false,
+        "restDay": false,
+        "hour": 23,
+        "handlesContainersOrGoods": true,
+        "noiseCausedOrLikely": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "restDay": false,
+        "hour": 23,
+        "handlesContainersOrGoods": false,
+        "noiseCausedOrLikely": true
+      },
+      "supports": false
+    }
+  ]
+}

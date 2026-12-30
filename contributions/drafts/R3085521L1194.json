@@ -1,0 +1,71 @@
+{
+  "source": "R3085521L1194:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "היה מספר המועמדים שאושרו בבחירות לועד מקומי או לנציגות שווה למספר החברים במוסד העומד לבחירה, לא יתקיימו בחירות בקלפי למוסד האמור",
+  "effect": "No ballot is held for the institution.",
+  "limits": "Covers only the first clause of §171(a), for a local committee or a representation body. Assumes the body is not a council (§170) or a cooperative settlement (§173), and that §171(b) and (c) do not apply. Assumes the approved candidates are valid, which is not checked here. The declaration of the approved candidates as elected, the consultation with the election committee, and any appeal are omitted. If approved candidates exceed seats, the rule gives no result here (multi-list cases go to ballot under §174, not verified). A body with zero seats is excluded by the when clause and is not decided by this passage. The rule covers only the no-ballot outcome, not the outcome when no candidate is approved (§172 and §173).",
+  "facts": {
+    "localCommitteeOrRep": "Bool",
+    "approvedCandidates": "Nat",
+    "committeeSeats": "Nat"
+  },
+  "when": "localCommitteeOrRep and approvedCandidates == committeeSeats and committeeSeats > 0",
+  "requires": "localCommitteeOrRep",
+  "examples": [
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 5,
+        "committeeSeats": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 4,
+        "committeeSeats": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 6,
+        "committeeSeats": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": false,
+        "approvedCandidates": 5,
+        "committeeSeats": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 1,
+        "committeeSeats": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 0,
+        "committeeSeats": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeOrRep": true,
+        "approvedCandidates": 2,
+        "committeeSeats": 3
+      },
+      "supports": false
+    }
+  ]
+}

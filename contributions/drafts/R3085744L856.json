@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L856:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מחזיק כאמור בסעיפים קטנים (א) או (ב) יגיש למנהל הקרן הודעה על היחידות המוחזקות בידיו ועל שינוי במספרן",
+  "effect": "A holder within subsection (א) or (ב) must notify the fund manager of the units held and of any change in their number.",
+  "limits": "The reporting threshold is set by the Minister of Finance and is not in the text; the fact holdsAtReportableLevel stands in for it. Subsection (א) covers a controlling person of the manager, a company it controls, a director, or an employee; the draft collapses these into one Bool holderIsInsider. Subsection (ב) covers any holder of closed-fund units. The text does not say whether (א) refers only to units of this manager's funds. The manner and timing of notice are left to regulations and are not modeled. The manager's duties to the Authority and the exchange under (א) and (ב), court enforcement under (ד), and the defined term 'controlling person' (השולט) are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "holderIsInsider": "Bool",
+    "fundIsClosed": "Bool",
+    "holdsAtReportableLevel": "Bool"
+  },
+  "when": "holdsAtReportableLevel and (holderIsInsider or fundIsClosed)",
+  "requires": "holdsAtReportableLevel",
+  "examples": [
+    {
+      "input": {
+        "holderIsInsider": true,
+        "fundIsClosed": false,
+        "holdsAtReportableLevel": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsInsider": false,
+        "fundIsClosed": true,
+        "holdsAtReportableLevel": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsInsider": true,
+        "fundIsClosed": true,
+        "holdsAtReportableLevel": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsInsider": false,
+        "fundIsClosed": false,
+        "holdsAtReportableLevel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsInsider": true,
+        "fundIsClosed": false,
+        "holdsAtReportableLevel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsInsider": false,
+        "fundIsClosed": true,
+        "holdsAtReportableLevel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsInsider": false,
+        "fundIsClosed": false,
+        "holdsAtReportableLevel": false
+      },
+      "supports": false
+    }
+  ]
+}

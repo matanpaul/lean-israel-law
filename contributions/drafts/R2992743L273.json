@@ -1,0 +1,203 @@
+{
+  "source": "R2992743L273:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "(א) נוכחה המועצה כי ראש הרשות מתנהג התנהגות שאינה הולמת מעמדו של ראש רשות וסבורה היא שעל כן אין הוא ראוי לכהונתו, רשאית היא, לאחר שנתנה לו הזדמנות להשמיע דברו, להעבירו מכהונתו.\n: (ב) ההחלטה להעביר את ראש הרשות מכהונתו תהיה מנומקת ותתקבל בישיבה מיוחדת, סגורה, של המועצה ברוב של שלושה רבעים ממספר חבריה; ההחלטה טעונה אישור השר.",
+  "effect": "החלטת המועצה להעביר את ראש הרשות מכהונתו עומדת בדרישות הסעיף.",
+  "limits": "councilFoundUnfit מציין שהמועצה נוכחה שראש הרשות מתנהג התנהגות שאינה הולמת את מעמדו, וסבורה שעל כן אינו ראוי לכהונתו. mayorHeard מציין שניתנה לו הזדמנות להשמיע את דברו. reasoned מציין שההחלטה מנומקת. specialClosedMeeting מציין שהיא התקבלה בישיבה מיוחדת וסגורה. ministerApproved מציין שהשר אישר אותה. councilMembers הוא מספר חברי המועצה ו-votesFor מספר חבריה שהצביעו בעד; נדרשים שלושה רבעים. indictmentCovers מציין שהמעשים מיוחסים לו בכתב אישום שהוגש; אז חל סעיף 19א. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "councilFoundUnfit": "Bool",
+    "mayorHeard": "Bool",
+    "reasoned": "Bool",
+    "specialClosedMeeting": "Bool",
+    "ministerApproved": "Bool",
+    "votesFor": "Nat",
+    "councilMembers": "Nat",
+    "indictmentCovers": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "councilFoundUnfit and mayorHeard and reasoned and specialClosedMeeting and ministerApproved and (councilMembers >= 1 and votesFor <= councilMembers and votesFor * 4 >= councilMembers * 3) and not indictmentCovers and not otherArrangement",
+  "requires": "councilFoundUnfit",
+  "examples": [
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilFoundUnfit": false,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": false,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": false,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": false,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": false,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 9,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 8,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 12,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 13,
+        "councilMembers": 12,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 0,
+        "councilMembers": 0,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilFoundUnfit": true,
+        "mayorHeard": true,
+        "reasoned": true,
+        "specialClosedMeeting": true,
+        "ministerApproved": true,
+        "votesFor": 1,
+        "councilMembers": 1,
+        "indictmentCovers": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

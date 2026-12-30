@@ -1,0 +1,150 @@
+{
+  "source": "R3085738L717:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא יתנה נותן שירותים פיננסיים מתן שירות פיננסי בקניית נכס או שירות אחר, ממנו או מאדם אחר.",
+  "effect": "The prohibition in §44(a) applies to this conditioning of a financial service.",
+  "limits": "Assumes the provider is a financial services provider (defined elsewhere in the law, not in this passage). Models the §44(b) exceptions as Bool facts: credit alongside financing a purchase or lease by the provider (1); deposit as a condition for credit from the same deposit-and-credit licensee (2); reasonable business link (2א), which needs notice to the supervisor and no objection within 90 days, approximated as a single supervisorObjected flag without modeling later objections; and ministerial exemptions with Finance Committee approval (3), taken as already granted when the fact is true. Does not decide what counts as a 'reasonable' business link or a 'service', or whether a condition exists in substance. Enforcement and sanctions are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "providerIsFinancialServiceProvider": "Bool",
+    "conditionsService": "Bool",
+    "purchaseFinancingCredit": "Bool",
+    "depositConditionForCredit": "Bool",
+    "businessLinkReasonable": "Bool",
+    "noticeToSupervisor": "Bool",
+    "supervisorObjected": "Bool",
+    "ministerExemption": "Bool"
+  },
+  "when": "providerIsFinancialServiceProvider and conditionsService and not purchaseFinancingCredit and not depositConditionForCredit and not (businessLinkReasonable and noticeToSupervisor and not supervisorObjected) and not ministerExemption",
+  "requires": "providerIsFinancialServiceProvider",
+  "examples": [
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": false,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": false,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": true,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": true,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": true,
+        "noticeToSupervisor": true,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": true,
+        "noticeToSupervisor": true,
+        "supervisorObjected": true,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": true,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": true,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerIsFinancialServiceProvider": true,
+        "conditionsService": true,
+        "purchaseFinancingCredit": false,
+        "depositConditionForCredit": false,
+        "businessLinkReasonable": false,
+        "noticeToSupervisor": false,
+        "supervisorObjected": false,
+        "ministerExemption": true
+      },
+      "supports": false
+    }
+  ]
+}

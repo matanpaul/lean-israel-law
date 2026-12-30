@@ -1,0 +1,63 @@
+{
+  "source": "R2996606L114:36bf0990a87e9a0659cf5745e725626893d91a7ea9a709ec68d5450a7bb57f9c",
+  "quote": "ניתנה החלטה שלא בפני בעל דין והגיש בעל דין בקשה לביטולה תוך 30 ימים מיום שהומצאה לו ההחלטה, רשאי בית המשפט, על פי צד אחד, לבטלה בתנאים שייראו לו בדבר הוצאות המשפט או ענינים אחרים",
+  "effect": "The court may cancel a decision given without a party present, on one party's application filed within 30 days of service of the decision.",
+  "limits": "'May' is discretionary: the rule makes cancellation available, it does not require it, and the conditions the court may attach (costs or other matters) are not modeled. 'Within 30 days' is counted from service of the decision to the party; the day-counting rules of §16A (service date as start, court recess periods counted unless the court orders otherwise) are not modeled, and daysSinceService is assumed to be a plain day count from service to filing. 'On one side's application' is read as allowing the court to act without hearing the other side; this is an interpretation. 'Decision given without a party present' is taken as a plain factual input. The second sentence (extending cancellation to other parties when a decision cannot logically be cancelled only as to the absent party) is omitted. Appeal deadlines under §16 and the procedural rules of §16A are outside this draft. A failed test leaves other grounds open.",
+  "facts": {
+    "decisionWithoutParty": "Bool",
+    "applicationFiled": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "decisionWithoutParty and applicationFiled and daysSinceService <= 30",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "decisionWithoutParty": true,
+        "applicationFiled": true,
+        "daysSinceService": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWithoutParty": true,
+        "applicationFiled": true,
+        "daysSinceService": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionWithoutParty": true,
+        "applicationFiled": true,
+        "daysSinceService": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWithoutParty": false,
+        "applicationFiled": true,
+        "daysSinceService": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionWithoutParty": true,
+        "applicationFiled": false,
+        "daysSinceService": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionWithoutParty": true,
+        "applicationFiled": true,
+        "daysSinceService": 45
+      },
+      "supports": false
+    }
+  ]
+}

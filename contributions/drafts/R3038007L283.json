@@ -1,0 +1,70 @@
+{
+  "source": "R3038007L283:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "תהיה חברת הביוב חייבת לספק לו את השירותים האמורים לפי הוראות חוק זה",
+  "effect": "The sewage company must supply conveyance and treatment services to the requesting provider.",
+  "limits": "Models the duty in §13ג(ב) only. The request must be made under §13ג(א), so the approvals it requires (council approval for a local authority; board approval for a company, plus council approval if held by one local authority) are collapsed into one Bool, requestApproved. The duty applies 'according to the provisions of this law', and council rules under §13ג(ד) may add terms that are not modeled. The pre-licence agreement proviso is modeled as preLicenseAgreementInForce: the company supplied the requester under a lawful agreement before its licence and the agreement is still in force. Not modeled: capacity or territorial limits, the deemed-request rule for associations of local authorities in §13ג(ה), and the meaning of 'sewage company' (חברת ביוב), which is defined elsewhere in the law. A failed test leaves other grounds open.",
+  "facts": {
+    "nonCompanyProvider": "Bool",
+    "targetIsSewageCompany": "Bool",
+    "requestApproved": "Bool",
+    "preLicenseAgreementInForce": "Bool"
+  },
+  "when": "targetIsSewageCompany and nonCompanyProvider and requestApproved and not preLicenseAgreementInForce",
+  "requires": "requestApproved",
+  "examples": [
+    {
+      "input": {
+        "nonCompanyProvider": true,
+        "targetIsSewageCompany": true,
+        "requestApproved": true,
+        "preLicenseAgreementInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonCompanyProvider": true,
+        "targetIsSewageCompany": true,
+        "requestApproved": false,
+        "preLicenseAgreementInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompanyProvider": true,
+        "targetIsSewageCompany": true,
+        "requestApproved": true,
+        "preLicenseAgreementInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompanyProvider": false,
+        "targetIsSewageCompany": true,
+        "requestApproved": true,
+        "preLicenseAgreementInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompanyProvider": true,
+        "targetIsSewageCompany": false,
+        "requestApproved": true,
+        "preLicenseAgreementInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompanyProvider": true,
+        "targetIsSewageCompany": true,
+        "requestApproved": false,
+        "preLicenseAgreementInForce": true
+      },
+      "supports": false
+    }
+  ]
+}

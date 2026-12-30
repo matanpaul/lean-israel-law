@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1577:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "יראו הודעה זו, בתום 45 הימים האמורים, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "A notice of intent is deemed a payment demand once 45 days pass without a request to argue.",
+  "limits": "Covers only the deeming clause of §92א7(ד). The quoted clause depends on the condition that the violator did not request to argue under §92א4 within 45 days of delivery of the notice of intent. That condition is a cross-reference and is modeled as the facts argumentsRequested and noticeOfIntentGiven. daysSinceNotice is assumed to count days from delivery of the notice. The reading that 'בתום 45 הימים' means the notice is deemed a demand when daysSinceNotice reaches 45 is an interpretation. Does not decide the amount (§92ז), the 30-day payment deadline (§92ו), appeals, the content of arguments, extensions, or whether the notice was validly delivered. A failed test leaves these open.",
+  "facts": {
+    "noticeOfIntentGiven": "Bool",
+    "argumentsRequested": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeOfIntentGiven and not argumentsRequested and daysSinceNotice >= 45",
+  "requires": "noticeOfIntentGiven",
+  "examples": [
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": false,
+        "daysSinceNotice": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": false,
+        "daysSinceNotice": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": false,
+        "daysSinceNotice": 46
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": true,
+        "daysSinceNotice": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": true,
+        "daysSinceNotice": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": false,
+        "argumentsRequested": false,
+        "daysSinceNotice": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentGiven": true,
+        "argumentsRequested": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}

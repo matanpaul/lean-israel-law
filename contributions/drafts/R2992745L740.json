@@ -1,0 +1,97 @@
+{
+  "source": "R2992745L740:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "שר הפנים, בהתייעצות עם שר הבטחון, רשאי לתת הוראות בכל הנוגע לסדרי הצבעתם של:",
+  "effect": "The Interior Minister may issue voting-arrangement instructions for this employee.",
+  "limits": "Models only the power to issue instructions, not their content. Treats the Defense Minister consultation as a checked fact, not as something whose result is verified. Merges category (1), IDF employees working in the designated areas, and category (2), other employees present in the designated areas, into one isEmployee fact. This ignores the difference between 'בתוך' and 'מתוך' in the two clauses and the requirement that category (1) workers be employed in those areas. Assumes 'עובדים אחרים' covers any employee, including non-IDF employees. Area designation by the Interior Minister is an external fact that is assumed to have happened. The instructions need not be published in Reshumot, so the rule gives no public notice; this is not modeled. Does not cover §84א1 (custody) or §84ג. Other election-law rules are not checked.",
+  "facts": {
+    "defenseMinisterConsulted": "Bool",
+    "areaDesignated": "Bool",
+    "inHeldTerritory": "Bool",
+    "presentOnElectionDay": "Bool",
+    "isEmployee": "Bool"
+  },
+  "when": "defenseMinisterConsulted and areaDesignated and inHeldTerritory and presentOnElectionDay and isEmployee",
+  "requires": "inHeldTerritory",
+  "examples": [
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": true,
+        "isEmployee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": false,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": true,
+        "isEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": false,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": true,
+        "isEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": false,
+        "presentOnElectionDay": true,
+        "isEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": false,
+        "isEmployee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": true,
+        "isEmployee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": false,
+        "isEmployee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defenseMinisterConsulted": true,
+        "areaDesignated": true,
+        "inHeldTerritory": true,
+        "presentOnElectionDay": true,
+        "isEmployee": false
+      },
+      "supports": false
+    }
+  ]
+}

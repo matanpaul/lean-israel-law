@@ -1,0 +1,70 @@
+{
+  "source": "R3099036L656:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "לא יעביר אדם לאחר שליטה בחברה שהוצא לגביה צו לפי [[סעיף 59ח]], לא ירכוש שליטה בחברה כאמור, ולא יחזיק בשליטה בה, אלא אם כן קיבל לכך אישור בכתב ומראש מאת השרים",
+  "effect": "Transferring control of a company under a section 59ח order, without prior written ministerial approval, is prohibited.",
+  "limits": "Covers only the transfer prong of the first sentence. The acquisition and holding prongs are not modeled. Assumes a section 59ח order was issued for the company and that the order does not exempt the company from this section. The ministers' approval standard and conditions are not modeled. 'Control' (שליטה) and 'transfer' are taken as defined elsewhere in the statute and are not checked here. Indirect transfers are not addressed. Sanctions and any relief for pre-order holdings under section 59י(ב) are outside this passage.",
+  "facts": {
+    "orderIssued": "Bool",
+    "exemptedByOrder": "Bool",
+    "controlTransferred": "Bool",
+    "priorWrittenApproval": "Bool"
+  },
+  "when": "orderIssued and not exemptedByOrder and controlTransferred and not priorWrittenApproval",
+  "requires": "orderIssued",
+  "examples": [
+    {
+      "input": {
+        "orderIssued": true,
+        "exemptedByOrder": false,
+        "controlTransferred": true,
+        "priorWrittenApproval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "exemptedByOrder": false,
+        "controlTransferred": true,
+        "priorWrittenApproval": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": false,
+        "exemptedByOrder": false,
+        "controlTransferred": true,
+        "priorWrittenApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "exemptedByOrder": true,
+        "controlTransferred": true,
+        "priorWrittenApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "exemptedByOrder": false,
+        "controlTransferred": false,
+        "priorWrittenApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "exemptedByOrder": false,
+        "controlTransferred": true,
+        "priorWrittenApproval": false
+      },
+      "supports": true
+    }
+  ]
+}

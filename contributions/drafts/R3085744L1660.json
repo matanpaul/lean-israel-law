@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L1660:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "על כל שקל מהיקף נכסים בניהול/בנאמנות עד 64,308,000 || 1/1,000 || 26,000",
+  "effect": "For a fund manager or trustee, a Part A violation with assets up to 64,308,000 NIS carries a sanction of at least 26,000 NIS.",
+  "limits": "Applies only where the sanction table is for a fund manager or trustee (the heading says לעניין מנהל קרן או נאמן); other entities fall under the separate table in section 2. Assumes sections 115 and 116 of the main law make this schedule applicable and that the Part A provision is violated, as those parts are not reproduced here. The passage labels 26,000 as the minimum sanction (סכום עיצום מזערי) but does not state how the minimum combines with the per-shekel rate; this draft reads it as a floor, which is an interpretation. Amounts are stated as correct for 2026 per the note at line 1657, so they may be indexed. Assets are read as NIS under management or in trust. Does not address the maximum, aggravating or mitigating factors, or the treatment of zero-asset cases beyond excluding them. A failed test leaves other sanction grounds open.",
+  "facts": {
+    "fundManagerOrTrustee": "Bool",
+    "partAViolation": "Bool",
+    "assets": "Nat"
+  },
+  "when": "fundManagerOrTrustee and partAViolation and assets > 0 and assets <= 64308000",
+  "requires": "assets > 0",
+  "examples": [
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": true,
+        "assets": 50000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": true,
+        "assets": 64308000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": true,
+        "assets": 64308001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": false,
+        "assets": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": false,
+        "partAViolation": true,
+        "assets": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": true,
+        "assets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundManagerOrTrustee": true,
+        "partAViolation": true,
+        "assets": 1000000
+      },
+      "supports": true
+    }
+  ]
+}

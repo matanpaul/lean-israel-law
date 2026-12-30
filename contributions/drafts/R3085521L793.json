@@ -1,0 +1,97 @@
+{
+  "source": "R3085521L793:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "כל קבוצת אנשים הרשומה בפנקס בוחרים של ישוב והמונה שני אחוזים לפחות ממספר בעלי זכות הבחירה בישוב, אך לא פחות מחמישה אנשים, רשאית להגיש רשימת מועמדים בבחירות לועד המקומי של אותו ישוב.",
+  "effect": "A group registered in the settlement's voter register, with at least 5 members and at least 2% of the settlement's eligible voters, may submit a candidate list for the local committee election.",
+  "limits": "Assumes both thresholds apply cumulatively: at least 2% of eligible voters and, separately, at least 5 people ('לא פחות מחמישה'). Uses exact comparison with no rounding rule, since the text gives none. eligibleVoters is taken as the number of persons entitled to vote in the settlement. The group is assumed to be registered as a group, with groupSize counting its members. Does not cover §100(b) (lists for representation), §100(c) (procedure under Chapter 15), §101 (extension of rules to representation and §91B/91C committees), candidate eligibility, deadlines, or validity of the list. Applies to the pinned revision 3085521 with amendments noted there (תשנ\"א-2, תשנ\"ז-2). Group members are counted among the eligible voters on this register. A positive group with zero eligible voters falls outside that model. A failed test leaves other grounds open. The input groupSize is part of eligibleVoters. A larger value is rejected as inconsistent.",
+  "facts": {
+    "groupRegistered": "Bool",
+    "localCommitteeElection": "Bool",
+    "groupSize": "Nat",
+    "eligibleVoters": "Nat"
+  },
+  "when": "groupRegistered and localCommitteeElection and groupSize >= 5 and groupSize * 100 >= eligibleVoters * 2 and groupSize <= eligibleVoters",
+  "requires": "groupSize > 0",
+  "examples": [
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 5,
+        "eligibleVoters": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 5,
+        "eligibleVoters": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 6,
+        "eligibleVoters": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 4,
+        "eligibleVoters": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupRegistered": false,
+        "localCommitteeElection": true,
+        "groupSize": 10,
+        "eligibleVoters": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": false,
+        "groupSize": 10,
+        "eligibleVoters": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 5,
+        "eligibleVoters": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 5,
+        "eligibleVoters": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groupRegistered": true,
+        "localCommitteeElection": true,
+        "groupSize": 5,
+        "eligibleVoters": 4
+      },
+      "supports": false
+    }
+  ]
+}

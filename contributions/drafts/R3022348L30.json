@@ -1,0 +1,55 @@
+{
+  "source": "R3022348L30:dcf8394904b47e4598c0fb42b393f029e28d55535a37bfbfe43a2bb3451d80c6",
+  "quote": "לא יפטר מעסיק עובד בשל היעדרותו מהעבודה או אי-ביצוע העבודה, מחמת הוראה שניתנה בשעת התקפה",
+  "effect": "A dismissal for absence caused by an attack instruction that prevented reporting is not permitted.",
+  "limits": "Covers only the attack-instruction ground in §2(א), under §9(ג) of the Civil Defense Law. Does not cover the special-state instruction ground under §9ד(א), the child-care rules in §2(ב) to (ב4), the 2(ג) regional-restriction rule, or the labor-contractor rules in §2(ד). Assumes an employer-employee relationship and that the instruction was actually given during an attack. Whether the instruction in fact prevented reporting is a factual question the facts must capture. The consequence in §2(ה) (dismissal void) is not modeled. The 'attackInstruction' fact is an external judgment about whether the instruction falls within §9(ג). Temporal applicability and the amendment history were not checked.",
+  "facts": {
+    "attackInstruction": "Bool",
+    "preventedReporting": "Bool",
+    "dismissalForAbsence": "Bool"
+  },
+  "when": "attackInstruction and preventedReporting and dismissalForAbsence",
+  "requires": "preventedReporting",
+  "examples": [
+    {
+      "input": {
+        "attackInstruction": true,
+        "preventedReporting": true,
+        "dismissalForAbsence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "attackInstruction": true,
+        "preventedReporting": true,
+        "dismissalForAbsence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attackInstruction": false,
+        "preventedReporting": true,
+        "dismissalForAbsence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attackInstruction": true,
+        "preventedReporting": false,
+        "dismissalForAbsence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "attackInstruction": false,
+        "preventedReporting": false,
+        "dismissalForAbsence": false
+      },
+      "supports": false
+    }
+  ]
+}

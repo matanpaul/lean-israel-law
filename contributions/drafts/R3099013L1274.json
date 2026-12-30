@@ -1,0 +1,88 @@
+{
+  "source": "R3099013L1274:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשאי רשם ההוצאה לפועל, לבקשת הזוכה, להורות בצו על הבאת החייב לפניו",
+  "effect": "The registrar may issue a bring order against the debtor at the creditor's request.",
+  "limits": "Permissive rule (רשאי): the registrar may, but need not, issue the order. The time and warning conditions are modeled as facts in when. The failure-to-appear fact combines three triggers: non-attendance at a bargaining hearing under §69יא(א), at a means examination under §67, or at a check before a bailiff examiner under §68א. Months are modeled as whole months, and the two-month period is counted from the earliest qualifying notice, which the model does not track separately. The warning is modeled as a Bool and does not capture the service method. Omitted: the 14-day postal notice before execution (§69יב(ב1)), police execution and the 24-hour rule (§69יב(ג)), release on bail (§69יב(ד)), and forfeiture of bail (§69יב(ה)). The effect does not cover the imprisonment rules in §70. Based on the Hebrew text in the pinned revision only.",
+  "facts": {
+    "debtorFailedToAppear": "Bool",
+    "creditorRequests": "Bool",
+    "debtorWarned": "Bool",
+    "monthsSinceNotice": "Nat"
+  },
+  "when": "debtorFailedToAppear and creditorRequests and debtorWarned and monthsSinceNotice >= 2",
+  "requires": "creditorRequests",
+  "examples": [
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": true,
+        "debtorWarned": true,
+        "monthsSinceNotice": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": true,
+        "debtorWarned": true,
+        "monthsSinceNotice": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": true,
+        "debtorWarned": true,
+        "monthsSinceNotice": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": false,
+        "debtorWarned": true,
+        "monthsSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": true,
+        "debtorWarned": false,
+        "monthsSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": false,
+        "creditorRequests": true,
+        "debtorWarned": true,
+        "monthsSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": true,
+        "creditorRequests": true,
+        "debtorWarned": true,
+        "monthsSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorFailedToAppear": false,
+        "creditorRequests": false,
+        "debtorWarned": false,
+        "monthsSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}

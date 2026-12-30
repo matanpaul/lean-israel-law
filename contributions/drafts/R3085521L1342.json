@@ -1,0 +1,42 @@
+{
+  "source": "R3085521L1342:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אלה בלבד רשאים להימצא בשעות ההצבעה במקום הקלפי",
+  "effect": "A person outside the listed categories may not be present at the polling station during voting hours.",
+  "limits": "Reads 'only' as a closed list of who may be present at the polling station during voting hours. Items 6, 8 and 9 depend on sections 180 and 138(ה), which are not modelled; whether someone meets them is a real-world fact supplied through listedCategory. Item 5 is deleted in the source and is ignored. Does not model the chairman's power under subsection (ב) to remove people, or the rule that a removed person returns only with the chairman's permission. Does not define the polling station boundary or the voting hours, and does not address brief or accidental presence. Assumes the person is not a committee member or secretary, who are listed under item 1. A failed test leaves other grounds open.",
+  "facts": {
+    "duringVotingHours": "Bool",
+    "listedCategory": "Bool"
+  },
+  "when": "duringVotingHours and not listedCategory",
+  "requires": "duringVotingHours",
+  "examples": [
+    {
+      "input": {
+        "duringVotingHours": true,
+        "listedCategory": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "duringVotingHours": true,
+        "listedCategory": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringVotingHours": false,
+        "listedCategory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "duringVotingHours": false,
+        "listedCategory": true
+      },
+      "supports": false
+    }
+  ]
+}

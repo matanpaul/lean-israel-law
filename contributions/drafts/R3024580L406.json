@@ -1,0 +1,71 @@
+{
+  "source": "R3024580L406:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "עד למינוי רשות חדשה כאמור בסעיף קטן (ב), תמשיך הרשות לפעול בהרכבה הקודם",
+  "effect": "After the authority is dissolved, it keeps acting in its prior composition until a new authority is appointed.",
+  "limits": "Applies only after a dissolution under §37ב(א) has been ordered; this rule does not decide whether the dissolution was validly ordered. The text says 'until appointment of a new authority', so it does not state an end date for the continuation; the 30-day period in §37ב(ב) is not treated as a cutoff for this rule. Says nothing about the scope of the old composition's powers after dissolution; other sections govern that. The count priorMembersInOffice is treated as members in office at the time of dissolution; how vacancies are counted is not addressed. newAuthorityAppointed is an external fact and is assumed to be true only when a new authority has been formed under §37ב(ב) and §22. The §40 carve-out in (א) concerns the chairman's dismissal and is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "dissolutionOrdered": "Bool",
+    "newAuthorityAppointed": "Bool",
+    "priorMembersInOffice": "Nat"
+  },
+  "when": "dissolutionOrdered and not newAuthorityAppointed and priorMembersInOffice > 0",
+  "requires": "priorMembersInOffice > 0",
+  "examples": [
+    {
+      "input": {
+        "dissolutionOrdered": true,
+        "newAuthorityAppointed": false,
+        "priorMembersInOffice": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dissolutionOrdered": true,
+        "newAuthorityAppointed": true,
+        "priorMembersInOffice": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dissolutionOrdered": false,
+        "newAuthorityAppointed": false,
+        "priorMembersInOffice": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dissolutionOrdered": true,
+        "newAuthorityAppointed": false,
+        "priorMembersInOffice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dissolutionOrdered": true,
+        "newAuthorityAppointed": false,
+        "priorMembersInOffice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dissolutionOrdered": false,
+        "newAuthorityAppointed": true,
+        "priorMembersInOffice": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dissolutionOrdered": true,
+        "newAuthorityAppointed": true,
+        "priorMembersInOffice": 0
+      },
+      "supports": false
+    }
+  ]
+}

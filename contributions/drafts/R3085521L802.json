@@ -1,0 +1,71 @@
+{
+  "source": "R3085521L802:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ועד מקומי ונציגות יתחילו לכהן ביום השביעי שלאחר יום פרסום ההודעה האמורה [[בסעיף 218]] בדבר תוצאות הבחירות",
+  "effect": "The elected local committee or representation has begun its term once seven days have passed since the election-results notice was published.",
+  "limits": "Assumes the day count treats the publication day as day 0, so day 7 is the first day of tenure. The notice referred to in §218 is taken as the results notice, and its content is not formalized. Omits §103 (five-year term), §104 (first meeting within 14 days), and the rule that the old body continues until the new one begins; the effect does not state when the old body's term ends. Assumes the body is one elected under this order, and does not cover the §91B/§91C variants or any other special election rule. Whether 'day seven' is counted from the day after publication is a reading choice. A failed test leaves other grounds open.",
+  "facts": {
+    "electionOrderApplies": "Bool",
+    "resultsNoticePublished": "Bool",
+    "daysSincePublication": "Nat"
+  },
+  "when": "electionOrderApplies and resultsNoticePublished and daysSincePublication >= 7",
+  "requires": "resultsNoticePublished",
+  "examples": [
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionOrderApplies": true,
+        "resultsNoticePublished": false,
+        "daysSincePublication": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionOrderApplies": false,
+        "resultsNoticePublished": true,
+        "daysSincePublication": 10
+      },
+      "supports": false
+    }
+  ]
+}

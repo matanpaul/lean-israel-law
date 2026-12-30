@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L2395:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מי שהוטל עליו אמצעי אכיפה על-תנאי, לא יופעל כלפיו אמצעי האכיפה, אלא אם כן קבע המותב או מותב אחר של הוועדה, כי הוא ביצע, בתוך תקופה שנקבעה בהחלטת המותב כאמור בסעיף קטן (א), אשר לא תעלה על שנתיים ממועד מתן ההחלטה, את אחת ההפרות שנקבעו בהחלטה",
+  "effect": "The conditional enforcement measure is not activated without a finding, within the period set in the decision, that a violation named in that decision was committed.",
+  "limits": "Covers only measures imposed under the conditional-order power in §52נח(א) for the violations in §52נג, §52נו or §52נז. Assumes the original order was validly made. The two-year cap is the statutory maximum, so the fact is in months. Does not decide what procedure a finding requires, whether a finding by a different panel counts as the same finding, or how an order that is only partly conditional (כולו או מקצתו) is split. Does not address appeals or any later proceedings. A failed test leaves other grounds open.",
+  "facts": {
+    "conditionalOrderImposed": "Bool",
+    "namedViolationFound": "Bool",
+    "periodMonths": "Nat"
+  },
+  "when": "conditionalOrderImposed and not namedViolationFound and periodMonths <= 24",
+  "requires": "periodMonths <= 24",
+  "examples": [
+    {
+      "input": {
+        "conditionalOrderImposed": true,
+        "namedViolationFound": false,
+        "periodMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalOrderImposed": true,
+        "namedViolationFound": true,
+        "periodMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalOrderImposed": false,
+        "namedViolationFound": false,
+        "periodMonths": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalOrderImposed": true,
+        "namedViolationFound": false,
+        "periodMonths": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalOrderImposed": true,
+        "namedViolationFound": false,
+        "periodMonths": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalOrderImposed": false,
+        "namedViolationFound": true,
+        "periodMonths": 24
+      },
+      "supports": false
+    }
+  ]
+}

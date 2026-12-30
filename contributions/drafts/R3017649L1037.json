@@ -1,0 +1,88 @@
+{
+  "source": "R3017649L1037:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "לממלא המקום יהיו כל הסמכויות של מנהל הרשות הממשלתית לפי חוק זה ולפי כל דין אחר",
+  "effect": "A qualified substitute appointed in place of a suspended Government Authority manager holds all the manager's powers.",
+  "limits": "Assumes the government suspended the manager and appointed the substitute by the procedure of §124יט, which is not reproduced here, so that procedure is an input (substituteAppointedByProcedure). The qualification conditions under §124כ are not reproduced, so substituteQualified is taken as given. The term cap (one year, modeled as termMonths <= 12) is read as a limit on the appointment; the passage does not state what happens to an appointment that exceeds it. The effect covers powers under this law and 'any other law' (כל דין אחר) but does not check whether another statute restricts those powers. Validity of the suspension itself, and any removal or appeal rules under §124כא, are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "governmentSuspendedManager": "Bool",
+    "substituteAppointedByProcedure": "Bool",
+    "substituteQualified": "Bool",
+    "termMonths": "Nat"
+  },
+  "when": "governmentSuspendedManager and substituteAppointedByProcedure and substituteQualified and termMonths > 0 and termMonths <= 12",
+  "requires": "substituteAppointedByProcedure",
+  "examples": [
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": false,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": false,
+        "substituteQualified": true,
+        "termMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": false,
+        "termMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governmentSuspendedManager": true,
+        "substituteAppointedByProcedure": true,
+        "substituteQualified": true,
+        "termMonths": 1
+      },
+      "supports": true
+    }
+  ]
+}

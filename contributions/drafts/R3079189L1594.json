@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L1594:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "העיצום הכספי ישולם בתוך 30 ימים מיום מסירת דרישת התשלום כאמור",
+  "effect": "A financial sanction paid within 30 days after delivery of the payment demand is paid on time.",
+  "limits": "Assumes the 30 days are counted from the date the payment demand is delivered (מיום מסירת דרישת התשלום), and that calendar days are meant. The delivery rules in §92א7 are not reproduced, so the facts assume delivery is already established. Does not decide whether the sanction was validly imposed, the amount due (§92ז), late-payment interest (§92ח), or collection (§92ט). An appeal under §92יב(א) does not by itself suspend payment (§92יב(ב)), and a court may order otherwise; this rule does not model suspension or the stay under §92י(ב). The rule concerns timeliness only, not whether payment is complete. A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "daysToPay": "Nat"
+  },
+  "when": "demandDelivered and daysToPay <= 30",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysToPay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysToPay": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysToPay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysToPay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysToPay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "daysToPay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "daysToPay": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "R2991092L1332:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "כל המחזיקים בניירות ערך של התאגיד למעט בעל השליטה, מנהל כללי, דירקטור, או תאגיד בשליטתם או בשליטת התאגיד המדווח",
+  "effect": "A director of the reporting company who holds its securities is not counted as a holder from the public.",
+  "limits": "Covers only the director exclusion in the definition of 'מחזיקים מן הציבור' in §50. The definition applies only within this chapter. Other exclusions (controlling shareholder, general manager, and companies controlled by them or by the reporting company) are not modeled. Assumes 'דירקטור' means a director of the reporting company itself, including external or independent directors (unresolved). Does not decide whether a former director still counts. Assumes the securities are securities of the reporting company. Does not model the separate counting of shares and convertible securities in §51. A failed test leaves other grounds open.",
+  "facts": {
+    "isDirectorOfCompany": "Bool",
+    "holdsCompanySecurities": "Bool"
+  },
+  "when": "isDirectorOfCompany and holdsCompanySecurities",
+  "requires": "holdsCompanySecurities",
+  "examples": [
+    {
+      "input": {
+        "isDirectorOfCompany": true,
+        "holdsCompanySecurities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirectorOfCompany": false,
+        "holdsCompanySecurities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOfCompany": true,
+        "holdsCompanySecurities": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOfCompany": false,
+        "holdsCompanySecurities": false
+      },
+      "supports": false
+    }
+  ]
+}

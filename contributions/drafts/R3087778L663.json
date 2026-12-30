@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L663:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "התחייבות עצמית לא תהיה מוגבלת בסכום, זולת אם בית המשפט הורה אחרת.",
+  "effect": "The applicant's personal undertaking is not capped in amount unless the court ordered otherwise.",
+  "limits": "Assumes §96 governs the interim-remedy request. Covers only the cap on the personal undertaking. Not modeled: the mandatory form (Form 7), the security deposit under subrule (ג), and the court's power to waive it. courtCapOrdered is a single Bool regardless of who ordered the cap or how it was expressed; whether a cap order must be express is unresolved. A failed test leaves other grounds open.",
+  "facts": {
+    "ruleApplies": "Bool",
+    "undertakingAttached": "Bool",
+    "courtCapOrdered": "Bool"
+  },
+  "when": "ruleApplies and undertakingAttached and not courtCapOrdered",
+  "requires": "undertakingAttached",
+  "examples": [
+    {
+      "input": {
+        "ruleApplies": true,
+        "undertakingAttached": true,
+        "courtCapOrdered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ruleApplies": true,
+        "undertakingAttached": true,
+        "courtCapOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleApplies": true,
+        "undertakingAttached": false,
+        "courtCapOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleApplies": false,
+        "undertakingAttached": true,
+        "courtCapOrdered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleApplies": true,
+        "undertakingAttached": false,
+        "courtCapOrdered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleApplies": false,
+        "undertakingAttached": false,
+        "courtCapOrdered": true
+      },
+      "supports": false
+    }
+  ]
+}

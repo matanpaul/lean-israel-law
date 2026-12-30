@@ -1,0 +1,56 @@
+{
+  "source": "R3037791L70:dffd408893b4652450f95795ce91dc96b80a3d658eef14670d948ad131284de5",
+  "quote": "לא הסתיימה - לא תבוא במניין התקופה שמיום כ\"ב בתשרי התשפ\"ד (7 באוקטובר 2023) עד יום כ\"ז באדר ב' התשפ\"ד (6 באפריל 2024)",
+  "effect": "The 7 Oct 2023 to 6 Apr 2024 window is not counted toward the limitation period of a non-real-estate claim that had not ended on the eve of the amendment.",
+  "limits": "Covers only subsection (א), for claims not concerning land (שאינו מקרקעין). Does not cover subsection (ב) (land claims), (ג) (claims that ended inside the window), or the court's discretion in (ד). Does not cover the extension to other statutes in (ה), which is not modeled. remainingDaysOnEve is a drafter-measured input: days left in the limitation period on the eve of the amendment (24 January 2024), where zero means the period had already ended or no period is left. The window dates and the amendment date 25.1.2024 are taken from the text as written. The rule does not say how the limitation end date is computed. Assumes the amendment is in force and no other tolling rule applies. A failed test would leave other tolling grounds open.",
+  "facts": {
+    "claimIsRealEstate": "Bool",
+    "remainingDaysOnEve": "Nat"
+  },
+  "when": "not claimIsRealEstate and remainingDaysOnEve > 0",
+  "requires": "remainingDaysOnEve > 0",
+  "examples": [
+    {
+      "input": {
+        "claimIsRealEstate": false,
+        "remainingDaysOnEve": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimIsRealEstate": true,
+        "remainingDaysOnEve": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimIsRealEstate": false,
+        "remainingDaysOnEve": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimIsRealEstate": false,
+        "remainingDaysOnEve": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimIsRealEstate": true,
+        "remainingDaysOnEve": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimIsRealEstate": false,
+        "remainingDaysOnEve": 365
+      },
+      "supports": true
+    }
+  ]
+}

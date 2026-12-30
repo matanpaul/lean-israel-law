@@ -1,0 +1,56 @@
+{
+  "source": "R3087778L87:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "בית המשפט המוסמך לדון בתביעה הכוללת כמה נתבעים הוא בית משפט המוסמך לדון נגד אחד מהם לפי תקנות משנה (א) או (ב).",
+  "effect": "The court is competent to hear a claim with several defendants.",
+  "limits": "Assumes the claim is governed by these regulations and that the court is determined under §7. The passage does not say how to decide whether a court is locally competent against a given defendant; that depends on applying §7(a) or (b) to that defendant, which the fact courtLocalForOne represents as an external input. Does not address §7(b)'s restriction for consumer claims (the defendant's place of business or residence only), which limits the courts available under (b), and treats that outcome as an input. Does not address §8 (Jerusalem fallback when no venue applies), venue fixed by other statutes, or agreements on venue beyond §7(a). Does not address joinder requirements or whether each defendant is properly joined. Does not decide which court hears the claim when several courts qualify. A failed test leaves other grounds of competence open.",
+  "facts": {
+    "defendants": "Nat",
+    "courtLocalForOne": "Bool"
+  },
+  "when": "defendants > 1 and courtLocalForOne",
+  "requires": "defendants > 1",
+  "examples": [
+    {
+      "input": {
+        "defendants": 2,
+        "courtLocalForOne": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defendants": 3,
+        "courtLocalForOne": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defendants": 2,
+        "courtLocalForOne": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendants": 4,
+        "courtLocalForOne": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendants": 1,
+        "courtLocalForOne": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendants": 1,
+        "courtLocalForOne": false
+      },
+      "supports": false
+    }
+  ]
+}

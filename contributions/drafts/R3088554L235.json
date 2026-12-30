@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L235:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לא יעשה אדם מכירה לציבור אלא על פי תשקיף שהרשות התירה את פרסומו.",
+  "effect": "A public sale without a prospectus whose publication the Authority permitted is not permitted under this subsection.",
+  "limits": "Covers sales (מכירה) only; offers (הצעה) under §15(א) are a separate rule that also allows a signed draft prospectus filed with the Authority, which this draft does not model. 'publicSale' is an input the rule does not define: whether a sale counts as public depends on §15א and §15ב and on regulations. exemptUnder15A is a single bundled Bool that stands in for the §15א carve-outs (private placements to investors within the regulation cap, bonus shares, court-ordered or insolvency allocations, general notices, underwriting talks, employee briefings, and the §15א(ב) investor exclusions). The investor cap is set by regulations and is not encoded here. §15ב carve-outs (employee compensation prospectuses and privatization) are not modeled. prospectusAuthorized assumes the Authority's permission to publish is already granted; timing and the form of permission are not modeled. Examples are fictional.",
+  "facts": {
+    "publicSale": "Bool",
+    "exemptUnder15A": "Bool",
+    "prospectusAuthorized": "Bool"
+  },
+  "when": "publicSale and not exemptUnder15A and not prospectusAuthorized",
+  "requires": "publicSale",
+  "examples": [
+    {
+      "input": {
+        "publicSale": true,
+        "exemptUnder15A": false,
+        "prospectusAuthorized": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicSale": true,
+        "exemptUnder15A": false,
+        "prospectusAuthorized": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicSale": true,
+        "exemptUnder15A": true,
+        "prospectusAuthorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicSale": false,
+        "exemptUnder15A": false,
+        "prospectusAuthorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicSale": false,
+        "exemptUnder15A": false,
+        "prospectusAuthorized": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicSale": true,
+        "exemptUnder15A": true,
+        "prospectusAuthorized": true
+      },
+      "supports": false
+    }
+  ]
+}

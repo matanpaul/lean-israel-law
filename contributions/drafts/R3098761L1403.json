@@ -1,0 +1,56 @@
+{
+  "source": "R3098761L1403:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "כאשר הסכום המצטבר שנזקף לזכותו עולה על 50 שקלים חדשים",
+  "effect": "Amounts paid on the debt are to be transferred to the creditor.",
+  "limits": "Covers only the 50-shekel threshold route in subsection (a). The alternative trigger of three months from payment, whichever comes first, is omitted, so a false result here does not mean no transfer happens. Subsection (b) is modelled only as a Bool: the creditor gave bank account details as referred to in section 75(d) of the law, which is not in the pinned passage, so the meaning of 'כאמור' is an unresolved reading. Assumes the amount is the cumulative sum credited to the creditor's account and that the nominal 50 shekel figure in the pinned text is current, without checking later amendments or indexation. Does not address multiple creditors under subsection (ג) of section 115 or any other rule on distribution.",
+  "facts": {
+    "creditedNIS": "Nat",
+    "bankDetailsGiven": "Bool"
+  },
+  "when": "creditedNIS > 50 and not bankDetailsGiven",
+  "requires": "creditedNIS > 0",
+  "examples": [
+    {
+      "input": {
+        "creditedNIS": 60,
+        "bankDetailsGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditedNIS": 50,
+        "bankDetailsGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditedNIS": 51,
+        "bankDetailsGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditedNIS": 200,
+        "bankDetailsGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditedNIS": 0,
+        "bankDetailsGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditedNIS": 10,
+        "bankDetailsGiven": true
+      },
+      "supports": false
+    }
+  ]
+}

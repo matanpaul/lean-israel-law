@@ -1,0 +1,175 @@
+{
+  "source": "R2970724L527:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "נשלחה הצהרה לפי [[סעיף 101]], רשאי בעל הבית, תוך שלושים יום מיום שנשלחה ההצהרה, לשלוח לדייר היוצא, בכתב ובדואר רשום, אחת התשובות האלה:\n: (1) שהוא מסכים להחזיר לעצמו את ההחזקה במושכר עד יום פלוני שלא יהא מוקדם מהיום שקבע הדייר היוצא בהצהרתו ולא מאוחר משלושה חדשים מיום שנשלחה ההצהרה, ושהוא מסכים לסכום דמי המפתח ולחלוקתם כמפורט בהצהרה;\n: (2) שהוא מסכים להחזיר לעצמו את ההחזקה כאמור בפסקה (1), אלא שחולק הוא על עצם זכותו של הדייר היוצא לדמי-מפתח, על סכום דמי-המפתח או על החלק שהדייר היוצא דורש לעצמו;\n: (3) שאין הוא מסכים להחזיר לעצמו את ההחזקה במושכר.",
+  "effect": "בעל הבית רשאי לשלוח את התשובה לדייר היוצא.",
+  "limits": "declarationSent מציין שנשלחה הצהרה של הדייר היוצא לפי סעיף 101. byLandlord מציין שהשולח הוא בעל הבית. inWriting מציין שהתשובה בכתב, ו-registeredMail שהיא נשלחת בדואר רשום. daysSinceDeclaration הוא מספר הימים שעברו מיום שנשלחה ההצהרה; יום המשלוח אינו נספר. התשובה: agreesFully הסכמה לפי פסקה (1), לרבות תנאי היום שבה; agreesDisputesShare הסכמה עם מחלוקת לפי פסקה (2); refusesPossession אי הסכמה לפי פסקה (3); די באחת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "declarationSent": "Bool",
+    "byLandlord": "Bool",
+    "inWriting": "Bool",
+    "registeredMail": "Bool",
+    "agreesFully": "Bool",
+    "agreesDisputesShare": "Bool",
+    "refusesPossession": "Bool",
+    "daysSinceDeclaration": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "declarationSent and byLandlord and inWriting and registeredMail and ((agreesFully or agreesDisputesShare or refusesPossession) and (daysSinceDeclaration <= 30)) and not otherArrangement",
+  "requires": "declarationSent",
+  "examples": [
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declarationSent": false,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": false,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": false,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": false,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": false,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": false,
+        "agreesDisputesShare": true,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": false,
+        "agreesDisputesShare": false,
+        "refusesPossession": true,
+        "daysSinceDeclaration": 30,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 31,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declarationSent": true,
+        "byLandlord": true,
+        "inWriting": true,
+        "registeredMail": true,
+        "agreesFully": true,
+        "agreesDisputesShare": false,
+        "refusesPossession": false,
+        "daysSinceDeclaration": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1327:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ראה השר כי עיריה אינה ממנה רואה חשבון או אינה מגישה דוחות כספיים במועדים או במתכונת הקבועים לפי [[סימן זה]], רשאי הוא לעשות אחד או יותר מאלה",
+  "effect": "The minister may appoint an auditor for the municipality.",
+  "limits": "Models only the power in clause (א)(1), and only when the minister has seen a failure. Assumes the municipality is an עיריה under the Ordinance and the minister's observation is established. The minister's choice is discretionary (רשאי), so the effect states a permission, not a duty. Timing and format requirements of the section (במועדים, במתכונת) are not modeled; reportsLateOrWrongFormat is an external judgment. Omitted: the minister's other powers in clauses (2) and (3), subsection (ב), and the rules for auditor appointment in §219א, which are referenced but not in this passage. Does not decide whether the appointment is lawful or what fee applies.",
+  "facts": {
+    "ministerSawFailure": "Bool",
+    "municipalityIsCity": "Bool",
+    "auditorNotAppointed": "Bool",
+    "reportsLateOrWrongFormat": "Bool"
+  },
+  "when": "ministerSawFailure and municipalityIsCity and (auditorNotAppointed or reportsLateOrWrongFormat)",
+  "requires": "ministerSawFailure and municipalityIsCity",
+  "examples": [
+    {
+      "input": {
+        "ministerSawFailure": true,
+        "municipalityIsCity": true,
+        "auditorNotAppointed": true,
+        "reportsLateOrWrongFormat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerSawFailure": true,
+        "municipalityIsCity": true,
+        "auditorNotAppointed": false,
+        "reportsLateOrWrongFormat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerSawFailure": true,
+        "municipalityIsCity": true,
+        "auditorNotAppointed": true,
+        "reportsLateOrWrongFormat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerSawFailure": false,
+        "municipalityIsCity": true,
+        "auditorNotAppointed": true,
+        "reportsLateOrWrongFormat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSawFailure": true,
+        "municipalityIsCity": false,
+        "auditorNotAppointed": true,
+        "reportsLateOrWrongFormat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSawFailure": true,
+        "municipalityIsCity": true,
+        "auditorNotAppointed": false,
+        "reportsLateOrWrongFormat": false
+      },
+      "supports": false
+    }
+  ]
+}

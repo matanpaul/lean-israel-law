@@ -1,0 +1,70 @@
+{
+  "source": "R3079007L379:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "התקיימו ברואה חשבון או בעורך דין שמועסק על ידי חברה או שותפות הוראות [[סעיף 19ז(א)]], ויש לו השפעה של ממש על השירות שהחברה או השותפות אמורים לתת ללשכה כרואה חשבון מבקר או כיועץ המשפטי שלה, לא ייתן אותו אדם כל שירות במסגרת פעילותה של החברה או השותפות כרואה החשבון המבקר או כיועץ המשפטי של הלשכה, ויחולו עליו הוראות גם [[סעיפים 19ח]] [[ו-19ט]], בשינויים המחויבים.",
+  "effect": "The employee may not provide any service through the firm as the bar's auditor or legal adviser.",
+  "limits": "Section 19ז(א) is not quoted or modeled; its conditions enter only as the Bool fact section19zAMet. 'Real influence' (השפעה של ממש) is an external judgment, taken as the Bool fact realInfluence; the passage gives no test. The passage says sections 19ח and 19ט apply with necessary changes; those rules are not modeled, so this draft only captures the service ban. The text covers an employee (שמועסק); partners and shareholders are not addressed by this line. Does not model whether the ban is permanent or ends with the employment. Assumes the firm is the bar's auditor or legal adviser (firmIsBarCounsel). A failed test leaves other grounds open.",
+  "facts": {
+    "employedByFirm": "Bool",
+    "section19zAMet": "Bool",
+    "realInfluence": "Bool",
+    "firmIsBarCounsel": "Bool"
+  },
+  "when": "employedByFirm and section19zAMet and realInfluence and firmIsBarCounsel",
+  "requires": "employedByFirm",
+  "examples": [
+    {
+      "input": {
+        "employedByFirm": true,
+        "section19zAMet": true,
+        "realInfluence": true,
+        "firmIsBarCounsel": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByFirm": false,
+        "section19zAMet": true,
+        "realInfluence": true,
+        "firmIsBarCounsel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByFirm": true,
+        "section19zAMet": false,
+        "realInfluence": true,
+        "firmIsBarCounsel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByFirm": true,
+        "section19zAMet": true,
+        "realInfluence": false,
+        "firmIsBarCounsel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByFirm": true,
+        "section19zAMet": true,
+        "realInfluence": true,
+        "firmIsBarCounsel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByFirm": false,
+        "section19zAMet": false,
+        "realInfluence": false,
+        "firmIsBarCounsel": false
+      },
+      "supports": false
+    }
+  ]
+}

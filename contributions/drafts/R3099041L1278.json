@@ -1,0 +1,139 @@
+{
+  "source": "R3099041L1278:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מתכנן המחוז יסיים את בדיקת התכנית וימסור בכתב את הערותיו בתוך שלושים ימים מיום שהתכנית הועברה לועדה המחוזית",
+  "effect": "The district planner completed the preliminary review and delivered written comments within the time set by §62ב(א), including any extension under §62ב(ד).",
+  "limits": "Covers the first review of a plan within the district committee's authority that was transferred under §62(ב) or (ג). daysFromTransferToComments is the number of days from the transfer until both the review was finished and the written comments were delivered. Day 30 is treated as in time, and day 60 where the chair extended. Statutory rules for counting days are not modeled. chairExtendedForExpertOpinion means the chair validly granted the 30-day extension in (ד) after being persuaded that preparing an expert opinion would prevent completion in time. Whether the extension must be granted before the first 30 days end is left open. (ד) speaks of extending the time for submitting comments, and this draft reads it as covering completion of the review too. A plan returned for correction under (ב) starts a new 30-day review from its resubmission and is outside this rule. Also omitted: the same review by the local committee's engineer under (ה), the separate decision deadlines in §85(ב)(1), which the extension does not lengthen, and the consequence of a late review.",
+  "facts": {
+    "transferredUnderSection62": "Bool",
+    "returnedForCorrection": "Bool",
+    "reviewCompleted": "Bool",
+    "writtenCommentsDelivered": "Bool",
+    "chairExtendedForExpertOpinion": "Bool",
+    "daysFromTransferToComments": "Nat"
+  },
+  "when": "transferredUnderSection62 and not returnedForCorrection and reviewCompleted and writtenCommentsDelivered and (daysFromTransferToComments <= 30 or (chairExtendedForExpertOpinion and daysFromTransferToComments <= 60))",
+  "requires": "daysFromTransferToComments <= 60 and writtenCommentsDelivered",
+  "examples": [
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": true,
+        "daysFromTransferToComments": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": true,
+        "daysFromTransferToComments": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": true,
+        "daysFromTransferToComments": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": false,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": false,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": true,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": false,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": false,
+        "daysFromTransferToComments": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredUnderSection62": true,
+        "returnedForCorrection": false,
+        "reviewCompleted": true,
+        "writtenCommentsDelivered": true,
+        "chairExtendedForExpertOpinion": true,
+        "daysFromTransferToComments": 20
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R2970724L756:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "יראוהו כדייר של הנכס לאחר שבוטל צו התפיסה, אם לא קיבל פיצויים בשל התפיסה או מקום אלטרנטיבי בהתאם",
+  "effect": "After the seizure order is cancelled, the person is treated as the tenant of the property.",
+  "limits": "Covers only subsection (א) of §159, not subsection (ב) on the Tenancy Tribunal. 'Would have been a tenant under this law' is an external input: it depends on the definitions and tenancy rules of the Protection of Tenants Law, which are not modeled here. 'Seized under a seizure order' is taken to mean a seizure order under the 1950 emergency regulations for state institutions' housing in Jerusalem, which the passage names but does not reproduce. The condition 'did not receive compensation or an alternative place' is read as no compensation and no alternative place at all; partial compensation is not resolved by the text. The passage does not say what rights or duties follow from the deemed status, nor how the deemed status interacts with a tenancy that ended during the seizure. Timing of cancellation is taken as given. A failed test would leave other readings open.",
+  "facts": {
+    "seizedUnderEmergencyOrder": "Bool",
+    "wouldBeProtectedTenant": "Bool",
+    "orderCancelled": "Bool",
+    "compensationOrAlternative": "Bool"
+  },
+  "when": "seizedUnderEmergencyOrder and wouldBeProtectedTenant and orderCancelled and not compensationOrAlternative",
+  "requires": "seizedUnderEmergencyOrder and orderCancelled",
+  "examples": [
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": true,
+        "wouldBeProtectedTenant": true,
+        "orderCancelled": true,
+        "compensationOrAlternative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": true,
+        "wouldBeProtectedTenant": false,
+        "orderCancelled": true,
+        "compensationOrAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": false,
+        "wouldBeProtectedTenant": true,
+        "orderCancelled": true,
+        "compensationOrAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": true,
+        "wouldBeProtectedTenant": true,
+        "orderCancelled": false,
+        "compensationOrAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": true,
+        "wouldBeProtectedTenant": true,
+        "orderCancelled": true,
+        "compensationOrAlternative": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderEmergencyOrder": false,
+        "wouldBeProtectedTenant": false,
+        "orderCancelled": false,
+        "compensationOrAlternative": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L2245:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הוגשו נגדו כתב אישום או קובלנה, או שנפתח לגביו הליך אכיפה מינהלי לפי [[סימן ב']], בשל עבירה או הפרה, לפי העניין, כאמור בפסקה (1), וטרם ניתנו פסק דין סופי או החלטה סופית באותו עניין",
+  "effect": "A candidate with a pending charge, complaint, or administrative enforcement proceeding for a qualifying offense or violation cannot be appointed to the committee.",
+  "limits": "Covers only the pending-case disqualification in paragraph (2). Assumes the offense or violation is of the kind described in paragraph (1), which the facts take as given; the rule does not define how that judgment is made. Ignores the separate disqualifications in paragraphs (1) and (3) and the declaration requirement in subsection (ב). Does not cover removal from office under §52לה. 'Enforcement proceeding under Chapter B' is treated as an opened administrative enforcement proceeding; the exact opening step is not modeled. The effect ends once a final judgment or final decision is given. A failed test leaves other grounds open.",
+  "facts": {
+    "offenseOfPar1Kind": "Bool",
+    "chargeOrComplaintFiled": "Bool",
+    "adminProceedingOpened": "Bool",
+    "finalDecisionGiven": "Bool"
+  },
+  "when": "offenseOfPar1Kind and (chargeOrComplaintFiled or adminProceedingOpened) and not finalDecisionGiven",
+  "requires": "chargeOrComplaintFiled or adminProceedingOpened",
+  "examples": [
+    {
+      "input": {
+        "offenseOfPar1Kind": true,
+        "chargeOrComplaintFiled": true,
+        "adminProceedingOpened": false,
+        "finalDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": true,
+        "chargeOrComplaintFiled": false,
+        "adminProceedingOpened": true,
+        "finalDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": true,
+        "chargeOrComplaintFiled": true,
+        "adminProceedingOpened": true,
+        "finalDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": false,
+        "chargeOrComplaintFiled": true,
+        "adminProceedingOpened": false,
+        "finalDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": true,
+        "chargeOrComplaintFiled": false,
+        "adminProceedingOpened": false,
+        "finalDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": true,
+        "chargeOrComplaintFiled": true,
+        "adminProceedingOpened": false,
+        "finalDecisionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenseOfPar1Kind": false,
+        "chargeOrComplaintFiled": false,
+        "adminProceedingOpened": true,
+        "finalDecisionGiven": false
+      },
+      "supports": false
+    }
+  ]
+}

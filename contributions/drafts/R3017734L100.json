@@ -1,0 +1,63 @@
+{
+  "source": "R3017734L100:c6f78fe825cf52b84a9089e8b562bb95f39459ac8a70c3c6eae64c8e99454697",
+  "quote": "חזקה היא כי נושא משרה בתאגיד הפר חובתו לפי סעיף קטן (א), אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו.",
+  "effect": "The officer is presumed to have breached the duty to supervise and prevent offences.",
+  "limits": "Rebuttable presumption: it applies only when the officer does not prove he did everything possible to fulfil the duty. Applies only to an offence under section 11 committed by the corporation or by its employee, not to other offences. Assumes the officer meets the definition of נושא משרה in subsection (א) (active manager, non-limited partner, or officer responsible for the relevant area); the facts take that as given, coded as 1 for yes and 0 for no. Does not analyse what 'כל שניתן' requires, the standard of proof for the rebuttal, or the content of the duty in subsection (א). Does not establish guilt or the penalty under subsection (א) (doubled fine). Does not address the exemptions in section 11ו (state, security activity, nuclear facilities), which are assumed not to apply. A court still applies the presumption; this formalization records only the presumption's conditions.",
+  "facts": {
+    "isOfficer": "Nat",
+    "offenceByCorpOrEmployee": "Bool",
+    "officerProvedAllPossible": "Bool"
+  },
+  "when": "isOfficer == 1 and offenceByCorpOrEmployee and not officerProvedAllPossible",
+  "requires": "isOfficer == 1",
+  "examples": [
+    {
+      "input": {
+        "isOfficer": 1,
+        "offenceByCorpOrEmployee": true,
+        "officerProvedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOfficer": 1,
+        "offenceByCorpOrEmployee": true,
+        "officerProvedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOfficer": 1,
+        "offenceByCorpOrEmployee": false,
+        "officerProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOfficer": 0,
+        "offenceByCorpOrEmployee": true,
+        "officerProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOfficer": 1,
+        "offenceByCorpOrEmployee": false,
+        "officerProvedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOfficer": 0,
+        "offenceByCorpOrEmployee": false,
+        "officerProvedAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}

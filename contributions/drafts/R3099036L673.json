@@ -1,0 +1,71 @@
+{
+  "source": "R3099036L673:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "הודיע המשקיף כאמור בסעיף קטן (ה), לא תהא החברה רשאית לקבל את ההחלטה במשך עשרה ימים מיום הודעת המשקיף, ואם התקבלה לא יהיה לה תוקף.",
+  "effect": "A decision the company adopts within ten days of the observer's notice, where that notice was given under subsection (ה) about the decision, has no effect.",
+  "limits": "Covers only the ten-day window in subsection (ו) and only decisions the observer flagged under subsection (ה) as contrary to an order under §59ח. Assumes an observer was appointed under §59יא(א) through an order under §59ח, and that the observer gave a valid notice. Counting of the ten days is unresolved: the draft treats day 10 as inside the window ('במשך'), and the start day is assumed to be the day of notice. Says nothing about decisions after the window, which subsection (ז) addresses through the ministers' notice. Does not decide how 'no effect' applies to acts taken in reliance on the decision. Does not address any special rule in other laws or the company's articles. A failed test leaves other grounds open.",
+  "facts": {
+    "flaggedByObserver": "Bool",
+    "decisionAdopted": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "flaggedByObserver and decisionAdopted and daysSinceNotice <= 10",
+  "requires": "flaggedByObserver",
+  "examples": [
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": true,
+        "daysSinceNotice": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": true,
+        "daysSinceNotice": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": true,
+        "daysSinceNotice": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": true,
+        "daysSinceNotice": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flaggedByObserver": true,
+        "decisionAdopted": false,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "flaggedByObserver": false,
+        "decisionAdopted": true,
+        "daysSinceNotice": 3
+      },
+      "supports": false
+    }
+  ]
+}

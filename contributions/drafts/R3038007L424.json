@@ -1,0 +1,79 @@
+{
+  "source": "R3038007L424:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "אין באי הסכמה על השווי או בהגשת ערר, לפי סעיפים קטנים (ד) או (ה), כדי למנוע מתן רישיון לחברה האחרת או לעכב את העברת הנכסים, זולת אם בית הדין למים הורה אחרת מטעמים מיוחדים.",
+  "effect": "A value dispute or an appeal alone does not block granting the other company a license or delay the asset transfer.",
+  "limits": "Covers only the rule in subsection (ו). Assumes the dispute or appeal arises under subsection (ד) or (ה), which presupposes a Minister's determination under subsection (ג) or (ד). licenseEnded stands for the triggers in the lead-in of (א) to (ג): license cancelled, limited, expired without renewal, or a receiver, liquidator or temporary liquidator appointed. waterCourtOverride stands for an order of the water court that decides otherwise for special reasons; the phrase special reasons is not defined in the passage and is not evaluated here. The rule does not decide the merits of any value dispute or appeal. Ignores the Council rules under subsection (ד1), the time limit in (ה), and any other conditions that may apply. Reads 'prevent' and 'delay' as blocking or postponing the step; partial suspension is not addressed.",
+  "facts": {
+    "licenseEnded": "Bool",
+    "valueDisputed": "Bool",
+    "appealFiled": "Bool",
+    "waterCourtOverride": "Bool"
+  },
+  "when": "licenseEnded and (valueDisputed or appealFiled) and not waterCourtOverride",
+  "requires": "licenseEnded",
+  "examples": [
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": true,
+        "appealFiled": false,
+        "waterCourtOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": false,
+        "appealFiled": true,
+        "waterCourtOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": false,
+        "appealFiled": false,
+        "waterCourtOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": true,
+        "appealFiled": false,
+        "waterCourtOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": false,
+        "valueDisputed": true,
+        "appealFiled": true,
+        "waterCourtOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": true,
+        "appealFiled": true,
+        "waterCourtOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseEnded": true,
+        "valueDisputed": false,
+        "appealFiled": false,
+        "waterCourtOverride": true
+      },
+      "supports": false
+    }
+  ]
+}

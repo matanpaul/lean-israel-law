@@ -1,0 +1,71 @@
+{
+  "source": "R3099028L1606:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "הרוצה לסלול דרך או לשנותה ימסור על כך הודעה בכתב, שלושים ימים לפחות לפני תחילת העבודה, לספק המורשה שרשת הבזק שבאמצעותה הוא נותן שירות בזק פרוסה באזור שבו תבוצע העבודה לפי ההודעה, בצירוף תכנית מפורטת של העבודה; אם לא נתן הודעה כאמור ישא בכל ההוצאות שנגרמו כתוצאה מכך לספק המורשה.",
+  "effect": "The road builder bears the licensed provider's resulting costs when no timely written notice was given.",
+  "limits": "Assumes the builder is laying or altering a road and the provider's network serves the area of the work. Treats a notice given fewer than 30 days before work starts, or not in writing, as no timely notice; this is a reading of 'לא נתן הודעה כאמור'. Assumes 'at least 30 days' means calendar days and that costs were caused by the missing notice. Not modeled: the duty to send notice to the minister when the provider is unknown (§25(א)(2)); the detailed-plan requirement; the provider's duty in §25(ב) to remove and relocate equipment; the court's power in §25(ג) to split removal costs for lawful installations, which concerns a different cost rule; the amount of costs. The text is as pinned at this revision, including the amendment tag.",
+  "facts": {
+    "roadWork": "Bool",
+    "writtenNoticeDays": "Nat",
+    "providerCostsCaused": "Bool"
+  },
+  "when": "roadWork and writtenNoticeDays < 30 and providerCostsCaused",
+  "requires": "roadWork",
+  "examples": [
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 30,
+        "providerCostsCaused": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 29,
+        "providerCostsCaused": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 0,
+        "providerCostsCaused": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 0,
+        "providerCostsCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadWork": false,
+        "writtenNoticeDays": 0,
+        "providerCostsCaused": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 45,
+        "providerCostsCaused": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadWork": true,
+        "writtenNoticeDays": 10,
+        "providerCostsCaused": false
+      },
+      "supports": false
+    }
+  ]
+}

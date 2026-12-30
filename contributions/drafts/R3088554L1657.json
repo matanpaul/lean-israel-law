@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L1657:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "בהון החברה יהיה סוג מניות אחד בלבד, המקנה זכויות הצבעה שוות ביחס לערכן הנקוב",
+  "effect": "The exchange may not register these shares for trading at first listing when the company's capital has more than one share class, not counting special state shares.",
+  "limits": "Models only the first-listing condition in §46ב(א)(1), which is a bar on registration unless the exchange has seen the conditions secured. Counts share classes, not holders. Treats special state shares (מניות מדינה מיוחדות) as excluded from the count, as the text says the condition does not apply to them. Treats a preferred class (מניות בכורה) present at first listing as counting toward the limit, since the one-year allowance in the same paragraph runs from listing. Does not test whether the single class gives equal votes per nominal value. Assumes the exclusion in §46ב(א1) for listings under chapter 5א3 is modeled by the exchangeListingRule fact, and that the Hebrew text of the pinned revision is current. Does not cover second listings of registered companies (§46ב(א)(2)), §46ג, the exchange's evidentiary judgment about securing conditions, or the government decision that defines special state shares.",
+  "facts": {
+    "firstListing": "Bool",
+    "exchangeListingRule": "Bool",
+    "otherNonStateClasses": "Nat"
+  },
+  "when": "firstListing and not exchangeListingRule and otherNonStateClasses > 1",
+  "requires": "otherNonStateClasses > 0",
+  "examples": [
+    {
+      "input": {
+        "firstListing": true,
+        "exchangeListingRule": false,
+        "otherNonStateClasses": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstListing": true,
+        "exchangeListingRule": false,
+        "otherNonStateClasses": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstListing": true,
+        "exchangeListingRule": false,
+        "otherNonStateClasses": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstListing": false,
+        "exchangeListingRule": false,
+        "otherNonStateClasses": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstListing": true,
+        "exchangeListingRule": true,
+        "otherNonStateClasses": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstListing": true,
+        "exchangeListingRule": false,
+        "otherNonStateClasses": 0
+      },
+      "supports": false
+    }
+  ]
+}

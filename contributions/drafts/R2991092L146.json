@@ -1,0 +1,70 @@
+{
+  "source": "R2991092L146:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "חתימה של נותן התעודה בציון שמו ותאריך החתימה",
+  "effect": "The certificate, as included in the report, fails the signature requirement of this regulation.",
+  "limits": "Assumes the report is subject to these regulations and the certificate is one that is included in the report under §5ב(א). exemptCategory is a single flag for the exemptions in §5ב(ד)(1) to (4), and the mapping of a real certificate to those categories is a factual judgment. Valuation certificates are excluded from the conclusion because §5ב(ה) says 'notwithstanding this regulation' and refers to other rules, so it is unresolved whether this signature requirement still applies to them. The draft does not address §5ב(א)(2) to (4), (ב), or (ג), and does not check whether electronic signatures count as a signature. Nothing here decides whether the signature is valid under other law. A failed test leaves other grounds open.",
+  "facts": {
+    "certIncluded": "Bool",
+    "exemptCategory": "Bool",
+    "valuationCert": "Bool",
+    "signatureWithNameDate": "Bool"
+  },
+  "when": "certIncluded and not exemptCategory and not valuationCert and not signatureWithNameDate",
+  "requires": "certIncluded",
+  "examples": [
+    {
+      "input": {
+        "certIncluded": true,
+        "exemptCategory": false,
+        "valuationCert": false,
+        "signatureWithNameDate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certIncluded": true,
+        "exemptCategory": false,
+        "valuationCert": false,
+        "signatureWithNameDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certIncluded": false,
+        "exemptCategory": false,
+        "valuationCert": false,
+        "signatureWithNameDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certIncluded": true,
+        "exemptCategory": true,
+        "valuationCert": false,
+        "signatureWithNameDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certIncluded": true,
+        "exemptCategory": false,
+        "valuationCert": true,
+        "signatureWithNameDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certIncluded": true,
+        "exemptCategory": true,
+        "valuationCert": true,
+        "signatureWithNameDate": true
+      },
+      "supports": false
+    }
+  ]
+}

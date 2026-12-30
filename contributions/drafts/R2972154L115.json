@@ -1,0 +1,79 @@
+{
+  "source": "R2972154L115:9aeb593363e620a6e243e1eb7609203865e91926f72cf875109797035f1ca0eb",
+  "quote": "עותר רשאי, בתוך חמישה עשר ימים מיום שהומצא לו כתב התשובה של משיב, לדרוש ממנו בכתב מידע או מסמכים",
+  "effect": "The petitioner's written demand for further details is timely under §11(a).",
+  "limits": "Covers only the time limit in §11(a) for a petitioner's written demand on the respondent. Assumes the demand seeks information or documents to clarify or complete reasons in fact or law raised in the answer or related to them. The 15-day period is counted from service of the answer; the text does not set counting rules or service rules, which are assumed to be determined elsewhere. Does not decide whether the demanded details are necessary for the ruling (§11(d)), whether a privilege or reservation applies (§13), or whether the respondent's demand under §11(b) is timely. A failed test leaves other grounds open.",
+  "facts": {
+    "isPetitioner": "Bool",
+    "answerServed": "Bool",
+    "demandInWriting": "Bool",
+    "daysSinceAnswerServed": "Nat"
+  },
+  "when": "isPetitioner and answerServed and demandInWriting and daysSinceAnswerServed <= 15",
+  "requires": "answerServed",
+  "examples": [
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": true,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": true,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": true,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPetitioner": false,
+        "answerServed": true,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": true,
+        "demandInWriting": false,
+        "daysSinceAnswerServed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": false,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPetitioner": true,
+        "answerServed": true,
+        "demandInWriting": true,
+        "daysSinceAnswerServed": 0
+      },
+      "supports": true
+    }
+  ]
+}

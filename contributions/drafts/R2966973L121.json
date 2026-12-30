@@ -1,0 +1,79 @@
+{
+  "source": "R2966973L121:9c2de35e22cd11151e2c8e7e993899aaf64dd2c1ce103ccb377454698b4cc6ea",
+  "quote": "לא יפתח אדם ולא יקיים מוסד, ולא יפרסם פתיחתו או קיומו, אם המוסד לא הוכר לפי [[סעיף 9]] והוא מעניק, או מבטיח להעניק, תואר אקדמי או נקודות זכות לקראת תואר אקדמי, אלא אם ניתנה למוסד תעודת היתר מאת המועצה (להלן - היתר).",
+  "effect": "Opening or operating this institution without a Council permit is prohibited.",
+  "limits": "Models only the opening or operating prohibition, not the separate ban on publishing the opening or operation. Assumes the institution is not recognized under section 9 and that the actor is the one opening or operating it. Branches, subsidiaries, and other forms counted under subsection (ב) are assumed to be already reflected in the facts. Does not model the college exception in subsection (ג), which uses Council approval under rules, so the rule should not be applied to such institutions with this draft. Assumes 'promisesDegrees' already covers granting or promising academic degrees or credit points toward them. Does not model permit validity or expiry under section 21ג, or penalties. A failed test leaves other grounds open.",
+  "facts": {
+    "opensOrOperates": "Bool",
+    "recognizedUnderS9": "Bool",
+    "promisesDegrees": "Bool",
+    "hasPermit": "Bool"
+  },
+  "when": "opensOrOperates and not recognizedUnderS9 and promisesDegrees and not hasPermit",
+  "requires": "opensOrOperates",
+  "examples": [
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": false,
+        "promisesDegrees": true,
+        "hasPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": true,
+        "promisesDegrees": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": false,
+        "promisesDegrees": false,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": false,
+        "promisesDegrees": true,
+        "hasPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "opensOrOperates": false,
+        "recognizedUnderS9": false,
+        "promisesDegrees": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": false,
+        "promisesDegrees": true,
+        "hasPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "opensOrOperates": true,
+        "recognizedUnderS9": false,
+        "promisesDegrees": false,
+        "hasPermit": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R2991092L678:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "היה שיעור השינוי המצטבר של הערך הנקוב של המניות שנוספו או שנגרעו ממרשם בעלי המניות פחות מ-1% מסך הערך הנקוב של כלל המניות הכלולות במרשם, ידווח השינוי, אחת לחודש, בדוח שיוגש ביום המסחר השני בחודש.",
+  "effect": "The register change is reported monthly, in a report filed on the second trading day of the month.",
+  "limits": "Applies only when the cumulative nominal value of shares added or removed is under 1% of the total nominal value of all shares in the register, which overrides the default rule in §31ה(א). The passage does not define the cumulative period, so the test assumes the caller has already aggregated the changes correctly. Does not say how to report a change occurring late in a month, or what counts as a trading day, which is left to other rules. Assumes the register total is measured as stated and that no other reporting rule displaces this one. Amendments listed in the heading (תשס\"ג, תשע\"א) were not checked against the current text. A failed test leaves the change under §31ה(א).",
+  "facts": {
+    "registerChanged": "Bool",
+    "changedNominalValue": "Nat",
+    "totalNominalValue": "Nat"
+  },
+  "when": "registerChanged and changedNominalValue * 100 < totalNominalValue",
+  "requires": "totalNominalValue > 0",
+  "examples": [
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 5,
+        "totalNominalValue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 10,
+        "totalNominalValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 11,
+        "totalNominalValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 9,
+        "totalNominalValue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registerChanged": false,
+        "changedNominalValue": 0,
+        "totalNominalValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 0,
+        "totalNominalValue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 1,
+        "totalNominalValue": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registerChanged": true,
+        "changedNominalValue": 1,
+        "totalNominalValue": 100
+      },
+      "supports": false
+    }
+  ]
+}

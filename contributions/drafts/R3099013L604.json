@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L604:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "סולק החוב הפסוק",
+  "effect": "The registrar must cancel the attachment of movables once the adjudicated debt is fully paid.",
+  "limits": "Formalizes only the full-payment route of §32. The second route, where the manager sold part of the attached movables and the proceeds covered the debt, is omitted, so the draft does not support cancellation on that route. The draft treats full payment as paid amount >= adjudicated debt and ignores whether execution costs, fees or interest are part of the debt; this reading is unresolved. Assumes the attachment is of movables under chapter ב, not real property under chapter ג. Does not model the return of movables to the debtor or the termination of the trustee's appointment, which the same sentence also requires. A failed test leaves other grounds open.",
+  "facts": {
+    "movablesAttached": "Bool",
+    "paidAmount": "Nat",
+    "judgmentDebt": "Nat"
+  },
+  "when": "movablesAttached and paidAmount >= judgmentDebt and judgmentDebt > 0",
+  "requires": "judgmentDebt > 0",
+  "examples": [
+    {
+      "input": {
+        "movablesAttached": true,
+        "paidAmount": 100,
+        "judgmentDebt": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movablesAttached": true,
+        "paidAmount": 99,
+        "judgmentDebt": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movablesAttached": true,
+        "paidAmount": 150,
+        "judgmentDebt": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "movablesAttached": false,
+        "paidAmount": 100,
+        "judgmentDebt": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movablesAttached": true,
+        "paidAmount": 0,
+        "judgmentDebt": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "movablesAttached": true,
+        "paidAmount": 1,
+        "judgmentDebt": 1
+      },
+      "supports": true
+    }
+  ]
+}

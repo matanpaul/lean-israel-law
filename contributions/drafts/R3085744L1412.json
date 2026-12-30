@@ -1,0 +1,63 @@
+{
+  "source": "R3085744L1412:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "בעבירה נמשכת רשאי בית המשפט להטיל לכל יום שבו נמשכה העבירה, בנוסף לכל עונש אחר, קנס בשיעור החלק החמישים של הקנס שהוא רשאי להטיל בשל אותה עבירה.",
+  "effect": "For a continuing offense, the court may impose an additional daily fine for a day on which the offense continued.",
+  "limits": "The passage gives a power (רשאי), not a duty; the court may choose not to impose the daily fine. The daily fine is set at one-fiftieth of the fine the court may impose for the same offense, and this draft does not compute that amount. The passage does not define 'continuing offense' (עבירה נמשכת); that definition is assumed to come from elsewhere in the law and is modeled here as a Bool input. The rule is in addition to any other penalty. It assumes the offense carries a fine the court may impose (offenseHasFine). Whether a fine is available for a given offense, and any cap or procedural limits, are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "continuingOffense": "Bool",
+    "dayOfContinuation": "Bool",
+    "offenseHasFine": "Bool"
+  },
+  "when": "continuingOffense and dayOfContinuation and offenseHasFine",
+  "requires": "offenseHasFine",
+  "examples": [
+    {
+      "input": {
+        "continuingOffense": true,
+        "dayOfContinuation": true,
+        "offenseHasFine": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingOffense": false,
+        "dayOfContinuation": true,
+        "offenseHasFine": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "dayOfContinuation": false,
+        "offenseHasFine": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "dayOfContinuation": true,
+        "offenseHasFine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": false,
+        "dayOfContinuation": false,
+        "offenseHasFine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingOffense": true,
+        "dayOfContinuation": false,
+        "offenseHasFine": false
+      },
+      "supports": false
+    }
+  ]
+}

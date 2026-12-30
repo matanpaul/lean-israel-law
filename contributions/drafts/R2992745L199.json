@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L199:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "בתוך 3 ימים מיום מתן ההחלטה או מיום מתן פסק הדין",
+  "effect": "A correction ordered by a judgment given at the time under §22(b)(2) is timely if it is made within 3 days of the judgment and at least 18 days before election day.",
+  "limits": "Covers only the §22(b)(2) branch and the minister's duty to correct. The §22(b)(1) branch (cutoff at roll-pulling), the §19 decision branch, and the population register are not modeled. The 18-day cutoff comes from the separate clause '(2) מהיום ה-18 שלפני יום הבחירות' in the same section, which the quote does not contain. The text says 'לא יאוחר' (not later than), so the effective deadline is the earlier of the two limits; the effect assumes both are met. The meaning of 'within 3 days' is read as 3 or fewer days elapsed. Day counting conventions (including whether the 18th day is inclusive) are not stated in this passage. §22 is not in the scaffold, so the definition of the §22(b)(2) time is external. Fictional facts only.",
+  "facts": {
+    "judgmentUnder22b2": "Bool",
+    "ministerCorrects": "Bool",
+    "daysSinceJudgment": "Nat",
+    "daysBeforeElection": "Nat"
+  },
+  "when": "judgmentUnder22b2 and ministerCorrects and daysSinceJudgment <= 3 and daysBeforeElection >= 18",
+  "requires": "ministerCorrects",
+  "examples": [
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 3,
+        "daysBeforeElection": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 0,
+        "daysBeforeElection": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 4,
+        "daysBeforeElection": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 2,
+        "daysBeforeElection": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": false,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 1,
+        "daysBeforeElection": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": false,
+        "daysSinceJudgment": 1,
+        "daysBeforeElection": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentUnder22b2": true,
+        "ministerCorrects": true,
+        "daysSinceJudgment": 1,
+        "daysBeforeElection": 25
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1418:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "עיריה תעשה בתוך תחומה בענינים המפורשים [[בסימן ב']]",
+  "effect": "The municipality must act within its area on matters expressly listed in Part B.",
+  "limits": "Covers only the duty clause of §233 for matters listed in Part B. The Minister's objection is modeled as one Bool that blocks the duty; the text limits objections to 'these matters, all or some'. 'Subject to all law' is simplified to otherLawConflict. Does not model Part C powers, §233A assistance outside the area, §234 supervisor's demands, bylaws, the budget, or amendments. listedPartB is an external judgment: whether a matter is expressly listed in Part B is not checked here. Assumes the body is a municipality under this ordinance. A failed test leaves other grounds open.",
+  "facts": {
+    "listedPartB": "Bool",
+    "withinArea": "Bool",
+    "ministerObjection": "Bool",
+    "otherLawConflict": "Bool"
+  },
+  "when": "listedPartB and withinArea and not ministerObjection and not otherLawConflict",
+  "requires": "listedPartB",
+  "examples": [
+    {
+      "input": {
+        "listedPartB": true,
+        "withinArea": true,
+        "ministerObjection": false,
+        "otherLawConflict": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedPartB": false,
+        "withinArea": true,
+        "ministerObjection": false,
+        "otherLawConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPartB": true,
+        "withinArea": false,
+        "ministerObjection": false,
+        "otherLawConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPartB": true,
+        "withinArea": true,
+        "ministerObjection": true,
+        "otherLawConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPartB": true,
+        "withinArea": true,
+        "ministerObjection": false,
+        "otherLawConflict": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedPartB": true,
+        "withinArea": true,
+        "ministerObjection": false,
+        "otherLawConflict": false
+      },
+      "supports": true
+    }
+  ]
+}

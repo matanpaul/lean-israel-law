@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L845:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "(א) חבר מועצה שנבחר על ידיה לועדה של המועצה, חברותו באותה ועדה נפסקת משנפסקה חברותו במועצה.\n: (ב) חבר ועדה של המועצה שאיבד את זכותו להיבחר כחבר המועצה יחדל מהיות חבר בועדה.",
+  "effect": "חברותו של האדם בוועדה של המועצה נפסקת.",
+  "limits": "committeeMember מציין שהאדם היה חבר ועדה של המועצה. councilSeatEnded מציין שחברותו במועצה נפסקה. lostEligibility מציין שהוא איבד את זכותו להיבחר כחבר המועצה; די באחד. electedAsCouncillor מציין שהוא נבחר לוועדה על ידי המועצה בהיותו חבר מועצה, ונדרש רק בהפסקת החברות במועצה. התפטרות לפי סעיף קטן (ג) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "committeeMember": "Bool",
+    "councilSeatEnded": "Bool",
+    "lostEligibility": "Bool",
+    "electedAsCouncillor": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "committeeMember and ((councilSeatEnded or lostEligibility) and (not councilSeatEnded or electedAsCouncillor)) and not otherArrangement",
+  "requires": "committeeMember",
+  "examples": [
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": true,
+        "lostEligibility": false,
+        "electedAsCouncillor": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": false,
+        "councilSeatEnded": true,
+        "lostEligibility": false,
+        "electedAsCouncillor": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": true,
+        "lostEligibility": false,
+        "electedAsCouncillor": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": false,
+        "lostEligibility": false,
+        "electedAsCouncillor": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": false,
+        "lostEligibility": true,
+        "electedAsCouncillor": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": true,
+        "lostEligibility": false,
+        "electedAsCouncillor": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeMember": true,
+        "councilSeatEnded": false,
+        "lostEligibility": true,
+        "electedAsCouncillor": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

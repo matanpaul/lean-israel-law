@@ -1,0 +1,97 @@
+{
+  "source": "R3038007L873:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "לאחר התקופה הראשונה לא ירכוש ולא יחזיק אדם אמצעי שליטה בחברה בשיעור של עשרה אחוזים או יותר, אלא אם כן ניתן לכך אישור מועצת הרשות לאחר שקיבלה חוות דעת של הממונה",
+  "effect": "After the first period, a holding of 10% or more of the means of control, with neither council approval nor government approval under §74, is not permitted by this subsection.",
+  "limits": "Only subsection (ב) is formalized. 'First period' (התקופה הראשונה) is defined outside this passage and is taken as an input flag. The means of control (אמצעי שליטה) and how the percentage is computed (direct or indirect, aggregated holdings) are defined elsewhere and are treated as a given Nat. Government approval under §74 is taken as a yes/no flag; its own conditions are not checked. The council's conditional or class-based approvals are treated as councilApproved being true. Whether approval must precede the holding or can follow it is not resolved here. Subsection (א) on control, the first-period rules, and the consequences in §79 are omitted. The rule applies to 'אדם' (a person) as written; entities are not separately analysed.",
+  "facts": {
+    "afterFirstPeriod": "Bool",
+    "holdingPercent": "Nat",
+    "councilApproved": "Bool",
+    "governmentApproved": "Bool"
+  },
+  "when": "holdingPercent <= 100 and (afterFirstPeriod and holdingPercent >= 10 and not councilApproved and not governmentApproved)",
+  "requires": "holdingPercent >= 10",
+  "examples": [
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 10,
+        "councilApproved": false,
+        "governmentApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 9,
+        "councilApproved": false,
+        "governmentApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 10,
+        "councilApproved": true,
+        "governmentApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 15,
+        "councilApproved": false,
+        "governmentApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": false,
+        "holdingPercent": 20,
+        "councilApproved": false,
+        "governmentApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 100,
+        "councilApproved": false,
+        "governmentApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 50,
+        "councilApproved": true,
+        "governmentApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 12,
+        "councilApproved": false,
+        "governmentApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "afterFirstPeriod": true,
+        "holdingPercent": 101,
+        "councilApproved": false,
+        "governmentApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

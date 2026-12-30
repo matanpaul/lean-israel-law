@@ -1,0 +1,71 @@
+{
+  "source": "R3088554L2399:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "רשאי המותב להטיל על המפר אמצעי אכיפה לפי [[סעיף 52נז]], בלבד.",
+  "effect": "For this Part C violation, the panel may impose only a measure under section 52nz.",
+  "limits": "Covers only the Part C case in subsection (ג), where the proceeding was opened under section 52mg after the defining period. Parts A and B (subsection ב) are not modeled. yearsSinceViolation is completed years from the violation to the decision to open proceedings, and must be computed net of the excluded periods in subsection (ד) (respondent abroad, evasion, medical or mental condition, untraceable respondent after reasonable effort), which are not modeled and would lengthen the defining period. The boundary at exactly seven years is unresolved; the draft reads 'after the period ends' as more than seven years. The rule does not define the decision date, and the draft assumes it is the date the proceeding was opened. The draft does not model what measures section 52nz covers, nor whether the proceeding was validly opened. A failed test leaves other grounds open.",
+  "facts": {
+    "partCViolation": "Bool",
+    "yearsSinceViolation": "Nat",
+    "openedUnder52mg": "Bool"
+  },
+  "when": "partCViolation and yearsSinceViolation > 7 and openedUnder52mg",
+  "requires": "openedUnder52mg",
+  "examples": [
+    {
+      "input": {
+        "partCViolation": true,
+        "yearsSinceViolation": 8,
+        "openedUnder52mg": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCViolation": true,
+        "yearsSinceViolation": 7,
+        "openedUnder52mg": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCViolation": true,
+        "yearsSinceViolation": 6,
+        "openedUnder52mg": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCViolation": true,
+        "yearsSinceViolation": 10,
+        "openedUnder52mg": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCViolation": false,
+        "yearsSinceViolation": 10,
+        "openedUnder52mg": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCViolation": false,
+        "yearsSinceViolation": 3,
+        "openedUnder52mg": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCViolation": true,
+        "yearsSinceViolation": 0,
+        "openedUnder52mg": true
+      },
+      "supports": false
+    }
+  ]
+}

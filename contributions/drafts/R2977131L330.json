@@ -1,0 +1,55 @@
+{
+  "source": "R2977131L330:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "שלפיהם משלם המנפיק תשלומים המבוססים על שיעור של רכושו, של מחזורו, של הכנסותיו או של רווחיו",
+  "effect": "The prospectus must disclose this existing agreement, commitment or practice.",
+  "limits": "Covers only arrangements under which the issuer itself pays amounts computed as a percentage of its property, turnover, revenues or profits. Does not cover payments received by the issuer, fixed-amount payments, or payments whose base is not one of these four items. The rule requires disclosure only; it does not set content beyond existence, and it does not state a materiality threshold or a deadline for listing the arrangement. Assumes the document is a prospectus governed by these regulations and that the arrangement is in force at the prospectus date (the text says 'קיימים'). The inputs are simplified to three Booleans, so it does not check the exact base or the percentage rate. Consider later amendments to the regulations, which are not checked here. A failed test leaves other grounds open.",
+  "facts": {
+    "arrangementExists": "Bool",
+    "issuerPays": "Bool",
+    "percentageBased": "Bool"
+  },
+  "when": "arrangementExists and issuerPays and percentageBased",
+  "requires": "arrangementExists",
+  "examples": [
+    {
+      "input": {
+        "arrangementExists": true,
+        "issuerPays": true,
+        "percentageBased": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arrangementExists": false,
+        "issuerPays": true,
+        "percentageBased": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementExists": true,
+        "issuerPays": false,
+        "percentageBased": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementExists": true,
+        "issuerPays": true,
+        "percentageBased": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementExists": false,
+        "issuerPays": false,
+        "percentageBased": false
+      },
+      "supports": false
+    }
+  ]
+}

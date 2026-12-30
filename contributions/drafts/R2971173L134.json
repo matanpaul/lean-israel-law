@@ -1,0 +1,150 @@
+{
+  "source": "R2971173L134:05f79575841f195316f3b8925c876c69793fe5f51e979c9ba2f7092aff0d8640",
+  "quote": "(ב) החלטות המועצה יתקבלו ברוב קולות החברים הנוכחים; היו הקולות שקולים, יהיה ליושב ראש המועצה קול נוסף.",
+  "effect": "החלטת המועצה התקבלה.",
+  "limits": "נבדק סעיף קטן (ב) בלבד. lawfulMeeting מציין שההצבעה נערכה בישיבה כדין של מועצת הקבלנים. allPresentVoted מציין שכל החברים הנוכחים הצביעו בעד או נגד; מקרה של נמנעים אינו מוכרע. votesFor ו-votesAgainst הם מספרי הקולות בלי הקול הנוסף; במועצה שמונה חברים. chairExtraVoteFor מציין שהקולות שקולים והיושב ראש נתן את קולו הנוסף בעד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "lawfulMeeting": "Bool",
+    "allPresentVoted": "Bool",
+    "chairExtraVoteFor": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "lawfulMeeting and allPresentVoted and (votesFor + votesAgainst <= 8 and (votesFor > votesAgainst or (votesFor == votesAgainst and votesFor >= 1 and chairExtraVoteFor))) and not otherArrangement",
+  "requires": "lawfulMeeting",
+  "examples": [
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 5,
+        "votesAgainst": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulMeeting": false,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 5,
+        "votesAgainst": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": false,
+        "chairExtraVoteFor": false,
+        "votesFor": 5,
+        "votesAgainst": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 5,
+        "votesAgainst": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 4,
+        "votesAgainst": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": true,
+        "votesFor": 4,
+        "votesAgainst": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": true,
+        "votesFor": 3,
+        "votesAgainst": 5,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": true,
+        "votesFor": 0,
+        "votesAgainst": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": true,
+        "votesFor": 1,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 6,
+        "votesAgainst": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": false,
+        "votesFor": 1,
+        "votesAgainst": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawfulMeeting": true,
+        "allPresentVoted": true,
+        "chairExtraVoteFor": true,
+        "votesFor": 3,
+        "votesAgainst": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

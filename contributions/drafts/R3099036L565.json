@@ -1,0 +1,79 @@
+{
+  "source": "R3099036L565:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "שני חברים אם הועדה היא של שלושה חברים",
+  "effect": "For a three-member privatization committee, two members present at a meeting form a legal quorum.",
+  "limits": "Applies only to the ministerial committee for privatization under §59א(א), and only when it has three members. §59א(א) lets the government add one or two members, making it four or five; this rule does not set quorum for those sizes. Covers only the quorum for meetings (ישיבות), not the majority needed for decisions, which §59א(ג) sets as a majority of its members. Assumes committeeSize is the number of members actually appointed and that presentMembers counts distinct members physically or validly present, and that presentMembers cannot exceed committeeSize; the when clause enforces this. Does not address delegation, proxies, or quorum rules in other statutes or regulations. A failed test leaves other grounds open.",
+  "facts": {
+    "privatizationCommittee": "Bool",
+    "committeeSize": "Nat",
+    "presentMembers": "Nat"
+  },
+  "when": "privatizationCommittee and committeeSize == 3 and presentMembers >= 2 and presentMembers <= committeeSize",
+  "requires": "privatizationCommittee and committeeSize == 3",
+  "examples": [
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 3,
+        "presentMembers": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 3,
+        "presentMembers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 3,
+        "presentMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 3,
+        "presentMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 3,
+        "presentMembers": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 4,
+        "presentMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationCommittee": true,
+        "committeeSize": 5,
+        "presentMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationCommittee": false,
+        "committeeSize": 3,
+        "presentMembers": 2
+      },
+      "supports": false
+    }
+  ]
+}

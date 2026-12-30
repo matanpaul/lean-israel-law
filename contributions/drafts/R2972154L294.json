@@ -1,0 +1,71 @@
+{
+  "source": "R2972154L294:9aeb593363e620a6e243e1eb7609203865e91926f72cf875109797035f1ca0eb",
+  "quote": "תובענה מינהלית תוגש על דרך הגשת כתב תביעה והדיון בה יתקיים לפי [[תקנות סדר הדין האזרחי]], אם אין בענין הנדון או בהקשרו דבר שאינו מתיישב עם הוראות [[החוק]] ותקנות אלה.",
+  "effect": "This administrative claim is heard under the civil procedure regulations.",
+  "limits": "Covers only the default in section 29: an administrative claim is filed by statement of claim and heard under the civil procedure regulations, unless the matter or its context has something that conflicts with the Law or these regulations. The rule does not define 'administrative claim', so adminClaim is taken as an input. Whether a provision or context conflicts is an external judgment that the model does not derive; conflictingProvision is a given input. Does not analyze the civil procedure regulations themselves, section 30 (a claim cannot be filed together with a petition), section 32 (appeals of registrar decisions), or section 33 deadlines. Assumes the version at oldid 2972154, including the amendments tagged תשפ\"א-2 and תשפ\"ב-2, is the operative text. Examples are fictional.",
+  "facts": {
+    "adminClaim": "Bool",
+    "statementOfClaimFiled": "Bool",
+    "conflictingProvision": "Bool"
+  },
+  "when": "adminClaim and statementOfClaimFiled and not conflictingProvision",
+  "requires": "adminClaim",
+  "examples": [
+    {
+      "input": {
+        "adminClaim": true,
+        "statementOfClaimFiled": true,
+        "conflictingProvision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adminClaim": true,
+        "statementOfClaimFiled": false,
+        "conflictingProvision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminClaim": true,
+        "statementOfClaimFiled": true,
+        "conflictingProvision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminClaim": false,
+        "statementOfClaimFiled": true,
+        "conflictingProvision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminClaim": true,
+        "statementOfClaimFiled": false,
+        "conflictingProvision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminClaim": false,
+        "statementOfClaimFiled": false,
+        "conflictingProvision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminClaim": false,
+        "statementOfClaimFiled": true,
+        "conflictingProvision": true
+      },
+      "supports": false
+    }
+  ]
+}

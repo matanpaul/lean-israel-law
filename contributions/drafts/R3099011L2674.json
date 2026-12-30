@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L2674:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "הצעה כאמור בסעיף קטן (א) תיחשב מאושרת אם תמכו בה כל חברי המועצה שניתן היה להשיגם.",
+  "effect": "A proposal under §47(a) is deemed approved when every council member who could be reached supports it.",
+  "limits": "Covers only the deemed-approval sentence of §47(b). Assumes §47(a) was properly invoked: the mayor judged the decision urgent (life, property, or required by law), there was no practical way to convene the council, and a legal adviser opinion was given. These are not modelled as facts. phoneConfirmed stands for the phone check that members received the text, and noticeHours for the 24-hour prior notice required by §47(a). membersReached is an external count of members the mayor could reach; the Hebrew phrase 'שניתן היה להשיגם' does not define reachability. Reachable members who do not respond are treated as not supporting. §47(c) (effect as a council decision; oral decisions recorded at the next meeting) is not modelled. §46 repeat-discussion rules and §49 continuation are out of scope. A failed test leaves other grounds open.",
+  "facts": {
+    "proposalUnder47a": "Bool",
+    "phoneConfirmed": "Bool",
+    "noticeHours": "Nat",
+    "membersReached": "Nat",
+    "membersSupporting": "Nat"
+  },
+  "when": "proposalUnder47a and phoneConfirmed and noticeHours >= 24 and membersReached > 0 and membersSupporting == membersReached",
+  "requires": "membersReached > 0",
+  "examples": [
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": true,
+        "noticeHours": 24,
+        "membersReached": 5,
+        "membersSupporting": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": true,
+        "noticeHours": 23,
+        "membersReached": 5,
+        "membersSupporting": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": true,
+        "noticeHours": 24,
+        "membersReached": 5,
+        "membersSupporting": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposalUnder47a": false,
+        "phoneConfirmed": true,
+        "noticeHours": 24,
+        "membersReached": 5,
+        "membersSupporting": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": false,
+        "noticeHours": 24,
+        "membersReached": 5,
+        "membersSupporting": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": true,
+        "noticeHours": 24,
+        "membersReached": 0,
+        "membersSupporting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposalUnder47a": true,
+        "phoneConfirmed": true,
+        "noticeHours": 48,
+        "membersReached": 1,
+        "membersSupporting": 1
+      },
+      "supports": true
+    }
+  ]
+}

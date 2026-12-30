@@ -1,0 +1,71 @@
+{
+  "source": "R3099017L1199:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "ובלבד שסכום העיצום הכספי שייקבע [[בטור ב' לתוספת]] לא יעלה על 200,000 שקלים חדשים",
+  "effect": "A column B financial sanction amount set by ministerial order is permitted when the Justice Minister consents, the committee approves, and the amount is positive and at most 200,000 NIS.",
+  "limits": "The passage does not name the committee (ה'וועדה'), so the committee is treated as whatever body the statute designates elsewhere. The 200,000 NIS cap applies to the column B sanction amount only, not to column A or other schedule content. The annotation 'as of 2022' is an editorial note; the passage does not provide indexation, so the cap is treated as a fixed figure. The positive-amount condition is an assumption that a zero sanction is not a sanction under this section. The passage does not address whether the order requires publication or other procedural steps, and other provisions of the Act or regulations may impose further limits. A failed test does not show that the order is invalid on other grounds.",
+  "facts": {
+    "justiceMinisterConsent": "Bool",
+    "committeeApproval": "Bool",
+    "proposedAmount": "Nat"
+  },
+  "when": "justiceMinisterConsent and committeeApproval and proposedAmount > 0 and proposedAmount <= 200000",
+  "requires": "justiceMinisterConsent and committeeApproval",
+  "examples": [
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": true,
+        "proposedAmount": 150000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": true,
+        "proposedAmount": 200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": true,
+        "proposedAmount": 200001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": false,
+        "committeeApproval": true,
+        "proposedAmount": 150000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": false,
+        "proposedAmount": 150000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": true,
+        "proposedAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "justiceMinisterConsent": true,
+        "committeeApproval": true,
+        "proposedAmount": 250000
+      },
+      "supports": false
+    }
+  ]
+}

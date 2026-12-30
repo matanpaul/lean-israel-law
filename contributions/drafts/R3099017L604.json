@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L604:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "דבר שיש בו משום ניצול מצוקתו של לקוח, חולשתו השכלית או הגופנית, בורותו, אי-ידיעתו את השפה או חוסר ניסיונו, או הפעלת השפעה בלתי הוגנת עליו, והכל כדי לקשור עסקה של מתן שירות כספי בתנאים בלתי סבירים או כדי לתת או לקבל תמורה השונה במידה בלתי סבירה מהתמורה המקובלת.",
+  "effect": "The company is prohibited from this conduct when it exploits a listed vulnerability of a customer for one of the two listed purposes.",
+  "limits": "Assumes the company is subject to §88ה4 at the relevant time (the 'החל מהמועד הקובע: הבת' note about the subsidiary is not modelled). Assumes 'החברה' has the meaning given in §1, which was not checked. The vulnerability list is treated as the statutory list. 'בכל דרך אחרת' is read as referring to the manner of conduct, not to extra vulnerabilities. Both purposes are treated as separate Bool facts decided by the factfinder: unreasonableTerms covers binding a financial service on unreasonable terms, and unreasonableConsideration covers consideration materially different from the customary one. The words 'בלתי סבירים', 'בלתי סבירה' and 'המקובלת' are not formalized and are left as external judgments. The text states no exception and no remedy or sanction, and the draft does not model regulations under §88ה5 to §88ה8. A failed test leaves other grounds open.",
+  "facts": {
+    "companyIsSubject": "Bool",
+    "exploitsVulnerability": "Bool",
+    "unreasonableTerms": "Bool",
+    "unreasonableConsideration": "Bool"
+  },
+  "when": "companyIsSubject and exploitsVulnerability and (unreasonableTerms or unreasonableConsideration)",
+  "requires": "exploitsVulnerability",
+  "examples": [
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": true,
+        "unreasonableTerms": true,
+        "unreasonableConsideration": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": true,
+        "unreasonableTerms": false,
+        "unreasonableConsideration": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": true,
+        "unreasonableTerms": true,
+        "unreasonableConsideration": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsSubject": false,
+        "exploitsVulnerability": true,
+        "unreasonableTerms": true,
+        "unreasonableConsideration": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": false,
+        "unreasonableTerms": true,
+        "unreasonableConsideration": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": true,
+        "unreasonableTerms": false,
+        "unreasonableConsideration": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsSubject": true,
+        "exploitsVulnerability": false,
+        "unreasonableTerms": false,
+        "unreasonableConsideration": false
+      },
+      "supports": false
+    }
+  ]
+}

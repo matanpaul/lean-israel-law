@@ -1,0 +1,63 @@
+{
+  "source": "R3099036L753:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "תפקיד הוועדה ליישוב סכסוכים יהיה לפסוק בסכסוכים בין חברות תשתית בעניינים אלה",
+  "effect": "A dispute between infrastructure companies on a listed matter falls within the committee's function when no other competent body decides it.",
+  "limits": "Covers only the dispute-resolution function in §59כב(א) and the no-competent-body bar in §59כב(ג). Counts infrastructure companies as the parties (the definition of 'חברת תשתית' is not modeled). 'listedMatter' collapses items (1), (1א), and (2)-(6) of §59כב(א) into one Bool; deciding whether a particular dispute falls under a listed item is an external judgment. Non-company parties are excluded: under §59כב(ב) they join only with written consent, and for the State, written approval of the Attorney General. Exclusive power under §59כב(ה) is subject to the committee's option to decline under §59כח(ה), which is not modeled. The referral mechanism in §59כב(ד), including the 30-day periods and binding effect of the other body's decision, is not modeled. 'otherCompetentBody' assumes a body acting under law that is competent to decide the matter; whether such a body exists is an external fact. Based on the pinned revision only; later amendments are not checked.",
+  "facts": {
+    "infraCompanyParties": "Nat",
+    "listedMatter": "Bool",
+    "otherCompetentBody": "Bool"
+  },
+  "when": "infraCompanyParties >= 2 and listedMatter and not otherCompetentBody",
+  "requires": "infraCompanyParties >= 2",
+  "examples": [
+    {
+      "input": {
+        "infraCompanyParties": 2,
+        "listedMatter": true,
+        "otherCompetentBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infraCompanyParties": 2,
+        "listedMatter": false,
+        "otherCompetentBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraCompanyParties": 2,
+        "listedMatter": true,
+        "otherCompetentBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraCompanyParties": 1,
+        "listedMatter": true,
+        "otherCompetentBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraCompanyParties": 3,
+        "listedMatter": true,
+        "otherCompetentBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infraCompanyParties": 0,
+        "listedMatter": true,
+        "otherCompetentBody": false
+      },
+      "supports": false
+    }
+  ]
+}

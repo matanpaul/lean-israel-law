@@ -1,0 +1,217 @@
+{
+  "source": "R3085744L1135:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "פירוק של קרן יהיה באחד מאלה:\n: (1) נסתיימה תקופת קיומה של הקרן כפי שנקבע בהסכם הקרן (להלן - תום תקופת הקרן);\n: (2) נתקבלה החלטה לפירוק הקרן בהתאם להוראות שבהסכם הקרן;\n: (3) נתקבלה החלטה מיוחדת באסיפה כללית של בעלי היחידות של קרן סגורה שאינה קרן סל, על פירוקה, אלא אם כן נקבע אחרת בהוראה לפי חוק זה;\n: (4) דירקטוריון הבורסה החליט למחוק את היחידות של קרן סגורה מהמסחר בבורסה, ואם הוגש ערעור על ההחלטה, היא אושרה בפסק דין סופי.",
+  "effect": "קמה עילה לפירוק הקרן.",
+  "limits": "העילה, ודי באחת: termEnded נסתיימה תקופת קיומה של הקרן כפי שנקבע בהסכם הקרן; agreementDecision נתקבלה החלטה לפירוק לפי הוראות הסכם הקרן; specialResolution נתקבלה על הפירוק החלטה מיוחדת באסיפה הכללית של בעלי היחידות; delistingDecision דירקטוריון הבורסה החליט למחוק את היחידות מהמסחר. closedFund מציין שהקרן סגורה, ונדרש בשתי העילות האחרונות. exchangeTraded מציין שזו קרן סל, ו-contraryRule מציין שנקבע אחרת בהוראה לפי החוק; שניהם שוללים את עילת ההחלטה המיוחדת. appealFiled מציין שהוגש ערעור על החלטת המחיקה, ו-finallyUpheld מציין שההחלטה אושרה בפסק דין סופי. פירוק לפי צו של בית המשפט ומועד הפירוק אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "termEnded": "Bool",
+    "agreementDecision": "Bool",
+    "specialResolution": "Bool",
+    "delistingDecision": "Bool",
+    "closedFund": "Bool",
+    "exchangeTraded": "Bool",
+    "contraryRule": "Bool",
+    "appealFiled": "Bool",
+    "finallyUpheld": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((termEnded or agreementDecision or specialResolution or delistingDecision) and ((not specialResolution or (closedFund and not exchangeTraded and not contraryRule)) and (not delistingDecision or (closedFund and (not appealFiled or finallyUpheld))))) and not otherArrangement",
+  "requires": "termEnded or agreementDecision or specialResolution or delistingDecision",
+  "examples": [
+    {
+      "input": {
+        "termEnded": true,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termEnded": true,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": true,
+        "specialResolution": false,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": true,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": true,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termEnded": true,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": false,
+        "closedFund": false,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": true,
+        "delistingDecision": false,
+        "closedFund": false,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": true,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": true,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": true,
+        "delistingDecision": false,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": true,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": true,
+        "closedFund": false,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": false,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": true,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": true,
+        "finallyUpheld": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termEnded": false,
+        "agreementDecision": false,
+        "specialResolution": false,
+        "delistingDecision": true,
+        "closedFund": true,
+        "exchangeTraded": false,
+        "contraryRule": false,
+        "appealFiled": true,
+        "finallyUpheld": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R2977131L254:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "הנפקת מניות השתתפות חדשות, שמחירן, בתוספת סכום שיש לשלמו בעד הענקת הזכות לרכשן, נמוך ממחיר החליפין או ממחיר השינוי לפי הענין",
+  "effect": "Issuing new participation shares at a total cost below the exchange or change price, during the period, counts as capital dilution under §38(1).",
+  "limits": "Covers only paragraph (1): issuing new participation shares whose price plus the amount paid for the right to acquire them is below the exchange or change price, applicable to the case. Does not decide how paragraph (2) (issues to existing shareholders, with its exceptions in (א) and (ב)) interacts with paragraph (1), so no example covers a rights issue to holders. Does not cover paragraph (3) or other dilution actions. The period is simplified to a boolean: the action must be done in the issuer's capital from the prospectus date to the last date set for allocating exchange shares or changing the offered rights. The definition is used for §37; this draft does not model §37 consequences. Assumes both prices are expressed in the same unit. Sufficient condition only; no claim that every dilution is captured by this rule.",
+  "facts": {
+    "inPeriod": "Bool",
+    "issuesParticipationShares": "Bool",
+    "totalIssueCost": "Nat",
+    "exchangePrice": "Nat"
+  },
+  "when": "inPeriod and issuesParticipationShares and totalIssueCost < exchangePrice",
+  "requires": "exchangePrice > 0",
+  "examples": [
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 80,
+        "exchangePrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 99,
+        "exchangePrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 100,
+        "exchangePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 120,
+        "exchangePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inPeriod": false,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 80,
+        "exchangePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": false,
+        "totalIssueCost": 80,
+        "exchangePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inPeriod": true,
+        "issuesParticipationShares": true,
+        "totalIssueCost": 0,
+        "exchangePrice": 0
+      },
+      "supports": false
+    }
+  ]
+}

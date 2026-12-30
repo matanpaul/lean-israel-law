@@ -1,0 +1,88 @@
+{
+  "source": "R3085744L598:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "נמכרה יחידה בקרן פתוחה, יעביר המפיץ לחשבון מנהל הקרן או לחשבון הקרן, באמצעות המסלקה, בדרך שקבע שר האוצר, סכום במזומנים השווה למחיר היחידה",
+  "effect": "A sale of an open-fund unit is settled compliantly under this section when cash equal to the unit price is sent through the clearing house to the fund's account or its manager's account.",
+  "limits": "Models only the first sentence of §45: the distributor's cash transfer through the clearing house, in the amount of the unit price, to the fund or manager account. Does not model the second sentence (manager must move the cash to the fund account the same day), so a compliant transfer to the manager is not checked for onward transfer. Does not model the timing or the manner set by the Minister of Finance, or the clearing-house rules under §46(ט). Assumes the sale is of an open-fund unit and that the 'unit price' is the price fixed under the regulations referred to in §46(ד)-(ה), which are not checked here. Zero-price sales are excluded by the when clause (unitPrice > 0), so the requires clause is implied by when and serves only as a stated necessary condition. Does not decide who is a distributor, what counts as a sale, or the consequences of non-compliance. Amounts are assumed to be in the same currency unit.",
+  "facts": {
+    "unitSoldInOpenFund": "Bool",
+    "viaClearingHouse": "Bool",
+    "cashAmount": "Nat",
+    "unitPrice": "Nat"
+  },
+  "when": "unitSoldInOpenFund and viaClearingHouse and cashAmount == unitPrice and unitPrice > 0",
+  "requires": "unitPrice > 0",
+  "examples": [
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 100,
+        "unitPrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": false,
+        "cashAmount": 100,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 90,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 101,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": false,
+        "viaClearingHouse": true,
+        "cashAmount": 100,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 1,
+        "unitPrice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 250,
+        "unitPrice": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitSoldInOpenFund": true,
+        "viaClearingHouse": true,
+        "cashAmount": 0,
+        "unitPrice": 0
+      },
+      "supports": false
+    }
+  ]
+}

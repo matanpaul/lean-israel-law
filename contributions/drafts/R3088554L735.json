@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L735:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הנאמן יכנס אסיפת מחזיקים, אם ראה צורך בכך או לדרישת מחזיק בתעודות התחייבות מסדרה מסוימת, אחד או יותר, שלו חמישה אחוזים לפחות מיתרת הערך הנקוב של תעודות ההתחייבות מאותה סדרה.",
+  "effect": "The trustee must convene a bondholders' meeting for the series when holders demand it and hold at least 5 percent of the series' outstanding nominal value.",
+  "limits": "Assumes the demand names one series and that the holders are holders of that series. Aggregation of several holders to reach 5 percent is assumed, and sharePercent is an integer, so fractions below 1 percent cannot be expressed. The 5 percent is measured against outstanding nominal value, as the quote says. The rule covers only the duty to convene on demand. It does not address the trustee's own discretion, the deadlines in subsections (ב) and (ג), the court-ordered meeting in §35יב6, the urgent-acceleration duty in §35יב1(א1), or the agenda and voting rules. The text is a Wikisource transcription at the pinned revision and may not match the current official text after later amendments. A failed test leaves other grounds for convening open.",
+  "facts": {
+    "holderDemand": "Bool",
+    "seriesSpecified": "Bool",
+    "sharePercent": "Nat"
+  },
+  "when": "sharePercent <= 100 and (holderDemand and seriesSpecified and sharePercent >= 5)",
+  "requires": "seriesSpecified",
+  "examples": [
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDemand": false,
+        "seriesSpecified": true,
+        "sharePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": false,
+        "sharePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDemand": true,
+        "seriesSpecified": true,
+        "sharePercent": 101
+      },
+      "supports": false
+    }
+  ]
+}

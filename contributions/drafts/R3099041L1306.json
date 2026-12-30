@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L1306:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ובלבד שבבנין מגורים מאוכלס לא יגורו יותר מששה חוסים; הגבלה זו לא תחול לגבי בנין מגורים שאינו מאוכלס",
+  "effect": "The land's residential designation is treated as also permitting these care-home residents (חוסים) to live in the building.",
+  "limits": "Covers only the route for חוסים, as that term is used in the Supervision of Homes Law, whom the welfare ministry approved to live in a home (מעון). Omitted: people coping with mental illness in housing of the kinds in the Fifth Schedule and a balancing house (בית מאזן). Whether the six-person limit, which mentions only חוסים, also applies to those two routes is left for human review. residentsInBuilding counts all חוסים who would live in the building, including any already there. Whether a building is occupied, and at what moment that is tested, are external inputs. The permission concerns the land-use designation. It does not replace a building permit, a home's operating licence or other consents. The local committee's separate power to designate land for institutions or homes for any number of people is not modeled, so a false result does not mean the use is prohibited. Later changes to the ministry's name or powers are not checked.",
+  "facts": {
+    "designatedResidentialInOutlineOrDetailedPlan": "Bool",
+    "residentsApprovedToLiveInHome": "Bool",
+    "buildingOccupied": "Bool",
+    "residentsInBuilding": "Nat"
+  },
+  "when": "designatedResidentialInOutlineOrDetailedPlan and residentsApprovedToLiveInHome and (not buildingOccupied or residentsInBuilding <= 6)",
+  "requires": "not buildingOccupied or residentsInBuilding <= 6",
+  "examples": [
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": true,
+        "residentsInBuilding": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": true,
+        "residentsInBuilding": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": true,
+        "residentsInBuilding": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": false,
+        "residentsInBuilding": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": false,
+        "residentsInBuilding": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": false,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": true,
+        "residentsInBuilding": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": false,
+        "buildingOccupied": true,
+        "residentsInBuilding": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": false,
+        "residentsApprovedToLiveInHome": true,
+        "buildingOccupied": false,
+        "residentsInBuilding": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "designatedResidentialInOutlineOrDetailedPlan": true,
+        "residentsApprovedToLiveInHome": false,
+        "buildingOccupied": false,
+        "residentsInBuilding": 12
+      },
+      "supports": false
+    }
+  ]
+}

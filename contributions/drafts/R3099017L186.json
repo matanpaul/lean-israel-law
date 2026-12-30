@@ -1,0 +1,63 @@
+{
+  "source": "R3099017L186:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "בעל רישיון כללי חייב לספק לכלל הציבור בכל המדינה, בכפוף להוראות כל דין, את השירותים שקבע השר לפי הוראות סעיף קטן (א)(1)",
+  "effect": "A general license holder must provide the services the minister listed under §5ג(א)(1) to the public across the whole country.",
+  "limits": "Assumes the minister has already issued the list under §5ג(א)(1), with committee approval, and that the entity holds a general license. The phrase 'subject to any law' ('בכפוף להוראות כל דין') is modeled only as a single external boolean (lawExcuses); the content of such laws is not analyzed. The quality and service standards under §5ג(א)(2), which the duty must also meet when set, are ignored, so the effect says nothing about compliance with them. The 'החל מהמועד הקובע' (from the determination date) variant, which also covers the subsidiary company, is not modeled, and the version in force before that date is not separately analyzed. The §5ג(ג) conditions under which the minister may relieve or cost-share the duty are not modeled. The effect states a legal duty, not that it is enforced or breached.",
+  "facts": {
+    "generalLicense": "Bool",
+    "serviceOnMinisterList": "Bool",
+    "lawExcuses": "Bool"
+  },
+  "when": "generalLicense and serviceOnMinisterList and not lawExcuses",
+  "requires": "generalLicense",
+  "examples": [
+    {
+      "input": {
+        "generalLicense": true,
+        "serviceOnMinisterList": true,
+        "lawExcuses": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicense": true,
+        "serviceOnMinisterList": false,
+        "lawExcuses": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicense": false,
+        "serviceOnMinisterList": true,
+        "lawExcuses": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicense": true,
+        "serviceOnMinisterList": true,
+        "lawExcuses": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicense": false,
+        "serviceOnMinisterList": false,
+        "lawExcuses": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicense": true,
+        "serviceOnMinisterList": false,
+        "lawExcuses": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3099028L2026:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "להיכנס בכל עת סבירה לחצריו של בעל רישיון",
+  "effect": "An inspector may enter a licensee's premises at any reasonable time.",
+  "limits": "Covers only the entry power in §37יב(3) for premises of a בעל רישיון (licensee). Does not cover entry into dealers' premises or customers' premises, nor the powers in (1), (2) or (4). Requires that the inspector is identified under §37יד (badge and certificate), which is taken from a separate section and not from §37יב itself. 'Reasonable time' (עת סבירה) is left undefined and is treated as a judgment for the case. The residential exception (למקום המשמש למגורים) is modeled as a plain Bool; mixed-use places and their classification are unresolved. The court-order route is modeled only as a yes/no fact, not its procedure. The term בעל רישיון is used as written in §37יב(3) and is not checked against the definitions of ספק מורשה. Examples are fictional.",
+  "facts": {
+    "identifiedInspector": "Bool",
+    "licenseePremises": "Bool",
+    "reasonableTime": "Bool",
+    "residentialPlace": "Bool",
+    "courtOrder": "Bool"
+  },
+  "when": "identifiedInspector and licenseePremises and reasonableTime and (not residentialPlace or courtOrder)",
+  "requires": "identifiedInspector",
+  "examples": [
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": true,
+        "reasonableTime": true,
+        "residentialPlace": false,
+        "courtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "identifiedInspector": false,
+        "licenseePremises": true,
+        "reasonableTime": true,
+        "residentialPlace": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": false,
+        "reasonableTime": true,
+        "residentialPlace": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": true,
+        "reasonableTime": false,
+        "residentialPlace": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": true,
+        "reasonableTime": true,
+        "residentialPlace": true,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": true,
+        "reasonableTime": true,
+        "residentialPlace": true,
+        "courtOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "identifiedInspector": true,
+        "licenseePremises": true,
+        "reasonableTime": true,
+        "residentialPlace": false,
+        "courtOrder": true
+      },
+      "supports": true
+    }
+  ]
+}

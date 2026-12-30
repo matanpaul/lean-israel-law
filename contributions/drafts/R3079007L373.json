@@ -1,0 +1,79 @@
+{
+  "source": "R3079007L373:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "בעל תפקיד יחדל לכהן לפני תום תקופת כהונתו, אם הורשע בעבירה פלילית או בעבירת משמעת כאמור [[בסעיף 19ז]]",
+  "effect": "An office holder convicted of a qualifying offence ceases to hold office before the end of the term.",
+  "limits": "Treats 'qualifyingOffence' as an input meaning the conviction is for a criminal or disciplinary offence described in §19ז; the text of §19ז is not in this draft and its test is not modelled. Covers only the office holder personally; the extension to shareholders or partners of a company or partnership (the sentence after the comma) is not modelled. The phrase 'על אף האמור' overrides §§19א(ג), 19ד(ג), 19ה(ג) and 19ו(ח), which are not checked here. Assumes the conviction is final; appeal status is not modelled. Reads 'יחדל לכהן' as automatic cessation without a further decision; a different reading would change the effect. Suspension on a mere charge under §19ט is a separate rule and is not covered. Requires a term still running, since cessation 'before the end of the term' presupposes that the term has not ended. A failed test leaves other grounds open.",
+  "facts": {
+    "officeHolder": "Bool",
+    "convicted": "Bool",
+    "qualifyingOffence": "Bool",
+    "termRunning": "Bool"
+  },
+  "when": "officeHolder and convicted and qualifyingOffence and termRunning",
+  "requires": "termRunning",
+  "examples": [
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": true,
+        "qualifyingOffence": true,
+        "termRunning": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officeHolder": false,
+        "convicted": true,
+        "qualifyingOffence": true,
+        "termRunning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": false,
+        "qualifyingOffence": true,
+        "termRunning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": true,
+        "qualifyingOffence": false,
+        "termRunning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": true,
+        "qualifyingOffence": true,
+        "termRunning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": false,
+        "qualifyingOffence": false,
+        "termRunning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officeHolder": true,
+        "convicted": true,
+        "qualifyingOffence": true,
+        "termRunning": false
+      },
+      "supports": false
+    }
+  ]
+}

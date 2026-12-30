@@ -1,0 +1,70 @@
+{
+  "source": "R2966307L48:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "נעדר מישיבה חבר מותב של בית הדין, למעט היושב ראש, יתקיים הדיון באותה ישיבה לפני שני חברי המותב הנותרים, אם הסכים לכך הנאשם, זולת אם החליט יושב ראש המותב לדחות את הדיון.",
+  "effect": "The hearing proceeds before the two remaining members of the panel.",
+  "limits": "Covers only the absence rule in §6(ג). Applies when a three-member panel under §6(א) is sitting and the absent member is not the presiding chair. Models the accused's consent and the presiding chair's postponement decision as single Boolean facts, without timing, withdrawal of consent, or how consent is recorded. Does not cover the replacement procedure in §6(ד), the additional qualifications the government may set under §6(א), or any procedural regulations under §7. Treats 'the chair' as the presiding chair of the panel. The rule is permissive ('יתקיים' is read as a rule that the hearing goes ahead, with the chair's postponement as the exception). A failed test leaves other grounds open.",
+  "facts": {
+    "panelSize": "Nat",
+    "absentMemberNotChair": "Bool",
+    "accusedAgrees": "Bool",
+    "chairPostpones": "Bool"
+  },
+  "when": "panelSize == 3 and absentMemberNotChair and accusedAgrees and not chairPostpones",
+  "requires": "panelSize == 3",
+  "examples": [
+    {
+      "input": {
+        "panelSize": 3,
+        "absentMemberNotChair": true,
+        "accusedAgrees": true,
+        "chairPostpones": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "panelSize": 3,
+        "absentMemberNotChair": true,
+        "accusedAgrees": false,
+        "chairPostpones": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "panelSize": 3,
+        "absentMemberNotChair": true,
+        "accusedAgrees": true,
+        "chairPostpones": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "panelSize": 3,
+        "absentMemberNotChair": false,
+        "accusedAgrees": true,
+        "chairPostpones": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "panelSize": 3,
+        "absentMemberNotChair": false,
+        "accusedAgrees": true,
+        "chairPostpones": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "panelSize": 2,
+        "absentMemberNotChair": true,
+        "accusedAgrees": true,
+        "chairPostpones": false
+      },
+      "supports": false
+    }
+  ]
+}

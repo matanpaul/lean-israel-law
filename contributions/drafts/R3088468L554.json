@@ -1,0 +1,63 @@
+{
+  "source": "R3088468L554:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "בעל היתר פליטה לא יבצע, בעצמו או באמצעות אחר, שינוי במקור הפליטה נושא היתר הפליטה או באופן הפעלתו, לרבות בחומרי גלם שבהם נעשה שימוש במקור הפליטה, שיש בו כדי לשנות באופן משמעותי את פליטת המזהמים ממקור הפליטה לעומת ערכי הפליטה או שיש בו משום סטייה משמעותית מהגבלות אחרות שנקבעו בהיתר הפליטה, ולא יבצע הוספה או הרחבה של מיתקן במקור הפליטה, שאינה הוספה כאמור בסעיף קטן (ג) (בחוק זה - שינוי הפעלה משמעותי), אלא לאחר קבלת אישור הממונה בכתב; הממונה רשאי לאשר את הבקשה, לסרב לאשרה או לאשרה בתנאים, כפי שיורה.",
+  "effect": "A permit holder may not make the modeled significant operational change without the Supervisor's prior written approval.",
+  "limits": "Applies to the version of section 27(a) and (c) in force before 5.9.2027, as in the pinned source lines 555-557. The later dated text, the notice regime of section 27A, and the Minister and Supervisor instructions under the later subsections are not modeled. 'Significant' is not defined in the quoted text; the fact changeModifiesEmissions is a legal judgment covering both a significant change in pollutant emissions relative to emission values and a significant deviation from other permit limits. Equipment additions or expansions that are not covered by subsection (c) also require approval under the same sentence, but that separate ground is not modeled here. approvedInWriting records prior written approval, including conditional approval. The test leaves compliance with approval conditions open. The act-through-others wording is not modeled; the holder is assumed to be the actor. Subsection (c), on adding a new source that needs its own permit, is not modeled. Procedures under sections 18 to 22 are not modeled.",
+  "facts": {
+    "holdsPermit": "Bool",
+    "changeModifiesEmissions": "Bool",
+    "approvedInWriting": "Bool"
+  },
+  "when": "holdsPermit and changeModifiesEmissions and not approvedInWriting",
+  "requires": "changeModifiesEmissions",
+  "examples": [
+    {
+      "input": {
+        "holdsPermit": true,
+        "changeModifiesEmissions": true,
+        "approvedInWriting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsPermit": true,
+        "changeModifiesEmissions": true,
+        "approvedInWriting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsPermit": false,
+        "changeModifiesEmissions": true,
+        "approvedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsPermit": true,
+        "changeModifiesEmissions": false,
+        "approvedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsPermit": false,
+        "changeModifiesEmissions": false,
+        "approvedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsPermit": true,
+        "changeModifiesEmissions": false,
+        "approvedInWriting": true
+      },
+      "supports": false
+    }
+  ]
+}

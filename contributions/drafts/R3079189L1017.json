@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1017:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "\"קרן גירעונית\" - קרן ותיקה שאינה קרן מפעלית, אשר הגירעון האקטוארי שלה עלה ביום ט\"ז בטבת התשס\"ב (31 בדצמבר 2001) על 10% מסך כל התחייבויות הקרן, והמנויה [[בחלק א' בתוספת הראשונה]]",
+  "effect": "The fund is a deficit fund (קרן גירעונית) under this definition.",
+  "limits": "Covers only the definition of 'קרן גירעונית' in §78ב(א). Assumes the fund is an old pension fund (the 'קרן ותיקה' definition in the same section is marked deleted in the pinned text, so this is not checked). 'Not restricted to one employer' is taken to be the negation of the 'קרן מפעלית' definition in the same section. deficitPercent is an integer percentage of the actuarial deficit on 31 Dec 2001 over total liabilities on that date; rounding and truncation are not modelled. listedInPartA is an input taken from Part A of the First Schedule, which is not in the pinned section and was not checked. The 'exceeded 10%' comparison is strict, so exactly 10% does not qualify. Does not address other rules in the chapter that use this term, the §78ב(ב) fallback to the Supervision of Financial Services (Provident Funds) Law, or any amendments after the pinned revision. A failed test leaves other grounds open.",
+  "facts": {
+    "restrictedToOneEmployer": "Bool",
+    "deficitPercent": "Nat",
+    "listedInPartA": "Bool"
+  },
+  "when": "not restrictedToOneEmployer and deficitPercent > 10 and listedInPartA",
+  "requires": "deficitPercent > 10",
+  "examples": [
+    {
+      "input": {
+        "restrictedToOneEmployer": false,
+        "deficitPercent": 12,
+        "listedInPartA": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": false,
+        "deficitPercent": 10,
+        "listedInPartA": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": false,
+        "deficitPercent": 11,
+        "listedInPartA": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": true,
+        "deficitPercent": 20,
+        "listedInPartA": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": false,
+        "deficitPercent": 0,
+        "listedInPartA": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": false,
+        "deficitPercent": 25,
+        "listedInPartA": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictedToOneEmployer": true,
+        "deficitPercent": 5,
+        "listedInPartA": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "source": "R3099017L478:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "אין בעל רישיון כללי חייב בפיצויים לפי [[סעיף 77]] אלא כדי שווי הנזק לדבר הדואר או כדי ערכו של דבר הדואר אם נגנב או אבד, אך לא למעלה מן הסכום שיקבע השר לענין אותו סוג של דבר דואר.",
+  "effect": "סכום הפיצוי אינו עולה על גבול אחריותו של בעל הרישיון הכללי.",
+  "limits": "generalLicensee מציין שהחייב הוא בעל רישיון כללי. liable77 מציין שהוא חייב בפיצויים לפי סעיף 77. capDetermined מציין שהשר קבע סכום מרבי לאותו סוג של דבר דואר. compensation הוא סכום הפיצוי, lossValue הוא שווי הנזק, ובגניבה או באבדן ערכו של דבר הדואר, ו-ministerCap הוא הסכום המרבי שקבע השר; כולם באותה יחידת מטבע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "generalLicensee": "Bool",
+    "liable77": "Bool",
+    "capDetermined": "Bool",
+    "compensation": "Nat",
+    "lossValue": "Nat",
+    "ministerCap": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "generalLicensee and liable77 and capDetermined and (compensation <= lossValue and compensation <= ministerCap) and not otherArrangement",
+  "requires": "generalLicensee",
+  "examples": [
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 100,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": false,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 100,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": false,
+        "capDetermined": true,
+        "compensation": 100,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": false,
+        "compensation": 100,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 100,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 101,
+        "lossValue": 100,
+        "ministerCap": 200,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 101,
+        "lossValue": 200,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 0,
+        "lossValue": 100,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 0,
+        "lossValue": 0,
+        "ministerCap": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "liable77": true,
+        "capDetermined": true,
+        "compensation": 0,
+        "lossValue": 100,
+        "ministerCap": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

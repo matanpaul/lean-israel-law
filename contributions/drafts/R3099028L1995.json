@@ -1,0 +1,79 @@
+{
+  "source": "R3099028L1995:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "ייתוספו לו, לגבי תקופת הפיגור, ריבית שקלית ודמי פיגורים",
+  "effect": "An unpaid monetary sanction accrues Shekel interest and late-payment fees for the arrears period.",
+  "limits": "Covers only the rule that a monetary sanction not paid on time accrues Shekel interest and late-payment fees for the arrears period. Does not compute amounts and does not set the interest rate or the late-payment fee rate. Does not formalize the incorporated Interest and Linkage Law (חוק פסיקת ריבית והצמדה), which applies with necessary changes (בשינויים המחויבים); the content of those changes is unresolved here. Assumes the sanction was validly demanded under §37ד (written demand after notice and an opportunity to be heard, payable within 30 days); sanctionDue stands in for that. Does not address the refund-with-interest rule in §37ז(ב) after a criminal charge, which is a separate rule. Treats the arrears start as the due date, which is an unverified reading. A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "sanctionDue": "Bool",
+    "sanctionPaidOnTime": "Bool",
+    "arrearsDays": "Nat"
+  },
+  "when": "sanctionDue and not sanctionPaidOnTime and arrearsDays > 0",
+  "requires": "sanctionDue",
+  "examples": [
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": false,
+        "arrearsDays": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": false,
+        "arrearsDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": false,
+        "arrearsDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": false,
+        "arrearsDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": true,
+        "arrearsDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionDue": false,
+        "sanctionPaidOnTime": false,
+        "arrearsDays": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionDue": false,
+        "sanctionPaidOnTime": true,
+        "arrearsDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionDue": true,
+        "sanctionPaidOnTime": true,
+        "arrearsDays": 5
+      },
+      "supports": false
+    }
+  ]
+}

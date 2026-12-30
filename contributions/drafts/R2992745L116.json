@@ -1,0 +1,63 @@
+{
+  "source": "R2992745L116:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "שיכלול כל אדם שיום הולדתו ה־17 חל לא יאוחר מיום הבחירות והיה רשום הוא ומענו במרשם האוכלוסין כתושב של אותה רשות מקומית ביום שליפת הפנקס",
+  "effect": "A person who meets the age and residence conditions and is not excluded is included in this election's voters' register.",
+  "limits": "Models only the inclusion clause of §11(א) for one election. Age and residence are given as facts. The exclusion (למעט) is one input that combines the prior registration as a voter in another local authority within 18 months before election day with that authority holding elections in that period; its internal conditions are not separately modeled. The 'מען' definition is not used. Assumes the facts are measured on the register-draw date and election day as the rule states. Ignores §11(ב) entry into force, §12 freezing of the register, §13–16 list and disclosure duties, and any other eligibility or disqualification rule in the Act or elsewhere. Says nothing about voting by other means for a person not on the register. A failed test leaves other grounds open.",
+  "facts": {
+    "turns17ByElectionDay": "Bool",
+    "registeredResidentAtDraw": "Bool",
+    "excludedElsewhereRecently": "Bool"
+  },
+  "when": "turns17ByElectionDay and registeredResidentAtDraw and not excludedElsewhereRecently",
+  "requires": "registeredResidentAtDraw",
+  "examples": [
+    {
+      "input": {
+        "turns17ByElectionDay": true,
+        "registeredResidentAtDraw": true,
+        "excludedElsewhereRecently": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "turns17ByElectionDay": false,
+        "registeredResidentAtDraw": true,
+        "excludedElsewhereRecently": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turns17ByElectionDay": true,
+        "registeredResidentAtDraw": false,
+        "excludedElsewhereRecently": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turns17ByElectionDay": true,
+        "registeredResidentAtDraw": true,
+        "excludedElsewhereRecently": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turns17ByElectionDay": false,
+        "registeredResidentAtDraw": false,
+        "excludedElsewhereRecently": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "turns17ByElectionDay": false,
+        "registeredResidentAtDraw": true,
+        "excludedElsewhereRecently": true
+      },
+      "supports": false
+    }
+  ]
+}

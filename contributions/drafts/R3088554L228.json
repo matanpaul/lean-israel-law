@@ -1,0 +1,71 @@
+{
+  "source": "R3088554L228:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הרשות תמסור דו\"חות על פעולותיה לשר האוצר ולועדת הכספים של הכנסת, לפי דרישתם ולפחות אחת לשנה.",
+  "effect": "The Authority must deliver a report to the Minister of Finance and the Knesset Finance Committee.",
+  "limits": "Assumes 'the Authority' is the Securities Authority under this Law. The sufficient condition is either a demand by the Minister or the Committee, or at least 12 months since the last report; the text says 'at least once a year', and this draft reads that as a maximum 12-month interval counted from the last delivered report. The passage does not specify report content, form, deadline after a demand, or whether reports are published. Confidentiality under §13 and any other limits on content are not modeled. The requires condition is redundant with the when clause by design, so it only records the applicability assumption. A failed test leaves other grounds open.",
+  "facts": {
+    "authorityIsSecuritiesAuthority": "Bool",
+    "demandedByMinisterOrCommittee": "Bool",
+    "monthsSinceLastReport": "Nat"
+  },
+  "when": "authorityIsSecuritiesAuthority and (demandedByMinisterOrCommittee or monthsSinceLastReport >= 12)",
+  "requires": "authorityIsSecuritiesAuthority",
+  "examples": [
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": true,
+        "demandedByMinisterOrCommittee": true,
+        "monthsSinceLastReport": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": true,
+        "demandedByMinisterOrCommittee": false,
+        "monthsSinceLastReport": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": true,
+        "demandedByMinisterOrCommittee": false,
+        "monthsSinceLastReport": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": true,
+        "demandedByMinisterOrCommittee": false,
+        "monthsSinceLastReport": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": true,
+        "demandedByMinisterOrCommittee": true,
+        "monthsSinceLastReport": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": false,
+        "demandedByMinisterOrCommittee": true,
+        "monthsSinceLastReport": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityIsSecuritiesAuthority": false,
+        "demandedByMinisterOrCommittee": false,
+        "monthsSinceLastReport": 15
+      },
+      "supports": false
+    }
+  ]
+}

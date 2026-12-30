@@ -1,0 +1,79 @@
+{
+  "source": "R2972154L40:9aeb593363e620a6e243e1eb7609203865e91926f72cf875109797035f1ca0eb",
+  "quote": "לא נקבע מועד כאמור, תוגש העתירה בלא שיהוי, לפי נסיבות הענין, ולא יאוחר מארבעים וחמישה ימים מיום שההחלטה פורסמה כדין, או מיום שהעותר קיבל הודעה עליה או מיום שנודע לעותר עליה, לפי המוקדם.",
+  "effect": "Under §3(b), the petition is outside the 45-day outer limit.",
+  "limits": "Applies only when no statutory deadline is set. Where a statute sets a deadline, §3(a) governs and this rule does not apply. The 45 days run from the earliest of publication, notice, or knowledge. The passage does not say whether days are calendar or business days or how the trigger day is counted. triggerKnown must reflect that the earliest date is actually established. Does not decide the separate 'without delay' (בלא שיהוי) standard or dismissal for delay under §4. The court may extend under §3(c) after hearing the respondent, so 'outside the limit' is not a final bar. Assumes the petition is governed by these regulations.",
+  "facts": {
+    "statutoryDeadlineSet": "Bool",
+    "triggerKnown": "Bool",
+    "daysSinceEarliestTrigger": "Nat"
+  },
+  "when": "not statutoryDeadlineSet and triggerKnown and daysSinceEarliestTrigger > 45",
+  "requires": "triggerKnown",
+  "examples": [
+    {
+      "input": {
+        "statutoryDeadlineSet": true,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 46
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": false,
+        "daysSinceEarliestTrigger": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": false,
+        "triggerKnown": true,
+        "daysSinceEarliestTrigger": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "statutoryDeadlineSet": true,
+        "triggerKnown": false,
+        "daysSinceEarliestTrigger": 0
+      },
+      "supports": false
+    }
+  ]
+}

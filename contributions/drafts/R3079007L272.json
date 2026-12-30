@@ -1,0 +1,63 @@
+{
+  "source": "R3079007L272:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "ובלבד שלא יכהן יותר משלוש תקופות כהונה רצופות",
+  "effect": "A member of an ethics committee who has already served three consecutive terms may not begin another consecutive term.",
+  "limits": "Covers only the cap in §18ב(ו) of three consecutive four-year terms for ethics committee members. Counts consecutive full terms as served. Assumes a non-consecutive reappointment resets the count, which the text permits but does not spell out. Partial terms, interrupted terms, and removal under §18ב(ז) are not modeled. Appointment mechanics, the chair rule in §18ב(ה), and nomination limits in §16 are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "ethicsCommitteeMember": "Bool",
+    "servedConsecutive": "Nat",
+    "nextTermConsecutive": "Bool"
+  },
+  "when": "ethicsCommitteeMember and nextTermConsecutive and servedConsecutive >= 3",
+  "requires": "ethicsCommitteeMember",
+  "examples": [
+    {
+      "input": {
+        "ethicsCommitteeMember": true,
+        "servedConsecutive": 3,
+        "nextTermConsecutive": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ethicsCommitteeMember": true,
+        "servedConsecutive": 2,
+        "nextTermConsecutive": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ethicsCommitteeMember": true,
+        "servedConsecutive": 4,
+        "nextTermConsecutive": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ethicsCommitteeMember": true,
+        "servedConsecutive": 3,
+        "nextTermConsecutive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ethicsCommitteeMember": false,
+        "servedConsecutive": 3,
+        "nextTermConsecutive": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ethicsCommitteeMember": true,
+        "servedConsecutive": 0,
+        "nextTermConsecutive": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R3104289L1177:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "ראה השר כי התקיימה אחת מהנסיבות המפורטות להלן ביחס לגוף המנוי בחוק זה שלא הוקם לפי דין ואינו מוסד ממוסדות המדינה (בסעיף זה - גוף המנוי בחוק), רשאי הוא, בצו, באישור ועדת הכלכלה של הכנסת, לקבוע [[בתוספת השנייה]], גוף דומה אחר אשר יבוא במקומו",
+  "effect": "The minister may, by order, set a similar replacement body in the Second Schedule for a listed body.",
+  "limits": "Covers only subsection (a) lead-in for a listed body that was not established by law and is not a state institution. The four circumstances (1)-(4) are collapsed into one fact, circumstanceOccurred: (1) material change of purposes or articles, (2) split or merger, (3) liquidation, receivership, or freeze order under any law, (4) ceased operating, or for a company struck off or liquidated. Each sub-case has its own wording that is not modeled. ministerSawCircumstance models the minister's own opinion ('ראה השר'); it is subjective and not reviewed here. replacementSuitable folds in the proviso that the replacement has standing and a significant economic influence and suits the listed body's purposes and economic activity. economicCommitteeApproved models the Knesset Economic Committee approval; the order's own procedure is not modeled. Subsection (b), which extends (a) to non-corporate bodies and non-companies with adjusted terms, is omitted. The Second Schedule in the pinned text shows only the heading and reference to section 27, with no entries, so the list of bodies is not checked. The effect is the power only, not any specific replacement. Interaction with other laws is not checked.",
+  "facts": {
+    "bodyEstablishedByLaw": "Bool",
+    "bodyStateInstitution": "Bool",
+    "circumstanceOccurred": "Bool",
+    "ministerSawCircumstance": "Bool",
+    "economicCommitteeApproved": "Bool",
+    "replacementSuitable": "Bool"
+  },
+  "when": "not bodyEstablishedByLaw and not bodyStateInstitution and circumstanceOccurred and ministerSawCircumstance and economicCommitteeApproved and replacementSuitable",
+  "requires": "economicCommitteeApproved",
+  "examples": [
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": false,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": true,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": true,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": false,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": false,
+        "replacementSuitable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyEstablishedByLaw": false,
+        "bodyStateInstitution": false,
+        "circumstanceOccurred": true,
+        "ministerSawCircumstance": true,
+        "economicCommitteeApproved": true,
+        "replacementSuitable": false
+      },
+      "supports": false
+    }
+  ]
+}

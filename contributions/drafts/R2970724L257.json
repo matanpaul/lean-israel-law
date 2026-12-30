@@ -1,0 +1,61 @@
+{
+  "source": "R2970724L257:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "מיום ט\"ז בטבת תשמ\"ג (1 בינואר 1983) יהיו דמי השכירות של בית עסק, דמי השכירות ששולמו לפני יום ט\"ז בטבת תשמ\"ג (1 בינואר 1983) בתוספת 300 אחוזים.",
+  "effect": "From 1 January 1983, the rent of this business premises is the rent paid before that date plus 300 percent.",
+  "limits": "Reads 'plus 300 percent' as prior rent plus 300% of prior rent (four times the prior rent). The text is ambiguous and this reading is an assumption. Subsection (ד) says the increase rates under this section are maximums, so this is a ceiling, not a fixed rent. Assumes the premises is not excluded by a regulation under subsection (ה); the exclusion regulation named in the footnote is not checked. Does not model the annual indexation rules in subsections (ב) and (ג), the date mechanics after 1983, agreed rents under §53, special buildings under §55, or court ceilings under §57. Assumes the pinned revision of the section is current.",
+  "facts": {
+    "businessPremises": "Bool",
+    "exemptByRegulation": "Bool",
+    "rentPaidBefore1983": "Bool",
+    "assessedFrom1983": "Bool"
+  },
+  "when": "businessPremises and not exemptByRegulation and rentPaidBefore1983 and assessedFrom1983",
+  "requires": "businessPremises and rentPaidBefore1983",
+  "examples": [
+    {
+      "input": {
+        "businessPremises": true,
+        "exemptByRegulation": false,
+        "rentPaidBefore1983": true,
+        "assessedFrom1983": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessPremises": false,
+        "exemptByRegulation": false,
+        "rentPaidBefore1983": true,
+        "assessedFrom1983": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "exemptByRegulation": true,
+        "rentPaidBefore1983": true,
+        "assessedFrom1983": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "exemptByRegulation": false,
+        "rentPaidBefore1983": false,
+        "assessedFrom1983": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessPremises": true,
+        "exemptByRegulation": false,
+        "rentPaidBefore1983": true,
+        "assessedFrom1983": false
+      },
+      "supports": false
+    }
+  ]
+}

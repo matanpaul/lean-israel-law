@@ -1,0 +1,77 @@
+{
+  "source": "R2934375L260:f7689bf096145098eb633beae2ef3f06648803316d53d6826aea1d2b9322b459",
+  "quote": "לא התייצב מי שכלפיו מבוקש או ניתן הצו בהתאם לאמור, יודיע על כך מעריך המסוכנות לבית המשפט, ותקום חזקה כי נשקפת ממנו סכנה גבוהה לבן המשפחה שלהגנתו מבוקש או ניתן הצו, זולת אם שוכנע בית המשפט אחרת, בנסיבות העניין.",
+  "effect": "A presumption arises that the person against whom the order is sought or granted poses high danger to the protected family member.",
+  "limits": "Temporary provision (הוראת שעה) valid for 3 years from 6.8.2024, so it applies only while in force. Models only the presumption in subsection (ד), not its evidentiary mechanics or effect on the protection order. Assumes the non-appearance concerns an assessment ordered under §6א(א). 'Convinced otherwise' and 'circumstances of the case' are undefined and modelled as a bare Bool. The text does not specify whether the assessor's notice must be written or timely, or what excuses for non-appearance count. Does not model the §6א(ב) quota or the §6א(ג) technological-monitoring timing variant. A failed test leaves other grounds open.",
+  "facts": {
+    "assessmentOrdered": "Bool",
+    "clarifiedToParty": "Bool",
+    "failedToAppear": "Bool",
+    "assessorNotifiedCourt": "Bool",
+    "courtConvinced": "Bool"
+  },
+  "when": "assessmentOrdered and clarifiedToParty and failedToAppear and assessorNotifiedCourt and not courtConvinced",
+  "requires": "assessmentOrdered",
+  "examples": [
+    {
+      "input": {
+        "assessmentOrdered": true,
+        "clarifiedToParty": true,
+        "failedToAppear": true,
+        "assessorNotifiedCourt": true,
+        "courtConvinced": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentOrdered": false,
+        "clarifiedToParty": true,
+        "failedToAppear": true,
+        "assessorNotifiedCourt": true,
+        "courtConvinced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentOrdered": true,
+        "clarifiedToParty": false,
+        "failedToAppear": true,
+        "assessorNotifiedCourt": true,
+        "courtConvinced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentOrdered": true,
+        "clarifiedToParty": true,
+        "failedToAppear": false,
+        "assessorNotifiedCourt": true,
+        "courtConvinced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentOrdered": true,
+        "clarifiedToParty": true,
+        "failedToAppear": true,
+        "assessorNotifiedCourt": false,
+        "courtConvinced": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentOrdered": true,
+        "clarifiedToParty": true,
+        "failedToAppear": true,
+        "assessorNotifiedCourt": true,
+        "courtConvinced": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3104361L412:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "לא יפתח תאגיד בנקאי סניף ולא ינהל עסקים בו אלא לפי היתר שנתן המפקח או עובד בנק ישראל שהוא הסמיכו לכך לאחר התייעצות בועדת הרשיונות.",
+  "effect": "A banking corporation may not open or run a branch without a permit, so such activity without a permit is prohibited.",
+  "limits": "Covers only the main prohibition in §28(א) for a banking corporation (תאגיד בנקאי). Models the foreign-bank exemption in §28(ג) as foreignBankAbroad: a בנק חוץ's branch abroad is excluded. Does not decide whether a foreign bank's branch in Israel needs a permit. hasBranchPermit is assumed to mean a permit from the supervisor, or from an authorized Bank of Israel employee after consulting the licensing committee; this is not checked. Does not model the definitions of 'branch' or 'conducting business', §28א closures, §29 criteria, or §30 cancellation. Does not decide whether non-banking entities are covered; the rule is treated as not applying to them. Based on the Wikisource text at the pinned revision (amendments תשע\"ב and תשפ\"ו). Current validity and the text of the amendments were not verified.",
+  "facts": {
+    "bankingCorporation": "Bool",
+    "opensOrRunsBranch": "Bool",
+    "hasBranchPermit": "Bool",
+    "foreignBankAbroad": "Bool"
+  },
+  "when": "bankingCorporation and opensOrRunsBranch and not hasBranchPermit and not foreignBankAbroad",
+  "requires": "bankingCorporation",
+  "examples": [
+    {
+      "input": {
+        "bankingCorporation": true,
+        "opensOrRunsBranch": true,
+        "hasBranchPermit": false,
+        "foreignBankAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "opensOrRunsBranch": true,
+        "hasBranchPermit": true,
+        "foreignBankAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "opensOrRunsBranch": false,
+        "hasBranchPermit": false,
+        "foreignBankAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": false,
+        "opensOrRunsBranch": true,
+        "hasBranchPermit": false,
+        "foreignBankAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "opensOrRunsBranch": true,
+        "hasBranchPermit": false,
+        "foreignBankAbroad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "opensOrRunsBranch": false,
+        "hasBranchPermit": true,
+        "foreignBankAbroad": true
+      },
+      "supports": false
+    }
+  ]
+}

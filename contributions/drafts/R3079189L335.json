@@ -1,0 +1,87 @@
+{
+  "source": "R3079189L335:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא יעסוק אדם בישראל בתיווך לענין ביטוח בין כל אדם שאינו מבטח לבין תושב חוץ או סוכנו שאינם בעלי רשיון לפי חוק זה.",
+  "effect": "Unlicensed insurance brokering in Israel between a non-insurer and a non-resident is prohibited for the broker.",
+  "limits": "Reads subsection (א) only. Assumes the brokered party on the other side is not an insurer, since the text covers brokering between a non-insurer and a non-resident; a foreign insurer as the non-resident side is read as covered, which is a reading choice. Models the broker's own license under this law as the only license route. Subsection (ב) exemptions by Finance Minister order (after consulting the committee) are modeled only as a flag; the order itself was not checked. Consequences under §96, which applies to exempted brokers, and any penalties are not modeled. The reading that 'שאינם בעלי רשיון' attaches to the broker is an interpretation. Uses the Wikisource revision text; it may differ from the official publication. A failed test leaves other grounds open.",
+  "facts": {
+    "inIsrael": "Bool",
+    "nonResidentCounterparty": "Bool",
+    "otherPartyIsInsurer": "Bool",
+    "licensed": "Bool",
+    "exemptBranch": "Bool"
+  },
+  "when": "inIsrael and nonResidentCounterparty and not otherPartyIsInsurer and not licensed and not exemptBranch",
+  "requires": "nonResidentCounterparty",
+  "examples": [
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": false,
+        "licensed": false,
+        "exemptBranch": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inIsrael": false,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": false,
+        "licensed": false,
+        "exemptBranch": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": false,
+        "otherPartyIsInsurer": false,
+        "licensed": false,
+        "exemptBranch": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": true,
+        "licensed": false,
+        "exemptBranch": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": false,
+        "licensed": true,
+        "exemptBranch": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": false,
+        "licensed": false,
+        "exemptBranch": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "nonResidentCounterparty": true,
+        "otherPartyIsInsurer": false,
+        "licensed": true,
+        "exemptBranch": true
+      },
+      "supports": false
+    }
+  ]
+}

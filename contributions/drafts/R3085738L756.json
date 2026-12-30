@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L756:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא יתקשר בעסקה עם קטין, בין בעצמו ובין באמצעות הורהו או אפוטרופסו, או עם אדם שמלאו לו 18 שנים וטרם מלאו לו 21 שנים",
+  "effect": "The credit licensee may not contract with this person.",
+  "limits": "Covers only subsection (א): a credit licensee or a credit-intermediation licensee (treated here as one fact). Subsection (א1), which governs deposit-and-credit licensees with a 14-year threshold, is not modeled. The ministerial exemption is a single Bool. It stands for a Minister's conditions approved by the Finance Committee, and those conditions are not modeled. Contracts made through a parent or guardian are assumed to count as contracts with the minor, so counterpartyAge is the minor's age. Cross-references to the Legal Capacity and Guardianship Law are ignored. Subsection (ב) on advertising is not covered. Whether 'entering a transaction' includes offers or pre-contract steps is not resolved. Assumes the pinned revision is the operative text. A failed test leaves other grounds open.",
+  "facts": {
+    "isCreditLicensee": "Bool",
+    "counterpartyAge": "Nat",
+    "ministerExemption": "Bool"
+  },
+  "when": "isCreditLicensee and counterpartyAge < 21 and not ministerExemption",
+  "requires": "isCreditLicensee",
+  "examples": [
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 17,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 18,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 20,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 21,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 17,
+        "ministerExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditLicensee": false,
+        "counterpartyAge": 19,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditLicensee": true,
+        "counterpartyAge": 30,
+        "ministerExemption": false
+      },
+      "supports": false
+    }
+  ]
+}

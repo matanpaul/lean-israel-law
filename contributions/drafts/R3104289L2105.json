@@ -1,0 +1,97 @@
+{
+  "source": "R3104289L2105:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "ההוראה לא תחול על מזגנים שגזי הקירור בהם מסוג A2 ו–A3, זאת למעט מזגנים כאמור שהם מזגנים ניידים שכמות הגז בהם אינה עולה על 300 גרם",
+  "effect": "The LVD directive does not apply to this air conditioner under the temporary order.",
+  "limits": "Models only the exclusion in §5(ב)(1) for air conditioners during the temporary order period of 2.3.2026 to 15.2.2027. The caller supplies temporaryOrderInForce. Assumes the directive otherwise applies under §5(א), so the 1.1.2025 start and the 1.1.2027 low-voltage cable date are not modeled. Refrigerant class A2/A3 and 'portable' are external classifications taken as given. Gas amount is treated as the total refrigerant charge, and the 300 g boundary is inclusive per 'אינה עולה על'. Does not model the supplier-declaration conditions in §5(ב) (line 2103 belongs to the preceding section), or any other law. Outside the temporary window the exclusion is not modeled as applying. A failed test leaves other readings open.",
+  "facts": {
+    "temporaryOrderInForce": "Bool",
+    "airConditioner": "Bool",
+    "refrigerantA2orA3": "Bool",
+    "portable": "Bool",
+    "refrigerantGrams": "Nat"
+  },
+  "when": "temporaryOrderInForce and airConditioner and refrigerantA2orA3 and (not portable or refrigerantGrams > 300)",
+  "requires": "temporaryOrderInForce",
+  "examples": [
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": false,
+        "refrigerantGrams": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": false,
+        "refrigerantGrams": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": true,
+        "refrigerantGrams": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": true,
+        "refrigerantGrams": 301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": true,
+        "refrigerantGrams": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": false,
+        "airConditioner": true,
+        "refrigerantA2orA3": true,
+        "portable": false,
+        "refrigerantGrams": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": true,
+        "refrigerantA2orA3": false,
+        "portable": false,
+        "refrigerantGrams": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryOrderInForce": true,
+        "airConditioner": false,
+        "refrigerantA2orA3": true,
+        "portable": false,
+        "refrigerantGrams": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1010:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ראש העיריה רשאי להעביד עובדים ופועלים בשירות העיריה לפי שכר יומי הנוהג לגביהם, ככל הדרוש לביצוע עבודות שיש עליהן הרשאה בתקציב השוטף שאושר בהתאם להוראות הפקודה.",
+  "effect": "The mayor may employ workers on the customary daily wage for this work.",
+  "limits": "Assumes the work is authorized in the current ongoing budget approved under the Ordinance; the text does not define 'השוטף' precisely, so the reading is provisional. Does not model 'ככל הדרוש' (only as much as needed), the content of the customary daily wage, or the definition of 'עובדים ופועלים'. Does not cover who else may hire, and omits other rules that may apply to these hires, including §173ב (representation), §174 (conflicts of interest) and §174א (relatives). A failed test leaves other grounds open.",
+  "facts": {
+    "hirerIsMayor": "Bool",
+    "budgetAuthorized": "Bool",
+    "dailyWage": "Bool",
+    "workersHired": "Nat"
+  },
+  "when": "hirerIsMayor and budgetAuthorized and dailyWage and workersHired > 0",
+  "requires": "workersHired > 0",
+  "examples": [
+    {
+      "input": {
+        "hirerIsMayor": true,
+        "budgetAuthorized": true,
+        "dailyWage": true,
+        "workersHired": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hirerIsMayor": true,
+        "budgetAuthorized": true,
+        "dailyWage": true,
+        "workersHired": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hirerIsMayor": false,
+        "budgetAuthorized": true,
+        "dailyWage": true,
+        "workersHired": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hirerIsMayor": true,
+        "budgetAuthorized": false,
+        "dailyWage": true,
+        "workersHired": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hirerIsMayor": true,
+        "budgetAuthorized": true,
+        "dailyWage": false,
+        "workersHired": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hirerIsMayor": true,
+        "budgetAuthorized": true,
+        "dailyWage": true,
+        "workersHired": 0
+      },
+      "supports": false
+    }
+  ]
+}

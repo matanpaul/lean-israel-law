@@ -1,0 +1,70 @@
+{
+  "source": "R3099028L1939:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "כדי לעכב את תשלום העיצום הכספי, אלא אם כן הסכים לכך המנהל או אם בית המשפט הורה על כך",
+  "effect": "Filing a petition against an imposed fine does not by itself suspend payment of that fine.",
+  "limits": "Covers only a petition to the administrative court under the Administrative Courts Law, 2000, against a fine imposed under this chapter. Assumes the fine was imposed under this chapter and the petition is pending. Does not cover the refund-with-interest rule in subsection (b), which applies only after the court accepts a petition and the fine was already paid. Does not cover the publication or payment-deadline rules of this chapter. Treats an administrator's agreement and a court order as the only exceptions named in the text; any other interim-relief route is unresolved. Does not address whether the agreement must be in writing. Facts are assumed to be accurately recorded. A failed test leaves other grounds open.",
+  "facts": {
+    "fineImposed": "Bool",
+    "petitionFiled": "Bool",
+    "administratorAgreed": "Bool",
+    "courtOrderedStay": "Bool"
+  },
+  "when": "fineImposed and petitionFiled and not administratorAgreed and not courtOrderedStay",
+  "requires": "fineImposed",
+  "examples": [
+    {
+      "input": {
+        "fineImposed": true,
+        "petitionFiled": true,
+        "administratorAgreed": false,
+        "courtOrderedStay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "petitionFiled": true,
+        "administratorAgreed": true,
+        "courtOrderedStay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "petitionFiled": true,
+        "administratorAgreed": false,
+        "courtOrderedStay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "petitionFiled": false,
+        "administratorAgreed": false,
+        "courtOrderedStay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": false,
+        "petitionFiled": true,
+        "administratorAgreed": false,
+        "courtOrderedStay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineImposed": true,
+        "petitionFiled": true,
+        "administratorAgreed": true,
+        "courtOrderedStay": true
+      },
+      "supports": false
+    }
+  ]
+}

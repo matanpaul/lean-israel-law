@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L877:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "המועד להגשת ערעור על החלטה הוא שישים ימים מיום שהומצאה",
+  "effect": "An appeal against a decision is in time under §137(a) when the decision was served no more than 60 days earlier.",
+  "limits": "Covers only §137(a), the 60-day period for appealing a decision, counted from service. Assumes the decision was actually served and that the day-counting convention (whether the day of service is excluded and how weekends or holidays are treated) is resolved as the court applies it; this is an unresolved reading. Omits §137(b), which gives a respondent a longer period, and §137(c), which runs the period for an ex parte decision that was challenged by a cancellation request from service of the ruling on that request; the rule therefore does not decide those cases. A false result does not mean the appeal is late; it means this rule does not settle the question. Judgments (פסקי דין) are not covered by this text. Does not model court extensions of time, other appeal-time rules, or the specific amendments cited in the section heading.",
+  "facts": {
+    "isDecision": "Bool",
+    "served": "Bool",
+    "exParteCancelled": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "isDecision and served and not exParteCancelled and daysSinceService <= 60",
+  "requires": "served",
+  "examples": [
+    {
+      "input": {
+        "isDecision": true,
+        "served": true,
+        "exParteCancelled": false,
+        "daysSinceService": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDecision": true,
+        "served": true,
+        "exParteCancelled": false,
+        "daysSinceService": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDecision": true,
+        "served": true,
+        "exParteCancelled": false,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDecision": true,
+        "served": false,
+        "exParteCancelled": false,
+        "daysSinceService": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDecision": false,
+        "served": true,
+        "exParteCancelled": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDecision": true,
+        "served": true,
+        "exParteCancelled": true,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDecision": true,
+        "served": true,
+        "exParteCancelled": false,
+        "daysSinceService": 45
+      },
+      "supports": true
+    }
+  ]
+}

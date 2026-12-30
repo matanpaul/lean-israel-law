@@ -1,0 +1,63 @@
+{
+  "source": "R3085782L846:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "תאגיד הנמצא בבעלות מלאה של משקיעים המנויים [[בתוספת זו]]",
+  "effect": "A corporation whose equity is wholly held by investors listed in the schedule qualifies under clause 10 of the definition of qualified customer.",
+  "limits": "Covers only the ownership test in clause 10 of the section 1 definition of qualified customer. Whether each owner is a listed investor depends on the schedule's list, which is not formalized here. Assumes shareholdings are given as percentages of equity; indirect holdings through nominees, trusts, or chains of corporations are not analyzed. 'Wholly owned' is read as 100% held by listed investors with no other holder. Does not cover clause 11 (corporations formed outside Israel) or any other clause of the definition. A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "isCorporation": "Bool",
+    "listedSharePercent": "Nat",
+    "unlistedSharePercent": "Nat"
+  },
+  "when": "isCorporation and listedSharePercent == 100 and unlistedSharePercent == 0",
+  "requires": "listedSharePercent > 0",
+  "examples": [
+    {
+      "input": {
+        "isCorporation": true,
+        "listedSharePercent": 100,
+        "unlistedSharePercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "listedSharePercent": 60,
+        "unlistedSharePercent": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "listedSharePercent": 99,
+        "unlistedSharePercent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": false,
+        "listedSharePercent": 100,
+        "unlistedSharePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "listedSharePercent": 0,
+        "unlistedSharePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "listedSharePercent": 100,
+        "unlistedSharePercent": 1
+      },
+      "supports": false
+    }
+  ]
+}

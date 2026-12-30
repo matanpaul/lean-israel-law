@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L550:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "כתב הגנה במסלול דיון מהיר יוגש בתוך ארבעים וחמישה ימים ממועד המצאת כתב התביעה לידי הנתבע",
+  "effect": "A fast-track defense filed within 45 days of service of the claim is timely under this rule.",
+  "limits": "Covers only the 45-day deadline in section 80(a) for filing a defense in a fast-track proceeding. Does not cover the 30-day deadline for eviction claims in section 81(b), which is a separate rule. Assumes the proceeding is already in the fast-track track. Treats the service date as the start of the period and does not model day-counting conventions. Does not model court extensions or other rules that could change the deadline. Says nothing about whether the defense is valid on its merits, and does not cover third-party notices (section 80(b)) or the counterclaim rule (section 80(h)).",
+  "facts": {
+    "fastTrack": "Bool",
+    "claimServed": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "fastTrack and claimServed and daysSinceService <= 45",
+  "requires": "claimServed",
+  "examples": [
+    {
+      "input": {
+        "fastTrack": true,
+        "claimServed": true,
+        "daysSinceService": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fastTrack": true,
+        "claimServed": true,
+        "daysSinceService": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fastTrack": true,
+        "claimServed": true,
+        "daysSinceService": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fastTrack": true,
+        "claimServed": true,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fastTrack": false,
+        "claimServed": true,
+        "daysSinceService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fastTrack": true,
+        "claimServed": false,
+        "daysSinceService": 0
+      },
+      "supports": false
+    }
+  ]
+}

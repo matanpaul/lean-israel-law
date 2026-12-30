@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1864:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "המועצה תפרסם בתחום העיריה ובאתר האינטרנט של העירייה, הודעה בדבר שיעורי הארנונה שהחליטה עליהם ומועדי תשלומה בתוך 15 ימים מיום קבלת ההחלטה האמורה.",
+  "effect": "The council's publication of the arnona rate notice meets the timing and channel requirements of §277(a).",
+  "limits": "Assumes the council has made its arnona rate decision and the decision was received on a known date. The 15-day period runs from receipt of the decision (מיום קבלת ההחלטה), not from the date the council voted; the draft takes daysFromDecisionReceipt as that count. The text requires publication both within the municipal area and on the municipality's website (conjunctive 'ו'), so both channels are modelled as required. Whether a day count includes the receipt day or the publication day is not resolved here. The passage sets no consequence for late publication and does not say whether publication is a condition of validity of the rate decision. The rule says nothing about the content or sufficiency of the notice beyond rates and payment dates. Subsection (ב) is repealed and omitted. Other sections on arnona (for example §276 and the council's procedure) are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "councilDecided": "Bool",
+    "publishedInArea": "Bool",
+    "publishedOnWebsite": "Bool",
+    "daysFromDecisionReceipt": "Nat"
+  },
+  "when": "councilDecided and publishedInArea and publishedOnWebsite and daysFromDecisionReceipt <= 15",
+  "requires": "councilDecided",
+  "examples": [
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": true,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": true,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": true,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": true,
+        "publishedOnWebsite": false,
+        "daysFromDecisionReceipt": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": false,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecided": false,
+        "publishedInArea": true,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilDecided": true,
+        "publishedInArea": true,
+        "publishedOnWebsite": true,
+        "daysFromDecisionReceipt": 0
+      },
+      "supports": true
+    }
+  ]
+}

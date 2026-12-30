@@ -1,0 +1,117 @@
+{
+  "source": "R2991092L1149:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "יחתמו התאגיד וכן רוב חברי הדירקטוריון כשאחד מהם לפחות הוא דירקטור חיצוני",
+  "effect": "The signature requirement of this regulation for the report is met.",
+  "limits": "Covers only the signature composition of a report under regulations 37כ and 37כא, as the cross-reference 'כאמור' is read. Does not cover report content, timing, or other filing rules. 'רוב חברי הדירקטוריון' is read as a strict majority of board members (members in office, not members present). 'כשאחד מהם לפחות' is read as at least one of the signing board members being an external director. Assumes the 1992 amendment text (תשע\"ב) is current and no other signature rule applies. Facts must be verified from the actual signing record. A failed test does not show the report is otherwise invalid. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "appliesReport": "Bool",
+    "companySigned": "Bool",
+    "boardMembers": "Nat",
+    "boardSigned": "Nat",
+    "externalDirectorSigned": "Bool"
+  },
+  "when": "appliesReport and companySigned and boardMembers > 0 and boardSigned <= boardMembers and boardSigned * 2 > boardMembers and externalDirectorSigned",
+  "requires": "boardSigned > 0",
+  "examples": [
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 5,
+        "boardSigned": 3,
+        "externalDirectorSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 4,
+        "boardSigned": 2,
+        "externalDirectorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 4,
+        "boardSigned": 3,
+        "externalDirectorSigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": false,
+        "boardMembers": 3,
+        "boardSigned": 2,
+        "externalDirectorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": false,
+        "companySigned": true,
+        "boardMembers": 5,
+        "boardSigned": 3,
+        "externalDirectorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 2,
+        "boardSigned": 2,
+        "externalDirectorSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 4,
+        "boardSigned": 3,
+        "externalDirectorSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 2,
+        "boardSigned": 1,
+        "externalDirectorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 0,
+        "boardSigned": 0,
+        "externalDirectorSigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesReport": true,
+        "companySigned": true,
+        "boardMembers": 5,
+        "boardSigned": 6,
+        "externalDirectorSigned": true
+      },
+      "supports": false
+    }
+  ]
+}

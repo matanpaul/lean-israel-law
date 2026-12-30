@@ -1,0 +1,117 @@
+{
+  "source": "R3088271L40:9028c06ba59084d5f642bbc820b8d058d32fd3178ac51f3061a83f8eb702aea4",
+  "quote": "לא יבצע אדם ולא ירשה לאחר לבצע עבודות תיקון, שיפוץ או בנייה הגורמות לרעש בבניין המשמש למגורים, ולא יתקין בו מיתקנים, בין השעות 20:00 ל־7:00 למחרת בימי חול, ובין השעות 17:00 בערבי ימי מנוחה ל־7:00 למחרת יום המנוחה.",
+  "effect": "Noisy repair, renovation or construction work in a residential building on a weekday between 20:00 and 07:00 is prohibited under section 4.",
+  "limits": "Covers only the work-prohibition clause of section 4 (the first part of the quoted sentence). It does not cover the clause on installing equipment (ולא יתקין בו מיתקנים) or the rest-day window (17:00 on the eve of a rest day to 07:00). The causesNoise fact is a factual input, not a decibel test. The residentialBuilding fact follows the wording 'בניין המשמש למגורים' and does not use the separate term 'אזור מגורים' from other sections. hourOfDay is treated as a whole hour (20 means 20:00 to 20:59; 7 is outside the window). Unresolved: whether the night window attaches to the day the work starts or to the following morning, and how 'ימי חול' is determined. Section 4 contains no exception itself, but the wider Regulations and other law (permits, emergency work) were not checked. Sections 5 to 8 were not analyzed. A failed test leaves other grounds open.",
+  "facts": {
+    "constructionWork": "Bool",
+    "causesNoise": "Bool",
+    "residentialBuilding": "Bool",
+    "isWeekday": "Bool",
+    "hourOfDay": "Nat"
+  },
+  "when": "constructionWork and causesNoise and residentialBuilding and isWeekday and (hourOfDay >= 20 or hourOfDay < 7)",
+  "requires": "causesNoise and residentialBuilding",
+  "examples": [
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": false,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": false,
+        "isWeekday": true,
+        "hourOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": true,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": false,
+        "hourOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionWork": false,
+        "causesNoise": true,
+        "residentialBuilding": true,
+        "isWeekday": true,
+        "hourOfDay": 22
+      },
+      "supports": false
+    }
+  ]
+}

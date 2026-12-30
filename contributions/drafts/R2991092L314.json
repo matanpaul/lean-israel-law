@@ -1,0 +1,49 @@
+{
+  "source": "R2991092L314:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "תיחשב הבקרה הפנימית כלא אפקטיבית",
+  "effect": "A material weakness in one listed internal control component makes the internal control not effective.",
+  "limits": "Covers only §9ב(ב)(1) in the case where the material weakness is found in one of the listed components: entity-level controls, the financial reporting and closing process, general IT controls (ITGC), or controls over processes that are highly material to financial reporting and disclosure. The Hebrew term 'חולשה מהותית' (material weakness) is not defined in this passage, so the fact is assumed to be determined by the company's own assessment and auditor's report under §9ב(ג). The passage says 'deemed not effective' ('תיחשב... כלא אפקטיבית'), a legal fiction; this draft does not model the consequences of that deeming, which lie in other provisions. Excludes banking corporations and institutional bodies per §9ב(ה), which is handled by the notBankOrInstitution fact. Does not cover §9ב(ו) (chairman may direct a different regime), §9ב(ו1)-(ו2) (consolidated group rules), or §9ב(ז). Assumes the count is of distinct weaknesses found in the listed components, and that no other rule overrides the assessment. The English names of the components are translations. A failed test leaves other grounds open.",
+  "facts": {
+    "notBankOrInstitution": "Bool",
+    "listedAreaWeaknesses": "Nat"
+  },
+  "when": "notBankOrInstitution and listedAreaWeaknesses > 0",
+  "requires": "notBankOrInstitution",
+  "examples": [
+    {
+      "input": {
+        "notBankOrInstitution": true,
+        "listedAreaWeaknesses": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notBankOrInstitution": true,
+        "listedAreaWeaknesses": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notBankOrInstitution": true,
+        "listedAreaWeaknesses": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notBankOrInstitution": false,
+        "listedAreaWeaknesses": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notBankOrInstitution": false,
+        "listedAreaWeaknesses": 0
+      },
+      "supports": false
+    }
+  ]
+}

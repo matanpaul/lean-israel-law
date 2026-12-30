@@ -1,0 +1,88 @@
+{
+  "source": "R3085738L749:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "רשאי בעל רישיון למתן אשראי או בעל רישיון למתן שירותי פיקדון ואשראי לגבות עמלה ששיעורה לא יעלה על 360 שקלים חדשים.",
+  "effect": "A fee for handling a housing loan application that is at most 360 NIS is permitted for a credit or deposit-and-credit licensee.",
+  "limits": "Applies only to the 360 NIS figure in the pinned text (oldid 3085738). Section 44ה(ב) requires annual indexation to the consumer price index, so the current cap may differ from 360. Assumes the fee is charged for handling a housing loan application as defined in §44ג(ה), which this draft does not analyze. Covers only licensees holding a credit licence or a deposit-and-credit licence; licensees for a credit-intermediation system are not listed here. Says nothing about whether a fee must be charged, whether the fee is lawful under other rules (disclosure in §47, contract form in §48-49, or other fee rules), or about fees for other services. A failed test leaves other grounds open.",
+  "facts": {
+    "creditLicensee": "Bool",
+    "depositCreditLicensee": "Bool",
+    "housingLoanFee": "Bool",
+    "feeShekels": "Nat"
+  },
+  "when": "(creditLicensee or depositCreditLicensee) and housingLoanFee and feeShekels <= 360",
+  "requires": "housingLoanFee",
+  "examples": [
+    {
+      "input": {
+        "creditLicensee": true,
+        "depositCreditLicensee": false,
+        "housingLoanFee": true,
+        "feeShekels": 360
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditLicensee": false,
+        "depositCreditLicensee": true,
+        "housingLoanFee": true,
+        "feeShekels": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditLicensee": true,
+        "depositCreditLicensee": false,
+        "housingLoanFee": true,
+        "feeShekels": 361
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditLicensee": false,
+        "depositCreditLicensee": true,
+        "housingLoanFee": true,
+        "feeShekels": 370
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditLicensee": true,
+        "depositCreditLicensee": false,
+        "housingLoanFee": false,
+        "feeShekels": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditLicensee": false,
+        "depositCreditLicensee": false,
+        "housingLoanFee": true,
+        "feeShekels": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditLicensee": true,
+        "depositCreditLicensee": false,
+        "housingLoanFee": true,
+        "feeShekels": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditLicensee": true,
+        "depositCreditLicensee": false,
+        "housingLoanFee": false,
+        "feeShekels": 360
+      },
+      "supports": false
+    }
+  ]
+}

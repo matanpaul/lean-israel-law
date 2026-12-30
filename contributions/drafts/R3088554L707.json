@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L707:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "המנפיק לא פרסם דוח כספי שהוא חייב בפרסומו לפי כל דין, בתוך 30 ימים מהמועד האחרון שבו הוא חייב בפרסומו",
+  "effect": "Ground (3) for acceleration or security enforcement under §35ט1(א) is met.",
+  "limits": "Covers only ground (3) of subsection (א). Does not cover grounds (1), (2) or (4), the notice requirement in (ב), the cure-period rule in (ג) (which may defer the ground if the trust deed sets a period), holder-meeting thresholds in (ד), or any trust-deed conditions under (א). Reads 'within 30 days' as met when the report is still unpublished at 30 days past the deadline (daysOverdue >= 30); the text does not say whether day 30 itself counts, so this boundary is an interpretive assumption. Day-counting convention (calendar vs. business days) is not in the passage. exemptSchedule stands for the exclusion in subsection (ו) and the third schedule A1, which are not in the pinned passage and must be checked externally. Assumes the certificates are trust certificates under the chapter and that the financial report obligation arises under some other law (the 'לפי כל דין' element is an external fact).",
+  "facts": {
+    "financialReportRequired": "Bool",
+    "financialReportPublished": "Bool",
+    "daysOverdue": "Nat",
+    "exemptSchedule": "Bool"
+  },
+  "when": "financialReportRequired and not financialReportPublished and daysOverdue >= 30 and not exemptSchedule",
+  "requires": "daysOverdue > 0",
+  "examples": [
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": false,
+        "daysOverdue": 30,
+        "exemptSchedule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": false,
+        "daysOverdue": 29,
+        "exemptSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": false,
+        "daysOverdue": 31,
+        "exemptSchedule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": true,
+        "daysOverdue": 45,
+        "exemptSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialReportRequired": false,
+        "financialReportPublished": false,
+        "daysOverdue": 60,
+        "exemptSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": false,
+        "daysOverdue": 90,
+        "exemptSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialReportRequired": true,
+        "financialReportPublished": false,
+        "daysOverdue": 0,
+        "exemptSchedule": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3099011L865:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא ימונה ולא יכהן אדם כמבקר עיריה אלא אם כן נתקיימו בו כל אלה",
+  "effect": "The disqualification in §167(c) does not bar appointing this person as municipal comptroller.",
+  "limits": "Covers only the six conditions of §167(c). Does not establish that an appointment is lawful: §167(b) requires a majority council decision, and §167(c1) (former council members) and §167(c2) (candidates in council elections) are not modeled. §167(d) lets the district officer approve a candidate lacking the degree/lawyer-accountant credential or the audit-experience condition if the candidate has ten years of audit experience in a public body; this rule treats such a candidate as barred, so it does not model that waiver. 'hasCredential' merges the academic degree from an accredited institution with the lawyer or accountant alternative. 'auditYears' counts years of audit work experience as a whole number. 'notPartyOfficer' follows §167(c)(6). The definition of 'public body' under the internal audit law is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isIndividual": "Bool",
+    "residentOfIsrael": "Bool",
+    "notConvicted": "Bool",
+    "hasCredential": "Bool",
+    "auditYears": "Nat",
+    "notPartyOfficer": "Bool"
+  },
+  "when": "isIndividual and residentOfIsrael and notConvicted and hasCredential and auditYears >= 2 and notPartyOfficer",
+  "requires": "isIndividual",
+  "examples": [
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 2,
+        "notPartyOfficer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 1,
+        "notPartyOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 3,
+        "notPartyOfficer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": false,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 5,
+        "notPartyOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": false,
+        "auditYears": 5,
+        "notPartyOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": false,
+        "hasCredential": true,
+        "auditYears": 5,
+        "notPartyOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": false,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 5,
+        "notPartyOfficer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "residentOfIsrael": true,
+        "notConvicted": true,
+        "hasCredential": true,
+        "auditYears": 10,
+        "notPartyOfficer": true
+      },
+      "supports": true
+    }
+  ]
+}

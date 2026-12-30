@@ -1,0 +1,70 @@
+{
+  "source": "R3017649L709:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "לא יתן השר הממונה על ביצועו של אותו חיקוק את ההיתר, הרישיון או הפטור, אלא לאחר התייעצות עם מועצת הרשות הממשלתית",
+  "effect": "Granting this permit without prior consultation with the council is not authorized.",
+  "limits": "Models only the consultation condition on the minister's grant. The passage says the minister shall not grant the permit except after consulting the council, but it does not state the legal consequence of a grant made without consultation (for example invalidity), so that consequence is not derived here. Assumes the act falls among the acts listed in §77, which is not modeled as a rule here; the fact actListedInSection77 is an external input. Applies to permits, licenses or exemptions required under any statute or bylaw. The fact ministerInCharge means the minister charged with executing that statute; a grant by any other official is outside this rule. The fact councilConsulted is a yes/no input; the adequacy, timing and content of the consultation are not modeled. The closing sentence preserves other requirements in the statute, so this rule does not exclude them. Other sections, such as §77 and the rules on the Government Authority council, are not analyzed.",
+  "facts": {
+    "actListedInSection77": "Bool",
+    "permitRequiredUnderLaw": "Bool",
+    "ministerInCharge": "Bool",
+    "councilConsulted": "Bool"
+  },
+  "when": "actListedInSection77 and permitRequiredUnderLaw and ministerInCharge and not councilConsulted",
+  "requires": "permitRequiredUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "actListedInSection77": true,
+        "permitRequiredUnderLaw": true,
+        "ministerInCharge": true,
+        "councilConsulted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actListedInSection77": true,
+        "permitRequiredUnderLaw": true,
+        "ministerInCharge": true,
+        "councilConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actListedInSection77": false,
+        "permitRequiredUnderLaw": true,
+        "ministerInCharge": true,
+        "councilConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actListedInSection77": true,
+        "permitRequiredUnderLaw": false,
+        "ministerInCharge": true,
+        "councilConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actListedInSection77": true,
+        "permitRequiredUnderLaw": true,
+        "ministerInCharge": false,
+        "councilConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actListedInSection77": true,
+        "permitRequiredUnderLaw": true,
+        "ministerInCharge": false,
+        "councilConsulted": true
+      },
+      "supports": false
+    }
+  ]
+}

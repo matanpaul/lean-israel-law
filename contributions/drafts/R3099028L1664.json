@@ -1,0 +1,70 @@
+{
+  "source": "R3099028L1664:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "(א) המספק שירות בזק או מבצע פעולות בזק בלא רישיון או מבלי שהוא רשום במרשם, בניגוד להוראות [[סעיף 2]], דינו - מאסר שלוש שנים או קנס 215,000 שקלים חדשים.",
+  "effect": "Providing telecom service or telecom operations without the required license or registration is an offense under section 28(a).",
+  "limits": "Covers only subsection (a) and its penalty (3 years imprisonment or a fine of 215,000 NIS as shown in the pinned revision; the fine may be indexed or amended, and the general fine rules of the Penal Law are not modeled). The effect is that the conduct is a punishable offense, not that any conviction occurs. Assumes the activity is one that section 2 requires a license or registration for; the exemptions and details of section 2 are not modeled and must be supplied by the requiresLicenseUnderS2 fact. Does not model criminal intent, defenses, the liability of corporate officers, the procedure, or the separate seizure powers in subsections (b) and (c). A failed test leaves other grounds open.",
+  "facts": {
+    "providesTelecom": "Bool",
+    "requiresLicenseUnderS2": "Bool",
+    "licensed": "Bool",
+    "registered": "Bool"
+  },
+  "when": "providesTelecom and requiresLicenseUnderS2 and (not licensed or not registered)",
+  "requires": "providesTelecom",
+  "examples": [
+    {
+      "input": {
+        "providesTelecom": true,
+        "requiresLicenseUnderS2": true,
+        "licensed": false,
+        "registered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesTelecom": true,
+        "requiresLicenseUnderS2": true,
+        "licensed": true,
+        "registered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesTelecom": true,
+        "requiresLicenseUnderS2": true,
+        "licensed": false,
+        "registered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesTelecom": true,
+        "requiresLicenseUnderS2": true,
+        "licensed": true,
+        "registered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesTelecom": true,
+        "requiresLicenseUnderS2": false,
+        "licensed": false,
+        "registered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesTelecom": false,
+        "requiresLicenseUnderS2": true,
+        "licensed": false,
+        "registered": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L1199:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "בתוך עשרה ימים ממועד החלטת הרשם על פתיחת התיק במסלול הפטר",
+  "effect": "Notice to this listed creditor is still outstanding past the ten-day limit.",
+  "limits": "Assumes the ten days are counted days, with the recess exclusions already applied in countedDays. Assumes the creditor is listed in the petition under section 69י5 and that the list is complete. Assumes the registrar's decision date is known. Does not cover notice sent late (noticeSent true after day 10), sanctions for delay, the creditor access duty in subsection (ב), or any other duty. The chapter heading is marked as a temporary provision that has expired on Wikisource, so current applicability is unverified. Facts are simplified inputs, not a model of the statute's counting rules.",
+  "facts": {
+    "trackOpened": "Bool",
+    "creditorListed": "Bool",
+    "countedDays": "Nat",
+    "noticeSent": "Bool"
+  },
+  "when": "trackOpened and creditorListed and countedDays > 10 and not noticeSent",
+  "requires": "creditorListed",
+  "examples": [
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": true,
+        "countedDays": 11,
+        "noticeSent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": true,
+        "countedDays": 10,
+        "noticeSent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": true,
+        "countedDays": 9,
+        "noticeSent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": true,
+        "countedDays": 30,
+        "noticeSent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": true,
+        "countedDays": 12,
+        "noticeSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trackOpened": false,
+        "creditorListed": true,
+        "countedDays": 15,
+        "noticeSent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trackOpened": true,
+        "creditorListed": false,
+        "countedDays": 15,
+        "noticeSent": false
+      },
+      "supports": false
+    }
+  ]
+}

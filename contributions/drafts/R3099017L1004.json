@@ -1,0 +1,63 @@
+{
+  "source": "R3099017L1004:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "העיצום הכספי ישולם בתוך 30 ימים מיום מסירת דרישת התשלום כאמור",
+  "effect": "A fine paid within 30 days after delivery of the payment demand is paid on time.",
+  "limits": "Assumes the payment demand under section 109ב3 was delivered and the day of delivery is day 0. The text does not say whether days are calendar or business days, or whether the delivery day is counted, so the boundary at day 30 is an assumption. Does not cover payment plans under section 109ו1, which may change the deadline, nor the late-payment interest and arrears rules in sections 109ו and 109ז. Does not formalize the delivery rules of section 109ב3, so delivery is taken as a given input. The text does not state the consequence of a late payment beyond those sections.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "demandDelivered and daysSinceDelivery <= 30",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysSinceDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysSinceDelivery": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysSinceDelivery": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysSinceDelivery": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "daysSinceDelivery": 0
+      },
+      "supports": false
+    }
+  ]
+}

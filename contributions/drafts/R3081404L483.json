@@ -2,7 +2,7 @@
   "source": "R3081404L483:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
   "quote": "(ב) במועצת קופת החולים יהיו נציגים של חברי קופת החולים אשר ייבחרו בדרך שתיקבע בתקנון, ובלבד שלא יהיו עובדי קופת החולים ולא יהיו קשורים בקשר עסקי עמה; מספר נציגי החברים יהיה לפחות עשירית מכלל חברי המועצה ולא פחות משניים.",
   "effect": "ייצוג החברים במועצה אינו עומד בדרישות.",
-  "limits": "נבדק רק סעיף קטן (ב). fundCouncil מציין מועצה של קופת חולים, ולא של תאגיד ייעודי. councilMembers הוא מספר חברי המועצה ו-memberRepresentatives מספר נציגי החברים: לפחות עשירית ולא פחות משניים. electedPerArticles מציין שנבחרו בדרך שבתקנון. representativeIsEmployee ו-representativeHasBusinessTie מציינים נציג שהוא עובד הקופה או קשור עמה בקשר עסקי. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב). fundCouncil מציין מועצה של קופת חולים, ולא של תאגיד ייעודי. councilMembers הוא מספר חברי המועצה ו-memberRepresentatives מספר נציגי החברים: לפחות עשירית ולא פחות משניים. electedPerArticles מציין שנבחרו בדרך שבתקנון. representativeIsEmployee ו-representativeHasBusinessTie מציינים נציג שהוא עובד הקופה או קשור עמה בקשר עסקי. memberRepresentatives אינו יכול לעלות על councilMembers, כי הוא חלק ממנו; נתון כזה אינו אפשרי והכלל אינו חל עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "fundCouncil": "Bool",
     "councilMembers": "Nat",
@@ -12,7 +12,7 @@
     "representativeHasBusinessTie": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(fundCouncil and (memberRepresentatives < 2 or memberRepresentatives * 10 < councilMembers or not electedPerArticles or representativeIsEmployee or representativeHasBusinessTie)) and not otherArrangement",
+  "when": "memberRepresentatives <= councilMembers and ((fundCouncil and (memberRepresentatives < 2 or memberRepresentatives * 10 < councilMembers or not electedPerArticles or representativeIsEmployee or representativeHasBusinessTie)) and not otherArrangement)",
   "requires": "fundCouncil",
   "examples": [
     {
@@ -122,6 +122,30 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "fundCouncil": true,
+        "councilMembers": 20,
+        "memberRepresentatives": 21,
+        "electedPerArticles": false,
+        "representativeIsEmployee": false,
+        "representativeHasBusinessTie": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundCouncil": true,
+        "councilMembers": 5,
+        "memberRepresentatives": 5,
+        "electedPerArticles": false,
+        "representativeIsEmployee": false,
+        "representativeHasBusinessTie": false,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

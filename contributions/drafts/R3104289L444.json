@@ -1,0 +1,71 @@
+{
+  "source": "R3104289L444:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "הוא נעדר משלוש ישיבות רצופות של ועדת האימוץ",
+  "effect": "The minister may remove an adoption committee member or observer before term end after three consecutive missed committee meetings.",
+  "limits": "Models only the absence ground in clause (2). Omits the permanent-inability ground in clause (1) and the alternative of five missed meetings within one year, so a supports=false example does not mean removal is barred. The power is discretionary (רשאי), so the rule permits but does not require removal. Assumes the minister exercises the power and that the appointment procedure in §8 is followed. The section does not define a meeting, an absence, or an excused absence, and 'consecutive' is read as consecutive committee meetings. The lead-in sentence on line 445 supplies the power, and clause (2) on line 447 supplies the ground. Term end is modeled as a Bool. Based on the pinned revision oldid=3104289, which marks the section as amended in תשע\"ד. Replacement appointment under the same power is not modeled.",
+  "facts": {
+    "isCommitteeMemberOrObserver": "Bool",
+    "termEnded": "Bool",
+    "consecutiveMissedMeetings": "Nat"
+  },
+  "when": "isCommitteeMemberOrObserver and not termEnded and consecutiveMissedMeetings >= 3",
+  "requires": "not termEnded",
+  "examples": [
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": true,
+        "consecutiveMissedMeetings": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": false,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMemberOrObserver": true,
+        "termEnded": false,
+        "consecutiveMissedMeetings": 4
+      },
+      "supports": true
+    }
+  ]
+}

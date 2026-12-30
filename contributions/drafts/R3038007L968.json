@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L968:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "קבעה מועצת הרשות לחברה תעריפים לתשלום בעד שירות, לא תגבה החברה תשלומים בעד אותו שירות אלא בהתאם לתעריפים שאושרו לה.",
+  "effect": "The company may not collect this charge.",
+  "limits": "Covers only the rule that, once the council has set tariffs for a company's service, the company may charge for that service only at the approved tariffs. Does not decide whether a given amount is a 'payment' under the statute, whether the tariff was validly approved, or how the amount was computed. Ignores the cost-based rules in §102(ב) to (ד), the reduced-tariff and support rules in (ב1) and (ג), and the water-law exclusion in (ח). Assumes the company is a company under this law and that 'chargeMatchesTariff' means the amount charged equals the approved tariff for that service. Silent on tariff timing, transitional periods and disputes over what counts as the same service.",
+  "facts": {
+    "companyTariffSet": "Bool",
+    "chargeIsForThatService": "Bool",
+    "chargeMatchesTariff": "Bool"
+  },
+  "when": "companyTariffSet and chargeIsForThatService and not chargeMatchesTariff",
+  "requires": "chargeIsForThatService",
+  "examples": [
+    {
+      "input": {
+        "companyTariffSet": true,
+        "chargeIsForThatService": true,
+        "chargeMatchesTariff": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyTariffSet": true,
+        "chargeIsForThatService": true,
+        "chargeMatchesTariff": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyTariffSet": false,
+        "chargeIsForThatService": true,
+        "chargeMatchesTariff": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyTariffSet": true,
+        "chargeIsForThatService": false,
+        "chargeMatchesTariff": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyTariffSet": true,
+        "chargeIsForThatService": true,
+        "chargeMatchesTariff": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyTariffSet": false,
+        "chargeIsForThatService": false,
+        "chargeMatchesTariff": true
+      },
+      "supports": false
+    }
+  ]
+}

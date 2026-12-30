@@ -1,0 +1,106 @@
+{
+  "source": "R3088554L297:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הצעה תוך כדי המסחר בבורסה של ניירות ערך הרשומים בה למסחר, אשר הוקצו למציע על ידי מנפיק בהצעה לפי",
+  "effect": "A sale on the exchange of allocated listed securities within the regulatory resale period is deemed a public offering.",
+  "limits": "Covers only the first resale period set in regulations, measured from the allocation date. The period length is not in the passage, so it is a fact input. Omitted: the extended periods with quantity or percentage-of-capital thresholds, and the rule that extends the deeming to later off-exchange purchases and to securities derived from allocated ones. Omitted: the off-exchange offering outside Israel without a prospectus. The categories of offering under section 15A(a)(1), (4) and (7) are not defined in this passage, so allocatedByIssuer is a simplified flag. The state and privatization-buyer exception in subsection (b) is reduced to one flag, stateSeller. Whether a given buyer or seller falls within that exception is not modeled. The rule only says the sale is deemed a public offering; the legal consequences of that deeming are not evaluated. The when clause treats soldUnits <= heldUnits as a required input, which is a realistic constraint rather than text from the law. Based on an unofficial Wikisource transcription; the current official text and regulations are not checked.",
+  "facts": {
+    "onExchange": "Bool",
+    "allocatedByIssuer": "Bool",
+    "withinResalePeriod": "Bool",
+    "stateSeller": "Bool",
+    "soldUnits": "Nat",
+    "heldUnits": "Nat"
+  },
+  "when": "onExchange and allocatedByIssuer and withinResalePeriod and not stateSeller and soldUnits > 0 and soldUnits <= heldUnits",
+  "requires": "heldUnits > 0",
+  "examples": [
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 100,
+        "heldUnits": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": false,
+        "stateSeller": false,
+        "soldUnits": 100,
+        "heldUnits": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onExchange": false,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 100,
+        "heldUnits": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": false,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 100,
+        "heldUnits": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": true,
+        "soldUnits": 100,
+        "heldUnits": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 0,
+        "heldUnits": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 500,
+        "heldUnits": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onExchange": true,
+        "allocatedByIssuer": true,
+        "withinResalePeriod": true,
+        "stateSeller": false,
+        "soldUnits": 600,
+        "heldUnits": 500
+      },
+      "supports": false
+    }
+  ]
+}

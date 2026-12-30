@@ -1,0 +1,106 @@
+{
+  "source": "R3024580L402:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "רשאים השר או שר האוצר, במסגרת סמכותם לפי כל דין, לפעול באותו נושא שלא באמצעות הרשות",
+  "effect": "The minister or the finance minister may act on the matter outside the authority.",
+  "limits": "Covers only the power in 37א(ב) to act outside the authority after a demand to form a position is not met in time. Assumes a valid demand was issued by the minister or finance minister on a specified matter, and that the period is either the 60 days or the other reasonable period set in the demand. Day counting (whether day 60 is still within the period) is an unresolved reading. Whether 'reasons not dependent on the authority' applies is an external factual judgment that the facts cannot verify. Assumes the actor holds a power under some other law covering the matter; the text does not say which law or what the power is. The rule does not itself fix a period of zero or any other value; the period is taken as given. Omits 37א(א) (work plan and reporting), the authority's duty to deliberate and form its position, and any judicial review of the minister's action. Says nothing about a case where the authority deliberates but declines to take a position, or about action after the period when deliberation did occur. A failed test leaves other grounds open.",
+  "facts": {
+    "demandIssued": "Bool",
+    "deliberated": "Bool",
+    "daysSinceDemand": "Nat",
+    "periodDays": "Nat",
+    "delayDueToOutsideReasons": "Bool",
+    "ministerHasPowerUnderLaw": "Bool"
+  },
+  "when": "demandIssued and not deliberated and daysSinceDemand > periodDays and not delayDueToOutsideReasons and ministerHasPowerUnderLaw",
+  "requires": "demandIssued",
+  "examples": [
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": false,
+        "daysSinceDemand": 61,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": false,
+        "daysSinceDemand": 60,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": true,
+        "daysSinceDemand": 70,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": false,
+        "daysSinceDemand": 70,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": true,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": false,
+        "daysSinceDemand": 70,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": false,
+        "deliberated": false,
+        "daysSinceDemand": 70,
+        "periodDays": 60,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": false,
+        "daysSinceDemand": 31,
+        "periodDays": 30,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "deliberated": true,
+        "daysSinceDemand": 31,
+        "periodDays": 30,
+        "delayDueToOutsideReasons": false,
+        "ministerHasPowerUnderLaw": true
+      },
+      "supports": false
+    }
+  ]
+}

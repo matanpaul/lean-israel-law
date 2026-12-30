@@ -1,0 +1,56 @@
+{
+  "source": "R2991092L1211:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "תאריך החתימה על הדוח הרבעוני לא יקדם ביותר משלושה ימים מהתאריך שבו יוגש לרשות ולבורסה.",
+  "effect": "The signing date of the quarterly report is at most three days earlier than its submission date.",
+  "limits": "Covers only the signing-date limit in section 39(b) for quarterly reports. Does not cover the two-month deadline in 39(a), the three-day link to the auditor's review-report signature, or any consequence of late filing. Assumes submission date means the date filed with both the Authority and the Exchange, and that the Exchange filing is on the same date. Counts the gap in calendar days. A signing date after submission is recorded as 0 days, since the text only limits how early the signature may be. Amendment history in the heading is not checked against the current text. A failed test leaves other grounds open.",
+  "facts": {
+    "reportIsQuarterly": "Bool",
+    "signedDaysBeforeSubmission": "Nat"
+  },
+  "when": "reportIsQuarterly and signedDaysBeforeSubmission <= 3",
+  "requires": "reportIsQuarterly",
+  "examples": [
+    {
+      "input": {
+        "reportIsQuarterly": true,
+        "signedDaysBeforeSubmission": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportIsQuarterly": true,
+        "signedDaysBeforeSubmission": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportIsQuarterly": true,
+        "signedDaysBeforeSubmission": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportIsQuarterly": true,
+        "signedDaysBeforeSubmission": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportIsQuarterly": false,
+        "signedDaysBeforeSubmission": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportIsQuarterly": false,
+        "signedDaysBeforeSubmission": 5
+      },
+      "supports": false
+    }
+  ]
+}

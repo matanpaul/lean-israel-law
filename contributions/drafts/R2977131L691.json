@@ -1,0 +1,77 @@
+{
+  "source": "R2977131L691:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "במקרה שבו 5% או יותר מסך הנכסים המוצגים בדוח על המצב הכספי הוא אשראי בריבית משתנה, יתואר מנגנון השינוי, טווח הריבית לפי תקופות הדיווח וכן שיעור הריבית הסמוך לתאריך התשקיף.",
+  "effect": "When variable-rate credit is at least 5% of total assets shown on the balance sheet, the variable-rate mechanism, rate range and nearby rate must be described.",
+  "limits": "Reads the 5% test as the variable-rate credit amount divided by total assets on the balance sheet, in the same units. The text does not say whether the test uses the balance-sheet date or the prospectus date, or how drawn and undrawn facilities are counted. Assumes the section applies to the issuer (Schedule 1, section 26) and that no other rule overrides it. Covers only the variable-rate description duty, not the other subsections of section 26 (interest rates, covenants, rating, short-term needs). A failed test leaves other grounds open. The input variableRateCredit is part of totalAssets. A larger value is rejected as inconsistent.",
+  "facts": {
+    "variableRateCredit": "Nat",
+    "totalAssets": "Nat"
+  },
+  "when": "totalAssets > 0 and variableRateCredit * 20 >= totalAssets and variableRateCredit <= totalAssets",
+  "requires": "variableRateCredit > 0",
+  "examples": [
+    {
+      "input": {
+        "variableRateCredit": 50,
+        "totalAssets": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "variableRateCredit": 49,
+        "totalAssets": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variableRateCredit": 1000,
+        "totalAssets": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "variableRateCredit": 0,
+        "totalAssets": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variableRateCredit": 0,
+        "totalAssets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variableRateCredit": 30,
+        "totalAssets": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "variableRateCredit": 20,
+        "totalAssets": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variableRateCredit": 5,
+        "totalAssets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variableRateCredit": 1001,
+        "totalAssets": 1000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1434:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בכל הענינים הנזכרים [[בסעיף 233]] תמלא העיריה אחר דרישותיו והוראותיו של הממונה, ובלבד שיהיו בהתחשבות עם חוקי העזר שאושרו ועם התקציב השוטף.",
+  "effect": "The municipality must follow the supervisor's demands and instructions on matters listed in section 233, provided they take approved bylaws and the current budget into account.",
+  "limits": "The passage does not define the supervisor (הממונה) or list the section 233 matters; this draft does not check either. It does not separate demands from instructions, so both are treated alike. The phrase 'בהתחשבות עם' is read as a requirement to respect approved bylaws and the current budget; the text does not say whether a conflict makes the order void or only limits it, so the fact 'respectsApprovedBylaws' and 'respectsCurrentBudget' are modeled as plain yes/no inputs. The rule does not say what happens when a supervisor order conflicts with bylaws or budget. Other laws, court rulings, and amendments to this section are not reviewed. A failed test leaves other grounds open.",
+  "facts": {
+    "inSection233Matter": "Bool",
+    "supervisorDemandOrInstruction": "Bool",
+    "respectsApprovedBylaws": "Bool",
+    "respectsCurrentBudget": "Bool"
+  },
+  "when": "inSection233Matter and supervisorDemandOrInstruction and respectsApprovedBylaws and respectsCurrentBudget",
+  "requires": "supervisorDemandOrInstruction",
+  "examples": [
+    {
+      "input": {
+        "inSection233Matter": true,
+        "supervisorDemandOrInstruction": true,
+        "respectsApprovedBylaws": true,
+        "respectsCurrentBudget": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inSection233Matter": false,
+        "supervisorDemandOrInstruction": true,
+        "respectsApprovedBylaws": true,
+        "respectsCurrentBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inSection233Matter": true,
+        "supervisorDemandOrInstruction": false,
+        "respectsApprovedBylaws": true,
+        "respectsCurrentBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inSection233Matter": true,
+        "supervisorDemandOrInstruction": true,
+        "respectsApprovedBylaws": false,
+        "respectsCurrentBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inSection233Matter": true,
+        "supervisorDemandOrInstruction": true,
+        "respectsApprovedBylaws": true,
+        "respectsCurrentBudget": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inSection233Matter": true,
+        "supervisorDemandOrInstruction": true,
+        "respectsApprovedBylaws": false,
+        "respectsCurrentBudget": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inSection233Matter": false,
+        "supervisorDemandOrInstruction": false,
+        "respectsApprovedBylaws": false,
+        "respectsCurrentBudget": false
+      },
+      "supports": false
+    }
+  ]
+}

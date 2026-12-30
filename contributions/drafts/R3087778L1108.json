@@ -1,0 +1,63 @@
+{
+  "source": "R3087778L1108:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "כל פעולה בבית משפט הנדרשת מבעל דין או המותרת לו לפי דין, רשאי הוא לעשותה בעצמו או בידי עורך דין שמינה לכך כדין, והוא כשאין הוראה מפורשת אחרת בכל דין.",
+  "effect": "A court action required of or permitted to a party may be performed by a duly appointed attorney.",
+  "limits": "Reads 'כדין' as meaning the attorney was appointed in the manner the law requires; this draft does not model what that formal requirement is, such as the power-of-attorney filing duty in §170א. Reads the closing clause 'והוא כשאין הוראה מפורשת אחרת בכל דין' as an exception that applies when no other law expressly provides otherwise; the draft models that exception as a single Bool and does not check the content of any other law. The rule does not say whether an unappointed attorney may act, so the draft treats that case as unsupported. Does not cover revocation or withdrawal of representation (§172), the party's own right to act personally when the attorney is absent, or whether a specific act must be personal. Assumes the action is taken in court proceedings.",
+  "facts": {
+    "actionOfParty": "Bool",
+    "attorneyDulyAppointed": "Bool",
+    "explicitContraryRule": "Bool"
+  },
+  "when": "actionOfParty and attorneyDulyAppointed and not explicitContraryRule",
+  "requires": "attorneyDulyAppointed",
+  "examples": [
+    {
+      "input": {
+        "actionOfParty": true,
+        "attorneyDulyAppointed": true,
+        "explicitContraryRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actionOfParty": true,
+        "attorneyDulyAppointed": false,
+        "explicitContraryRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actionOfParty": true,
+        "attorneyDulyAppointed": true,
+        "explicitContraryRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actionOfParty": false,
+        "attorneyDulyAppointed": true,
+        "explicitContraryRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actionOfParty": true,
+        "attorneyDulyAppointed": false,
+        "explicitContraryRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actionOfParty": false,
+        "attorneyDulyAppointed": false,
+        "explicitContraryRule": false
+      },
+      "supports": false
+    }
+  ]
+}

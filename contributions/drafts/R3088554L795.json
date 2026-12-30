@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L795:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "החלטה באסיפת המחזיקים תתקבל בהצבעה במניין קולות",
+  "effect": "A bondholders' meeting decision is adopted by a vote counted by votes.",
+  "limits": "The text requires a counted vote but does not set the majority needed (see 35YB17, which sets a simple majority unless the law or trust deed says otherwise). It does not say how votes are counted or who counts them. Section 35YB18 makes the chair's declaration prima facie evidence of the result. Section 35YB19 lets the trust deed vary this section, so the rule applies only absent such a clause. The votesCast greater than 0 condition is a modeling assumption, not stated in the text. A failed test leaves other grounds open.",
+  "facts": {
+    "meetingDecision": "Bool",
+    "countedByVotes": "Bool",
+    "votesCast": "Nat"
+  },
+  "when": "meetingDecision and countedByVotes and votesCast > 0",
+  "requires": "votesCast > 0",
+  "examples": [
+    {
+      "input": {
+        "meetingDecision": true,
+        "countedByVotes": true,
+        "votesCast": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingDecision": true,
+        "countedByVotes": false,
+        "votesCast": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingDecision": false,
+        "countedByVotes": true,
+        "votesCast": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingDecision": true,
+        "countedByVotes": true,
+        "votesCast": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingDecision": true,
+        "countedByVotes": true,
+        "votesCast": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingDecision": true,
+        "countedByVotes": false,
+        "votesCast": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "source": "R3085521L977:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "(א) ועד מקומי רשאי לרכוש, לקבל ולהחזיק מקרקעים ומטלטלים וכל זכות או טובת הנאה בהם ולנהוג בכל אלה דרך בעלים, ובלבד שלא ימכור מקרקעים הרשומים על שמו, לא יחליפם, לא ימשכנם ולא יחכירם לתקופה שלמעלה משלוש שנים - אלא באישור המועצה.",
+  "effect": "אסור לוועד המקומי לבצע את העסקה במקרקעין.",
+  "limits": "registeredLand מציין שהמקרקעין רשומים על שם הוועד המקומי. העסקה: sale מכירה, exchange חליפין, mortgage משכון, או lease החכרה; די באחת. leaseMonths היא תקופת ההחכרה בחודשים, וחלק מחודש מעוגל כלפי מעלה; היא נבחנת רק בהחכרה, שאסורה רק אם היא למעלה משלוש שנים, שהן 36 חודשים. councilApproved מציין שהמועצה אישרה את העסקה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "registeredLand": "Bool",
+    "sale": "Bool",
+    "exchange": "Bool",
+    "mortgage": "Bool",
+    "lease": "Bool",
+    "leaseMonths": "Nat",
+    "councilApproved": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "registeredLand and (sale or exchange or mortgage or (lease and leaseMonths > 36)) and not councilApproved and not otherArrangement",
+  "requires": "registeredLand",
+  "examples": [
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredLand": false,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": true,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": false,
+        "mortgage": true,
+        "lease": false,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": false,
+        "mortgage": false,
+        "lease": true,
+        "leaseMonths": 37,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": false,
+        "mortgage": false,
+        "lease": true,
+        "leaseMonths": 36,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": false,
+        "leaseMonths": 0,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": false,
+        "exchange": false,
+        "mortgage": false,
+        "lease": true,
+        "leaseMonths": 12,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredLand": true,
+        "sale": true,
+        "exchange": false,
+        "mortgage": false,
+        "lease": true,
+        "leaseMonths": 36,
+        "councilApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

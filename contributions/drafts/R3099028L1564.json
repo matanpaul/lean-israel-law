@@ -1,0 +1,63 @@
+{
+  "source": "R3099028L1564:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "רוב בעלי הדירות בבית המשותף הודיעו בכתב כי הם מתנגדים להתקנת המיתקן; ניתנה הודעה כאמור, רשאי בעל הדירה להתקין את המיתקן רק אם הגיש בקשה למפקח והמפקח אישר את ביצוע ההתקנה ובתנאים שקבע",
+  "effect": "Installation without the inspector's approval is not permitted for this owner.",
+  "limits": "Covers only the objection branch of subsection (ב)(1). Treats 'a majority of owners objected in writing' as the single Bool objectionNoticeGiven, and does not model how majority is counted (by units, by owners, or by shares) or what counts as valid written notice under subsection (ג). Does not decide whether the owner may install after approval, whether the inspector may extend time, or whether an inspector's approval is later revoked under subsection (ו). Assumes the installing owner is a unit owner placing the device on the common roof under subsection (ב). The general conditions in subsection (ד) (amateur certificate, licence, permits, notices) are not checked, and the passage does not show that they are satisfied. Assumes 'the inspector' is the supervisor (המפקח) named in the section. A failed test leaves other grounds open.",
+  "facts": {
+    "ownerInstalling": "Bool",
+    "objectionNoticeGiven": "Bool",
+    "inspectorApproved": "Bool"
+  },
+  "when": "ownerInstalling and objectionNoticeGiven and not inspectorApproved",
+  "requires": "ownerInstalling",
+  "examples": [
+    {
+      "input": {
+        "ownerInstalling": true,
+        "objectionNoticeGiven": true,
+        "inspectorApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerInstalling": true,
+        "objectionNoticeGiven": true,
+        "inspectorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerInstalling": true,
+        "objectionNoticeGiven": false,
+        "inspectorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerInstalling": false,
+        "objectionNoticeGiven": true,
+        "inspectorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerInstalling": true,
+        "objectionNoticeGiven": false,
+        "inspectorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerInstalling": false,
+        "objectionNoticeGiven": false,
+        "inspectorApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

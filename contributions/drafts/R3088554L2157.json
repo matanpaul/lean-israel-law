@@ -1,0 +1,49 @@
+{
+  "source": "R3088554L2157:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "בהפרה נמשכת ייווספו על סכום העיצום הכספי שני אחוזים לכל יום שבו נמשכת ההפרה.",
+  "effect": "A daily surcharge is added to an imposed sanction for each day the breach continues.",
+  "limits": "Models only whether the daily surcharge applies, not its amount. The surcharge is 2% of the sanction per day. The total under this surcharge is capped at three times the sanction that would apply absent a continuing breach, or five times for a late periodic or quarterly report under section 36 (§52יט(א1)); the cap is not modeled. The repeat-breach addition under (ב), equal to half the sanction, is a separate rule and not modeled. The definition of a continuing breach is not in this section, so the authority's finding is assumed. Whether the counting starts on notice or on the first day of breach is unresolved. Assumes a sanction was already imposed under §52יח and that its base amount is determined elsewhere. A failed test leaves the cap and repeat-breach rules open.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "daysContinued": "Nat"
+  },
+  "when": "sanctionImposed and daysContinued > 0",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "daysContinued": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "daysContinued": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "daysContinued": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "daysContinued": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "daysContinued": 0
+      },
+      "supports": false
+    }
+  ]
+}

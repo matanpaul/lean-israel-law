@@ -1,0 +1,97 @@
+{
+  "source": "R3099036L794:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "הוועדה רשאית להחליט שלא לפסוק בסכסוך אם סברה שאינו מתאים לידון לפניה, בין השאר בשל היקפו המצומצם או בשל חלקם של גורמים נוספים בו, ובלבד שרוב חברי הוועדה ובהם יושב ראש הוועדה הסכימו לכך",
+  "effect": "The committee may decide not to adjudicate a dispute only if it finds the dispute unsuitable and a majority of its members, including its chair, agree.",
+  "limits": "Covers only the power in §59כח(ה) to decline adjudication, not the written-decision and one-week notice requirements in the same subsection, which are not modeled. 'Majority of its members' is read as a majority of all members, not of those present; a tie does not suffice, and the §59ל(ג) chair casting-vote rule is not applied here. The chair is assumed to be a committee member. Whether the committee's view of unsuitability is reasonable, and any judicial review of it, is not modeled. Member counts are treated as fixed at the time of the decision. Assumes the committee is validly constituted. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "committeeFindsUnsuitable": "Bool",
+    "chairAgreed": "Bool",
+    "membersAgreeing": "Nat",
+    "membersTotal": "Nat"
+  },
+  "when": "committeeFindsUnsuitable and chairAgreed and membersAgreeing <= membersTotal and membersAgreeing * 2 > membersTotal",
+  "requires": "membersTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 3,
+        "membersTotal": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 2,
+        "membersTotal": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": false,
+        "membersAgreeing": 3,
+        "membersTotal": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 4,
+        "membersTotal": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 2,
+        "membersTotal": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 1,
+        "membersTotal": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": false,
+        "chairAgreed": true,
+        "membersAgreeing": 3,
+        "membersTotal": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": false,
+        "membersAgreeing": 0,
+        "membersTotal": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeFindsUnsuitable": true,
+        "chairAgreed": true,
+        "membersAgreeing": 6,
+        "membersTotal": 5
+      },
+      "supports": false
+    }
+  ]
+}

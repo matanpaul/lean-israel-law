@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L1335:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "הרשות אינה רשאית להטיל עיצום כספי בסכום הנמוך מהסכומים המפורטים [[בתוספת השנייה]], אלא לפי הוראות סעיף קטן (ב).",
+  "effect": "A financial sanction below the Second Schedule amount is not permitted absent a reduction under subsection (b).",
+  "limits": "Treats scheduleAmount as the Second Schedule amount for the breach, taken as an input; does not evaluate the schedule itself or its indexation. underReductionRule must be true only where a regulation under subsection (b) actually covers the case. The regulation (Securities Regulations on reduction of financial sanction amounts, 2011) is not in the pinned passage and was not checked. Reads 'below' as strictly lower. Does not model the §117 aggregation rule, the Chapter 10 maximum amounts, or §118 amendments to the schedules. Assumes sanctionAmount is stated in shekels. Formalizes only the floor; whether the Authority may impose a sanction at all is not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionIsChapter10": "Bool",
+    "underReductionRule": "Bool",
+    "sanctionAmount": "Nat",
+    "scheduleAmount": "Nat"
+  },
+  "when": "sanctionIsChapter10 and not underReductionRule and sanctionAmount < scheduleAmount",
+  "requires": "scheduleAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": false,
+        "sanctionAmount": 50000,
+        "scheduleAmount": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": true,
+        "sanctionAmount": 50000,
+        "scheduleAmount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": false,
+        "sanctionAmount": 100000,
+        "scheduleAmount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": false,
+        "sanctionAmount": 150000,
+        "scheduleAmount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": false,
+        "underReductionRule": false,
+        "sanctionAmount": 50000,
+        "scheduleAmount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": false,
+        "sanctionAmount": 99999,
+        "scheduleAmount": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionIsChapter10": true,
+        "underReductionRule": true,
+        "sanctionAmount": 10000,
+        "scheduleAmount": 100000
+      },
+      "supports": false
+    }
+  ]
+}

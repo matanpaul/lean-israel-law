@@ -1,0 +1,151 @@
+{
+  "source": "R3085744L506:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "ואולם אם אישר הדירקטוריון של מנהל הקרן את התשקיף, די בחתימתם של הנאמן, מנהל הקרן ושל רוב הדירקטורים של מנהל הקרן, ובהם לפחות אחד שהוא דירקטור חיצוני.",
+  "effect": "For a fund prospectus submitted for a permit, if the manager's board approved it, the trustee, the manager and a majority of the manager's directors, including at least one external director, suffice as signatories.",
+  "limits": "Applies only to the prospectus submitted to the Authority for a permit under section 30(b). Does not cover the draft under 30(a), the closed-fund signatures under 30(c) and 30(d), or the proxy rule in 30(e). Assumes the board approval actually occurred. Majority is read as more than half of the directors in office. Signatures by written proxy under 30(e) are assumed to count as director signatures. Section 30(f) incorporates securities-law signature rules (section 22 of the Securities Law) that may add signatories, and those are not modelled. The term 'external director' is not defined in this passage. A failed test leaves the default rule (all directors sign) in place. The input directorsSigned is part of directorsTotal. A larger value is rejected as inconsistent.",
+  "facts": {
+    "prospectusForPermit": "Bool",
+    "boardApproved": "Bool",
+    "trusteeSigned": "Bool",
+    "managerSigned": "Bool",
+    "externalDirectorSigned": "Bool",
+    "directorsTotal": "Nat",
+    "directorsSigned": "Nat"
+  },
+  "when": "prospectusForPermit and boardApproved and trusteeSigned and managerSigned and externalDirectorSigned and directorsSigned * 2 > directorsTotal and directorsSigned <= directorsTotal",
+  "requires": "trusteeSigned and managerSigned",
+  "examples": [
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 5,
+        "directorsSigned": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 5,
+        "directorsSigned": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": false,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 5,
+        "directorsSigned": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": false,
+        "directorsTotal": 5,
+        "directorsSigned": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 4,
+        "directorsSigned": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 3,
+        "directorsSigned": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusForPermit": false,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 3,
+        "directorsSigned": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": false,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 3,
+        "directorsSigned": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": false,
+        "externalDirectorSigned": true,
+        "directorsTotal": 3,
+        "directorsSigned": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 5,
+        "directorsSigned": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusForPermit": true,
+        "boardApproved": true,
+        "trusteeSigned": true,
+        "managerSigned": true,
+        "externalDirectorSigned": true,
+        "directorsTotal": 5,
+        "directorsSigned": 6
+      },
+      "supports": false
+    }
+  ]
+}

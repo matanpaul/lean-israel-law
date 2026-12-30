@@ -1,0 +1,137 @@
+{
+  "source": "R3088554L2016:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "בעל מניות המחזיק בחמישה אחוזים או יותר מן הערך הנקוב של הון המניות המוצא או מכוח ההצבעה או הרשאי למנות דירקטור אחד או יותר",
+  "effect": "The holder counts as a principal shareholder (בעל מניות עיקרי) of the company.",
+  "limits": "Applies only to a company defined as 'חברה' in §52א, and only within chapter ח'1 (הגבלת השימוש במידע פנים). Assumes the facts already reflect any aggregation the section requires: holdings held jointly under an agreement, and an individual's holdings combined with those of cohabiting or supported family members, are treated as one holding. The aggregation rules are not modeled. The 5% thresholds are measured against the nominal value of issued paid-up share capital (הון המניות המוצא) or against voting power; the rule does not say how to measure a holding that is only partly paid. 'Able to appoint one or more directors' is treated as a sufficient alternative without modeling how that right arises. The rule only decides principal-shareholder status. It does not decide insider status under §52ב, which turns on other conditions. The test set is fictional and does not cover the deleted definitions (חברה קשורה, בן משפחה). Each percentage is the share of a single total. The examples above 100 percent test inconsistent data.",
+  "facts": {
+    "companyDefined": "Bool",
+    "holdsShares": "Bool",
+    "capitalPercent": "Nat",
+    "votePercent": "Nat",
+    "appointsDirector": "Bool"
+  },
+  "when": "companyDefined and holdsShares and (capitalPercent >= 5 or votePercent >= 5 or appointsDirector) and capitalPercent <= 100 and votePercent <= 100",
+  "requires": "holdsShares",
+  "examples": [
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 5,
+        "votePercent": 0,
+        "appointsDirector": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 4,
+        "votePercent": 4,
+        "appointsDirector": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 0,
+        "votePercent": 6,
+        "appointsDirector": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 0,
+        "votePercent": 0,
+        "appointsDirector": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": false,
+        "capitalPercent": 10,
+        "votePercent": 10,
+        "appointsDirector": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyDefined": false,
+        "holdsShares": true,
+        "capitalPercent": 10,
+        "votePercent": 10,
+        "appointsDirector": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 4,
+        "votePercent": 4,
+        "appointsDirector": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 100,
+        "votePercent": 0,
+        "appointsDirector": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 101,
+        "votePercent": 0,
+        "appointsDirector": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 5,
+        "votePercent": 100,
+        "appointsDirector": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 5,
+        "votePercent": 101,
+        "appointsDirector": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyDefined": true,
+        "holdsShares": true,
+        "capitalPercent": 4,
+        "votePercent": 5,
+        "appointsDirector": false
+      },
+      "supports": true
+    }
+  ]
+}

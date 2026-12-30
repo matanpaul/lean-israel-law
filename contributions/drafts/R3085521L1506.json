@@ -1,0 +1,139 @@
+{
+  "source": "R3085521L1506:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "זכתה רשימת מועמדים במספר חברים במוסד העומד לבחירה העולה על מספר המועמדים הרשומים בה, ימנה השר את החברים החסרים מבין אנשים הזכאים להיבחר כחברי המוסד האמור, על פי הצעת ארגון הציבור שמטעמו הוגשה רשימת המועמדים, ואם אין, לדעת השר, ארגון כזה, ייעשה המינוי בהתחשב ברצונם של אותם אנשים שהשר רואה אותם כנציגיו של הארגון האמור.",
+  "effect": "על השר למנות את החברים החסרים לפי הצעת ארגון הציבור.",
+  "limits": "seatsWon הוא מספר החברים שבו זכתה רשימת המועמדים במוסד העומד לבחירה, ו-listedCandidates הוא מספר המועמדים הרשומים בה. organisationExists מציין שארגון הציבור שמטעמו הוגשה הרשימה קיים, לדעת השר. organisationProposed מציין שהארגון הציע את האנשים. nomineesEligible מציין שהמוצעים זכאים להיבחר כחברי המוסד. alreadyAppointed מציין שהחברים החסרים כבר מונו. המסלול שחל כשאין ארגון כזה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "organisationExists": "Bool",
+    "organisationProposed": "Bool",
+    "nomineesEligible": "Bool",
+    "seatsWon": "Nat",
+    "listedCandidates": "Nat",
+    "alreadyAppointed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "organisationExists and organisationProposed and nomineesEligible and (listedCandidates >= 1 and seatsWon > listedCandidates) and not alreadyAppointed and not otherArrangement",
+  "requires": "organisationExists",
+  "examples": [
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "organisationExists": false,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": false,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": false,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 5,
+        "listedCandidates": 0,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 2,
+        "listedCandidates": 1,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 4,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "organisationExists": true,
+        "organisationProposed": true,
+        "nomineesEligible": true,
+        "seatsWon": 3,
+        "listedCandidates": 4,
+        "alreadyAppointed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

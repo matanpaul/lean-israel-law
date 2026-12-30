@@ -1,0 +1,106 @@
+{
+  "source": "R3099011L392:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "חבר המועצה שפרש מסיעתו ולא התפטר מכהונתו תוך שלושים ימים מיום פרישתו, לא ייכלל בבחירות למועצה שלאחריה ברשימת מועמדים שהגישה סיעה של המועצה היוצאת או סיעה של הכנסת",
+  "effect": "A council member who left his faction and did not resign within thirty days is not included in the next election's list submitted by a faction of the outgoing council or of the Knesset.",
+  "limits": "Models only subsection (א), the exclusion from the next election's list. It does not address eligibility for mayor or deputy mayor under (ב), which is a separate rule. 'Leaving a faction' is modeled by two Bool inputs: announcedLeaving (any notice of leaving, per the definition 'הודעה על פרישה מסיעה' in (ד)(2)(1), not necessarily written) and voteAgainstFactionOnListedMatter (a vote against the faction stance without majority consent on a budget approval, mayor election or deputy mayor election under (ד)(2)(2)). The listed-matter scope is taken from the cross-references in the text, not verified against the cited sections. The split exception in (ג) and the split definition in (ד) are collapsed into one Bool, splitOfFaction; its sub-conditions (group sizes, two-year timing, notice to the returning officer) are not modeled. The exemption for acts from the day factions are fixed until the end of the council term is modeled as actAfterFactionsFixed. The 30-day period is treated as counted from the day of leaving, which is an assumption. Whether leaving occurred is decided under §125ב (by the mayor, then the administrative court); this draft takes those facts as given. Other sanctions, and any rule on who may file a list, are omitted. A failed test leaves the other grounds open.",
+  "facts": {
+    "announcedLeaving": "Bool",
+    "voteAgainstFactionOnListedMatter": "Bool",
+    "actAfterFactionsFixed": "Bool",
+    "splitOfFaction": "Bool",
+    "resignedWithin30Days": "Bool",
+    "listByOutgoingOrKnessetFaction": "Bool"
+  },
+  "when": "(announcedLeaving or voteAgainstFactionOnListedMatter) and not actAfterFactionsFixed and not splitOfFaction and not resignedWithin30Days and listByOutgoingOrKnessetFaction",
+  "requires": "listByOutgoingOrKnessetFaction",
+  "examples": [
+    {
+      "input": {
+        "announcedLeaving": true,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "announcedLeaving": true,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": false,
+        "resignedWithin30Days": true,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "announcedLeaving": true,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "announcedLeaving": false,
+        "voteAgainstFactionOnListedMatter": true,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "announcedLeaving": true,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": true,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "announcedLeaving": true,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": true,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "announcedLeaving": false,
+        "voteAgainstFactionOnListedMatter": false,
+        "actAfterFactionsFixed": false,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "announcedLeaving": false,
+        "voteAgainstFactionOnListedMatter": true,
+        "actAfterFactionsFixed": true,
+        "splitOfFaction": false,
+        "resignedWithin30Days": false,
+        "listByOutgoingOrKnessetFaction": true
+      },
+      "supports": false
+    }
+  ]
+}

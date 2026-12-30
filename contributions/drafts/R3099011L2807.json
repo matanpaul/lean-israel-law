@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L2807:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "והמועמדים שקיבלו את מספרי הקולות הגדולים ביותר יהיו נציגי החקלאים",
+  "effect": "In a non-proportional election, a candidate ranked within the seat count by votes, with no tie at the cutoff, is elected as a farmer representative.",
+  "limits": "Applies only to the farmers' representatives elected at the general assembly under Schedule 3, section 15, and only when the election is non-proportional (the clause leaves proportional elections to ministerial regulations under the same section). The 'seats' fact is assumed to be the number of representatives to be elected. The tie-breaking rule (lottery by the election committee, in the same clause) is excluded by the tiedForSeat condition and is not modeled. votesRank is assumed to be a 1-based position in a strict ordering by vote count, with 0 meaning no valid rank. The rule does not model the choice between a show of hands and a ballot, the quorum rule in section 14, candidate eligibility, or the substitute-election rules in sections 16 and 18. The amendment note (תיקון: תשע\"ב-6) is not modeled. The rule's text supports election only as a sufficient condition; it does not say that other candidates are excluded in every case. A failed test leaves other grounds open.",
+  "facts": {
+    "nonProportional": "Bool",
+    "seats": "Nat",
+    "votesRank": "Nat",
+    "tiedForSeat": "Bool"
+  },
+  "when": "nonProportional and votesRank > 0 and votesRank <= seats and not tiedForSeat",
+  "requires": "votesRank > 0",
+  "examples": [
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 3,
+        "votesRank": 2,
+        "tiedForSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 3,
+        "votesRank": 3,
+        "tiedForSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 3,
+        "votesRank": 4,
+        "tiedForSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 3,
+        "votesRank": 3,
+        "tiedForSeat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonProportional": false,
+        "seats": 3,
+        "votesRank": 1,
+        "tiedForSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 1,
+        "votesRank": 1,
+        "tiedForSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 2,
+        "votesRank": 3,
+        "tiedForSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonProportional": true,
+        "seats": 3,
+        "votesRank": 0,
+        "tiedForSeat": false
+      },
+      "supports": false
+    }
+  ]
+}

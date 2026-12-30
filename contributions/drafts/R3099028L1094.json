@@ -1,0 +1,63 @@
+{
+  "source": "R3099028L1094:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "בעל רשיון לשידורי לוויין לא יגבה תשלום בעד העברת שידוריו של משדר ערוץ ייעודי",
+  "effect": "A satellite broadcasting licensee may not charge a fee for carrying the broadcasts of a dedicated-channel broadcaster.",
+  "limits": "The definition of 'dedicated-channel broadcaster' (משדר ערוץ ייעודי) is in §6א, which is not in this passage. The dedicatedChannelBroadcaster fact is an assumed input that stands for meeting that definition. ownChannels > 0 is a proxy for carriage on one of the licensee's own channels (ערוץ מערוצי בעל הרשיון), as used in §6נה(ב)(1). The rule is stated as an exception to (ב)(1) and does not decide the fee rules of §5(ד) and §6מט(א)(5), which apply to other licensees (בעל רישיון זעיר). It does not cover the minister's power to compel carriage under (א) or the council's conditions under (ג). The text is taken from the pinned revision and later amendments are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "satelliteLicensee": "Bool",
+    "dedicatedChannelBroadcaster": "Bool",
+    "ownChannels": "Nat"
+  },
+  "when": "satelliteLicensee and dedicatedChannelBroadcaster and ownChannels > 0",
+  "requires": "satelliteLicensee",
+  "examples": [
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "dedicatedChannelBroadcaster": true,
+        "ownChannels": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "dedicatedChannelBroadcaster": true,
+        "ownChannels": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "dedicatedChannelBroadcaster": false,
+        "ownChannels": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": false,
+        "dedicatedChannelBroadcaster": true,
+        "ownChannels": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": true,
+        "dedicatedChannelBroadcaster": true,
+        "ownChannels": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "satelliteLicensee": false,
+        "dedicatedChannelBroadcaster": false,
+        "ownChannels": 0
+      },
+      "supports": false
+    }
+  ]
+}

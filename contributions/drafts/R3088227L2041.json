@@ -1,0 +1,63 @@
+{
+  "source": "R3088227L2041:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא התקבלה הצעת רכש מלאה כאמור בסעיף קטן (א) או (א1) לא ירכוש המציע, מניצעים שנענו להצעה, מניות שיקנו לו החזקה של למעלה מתשעים אחוזים מכלל המניות בחברה או מכלל סוג המניות שלגביהן הוצעה ההצעה.",
+  "effect": "When no full purchase offer was accepted under (a) or (a1), the offeror may not acquire shares from accepting holders that would give it more than 90% of the company's shares.",
+  "limits": "Applies to a public company, the context of the sub-chapter heading (Section 337 sits in the public-company purchase chapter). The 'accepted' exit is taken only as acceptance under (a) or (a1); other routes are not modeled. The 90% test is read as the offeror's total holding after the purchase, measured on all shares or on the relevant class, as the text allows; the draft uses one percentage Nat and does not separate these measures. Omitted: the conditions of (a) and (a1) themselves (5%/2% thresholds, majority of non-interested offerees, Section 276 for interested persons), Section 336 transitional rules (including the pre-2000 holders in 336(c)), Section 338 appraisal and its waiver effect, and the Section 340 consequences of a prohibited purchase (dormant shares, breach of statutory duty). A failed test leaves other grounds open, and the draft says nothing about whether the offeror may acquire up to 90% or about any other acquisition route.",
+  "facts": {
+    "publicCompany": "Bool",
+    "fullOfferAccepted": "Bool",
+    "offerorStakeAfter": "Nat"
+  },
+  "when": "publicCompany and not fullOfferAccepted and offerorStakeAfter > 90",
+  "requires": "publicCompany",
+  "examples": [
+    {
+      "input": {
+        "publicCompany": true,
+        "fullOfferAccepted": false,
+        "offerorStakeAfter": 91
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "fullOfferAccepted": false,
+        "offerorStakeAfter": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "fullOfferAccepted": false,
+        "offerorStakeAfter": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "fullOfferAccepted": false,
+        "offerorStakeAfter": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "fullOfferAccepted": true,
+        "offerorStakeAfter": 95
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": false,
+        "fullOfferAccepted": false,
+        "offerorStakeAfter": 95
+      },
+      "supports": false
+    }
+  ]
+}
