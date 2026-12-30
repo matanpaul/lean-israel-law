@@ -1,0 +1,63 @@
+{
+  "source": "R3104361L339:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "משקיעים מוסדיים הנשלטים בידי אותו תאגיד בנקאי או בידי תאגיד החזקה בנקאית של אותו תאגיד בנקאי",
+  "effect": "An institutional investor controlled by the same banking corporation, or by a banking holding corporation of that banking corporation, is a related institutional investor for this chapter.",
+  "limits": "Definition only, with no legal consequence stated in this section; consequences are in sections 27ג and 27ד. Covers only the control prong of the definition. Omits the second prong (managed by such a corporation, with an employee or director of that corporation on its investment committee). 'Controlled' (נשלט) is not defined here, so the facts take control as given. Assumes the investor is an institutional investor under paragraphs (1) to (3) of the definition, which the isInstitutionalInvestor fact stands for. Applies only to this chapter ('בפרק זה').",
+  "facts": {
+    "isInstitutionalInvestor": "Bool",
+    "controlledBySameBank": "Bool",
+    "controlledByHoldingOfSameBank": "Bool"
+  },
+  "when": "isInstitutionalInvestor and (controlledBySameBank or controlledByHoldingOfSameBank)",
+  "requires": "isInstitutionalInvestor",
+  "examples": [
+    {
+      "input": {
+        "isInstitutionalInvestor": true,
+        "controlledBySameBank": true,
+        "controlledByHoldingOfSameBank": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInstitutionalInvestor": true,
+        "controlledBySameBank": false,
+        "controlledByHoldingOfSameBank": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInstitutionalInvestor": true,
+        "controlledBySameBank": true,
+        "controlledByHoldingOfSameBank": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInstitutionalInvestor": true,
+        "controlledBySameBank": false,
+        "controlledByHoldingOfSameBank": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInstitutionalInvestor": false,
+        "controlledBySameBank": true,
+        "controlledByHoldingOfSameBank": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInstitutionalInvestor": false,
+        "controlledBySameBank": false,
+        "controlledByHoldingOfSameBank": true
+      },
+      "supports": false
+    }
+  ]
+}
