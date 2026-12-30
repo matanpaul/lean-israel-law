@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L188:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "ובלבד שסך כל התקופות להגשתם לא יעלה על 14 ימים",
+  "effect": "A registrar-ordered correction period for a stage 1-3 filing stays within the 14-day total cap.",
+  "limits": "Applies only to documents filed under section 6ז(א)(1) to (3). Section 6ז(ו) applies subsections (ג) and (ד) to filings under (ה)(1) with modifications, which this draft does not model. Assumes correctionDays is the total of all correction and supplement periods the registrar ordered for that filing, and that the registrar actually issued an order. The text does not say what follows if the cap is exceeded, so a failed test does not show the order is invalid, only that this rule does not support it. Does not model the registrar's power to extend the section 6ז(א)(4) period after a correction order, or the 30-day review period in subsection (ג). Ignores the section 6ז(b) start dates.",
+  "facts": {
+    "stage1to3Filing": "Bool",
+    "registrarOrdered": "Bool",
+    "correctionDays": "Nat"
+  },
+  "when": "stage1to3Filing and registrarOrdered and correctionDays <= 14",
+  "requires": "registrarOrdered",
+  "examples": [
+    {
+      "input": {
+        "stage1to3Filing": true,
+        "registrarOrdered": true,
+        "correctionDays": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stage1to3Filing": true,
+        "registrarOrdered": true,
+        "correctionDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stage1to3Filing": true,
+        "registrarOrdered": true,
+        "correctionDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stage1to3Filing": true,
+        "registrarOrdered": true,
+        "correctionDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stage1to3Filing": true,
+        "registrarOrdered": false,
+        "correctionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stage1to3Filing": false,
+        "registrarOrdered": true,
+        "correctionDays": 7
+      },
+      "supports": false
+    }
+  ]
+}
