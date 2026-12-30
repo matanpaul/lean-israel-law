@@ -1,0 +1,63 @@
+{
+  "source": "R3099028L1921:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "העיצום הכספי יהיה לפי סכומו המעודכן ביום מסירת דרישת התשלום",
+  "effect": "The fine is set at its updated amount on the day the payment demand is delivered.",
+  "limits": "Covers only the first clause of §37א10(a), the demand-day rule. Assumes the violator made the arguments under §37א8 (violatorDidNotArgue is false). When arguments were not made, the notice-of-intent day applies instead, and that case is not modeled as supporting this effect. Also not modeled: the court-decision day when a petition under §37א15 stayed payment (petitionStayedPayment is true), and any deeming rule in §37א8(ד) that could change which day applies. The 'updated amount' itself (indexation under §37א10(ב)-(ג)) is not formalized and is taken as given. Assumes the payment demand delivery date is known. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentDemandDelivered": "Bool",
+    "violatorDidNotArgue": "Bool",
+    "petitionStayedPayment": "Bool"
+  },
+  "when": "paymentDemandDelivered and not violatorDidNotArgue and not petitionStayedPayment",
+  "requires": "paymentDemandDelivered",
+  "examples": [
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "violatorDidNotArgue": false,
+        "petitionStayedPayment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "violatorDidNotArgue": true,
+        "petitionStayedPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "violatorDidNotArgue": false,
+        "petitionStayedPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": false,
+        "violatorDidNotArgue": false,
+        "petitionStayedPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "violatorDidNotArgue": true,
+        "petitionStayedPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "violatorDidNotArgue": false,
+        "petitionStayedPayment": false
+      },
+      "supports": true
+    }
+  ]
+}
