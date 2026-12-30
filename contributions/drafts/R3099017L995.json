@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L995:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "בהפרה חוזרת ייווסף על העיצום הכספי הקבוע לאותה הפרה, סכום השווה למחצית העיצום הכספי כאמור",
+  "effect": "The repeat-violation surcharge of half the fixed fine applies to this violation.",
+  "limits": "Covers only the repeat-violation surcharge in subsection (ב). Does not cover the continuing-violation surcharge in subsection (א). Assumes the fixed fine for the violation exists and is the amount the surcharge is computed on; the passage does not say which updated amount under §109ה applies. The term 'repeat violation' is defined by reference to §109ב, which is not in this passage; this draft assumes the prior and current violations are of the same provision under §109ב. The text says 'within two years' counted from the prior violation, not from its sanction or conviction; the draft treats 24 months as inclusive, which is an assumption. The passage does not say whether the prior fine must be final, so the draft treats 'imposed' as enough. Reductions under the regulations referred to after §109ג are not modeled. A failed test leaves the other grounds open.",
+  "facts": {
+    "fixedFineExists": "Bool",
+    "sameProvision": "Bool",
+    "priorSanctionOrConviction": "Bool",
+    "monthsSincePriorViolation": "Nat"
+  },
+  "when": "fixedFineExists and sameProvision and priorSanctionOrConviction and monthsSincePriorViolation <= 24",
+  "requires": "fixedFineExists",
+  "examples": [
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": true,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": true,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": true,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": false,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": true,
+        "priorSanctionOrConviction": false,
+        "monthsSincePriorViolation": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedFineExists": false,
+        "sameProvision": true,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedFineExists": true,
+        "sameProvision": true,
+        "priorSanctionOrConviction": true,
+        "monthsSincePriorViolation": 1
+      },
+      "supports": true
+    }
+  ]
+}
