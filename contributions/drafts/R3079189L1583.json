@@ -1,0 +1,142 @@
+{
+  "source": "R3079189L1583:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "כן רשאי הממונה לעגל את סכום העיצום הכספי לסכום הקרוב שהוא מכפלה של 10 שקלים חדשים",
+  "effect": "The supervisor may round this financial sanction to the proposed nearest multiple of ten new shekels.",
+  "limits": "Covers only the rounding power in §92ב(א). It does not cover the annual CPI-based update, the 1 January timing, or the Reshumot publication duty in §92ב(ב). The model covers positive rounded amounts in whole new shekels. originalNIS is the amount before rounding. Distances of exactly five are left open because the quoted clause gives no tie rule. The draft assumes the supervisor is the acting authority and does not model any other rounding rules. A failed test leaves other grounds open.",
+  "facts": {
+    "isSupervisor": "Bool",
+    "roundedNIS": "Nat",
+    "roundedTens": "Nat",
+    "originalNIS": "Nat"
+  },
+  "when": "isSupervisor and roundedNIS == roundedTens * 10 and roundedTens > 0 and roundedNIS < originalNIS + 5 and originalNIS < roundedNIS + 5",
+  "requires": "roundedNIS > 0",
+  "examples": [
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 155,
+        "roundedTens": 15,
+        "originalNIS": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": false,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 0,
+        "roundedTens": 0,
+        "originalNIS": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 10,
+        "roundedTens": 1,
+        "originalNIS": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 1230,
+        "roundedTens": 123,
+        "originalNIS": 1230
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": false,
+        "roundedNIS": 0,
+        "roundedTens": 0,
+        "originalNIS": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 144
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 145
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 146
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 154
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 156
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupervisor": true,
+        "roundedNIS": 150,
+        "roundedTens": 15,
+        "originalNIS": 230
+      },
+      "supports": false
+    }
+  ]
+}
