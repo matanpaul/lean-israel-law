@@ -1,0 +1,63 @@
+{
+  "source": "R2992745L573:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "בפתק הצבעה שיש עליו אות של אחת מרשימות המועמדים עם כינוי שונה מן הכינוי שאושר לפי חוק זה לאותה רשימה - ייחשב הקול על פי האות.",
+  "effect": "A ballot bearing a list letter but a nickname other than the approved one counts for that list by the letter.",
+  "limits": "Covers only the counting rule in §62(b), not whether the ballot is otherwise valid. Assumes the vote is counted by the polling committee under §62(a) and that the approved nickname for the list is known. Does not decide whether other §63 invalidity grounds, such as stray marks or multiple ballots, still apply. Does not resolve how a letter is identified when several lists or letters appear. A failed test leaves other grounds open.",
+  "facts": {
+    "letterOnBallot": "Bool",
+    "nicknameApproved": "Bool",
+    "countedByCommittee": "Bool"
+  },
+  "when": "letterOnBallot and not nicknameApproved and countedByCommittee",
+  "requires": "letterOnBallot",
+  "examples": [
+    {
+      "input": {
+        "letterOnBallot": true,
+        "nicknameApproved": false,
+        "countedByCommittee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "letterOnBallot": true,
+        "nicknameApproved": true,
+        "countedByCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letterOnBallot": false,
+        "nicknameApproved": false,
+        "countedByCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letterOnBallot": true,
+        "nicknameApproved": false,
+        "countedByCommittee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letterOnBallot": true,
+        "nicknameApproved": true,
+        "countedByCommittee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "letterOnBallot": false,
+        "nicknameApproved": false,
+        "countedByCommittee": false
+      },
+      "supports": false
+    }
+  ]
+}
