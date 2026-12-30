@@ -1,0 +1,79 @@
+{
+  "source": "R3099028L828:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "לא תתיר המועצה להעביר או לשדר באפיק 10 או 22 שידורי ערוץ המשדר פרסומות המיועדות לציבור בישראל",
+  "effect": "The council may not permit a channel carrying advertising for the Israeli public to be transferred to or broadcast on channel 22 during the period that starts when no Channel 2 franchise holder remains and lasts three years.",
+  "limits": "Covers only the advertising-channel category of subsection (ג) and only channel 22; channel 10, the news and current-affairs category, and minister-specified categories are not modeled. Assumes the council is exercising its powers under this law concerning the channels of a general cable licensee. The three-year boundary is read as ending before yearsSinceNoChannel2 reaches 3; the exact-three-year case is unresolved. Subsections (ד) and (ה) let the minister add or extend restrictions and are not modeled; they are not exceptions to this rule. Relies on the defined terms in §6כא1(א) and the Second Authority law (חוק הרשות השנייה), which are not checked here. Whether a channel is 'for the Israeli public' is taken as a given input.",
+  "facts": {
+    "onChannel22": "Bool",
+    "adsForPublic": "Bool",
+    "noChannel2FranchiseLeft": "Bool",
+    "yearsSinceNoChannel2": "Nat"
+  },
+  "when": "onChannel22 and adsForPublic and noChannel2FranchiseLeft and yearsSinceNoChannel2 < 3",
+  "requires": "noChannel2FranchiseLeft",
+  "examples": [
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onChannel22": false,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": false,
+        "noChannel2FranchiseLeft": true,
+        "yearsSinceNoChannel2": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onChannel22": true,
+        "adsForPublic": true,
+        "noChannel2FranchiseLeft": false,
+        "yearsSinceNoChannel2": 0
+      },
+      "supports": false
+    }
+  ]
+}
