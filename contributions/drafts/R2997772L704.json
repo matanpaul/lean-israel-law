@@ -1,0 +1,95 @@
+{
+  "source": "R2997772L704:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "אסיפה כללית לא תיפתח אם לא נכחו לפחות רבע ממספר חברי העמותה",
+  "effect": "A general meeting may be opened when at least a quarter of the association's members are present.",
+  "limits": "Assumes the first schedule's default rules apply, i.e. the bylaws do not set a different quorum. The continuation clause in §8(א) (once opened, the meeting may keep deciding even if attendance drops) is not covered. §8(ב) (adjourned meeting, where any number present may decide) is not covered. Counts members as the total number of association members; how members in arrears or pending members are counted is unresolved. 'Present' is taken as physically present at opening; proxies and remote attendance are not addressed. Fractions are read literally: present * 4 >= members. A failed test leaves other grounds open. The input presentAtOpening is part of membersTotal. A larger value is rejected as inconsistent.",
+  "facts": {
+    "defaultsApply": "Bool",
+    "membersTotal": "Nat",
+    "presentAtOpening": "Nat"
+  },
+  "when": "defaultsApply and membersTotal > 0 and presentAtOpening * 4 >= membersTotal and presentAtOpening <= membersTotal",
+  "requires": "membersTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 8,
+        "presentAtOpening": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 8,
+        "presentAtOpening": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 9,
+        "presentAtOpening": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 9,
+        "presentAtOpening": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 4,
+        "presentAtOpening": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 1,
+        "presentAtOpening": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 0,
+        "presentAtOpening": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": false,
+        "membersTotal": 8,
+        "presentAtOpening": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 8,
+        "presentAtOpening": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "membersTotal": 8,
+        "presentAtOpening": 9
+      },
+      "supports": false
+    }
+  ]
+}
