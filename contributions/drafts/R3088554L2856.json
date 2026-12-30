@@ -1,0 +1,107 @@
+{
+  "source": "R3088554L2856:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "תשקיפים המוצאים בידי מנפיק שהוא חברה שהונה העצמי הוא לא פחות מסכום שקבעה הרשות, באישור שר האוצר",
+  "effect": "A prospectus held by an issuer whose equity is at least the threshold set by the Authority qualifies for separate handling.",
+  "limits": "The threshold amount is not stated in this passage; it is set by the Authority with Finance Minister approval, and the amount is outside this draft. Assumes the threshold is positive (equityThreshold > 0); a zero or missing threshold is not analysed. Equity ('הון עצמי') is not defined here and its measurement is taken as given. Assumes the notice to the Finance Committee of the Knesset and publication in Reshumot (thresholdNoticePublished) is a precondition for the threshold; whether a missed notice voids the threshold is unresolved and the draft treats it as required. Definitions of 'prospectus' and 'issuer' come from the main Securities Law and are assumed. The passage only establishes qualification; the content of 'separate handling' is set out in other sections and is not modelled. Whether the threshold is tested at the time of filing or at another time is not stated. A failed test leaves other grounds for separate handling open.",
+  "facts": {
+    "prospectusHeldByIssuer": "Bool",
+    "financeMinisterApproved": "Bool",
+    "thresholdNoticePublished": "Bool",
+    "issuerEquity": "Nat",
+    "equityThreshold": "Nat"
+  },
+  "when": "prospectusHeldByIssuer and financeMinisterApproved and thresholdNoticePublished and equityThreshold > 0 and issuerEquity >= equityThreshold",
+  "requires": "issuerEquity > 0",
+  "examples": [
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 150,
+        "equityThreshold": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 100,
+        "equityThreshold": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 99,
+        "equityThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 0,
+        "equityThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": false,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 150,
+        "equityThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": false,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 150,
+        "equityThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": false,
+        "issuerEquity": 150,
+        "equityThreshold": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 250,
+        "equityThreshold": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusHeldByIssuer": true,
+        "financeMinisterApproved": true,
+        "thresholdNoticePublished": true,
+        "issuerEquity": 150,
+        "equityThreshold": 0
+      },
+      "supports": false
+    }
+  ]
+}
