@@ -1,0 +1,106 @@
+{
+  "source": "R3099036L603:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "תהיה הרשות מוסמכת, באישור ועדת השרים, להורות לה לבצע את הפעולה",
+  "effect": "The Authority is empowered to order the company to perform the specified action.",
+  "limits": "Covers only the wholly government-owned branch of section 59ה(ב)(1). Assumes the company is in privatization, the Authority decided the action is needed for the privatization, and the Authority gave the board written notice under 59ה(א). The 14-day count is assumed to run from the notice day. The reasonable deadline set by the Authority is reduced to a boolean (boardExecutedOnTime) and its reasonableness is not modeled. Ministerial committee approval is treated as already given before the order. Does not cover the non-wholly-owned branch (59ה(ב)(2)-(3)), which has its own hearing requirement and court and general-meeting procedures. Does not cover liability protections under 59ו. The broad definition of 'action' in 59ה(ד) is not modeled. A failed test leaves other grounds open. Failure to decide within fourteen days is a separate trigger, even if the company later acted within the period set for performance.",
+  "facts": {
+    "privatizationDecided": "Bool",
+    "authorityDeterminedNeed": "Bool",
+    "wholeGovernmentOwned": "Bool",
+    "boardDecidedWithin14Days": "Bool",
+    "boardExecutedOnTime": "Bool",
+    "ministerialCommitteeApproved": "Bool"
+  },
+  "when": "privatizationDecided and authorityDeterminedNeed and wholeGovernmentOwned and not (boardDecidedWithin14Days and boardExecutedOnTime) and ministerialCommitteeApproved",
+  "requires": "privatizationDecided",
+  "examples": [
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": true,
+        "boardExecutedOnTime": true,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": true,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": false,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationDecided": false,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": false,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": false,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizationDecided": true,
+        "authorityDeterminedNeed": true,
+        "wholeGovernmentOwned": true,
+        "boardDecidedWithin14Days": false,
+        "boardExecutedOnTime": true,
+        "ministerialCommitteeApproved": true
+      },
+      "supports": true
+    }
+  ]
+}
