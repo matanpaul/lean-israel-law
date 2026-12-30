@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L1991:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "רשאי הוא, במקרה שהחייב סירב לשלם או לא שילם את הסכום המפורש בהודעה כאמור [[בסעיף 306]], וכתום חמישה עשר יום לאחר המצאת ההודעה - לעקל דמי שכירות או חובות המגיעים לחייב.",
+  "effect": "The municipality may garnish rent or debts owed to the debtor once the debtor refused or failed to pay the amount stated in a notice under section 306, and fifteen days have passed since that notice was served.",
+  "limits": "Assumes the notice under section 306 was validly served and that the amount stated in it is known; section 306 is not in the passage, so its content is unverified. Reads 'כתום חמישה עשר יום' as at least fifteen days elapsed (>= 15), which is a judgment call. Does not cover seizure of movables, which is governed by section 309 and is preserved by the words 'בלי לפגוע'. Does not cover the order form (section 321), the limit on salary garnishment (section 320), the time bar for claims (section 323), the municipality's liability (section 322), or any rule on which debts count as 'המגיעים לחייב'. The effect does not say how much may be garnished. A failed test leaves other grounds for garnishment open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "refusedOrUnpaid": "Bool",
+    "noticeServed": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "refusedOrUnpaid and noticeServed and daysSinceNotice >= 15",
+  "requires": "noticeServed",
+  "examples": [
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": true,
+        "daysSinceNotice": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": true,
+        "daysSinceNotice": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": false,
+        "noticeServed": true,
+        "daysSinceNotice": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": true,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedOrUnpaid": true,
+        "noticeServed": false,
+        "daysSinceNotice": 15
+      },
+      "supports": false
+    }
+  ]
+}
