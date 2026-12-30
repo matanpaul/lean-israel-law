@@ -1,0 +1,127 @@
+{
+  "source": "R3088554L919:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "רישום למסחר בבורסה, של ניירות ערך של תאגיד חוץ, יכול שיהא על פי מסמך רישום בהתאם להוראות [[פרק זה]], אם ניירות הערך שמבקש התאגיד לרשום רשומים למסחר בבורסה בחו\"ל במשך תקופה שקבע שר האוצר; שר האוצר רשאי לקבוע תקופות שונות או שלא לקבוע תקופה, לפי בורסות בחו\"ל ולפי שווי ניירות הערך של התאגיד.",
+  "effect": "הרישום למסחר של ניירות הערך יכול להיעשות על פי מסמך רישום.",
+  "limits": "foreignCorporation מציין שמדובר בניירות ערך של תאגיד חוץ. listedAbroad מציין שהם רשומים למסחר בבורסה בחו\"ל, כהגדרתה בחוק. periodDetermined מציין ששר האוצר קבע את תקופת הרישום הנדרשת, או קבע שלא תידרש תקופה. listedMonths הוא מספר החודשים המלאים שבהם ניירות הערך רשומים שם, ו-requiredMonths הוא התקופה שנקבעה, בחודשים; כשלא נדרשת תקופה הוא 0. documentCompliant מציין שמסמך הרישום הוא בהתאם להוראות הפרק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "foreignCorporation": "Bool",
+    "listedAbroad": "Bool",
+    "periodDetermined": "Bool",
+    "documentCompliant": "Bool",
+    "listedMonths": "Nat",
+    "requiredMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "foreignCorporation and listedAbroad and periodDetermined and documentCompliant and (listedMonths >= requiredMonths) and not otherArrangement",
+  "requires": "foreignCorporation",
+  "examples": [
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignCorporation": false,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": false,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": false,
+        "documentCompliant": true,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": false,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 12,
+        "requiredMonths": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 11,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 0,
+        "requiredMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignCorporation": true,
+        "listedAbroad": true,
+        "periodDetermined": true,
+        "documentCompliant": true,
+        "listedMonths": 13,
+        "requiredMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
