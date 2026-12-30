@@ -1,0 +1,70 @@
+{
+  "source": "R2997772L55:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "שם העמותה יצויין בכל מסמך, שילוט או פרסום היוצא מטעמה, בצורה המלאה המופיעה בתעודת הרישום; השם יצויין באותיות אחידות וללא קיצורים והשמטות ויכלול בסופו את הציון \"עמותה\", \"עמותה רשומה\" או \"(ע\"ר)\".",
+  "effect": "A document, sign or publication issued on the association's behalf complies with the §8א naming requirement.",
+  "limits": "Covers only the naming requirement of §8א for material issued on the association's behalf. Assumes the association is registered (§8 onward applies). 'Issued on its behalf' (מטעמה) is read as issued by or for the association, not by a member in a personal capacity. 'Full name as in the registration certificate' and 'uniform letters without abbreviations or omissions' are reduced to Boolean inputs, so the draft does not check how these are judged in edge cases. The designation at the end is treated as one of three accepted forms, but the facts do not distinguish which form is used. The section states no sanction for non-compliance, so the effect says nothing about consequences. Names in other languages and the placement of the designation in bilingual material are not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "issuedForAssociation": "Bool",
+    "fullRegisteredName": "Bool",
+    "uniformLetters": "Bool",
+    "endsWithDesignation": "Bool"
+  },
+  "when": "issuedForAssociation and fullRegisteredName and uniformLetters and endsWithDesignation",
+  "requires": "issuedForAssociation",
+  "examples": [
+    {
+      "input": {
+        "issuedForAssociation": true,
+        "fullRegisteredName": true,
+        "uniformLetters": true,
+        "endsWithDesignation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedForAssociation": false,
+        "fullRegisteredName": true,
+        "uniformLetters": true,
+        "endsWithDesignation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedForAssociation": true,
+        "fullRegisteredName": false,
+        "uniformLetters": true,
+        "endsWithDesignation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedForAssociation": true,
+        "fullRegisteredName": true,
+        "uniformLetters": false,
+        "endsWithDesignation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedForAssociation": true,
+        "fullRegisteredName": true,
+        "uniformLetters": true,
+        "endsWithDesignation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedForAssociation": false,
+        "fullRegisteredName": false,
+        "uniformLetters": false,
+        "endsWithDesignation": false
+      },
+      "supports": false
+    }
+  ]
+}
