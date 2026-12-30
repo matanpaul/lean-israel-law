@@ -1,0 +1,128 @@
+{
+  "source": "R3099011L2483:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ראש עיריה רשאי, בהסכמת רוב חברי המועצה, לדחות ישיבה, לא יותר מפעם אחת, למועד אחר, והכל בתנאי שבאותו חודש תקוים ישיבה אחת לפחות ושלא יחלוף מועד שנקבע על פי דין לעניין שעל סדר יומה של הישיבה.",
+  "effect": "The mayor may postpone a meeting to another date with the consent of a majority of council members.",
+  "limits": "Applies to subsection (א) only, not the mandatory postponement on a one-third written request in (ב). Assumes the postponement is the first one for this meeting and the mayor initiates it. Counts majority as more than half of all council members (councilSize), not of those present; the text does not say which, so this is a reading. Consenting members are assumed not to exceed councilSize; inputs violating this are treated as not supporting. The month condition is read as: at least one meeting must still be held in that month. The statutory deadline for the agenda item is a fact the drafter cannot verify, so it is an input. Omits the weekday and hour rules in §6(a) that section (ג) applies to the new date. Pinned source line 2483 is the section header; the operative text of (א) is at line 2484. A failed test leaves other grounds open.",
+  "facts": {
+    "mayorRequests": "Bool",
+    "councilSize": "Nat",
+    "consentingMembers": "Nat",
+    "priorPostponements": "Nat",
+    "meetingRemainsInMonth": "Bool",
+    "deadlinePassed": "Bool"
+  },
+  "when": "mayorRequests and consentingMembers <= councilSize and consentingMembers * 2 > councilSize and priorPostponements < 1 and meetingRemainsInMonth and not deadlinePassed",
+  "requires": "councilSize > 0",
+  "examples": [
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 5,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 5,
+        "consentingMembers": 2,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 6,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 4,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 5,
+        "consentingMembers": 3,
+        "priorPostponements": 1,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": false,
+        "councilSize": 5,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 5,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": false,
+        "deadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 5,
+        "consentingMembers": 3,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 1,
+        "consentingMembers": 1,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorRequests": true,
+        "councilSize": 0,
+        "consentingMembers": 1,
+        "priorPostponements": 0,
+        "meetingRemainsInMonth": true,
+        "deadlinePassed": false
+      },
+      "supports": false
+    }
+  ]
+}
