@@ -1,0 +1,79 @@
+{
+  "source": "R3022348L119:dcf8394904b47e4598c0fb42b393f029e28d55535a37bfbfe43a2bb3451d80c6",
+  "quote": "בתקופה נוספת שלא תעלה על 30 ימים",
+  "effect": "An extension of the defined period by at most 30 days is permitted under section 16 once the approvals and both conditions are met.",
+  "limits": "Section 16 sits in a temporary provision (הוראת שעה) marked expired (פקע), with the defined period ending in 2007, so this is a historical reading only. The draft treats 'approvalsObtained' as one fact covering the minister's order, the finance minister's consent and the Knesset Finance Committee's approval. It does not model whether several extensions can be stacked, since the text does not settle whether the 30-day cap is per order or cumulative. Condition (2) depends on a limit zone set under the Property Tax and Compensation Fund Law, which is not reproduced here, so zoneCondition is an input and not derived. The modified definition of the wage agreement in §12 for the extension period is not modelled. §17 (exclusion for persons called up under the Emergency Labour Service Law) is not modelled. The rule states authority to extend, not a duty, so the draft gives a permissibility conclusion only. The provision has expired, so the effect has no current operative force.",
+  "facts": {
+    "approvalsObtained": "Bool",
+    "extraDays": "Nat",
+    "agreementCondition": "Bool",
+    "zoneCondition": "Bool"
+  },
+  "when": "approvalsObtained and extraDays >= 1 and extraDays <= 30 and agreementCondition and zoneCondition",
+  "requires": "approvalsObtained",
+  "examples": [
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 30,
+        "agreementCondition": true,
+        "zoneCondition": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 31,
+        "agreementCondition": true,
+        "zoneCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 0,
+        "agreementCondition": true,
+        "zoneCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 1,
+        "agreementCondition": true,
+        "zoneCondition": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalsObtained": false,
+        "extraDays": 10,
+        "agreementCondition": true,
+        "zoneCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 10,
+        "agreementCondition": false,
+        "zoneCondition": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalsObtained": true,
+        "extraDays": 10,
+        "agreementCondition": true,
+        "zoneCondition": false
+      },
+      "supports": false
+    }
+  ]
+}
