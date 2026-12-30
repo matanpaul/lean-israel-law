@@ -1,0 +1,87 @@
+{
+  "source": "R3099013L839:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "לא תיכנס הגבלה לפי [[פרק זה]] לתוקף אלא לאחר שמנהל לשכת ההוצאה לפועל שלח לחייב בדואר התראה וחלפו 30 ימים מיום המצאת ההתראה.",
+  "effect": "The restriction is in force under section 66C(a).",
+  "limits": "Covers only section 66C(a) and assumes the registrar imposed a restriction under this chapter. Sufficiency is simplified: payment (section 66D(a)) and a debtor who appears and persuades the registrar (66C(b)) are modeled as facts that block the effect. Other decisions by the registrar under 66C(b) are not modeled. Section 66C(c) is an exception: a restriction imposed in the debtor's presence needs no notice and is not covered by this draft, so it yields false here. The 30 days are counted from delivery of the notice, as the text says. Whether a notice was actually sent by post and when it was delivered are external facts that must be established from the file. Cancellation under section 66D and other chapters are omitted. The quote keeps the wiki link markup exactly as in the source.",
+  "facts": {
+    "restrictionImposed": "Bool",
+    "noticeSentByPost": "Bool",
+    "daysSinceNoticeDelivered": "Nat",
+    "debtPaid": "Bool",
+    "debtorPersuaded": "Bool"
+  },
+  "when": "restrictionImposed and noticeSentByPost and daysSinceNoticeDelivered >= 30 and not debtPaid and not debtorPersuaded",
+  "requires": "restrictionImposed",
+  "examples": [
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 30,
+        "debtPaid": false,
+        "debtorPersuaded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 29,
+        "debtPaid": false,
+        "debtorPersuaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": false,
+        "daysSinceNoticeDelivered": 30,
+        "debtPaid": false,
+        "debtorPersuaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 45,
+        "debtPaid": true,
+        "debtorPersuaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 31,
+        "debtPaid": false,
+        "debtorPersuaded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionImposed": false,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 40,
+        "debtPaid": false,
+        "debtorPersuaded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionImposed": true,
+        "noticeSentByPost": true,
+        "daysSinceNoticeDelivered": 0,
+        "debtPaid": false,
+        "debtorPersuaded": false
+      },
+      "supports": false
+    }
+  ]
+}
