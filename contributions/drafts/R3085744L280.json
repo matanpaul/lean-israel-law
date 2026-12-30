@@ -1,0 +1,117 @@
+{
+  "source": "R3085744L280:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "(ב) רוב הדירקטורים יהיו מנין חוקי בישיבות הדירקטוריון, ובלבד -\n:: (1) שנכח בישיבה דירקטור חיצוני;\n:: (2) שמספרם של דירקטורים המכהנים כדירקטורים של יותר מחברת ניהול השקעות אחת, שנכחו בישיבה, לא יעלה על שליש מן הנוכחים.",
+  "effect": "יש מניין חוקי בישיבת הדירקטוריון של מנהל הקרן.",
+  "limits": "directors הוא מספר הדירקטורים המכהנים, ו-present הוא מספר הנוכחים מהם בישיבה. externalPresent מציין שנכח בה דירקטור חיצוני. multiBoard הוא מספר הנוכחים המכהנים כדירקטורים של יותר מחברת ניהול השקעות אחת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "externalPresent": "Bool",
+    "directors": "Nat",
+    "present": "Nat",
+    "multiBoard": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "externalPresent and (present <= directors and present * 2 > directors and multiBoard <= present and multiBoard * 3 <= present) and not otherArrangement",
+  "requires": "externalPresent",
+  "examples": [
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 5,
+        "multiBoard": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "externalPresent": false,
+        "directors": 8,
+        "present": 5,
+        "multiBoard": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 5,
+        "multiBoard": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 4,
+        "multiBoard": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 8,
+        "multiBoard": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 9,
+        "multiBoard": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 5,
+        "multiBoard": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 5,
+        "multiBoard": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 6,
+        "multiBoard": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "externalPresent": true,
+        "directors": 8,
+        "present": 0,
+        "multiBoard": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
