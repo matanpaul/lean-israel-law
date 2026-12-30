@@ -1,0 +1,106 @@
+{
+  "source": "R3099036L614:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "לא ישמשו עילה למשפט אזרחי נגדם ובלבד שפעלו בתום לב ובהתאם לאמור בסעיף קטן (א)",
+  "effect": "A civil suit against the officer or employee over this act is barred.",
+  "limits": "Covers only subsection (ב)'s bar on civil suits against an officer or employee of a privatized company, or an employee of one, for a privatization act. Assumes the company is a 'חברה בהפרטה' under §59ז and the act is performed under §§59ד/59ה or is another act done for proper implementation of a privatization decision. 'על אף האמור בכל דין' is read as overriding other civil-liability rules. Claims under the Securities Law are excluded by the rule's final clause and are modelled as not covered. 'בתום לב' (good faith) and 'לשם ביצוע נאות' (proper implementation) are open factual standards that the formal model takes as given inputs. The model reads 'בהתאם לאמור בסעיף קטן (א)' as requiring the act to minimise harm as subsection (א) states. Does not bar claims against the company or the State, nor criminal liability. Not modelled: the earlier provision at line 611, which excludes companies with publicly offered shares from 'סעיף קטן (ב)' of a preceding section, since its reference is ambiguous. A failed test leaves other grounds open.",
+  "facts": {
+    "privatizedCompany": "Bool",
+    "staffRole": "Bool",
+    "privatizationAct": "Bool",
+    "goodFaith": "Bool",
+    "compliesWithSubA": "Bool",
+    "securitiesClaim": "Bool"
+  },
+  "when": "privatizedCompany and staffRole and privatizationAct and goodFaith and compliesWithSubA and not securitiesClaim",
+  "requires": "privatizationAct",
+  "examples": [
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatizedCompany": false,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": false,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": false,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": false,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": false,
+        "securitiesClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatizedCompany": true,
+        "staffRole": true,
+        "privatizationAct": true,
+        "goodFaith": true,
+        "compliesWithSubA": true,
+        "securitiesClaim": false
+      },
+      "supports": true
+    }
+  ]
+}
