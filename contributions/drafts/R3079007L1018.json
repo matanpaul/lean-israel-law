@@ -1,0 +1,63 @@
+{
+  "source": "R3079007L1018:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "לא יזדקק בית משפט לתביעת שכר בעד שירות שנתן מי שאינו עורך דין, במידה שהיה בו שירות שנתייחד לפי חוק זה לעורכי דין.",
+  "effect": "A court will not hear a non-lawyer's fee claim for the part of a service that this law reserves for lawyers.",
+  "limits": "Covers only subsection (א) of section 98, from the pinned text at lines 1018-1019. Whether a given service is reserved for lawyers depends on other provisions of this law, which are not in this draft; reservedPart is an external input. Subsection (ב) extends the rule to foreign lawyers as if they were lawyers, so it is not modeled here. The effect says nothing about claims for the non-reserved part of a service, about the court's remedies, or about recovery outside a fee claim. The passage has no explicit exception and none is assumed. Amendment notes (תיקון: תשס\"ט-2) are not analyzed. A failed test would leave other grounds open.",
+  "facts": {
+    "providerNonLawyer": "Bool",
+    "reservedPart": "Bool",
+    "claimForFee": "Bool"
+  },
+  "when": "providerNonLawyer and reservedPart and claimForFee",
+  "requires": "claimForFee",
+  "examples": [
+    {
+      "input": {
+        "providerNonLawyer": true,
+        "reservedPart": true,
+        "claimForFee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerNonLawyer": true,
+        "reservedPart": false,
+        "claimForFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerNonLawyer": false,
+        "reservedPart": true,
+        "claimForFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerNonLawyer": true,
+        "reservedPart": true,
+        "claimForFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerNonLawyer": false,
+        "reservedPart": false,
+        "claimForFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerNonLawyer": false,
+        "reservedPart": false,
+        "claimForFee": true
+      },
+      "supports": false
+    }
+  ]
+}
