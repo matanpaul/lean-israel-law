@@ -1,0 +1,71 @@
+{
+  "source": "R3104289L991:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "העיצום הכספי ישולם בתוך 45 ימים מיום מסירת דרישת התשלום כאמור",
+  "effect": "A payment made within 45 days after delivery of the payment demand meets the payment deadline.",
+  "limits": "Covers only the 45-day period in §16ט. Does not model the content or validity of the demand under §16ה, or the procedure under §16ד and §16ה that §16יד(א) and (ב) make applicable. Does not model the late-payment interest in §16י, which applies only when the penalty is not paid on time. Assumes the 45 days are calendar days and that the first day is the day after delivery; the passage does not say. Assumes 'paid' means the penalty is fully paid; partial or installment payment is not addressed. Assumes delivery of the demand is established. The source is a Wikisource text at oldid 3104289 and may not match the current official text. A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "paid": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "demandDelivered and paid and daysSinceDelivery <= 45",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": true,
+        "daysSinceDelivery": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": true,
+        "daysSinceDelivery": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": true,
+        "daysSinceDelivery": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "paid": true,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": false,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paid": false,
+        "daysSinceDelivery": 50
+      },
+      "supports": false
+    }
+  ]
+}
