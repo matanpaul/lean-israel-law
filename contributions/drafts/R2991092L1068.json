@@ -1,0 +1,106 @@
+{
+  "source": "R2991092L1068:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "ייראו את דוח המיזוג כעומד בדרישת [[תקנה 37ו(א)(11), (12) ו-(12א)]] אם נכללו בו אלה:",
+  "effect": "A merger report that includes the listed target package is deemed to meet regulation 37ו(a)(11), (12) and (12א) when the target is a reporting entity.",
+  "limits": "Models each listed inclusion item as a Bool flag. Does not model that the periodic report item may be included by reference, or that the financial statements must contain the information required by regulation 37יד. Does not check the timing or content of the periodic report beyond the flag, and treats the 'last year ended before publication' report as the one supplied. The definition of a reporting entity is external and taken as a single fact. Does not decide whether the deemed compliance covers any other requirement or whether other conditions of 37ו are met. A failed check leaves other grounds open.",
+  "facts": {
+    "targetReportingEntity": "Bool",
+    "includesTargetPeriodicReport": "Bool",
+    "includesInterimStatements": "Bool",
+    "includesDirectorsReports": "Bool",
+    "includesPostPeriodicImmediateReports": "Bool",
+    "includesTargetDescription": "Bool"
+  },
+  "when": "targetReportingEntity and includesTargetPeriodicReport and includesInterimStatements and includesDirectorsReports and includesPostPeriodicImmediateReports and includesTargetDescription",
+  "requires": "targetReportingEntity",
+  "examples": [
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "targetReportingEntity": false,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": false,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": false,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": false,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": false,
+        "includesTargetDescription": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": true,
+        "includesTargetPeriodicReport": true,
+        "includesInterimStatements": true,
+        "includesDirectorsReports": true,
+        "includesPostPeriodicImmediateReports": true,
+        "includesTargetDescription": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetReportingEntity": false,
+        "includesTargetPeriodicReport": false,
+        "includesInterimStatements": false,
+        "includesDirectorsReports": false,
+        "includesPostPeriodicImmediateReports": false,
+        "includesTargetDescription": false
+      },
+      "supports": false
+    }
+  ]
+}
