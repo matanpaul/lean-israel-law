@@ -1,0 +1,79 @@
+{
+  "source": "R2966307L243:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "נציב השירות רשאי לפרסם החלטה שהחליט בית הדין בדיון בדלתיים סגורות, אולם לא יפרסם החלטה בדרך שיש בה כדי לזהות את הנשפט אלא בהסכמת בית הדין.",
+  "effect": "The Commissioner may publish the tribunal's decision from a closed hearing if publication does not identify the person tried or the tribunal consents.",
+  "limits": "Covers only publication by the Commissioner of decisions made in closed-door hearings. Does not address whether the Commissioner must publish, or any other statute on privacy or disclosure. 'Identify' is not defined in the section, so the test is applied as a Boolean judgment. Open-hearing decisions are outside this rule; a false result here means this rule does not support publication, not that it is prohibited. Assumes the tribunal's decision exists (tribunalDecided). Does not cover the effect of an appeal under §43 on a published decision, and does not model the tribunal's consent procedure.",
+  "facts": {
+    "tribunalDecided": "Bool",
+    "closedDoorHearing": "Bool",
+    "tribunalConsent": "Bool",
+    "identifiesPersonTried": "Bool"
+  },
+  "when": "tribunalDecided and closedDoorHearing and (not identifiesPersonTried or tribunalConsent)",
+  "requires": "tribunalDecided",
+  "examples": [
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": true,
+        "tribunalConsent": false,
+        "identifiesPersonTried": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": true,
+        "tribunalConsent": false,
+        "identifiesPersonTried": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": true,
+        "tribunalConsent": true,
+        "identifiesPersonTried": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": true,
+        "tribunalConsent": true,
+        "identifiesPersonTried": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": false,
+        "tribunalConsent": false,
+        "identifiesPersonTried": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalDecided": false,
+        "closedDoorHearing": true,
+        "tribunalConsent": false,
+        "identifiesPersonTried": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalDecided": true,
+        "closedDoorHearing": true,
+        "tribunalConsent": true,
+        "identifiesPersonTried": false
+      },
+      "supports": true
+    }
+  ]
+}
