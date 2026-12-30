@@ -1,0 +1,56 @@
+{
+  "source": "R3085521L2091:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "סופק פריט טובין בכמות גדולה מן הכמות המוזמנת או מן האמור בתעודת המשלוח או החשבון, תוחזר יתרת הכמות לספק ובתעודת הכניסה ובתעודת המשלוח תירשם רק הכמות שהוזמנה בפועל",
+  "effect": "When a supplier delivers more of an item than was ordered, only the ordered quantity is recorded on the entry certificate.",
+  "limits": "Models only the comparison with the ordered quantity. The clause also compares with the quantity in the delivery note or invoice; that variant is omitted. Assumes the excess is returned to the supplier as the clause says, but does not verify that it was returned. Assumes the quantities are counts in the same unit. Does not cover undersupply (clause (ד)), damaged goods (clause (ו)), or the return certificate form. Does not address disputes about what was ordered or any council-specific exceptions. Assumes the item comes from a single delivery.",
+  "facts": {
+    "deliveredQty": "Nat",
+    "orderedQty": "Nat"
+  },
+  "when": "orderedQty > 0 and deliveredQty > orderedQty",
+  "requires": "deliveredQty > 0",
+  "examples": [
+    {
+      "input": {
+        "deliveredQty": 12,
+        "orderedQty": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveredQty": 100,
+        "orderedQty": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deliveredQty": 10,
+        "orderedQty": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveredQty": 8,
+        "orderedQty": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveredQty": 5,
+        "orderedQty": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deliveredQty": 1,
+        "orderedQty": 1
+      },
+      "supports": false
+    }
+  ]
+}
