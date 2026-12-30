@@ -1,0 +1,111 @@
+{
+  "source": "R3017649L1387:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "וכן תאגיד שבו יש למועצה מקומית לפחות מחצית ההון או מחצית כוח ההצבעה",
+  "effect": "An entity in which a local council holds at least half the capital or at least half the voting power is a public body under this item.",
+  "limits": "Covers only the second limb of item 6: an entity in which a local council holds at least half the capital or voting power. The first limb (תאגיד עירוני under §249A of the Municipal Ordinance) is not reproduced in the source and is not analyzed. Assumes the entity is a corporation (תאגיד), as the text requires. Treats the holding as one council's stake; whether stakes of several councils aggregate is unresolved and not modeled. 'Local council' (מועצה מקומית) is read literally, not as a municipality or other local authority, which item 5 covers separately. Assumes Schedule 1 applies to the operative sections of the Water Law (§1 not checked). Assumes the percentages are exact and that no later amendment changes item 6. A failed test leaves other grounds open. Each percentage is the share of a single total. The examples above 100 percent test inconsistent data.",
+  "facts": {
+    "isCorporation": "Bool",
+    "councilCapitalPercent": "Nat",
+    "councilVotingPercent": "Nat"
+  },
+  "when": "isCorporation and (councilCapitalPercent >= 50 or councilVotingPercent >= 50) and councilCapitalPercent <= 100 and councilVotingPercent <= 100",
+  "requires": "isCorporation",
+  "examples": [
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 50,
+        "councilVotingPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 49,
+        "councilVotingPercent": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 10,
+        "councilVotingPercent": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": false,
+        "councilCapitalPercent": 80,
+        "councilVotingPercent": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 0,
+        "councilVotingPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 100,
+        "councilVotingPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 49,
+        "councilVotingPercent": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 100,
+        "councilVotingPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 101,
+        "councilVotingPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 50,
+        "councilVotingPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 50,
+        "councilVotingPercent": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "councilCapitalPercent": 49,
+        "councilVotingPercent": 50
+      },
+      "supports": true
+    }
+  ]
+}
