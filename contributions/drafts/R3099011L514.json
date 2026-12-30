@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L514:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בשעת חירום, כשאין אפשרות לכנס ישיבה של המועצה, רשאי הממונה להורות לראש העיריה למלא חובה או לבצע עבודה המוטלות על המועצה בפקודה זו או בכל דין אחר, והן, לדעת הממונה, הכרחיות לבטיחות ולבריאות של תחום העיריה או לבטיחותם ובריאותם של תושביו.",
+  "effect": "In an emergency where the council cannot be convened, the Director may order the mayor to perform a duty imposed on the council, if the Director deems it necessary for safety or health.",
+  "limits": "Models only the power to order the mayor, not the mayor's later duties or any appeal. Assumes the Director is the appointed supervisor under the ordinance and that 'emergency' and 'cannot convene' are established as facts; the text does not define either, so these are treated as given inputs. The necessity test is the Director's own opinion, which is modeled as a Bool and not reviewed. Does not cover duties imposed only on the mayor or other officials. Does not address whether the mayor's resulting act needs council approval or other procedures. Based on an unofficial Wikisource transcription of the consolidated ordinance; the official text and any amendments were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "emergency": "Bool",
+    "councilCannotConvene": "Bool",
+    "dutyOfCouncil": "Bool",
+    "directorDeemsNecessary": "Bool"
+  },
+  "when": "emergency and councilCannotConvene and dutyOfCouncil and directorDeemsNecessary",
+  "requires": "dutyOfCouncil",
+  "examples": [
+    {
+      "input": {
+        "emergency": true,
+        "councilCannotConvene": true,
+        "dutyOfCouncil": true,
+        "directorDeemsNecessary": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emergency": false,
+        "councilCannotConvene": true,
+        "dutyOfCouncil": true,
+        "directorDeemsNecessary": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergency": true,
+        "councilCannotConvene": false,
+        "dutyOfCouncil": true,
+        "directorDeemsNecessary": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergency": true,
+        "councilCannotConvene": true,
+        "dutyOfCouncil": true,
+        "directorDeemsNecessary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergency": true,
+        "councilCannotConvene": true,
+        "dutyOfCouncil": false,
+        "directorDeemsNecessary": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergency": false,
+        "councilCannotConvene": false,
+        "dutyOfCouncil": false,
+        "directorDeemsNecessary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergency": true,
+        "councilCannotConvene": false,
+        "dutyOfCouncil": false,
+        "directorDeemsNecessary": false
+      },
+      "supports": false
+    }
+  ]
+}
