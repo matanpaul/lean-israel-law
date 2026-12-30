@@ -1,0 +1,79 @@
+{
+  "source": "R3079189L482:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "הסדר הסותר תנאי שיש לקבעו על פי תקנות שהותקנו כאמור לא ינהגו לפיו, ויראו כאילו הותנה במקומו התנאי שיש לקבעו כאמור, זולת אם ההסדר הוא לטובת המבוטח",
+  "effect": "A contract term that conflicts with a condition set by regulations under this section is replaced by that regulated condition, unless the term favors the insured.",
+  "limits": "Covers only the substitution clause in §38(א), not the Supervisor's power to issue directives or the requirement to publish them in Reshumot. Assumes the regulation was validly enacted under this section and published, and that the regulated condition is one the regulation 'shall set' (ישנו לקבעו). The favors-insured exception is applied as a factual judgment about whether the term benefits the insured; the text gives no test for it. Does not decide whether a contract without the substitution is otherwise void or enforceable, does not address §38(ב) (conflict with non-waivable provisions of the Insurance Contract Law 1981), and does not address criminal liability preserved by the same section. A failed test leaves other grounds open.",
+  "facts": {
+    "contractIsInsurance": "Bool",
+    "termConflicts": "Bool",
+    "regulationSetsCondition": "Bool",
+    "termFavorsInsured": "Bool"
+  },
+  "when": "contractIsInsurance and termConflicts and regulationSetsCondition and not termFavorsInsured",
+  "requires": "contractIsInsurance",
+  "examples": [
+    {
+      "input": {
+        "contractIsInsurance": true,
+        "termConflicts": true,
+        "regulationSetsCondition": true,
+        "termFavorsInsured": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractIsInsurance": true,
+        "termConflicts": true,
+        "regulationSetsCondition": true,
+        "termFavorsInsured": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractIsInsurance": true,
+        "termConflicts": false,
+        "regulationSetsCondition": true,
+        "termFavorsInsured": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractIsInsurance": true,
+        "termConflicts": true,
+        "regulationSetsCondition": false,
+        "termFavorsInsured": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractIsInsurance": false,
+        "termConflicts": true,
+        "regulationSetsCondition": true,
+        "termFavorsInsured": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractIsInsurance": true,
+        "termConflicts": false,
+        "regulationSetsCondition": false,
+        "termFavorsInsured": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractIsInsurance": false,
+        "termConflicts": false,
+        "regulationSetsCondition": false,
+        "termFavorsInsured": false
+      },
+      "supports": false
+    }
+  ]
+}
