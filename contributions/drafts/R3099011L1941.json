@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L1941:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "תומצא לחייב בתשלומו הודעה בכתב",
+  "effect": "A written payment notice must be served on the debtor.",
+  "limits": "Applies to arnona imposed under this ordinance (the passage's 'הוראות הפקודה'). The trigger is non-payment within fifteen days from the due date. The passage does not define 'due date' or how fifteen days are counted. It does not say whether the owed amount includes interest or enforcement costs. It sets only a writing requirement and the fifteen-day payment window that runs from service. Service mechanics are in §307 and §308, not here. It does not state the consequence of failing to serve, and the later enforcement steps in §309 onward are out of scope. A failed test leaves other grounds open.",
+  "facts": {
+    "imposedUnderOrdinance": "Bool",
+    "paidWithin15Days": "Bool",
+    "amountOwed": "Nat"
+  },
+  "when": "imposedUnderOrdinance and not paidWithin15Days and amountOwed > 0",
+  "requires": "amountOwed > 0",
+  "examples": [
+    {
+      "input": {
+        "imposedUnderOrdinance": true,
+        "paidWithin15Days": false,
+        "amountOwed": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "imposedUnderOrdinance": true,
+        "paidWithin15Days": true,
+        "amountOwed": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedUnderOrdinance": false,
+        "paidWithin15Days": false,
+        "amountOwed": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedUnderOrdinance": true,
+        "paidWithin15Days": false,
+        "amountOwed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedUnderOrdinance": true,
+        "paidWithin15Days": true,
+        "amountOwed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedUnderOrdinance": false,
+        "paidWithin15Days": true,
+        "amountOwed": 0
+      },
+      "supports": false
+    }
+  ]
+}
