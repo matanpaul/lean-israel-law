@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L2015:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא תירשם בפנקסי המקרקעין כל העברה של נכס, אלא אם הוצגה לפני הרשם, תעודה חתומה בידי ראש העיריה או מי שהוא הסמיך לכך",
+  "effect": "The registrar may not register a property transfer unless a municipal debt certificate signed by the mayor or a delegate is presented.",
+  "limits": "Covers only the registration bar in subsection (א). Does not decide whether the certificate is accurate or whether debts really were paid. Subsection (ג) separately bars challenging a transfer for a missing or defective certificate; that effect is not modeled here. The mortgage exception in (ד) is modeled only as a boolean input and assumes the mortgage definition in §4 of the Land Law is applied. Assumes the Ordinance applies to the municipality concerned and that the property is registered in the land registry. Does not model the registrar's presumption in (ב) that a certificate appearing signed is accepted. A failed test leaves other grounds open.",
+  "facts": {
+    "isPropertyTransfer": "Bool",
+    "isMortgageRegistration": "Bool",
+    "certificatePresented": "Bool"
+  },
+  "when": "isPropertyTransfer and not isMortgageRegistration and not certificatePresented",
+  "requires": "isPropertyTransfer",
+  "examples": [
+    {
+      "input": {
+        "isPropertyTransfer": true,
+        "isMortgageRegistration": false,
+        "certificatePresented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPropertyTransfer": true,
+        "isMortgageRegistration": false,
+        "certificatePresented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPropertyTransfer": true,
+        "isMortgageRegistration": true,
+        "certificatePresented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPropertyTransfer": false,
+        "isMortgageRegistration": false,
+        "certificatePresented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPropertyTransfer": true,
+        "isMortgageRegistration": true,
+        "certificatePresented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPropertyTransfer": false,
+        "isMortgageRegistration": true,
+        "certificatePresented": false
+      },
+      "supports": false
+    }
+  ]
+}
