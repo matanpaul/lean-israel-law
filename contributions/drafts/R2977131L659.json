@@ -1,0 +1,79 @@
+{
+  "source": "R2977131L659:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "רשאי תאגיד שלא לכלול התייחסות לענינים המפורטים בו אם הדבר עלול לשבש מהותית את השגת יעדי הפעילות המחקרית כפי שתוכננה או למנוע השלמת פעולה או פעילות של התאגיד או עסקה שהתאגיד צד לה או שיש לו ענין בה, או להרע באופן ניכר את תנאיה, ובלבד שלא פורסם ברבים על ידי התאגיד מידע בדבר ענינים אלה",
+  "effect": "The company may omit the section 20 R&D disclosures when disclosure would materially disrupt its research goals or harm a transaction, and it has not published that information publicly.",
+  "limits": "Permission to omit, not a duty. Covers only the section 20 items (R&D review, R&D expenses, grants, expected 12-month R&D spending). Applies to a prospectus under these regulations. 'Materially' (מהותית) and 'considerably' (באופן ניכר) are unquantified; the company judges them and the text sets no review process. The three harm grounds are read as alternatives joined by 'or'; they are merged here into two facts, researchDisrupted and transactionHarmed (blocked or materially worsened). The publication proviso is read as the company's own public disclosure of the same matters. Other rules, such as accounting standards and other sections' exemptions, are not modeled. A failed test leaves other exemptions open.",
+  "facts": {
+    "prospectusSubject": "Bool",
+    "researchDisrupted": "Bool",
+    "transactionHarmed": "Bool",
+    "publiclyPublished": "Bool"
+  },
+  "when": "prospectusSubject and (researchDisrupted or transactionHarmed) and not publiclyPublished",
+  "requires": "prospectusSubject",
+  "examples": [
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": true,
+        "transactionHarmed": false,
+        "publiclyPublished": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": false,
+        "transactionHarmed": true,
+        "publiclyPublished": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": true,
+        "transactionHarmed": true,
+        "publiclyPublished": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": false,
+        "transactionHarmed": false,
+        "publiclyPublished": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": true,
+        "transactionHarmed": false,
+        "publiclyPublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusSubject": false,
+        "researchDisrupted": true,
+        "transactionHarmed": false,
+        "publiclyPublished": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prospectusSubject": true,
+        "researchDisrupted": false,
+        "transactionHarmed": true,
+        "publiclyPublished": true
+      },
+      "supports": false
+    }
+  ]
+}
