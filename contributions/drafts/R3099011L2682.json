@@ -1,0 +1,117 @@
+{
+  "source": "R3099011L2682:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "רשאי יושב ראש הישיבה, בהסכמת רוב חברי המועצה הנוכחים בישיבה, להזמין את חברי המועצה להמשך הישיבה",
+  "effect": "The chair may summon members to continue an unfinished meeting when a majority of the members present consent.",
+  "limits": "Covers only subsection (א) on unfinished agendas, not the attrition case in (ב). Assumes the continuation day is a weekday that is not a rest day or eve of rest day for any member, as the text requires. Written notice to absent members under §15 is a separate duty and is not modeled. The rule does not model the quorum rules, how the majority is counted at the time of decision, or the §22 rejected-meeting carve-out beyond the rejectedMeeting fact. A failed test leaves other grounds for continuation open.",
+  "facts": {
+    "agendaUnfinished": "Bool",
+    "presentMembers": "Nat",
+    "consentingMembers": "Nat",
+    "dayIsRestOrEve": "Bool",
+    "rejectedMeeting": "Bool"
+  },
+  "when": "agendaUnfinished and consentingMembers <= presentMembers and consentingMembers * 2 > presentMembers and not dayIsRestOrEve and not rejectedMeeting",
+  "requires": "presentMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 5,
+        "consentingMembers": 3,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 4,
+        "consentingMembers": 2,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 4,
+        "consentingMembers": 3,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 5,
+        "consentingMembers": 3,
+        "dayIsRestOrEve": true,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 5,
+        "consentingMembers": 3,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": false,
+        "presentMembers": 5,
+        "consentingMembers": 4,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 3,
+        "consentingMembers": 4,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 2,
+        "consentingMembers": 1,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 0,
+        "consentingMembers": 0,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agendaUnfinished": true,
+        "presentMembers": 5,
+        "consentingMembers": 5,
+        "dayIsRestOrEve": false,
+        "rejectedMeeting": false
+      },
+      "supports": true
+    }
+  ]
+}
