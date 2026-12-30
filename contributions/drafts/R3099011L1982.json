@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L1982:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "מותר לגבותה מאחד או מאחדים מתוך הבעלים המשותפים",
+  "effect": "The municipality may collect the arnona from one or some of the joint owners.",
+  "limits": "Covers only the choice of whom to collect from when arnona was imposed under the Ordinance on a jointly owned building or land. Assumes the owners are at least two and at least one owner is charged. Does not model the reimbursement right of the paying owner (proportional contribution from the other owners), the lien on the building's income, or the rule that a paying owner may attach that income. Does not model the collection procedures of §§309-315, the alternative civil-debt route of §317, or any rule on charging all co-owners at once. The Hebrew 'מאחדים' is read as 'some of', and whether charging every co-owner is allowed is left open. Does not cover how co-ownership is established or proved. A failed test leaves other grounds open.",
+  "facts": {
+    "jointOwnership": "Bool",
+    "arnonaImposed": "Bool",
+    "owners": "Nat",
+    "chargedOwners": "Nat"
+  },
+  "when": "jointOwnership and arnonaImposed and owners >= 2 and chargedOwners >= 1 and chargedOwners <= owners",
+  "requires": "chargedOwners >= 1",
+  "examples": [
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 3,
+        "chargedOwners": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 4,
+        "chargedOwners": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 4,
+        "chargedOwners": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 4,
+        "chargedOwners": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 1,
+        "chargedOwners": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointOwnership": false,
+        "arnonaImposed": true,
+        "owners": 3,
+        "chargedOwners": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": false,
+        "owners": 3,
+        "chargedOwners": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointOwnership": true,
+        "arnonaImposed": true,
+        "owners": 2,
+        "chargedOwners": 2
+      },
+      "supports": true
+    }
+  ]
+}
