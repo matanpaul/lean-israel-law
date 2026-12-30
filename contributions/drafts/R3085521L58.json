@@ -1,0 +1,115 @@
+{
+  "source": "R3085521L58:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ראש המועצה רשאי, באישור המועצה, לאצול מתפקידיו וסמכויותיו לסגן ראש המועצה או לחבר ועדת הנהלה שהוקמה לפי [[סעיף 38]] או לעובד המועצה או לראש ועד מקומי שבתחום המועצה, דרך כלל, לענין מסוים או לסוג ענינים",
+  "effect": "The regional council head may delegate his functions and powers to an listed delegate once the council approves, for a specific matter or a class of matters.",
+  "limits": "Covers only the grant clause. The exception in the same section bars delegating to a local committee head the powers under the Business Licensing Law, 1968; this draft excludes that case, but it does not check that statute's own delegation rules. The committee under §38 is not defined in this passage, so membership in it is taken as given. Assumes each delegate falls in exactly one listed category. Does not address the form or timing of council approval, whether approval must come before or after the delegation, or whether other statutes limit delegation. Relies on the pinned revision 3085521; amendments noted in the heading are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "councilApproved": "Bool",
+    "matterScoped": "Bool",
+    "delegateIsDeputy": "Bool",
+    "delegateIsCommitteeMember": "Bool",
+    "delegateIsEmployee": "Bool",
+    "delegateIsLocalCommitteeHead": "Bool",
+    "licensingPowers": "Bool"
+  },
+  "when": "councilApproved and matterScoped and (delegateIsDeputy or delegateIsCommitteeMember or delegateIsEmployee or delegateIsLocalCommitteeHead) and not (delegateIsLocalCommitteeHead and licensingPowers)",
+  "requires": "councilApproved",
+  "examples": [
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": true,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilApproved": false,
+        "matterScoped": true,
+        "delegateIsDeputy": true,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": false,
+        "delegateIsDeputy": true,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": false,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": false,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": true,
+        "licensingPowers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": false,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": true,
+        "licensingPowers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": false,
+        "delegateIsCommitteeMember": false,
+        "delegateIsEmployee": true,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilApproved": true,
+        "matterScoped": true,
+        "delegateIsDeputy": false,
+        "delegateIsCommitteeMember": true,
+        "delegateIsEmployee": false,
+        "delegateIsLocalCommitteeHead": false,
+        "licensingPowers": false
+      },
+      "supports": true
+    }
+  ]
+}
