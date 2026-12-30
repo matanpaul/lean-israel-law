@@ -1,0 +1,87 @@
+{
+  "source": "R3098761L849:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "לא אישר רשם ההוצאה לפועל את המכירה לפי ההצעה האמורה תוך שלושים יום מיום המכירה הפומבית, או שהחליט קודם לכן שלא לאשרה, יוחזר למציע הערבון שנתן.",
+  "effect": "The bidder's deposit under a below-appraisal offer is returned if the registrar has not approved that offer within thirty days of the public sale, or earlier decided to refuse it.",
+  "limits": "Covers only the return limb of §56(ג) for an offer below the appraised value (§56(א)). Does not cover approval (§56(ב)), forfeiture, or the competing higher-bid procedure in §56(ד), which may extend the process to a new bidder. §56(ה) and §56(ד) are not applied here. Assumes the sale is a public sale under §56 and the deposit is 10% of the offer and was actually paid. Day counting is assumed to run from the sale date, with day 30 treated as reaching the thirty-day limit; the text does not settle this boundary. The rule does not state a deadline for the refund. Based on the 1979 text with amendment note (תשס\"ט) in the pinned revision; current amendments were not checked.",
+  "facts": {
+    "offerBelowAppraisal": "Bool",
+    "depositPaid": "Bool",
+    "approvedOffer": "Bool",
+    "refusedOffer": "Bool",
+    "daysSinceSale": "Nat"
+  },
+  "when": "offerBelowAppraisal and depositPaid and not approvedOffer and (refusedOffer or daysSinceSale >= 30)",
+  "requires": "depositPaid",
+  "examples": [
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": true,
+        "approvedOffer": false,
+        "refusedOffer": true,
+        "daysSinceSale": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": true,
+        "approvedOffer": false,
+        "refusedOffer": false,
+        "daysSinceSale": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": true,
+        "approvedOffer": false,
+        "refusedOffer": false,
+        "daysSinceSale": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": true,
+        "approvedOffer": true,
+        "refusedOffer": false,
+        "daysSinceSale": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": false,
+        "depositPaid": true,
+        "approvedOffer": false,
+        "refusedOffer": true,
+        "daysSinceSale": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": false,
+        "approvedOffer": false,
+        "refusedOffer": true,
+        "daysSinceSale": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerBelowAppraisal": true,
+        "depositPaid": true,
+        "approvedOffer": false,
+        "refusedOffer": false,
+        "daysSinceSale": 0
+      },
+      "supports": false
+    }
+  ]
+}
