@@ -1,0 +1,79 @@
+{
+  "source": "R3085782L180:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "ולא יחזיק יותר מעשרה אחוזים מסוג מסוים של אמצעי שליטה במנהל תיקים כאמור",
+  "effect": "A holding above 10% of a class of control instruments is prohibited under the default ceiling of §4א(ב).",
+  "limits": "Covers only the default 10% ceiling in §4א(ב) for a material real corporation or its controller holding control instruments in a material financial-entity portfolio manager. The Finance Minister may set a lower ceiling, not below 5%, on the advice of or after consulting the Authority, so holdings of 5% to 10% may also be prohibited; this draft does not model that. Does not model the separate ban on control in §4א(ב) first clause, the 5% holder rule in §4א(ג), the exclusions for the manager's own holdings, the divestiture duty in §4א(ד), or the Authority's information powers in §4א(ה). 'Material financial entity' and 'material real corporation' are defined by reference to Competition Law §§28-30 and are taken as Bool inputs, not verified. Assumes the holding concerns a single class of control instruments and that the acquirer is the material real corporation or its controller. Holdings are treated as percentages from 0 to 100. A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "acquirerMaterialRealCorp": "Bool",
+    "portfolioManagerMaterial": "Bool",
+    "holdingPercent": "Nat"
+  },
+  "when": "acquirerMaterialRealCorp and portfolioManagerMaterial and holdingPercent > 10 and holdingPercent <= 100",
+  "requires": "holdingPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": false,
+        "holdingPercent": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": false,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerMaterialRealCorp": true,
+        "portfolioManagerMaterial": true,
+        "holdingPercent": 101
+      },
+      "supports": false
+    }
+  ]
+}
