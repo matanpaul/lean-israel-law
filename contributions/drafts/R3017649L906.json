@@ -1,0 +1,88 @@
+{
+  "source": "R3017649L906:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ספק מים, שהרשות המקומית שילמה לו לפחות 80% מהתשלומים המגיעים לו בשל אספקת המים, לפי חשבון שהגיש לה, לא יהיה רשאי להפסיק את אספקת המים לרשות המקומית בגלל יתרת החוב המגיעה לו בשל אותו חשבון.",
+  "effect": "The water supplier may not cut supply to the municipality over the balance of this bill.",
+  "limits": "Applies only where the customer is a local authority (הרשות המקומית) and the supplier is a water supplier under this section. Assumes paidPercent is the share of the amount due on the bill that the municipality actually paid, and that 'the bill' means one invoice. Exception (ב) is modelled as: three invoices not paid in full AND cumulative debt at least 60% of the average of the last three invoices (debtVsAvgPercent). The Hebrew text is read as applying the exception only when both conditions hold. Does not model subsection (ג), the municipality's duty to pay its debts under sections 112(ג)-(ד), or any other remedy. Does not cover cutting supply for reasons other than the balance of that bill. Amendment history (תשס\"ד) was not checked against the current consolidated text.",
+  "facts": {
+    "municipalityCustomer": "Bool",
+    "paidPercent": "Nat",
+    "threeBillsUnpaidInFull": "Bool",
+    "debtVsAvgPercent": "Nat"
+  },
+  "when": "municipalityCustomer and paidPercent >= 80 and not (threeBillsUnpaidInFull and debtVsAvgPercent >= 60)",
+  "requires": "paidPercent >= 80",
+  "examples": [
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 80,
+        "threeBillsUnpaidInFull": false,
+        "debtVsAvgPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 79,
+        "threeBillsUnpaidInFull": false,
+        "debtVsAvgPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalityCustomer": false,
+        "paidPercent": 90,
+        "threeBillsUnpaidInFull": false,
+        "debtVsAvgPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 90,
+        "threeBillsUnpaidInFull": true,
+        "debtVsAvgPercent": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 90,
+        "threeBillsUnpaidInFull": true,
+        "debtVsAvgPercent": 59
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 80,
+        "threeBillsUnpaidInFull": true,
+        "debtVsAvgPercent": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 100,
+        "threeBillsUnpaidInFull": false,
+        "debtVsAvgPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalityCustomer": true,
+        "paidPercent": 0,
+        "threeBillsUnpaidInFull": false,
+        "debtVsAvgPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}
