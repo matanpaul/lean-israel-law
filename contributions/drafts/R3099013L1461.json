@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L1461:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "העברת סכומי האגרה תיעשה ב-15 בכל חודש לגבי החודש שקדם לו",
+  "effect": "A transfer of special-fee amounts made on the 15th of the month after collection meets this section's timing rule.",
+  "limits": "Covers only the timing of the transfer to the special fund, not the amount, the fund's use, or any other section. Assumes the special fee was collected in the prior month and the transfer goes to this fund. The rule does not state a consequence for late transfers, and it does not say whether a transfer on the 15th is the only compliant date. Does not address how the fee is collected or how 'prior month' applies to collections made on the 1st or 15th edge cases. A failed test leaves other grounds open.",
+  "facts": {
+    "specialFeeCollectedPriorMonth": "Bool",
+    "transferToSpecialFund": "Bool",
+    "transferDay": "Nat"
+  },
+  "when": "specialFeeCollectedPriorMonth and transferToSpecialFund and transferDay == 15",
+  "requires": "specialFeeCollectedPriorMonth",
+  "examples": [
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": true,
+        "transferDay": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": true,
+        "transferDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": true,
+        "transferDay": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": true,
+        "transferDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": false,
+        "transferDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": false,
+        "transferToSpecialFund": true,
+        "transferDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialFeeCollectedPriorMonth": true,
+        "transferToSpecialFund": true,
+        "transferDay": 28
+      },
+      "supports": false
+    }
+  ]
+}
