@@ -1,0 +1,79 @@
+{
+  "source": "R2992743L268:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "כהונתו של ראש רשות לא תיפסק אלא כעבור המועד להגשת עתירה לפי סעיף קטן (ב); ואם הוגשה עתירה – עם דחייתה.",
+  "effect": "A head removed under §21(א) keeps the office while the 15-day petition window is open or a filed petition is still pending.",
+  "limits": "Assumes the minister's removal decision under §21(א) was validly made and notified, and that daysSinceNotice counts from notice. Day 15 is treated as still inside the window (the text says the tenure continues until the deadline passes); this boundary reading is an assumption. The text says nothing about what happens if a petition is granted, so the effect is silent on that case. The effect concerns only tenure under this ground: it does not say the head may perform duties while the petition is pending, and it does not address §22 to §24 or special-election triggers, since §24א(א)(3) does not list §21.",
+  "facts": {
+    "ministerRemovalDecision": "Bool",
+    "daysSinceNotice": "Nat",
+    "petitionFiled": "Bool",
+    "petitionRejected": "Bool"
+  },
+  "when": "ministerRemovalDecision and ((not petitionFiled and daysSinceNotice <= 15) or (petitionFiled and not petitionRejected))",
+  "requires": "ministerRemovalDecision",
+  "examples": [
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 10,
+        "petitionFiled": false,
+        "petitionRejected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 15,
+        "petitionFiled": false,
+        "petitionRejected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 16,
+        "petitionFiled": false,
+        "petitionRejected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 40,
+        "petitionFiled": true,
+        "petitionRejected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 30,
+        "petitionFiled": true,
+        "petitionRejected": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": true,
+        "daysSinceNotice": 10,
+        "petitionFiled": true,
+        "petitionRejected": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerRemovalDecision": false,
+        "daysSinceNotice": 5,
+        "petitionFiled": false,
+        "petitionRejected": false
+      },
+      "supports": false
+    }
+  ]
+}
