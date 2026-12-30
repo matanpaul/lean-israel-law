@@ -1,0 +1,71 @@
+{
+  "source": "R3099036L347:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "העתק הפרוטוקולים של ישיבות הדירקטוריון - תוך שבועיים מכל ישיבה",
+  "effect": "A copy of a board meeting's protocol delivered to the ministers and the Authority within 14 days of that meeting meets the deadline in section 34(a)(3).",
+  "limits": "Treats 'תוך שבועיים' as 14 calendar days from the meeting date; the source does not say how the period is counted at its end, so the boundary is an assumption. Covers only the protocol-copy deadline in 34(a)(3), not the budget, draft-report, or 34(a)(1) deadlines. Ignores any shorter or different period the Authority may set under 34(a1), any confidentiality direction under 34(c), and any separate duty to send copies to the State Comptroller under 34(b). Does not decide whether delivery by an agent of the chairman counts as delivery by the chairman. Whether a meeting was held is taken as a given input and not defined here. A failed test leaves other grounds open.",
+  "facts": {
+    "meetingHeld": "Bool",
+    "deliveredToMinistersAndAuthority": "Bool",
+    "daysSinceMeeting": "Nat"
+  },
+  "when": "meetingHeld and deliveredToMinistersAndAuthority and daysSinceMeeting <= 14",
+  "requires": "meetingHeld",
+  "examples": [
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": false,
+        "daysSinceMeeting": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingHeld": false,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingHeld": true,
+        "deliveredToMinistersAndAuthority": true,
+        "daysSinceMeeting": 30
+      },
+      "supports": false
+    }
+  ]
+}
