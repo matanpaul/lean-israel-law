@@ -1,0 +1,71 @@
+{
+  "source": "R3085521L1539:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אך עיון בפתקי הצבעה לא יורשה אלא על פי צו של בית משפט לעניינים מינהליים",
+  "effect": "Inspecting ballot papers without an administrative court order is not permitted.",
+  "limits": "Covers only the ballot-paper sentence of §221(a). Does not model the affidavit and order procedure in §221(b) to (d), the appeal in §221(e), or the separate rule that anyone may inspect other documents under §220 and receive copies for a fee. Assumes the order, if any, was issued by the administrative court. Does not decide whether other laws or court powers allow ballot inspection. The electionForThisBody fact is a real-world input: it records whether the papers concern the election of the body in question.",
+  "facts": {
+    "ballotPaperInspection": "Bool",
+    "adminCourtOrder": "Bool",
+    "electionForThisBody": "Bool"
+  },
+  "when": "ballotPaperInspection and not adminCourtOrder and electionForThisBody",
+  "requires": "electionForThisBody",
+  "examples": [
+    {
+      "input": {
+        "ballotPaperInspection": true,
+        "adminCourtOrder": false,
+        "electionForThisBody": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ballotPaperInspection": true,
+        "adminCourtOrder": true,
+        "electionForThisBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ballotPaperInspection": true,
+        "adminCourtOrder": false,
+        "electionForThisBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ballotPaperInspection": false,
+        "adminCourtOrder": false,
+        "electionForThisBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ballotPaperInspection": false,
+        "adminCourtOrder": true,
+        "electionForThisBody": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ballotPaperInspection": true,
+        "adminCourtOrder": true,
+        "electionForThisBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ballotPaperInspection": false,
+        "adminCourtOrder": false,
+        "electionForThisBody": false
+      },
+      "supports": false
+    }
+  ]
+}
