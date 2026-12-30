@@ -1,0 +1,70 @@
+{
+  "source": "R3079189L769:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "הממונה או מי שהוא הסמיך לכך רשאי לדרוש מכל מבטח וסוכן ביטוח",
+  "effect": "The Commissioner or a person he authorized may demand the information or document from the covered party.",
+  "limits": "States only the power to demand, not a duty to produce, a time limit, a procedure, or a sanction for refusal. The fact targetIsInsurerAgentOrOfficer merges insurers, insurance agents, and officers of either (the text says 'נושא משרה בהם'); officers are covered only through this single boolean. Reads 'שבטיפולו' as 'under their handling' and leaves its exact scope to the reader. Does not model the separate power to inspect registers and accounts ('להראות'), the confidentiality duty in §50א, or the transfer rules in §50ב and §50ג. Assumes the pinned revision (amendments 2005 and 2016) and that subsection (ב) is repealed, as the text shows. A failed test leaves other grounds open.",
+  "facts": {
+    "requesterAuthorized": "Bool",
+    "targetIsInsurerAgentOrOfficer": "Bool",
+    "itemRelatesToInsuranceBusiness": "Bool",
+    "itemUnderTheirHandling": "Bool"
+  },
+  "when": "requesterAuthorized and targetIsInsurerAgentOrOfficer and itemRelatesToInsuranceBusiness and itemUnderTheirHandling",
+  "requires": "itemRelatesToInsuranceBusiness",
+  "examples": [
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "targetIsInsurerAgentOrOfficer": true,
+        "itemRelatesToInsuranceBusiness": true,
+        "itemUnderTheirHandling": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterAuthorized": false,
+        "targetIsInsurerAgentOrOfficer": true,
+        "itemRelatesToInsuranceBusiness": true,
+        "itemUnderTheirHandling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "targetIsInsurerAgentOrOfficer": false,
+        "itemRelatesToInsuranceBusiness": true,
+        "itemUnderTheirHandling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "targetIsInsurerAgentOrOfficer": true,
+        "itemRelatesToInsuranceBusiness": false,
+        "itemUnderTheirHandling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "targetIsInsurerAgentOrOfficer": true,
+        "itemRelatesToInsuranceBusiness": true,
+        "itemUnderTheirHandling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": false,
+        "targetIsInsurerAgentOrOfficer": false,
+        "itemRelatesToInsuranceBusiness": false,
+        "itemUnderTheirHandling": false
+      },
+      "supports": false
+    }
+  ]
+}
