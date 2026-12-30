@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L2037:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא יהיה חייב בשיעורי ארנונה נוספים בשלוש השנים שממועד מסירת ההודעה",
+  "effect": "Within three years from the written notice, the holder owes no additional arnona installments for the destroyed or unusable building.",
+  "limits": "Applies only while the building stays destroyed or unusable and unoccupied (ואין יושבים בו), as the chapeau requires. Assumes the building was arnona-liable under the ordinance before the event. Treats the 'holder' (מחזיק) as the person whose notice counts, using the ordinance's own definition, which this draft does not reproduce. Models the three-year period as 36 months from the notice date; how a partial month or the exact end date is counted is not stated in this passage. Does not cover the subsequent five-year payment period (paragraph 2), the later exemption (paragraph 3), or the aggregation rule (paragraph 4). Preserves arrears due before the notice, which this rule does not cancel. The notice-date and occupancy facts are real-world inputs that the draft does not verify. A failed test leaves other grounds open.",
+  "facts": {
+    "wasArnonaLiable": "Bool",
+    "buildingUnusable": "Bool",
+    "unoccupied": "Bool",
+    "writtenNotice": "Bool",
+    "monthsSinceNotice": "Nat"
+  },
+  "when": "wasArnonaLiable and buildingUnusable and unoccupied and writtenNotice and monthsSinceNotice < 36",
+  "requires": "writtenNotice",
+  "examples": [
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": true,
+        "unoccupied": true,
+        "writtenNotice": true,
+        "monthsSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": true,
+        "unoccupied": true,
+        "writtenNotice": true,
+        "monthsSinceNotice": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": true,
+        "unoccupied": true,
+        "writtenNotice": true,
+        "monthsSinceNotice": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": true,
+        "unoccupied": false,
+        "writtenNotice": true,
+        "monthsSinceNotice": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": true,
+        "unoccupied": true,
+        "writtenNotice": false,
+        "monthsSinceNotice": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasArnonaLiable": true,
+        "buildingUnusable": false,
+        "unoccupied": true,
+        "writtenNotice": true,
+        "monthsSinceNotice": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasArnonaLiable": false,
+        "buildingUnusable": true,
+        "unoccupied": true,
+        "writtenNotice": true,
+        "monthsSinceNotice": 12
+      },
+      "supports": false
+    }
+  ]
+}
