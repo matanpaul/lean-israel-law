@@ -1,0 +1,88 @@
+{
+  "source": "R2997772L85:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "בהחלטת האסיפה הכללית שנתקבלה ברוב קולות הזכאים להצביע בה",
+  "effect": "The general assembly vote threshold for amending the bylaws, name, or purposes is met by a majority of votes cast.",
+  "limits": "Reads 'רוב קולות הזכאים להצביע בה' as a majority of votes cast by those entitled to vote. The text could also mean a majority of all entitled voters; this draft does not adopt that reading. Assumes the decision is a valid general assembly decision. Models the §13 exception as an input flag: when the bylaws require a greater majority, this rule does not support the effect. Does not cover registration by the registrar (§11(a)), the timing of effect, the asset-disclosure and commitments requirement in §11(b), the court approval route for distant purpose changes in §11(c)-(e), or the registrar's standards in §11(d). A failed test leaves these other grounds open.",
+  "facts": {
+    "assemblyDecision": "Bool",
+    "supermajorityRequired": "Bool",
+    "votesFor": "Nat",
+    "votesCast": "Nat"
+  },
+  "when": "assemblyDecision and not supermajorityRequired and votesFor <= votesCast and votesFor * 2 > votesCast",
+  "requires": "votesCast > 0",
+  "examples": [
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 3,
+        "votesCast": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 2,
+        "votesCast": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 3,
+        "votesCast": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": true,
+        "votesFor": 4,
+        "votesCast": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyDecision": false,
+        "supermajorityRequired": false,
+        "votesFor": 5,
+        "votesCast": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 6,
+        "votesCast": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 0,
+        "votesCast": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyDecision": true,
+        "supermajorityRequired": false,
+        "votesFor": 1,
+        "votesCast": 1
+      },
+      "supports": true
+    }
+  ]
+}
