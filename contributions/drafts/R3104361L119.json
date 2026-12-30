@@ -1,0 +1,87 @@
+{
+  "source": "R3104361L119:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "בנק קטן רשאי לעסוק בעיסוקים נוספים על אלה המנויים בסעיף קטן (א), אם המפקח אישר זאת מראש ובכתב, ובלבד שמצא כי אלה אינם עלולים לפגוע במילוי חובותיו של הבנק על פי דין או בעניינם של לקוחותיו, ואינם מעוררים חשש ממשי לניגוד עניינים בפעילותו, והכול בכפוף להוראות כל דין אחר הקובע הגבלה על עיסוקו.",
+  "effect": "The activity is permitted to a small bank under §10(b).",
+  "limits": "Covers only the §10(b) route for activities outside the §10(a) list; it does not decide whether a listed activity is permitted. 'Small bank' (בנק קטן) is defined outside this passage and is taken as the input smallBank. The supervisor's approval and no-harm finding are modeled as Bool inputs; the three findings (no risk to legal duties, no risk to clients, no material conflict of interest) are merged into one fact noRiskFinding, which is a simplification. 'Prior and in writing' is treated as one fact. The opening words 'בלי לגרוע מהוראות סעיף 25' (without derogating from §25) are not modeled, so §25 may impose further limits. Other laws restricting the activity are collapsed into otherLawRestricts. The effect does not model the transition rules in §10(ג) or the publication duties in §10(ד), which are not conditions of permission in this formalization. A failed test does not show that the activity is prohibited; it only means this route does not establish permission.",
+  "facts": {
+    "smallBank": "Bool",
+    "outsideListedActivities": "Bool",
+    "writtenPriorApproval": "Bool",
+    "noRiskFinding": "Bool",
+    "otherLawRestricts": "Bool"
+  },
+  "when": "smallBank and outsideListedActivities and writtenPriorApproval and noRiskFinding and not otherLawRestricts",
+  "requires": "smallBank",
+  "examples": [
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": true,
+        "noRiskFinding": true,
+        "otherLawRestricts": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smallBank": false,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": true,
+        "noRiskFinding": true,
+        "otherLawRestricts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": false,
+        "noRiskFinding": true,
+        "otherLawRestricts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": true,
+        "noRiskFinding": false,
+        "otherLawRestricts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": true,
+        "noRiskFinding": true,
+        "otherLawRestricts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": false,
+        "writtenPriorApproval": true,
+        "noRiskFinding": true,
+        "otherLawRestricts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smallBank": true,
+        "outsideListedActivities": true,
+        "writtenPriorApproval": true,
+        "noRiskFinding": true,
+        "otherLawRestricts": false
+      },
+      "supports": true
+    }
+  ]
+}
