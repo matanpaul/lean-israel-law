@@ -1,0 +1,97 @@
+{
+  "source": "R3088554L2054:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "קנה איש פנים מרכזי בחברה ניירות ערך של החברה שבה הוא משמש איש פנים מרכזי או ניירות ערך אחרים שניירות ערך של החברה הם נכס בסיס שלהם, בתוך שלושה חודשים מיום שבו מכר ניירות ערך כאמור, או מכר ניירות ערך כאלה בתוך שלושה חודשים מיום שבו קנה ניירות ערך כאמור, תהיה זו ראיה לכאורה כי עשה שימוש במידע פנים המצוי בידו",
+  "effect": "A central insider's opposite trades in the company's securities within three months are prima facie evidence of use of inside information.",
+  "limits": "Prima facie evidence only, not proof of use or a conviction. The rebuttal ('unless he proves he had no inside information at the time, or that it was reasonable he had none') is not modeled, so the rule supports the presumption only and does not establish liability. Assumes the person is a central insider under §52ה(ב) (directors, general manager, deputies, CFO, internal auditor, controlling shareholders, relatives, and controlled corporations), and that the classification is decided by the user. 'Within three months' is modeled as a whole-month count and ignores calendar edge cases. Counts a buy and a sale in either order, as the text does. 'Company securities' covers the company's own securities and other securities whose underlying asset is the company's securities. Ignores the defences in §52ז, the disclosure rule in §52ו, the separate civil remedy in §52ח, and the criminal offence in §52ב. A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "centralInsider": "Bool",
+    "companySecurities": "Bool",
+    "oppositeTrades": "Bool",
+    "monthsBetweenTrades": "Nat",
+    "tradeCount": "Nat"
+  },
+  "when": "centralInsider and companySecurities and oppositeTrades and monthsBetweenTrades <= 3 and tradeCount >= 2",
+  "requires": "tradeCount >= 2",
+  "examples": [
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 2,
+        "tradeCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 4,
+        "tradeCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 3,
+        "tradeCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 0,
+        "tradeCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "centralInsider": false,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 2,
+        "tradeCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": false,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 2,
+        "tradeCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": false,
+        "monthsBetweenTrades": 1,
+        "tradeCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "centralInsider": true,
+        "companySecurities": true,
+        "oppositeTrades": true,
+        "monthsBetweenTrades": 2,
+        "tradeCount": 1
+      },
+      "supports": false
+    }
+  ]
+}
