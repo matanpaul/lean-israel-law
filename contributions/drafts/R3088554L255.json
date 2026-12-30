@@ -1,0 +1,117 @@
+{
+  "source": "R3088554L255:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הצעה תוך כדי המסחר בבורסה של ניירות ערך הרשומים בה למסחר, למעט הצעה כאמור שמתקיים לגביה אחד מאלה",
+  "effect": "Section 15 does not apply to this offer made during exchange trading.",
+  "limits": "Covers only the lead-in of section 15B(3) and its two offeror exclusions (paragraphs (1) and (2)). Omits 15B(3a) (dealer-venue trading under section 44YB), 15B(4), (4A), (4B), (5) and (6), and the other exemptions in 15B. Assumes the phrase managing other people's money is defined elsewhere in the Act, not in this passage; the draft treats it as a plain Bool fact. Assumes listed on the exchange means registered for trading on that exchange. Assumes the exclusions apply when either listed condition holds, as the text reads. Control and company status are taken as given facts. Other prohibitions in the Act are not addressed.",
+  "facts": {
+    "tradingOnExchange": "Bool",
+    "listedOnExchange": "Bool",
+    "offerorIsCompany": "Bool",
+    "offerorManagesFunds": "Bool",
+    "offerorOwnSecuritiesOffered": "Bool",
+    "offerorControlledByOfferedIssuer": "Bool"
+  },
+  "when": "tradingOnExchange and listedOnExchange and not (offerorIsCompany and not offerorManagesFunds and (offerorOwnSecuritiesOffered or offerorControlledByOfferedIssuer))",
+  "requires": "tradingOnExchange and listedOnExchange",
+  "examples": [
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": false,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": true,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": true,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": true,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": true,
+        "offerorManagesFunds": true,
+        "offerorOwnSecuritiesOffered": true,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": true,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradingOnExchange": false,
+        "listedOnExchange": true,
+        "offerorIsCompany": false,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": false,
+        "offerorIsCompany": false,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": true,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": true,
+        "offerorControlledByOfferedIssuer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradingOnExchange": true,
+        "listedOnExchange": true,
+        "offerorIsCompany": false,
+        "offerorManagesFunds": false,
+        "offerorOwnSecuritiesOffered": false,
+        "offerorControlledByOfferedIssuer": true
+      },
+      "supports": true
+    }
+  ]
+}
