@@ -1,0 +1,107 @@
+{
+  "source": "R3087778L978:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא יפחת מן התעריף שנקבע לעניין שכר טרחת עורך דין",
+  "effect": "A lawyer-fee award to the winning party complies with this rule when it is at least the recommended minimum tariff, or when special reasons justify a lower amount.",
+  "limits": "The recommended minimum tariff is set in external bar regulations (the cited 2000 rules), which are not modeled; the tariff amount is an input. 'Special reasons' (מטעמים מיוחדים) is not defined in this passage, so the specialReasons fact is taken as given. The clause is expressly 'subject to subsection (ג)', which lists factors the court weighs in setting costs; this draft does not model those factors and does not claim they can only raise the award. The effect is limited to the lower bound. Subsection (ב) (VAT added to the fee) is not modeled. The rule does not decide whether costs are awarded at all (see §152), and §154 (default judgment) is a separate rule not covered here. Assumes the fee and the tariff are in the same currency and measured at the same date, and that courtOrdered means the court itself fixed the award.",
+  "facts": {
+    "winningParty": "Bool",
+    "courtOrdered": "Bool",
+    "specialReasons": "Bool",
+    "feeAwarded": "Nat",
+    "tariffMin": "Nat"
+  },
+  "when": "winningParty and courtOrdered and (feeAwarded >= tariffMin or specialReasons)",
+  "requires": "courtOrdered",
+  "examples": [
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 5000,
+        "tariffMin": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 4000,
+        "tariffMin": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 3000,
+        "tariffMin": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": true,
+        "specialReasons": true,
+        "feeAwarded": 3000,
+        "tariffMin": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "winningParty": false,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 3000,
+        "tariffMin": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": false,
+        "specialReasons": false,
+        "feeAwarded": 3000,
+        "tariffMin": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 0,
+        "tariffMin": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "winningParty": false,
+        "courtOrdered": true,
+        "specialReasons": false,
+        "feeAwarded": 5000,
+        "tariffMin": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "winningParty": true,
+        "courtOrdered": false,
+        "specialReasons": false,
+        "feeAwarded": 5000,
+        "tariffMin": 4000
+      },
+      "supports": false
+    }
+  ]
+}
