@@ -1,0 +1,71 @@
+{
+  "source": "R2977131L376:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "ערוכים ליום שקדם לתאריך התשקיף לא יותר מארבעה עשר חדשים",
+  "effect": "Annual statements dated no more than 14 months before the prospectus date meet the age limit of regulation 56(a) for a first public offering prospectus.",
+  "limits": "Applies only to the annual-statement age limit in regulation 56(a). Assumes the statements are audited as required, the prospectus is the first offer of the issuer's securities to the public, and months are counted as whole months before the prospectus date. Does not decide whether interim statements under 56(b)-(d) are required, whether the 14-month limit is extended under regulation 57, or how the signing rules in 56(ו) apply. Does not address statement dates that fall on or after the prospectus date, which the passage requires to precede it. The when clause is a sufficient condition only; a failed test does not show the statements are too old under other rules.",
+  "facts": {
+    "firstPublicOffer": "Bool",
+    "auditedByLaw": "Bool",
+    "monthsSinceStatementDate": "Nat"
+  },
+  "when": "firstPublicOffer and auditedByLaw and monthsSinceStatementDate <= 14",
+  "requires": "firstPublicOffer",
+  "examples": [
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": false,
+        "monthsSinceStatementDate": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstPublicOffer": false,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstPublicOffer": true,
+        "auditedByLaw": true,
+        "monthsSinceStatementDate": 20
+      },
+      "supports": false
+    }
+  ]
+}
