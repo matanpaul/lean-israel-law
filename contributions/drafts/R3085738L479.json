@@ -1,0 +1,77 @@
+{
+  "source": "R3085738L479:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא ישלוט אדם בנותן שירותים פיננסיים שהוא תאגיד, אלא על פי היתר שנתן המפקח ועל פי התנאים שנקבעו בו",
+  "effect": "Controlling a corporate financial services provider without a supervisor permit is prohibited.",
+  "limits": "Assumes 'control' and 'corporation' are settled as inputs under the §1 definitions, which are not modeled. Does not model subsection (ב) on interest holders, the permit criteria in (ג) and (ד), the subsidiary extension in (ה), the pledge extension in (ז), or the transfer ban in §27 and enforcement in §28-29. Exemptions (ו)(1) (holding by transfer under law) and (ו)(2) (corporation that acquired control from its controller) are modeled as literal inputs; their scope is unresolved. hasPermit is assumed to mean a valid permit covering this specific control. The rule is a prohibition, not a determination that a given permit would be granted.",
+  "facts": {
+    "controlsProvider": "Bool",
+    "providerIsCorporation": "Bool",
+    "hasPermit": "Bool",
+    "heldByLegalTransfer": "Bool",
+    "acquiredFromController": "Bool"
+  },
+  "when": "controlsProvider and providerIsCorporation and not hasPermit and not heldByLegalTransfer and not acquiredFromController",
+  "requires": "controlsProvider",
+  "examples": [
+    {
+      "input": {
+        "controlsProvider": true,
+        "providerIsCorporation": true,
+        "hasPermit": false,
+        "heldByLegalTransfer": false,
+        "acquiredFromController": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlsProvider": true,
+        "providerIsCorporation": true,
+        "hasPermit": true,
+        "heldByLegalTransfer": false,
+        "acquiredFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsProvider": false,
+        "providerIsCorporation": true,
+        "hasPermit": false,
+        "heldByLegalTransfer": false,
+        "acquiredFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsProvider": true,
+        "providerIsCorporation": false,
+        "hasPermit": false,
+        "heldByLegalTransfer": false,
+        "acquiredFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsProvider": true,
+        "providerIsCorporation": true,
+        "hasPermit": false,
+        "heldByLegalTransfer": true,
+        "acquiredFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsProvider": true,
+        "providerIsCorporation": true,
+        "hasPermit": false,
+        "heldByLegalTransfer": false,
+        "acquiredFromController": true
+      },
+      "supports": false
+    }
+  ]
+}
