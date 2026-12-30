@@ -1,0 +1,79 @@
+{
+  "source": "R3085782L536:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "המנהל הכללי של חברת ניהול תיקים גדולה או מי שכפוף למנהל הכללי, במישרין או בעקיפין, או קרובו של המנהל הכללי, לא יכהנו כיושב ראש הדירקטוריון",
+  "effect": "A general manager, a person subordinate to the general manager, or a relative of the general manager may not serve as chairman of the board of a large portfolio management company.",
+  "limits": "Covers only the chairman role under §24ג(ב), not board membership or other positions. 'Large portfolio management company' (חברת ניהול תיקים גדולה) is assumed to be defined elsewhere in the Act and is treated as a given Boolean input. 'Subordinate, directly or indirectly' and 'relative' (קרוב) are reduced to Boolean inputs; their statutory definitions (including the definition of relative in §1 and the scope of indirect subordination) are not checked here. Ignores §24ג(א) (the board must elect one of its members as chairman) and §24ג(ג) (powers and other-role restrictions), which are separate rules. Assumes no exception applies and that the person's status is determined at the time of serving. A failed test leaves other grounds open.",
+  "facts": {
+    "largeCompany": "Bool",
+    "chairIsGeneralManager": "Bool",
+    "chairReportsToGeneralManager": "Bool",
+    "chairIsGeneralManagerRelative": "Bool"
+  },
+  "when": "largeCompany and (chairIsGeneralManager or chairReportsToGeneralManager or chairIsGeneralManagerRelative)",
+  "requires": "largeCompany",
+  "examples": [
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": true,
+        "chairReportsToGeneralManager": false,
+        "chairIsGeneralManagerRelative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": false,
+        "chairReportsToGeneralManager": true,
+        "chairIsGeneralManagerRelative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": false,
+        "chairReportsToGeneralManager": false,
+        "chairIsGeneralManagerRelative": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeCompany": false,
+        "chairIsGeneralManager": true,
+        "chairReportsToGeneralManager": false,
+        "chairIsGeneralManagerRelative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": false,
+        "chairReportsToGeneralManager": false,
+        "chairIsGeneralManagerRelative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": false,
+        "chairReportsToGeneralManager": false,
+        "chairIsGeneralManagerRelative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeCompany": true,
+        "chairIsGeneralManager": true,
+        "chairReportsToGeneralManager": true,
+        "chairIsGeneralManagerRelative": true
+      },
+      "supports": true
+    }
+  ]
+}
