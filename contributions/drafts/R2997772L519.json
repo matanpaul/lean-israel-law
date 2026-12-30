@@ -1,0 +1,71 @@
+{
+  "source": "R2997772L519:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "תוך שבועיים לאחר תחילת מינויו יפרסם המפרק הודעה על פירוק העמותה ויזמין בה את נושי העמותה להגיש לו תביעותיהם תוך מועד סביר שקבע בהודעה.",
+  "effect": "A creditor notice issued by the liquidator within two weeks of the liquidator's appointment, inviting creditors to file claims, meets the timing and invitation requirements of §46(a).",
+  "limits": "Covers only §46(a). Does not cover §46(b) publication channels (Reshumot, the Hebrew or Arabic newspapers). Does not check whether the claims period set in the notice is 'reasonable'. Assumes 'two weeks' means 14 calendar days counted from the start of the liquidator's appointment (תחילת מינויו), which the passage does not define. Assumes the notice is one the liquidator issued, as the text requires. Does not address whether the liquidation itself is valid or whether any other law imposes a different notice requirement. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeByLiquidator": "Bool",
+    "noticeInvitesClaims": "Bool",
+    "daysToNotice": "Nat"
+  },
+  "when": "noticeByLiquidator and noticeInvitesClaims and daysToNotice <= 14",
+  "requires": "noticeByLiquidator",
+  "examples": [
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeByLiquidator": false,
+        "noticeInvitesClaims": true,
+        "daysToNotice": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeByLiquidator": true,
+        "noticeInvitesClaims": false,
+        "daysToNotice": 5
+      },
+      "supports": false
+    }
+  ]
+}
