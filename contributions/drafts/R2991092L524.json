@@ -1,0 +1,61 @@
+{
+  "source": "R2991092L524:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "יובאו פרטים, לפי מיטב ידיעתו של התאגיד, בדבר כל עסקה עם בעל השליטה",
+  "effect": "The periodic report must include details of this transaction with the controlling shareholder.",
+  "limits": "Covers only the disclosure duty in §22(א) for a reporting company filing a periodic report. Assumes the transaction is one with the controlling shareholder, or one in which the controlling shareholder has a personal interest in its approval; this is a real-world input and the passage does not define controlling shareholder or personal interest (see the Companies Law, not in this passage). 'Entered in report window' stands for: entered in the reporting year, or after year end and up to the filing date; 'still in force' stands for: still valid at the report date. The text joins these with 'or', so the two are modeled as alternatives. The disclosure is to be made to the company's best knowledge (לפי מיטב ידיעתו). Negligible transactions (§41(א)(6)(א) of the financial statements regulations) are NOT excluded from the duty; they only need the reduced details listed there, which this rule does not model. Details must be separated between transactions under Companies Law §270(4) and other transactions; this rule does not model that split. §22(ב) extends 'company transaction' to controlled entities and related companies; not modeled. The passage does not say what follows from non-disclosure. A failed test leaves other grounds open.",
+  "facts": {
+    "filesPeriodicReport": "Bool",
+    "controllerTransaction": "Bool",
+    "enteredInReportWindow": "Bool",
+    "stillInForce": "Bool"
+  },
+  "when": "filesPeriodicReport and controllerTransaction and (enteredInReportWindow or stillInForce)",
+  "requires": "filesPeriodicReport",
+  "examples": [
+    {
+      "input": {
+        "filesPeriodicReport": true,
+        "controllerTransaction": true,
+        "enteredInReportWindow": true,
+        "stillInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filesPeriodicReport": true,
+        "controllerTransaction": true,
+        "enteredInReportWindow": false,
+        "stillInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filesPeriodicReport": true,
+        "controllerTransaction": true,
+        "enteredInReportWindow": false,
+        "stillInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesPeriodicReport": true,
+        "controllerTransaction": false,
+        "enteredInReportWindow": true,
+        "stillInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesPeriodicReport": false,
+        "controllerTransaction": true,
+        "enteredInReportWindow": true,
+        "stillInForce": true
+      },
+      "supports": false
+    }
+  ]
+}
