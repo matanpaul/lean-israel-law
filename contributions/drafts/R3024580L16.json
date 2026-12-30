@@ -1,0 +1,63 @@
+{
+  "source": "R3024580L16:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "מיתקן המשמש לייצור חשמל בהספק העולה על 5 מגוואט",
+  "effect": "A facility used to produce electricity with capacity above 5 MW is a power station (תחנת כוח).",
+  "limits": "Covers only the capacity threshold in the definition of תחנת כוח. Capacity is read as nameplate output in kW (5 MW = 5000 kW) and 'העולה' as strictly greater than the threshold. Does not model the non-exhaustive inclusion list (buildings, machines, batteries, cables, transformers, cooling systems) and does not decide whether a facility is a 'מיתקן חשמל' or falls under §3 exemptions. Assumes 'used to produce electricity' is the only production-related test. Other definitions in §2 are not used. The source line number (63) is counted from the pinned file and must be verified before merge. A failed test leaves other grounds open.",
+  "facts": {
+    "usedForProduction": "Bool",
+    "capacityKW": "Nat"
+  },
+  "when": "usedForProduction and capacityKW > 5000",
+  "requires": "capacityKW > 0",
+  "examples": [
+    {
+      "input": {
+        "usedForProduction": true,
+        "capacityKW": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForProduction": true,
+        "capacityKW": 5001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForProduction": true,
+        "capacityKW": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForProduction": true,
+        "capacityKW": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForProduction": true,
+        "capacityKW": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForProduction": false,
+        "capacityKW": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForProduction": false,
+        "capacityKW": 0
+      },
+      "supports": false
+    }
+  ]
+}
