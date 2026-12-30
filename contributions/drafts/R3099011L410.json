@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L410:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "על יסוד בקשה בכתב שהוגשה על ידי רוב חברי הסיעה שעליה נמנה חבר המועצה שאת פרישתו מבקשים לקבוע, ובלבד שהבקשה הוגשה תוך שבעה ימים ממעשה הפרישה",
+  "effect": "A written request by a majority of the faction's members, filed within seven days of the resignation act, is a valid basis for the mayor to determine the council member's resignation.",
+  "limits": "Only the request-validity condition of §125ב(א) is formalized, not whether the mayor must or will determine resignation. Assumes 'רוב חברי הסיעה' means a strict majority of the faction's members, and that factionSize counts the faction members at the relevant time; the passage does not define them, so §125א and the faction definition must be checked. The hearing proviso (the opportunity for the requesters and the member to argue before the mayor) is omitted because the Hebrew word order ('ולאחר שניתנה') is ambiguous about timing relative to filing; a failed hearing may defeat the determination even when this test passes. The start of the seven-day period (ממעשה הפרישה) is taken as the day of the resignation act; disputes over that date are not covered. Subsections (ב)-(ד) on appeal and notification are not formalized. Based on a single Wikisource revision and not checked against official publication.",
+  "facts": {
+    "writtenRequest": "Bool",
+    "requesters": "Nat",
+    "factionSize": "Nat",
+    "daysSinceAct": "Nat"
+  },
+  "when": "writtenRequest and requesters <= factionSize and requesters * 2 > factionSize and daysSinceAct <= 7",
+  "requires": "writtenRequest",
+  "examples": [
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 3,
+        "factionSize": 5,
+        "daysSinceAct": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 2,
+        "factionSize": 5,
+        "daysSinceAct": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenRequest": false,
+        "requesters": 3,
+        "factionSize": 5,
+        "daysSinceAct": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 3,
+        "factionSize": 5,
+        "daysSinceAct": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 4,
+        "factionSize": 4,
+        "daysSinceAct": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 5,
+        "factionSize": 4,
+        "daysSinceAct": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 2,
+        "factionSize": 4,
+        "daysSinceAct": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenRequest": true,
+        "requesters": 1,
+        "factionSize": 1,
+        "daysSinceAct": 7
+      },
+      "supports": true
+    }
+  ]
+}
