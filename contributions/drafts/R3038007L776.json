@@ -1,0 +1,70 @@
+{
+  "source": "R3038007L776:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "החלטות הוועדה יתקבלו ברוב קולות של חבריה המשתתפים בהצבעה",
+  "effect": "A committee decision passes when more than half of the participating members vote for it.",
+  "limits": "Assumes the committee is the body described in §63א(ב) with three members, and that a quorum under §63א(ז) is present. Treats 'participating in the vote' as members who vote for or against; abstentions are not modeled as separate votes. A tie is not covered: §63א(ח) gives the chair an extra vote in a tie, which could pass a motion, but that route is outside this effect. Does not address whether the decision is otherwise valid (appointment, conflicts under §63א(יב), or the Companies Law). Limited to the three-member committee; the bound of three is taken from §63א(ב). A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "votesFor": "Nat",
+    "participants": "Nat"
+  },
+  "when": "votesFor <= participants and votesFor * 2 > participants and participants <= 3",
+  "requires": "participants > 0",
+  "examples": [
+    {
+      "input": {
+        "votesFor": 2,
+        "participants": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votesFor": 1,
+        "participants": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votesFor": 2,
+        "participants": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votesFor": 1,
+        "participants": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votesFor": 0,
+        "participants": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votesFor": 3,
+        "participants": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votesFor": 3,
+        "participants": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votesFor": 2,
+        "participants": 0
+      },
+      "supports": false
+    }
+  ]
+}
