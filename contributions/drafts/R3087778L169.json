@@ -1,0 +1,163 @@
+{
+  "source": "R3087778L169:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "(א) תובע רשאי להגיש כתב תשובה לכתב ההגנה בתוך ארבעה עשר ימים מיום שהומצא לו כתב ההגנה; כתב תשובה לא יכלול נימוק תביעה חדש או כל טענה שאינה מתיישבת עם טענותיו הקודמות של בעל דין; לא הגיש התובע כתב תשובה יראו אותו כמכחיש את כל הטענות שנטענו בכתב ההגנה, ובלבד שהתובע לא הודה בהן במפורש.\n: (ב) היקפו של כתב התשובה לא יעלה על שלושה עמודים לא כולל הכותרת.",
+  "effect": "כתב התשובה הוגש במועד, בהיקף ובתוכן המותרים.",
+  "limits": "byClaimant מציין שהמגיש הוא התובע. defenceServed מציין שהומצא לו כתב ההגנה, ושכתב התשובה מגיב לו. daysSince הוא מספר הימים שחלפו מיום ההמצאה עד הגשת כתב התשובה. pages הוא מספר עמודי כתב התשובה, לא כולל הכותרת. newCause מציין שיש בו נימוק תביעה חדש. inconsistentClaim מציין שיש בו טענה שאינה מתיישבת עם טענותיו הקודמות של התובע. קביעה אחרת של בית המשפט לגבי המועד או ההיקף היא בגדר הוראה אחרת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "byClaimant": "Bool",
+    "defenceServed": "Bool",
+    "daysSince": "Nat",
+    "pages": "Nat",
+    "newCause": "Bool",
+    "inconsistentClaim": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "byClaimant and defenceServed and (daysSince <= 14 and pages >= 1 and pages <= 3) and not newCause and not inconsistentClaim and not otherArrangement",
+  "requires": "byClaimant",
+  "examples": [
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byClaimant": false,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": false,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": true,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 0,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 14,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 15,
+        "pages": 3,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 4,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 1,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byClaimant": true,
+        "defenceServed": true,
+        "daysSince": 10,
+        "pages": 0,
+        "newCause": false,
+        "inconsistentClaim": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
