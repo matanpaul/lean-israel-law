@@ -1,0 +1,103 @@
+{
+  "source": "R3085521L378:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אין להעלות על סדר היום של ישיבת מועצה או ועדה שום ענין שלא פורט בהזמנה לאותה ישיבה, אלא אם נוכחים ומסכימים לכך לפחות שני שלישים מחברי המועצה או הועדה.",
+  "effect": "An item not listed in the meeting notice may be put on the agenda when at least two-thirds of all members are present and agree.",
+  "limits": "Applies only to items not listed in the notice for that meeting; items already in the notice are outside this rule. Counts agreeing members who are present against the full membership of the council or committee, following the text's 'מחברי המועצה או הועדה' rather than attendance. Assumes the notice was otherwise valid under §50 and that the meeting is not the first meeting of the first council. Does not analyze §49(א)-(ב) (who sets the agenda), §49(ג) (timing of agenda change proposals), vacancies or how membership is counted when seats are empty, or whether the item is then decided by majority. Whether a two-thirds threshold is computed on exact fractions or rounded is not addressed by the text. A failed test leaves other routes to add items open. The input agreeingPresent is part of members. A larger value is rejected as inconsistent.",
+  "facts": {
+    "unlistedItem": "Bool",
+    "members": "Nat",
+    "agreeingPresent": "Nat"
+  },
+  "when": "unlistedItem and members > 0 and agreeingPresent * 3 >= members * 2 and agreeingPresent <= members",
+  "requires": "agreeingPresent > 0",
+  "examples": [
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 9,
+        "agreeingPresent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 9,
+        "agreeingPresent": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 10,
+        "agreeingPresent": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 10,
+        "agreeingPresent": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlistedItem": false,
+        "members": 9,
+        "agreeingPresent": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 3,
+        "agreeingPresent": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 3,
+        "agreeingPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 1,
+        "agreeingPresent": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 9,
+        "agreeingPresent": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 9,
+        "agreeingPresent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unlistedItem": true,
+        "members": 0,
+        "agreeingPresent": 0
+      },
+      "supports": false
+    }
+  ]
+}
