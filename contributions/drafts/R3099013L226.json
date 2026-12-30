@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L226:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "אם סך חובותיו של החייב אינו עולה על 150,000 שקלים חדשים, יראו את הודעתו כבקשה לצו לפתיחת הליכים",
+  "effect": "A debtor's notice that they cannot pay is treated as a request for an opening order when total debts are under 150,000 NIS.",
+  "limits": "Covers only the deeming clause (1) for a debtor who cannot pay and files the notice. Clause (2) covers 150,000 NIS or more. The two clauses overlap at exactly 150,000, so this draft leaves that value unsupported (strict < is used). Cannot-pay status is taken as given. Its standard depends on the payment order under section 69A and the schedules under section 7A1, which are not formalized here. totalDebts is read as the debtor's total debts, but the text does not say whether it includes debts beyond the judgment debt. The clause only deems the notice a request. It does not show that an opening order is granted, and the document requirements under section 104 of the insolvency law are not modeled. The draft assumes the debtor is a natural person and that the notice was filed with the Registrar. Cross-references to the insolvency law are not checked. The text may have been amended after the pinned revision.",
+  "facts": {
+    "cannotPay": "Bool",
+    "noticeFiled": "Bool",
+    "totalDebts": "Nat"
+  },
+  "when": "noticeFiled and cannotPay and totalDebts > 0 and totalDebts < 150000",
+  "requires": "totalDebts > 0",
+  "examples": [
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": true,
+        "totalDebts": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": true,
+        "totalDebts": 149999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": true,
+        "totalDebts": 150000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": true,
+        "totalDebts": 150001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": true,
+        "totalDebts": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cannotPay": true,
+        "noticeFiled": false,
+        "totalDebts": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cannotPay": false,
+        "noticeFiled": true,
+        "totalDebts": 100000
+      },
+      "supports": false
+    }
+  ]
+}
