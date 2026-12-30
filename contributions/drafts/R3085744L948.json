@@ -1,0 +1,70 @@
+{
+  "source": "R3085744L948:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "ליקויים שהורה למנהל הקרן לתקן תוך מועד שקבע לכך, ולא תוקנו תוך אותו מועד - מיד לאחר המועד שקבע",
+  "effect": "The trustee must immediately notify the Authority of an ordered deficiency that was not fixed by its deadline.",
+  "limits": "Covers only the duty in §78(ו)(1)(ב) for deficiencies the trustee ordered the fund manager to fix within a set deadline. Assumes the trustee is the trustee under this Act and that the order set a deadline. Does not model the prior notice to the manager with a reasonable response period in §78(ו)(2), which must come first and is assumed to be satisfied. Does not define 'fixed' (partial fixes, disputed fixes). Does not cover material deficiencies under §78(ו)(1)(א), repeated deficiencies under (ג), or the Authority's power to order a report under §78(ז). 'Immediately' is modeled only as the boolean timing of the deadline having passed. The Hebrew text is taken from a Wikisource transcription and may differ from the official publication.",
+  "facts": {
+    "trusteeOfFund": "Bool",
+    "orderedFix": "Bool",
+    "deadlinePassed": "Bool",
+    "fixedByDeadline": "Bool"
+  },
+  "when": "trusteeOfFund and orderedFix and deadlinePassed and not fixedByDeadline",
+  "requires": "orderedFix",
+  "examples": [
+    {
+      "input": {
+        "trusteeOfFund": true,
+        "orderedFix": true,
+        "deadlinePassed": true,
+        "fixedByDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trusteeOfFund": true,
+        "orderedFix": true,
+        "deadlinePassed": true,
+        "fixedByDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeOfFund": true,
+        "orderedFix": true,
+        "deadlinePassed": false,
+        "fixedByDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeOfFund": true,
+        "orderedFix": true,
+        "deadlinePassed": false,
+        "fixedByDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeOfFund": true,
+        "orderedFix": false,
+        "deadlinePassed": true,
+        "fixedByDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeOfFund": false,
+        "orderedFix": true,
+        "deadlinePassed": true,
+        "fixedByDeadline": false
+      },
+      "supports": false
+    }
+  ]
+}
