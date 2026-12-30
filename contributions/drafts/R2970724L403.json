@@ -1,0 +1,71 @@
+{
+  "source": "R2970724L403:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "דייר יוצא שהחל להחזיק במושכר לפני תשי\"ח, יהיה חלקו בדמי המפתח, ללא הבדל תקופת ההחזקה, ששים וששה ושני שלישי אחוזים",
+  "effect": "The outgoing tenant's share of key money is 66 2/3 percent when the tenant began possession before 1958.",
+  "limits": "Covers only the outgoing tenant's share of key money; the landlord's share is the remainder under §78. The holding period is irrelevant under this sentence. The rule is modeled for a tenant who paid key money (paidKeyMoney). Tenants who paid no key money are governed by §77, which overrides §76 for holdings of up to five years in either period (§77(א)); for holdings over five years that began before 1958, §77(ב)(2) gives the same 66 2/3 percent share, but this draft does not model that case. Under §80, a family member's earlier holding and key money may be counted, so startYear should be the start date under §80 where it applies, not necessarily the tenant's own. The excerpt does not include §75, so the scope of 'outgoing tenant who paid key money' is assumed from context. Only the year is modeled, not the exact date within 1958. §81 goodwill deductions for business premises are not modeled. Later amendments or other provisions are not checked.",
+  "facts": {
+    "outgoingTenant": "Bool",
+    "startYear": "Nat",
+    "paidKeyMoney": "Bool"
+  },
+  "when": "outgoingTenant and startYear < 1958 and paidKeyMoney",
+  "requires": "outgoingTenant",
+  "examples": [
+    {
+      "input": {
+        "outgoingTenant": true,
+        "startYear": 1950,
+        "paidKeyMoney": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outgoingTenant": true,
+        "startYear": 1957,
+        "paidKeyMoney": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outgoingTenant": true,
+        "startYear": 1958,
+        "paidKeyMoney": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outgoingTenant": true,
+        "startYear": 1965,
+        "paidKeyMoney": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outgoingTenant": false,
+        "startYear": 1950,
+        "paidKeyMoney": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outgoingTenant": true,
+        "startYear": 1950,
+        "paidKeyMoney": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outgoingTenant": false,
+        "startYear": 1965,
+        "paidKeyMoney": false
+      },
+      "supports": false
+    }
+  ]
+}
