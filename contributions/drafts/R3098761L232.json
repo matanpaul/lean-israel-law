@@ -1,0 +1,71 @@
+{
+  "source": "R3098761L232:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "בבקשת חייב יפורטו נוסף על האמור בתקנת משנה (ב), כתובת למשלוח דברי דואר, מענו המדויק האחרון, מספר המיקוד ואם טרם נקבע מספר מיקוד יצוין הדבר במפורש, וככל הניתן גם מספר טלפון לרבות מספר טלפון נייד; בקשה שאין מתקיימות בה הוראות תקנת משנה זו, לא תקובל בידי הלשכה.",
+  "effect": "A debtor's request that lacks the required mailing-address details under subsection (ג) is not accepted by the office.",
+  "limits": "Covers only the address elements of subsection (ג) for requests by a debtor: a mailing address, and either a postal code or an explicit statement that none has been assigned yet. Subsection (ב) items (case number, names, ID numbers, relief sought, which debtor) are incorporated by reference and not modeled, so a request missing those is outside this when. The phone number is required only 'as far as possible', so it is not a fact. 'Not accepted' (לא תקובל) is taken as the outcome; procedural consequences, cure routes and appeal are not modeled. Subsection (א3) bars technical objections based on form defects; whether it reaches content omissions is unresolved here. §15(ד) (copy of ID) and §15(ה) (affidavit or guarantee) are omitted. Assumes the rule applies to debtor requests regardless of filing method.",
+  "facts": {
+    "debtorRequest": "Bool",
+    "mailingAddressGiven": "Bool",
+    "postalCodeStated": "Bool"
+  },
+  "when": "debtorRequest and (not mailingAddressGiven or not postalCodeStated)",
+  "requires": "debtorRequest",
+  "examples": [
+    {
+      "input": {
+        "debtorRequest": true,
+        "mailingAddressGiven": false,
+        "postalCodeStated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorRequest": true,
+        "mailingAddressGiven": true,
+        "postalCodeStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorRequest": true,
+        "mailingAddressGiven": true,
+        "postalCodeStated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRequest": true,
+        "mailingAddressGiven": false,
+        "postalCodeStated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorRequest": false,
+        "mailingAddressGiven": false,
+        "postalCodeStated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRequest": false,
+        "mailingAddressGiven": true,
+        "postalCodeStated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRequest": false,
+        "mailingAddressGiven": false,
+        "postalCodeStated": true
+      },
+      "supports": false
+    }
+  ]
+}
