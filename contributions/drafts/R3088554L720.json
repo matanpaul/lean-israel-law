@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L720:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הנאמן ישמור בסוד מידע שהגיע אליו לפי סעיף זה, לא יגלה אותו לאחר ולא יעשה בו כל שימוש, אלא אם כן גילויו או השימוש בו נדרש לשם מילוי תפקידו של הנאמן לפי חוק זה, לפי שטר הנאמנות, או לפי צו של בית משפט.",
+  "effect": "The trustee may not disclose or use information received under this section unless the disclosure or use is needed for the trustee's duties, under the trust deed, or under a court order.",
+  "limits": "Covers only the trustee's own duty in subsection (ד), not the duties of trustee officers or employees under §35יא, which this passage does not name. Assumes the person is the trustee of the series and that the information came under §35י(א)-(ג), not from another source. 'Needed for the trustee's duties' is read as a fact-based test and is not defined here. The flags are treated as independent inputs, with no ranking of exemptions. The passage states a duty but gives no sanction or enforcement rule, so this draft does not state a legal consequence of breach. Definitions in §1 and any other confidentiality rules are not checked.",
+  "facts": {
+    "personIsTrustee": "Bool",
+    "receivedUnderSection": "Bool",
+    "usedForTrusteeDuty": "Bool",
+    "usedForTrustDeed": "Bool",
+    "courtOrder": "Bool"
+  },
+  "when": "personIsTrustee and receivedUnderSection and not (usedForTrusteeDuty or usedForTrustDeed or courtOrder)",
+  "requires": "personIsTrustee",
+  "examples": [
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": false,
+        "usedForTrustDeed": false,
+        "courtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": true,
+        "usedForTrustDeed": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": false,
+        "usedForTrustDeed": false,
+        "courtOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": false,
+        "usedForTrustDeed": true,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsTrustee": false,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": false,
+        "usedForTrustDeed": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": false,
+        "usedForTrusteeDuty": false,
+        "usedForTrustDeed": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsTrustee": true,
+        "receivedUnderSection": true,
+        "usedForTrusteeDuty": true,
+        "usedForTrustDeed": false,
+        "courtOrder": true
+      },
+      "supports": false
+    }
+  ]
+}
