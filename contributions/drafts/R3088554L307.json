@@ -1,0 +1,77 @@
+{
+  "source": "R3088554L307:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "הרשות רשאית לפטור מהוראות חוק זה, כולן או מקצתן, תאגיד שניירות הערך שלו רשומים למסחר מחוץ לישראל ואינו תאגיד מדווח, המציע או המוכר ניירות ערך שלו לעובדיו ולעובדי תאגיד בשליטתו, בישראל, במסגרת תכנית תגמול לעובדים, אם נוכחה כי חוקי המדינה שבה רשומים ניירות הערך שלו למסחר מבטיחים די הצורך את עניניו של ציבור העובדים בישראל",
+  "effect": "The Authority may exempt this employee offer from the Act, in whole or in part.",
+  "limits": "The power is discretionary (the text says may), so the effect is only that an exemption is available, not that one is granted. Assumes the Authority has made the finding that the foreign listing state's laws adequately protect Israeli employees; that finding is modelled as a plain Bool and its content (similarity to section 15B(1)) is not formalized. Assumes 'reporting company' (תאגיד מדווח) and 'controlled company' (תאגיד בשליטתו) have the meanings given elsewhere in the Act, which are not checked here. The Authority may attach conditions (translation and delivery of offer documents to employees); these are not modelled and an exemption may be conditional. Section 15E rules and regulations under 15F are omitted. The 'in Israel' and 'employee' readings are taken literally from the text.",
+  "facts": {
+    "listedOutsideIsrael": "Bool",
+    "reportingCompany": "Bool",
+    "offerToEmployeesInIsrael": "Bool",
+    "compensationPlan": "Bool",
+    "foreignLawAdequate": "Bool"
+  },
+  "when": "listedOutsideIsrael and not reportingCompany and offerToEmployeesInIsrael and compensationPlan and foreignLawAdequate",
+  "requires": "listedOutsideIsrael",
+  "examples": [
+    {
+      "input": {
+        "listedOutsideIsrael": true,
+        "reportingCompany": false,
+        "offerToEmployeesInIsrael": true,
+        "compensationPlan": true,
+        "foreignLawAdequate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOutsideIsrael": false,
+        "reportingCompany": false,
+        "offerToEmployeesInIsrael": true,
+        "compensationPlan": true,
+        "foreignLawAdequate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOutsideIsrael": true,
+        "reportingCompany": true,
+        "offerToEmployeesInIsrael": true,
+        "compensationPlan": true,
+        "foreignLawAdequate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOutsideIsrael": true,
+        "reportingCompany": false,
+        "offerToEmployeesInIsrael": false,
+        "compensationPlan": true,
+        "foreignLawAdequate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOutsideIsrael": true,
+        "reportingCompany": false,
+        "offerToEmployeesInIsrael": true,
+        "compensationPlan": false,
+        "foreignLawAdequate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOutsideIsrael": true,
+        "reportingCompany": false,
+        "offerToEmployeesInIsrael": true,
+        "compensationPlan": true,
+        "foreignLawAdequate": false
+      },
+      "supports": false
+    }
+  ]
+}
