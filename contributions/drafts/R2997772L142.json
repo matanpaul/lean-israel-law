@@ -1,0 +1,63 @@
+{
+  "source": "R2997772L142:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "באסיפה כללית יהיה לכל חבר קול אחד וההצבעה תהיה אישית, והכל אם אין בתקנון הוראה אחרת לענינים אלה.",
+  "effect": "A member attending a general meeting is entitled to exactly one vote.",
+  "limits": "Covers only the one-vote entitlement. Does not cover the personal-voting requirement (הצבעה אישית), proxies, quorum, or the majority rules in §22. Treats bylawsOverride as a given input; it does not check what the bylaws actually say. Assumes the meeting qualifies as a general meeting. §24 representative assemblies count as general meetings under §24(ב), but this draft does not analyze them. Does not decide who counts as a member. A failed test leaves other grounds open.",
+  "facts": {
+    "isMember": "Bool",
+    "atGeneralMeeting": "Bool",
+    "bylawsOverride": "Bool"
+  },
+  "when": "isMember and atGeneralMeeting and not bylawsOverride",
+  "requires": "isMember",
+  "examples": [
+    {
+      "input": {
+        "isMember": true,
+        "atGeneralMeeting": true,
+        "bylawsOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMember": true,
+        "atGeneralMeeting": true,
+        "bylawsOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMember": false,
+        "atGeneralMeeting": true,
+        "bylawsOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMember": true,
+        "atGeneralMeeting": false,
+        "bylawsOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMember": false,
+        "atGeneralMeeting": false,
+        "bylawsOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMember": true,
+        "atGeneralMeeting": false,
+        "bylawsOverride": true
+      },
+      "supports": false
+    }
+  ]
+}
