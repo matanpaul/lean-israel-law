@@ -1,0 +1,187 @@
+{
+  "source": "R3088554L847:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "(ד) המחזיקים בחמישה אחוזים מיתרת הערך הנקוב של תעודות התחייבות מסדרה מסוימת רשאים לכנס אסיפת מחזיקים מאותה סדרה, והאסיפה רשאית להחליט על העברת הנאמן מכהונתו, ובלבד שנכחו באסיפה מחזיקים בחמישים אחוזים לפחות מיתרת הערך הנקוב של תעודות ההתחייבות מאותה סדרה, ולעניין אסיפת מחזיקים נדחית - ובלבד שנכחו בה מחזיקים בעשרה אחוזים לפחות מהיתרה כאמור.",
+  "effect": "אסיפת המחזיקים רשאית להחליט על העברת הנאמן מכהונתו.",
+  "limits": "sameSeries מציין שהאסיפה היא של מחזיקי תעודות ההתחייבות מהסדרה שלה מונה הנאמן. seriesValue הוא יתרת הערך הנקוב של הסדרה. convenerValue הוא הערך הנקוב שבידי המחזיקים שכינסו את האסיפה, ו-presentValue הוא הערך הנקוב שבידי הנוכחים הנספרים במניין, בלי בעל שליטה במנפיק ומי שדינו כמותו. שלושתם באותה יחידת מטבע. firstMeeting מציין שזו האסיפה המקורית, ו-adjournedMeeting מציין שזו אסיפה נדחית; די באחת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sameSeries": "Bool",
+    "firstMeeting": "Bool",
+    "adjournedMeeting": "Bool",
+    "seriesValue": "Nat",
+    "convenerValue": "Nat",
+    "presentValue": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "sameSeries and ((firstMeeting or adjournedMeeting) and (convenerValue >= 1 and convenerValue <= seriesValue and presentValue <= seriesValue and convenerValue * 20 >= seriesValue and (not firstMeeting or presentValue * 2 >= seriesValue) and (not adjournedMeeting or presentValue * 10 >= seriesValue))) and not otherArrangement",
+  "requires": "sameSeries",
+  "examples": [
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameSeries": false,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 500,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": false,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": false,
+        "adjournedMeeting": true,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 49,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 1001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1000,
+        "convenerValue": 1001,
+        "presentValue": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 1,
+        "convenerValue": 1,
+        "presentValue": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": false,
+        "adjournedMeeting": true,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": false,
+        "adjournedMeeting": true,
+        "seriesValue": 1000,
+        "convenerValue": 50,
+        "presentValue": 99,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameSeries": true,
+        "firstMeeting": true,
+        "adjournedMeeting": false,
+        "seriesValue": 0,
+        "convenerValue": 0,
+        "presentValue": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
