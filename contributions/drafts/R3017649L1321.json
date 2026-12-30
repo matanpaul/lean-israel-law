@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L1321:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ובלבד שסכום הערבות הנדרשת מבעל רישיון הפקה או בעל רישיון הספקה לא יעלה על מכפלת כמות המים הקבועה ברישיונו ב-5 אגורות",
+  "effect": "The guarantee demanded from this production or supply licensee is within the statutory cap.",
+  "limits": "The cap is stated in agorot per unit of the licensed water quantity; the passage does not name the unit of quantity, so the draft assumes the demanded amount and the licensed quantity are expressed in matching units. The cap covers only production and supply licensees (בעל רישיון הפקה or בעל רישיון הספקה); it says nothing about other licence holders, so the draft does not support the effect for them. The passage does not decide whether a guarantee may be demanded at all: that depends on the manager's discretion, rules set by the council under §155א(א) and (ב), and the purposes listed in §155א(א). The council's rules may impose stricter terms, which this draft does not model. The figure is the nominal amount in the text pinned at oldid 3017649; later amendments or indexation outside this text are not checked. The cap limits the amount only, not the other terms of the guarantee. A failed test would leave other grounds open.",
+  "facts": {
+    "productionOrSupplyLicence": "Bool",
+    "demandedAgorot": "Nat",
+    "licensedQuantity": "Nat"
+  },
+  "when": "productionOrSupplyLicence and demandedAgorot <= licensedQuantity * 5",
+  "requires": "productionOrSupplyLicence",
+  "examples": [
+    {
+      "input": {
+        "productionOrSupplyLicence": true,
+        "demandedAgorot": 10,
+        "licensedQuantity": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": true,
+        "demandedAgorot": 11,
+        "licensedQuantity": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": true,
+        "demandedAgorot": 0,
+        "licensedQuantity": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": true,
+        "demandedAgorot": 1,
+        "licensedQuantity": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": true,
+        "demandedAgorot": 5,
+        "licensedQuantity": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": false,
+        "demandedAgorot": 50,
+        "licensedQuantity": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productionOrSupplyLicence": false,
+        "demandedAgorot": 10,
+        "licensedQuantity": 2
+      },
+      "supports": false
+    }
+  ]
+}
