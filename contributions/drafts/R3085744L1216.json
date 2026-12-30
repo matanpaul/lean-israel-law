@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L1216:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מיד לאחר פירוק הקרן ומימוש נכסיה כאמור [[בסעיף 109]] -\n: (1) יגיש המפרק לרשות ולבורסה דו\"ח על מימוש נכסי הקרן שנותרו לאחר מועד הפירוק, על מה שנעשה במזומנים או בהתחייבויות כאמור [[בסעיף 109(ד)]] ועל הוצאות הפירוק;\n: (2) יפקע תוקפו של הסכם הקרן;\n: (3) ספרי הקרן יישמרו לתקופה של שבע שנים מתום הפירוק.",
+  "effect": "יש לשמור את ספרי הקרן במועד הנבדק.",
+  "limits": "נבדקת פסקה (3). fundBooks מציין שמדובר בספרי הקרן. liquidationEnded מציין שהקרן פורקה, נכסיה מומשו לפי סעיף 109 והפירוק תם. monthsSince הוא מספר החודשים המלאים שחלפו מתום הפירוק; שבע שנים הן 84 חודשים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "fundBooks": "Bool",
+    "liquidationEnded": "Bool",
+    "monthsSince": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "fundBooks and liquidationEnded and (monthsSince < 84) and not otherArrangement",
+  "requires": "fundBooks",
+  "examples": [
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": true,
+        "monthsSince": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundBooks": false,
+        "liquidationEnded": true,
+        "monthsSince": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": false,
+        "monthsSince": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": true,
+        "monthsSince": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": true,
+        "monthsSince": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": true,
+        "monthsSince": 83,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundBooks": true,
+        "liquidationEnded": true,
+        "monthsSince": 84,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
