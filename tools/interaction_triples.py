@@ -122,7 +122,14 @@ def review_plans():
                (("R3088227L1024", "R3088227L1482", "R3088227L1708"), (0,2), "auditor"),
                (("R3088227L1482", "R3088227L1708", "R3088227L640"), (1,2), "single director"),
                (("R3088227L1482", "R3088227L1708", "R3088227L689"), (1,2), "meeting notice"),
-           )}
+           )},
+        ("R3099011L429", "R3099011L803", "R3099011L837"): (
+            (0,1,2), {}, {"members", "councilMembers"}, True,
+            "In §130 the council has 21 members. The agricultural committee under §153 "
+            "has 12 members and its own composition rule in §153(b). Section 162 concerns "
+            "a different committee with no special composition. Two of its six members "
+            "sit on the council, including the chair. With separate counts all three "
+            "triggers can hold together. There is no need for a priority."),
     }
 
 
@@ -166,6 +173,15 @@ def sensitivity(drafts, conflicts, code):
             s.add(inputs[keys[1]]["petitionerPercent"] == 25,
                   z3.Not(inputs[keys[0]]["boardApproved"]),
                   z3.Not(inputs[keys[0]]["meetingApproved"]))
+        if keys[0] == "R3099011L429":
+            # Keep the council and both committees distinct. Default composition
+            # cannot be assumed for the agricultural committee in §153(b).
+            source = (ROOT / "contributions/sources/3099011.txt").read_text().splitlines()
+            require("הרכב הועדה יהיה" in source[804] and "שלא נקבע לה הרכב מיוחד" in source[837],
+                    "Recheck the scope of the two committees")
+            a, b, c = (inputs[k] for k in keys)
+            s.add(a["councilMembers"] == 21, b["members"] == 12, b["setByCouncil"],
+                  z3.Not(b["setByMinister"]), c["members"] == 6, c["councilMembers"] == 2)
         # Use physical dimensions in the two positive scope controls.
         if keys[0] == "R3098661L1170":
             s.add(inputs[keys[0]]["depthCm"] == 110, inputs[keys[2]]["depthCm"] == 150,

@@ -19,8 +19,8 @@ class PublishedAudit(unittest.TestCase):
             screen = json.loads(z.read("screen.json"))
             self.assertEqual(report["screen"], screen)
             self.assertEqual(report["revision"], screen["revision"])
-            self.assertEqual(z.read("README.md"), (ROOT/"contributions/expansion29/README.md").read_bytes())
-            self.assertEqual(screen["total_pairs"], 15013*15012//2)
+            self.assertEqual(z.read("README.md"), (ROOT/"contributions/expansion30/README.md").read_bytes())
+            self.assertEqual(screen["total_pairs"], 17054*17053//2)
             self.assertEqual(screen["total_pairs"], screen["independent_by_name"] + screen["shared_pairs"])
             self.assertEqual(screen["shared_pairs"], sum(screen["patterns"].values()))
             self.assertEqual(screen["direct_pairs"], z.read("pairs.csv").count(b"\n")-1)
@@ -33,10 +33,10 @@ class PublishedAudit(unittest.TestCase):
             stats = json.loads(z.read("discovery.json"))["summary"]
             self.assertEqual(report["discovery"], stats)
             self.assertEqual(stats["unknown"], 0)
-            self.assertEqual(stats["mutations"], {"covered":7375, "equivalent":85})
-            self.assertEqual(stats["examples"], 101278)
+            self.assertEqual(stats["mutations"], {"covered":8089, "equivalent":90})
+            self.assertEqual(stats["examples"], 113917)
             self.assertEqual(sum(z.read(f"Rules{i:02}.lean").count(b"theorem necessary ")
-                                 for i in range(1,39)), 15013)
+                                 for i in range(1,44)), 17054)
 
     def test_report_matches_standalone_evidence(self):
         # Test the published 10,639-rule cohort against its immutable archive.

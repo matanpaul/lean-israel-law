@@ -56,7 +56,9 @@ function rule(parent,key) {
   add(box,"blockquote",r.quote).dir = "rtl";
   add(box,"p",r.effect).dir = "auto";
   if (r.wordingReview) {
-    add(box,"a",tr("לבדיקה · זהות המועצה המאשרת","For review · identity of the approving council"),"link").href="#audit-language-note";
+    const note=add(box,"a",tr("הערה על נוסח הטיוטה","Draft wording under review"),"link");
+    note.href="#audit-language-note";
+    note.onclick=()=>{el("language-note").open=true;};
   }
   if (key==="R3039498L489") {
     add(box,"a",tr("סייג תחולה · הסעיף מתבטל לפני תחילתו","Timing limitation · repeal precedes commencement"),"link").href="?lead=30325";
@@ -67,8 +69,8 @@ function rule(parent,key) {
   if (r.priorityAssessment === "no_opposing_mapping") {
     add(box,"p",tr("לא נמצא מיפוי לתוצאה מנוגדת. לא נקבעה קדימות.","No opposing outcome mapped. No priority assigned."));
   }
-  if (r.revisionTest29) {
-    const t=r.revisionTest29, title={
+  if (r.revisionTest30 || r.revisionTest29) {
+    const t=r.revisionTest30 || r.revisionTest29, title={
       equivalent:tr("תנאי הפעלה שקולים","Equivalent triggers"),
       narrower:tr("תנאי הפעלה מצומצם יותר","Narrower trigger"),
       broader:tr("תנאי הפעלה רחב יותר","Broader trigger"),
@@ -76,12 +78,16 @@ function rule(parent,key) {
     };
     add(box,"strong",title[t.outcome]);
     if (t.added.length || t.removed.length) add(box,"p",tr("קלטים עצמאיים בגרסה אחת בלבד","Inputs unique to either version")+" · "+[...t.added,...t.removed].join(", "));
-    add(box,"pre","Revisions29.lean · Revision29."+key+"."+
+    if (t.guard) {
+      add(box,"p",tr("התנאי החדש שקול לתנאי הישן בצירוף הדרישה הבאה","The new trigger is equivalent to the old trigger plus this requirement"));
+      add(box,"pre",t.guard).dir="ltr";
+      add(box,"pre","Revisions30.lean · Revision30."+key+".exactGuard · pair"+t.proof+"_{11,10,01,00}");
+    } else add(box,"pre","expansion29/Revisions29.lean · Revision29."+key+"."+
       (t.clock ? t.clock.proof.join(" · ") : "pair"+t.proof+"_{11,10,01,00}"));
     if (t.clock) add(box,"p",tr("השוואה לפי המאוחרת מבין שתי המסירות. התאמה לפי שם הקלט בלבד אינה מספיקה.",
       "Equivalence uses the later delivery. Matching names alone leaves the elapsed times independent."));
     add(box,"a",tr("גרסה קודמת","Previous draft"),"link").href =
-      "https://github.com/matanpaul/lean-israel-law/blob/"+data.wave.previous+"/contributions/drafts/"+key+".json";
+      "https://github.com/matanpaul/lean-israel-law/blob/"+(t.guard ? data.wave.previous : data.history.wave.previous)+"/contributions/drafts/"+key+".json";
   }
   if (["R3099039L1083","R3102746L2463"].includes(key)) add(box,"pre","Consequences.lean · overrun_"+key);
   if (r.basis) add(box,"small",tr("בסיס הסיווג המקומי המוצע · ","Provisional local classification · ") + r.basis);
@@ -177,9 +183,9 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(update29|zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(update30|update29|zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
-  if (p.atom.startsWith("update29.") || (p.review?.condition && !applied) || (/^z(same|focus|cross|legal|zalpha|zbeta|zgamma|zdelta|zza|zzb|zzc)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
+  if (/^update(29|30)\./.test(p.atom) || (p.review?.condition && !applied) || (/^z(same|focus|cross|legal|zalpha|zbeta|zgamma|zdelta|zza|zzb|zzc)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
   for (const key of p.keys) rule(parent,key);
 }
@@ -759,20 +765,48 @@ function coverage() {
     `בדקנו ב־Z3 וב־Lean ארבעה מצבים לכל אחד מ־${num(screen.pairs)} זוגות, מהם ${num(screen.citations)} עם הפניות בין מקורות. ב־${num(screen.linked)} זוגות קישרנו קלטים לפי שמותיהם. הקישור מנע תחולה משותפת ב־${screen.excluded} זוגות ומנע מצב ביקורת ב־${screen.implicated} נוספים. ללא הקישור כל ${screen.releases} המצבים חזרו להיות אפשריים. ב־${screen.opposingOverlap} זוגות מקושרים עם סוגי תוצאה שעשויים להתנגש נמצאה אפשרות לחפיפה.`,
     `Z3 and Lean checked four states for each of ${num(screen.pairs)} pairs, including ${num(screen.citations)} with cross-text references. We matched inputs by name in ${num(screen.linked)} pairs. This prevented joint activation in ${screen.excluded} pairs and ruled out controls in ${screen.implicated} others. Removing the matches restored all ${screen.releases} missing states. In ${screen.opposingOverlap} linked pairs with potentially opposed outcomes both triggers could fire.`);
   const s=data.summary, c=data.candidates, r=data.references, x=data.wave, t=data.triples.summary;
-  const mapped=keys=>keys.filter(k=>byId(k).priorityAssessment29==="compared").length;
+  const mapped=keys=>keys.filter(k=>byId(k).priorityAssessment==="compared").length;
   el("reach").textContent=tr(
-    `Lean בדקה ${num(data.discovery.examples)} דוגמאות מכל ${num(s.drafts)} הטיוטות. מתוך ${num(x.added.length)} הטיוטות החדשות, ל־${mapped(x.added)} נמצאו תוצאות מנוגדות במודל. לא נמצאה תוצאה מנוגדת ל־${x.revised.length} הטיוטות שתוקנו.`,
-    `Lean checked ${num(data.discovery.examples)} examples across all ${num(s.drafts)} drafts. Of ${num(x.added.length)} additions, ${mapped(x.added)} have a modeled opponent. None of the ${x.revised.length} revised drafts have one.`);
-  const delta=x.differences;
+    `Lean בדקה ${num(data.discovery.examples)} דוגמאות מכל ${num(s.drafts)} הטיוטות. מתוך ${num(x.added.length)} הטיוטות החדשות, ל־${mapped(x.added)} נמצאו תוצאות מנוגדות במודל. מבין ${x.revised.length} הטיוטות שתוקנו, ל־${mapped(x.revised)} יש תוצאה מנוגדת במודל.`,
+    `Lean checked ${num(data.discovery.examples)} examples across all ${num(s.drafts)} drafts. Of ${num(x.added.length)} additions, ${mapped(x.added)} have a modeled opponent. The ${x.revised.length} revisions include ${mapped(x.revised)} with a modeled opponent.`);
   el("changes").textContent=tr(
-    `ב־${delta.narrower} טיוטות צומצם התנאי. ב־${delta.equivalent} האחרות הוא נשאר שקול בהנחות שנבדקו. ההשוואה בוחנת מתי הכלל חל.`,
-    `Of the revised triggers, ${delta.narrower} became narrower and ${delta.equivalent} were equivalent under the stated input mappings. This comparison tests when a rule applies.`);
+    `כל ${x.differences.narrower} התיקונים צמצמו את תנאי התחולה. בעשר טיוטות החלק אינו יכול לעלות על השלם, ובארבע מהן השלם חייב להיות חיובי. בשש טיוטות נדרשת מהותיות המידע בתשקיף. שתי טיוטות נכללות בשתי הקבוצות.`,
+    `All ${x.differences.narrower} revisions narrowed the trigger. Ten now reject a part larger than the whole, including four that also require a positive total. Six require materiality for prospectus disclosures. Two drafts have both kinds of changes.`);
+  const council=el("council");
+  council.onchange=()=>{
+    const result=el("council-result");
+    result.textContent=[
+      tr("במודל הישן אפס עבר את הסף. המודל החדש דורש לפחות חבר אחד במועצה.","The old trigger accepted zero. The revised trigger requires at least one council member."),
+      tr("שני המודלים מחייבים ישיבה. חבר אחד מתוך שלושה מגיע בדיוק לסף.","Both models require a meeting. One of three members meets the threshold exactly."),
+      tr("המודל הישן חייב ישיבה. המודל החדש דוחה את הקלט כי מספר הדורשים גדול ממספר החברים.","The old model required a meeting. The new model rejects this input because the count exceeds the council size."),
+      tr("אף מודל לא מחייב ישיבה על בסיס זה. אחד מתוך שישה הוא פחות משליש.","Neither model requires a meeting on this ground. One of six is below a third.")
+    ][Number(council.value)];
+    add(result,"small","Revisions30.lean · council"+council.value).dir="ltr";
+  };
+  council.onchange();
   el("current-summary").textContent=tr(
     `מתוך ${x.pairs.length} זוגות חדשים עם תוצאות מנוגדות, ב־${x.results.blocked} חלה קדימות וב־${x.results.exclusive} התנאים כבר מונעים תחולה משותפת. ל־${num(s.drafts-s.opposed_rules)} טיוטות עוד אין תוצאה מנוגדת במודל. אין להסיק מכך שאין סתירות בדין.`,
     `Of ${x.pairs.length} new pairs with opposing outcomes, priority resolved ${x.results.blocked} and the conditions kept ${x.results.exclusive} apart. Across the corpus, ${num(s.opposed_rules)} drafts have a modeled opponent and ${num(s.drafts-s.opposed_rules)} still lack one. Other conflicts may remain undiscovered.`);
   el("ranked").textContent=tr(
     `סיווגנו ${num(data.screen.total_pairs)} זוגות לפי סוג התוצאה. בחרנו ${num(c.pairs)} זוגות ובדקנו לכל אחד את ארבעת צירופי התחולה ב־Z3 וב־Lean. ב־${num(c.opposed_joint)} זוגות הופעלו יחד תנאים עם סוגי תוצאות מנוגדים. תוצאה כזו יכולה להתייחס לפעולות או לאנשים שונים. השוואה משפטית מחייבת הגדרה של החלטה משותפת ושל העובדות המקשרות.`,
     `We classified ${num(data.screen.total_pairs)} pairs by consequence type. For ${num(c.pairs)} ranked pairs, Z3 and Lean checked all four trigger combinations. In ${num(c.opposed_joint)} pairs, opposing types could trigger together. The rules can still concern different acts or people. A conflict test requires a shared decision and explicit links between facts.`);
+  el("committee-link").onclick=()=>{
+    el("committee").open=true;
+    el("committee").scrollIntoView({block:"center"});
+  };
+  const wiring=data.pairs.find(p=>p.atom==="update30.wiring_title");
+  el("wiring").onclick=()=>focusPair(wiring);
+  const network=el("network");
+  network.onchange=()=>{
+    const advanced=network.value==="advanced";
+    el("title").textContent=advanced ?
+      tr("שתי הטיוטות חלות. סעיף 14ז גובר במודל והתיול שייך למי שאת חצריו הוא משרת.",
+         "Both rules apply. In this model §14ז gives title to the person whose premises the wiring serves.") :
+      tr("התנאי לרשת מתקדמת אינו מתקיים. לפי סעיף 24 במודל, התיול שייך למתקין.",
+         "The advanced network condition is absent. The model assigns title to the installer under §24.");
+    add(el("title"),"small","Consequences.lean · "+(advanced?"override":"control")+wiring.id).dir="ltr";
+  };
+  network.onchange();
   const sanction=data.pairs.find(p=>p.atom==="update29.credit_sanction_undertaking");
   el("sanction").onclick=()=>focusPair(sanction);
   const filing=el("filing");
@@ -834,10 +868,13 @@ function coverage() {
     ["גרור חקלאי ורכב מנועי","Agricultural trailer and motor vehicle","כאשר משקל הגרור נפרד ממשקל הרכב הגורר, שלושת התנאים יכולים לחול יחד."],
     ["אישורים בחוק החברות","Company approvals","אישור להקצאה פרטית, אישור למיזוג ואישור לאצילת סמכות מתייחסים להחלטות שונות. בהפרדת הקלטים אפשר להפעיל את שלושת התנאים יחד."],
     ...[["מינוי רואה חשבון","Auditor appointment"],["דירקטור יחיד","Single director"],["זימון דירקטוריון","Board meeting notice"]]
-      .map(([he,en])=>[he,en,"לפי הגדרת חברה פרטית בסעיף 1 לחוק החברות, אותה חברה אינה ציבורית באותו מועד. בתנאי הטיוטות, די בעובדה זו ובכך שאינה חברת איגרות חוב כדי לשלול את החפיפה עם סעיף 273, גם ללא בדיקת כהונת הדירקטור החיצוני."])
+      .map(([he,en])=>[he,en,"לפי הגדרת חברה פרטית בסעיף 1 לחוק החברות, אותה חברה אינה ציבורית באותו מועד. בתנאי הטיוטות, די בעובדה זו ובכך שאינה חברת איגרות חוב כדי לשלול את החפיפה עם סעיף 273, גם ללא בדיקת כהונת הדירקטור החיצוני."]),
+    ["כמה חברים יש במועצה ובוועדות?", "Which members are being counted?",
+     "בסעיף 130 יש במועצה 21 חברים. לוועדה החקלאית בת 12 החברים יש הרכב מיוחד לפי סעיף 153(ב). סעיף 162 מתייחס כאן לוועדה אחרת שאין לה הרכב מיוחד. שניים מששת חבריה, ובהם היושב ראש, הם חברי מועצה. בהפרדת הספירות שלושת התנאים מתקיימים יחד."]
   ];
   for (const q of data.triples.conflicts) {
     const [he,en,note]=notes[q.proof], row=add(trios,"details");
+    if (q.proof===9) row.id="audit-committee";
     add(row,"summary",tr(he,en));
     add(row,"p",tr(note,q.scope.reason));
     for (const k of q.keys) jump(row,k);
@@ -880,7 +917,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(update29|zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(update30|update29|zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }

@@ -1505,7 +1505,7 @@ for (const language of ["he", "en"]) {
     assert.match(await p.innerText("#audit-count"), /141/);
     assert.match(await p.innerText("#audit-second-report"), /9,273/);
     await p.selectOption("#audit-filter", "unmapped");
-    assert.match(await p.innerText("#audit-count"), /13,561/);
+    assert.match(await p.innerText("#audit-count"), /15,545/);
     await p.selectOption("#audit-filter", "investigated");
     assert.match(await p.innerText("#audit-count"), /9,425/);
     await p.fill("#audit-search", "R3073765L109");
@@ -1551,9 +1551,22 @@ for (const language of ["he", "en"]) {
   test(language + " current rule comparison links a witness and control", async t => {
     const p = await open(t, language, "consequences.html#audit-latest");
     await p.waitForSelector("#audit-results:not([hidden])");
-    assert.match(await p.innerText("#audit-reach"),/15,013/);
+    assert.match(await p.innerText("#audit-reach"),/17,054/);
     await p.click("#audit-screen-limits summary");
-    assert.match(await p.innerText("#audit-ranked"),/48,759/);
+    assert.match(await p.innerText("#audit-ranked"),/55,549/);
+    const result = await p.innerText("#audit-title");
+    assert.match(result, /override[0-9]+/);
+    await p.selectOption("#audit-network","ordinary");
+    assert.ok((await p.innerText("#audit-title")).includes(result.match(/override[0-9]+/)[0].replace("override","control")));
+    await p.click("#audit-wiring");
+    assert.ok((await p.locator("#audit-list > details[open]").innerText()).includes("R3099028L1399"));
+    for (const id of ["2","0","1","3"]) {
+      await p.selectOption("#audit-council",id);
+      assert.ok((await p.innerText("#audit-council-result")).includes("council"+id));
+    }
+    await p.click("#audit-committee-link");
+    assert.match(await p.innerText("#audit-committee[open]"), /scope9/);
+    await p.click("#audit-previous > summary");
     await p.click("#audit-sanction");
     const row = p.locator("#audit-list > details[open]");
     assert.match(await row.innerText(), /control1326/);
@@ -1571,7 +1584,8 @@ for (const language of ["he", "en"]) {
     const p = await open(t, language, "consequences.html");
     await p.waitForSelector("#audit-results:not([hidden])");
     const report = JSON.parse(read("consequences-data.json"));
-    assert.match(await p.innerText("#audit-current-summary"), /13,561/);
+    assert.match(await p.innerText("#audit-current-summary"), /15,545/);
+    await p.click("#audit-previous > summary");
     await p.selectOption("#audit-filing","31");
     assert.match(await p.innerText("#audit-filing-result"), /31/);
     await p.selectOption("#audit-filing","30");
@@ -1579,14 +1593,14 @@ for (const language of ["he", "en"]) {
     const rows = p.locator("#audit-list details");
     assert.equal(await rows.count(), report.summary.baseline.open);
     await p.click("#audit-all");
-    assert.match(await p.innerText("#audit-count"), /15,013/);
+    assert.match(await p.innerText("#audit-count"), /17,054/);
     await p.click("#audit-added");
-    assert.match(await p.innerText("#audit-count"), /4,374/);
+    assert.match(await p.innerText("#audit-count"), /2,041/);
     await p.click("#audit-revised");
-    assert.match(await p.innerText("#audit-count"), /20$/);
+    assert.match(await p.innerText("#audit-count"), /14$/);
     await rows.first().locator(":scope > summary").click();
     await rows.first().locator(".audit-rule pre").first().waitFor();
-    assert.match(await rows.first().innerText(), /Revisions29\.lean/);
+    assert.match(await rows.first().innerText(), /Revisions30\.lean/);
     await p.click("#audit-wave");
     assert.ok((await p.innerText("#audit-count")).endsWith(String(report.wave.pairs.length)));
     await p.locator("#audit-trios summary").nth(5).click();
