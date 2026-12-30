@@ -1,0 +1,71 @@
+{
+  "source": "R3024580L466:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "לא ייכנס בעל רשיון למקרקעין כל עוד לא חלפו 25 ימים מהיום שבו נמסרה ההודעה על ההרשאה לבעל המקרקעין, אלא אם כן קבע המנהל תקופה קצרה מזו, מטעמים מיוחדים שיירשמו.",
+  "effect": "The licensee may not yet enter the land.",
+  "limits": "Covers only entry under an authorization given under section 46(b), within section 47(c). Assumes the notice to the landowner was delivered (section 47(b)) and that the day count runs from delivery. Unresolved: whether 'days' means calendar days, and what counts as delivery (the text says 'נמסרה' without defining it). Does not apply to urgent operations under section 49A, which sets its own entry rules and refers to the section 47(c) period only as a justification for skipping it. Excludes the administrator's shortened period under the 'special reasons' exception, which the rule treats as a separate condition. Entry on public land is governed by section 47(d) and is not addressed here. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "daysSinceNotice": "Nat",
+    "shortPeriodSet": "Bool"
+  },
+  "when": "noticeDelivered and not shortPeriodSet and daysSinceNotice < 25",
+  "requires": "noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 10,
+        "shortPeriodSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 24,
+        "shortPeriodSet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 25,
+        "shortPeriodSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 30,
+        "shortPeriodSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 10,
+        "shortPeriodSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNotice": 0,
+        "shortPeriodSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "daysSinceNotice": 0,
+        "shortPeriodSet": false
+      },
+      "supports": false
+    }
+  ]
+}
