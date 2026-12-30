@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L930:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מסמך הרישום ייחתם בידי תאגיד החוץ ויישא תאריך שלא יקדם מיום אחד לפני יום פרסומו",
+  "effect": "A registration document signed by the foreign issuer and dated at most one day before its publication meets the signing and dating requirement of section 35כ(ב).",
+  "limits": "Covers only the signing and dating requirement of 35כ(ב). It does not say what follows if the requirement fails, and it does not cover the content rules set by regulations under 35כ(א). 'Signed by the foreign issuer' is read as signed on behalf of the issuer; the statute does not say who signs for a corporation or whether electronic signatures count. The statute does not define 'day', so calendar days are assumed. The fact daysBeforePublication counts a date on or after publication as 0, which is an interpretive choice; the text only bounds how early the date may be. The effect is a sufficient condition only and says nothing about other requirements of 35כ, 35כא, 35כב or 35כג. A failed test leaves other grounds open.",
+  "facts": {
+    "isRegistrationDocument": "Bool",
+    "signedByForeignIssuer": "Bool",
+    "daysBeforePublication": "Nat"
+  },
+  "when": "isRegistrationDocument and signedByForeignIssuer and daysBeforePublication <= 1",
+  "requires": "isRegistrationDocument",
+  "examples": [
+    {
+      "input": {
+        "isRegistrationDocument": true,
+        "signedByForeignIssuer": true,
+        "daysBeforePublication": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRegistrationDocument": true,
+        "signedByForeignIssuer": true,
+        "daysBeforePublication": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRegistrationDocument": true,
+        "signedByForeignIssuer": true,
+        "daysBeforePublication": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationDocument": true,
+        "signedByForeignIssuer": false,
+        "daysBeforePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationDocument": false,
+        "signedByForeignIssuer": true,
+        "daysBeforePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationDocument": true,
+        "signedByForeignIssuer": true,
+        "daysBeforePublication": 5
+      },
+      "supports": false
+    }
+  ]
+}
