@@ -1,0 +1,88 @@
+{
+  "source": "R3099036L790:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "ולא יאוחר מתום ארבעים וחמישה ימים מהמועד שבו קיבלה פנייה כאמור",
+  "effect": "A committee decision given within 45 days of receiving the petition is timely.",
+  "limits": "Only the 45-day cap in §59כז(א) is formalized. The 'short period as possible in the circumstances' duty is not formalized. Assumes 'days' means calendar days; the text does not say. 'Petition' is defined by reference to §59כו, which is not read here. The rule does not apply when the committee recorded special reasons to extend, which the text allows without a stated maximum. The rule does not apply when an additional party was found under §59כז(ב), because the period then runs from that party's response or its deadline. The interim order under §59כח(ג) and the decline decision under §59כח(ה) are not covered. The Wikisource text is the only source checked and has not been compared with the official publication. Not formalized: whether exceeding the 45 days has any legal consequence.",
+  "facts": {
+    "petitionReceived": "Bool",
+    "additionalPartyFound": "Bool",
+    "extensionRecorded": "Bool",
+    "daysElapsed": "Nat"
+  },
+  "when": "petitionReceived and not additionalPartyFound and not extensionRecorded and daysElapsed <= 45",
+  "requires": "petitionReceived",
+  "examples": [
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": false,
+        "daysElapsed": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": false,
+        "daysElapsed": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": false,
+        "daysElapsed": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": false,
+        "daysElapsed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "petitionReceived": false,
+        "additionalPartyFound": false,
+        "extensionRecorded": false,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": true,
+        "extensionRecorded": false,
+        "daysElapsed": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": true,
+        "daysElapsed": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "petitionReceived": true,
+        "additionalPartyFound": false,
+        "extensionRecorded": true,
+        "daysElapsed": 10
+      },
+      "supports": false
+    }
+  ]
+}
