@@ -1,0 +1,117 @@
+{
+  "source": "R3079189L833:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לקוח רשאי לדחות מועדי פירעון לפי סעיף זה לתקופה שיבקש, שלא תעלה על שלושה חודשים, לא יותר מפעם אחת ב-12 חודשים רצופים ולא יותר משלוש פעמים במשך תקופת ההלוואה לדיור.",
+  "effect": "A customer may defer the monthly repayment dates of a qualifying housing loan under this section for the requested period.",
+  "limits": "Models only the length and frequency caps in subsection (א)(2), plus the eligibility conditions in (א)(1) and the cutoff date, each reduced to one Bool or Nat. Assumes the loan agreement includes the deferral option (subsection (א) makes it optional for the insurer) and that the insurer's own conditions (set under (א)) are met; those conditions are not modeled. The event in (א)(1) is reduced to one fact, eventProven, meaning one listed event occurred and a supporting document was shown. The cutoff date 27.6.2019 comes from the Wikisource header annotation, not the operative text. 'Housing loan' is defined by reference to section 9א1(d) of the Banking (Customer Service) Law, which was not reviewed; housingLoan is taken as given. The 12-consecutive-months cap is read as: no deferral in the preceding 12 months, so deferralsInLast12Months must be 0. Requested periods are treated as whole months. Subsections (ב) through (ד), the interaction with section 5א of the Housing Loans Law, and section 59א2 (death) are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "housingLoan": "Bool",
+    "signedOnOrAfterCutoff": "Bool",
+    "eventProven": "Bool",
+    "months": "Nat",
+    "deferralsInLast12Months": "Nat",
+    "deferralsInLoan": "Nat"
+  },
+  "when": "housingLoan and signedOnOrAfterCutoff and eventProven and months > 0 and months <= 3 and deferralsInLast12Months == 0 and deferralsInLoan < 3",
+  "requires": "months > 0",
+  "examples": [
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 3,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 4,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 2,
+        "deferralsInLast12Months": 1,
+        "deferralsInLoan": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 1,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 1,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": false,
+        "months": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": false,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": false,
+        "eventProven": true,
+        "months": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "signedOnOrAfterCutoff": true,
+        "eventProven": true,
+        "months": 0,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoan": 0
+      },
+      "supports": false
+    }
+  ]
+}
