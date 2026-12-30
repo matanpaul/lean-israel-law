@@ -1,0 +1,70 @@
+{
+  "source": "R3017649L513:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ספק, מפיק או צרכן רשאים לוותר על חלקם במים שנוספו על ידי פעולות ההחדרה, תוך 30 יום מאישור תכנית ההחדרה",
+  "effect": "A supplier, producer or consumer may waive their share of recharged water within 30 days of approval of the recharge plan.",
+  "limits": "Models only the base 30-day window as calendar days counted from approval of the recharge plan. The Government Water Authority Administrator may extend this period when the circumstances justify it; that extension is not modeled, so a day count above 30 can still be lawful and the test returns false there. Does not model the transfer of the waived right to another supplier, producer or consumer within the recharge plan area, or the required changes to licenses under section 23 and recharge licenses. Assumes the parties fall within the statutory definitions of supplier, producer and consumer, and that the share is already determined. Assumes the text is the current amended version as pinned. A failed test leaves other grounds, such as a waiver after the period under an extension, open.",
+  "facts": {
+    "isSupplierProducerOrConsumer": "Bool",
+    "hasShareInRechargedWater": "Bool",
+    "planApproved": "Bool",
+    "daysSincePlanApproval": "Nat"
+  },
+  "when": "isSupplierProducerOrConsumer and hasShareInRechargedWater and planApproved and daysSincePlanApproval <= 30",
+  "requires": "planApproved",
+  "examples": [
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": true,
+        "hasShareInRechargedWater": true,
+        "planApproved": true,
+        "daysSincePlanApproval": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": true,
+        "hasShareInRechargedWater": true,
+        "planApproved": true,
+        "daysSincePlanApproval": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": true,
+        "hasShareInRechargedWater": true,
+        "planApproved": true,
+        "daysSincePlanApproval": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": false,
+        "hasShareInRechargedWater": true,
+        "planApproved": true,
+        "daysSincePlanApproval": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": true,
+        "hasShareInRechargedWater": false,
+        "planApproved": true,
+        "daysSincePlanApproval": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSupplierProducerOrConsumer": true,
+        "hasShareInRechargedWater": true,
+        "planApproved": false,
+        "daysSincePlanApproval": 0
+      },
+      "supports": false
+    }
+  ]
+}
