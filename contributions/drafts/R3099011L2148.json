@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L2148:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "חברת הגבייה היא תאגיד הרשום בישראל ומקום מושבה בישראל",
+  "effect": "The national committee may not approve a collection company's contract with a municipality.",
+  "limits": "Covers only condition (1) of subsection (א): the company must be registered in Israel and have its seat in Israel. Both are modeled as separate facts, and the statute requires both, so either one failing blocks approval. Omitted: condition (2) on convictions, condition (3) on the privacy commissioner's non-objection, the Minister's list of offences, the Minister's extra conditions under (ג), the decision rules in (ד), the legal-adviser opinion in (ה), and the information power in (ו). The effect is a bar on approval, not a finding that approval would be granted if this condition alone were met. Assumes the applicant is a collection company and that seeksMunicipalContract means the company asks the committee for approval to contract with a municipality. Based on the consolidated text in the pinned Wikisource revision, not checked against the official Reshumot publication or later amendments.",
+  "facts": {
+    "collectionCompany": "Bool",
+    "seeksMunicipalContract": "Bool",
+    "registeredInIsrael": "Bool",
+    "seatInIsrael": "Bool"
+  },
+  "when": "collectionCompany and seeksMunicipalContract and (not registeredInIsrael or not seatInIsrael)",
+  "requires": "collectionCompany and seeksMunicipalContract",
+  "examples": [
+    {
+      "input": {
+        "collectionCompany": true,
+        "seeksMunicipalContract": true,
+        "registeredInIsrael": false,
+        "seatInIsrael": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectionCompany": true,
+        "seeksMunicipalContract": true,
+        "registeredInIsrael": true,
+        "seatInIsrael": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectionCompany": true,
+        "seeksMunicipalContract": true,
+        "registeredInIsrael": true,
+        "seatInIsrael": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectionCompany": true,
+        "seeksMunicipalContract": true,
+        "registeredInIsrael": false,
+        "seatInIsrael": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectionCompany": false,
+        "seeksMunicipalContract": true,
+        "registeredInIsrael": false,
+        "seatInIsrael": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectionCompany": true,
+        "seeksMunicipalContract": false,
+        "registeredInIsrael": false,
+        "seatInIsrael": false
+      },
+      "supports": false
+    }
+  ]
+}
