@@ -1,0 +1,106 @@
+{
+  "source": "R3085782L254:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "יחיד בעל רשיון יועץ המוותר על רשיונו האמור והמבקש לקבל רשיון משווק, וכן יחיד בעל רשיון משווק המוותר על רשיונו האמור והמבקש לקבל רשיון יועץ, יהיו פטורים מחובת התמחות ומבחינות לפי [[סעיפים 7(א)(4) ו-(5)]], לצורך קבלת הרשיון המבוקש.",
+  "effect": "A natural person who surrenders an adviser license to apply for a marketer license, or surrenders a marketer license to apply for an adviser license, is exempt from the internship and exam requirements of §7(א)(4) and (5) for the requested license.",
+  "limits": "Covers only natural persons (יחיד) who surrender one license (adviser or marketer) and apply for the other. The exemption is limited to the internship and exam requirements of §7(א)(4) and (5) for the requested license. It does not grant the license and does not exempt from other conditions (age, residence, no conviction, and the rest of §7 and §8). It does not address companies, §8 portfolio-manager licenses, or §8א discretion. It does not model holding both licenses at once, or whether the Authority may still refuse the license on other grounds. The content of §7(א)(4) and (5) is not in the packet and is taken by reference. Facts are modeled as simple yes/no inputs, and 'surrenders' is assumed to be the same act the text calls waiving the license.",
+  "facts": {
+    "individual": "Bool",
+    "holdsAdviser": "Bool",
+    "holdsMarketer": "Bool",
+    "surrenders": "Bool",
+    "requestsMarketer": "Bool",
+    "requestsAdviser": "Bool"
+  },
+  "when": "individual and surrenders and ((holdsAdviser and requestsMarketer) or (holdsMarketer and requestsAdviser))",
+  "requires": "holdsAdviser or holdsMarketer",
+  "examples": [
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": true,
+        "holdsMarketer": false,
+        "surrenders": true,
+        "requestsMarketer": true,
+        "requestsAdviser": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": true,
+        "holdsMarketer": false,
+        "surrenders": true,
+        "requestsMarketer": false,
+        "requestsAdviser": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": false,
+        "holdsMarketer": true,
+        "surrenders": true,
+        "requestsMarketer": false,
+        "requestsAdviser": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": true,
+        "holdsMarketer": false,
+        "surrenders": false,
+        "requestsMarketer": true,
+        "requestsAdviser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individual": false,
+        "holdsAdviser": true,
+        "holdsMarketer": false,
+        "surrenders": true,
+        "requestsMarketer": true,
+        "requestsAdviser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": false,
+        "holdsMarketer": false,
+        "surrenders": true,
+        "requestsMarketer": true,
+        "requestsAdviser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": true,
+        "holdsMarketer": false,
+        "surrenders": true,
+        "requestsMarketer": false,
+        "requestsAdviser": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individual": true,
+        "holdsAdviser": false,
+        "holdsMarketer": true,
+        "surrenders": true,
+        "requestsMarketer": false,
+        "requestsAdviser": false
+      },
+      "supports": false
+    }
+  ]
+}
