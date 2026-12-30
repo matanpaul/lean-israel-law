@@ -1,0 +1,87 @@
+{
+  "source": "R2966307L265:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "ומשעשה כן, תופסק עבודתו של העובד ורואים אותו, כל עוד אינו מסוגל לעמוד בדין, כאילו נעדר מעבודתו מחמת מחלה",
+  "effect": "The employee is deemed absent from work due to illness for as long as the incapacity lasts.",
+  "limits": "Applies to a civil servant in disciplinary proceedings under this law. Assumes the tribunal found the incapacity to stand trial was due to illness (§44(ב)), and that the tribunal stopped the hearing and notified both the Civil Service Commissioner and the direct supervisor. Does not model the §44(א) route (medical opinion and postponement). Does not model whether the notice was timely. The deemed absence is a legal fiction for this provision only. It does not settle pay, sick-leave entitlement or other consequences under other laws. §46 preserves the power to dismiss for illness, and §45 governs resuming the hearing. The 'as long as' clause is reduced to a single Bool, incapacityContinues. A failed test leaves other grounds open.",
+  "facts": {
+    "civilServiceEmployee": "Bool",
+    "illnessFound": "Bool",
+    "hearingStopped": "Bool",
+    "noticeGiven": "Bool",
+    "incapacityContinues": "Bool"
+  },
+  "when": "civilServiceEmployee and illnessFound and hearingStopped and noticeGiven and incapacityContinues",
+  "requires": "illnessFound",
+  "examples": [
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": true,
+        "hearingStopped": true,
+        "noticeGiven": true,
+        "incapacityContinues": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": false,
+        "hearingStopped": true,
+        "noticeGiven": true,
+        "incapacityContinues": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": true,
+        "hearingStopped": false,
+        "noticeGiven": true,
+        "incapacityContinues": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": true,
+        "hearingStopped": true,
+        "noticeGiven": false,
+        "incapacityContinues": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": true,
+        "hearingStopped": true,
+        "noticeGiven": true,
+        "incapacityContinues": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilServiceEmployee": false,
+        "illnessFound": true,
+        "hearingStopped": true,
+        "noticeGiven": true,
+        "incapacityContinues": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilServiceEmployee": true,
+        "illnessFound": false,
+        "hearingStopped": false,
+        "noticeGiven": false,
+        "incapacityContinues": false
+      },
+      "supports": false
+    }
+  ]
+}
