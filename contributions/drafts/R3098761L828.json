@@ -1,0 +1,70 @@
+{
+  "source": "R3098761L828:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "לא יוצאו המיטלטלין למכירה אלא לאחר שהומצאה אזהרה לחייב וחלף המועד הנקוב בה.",
+  "effect": "Sale is barred under this rule until a warning has been served on the debtor and the deadline stated in it has passed.",
+  "limits": "Covers only subsection (א), for goods held under a temporary attachment obtained for a plaintiff who won the claim. Does not model the rules for serving the warning or how its deadline is set. Subsection (ב) provides a court-approved route that treats the sale as pledge realisation; whether (ב) displaces the warning requirement is unresolved here, and the draft assumes (ב) does not apply. Assumes the goods are actually seized. Does not cover other grounds for sale, such as other attachments or sale methods under regulation 53. Based on pinned revision 3098761; the amendment years in the heading were not checked.",
+  "facts": {
+    "goodsSeized": "Bool",
+    "tempAttachmentForWinner": "Bool",
+    "warningServed": "Bool",
+    "warningDeadlinePassed": "Bool"
+  },
+  "when": "goodsSeized and tempAttachmentForWinner and not (warningServed and warningDeadlinePassed)",
+  "requires": "goodsSeized",
+  "examples": [
+    {
+      "input": {
+        "goodsSeized": true,
+        "tempAttachmentForWinner": true,
+        "warningServed": false,
+        "warningDeadlinePassed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsSeized": true,
+        "tempAttachmentForWinner": true,
+        "warningServed": true,
+        "warningDeadlinePassed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsSeized": true,
+        "tempAttachmentForWinner": true,
+        "warningServed": true,
+        "warningDeadlinePassed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsSeized": true,
+        "tempAttachmentForWinner": true,
+        "warningServed": false,
+        "warningDeadlinePassed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsSeized": true,
+        "tempAttachmentForWinner": false,
+        "warningServed": false,
+        "warningDeadlinePassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsSeized": false,
+        "tempAttachmentForWinner": true,
+        "warningServed": false,
+        "warningDeadlinePassed": false
+      },
+      "supports": false
+    }
+  ]
+}
