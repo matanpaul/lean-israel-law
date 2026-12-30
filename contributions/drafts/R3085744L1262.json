@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L1262:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "יחידות המקנות זכויות בקרן חוץ או מניות של קרן חוץ, אם קרן החוץ היא תאגיד",
+  "effect": "The units are units of a foreign fund under the section 113A definition.",
+  "limits": "Covers only the definition of 'units of a foreign fund' in the current text of section 113A. The fund definition it relies on (a scheme or corporation established abroad under foreign law, with joint investment in securities as its purpose) is modeled only by the fundEstablishedAbroad fact; the purpose element is not modeled. The text does not clearly say whether 'אם קרן החוץ היא תאגיד' qualifies both 'מניות' and 'זכויות', so this draft reads it as qualifying only the shares limb. The 2027 amendment to the fund definition (adding 'או בנכס אחר') does not change this unit definition, but it is not modeled. No operative obligation follows; this is a definitional conclusion only. A failed test leaves other readings open.",
+  "facts": {
+    "fundEstablishedAbroad": "Bool",
+    "grantsRightsInFund": "Bool",
+    "grantsSharesInFund": "Bool",
+    "fundIsCorporation": "Bool"
+  },
+  "when": "fundEstablishedAbroad and (grantsRightsInFund or (grantsSharesInFund and fundIsCorporation))",
+  "requires": "grantsRightsInFund or grantsSharesInFund",
+  "examples": [
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": true,
+        "grantsSharesInFund": false,
+        "fundIsCorporation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": false,
+        "grantsSharesInFund": true,
+        "fundIsCorporation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": false,
+        "grantsSharesInFund": true,
+        "fundIsCorporation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": false,
+        "grantsRightsInFund": true,
+        "grantsSharesInFund": false,
+        "fundIsCorporation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": false,
+        "grantsSharesInFund": false,
+        "fundIsCorporation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": true,
+        "grantsSharesInFund": true,
+        "fundIsCorporation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundEstablishedAbroad": true,
+        "grantsRightsInFund": false,
+        "grantsSharesInFund": false,
+        "fundIsCorporation": false
+      },
+      "supports": false
+    }
+  ]
+}
