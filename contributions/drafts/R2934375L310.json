@@ -1,0 +1,70 @@
+{
+  "source": "R2934375L310:f7689bf096145098eb633beae2ef3f06648803316d53d6826aea1d2b9322b459",
+  "quote": "בהליך על פי חוק זה בית משפט לא יימנע מלדון או מלתת סעד בענין, מחמת זה בלבד שהענין מתברר בהליך אחר, שנטענה טענה של העדר סמכות מקומית או שאדם התנה על זכותו על פי חוק",
+  "effect": "A parallel proceeding that is pending on the same matter, by itself, does not bar the court from adjudicating or granting relief in a proceeding under this law.",
+  "limits": "Assumes the proceeding is under this law (the scope rule in §1 is not checked here). Reads 'שנטענה טענה של העדר סמכות מקומית או שאדם התנה על זכותו' as describing the other proceeding (a local-jurisdiction objection was raised there, or a person waived a right there). The alternative reading, a free-standing condition in this proceeding, is unresolved. 'Merely' means other grounds to refrain (for example forum or abuse considerations) remain open and are not modeled. The rule does not say which proceeding should prevail or who decides. 'Local jurisdiction' and 'waived a right under this law' are not defined in this passage. Amendment history (תשס'ב) not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "lawProceeding": "Bool",
+    "parallelCases": "Nat",
+    "localObjection": "Bool",
+    "rightWaived": "Bool"
+  },
+  "when": "lawProceeding and parallelCases > 0 and (localObjection or rightWaived)",
+  "requires": "parallelCases > 0",
+  "examples": [
+    {
+      "input": {
+        "lawProceeding": true,
+        "parallelCases": 1,
+        "localObjection": true,
+        "rightWaived": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawProceeding": true,
+        "parallelCases": 1,
+        "localObjection": false,
+        "rightWaived": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawProceeding": true,
+        "parallelCases": 3,
+        "localObjection": true,
+        "rightWaived": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawProceeding": true,
+        "parallelCases": 0,
+        "localObjection": true,
+        "rightWaived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawProceeding": true,
+        "parallelCases": 2,
+        "localObjection": false,
+        "rightWaived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawProceeding": false,
+        "parallelCases": 1,
+        "localObjection": true,
+        "rightWaived": false
+      },
+      "supports": false
+    }
+  ]
+}
