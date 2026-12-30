@@ -1,0 +1,77 @@
+{
+  "source": "R3087778L965:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא ערער בעל דין על החלטה שאינה פסק דין והיא ניתנת לערעור ברשות בלבד, או שביקש רשות לערער עליה והבקשה נדחתה בלא שניתנה רשות ערעור, אין בכך כדי לפגוע בזכותו להשיג על אותה החלטה בבואו לערער על פסק הדין במשפט",
+  "effect": "A party may challenge a leave-only non-final decision in an appeal of the final judgment, if the party did not appeal it or its leave motion was denied.",
+  "limits": "Does not apply to decisions on local jurisdiction or decisions under sections 5 or 6 of the Arbitration Law. For those, the text requires a leave-to-appeal motion (בקשת רשות ערעור); I read this as requiring the leave motion to be filed rather than preserving the challenge for the final appeal, but the deadline for that motion is not stated here and is not resolved by this section. Does not apply to non-final decisions appealable as of right, which fall outside the leave-only condition. Does not state whether the decision can succeed on its merits, or how other rules on preclusion or deadlines interact with it. Assumes the decision was not made final by another rule. Facts are simplified to Booleans.",
+  "facts": {
+    "decisionIsNonFinal": "Bool",
+    "leaveOnly": "Bool",
+    "noAppealOrLeaveDenied": "Bool",
+    "localOrArbitrationDecision": "Bool",
+    "appealsFinalJudgment": "Bool"
+  },
+  "when": "decisionIsNonFinal and leaveOnly and noAppealOrLeaveDenied and not localOrArbitrationDecision and appealsFinalJudgment",
+  "requires": "decisionIsNonFinal and appealsFinalJudgment",
+  "examples": [
+    {
+      "input": {
+        "decisionIsNonFinal": true,
+        "leaveOnly": true,
+        "noAppealOrLeaveDenied": true,
+        "localOrArbitrationDecision": false,
+        "appealsFinalJudgment": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionIsNonFinal": true,
+        "leaveOnly": true,
+        "noAppealOrLeaveDenied": true,
+        "localOrArbitrationDecision": true,
+        "appealsFinalJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIsNonFinal": true,
+        "leaveOnly": false,
+        "noAppealOrLeaveDenied": true,
+        "localOrArbitrationDecision": false,
+        "appealsFinalJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIsNonFinal": true,
+        "leaveOnly": true,
+        "noAppealOrLeaveDenied": false,
+        "localOrArbitrationDecision": false,
+        "appealsFinalJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIsNonFinal": true,
+        "leaveOnly": true,
+        "noAppealOrLeaveDenied": true,
+        "localOrArbitrationDecision": false,
+        "appealsFinalJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIsNonFinal": false,
+        "leaveOnly": true,
+        "noAppealOrLeaveDenied": true,
+        "localOrArbitrationDecision": false,
+        "appealsFinalJudgment": true
+      },
+      "supports": false
+    }
+  ]
+}
