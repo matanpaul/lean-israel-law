@@ -1,0 +1,79 @@
+{
+  "source": "R2970724L190:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "בית הדין רשאי, לפי בקשת הדייר, לשנות את מועדי התשלום של דמי השכירות, אם בחוזה השכירות נקבע תשלום מראש לתקופה של שנה או יותר ותקופה זו עברה, ובלבד שהבקשה הוגשה לפני מועד הפרעון.",
+  "effect": "The tribunal has power to change the rent payment dates at the tenant's request.",
+  "limits": "The power is discretionary (the text says 'רשאי'), so the effect is authority to change dates, not an order to do so. Assumes the tribunal has jurisdiction over the dispute. The statute does not say how the new dates are set or what standard the tribunal applies. 'Prepayment for a period of a year or more' is read as a single prepaid term stated in months in the lease; the rule does not address partial prepayment, multiple prepaid periods, or how the period is counted. 'מועד הפרעון' is read as the due date of the prepaid rent. The rule does not address landlord consent, other rent-payment rules, or sections outside §39. A failed test leaves other grounds open.",
+  "facts": {
+    "tenantRequested": "Bool",
+    "prepaidMonths": "Nat",
+    "periodElapsed": "Bool",
+    "requestBeforeDue": "Bool"
+  },
+  "when": "tenantRequested and prepaidMonths >= 12 and periodElapsed and requestBeforeDue",
+  "requires": "prepaidMonths > 0",
+  "examples": [
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 12,
+        "periodElapsed": true,
+        "requestBeforeDue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 11,
+        "periodElapsed": true,
+        "requestBeforeDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 24,
+        "periodElapsed": true,
+        "requestBeforeDue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 12,
+        "periodElapsed": false,
+        "requestBeforeDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 12,
+        "periodElapsed": true,
+        "requestBeforeDue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantRequested": false,
+        "prepaidMonths": 12,
+        "periodElapsed": true,
+        "requestBeforeDue": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantRequested": true,
+        "prepaidMonths": 0,
+        "periodElapsed": true,
+        "requestBeforeDue": true
+      },
+      "supports": false
+    }
+  ]
+}
