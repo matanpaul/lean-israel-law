@@ -1,0 +1,63 @@
+{
+  "source": "R2977131L1020:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "בעד החזקה בנכס נפט שנרכש - ציון תאריך הרכישה",
+  "effect": "The section 12 table must state the purchase date for an acquired oil-asset holding.",
+  "limits": "Covers only the first row of the section 12 table (the purchase-date entry) in Schedule 3, Part B. Does not cover the other rows, the map (§13), or the pre-holding activity table (§14). Assumes the prospectus is subject to this schedule under the regulation's general scope, which is not checked. 'Acquired' (שנרכש) is read as acquired by the company; the passage does not define it. The exception models the footnote asterisk: purchases of tradable financial instruments of a held company are excluded from the dated-disclosure requirement. The footnote's separate general-disclosure rule for such trades is not modeled, and it is unclear whether sales are covered. The passage says nothing about a date requirement for holdings that were not acquired, so the rule returns false for them. A failed test leaves other readings open.",
+  "facts": {
+    "holdsOilAsset": "Bool",
+    "acquiredAsset": "Bool",
+    "tradableSubsidiaryTrade": "Bool"
+  },
+  "when": "holdsOilAsset and acquiredAsset and not tradableSubsidiaryTrade",
+  "requires": "holdsOilAsset",
+  "examples": [
+    {
+      "input": {
+        "holdsOilAsset": true,
+        "acquiredAsset": true,
+        "tradableSubsidiaryTrade": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsOilAsset": true,
+        "acquiredAsset": false,
+        "tradableSubsidiaryTrade": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOilAsset": false,
+        "acquiredAsset": true,
+        "tradableSubsidiaryTrade": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOilAsset": true,
+        "acquiredAsset": true,
+        "tradableSubsidiaryTrade": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOilAsset": true,
+        "acquiredAsset": false,
+        "tradableSubsidiaryTrade": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsOilAsset": false,
+        "acquiredAsset": false,
+        "tradableSubsidiaryTrade": false
+      },
+      "supports": false
+    }
+  ]
+}
