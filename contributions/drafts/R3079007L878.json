@@ -1,0 +1,87 @@
+{
+  "source": "R3079007L878:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "רשאי עורך דין לעכב תחת ידו כספי הלקוח שהגיעו לידו בהסכמת הלקוח עקב שירותו ללקוח",
+  "effect": "An attorney may withhold client money that reached him through the service with client consent, when a claim was filed within three months of the client's written demand.",
+  "limits": "Models only the money-retention clause of §88. Does not cover the separate right to withhold the client's property and documents. Deposit or trust money is modeled as a single Bool, so the 'while he holds it as trustee not solely for the client' detail is simplified. Maintenance money for a wife and minors is excluded. The three-month filing deadline is a Bool and does not model the date of the written demand or when the claim was filed. The rule does not check whether the withheld amount matches the fee or expenses owed, nor the proportionality of withholding. Consent is treated as a Bool and does not model the scope or validity of the consent. Ignores other statutes, Bar ethics rules and court orders that may limit or override this right. The requires condition is implied by when, not an independent check.",
+  "facts": {
+    "arisesFromService": "Bool",
+    "givenWithClientConsent": "Bool",
+    "heldAsDepositOrTrust": "Bool",
+    "maintenanceMoney": "Bool",
+    "claimFiledWithinThreeMonths": "Bool"
+  },
+  "when": "arisesFromService and givenWithClientConsent and not heldAsDepositOrTrust and not maintenanceMoney and claimFiledWithinThreeMonths",
+  "requires": "arisesFromService",
+  "examples": [
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": false,
+        "maintenanceMoney": false,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": false,
+        "maintenanceMoney": false,
+        "claimFiledWithinThreeMonths": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": true,
+        "maintenanceMoney": false,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": false,
+        "maintenanceMoney": true,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": false,
+        "heldAsDepositOrTrust": false,
+        "maintenanceMoney": false,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arisesFromService": false,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": false,
+        "maintenanceMoney": false,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arisesFromService": true,
+        "givenWithClientConsent": true,
+        "heldAsDepositOrTrust": true,
+        "maintenanceMoney": true,
+        "claimFiledWithinThreeMonths": true
+      },
+      "supports": false
+    }
+  ]
+}
