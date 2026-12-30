@@ -1,0 +1,71 @@
+{
+  "source": "R3088554L1044:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מסמך הצעה לציבור ייחתם בידי מנפיק ניירות הערך המיוחדים ויישא תאריך שלא יקדם מיום אחד לפני יום פרסומו",
+  "effect": "A prospectus signed by the special securities issuer and dated at most one day before its publication meets the signing and dating requirement.",
+  "limits": "Covers only the signing and dating requirement of subsection (ב). Does not cover the form or content rules that subsection (א) leaves to regulations, or the rules incorporated by subsection (ג) (§35כב, §35כג, §24). Counts days as calendar days. The text does not say what happens to a date after publication; the draft treats a date on or after the publication day as compliant, which is a reading, not an express rule. The fact daysBeforePublication is 0 when the date is not earlier than publication. Does not address signing by an agent or several signatories, and does not define 'issuer' beyond the statute's term. Based on the Wikisource text at the pinned revision; not checked against the official Reshumot publication. A failed test leaves other grounds open.",
+  "facts": {
+    "isSpecialSecuritiesProspectus": "Bool",
+    "signedByIssuer": "Bool",
+    "daysBeforePublication": "Nat"
+  },
+  "when": "isSpecialSecuritiesProspectus and signedByIssuer and daysBeforePublication <= 1",
+  "requires": "isSpecialSecuritiesProspectus",
+  "examples": [
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": true,
+        "daysBeforePublication": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": true,
+        "daysBeforePublication": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": true,
+        "daysBeforePublication": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": false,
+        "daysBeforePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": false,
+        "daysBeforePublication": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": false,
+        "signedByIssuer": true,
+        "daysBeforePublication": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSpecialSecuritiesProspectus": true,
+        "signedByIssuer": true,
+        "daysBeforePublication": 5
+      },
+      "supports": false
+    }
+  ]
+}
