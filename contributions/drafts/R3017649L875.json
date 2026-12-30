@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L875:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "אם בחלוף שישה חודשים מיום קביעת התעריפים או מיום העדכון האחרון כאמור, שיעור השינוי של הסל הקובע הגיע ל-3.5% או יותר, יעודכנו התעריפים לדמי מים",
+  "effect": "Water tariffs must be updated by the basket change once six months have passed since the last setting or update and that basket change is at least 3.5%.",
+  "limits": "Models only the early-update proviso of §112א(א). The general 12-month update clause is not modeled. The council may set a different rule in regulations under §112, which is modeled as councilOtherRule. The basket change is taken as an input; the basket components and weights (35/15/50, or the 2011 order's 5/10/85) are not modeled. The basket change is measured in tenths of a percent, and rounding is not addressed. 'Six months have passed' is read as monthsSinceSetOrUpdate >= 6. Whether the update is automatic, and the publication duty in subsection (ב), are not modeled. The 2024 and 2025 regulations cross-referenced in the text are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "monthsSinceSetOrUpdate": "Nat",
+    "basketChangeTenthPct": "Nat",
+    "councilOtherRule": "Bool"
+  },
+  "when": "monthsSinceSetOrUpdate >= 6 and basketChangeTenthPct >= 35 and not councilOtherRule",
+  "requires": "monthsSinceSetOrUpdate >= 6",
+  "examples": [
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 6,
+        "basketChangeTenthPct": 35,
+        "councilOtherRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 6,
+        "basketChangeTenthPct": 34,
+        "councilOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 5,
+        "basketChangeTenthPct": 50,
+        "councilOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 12,
+        "basketChangeTenthPct": 20,
+        "councilOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 7,
+        "basketChangeTenthPct": 40,
+        "councilOtherRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 6,
+        "basketChangeTenthPct": 35,
+        "councilOtherRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceSetOrUpdate": 18,
+        "basketChangeTenthPct": 36,
+        "councilOtherRule": false
+      },
+      "supports": true
+    }
+  ]
+}
