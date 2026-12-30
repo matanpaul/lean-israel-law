@@ -1,0 +1,79 @@
+{
+  "source": "R3085782L702:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "ובלבד שסכום העיצום הכספי הקבוע [[בתוספת השלישית]] לא יעלה על 2,000,000 שקלים חדשים",
+  "effect": "The Minister of Finance may amend the second and third schedules by order.",
+  "limits": "Assumes the minister is the Minister of Finance (שר האוצר) and that the order is made under this section only. The consent of the Minister of Justice and the approval of the Knesset Finance Committee are treated as required conditions. The rule's procedural steps (publication, entry into force, any further order-making requirements) are not modeled. The 2,000,000 NIS cap is read as applying to the fixed penalty amount in the third schedule only; the text does not cap changes to the second schedule, so penaltyNis is only meaningful for the third schedule. The parenthetical note (indexed figure 2,572,000 NIS for 2026) is editorial in the source, not operative text, so this draft uses 2,000,000 as the cap; whether indexation applies is unresolved. The effect says nothing about the content of any penalty amounts beyond the cap. A failed test leaves other grounds for amending the schedules open.",
+  "facts": {
+    "authorityProposalOrConsult": "Bool",
+    "justiceMinisterConsent": "Bool",
+    "financeCommitteeApproval": "Bool",
+    "penaltyNis": "Nat"
+  },
+  "when": "authorityProposalOrConsult and justiceMinisterConsent and financeCommitteeApproval and penaltyNis <= 2000000",
+  "requires": "financeCommitteeApproval",
+  "examples": [
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 1500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 2000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 2000001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": false,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 1500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": false,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 1500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": false,
+        "penaltyNis": 1500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityProposalOrConsult": true,
+        "justiceMinisterConsent": true,
+        "financeCommitteeApproval": true,
+        "penaltyNis": 2572000
+      },
+      "supports": false
+    }
+  ]
+}
