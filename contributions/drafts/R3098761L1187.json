@@ -1,0 +1,87 @@
+{
+  "source": "R3098761L1187:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "החייב אינו יחיד",
+  "effect": "The application is not accepted for registration without a debtor-details confirmation when the debtor is not an individual.",
+  "limits": "Based only on the subsection (א)(5)(ב) trigger in the pinned text. Assumes the debtor-details requirement is not waived under subsection (ו), which lets the registrar waive it for recorded special reasons. Does not model the separate trigger in (א)(5)(א) (details not matching the population registry and not correctable under 10(ה)), so a non-individual debtor is covered by this rule regardless of that trigger. The passage does not define 'registrable'; this draft takes it as the legal duty to register details, from the exclusion sentence at the end of (א)(5). The cheque exception is simplified to 'ID number printed on the cheque by law'. Does not cover the automated-office rule in (ב) beyond the confirmation point, the 10-day objection route in (ז), the Schedule 1 details themselves, or any other requirement in (א). Amendment dates in the header are not checked against the current law. A failed test leaves other grounds for rejection open.",
+  "facts": {
+    "debtorIndividual": "Bool",
+    "debtorRegisterable": "Bool",
+    "chequeIdPrinted": "Bool",
+    "registrarWaived": "Bool",
+    "confirmationAttached": "Bool"
+  },
+  "when": "debtorRegisterable and not debtorIndividual and not chequeIdPrinted and not registrarWaived and not confirmationAttached",
+  "requires": "not chequeIdPrinted",
+  "examples": [
+    {
+      "input": {
+        "debtorIndividual": false,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": false,
+        "registrarWaived": false,
+        "confirmationAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIndividual": false,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": false,
+        "registrarWaived": false,
+        "confirmationAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIndividual": true,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": false,
+        "registrarWaived": false,
+        "confirmationAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIndividual": false,
+        "debtorRegisterable": false,
+        "chequeIdPrinted": false,
+        "registrarWaived": false,
+        "confirmationAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIndividual": false,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": true,
+        "registrarWaived": false,
+        "confirmationAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIndividual": false,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": false,
+        "registrarWaived": true,
+        "confirmationAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIndividual": true,
+        "debtorRegisterable": true,
+        "chequeIdPrinted": false,
+        "registrarWaived": false,
+        "confirmationAttached": true
+      },
+      "supports": false
+    }
+  ]
+}
