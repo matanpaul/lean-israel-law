@@ -1,0 +1,79 @@
+{
+  "source": "R3024580L354:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "בלא שתהיה הפחתת מחיר אחד על חשבון העלאתו של מחיר אחר",
+  "effect": "A tariff schedule that funds a reduction of one price by raising another does not meet the cost principle of §31(א).",
+  "limits": "Reads 'on account of' as an offsetting increase in another tariff in the same schedule, not as a general revenue-neutrality rule. The passage states a requirement on each price but does not say what follows if it is breached; remedies are outside this passage. §31(ד) overrides §31(א) for costs of reduced payments under §31א, modeled by reducedPaymentsOffset. State-budget support under §31(א) lowers the cost base rather than cutting a price funded by other consumers, and is not modeled. Assumes the Electricity Authority sets the tariffs under §30–32 and that the licensee is an essential supply licensee. Does not address §31(ב) cost disallowance or §32 updates. A failed test leaves other grounds open.",
+  "facts": {
+    "appliesToTariffSetting": "Bool",
+    "reductionFundedByIncrease": "Bool",
+    "reducedPaymentsOffset": "Bool",
+    "tariffsInSchedule": "Nat"
+  },
+  "when": "appliesToTariffSetting and reductionFundedByIncrease and not reducedPaymentsOffset and tariffsInSchedule >= 2",
+  "requires": "tariffsInSchedule >= 2",
+  "examples": [
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": true,
+        "reducedPaymentsOffset": false,
+        "tariffsInSchedule": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": false,
+        "reducedPaymentsOffset": false,
+        "tariffsInSchedule": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": false,
+        "reductionFundedByIncrease": true,
+        "reducedPaymentsOffset": false,
+        "tariffsInSchedule": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": true,
+        "reducedPaymentsOffset": true,
+        "tariffsInSchedule": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": true,
+        "reducedPaymentsOffset": false,
+        "tariffsInSchedule": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": true,
+        "reducedPaymentsOffset": false,
+        "tariffsInSchedule": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliesToTariffSetting": true,
+        "reductionFundedByIncrease": false,
+        "reducedPaymentsOffset": true,
+        "tariffsInSchedule": 2
+      },
+      "supports": false
+    }
+  ]
+}
