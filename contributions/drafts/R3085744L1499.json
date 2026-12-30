@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L1499:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "הגיש מנהל הקרן לרשות דוח בדבר שינוי מסלול המס של הקרן, ישלחו מנהל הקרן והמפיץ את ההודעה על שינוי המסלול לבעלי היחידות, לא יאוחר משלושה ימי עסקים ממועד הגשת הדוח לרשות.",
+  "effect": "ההודעה על שינוי מסלול המס נשלחה לבעל היחידות במועד.",
+  "limits": "changeReport מציין שמנהל הקרן הגיש לרשות דוח בדבר שינוי מסלול המס של הקרן. businessDays הוא מספר ימי העסקים שבין הגשת הדוח למשלוח ההודעה. את ההודעה שלח: byFundManager מנהל הקרן, לבעל יחידות המחזיק באמצעותו; byDistributor המפיץ, לבעל יחידות המחזיק באמצעותו; די באחד. ההודעה על בחירת המסלול הראשון אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "changeReport": "Bool",
+    "byFundManager": "Bool",
+    "byDistributor": "Bool",
+    "businessDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "changeReport and ((byFundManager or byDistributor) and (businessDays <= 3)) and not otherArrangement",
+  "requires": "changeReport",
+  "examples": [
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeReport": false,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 2,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": false,
+        "byDistributor": false,
+        "businessDays": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": false,
+        "byDistributor": true,
+        "businessDays": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeReport": true,
+        "byFundManager": true,
+        "byDistributor": false,
+        "businessDays": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
