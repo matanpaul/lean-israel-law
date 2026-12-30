@@ -1,0 +1,63 @@
+{
+  "source": "R3104289L857:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "לא ישתמש אדם ולא יסמן מצרך בסימן השגחה אלא על פי היתר שניתן כאמור בסעיף קטן (א) ובהתאם לתנאי ההיתר.",
+  "effect": "Using or marking a product with the supervision mark without a permit under subsection (א) is not authorized by this section.",
+  "limits": "Covers only the permit requirement in subsection (ג). Assumes the product's specification is not a standard, since §12ב(א) applies only to non-standard products. Standard-spec marking falls under other rules, such as §9(ב). The clause requiring compliance with the permit's terms ('ובהתאם לתנאי ההיתר') is not modeled: hasPermit does not check term compliance. hasPermit is assumed to mean an unrevoked permit; revocation under subsection (ב) is not separately modeled. The exception in subsection (ד) for goods ordered by the IDF and marked with a designated mark is not modeled. Penalties and other enforcement consequences are not covered. A failed test does not establish that other grounds are absent.",
+  "facts": {
+    "usesSupervisionMark": "Bool",
+    "specNotStandard": "Bool",
+    "hasPermit": "Bool"
+  },
+  "when": "usesSupervisionMark and specNotStandard and not hasPermit",
+  "requires": "usesSupervisionMark",
+  "examples": [
+    {
+      "input": {
+        "usesSupervisionMark": true,
+        "specNotStandard": true,
+        "hasPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usesSupervisionMark": true,
+        "specNotStandard": true,
+        "hasPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSupervisionMark": false,
+        "specNotStandard": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSupervisionMark": true,
+        "specNotStandard": false,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSupervisionMark": true,
+        "specNotStandard": false,
+        "hasPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usesSupervisionMark": false,
+        "specNotStandard": false,
+        "hasPermit": false
+      },
+      "supports": false
+    }
+  ]
+}
