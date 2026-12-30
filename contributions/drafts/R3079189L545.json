@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L545:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "למעט מבטח חוץ, אלא אם כן קבע השר אחרת ובתנאים שיקבע",
+  "effect": "A foreign insurer is not an 'insurer' for this sub-chapter unless the minister has decided otherwise.",
+  "limits": "Applies only to the word 'insurer' as used in this sub-chapter (סימן א'1), not to the whole law. Assumes the entity has already been classified as an insurer (מבטח) and as a foreign insurer (מבטח חוץ), a term defined elsewhere in the law and not in this passage. ministerExemption is a single external input standing for a ministerial decision that applies and whose conditions are met; the passage does not state those conditions, so they are not modelled. The rule does not say what follows for other chapters. A failed test leaves other grounds open.",
+  "facts": {
+    "isInsurer": "Bool",
+    "isForeignInsurer": "Bool",
+    "ministerExemption": "Bool"
+  },
+  "when": "isInsurer and isForeignInsurer and not ministerExemption",
+  "requires": "isInsurer",
+  "examples": [
+    {
+      "input": {
+        "isInsurer": true,
+        "isForeignInsurer": true,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "isForeignInsurer": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "isForeignInsurer": true,
+        "ministerExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": false,
+        "isForeignInsurer": true,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": false,
+        "isForeignInsurer": false,
+        "ministerExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInsurer": true,
+        "isForeignInsurer": false,
+        "ministerExemption": true
+      },
+      "supports": false
+    }
+  ]
+}
