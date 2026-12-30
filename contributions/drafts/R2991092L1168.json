@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L1168:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "רשאי התאגיד לפרסם את דוח הפרופורמה בדוח מיידי בתוך 90 ימים",
+  "effect": "The company may publish the proforma report in an immediate report instead of the periodic report.",
+  "limits": "Covers only the permission in subsection (א1) for an event after the balance-sheet date and up to approval of the financial statements, or one likely to complete within three months after that approval. The input daysSinceEvent must count from the event or its completion, whichever the rule applies. The clause 'לפי המוקדם' (earlier-of) and the 'לפי העניין' wording are simplified away, so the 90-day test is treated as the only timing limit. Assumes no material conditions attach to completion, as the rule requires. Does not model the 30% significance test in (ב), the periodic-report deadline, the referenced rules 9א(ב) to (ה), or the general obligation in (א). A failed test leaves the periodic-report route open under (א).",
+  "facts": {
+    "eventInWindow": "Bool",
+    "noMaterialConditions": "Bool",
+    "daysSinceEvent": "Nat"
+  },
+  "when": "eventInWindow and noMaterialConditions and daysSinceEvent <= 90",
+  "requires": "eventInWindow",
+  "examples": [
+    {
+      "input": {
+        "eventInWindow": true,
+        "noMaterialConditions": true,
+        "daysSinceEvent": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInWindow": true,
+        "noMaterialConditions": true,
+        "daysSinceEvent": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInWindow": true,
+        "noMaterialConditions": true,
+        "daysSinceEvent": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInWindow": false,
+        "noMaterialConditions": true,
+        "daysSinceEvent": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInWindow": true,
+        "noMaterialConditions": false,
+        "daysSinceEvent": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInWindow": true,
+        "noMaterialConditions": true,
+        "daysSinceEvent": 0
+      },
+      "supports": true
+    }
+  ]
+}
