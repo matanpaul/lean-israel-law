@@ -1,0 +1,70 @@
+{
+  "source": "R3085521L2058:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "רכישה תבוצע בטופס הזמנה שייחתם בידי מנהל רכש ואספקה והגזבר",
+  "effect": "A council purchase made on an order form signed by both the procurement and supply manager and the treasurer satisfies §11(a).",
+  "limits": "Models only the form-and-signature requirement of §11(a). Does not model the content requirements of §11(b) or the numbering requirement of §11(c). Assumes the transaction is a purchase by the council under chapter 3 of the schedule. The passage does not define 'purchase' or 'signed'; electronic signatures, delegation of signing authority, and whether a §10 disagreement (resolved by the head of council) changes who must sign are not addressed. The passage does not state the consequence of non-compliance, nor whether other laws, thresholds or tender rules also apply. A failed test leaves other grounds open.",
+  "facts": {
+    "councilPurchase": "Bool",
+    "orderFormUsed": "Bool",
+    "managerSigned": "Bool",
+    "treasurerSigned": "Bool"
+  },
+  "when": "councilPurchase and orderFormUsed and managerSigned and treasurerSigned",
+  "requires": "orderFormUsed",
+  "examples": [
+    {
+      "input": {
+        "councilPurchase": true,
+        "orderFormUsed": true,
+        "managerSigned": true,
+        "treasurerSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilPurchase": false,
+        "orderFormUsed": true,
+        "managerSigned": true,
+        "treasurerSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilPurchase": true,
+        "orderFormUsed": false,
+        "managerSigned": true,
+        "treasurerSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilPurchase": true,
+        "orderFormUsed": true,
+        "managerSigned": false,
+        "treasurerSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilPurchase": true,
+        "orderFormUsed": true,
+        "managerSigned": true,
+        "treasurerSigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilPurchase": true,
+        "orderFormUsed": true,
+        "managerSigned": false,
+        "treasurerSigned": false
+      },
+      "supports": false
+    }
+  ]
+}
