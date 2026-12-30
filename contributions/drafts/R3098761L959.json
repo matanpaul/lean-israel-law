@@ -1,0 +1,117 @@
+{
+  "source": "R3098761L959:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "(ג) משהוכרז קונה כאמור, יידרש על ידי מנהל המכירות לשלם את יתרת המחיר תוך שבעה ימים מיום המצאת הדרישה לכך, ואם חזר בו מהצעתו או שלא שילם את יתרת המחיר תוך התקופה האמורה, או תוך תקופה מוארכת כפי שקבע רשם ההוצאה לפועל, יחולט הערבון שנתן, ודינו כדין מזומנים ששולמו לטובת הזוכה; רשם ההוצאה לפועל יחליט כאמור בתקנת משנה (ב) לגבי המציע שלאחריו והאמור לגבי המציע הראשון יחול על אותו מציע, והוא הדין לגבי המציעים הבאים אחריו.",
+  "effect": "הערבון שנתן המציע מחולט.",
+  "limits": "declaredBuyer מציין שהמציע הוכרז כקונה במכירה הפומבית. depositGiven מציין שהוא נתן ערבון. withdrewOffer מציין שלאחר ההכרזה חזר בו מהצעתו. balanceUnpaid מציין שנמסרה לו דרישה לשלם את יתרת המחיר, והוא לא שילם אותה; די באחד מהם. periodPassed מציין שחלפו שבעת הימים מיום המצאת הדרישה, ואם רשם ההוצאה לפועל האריך את התקופה - שחלפה התקופה המוארכת; הוא נדרש רק באי-תשלום. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "declaredBuyer": "Bool",
+    "depositGiven": "Bool",
+    "withdrewOffer": "Bool",
+    "balanceUnpaid": "Bool",
+    "periodPassed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "declaredBuyer and depositGiven and (withdrewOffer or (balanceUnpaid and periodPassed)) and not otherArrangement",
+  "requires": "declaredBuyer",
+  "examples": [
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": true,
+        "balanceUnpaid": false,
+        "periodPassed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredBuyer": false,
+        "depositGiven": true,
+        "withdrewOffer": true,
+        "balanceUnpaid": false,
+        "periodPassed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": false,
+        "withdrewOffer": true,
+        "balanceUnpaid": false,
+        "periodPassed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": true,
+        "balanceUnpaid": false,
+        "periodPassed": true,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": false,
+        "balanceUnpaid": false,
+        "periodPassed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": false,
+        "balanceUnpaid": true,
+        "periodPassed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": true,
+        "balanceUnpaid": false,
+        "periodPassed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": false,
+        "balanceUnpaid": true,
+        "periodPassed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredBuyer": true,
+        "depositGiven": true,
+        "withdrewOffer": true,
+        "balanceUnpaid": true,
+        "periodPassed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
