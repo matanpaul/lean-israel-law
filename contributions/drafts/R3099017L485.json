@@ -1,0 +1,63 @@
+{
+  "source": "R3099017L485:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "חבילה שנשלחה לשטח של מינהל דואר כאמור בפסקה (1) וניזוקה, נגנבה או אבדה במהלך מתן שירותי דואר ועקב שירותים אלה, דינה לענין אחריות בעל רישיון כללי כדין חבילה שהיא דבר דואר פנים.",
+  "effect": "A parcel sent to the territory of a postal administration that does not recognize liability under the Postal Convention, and damaged, stolen or lost during postal services given by the general licensee and due to them, is treated as a domestic postal item for the general licensee's liability.",
+  "limits": "Covers only subsection 83(b)(2), the case where the destination is the non-recognizing administration. Subsection (b)(1), the reverse direction (sent from such a territory), is not modeled. 'Domestic postal item' liability rules (sections 77-82) are not reproduced, so the effect states only the classification, not the amount or conditions of liability. Whether an administration 'recognizes liability under the Convention' is determined outside this passage and is taken as a given fact. 'Due to these services' causation is treated as a Boolean input without further definition. Assumes the parcel was sent through the general licensee's service. Section 84 (limitation periods), 85 (clerk liability limits) and 86 (exemptions) are not modeled. The subsection (a) rule on the Convention's liability terms is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "sentToNonLiableAdmin": "Bool",
+    "damagedOrLost": "Bool",
+    "handledByLicensee": "Bool"
+  },
+  "when": "sentToNonLiableAdmin and damagedOrLost and handledByLicensee",
+  "requires": "handledByLicensee",
+  "examples": [
+    {
+      "input": {
+        "sentToNonLiableAdmin": true,
+        "damagedOrLost": true,
+        "handledByLicensee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentToNonLiableAdmin": false,
+        "damagedOrLost": true,
+        "handledByLicensee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentToNonLiableAdmin": true,
+        "damagedOrLost": false,
+        "handledByLicensee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentToNonLiableAdmin": true,
+        "damagedOrLost": true,
+        "handledByLicensee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentToNonLiableAdmin": true,
+        "damagedOrLost": false,
+        "handledByLicensee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentToNonLiableAdmin": false,
+        "damagedOrLost": false,
+        "handledByLicensee": false
+      },
+      "supports": false
+    }
+  ]
+}
