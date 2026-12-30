@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L826:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ואם לא נדחתה ההצעה על ידי המועצה בתום שלושים יום מיום שהוגשה בכתב, יראו את הצעת ההחלטה כהחלטת המועצה",
+  "effect": "A committee's agricultural resolution proposal is deemed a council decision once thirty days pass without council rejection.",
+  "limits": "Covers only the deemed-decision sentence of §159 in the pinned oldid 3099011 text, which may be a consolidated version; later amendments were not checked. Assumes the matter is agricultural, the committee's proposal was submitted to the council in writing, and the thirty days run from that written submission. 'Not rejected' is read as no council rejection by the deadline; the rule does not model the council's duty to place the proposal on its agenda and discuss it promptly, or what counts as a rejection. Ignores the §160 appeal right and stay of execution, which may bar implementing a deemed decision and is not modelled here. Does not decide validity under other laws or quorum rules. A failed test leaves other grounds open.",
+  "facts": {
+    "agriculturalMatter": "Bool",
+    "committeeProposed": "Bool",
+    "councilRejected": "Bool",
+    "daysSinceSubmitted": "Nat"
+  },
+  "when": "agriculturalMatter and committeeProposed and not councilRejected and daysSinceSubmitted >= 30",
+  "requires": "daysSinceSubmitted >= 30",
+  "examples": [
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": true,
+        "councilRejected": false,
+        "daysSinceSubmitted": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": true,
+        "councilRejected": false,
+        "daysSinceSubmitted": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": true,
+        "councilRejected": true,
+        "daysSinceSubmitted": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": false,
+        "councilRejected": false,
+        "daysSinceSubmitted": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": false,
+        "committeeProposed": true,
+        "councilRejected": false,
+        "daysSinceSubmitted": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": true,
+        "councilRejected": false,
+        "daysSinceSubmitted": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "committeeProposed": true,
+        "councilRejected": false,
+        "daysSinceSubmitted": 0
+      },
+      "supports": false
+    }
+  ]
+}
