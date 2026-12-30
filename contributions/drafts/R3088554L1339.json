@@ -1,0 +1,63 @@
+{
+  "source": "R3088554L1339:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "בקביעת המניין החוקי ומניין הקולות באסיפה יובאו בחשבון גם הקולות המנויים בתוצאות ההצבעה האלקטרונית",
+  "effect": "Electronic votes listed in the electronic voting results count toward the quorum and vote tally of the assembly.",
+  "limits": "Applies only to assemblies (אסיפה) within the chapter's scope. The passage incorporates §§35יב3 and 35טז8 and §87 of the Companies Law (as applied through §65לב of the Partnerships Ordinance, where relevant). Those rules are not formalized here and may change quorum or counting. The passage does not say how votes are listed, verified, or reconciled with votes cast in other ways. It also does not address the blocking or suspension orders in the preceding section's subsection (ב); this draft assumes the system was not blocked for the vote. A failed test leaves other grounds open.",
+  "facts": {
+    "electronicVoteListed": "Bool",
+    "electronicVotes": "Nat",
+    "assemblyMeeting": "Bool"
+  },
+  "when": "electronicVoteListed and assemblyMeeting and electronicVotes > 0",
+  "requires": "assemblyMeeting",
+  "examples": [
+    {
+      "input": {
+        "electronicVoteListed": true,
+        "electronicVotes": 5,
+        "assemblyMeeting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electronicVoteListed": false,
+        "electronicVotes": 5,
+        "assemblyMeeting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicVoteListed": true,
+        "electronicVotes": 0,
+        "assemblyMeeting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicVoteListed": true,
+        "electronicVotes": 5,
+        "assemblyMeeting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicVoteListed": true,
+        "electronicVotes": 1,
+        "assemblyMeeting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electronicVoteListed": false,
+        "electronicVotes": 0,
+        "assemblyMeeting": false
+      },
+      "supports": false
+    }
+  ]
+}
