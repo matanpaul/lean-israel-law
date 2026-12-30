@@ -1,0 +1,117 @@
+{
+  "source": "R3085521L752:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "(א) הישיבה הראשונה של הועד המקומי הראשון תתכנס, תוך 14 יום מיום אישור מינויו על ידי השר, על פי הזמנת ראש המועצה והוא ישב בראשה וינהלנה עד שייבחר ראש הועד המקומי.\n: (ב) לא קויימו הוראות סעיף קטן (א), יכנס השר את הועד המקומי לישיבתו הראשונה והוא ישב בראשה וינהלנה עד שייבחר ראש הועד המקומי.",
+  "effect": "על שר הפנים לכנס את הוועד המקומי הראשון לישיבתו הראשונה.",
+  "limits": "isFirstCommittee מציין שמדובר בוועד המקומי הראשון ביישוב במועצה אזורית, שהמועצה מינתה. appointmentApproved מציין שהשר אישר את המינוי. daysSinceApproval הוא מספר הימים המלאים שעברו מיום האישור עד יום הבדיקה; עד 14 ימים הכינוס הוא על פי הזמנת ראש המועצה. firstMeetingHeld מציין שהוועד כבר התכנס לישיבתו הראשונה. electedCommitteeServes מציין שכבר נבחר ועד מקומי לפי הצו, ולכן כהונת הוועד הראשון הסתיימה. ישיבת ועד נבחר לפי סעיף 104 אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isFirstCommittee": "Bool",
+    "appointmentApproved": "Bool",
+    "daysSinceApproval": "Nat",
+    "firstMeetingHeld": "Bool",
+    "electedCommitteeServes": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "isFirstCommittee and appointmentApproved and (daysSinceApproval > 14) and not firstMeetingHeld and not electedCommitteeServes and not otherArrangement",
+  "requires": "isFirstCommittee",
+  "examples": [
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFirstCommittee": false,
+        "appointmentApproved": true,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": false,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": true,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 15,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 0,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 14,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFirstCommittee": true,
+        "appointmentApproved": true,
+        "daysSinceApproval": 40,
+        "firstMeetingHeld": false,
+        "electedCommitteeServes": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
