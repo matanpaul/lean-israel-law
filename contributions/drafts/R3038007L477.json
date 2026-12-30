@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L477:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "עסקה שנעשתה בניגוד להוראות סעיף זה – בטלה",
+  "effect": "A company's transaction with the local authority in its area, outside the listed §26(ב) categories and outside a §26(ג) secondment, is void.",
+  "limits": "Assumes the counterparty is a local authority in the company's area under §26(א) and the transaction was concluded. Does not model the conditions of listed categories (1) to (5), including the council rules, supervisor approval, and the council pre-approval and supervisor opinion required by category (5); a transaction in a listed category may still be void if its conditions were not met. Does not model the §26(ג) secondment conditions (supervisor approval, time limits). Does not model §26(ד) timing rules or §26(ב) economic-efficiency requirement. Ignores the Contracts Law §31 jurisdiction bar, which is a consequence of voidness and not an input. A failed test leaves other grounds open.",
+  "facts": {
+    "withLocalAuthorityInArea": "Bool",
+    "listedCategory": "Bool",
+    "secondmentUnderSubsection3": "Bool"
+  },
+  "when": "withLocalAuthorityInArea and not listedCategory and not secondmentUnderSubsection3",
+  "requires": "withLocalAuthorityInArea",
+  "examples": [
+    {
+      "input": {
+        "withLocalAuthorityInArea": true,
+        "listedCategory": false,
+        "secondmentUnderSubsection3": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withLocalAuthorityInArea": true,
+        "listedCategory": true,
+        "secondmentUnderSubsection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withLocalAuthorityInArea": false,
+        "listedCategory": false,
+        "secondmentUnderSubsection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withLocalAuthorityInArea": true,
+        "listedCategory": false,
+        "secondmentUnderSubsection3": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withLocalAuthorityInArea": true,
+        "listedCategory": true,
+        "secondmentUnderSubsection3": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withLocalAuthorityInArea": false,
+        "listedCategory": true,
+        "secondmentUnderSubsection3": false
+      },
+      "supports": false
+    }
+  ]
+}
