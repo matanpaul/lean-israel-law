@@ -1,0 +1,95 @@
+{
+  "source": "R3104361L389:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "תמסור לו הרשות, על אף האמור בכל דין, את המידע",
+  "effect": "The authority must disclose the requested information to the advisory team despite any other law.",
+  "limits": "Models only subsection (א) with its main trigger. Assumes the Governor's approach with the Finance Minister's consent is documented and that the team's request is for information it needs for its task. Does not decide whether a request is well-founded. The exclusion for information that could identify a customer of the financial entity, or personal information as defined in §3 of the Privacy Protection Law (not reproduced here), is a single Bool fact that is assumed to be settled before the test. The 'listed authority' status is a Bool taken from the §27ו1(ד) definition, and the sub-conditions of item (4) on the Competition Authority are not modeled. Does not cover the use and confidentiality duties in (ב) and (ג), nor any court order. Taken at face value, 'despite any law' is not checked against other statutes. Section amended by תשפ\"ו; this draft uses the text as shown in the pinned revision.",
+  "facts": {
+    "governorApproached": "Bool",
+    "ministerConsent": "Bool",
+    "teamRequested": "Bool",
+    "listedAuthority": "Bool",
+    "infoNeeded": "Bool",
+    "customerOrPersonalInfo": "Bool"
+  },
+  "when": "governorApproached and ministerConsent and teamRequested and listedAuthority and infoNeeded and not customerOrPersonalInfo",
+  "requires": "governorApproached",
+  "examples": [
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": true,
+        "teamRequested": true,
+        "listedAuthority": true,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": false,
+        "teamRequested": true,
+        "listedAuthority": true,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governorApproached": false,
+        "ministerConsent": true,
+        "teamRequested": true,
+        "listedAuthority": true,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": true,
+        "teamRequested": false,
+        "listedAuthority": true,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": true,
+        "teamRequested": true,
+        "listedAuthority": true,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": true,
+        "teamRequested": true,
+        "listedAuthority": false,
+        "infoNeeded": true,
+        "customerOrPersonalInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governorApproached": true,
+        "ministerConsent": true,
+        "teamRequested": true,
+        "listedAuthority": true,
+        "infoNeeded": false,
+        "customerOrPersonalInfo": false
+      },
+      "supports": false
+    }
+  ]
+}
