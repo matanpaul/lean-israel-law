@@ -1,0 +1,63 @@
+{
+  "source": "R3099011L2268:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "המוסר ביודעין הודעה כוזבת בטופס שמילואו חובה, או בכל מסמך אחר שהגשתו רשות או חובה, לפי הוראות הפקודה, דינו - קנס 300 לירות או מאסר שלושה חדשים, זולת אם נקבע בפקודה זו עונש אחר.",
+  "effect": "A knowingly false notice in a form or document governed by the ordinance is punishable under this section.",
+  "limits": "Covers only the sentence in the section body, read as one rule. Assumes 'knowingly' (ביודעין) is proven by the prosecution; the draft does not model how knowledge is shown. 'Governed by the ordinance' is a reading of 'לפי הוראות הפקודה' and of forms whose completion or submission is mandatory or permitted; the draft does not check whether a specific form is actually required by the ordinance. The penalty (fine of 300 lirot or three months) is not modelled, and the lirot amount is historical. Does not model whether the false notice caused harm. Assumes no other penalty is set in the ordinance (the 'unless' clause is modelled only as a plain Bool, not by checking which provisions set a penalty). Other sections such as §335 (catch-all penalty of 75 lirot) and §336 (payment of fees) are not considered. Result is one sufficient condition, not a full statement of liability.",
+  "facts": {
+    "knowinglyFalse": "Bool",
+    "underOrdinance": "Bool",
+    "otherPenaltySet": "Bool"
+  },
+  "when": "knowinglyFalse and underOrdinance and not otherPenaltySet",
+  "requires": "knowinglyFalse",
+  "examples": [
+    {
+      "input": {
+        "knowinglyFalse": true,
+        "underOrdinance": true,
+        "otherPenaltySet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "knowinglyFalse": false,
+        "underOrdinance": true,
+        "otherPenaltySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "knowinglyFalse": true,
+        "underOrdinance": false,
+        "otherPenaltySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "knowinglyFalse": true,
+        "underOrdinance": true,
+        "otherPenaltySet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "knowinglyFalse": false,
+        "underOrdinance": false,
+        "otherPenaltySet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "knowinglyFalse": true,
+        "underOrdinance": true,
+        "otherPenaltySet": false
+      },
+      "supports": true
+    }
+  ]
+}
