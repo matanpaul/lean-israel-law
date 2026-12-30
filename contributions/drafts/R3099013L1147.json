@@ -1,0 +1,56 @@
+{
+  "source": "R3099013L1147:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "בעת הגשת בקשת ההפטר לא עלה סך חובותיו של החייב, לרבות חובות שאינם בני-הפטר, על 800,000 שקלים חדשים",
+  "effect": "The debt-amount condition in section 69י3(a)(2) is met when the debtor's total debts at filing do not exceed 800,000 NIS.",
+  "limits": "Covers only the first limb of condition (2), measured as total debts at filing including non-dischargeable debts. The alternative limb (principal of at most 400,000 NIS and total of at most 2,000,000 NIS, applied when total exceeds 800,000 NIS) is not modeled, so the test returns false for totals above 800,000 even where that alternative might be met. Assumes the debtor is a restricted-means debtor under this section. Conditions (1), (3) to (6), the section 69ז payment order, and the section 69י4 exceptions are not modeled, and the discharge order itself is not supported. The phrase 'total debts' is read as the sum in NIS with no further adjustment. Amounts are treated as whole NIS. A failed test leaves the other conditions open.",
+  "facts": {
+    "restrictedMeansDebtor": "Bool",
+    "totalDebtsNIS": "Nat"
+  },
+  "when": "restrictedMeansDebtor and totalDebtsNIS <= 800000",
+  "requires": "restrictedMeansDebtor",
+  "examples": [
+    {
+      "input": {
+        "restrictedMeansDebtor": true,
+        "totalDebtsNIS": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictedMeansDebtor": true,
+        "totalDebtsNIS": 800000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictedMeansDebtor": true,
+        "totalDebtsNIS": 800001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedMeansDebtor": false,
+        "totalDebtsNIS": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictedMeansDebtor": true,
+        "totalDebtsNIS": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictedMeansDebtor": true,
+        "totalDebtsNIS": 2000000
+      },
+      "supports": false
+    }
+  ]
+}
