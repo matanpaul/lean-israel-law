@@ -1,0 +1,63 @@
+{
+  "source": "R3038007L1253:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "החל ביום תחילת פעילות החברה, למעט חברת ביוב, תהיה כל אחת מן הרשויות המקומיות שבתחום החברה (להלן – הרשות המקומית) משוחררת מחובותיה לאספקת שירותי מים ושירותי ביוב",
+  "effect": "The local authority is released from its duties to supply water and sewage services.",
+  "limits": "Covers only the release from supply duties in §139(א), not the transfer of powers ('ויינטלו ממנה סמכויותיה') or the proviso that the authority's duties as a shareholder of the company remain. Assumes the company is a water and sewage corporation under this Act, that the authority lies within the company's area, and that the company's operation has started. Excludes a sewage company (חברת ביוב), which is governed by §139(א1) and the transfer day ('יום המעבר'), not modelled here. Does not address the restrictions in §139(ב) or the separate rules under §146. 'Facts' treat the start of operation as a yes/no input; the exact start date is not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "companyBeganOperation": "Bool",
+    "sewageCompany": "Bool",
+    "authorityInCompanyArea": "Bool"
+  },
+  "when": "companyBeganOperation and not sewageCompany and authorityInCompanyArea",
+  "requires": "companyBeganOperation",
+  "examples": [
+    {
+      "input": {
+        "companyBeganOperation": true,
+        "sewageCompany": false,
+        "authorityInCompanyArea": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyBeganOperation": true,
+        "sewageCompany": true,
+        "authorityInCompanyArea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyBeganOperation": false,
+        "sewageCompany": false,
+        "authorityInCompanyArea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyBeganOperation": true,
+        "sewageCompany": false,
+        "authorityInCompanyArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyBeganOperation": false,
+        "sewageCompany": true,
+        "authorityInCompanyArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyBeganOperation": true,
+        "sewageCompany": true,
+        "authorityInCompanyArea": false
+      },
+      "supports": false
+    }
+  ]
+}
