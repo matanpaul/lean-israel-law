@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L260:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מספר הדירקטורים שהם עובדים של מנהל קרן או מועסקים על ידי מנהל קרן לא יעלה על שליש ממספרם הכולל.",
+  "effect": "The number of directors who work for or are employed by the fund manager does not exceed one third of all directors.",
+  "limits": "Applies only to a fund manager (מנהל קרן) under this law, as §16 is headed. Counts directors who are employees of, or employed by, the fund manager; the passage does not say how to treat a director employed by a parent or affiliate. Assumes total and employee counts are of directors serving at the same time. Does not address how the cap is enforced when a director leaves mid-term, nor any exception set by regulation. Treats a board with zero directors as not supported, which is a conservative reading the text does not state. Other §16 rules (minimum of five directors, external directors, cross-directorships) are separate and not tested here. Quoted from line 271 of the pinned source; the section header is line 260.",
+  "facts": {
+    "isFundManagerBoard": "Bool",
+    "employeeDirectors": "Nat",
+    "totalDirectors": "Nat"
+  },
+  "when": "isFundManagerBoard and totalDirectors > 0 and employeeDirectors * 3 <= totalDirectors",
+  "requires": "isFundManagerBoard",
+  "examples": [
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 1,
+        "totalDirectors": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 2,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 0,
+        "totalDirectors": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 2,
+        "totalDirectors": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 3,
+        "totalDirectors": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFundManagerBoard": false,
+        "employeeDirectors": 1,
+        "totalDirectors": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFundManagerBoard": true,
+        "employeeDirectors": 0,
+        "totalDirectors": 0
+      },
+      "supports": false
+    }
+  ]
+}
