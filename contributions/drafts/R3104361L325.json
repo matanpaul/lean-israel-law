@@ -1,0 +1,70 @@
+{
+  "source": "R3104361L325:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "תאגיד בנקאי רשאי להחזיק אמצעי שליטה בתאגיד ריאלי, אם אמצעי השליטה נועדו בתום לב לשמש ערובה לחיוב",
+  "effect": "The banking corporation may hold these control means despite the chapter's restrictions.",
+  "limits": "Applies only to control means held in a non-bank company (real company, תאגיד ריאלי). 'Good faith' is not defined and is treated as a Boolean input. The 'intended as collateral' test is assumed to be assessed when the control means are held. The voting limit is simplified to a single Boolean: the bank votes only on decisions under s.350 of the Companies Law, voluntary liquidation decisions, and decisions that could harm its rights as a creditor. The rule does not model §27 forced-sale duties, which apply when the collateral is realized and the bank becomes a controller or interested party. Other chapter rules, licensing conditions, and the Companies Law are not checked. Section 26 is an exception ('על אף הוראות פרק זה'), so the rule supports the effect only when all conditions in 'when' hold. A failed test leaves the other grounds open.",
+  "facts": {
+    "targetNonBank": "Bool",
+    "goodFaith": "Bool",
+    "intendedAsCollateral": "Bool",
+    "votesRestricted": "Bool"
+  },
+  "when": "targetNonBank and goodFaith and intendedAsCollateral and votesRestricted",
+  "requires": "targetNonBank and intendedAsCollateral",
+  "examples": [
+    {
+      "input": {
+        "targetNonBank": true,
+        "goodFaith": true,
+        "intendedAsCollateral": true,
+        "votesRestricted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "targetNonBank": true,
+        "goodFaith": false,
+        "intendedAsCollateral": true,
+        "votesRestricted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetNonBank": true,
+        "goodFaith": true,
+        "intendedAsCollateral": false,
+        "votesRestricted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetNonBank": true,
+        "goodFaith": true,
+        "intendedAsCollateral": true,
+        "votesRestricted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetNonBank": false,
+        "goodFaith": true,
+        "intendedAsCollateral": true,
+        "votesRestricted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "targetNonBank": false,
+        "goodFaith": false,
+        "intendedAsCollateral": false,
+        "votesRestricted": false
+      },
+      "supports": false
+    }
+  ]
+}
