@@ -1,0 +1,55 @@
+{
+  "source": "R2970724L596:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "ומניות המקנות שליטה בחברה הוקצו או הועברו - בדרך מכירה או בכל דרך אחרת, פרט לירושה - באופן שיש בכך להקנות או להעביר את השליטה בחברה, זכאי בעל הבית לחלק מחלקו לפי חוק זה בדמי המפתח העשויים לינתן בעד בית העסק",
+  "effect": "The landlord is entitled to a share of the key money for the business premises.",
+  "limits": "Covers only entitlement to a share, not the amount. §120 gives no formula for the amount; it is set by agreement or by the labour court under §123, and the share is proportional to the control ratio of the transferred shares, which this draft does not model. Assumes the tenant is a closely-held company as defined by reference to section 76 of the Income Tax Ordinance, and that tenantIsCloseCompany is decided outside this rule. controlShiftByShares means the allocation or transfer is of shares that confer control and in fact gives or moves control of the company. Inheritance is the only excluded transfer method in the text; other exceptions are not modeled. Assumes the premises are not leased by an approved public body under §125, since that section excludes this Part for such premises. Two-year aggregation under §122 and the holding-period rule under §124 are omitted. Assumes the premises are business premises (בית עסק). A failed test leaves other grounds open.",
+  "facts": {
+    "tenantIsCloseCompany": "Bool",
+    "controlShiftByShares": "Bool",
+    "byInheritance": "Bool"
+  },
+  "when": "tenantIsCloseCompany and controlShiftByShares and not byInheritance",
+  "requires": "tenantIsCloseCompany",
+  "examples": [
+    {
+      "input": {
+        "tenantIsCloseCompany": true,
+        "controlShiftByShares": true,
+        "byInheritance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantIsCloseCompany": false,
+        "controlShiftByShares": true,
+        "byInheritance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsCloseCompany": true,
+        "controlShiftByShares": false,
+        "byInheritance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsCloseCompany": true,
+        "controlShiftByShares": true,
+        "byInheritance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsCloseCompany": false,
+        "controlShiftByShares": false,
+        "byInheritance": true
+      },
+      "supports": false
+    }
+  ]
+}
