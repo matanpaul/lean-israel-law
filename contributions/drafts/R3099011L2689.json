@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L2689:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "ולפי דרישת שליש מהנוכחים בישיבת המועצה - ציון שמות המצביעים ואופן הצבעתם",
+  "effect": "The protocol must record the names of the voters and how each voted when at least a third of those present demand it.",
+  "limits": "Covers only the voter-name clause in item (8). It does not cover the general recording and protocol duty in (א), the full-transcript option in (ג), or the other items in (ב). Reads 'שליש מהנוכחים' as at least one third of members present at the meeting, counted at the time of the demand. Assumes the demand is made in the meeting and the vote is taken there. Does not address who may make the demand beyond 'present', timing of the demand, or whether a closed session (§54) changes recording. A failed test leaves other grounds open. A negative example with inconsistent inputs checks rejection of the record. It establishes no legal outcome for those facts.",
+  "facts": {
+    "voteTaken": "Bool",
+    "present": "Nat",
+    "demanders": "Nat"
+  },
+  "when": "voteTaken and demanders > 0 and demanders <= present and demanders * 3 >= present",
+  "requires": "present > 0",
+  "examples": [
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 6,
+        "demanders": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 7,
+        "demanders": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 3,
+        "demanders": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voteTaken": false,
+        "present": 3,
+        "demanders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 5,
+        "demanders": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 4,
+        "demanders": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 1,
+        "demanders": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 10,
+        "demanders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voteTaken": true,
+        "present": 0,
+        "demanders": 0
+      },
+      "supports": false
+    }
+  ]
+}
