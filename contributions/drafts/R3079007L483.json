@@ -1,0 +1,63 @@
+{
+  "source": "R3079007L483:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "החבר הורשע על ידי בית דין משמעתי ולאור הרשעתו סבורה הלשכה שאין הוא ראוי לשמש מאמן",
+  "effect": "The Bar may bar the member from receiving a new trainer approval for up to five years.",
+  "limits": "Covers only ground (2) of §30: a disciplinary conviction plus the Bar's judgment that the member is unfit to train. Ground (1), based on a supervisor's complaint about inadequate training, is omitted. The rule is discretionary (רשאית), so it does not say the Bar must act. The model does not capture the five-year cap as a fact, the cancellation of an existing approval under §29(a)(4), or whether a conviction must be final. The 'opportunity to argue' is modeled as a Bool and the content of that hearing is not assessed. The Bar's judgment of unfitness is treated as a given input. The model assumes the member is a trainer whose approval falls under §29(a)(4), which the text implies but the draft does not check. The five-year period is counted from the date of cancellation. §29 and §41ב are not read.",
+  "facts": {
+    "hearingGiven": "Bool",
+    "disciplinaryConviction": "Bool",
+    "barDeemsUnfit": "Bool"
+  },
+  "when": "hearingGiven and disciplinaryConviction and barDeemsUnfit",
+  "requires": "hearingGiven",
+  "examples": [
+    {
+      "input": {
+        "hearingGiven": true,
+        "disciplinaryConviction": true,
+        "barDeemsUnfit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hearingGiven": true,
+        "disciplinaryConviction": true,
+        "barDeemsUnfit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingGiven": false,
+        "disciplinaryConviction": true,
+        "barDeemsUnfit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingGiven": true,
+        "disciplinaryConviction": false,
+        "barDeemsUnfit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingGiven": true,
+        "disciplinaryConviction": false,
+        "barDeemsUnfit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingGiven": true,
+        "disciplinaryConviction": true,
+        "barDeemsUnfit": true
+      },
+      "supports": true
+    }
+  ]
+}
