@@ -1,0 +1,55 @@
+{
+  "source": "R3099017L807:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "הנותן שירות דואר בתחום המוסדר בלא רישיון או הפועל שלא לפי היתר",
+  "effect": "Providing regulated postal service without a licence or permit covering it is an offence punishable by fine.",
+  "limits": "Covers only the fine-bearing offence in §92(a), as stated in the quoted clause. The fine amount is by reference to penal law §61(a)(4), which is not reproduced here. The regulated field is defined by §1A(b), which is not in this passage, so 'regulatedField' is an external input. 'licensedOrPermitted' merges two cases: no licence or permit at all, and a permit held but acted outside of. The draft treats both as the same fact, which simplifies the text. Intent, defences and the temporal rule marked 'החל מהמועד הקובע' are not modelled. The continuing-offence extra fine in §92(a1) and forfeiture under §92(b) are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "providesPostal": "Bool",
+    "regulatedField": "Bool",
+    "licensedOrPermitted": "Bool"
+  },
+  "when": "providesPostal and regulatedField and not licensedOrPermitted",
+  "requires": "providesPostal",
+  "examples": [
+    {
+      "input": {
+        "providesPostal": true,
+        "regulatedField": true,
+        "licensedOrPermitted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesPostal": true,
+        "regulatedField": true,
+        "licensedOrPermitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPostal": false,
+        "regulatedField": true,
+        "licensedOrPermitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPostal": true,
+        "regulatedField": false,
+        "licensedOrPermitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPostal": false,
+        "regulatedField": false,
+        "licensedOrPermitted": true
+      },
+      "supports": false
+    }
+  ]
+}
