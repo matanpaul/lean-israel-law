@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L981:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "הערר יוגש תוך 7 ימים מיום שיוודע לועד על הפעולה או על הימנעות מפעולה המשמשת יסוד לערר.",
+  "effect": "The local committee's appeal is filed in time.",
+  "limits": "Applies only where the appellant is a local committee (ועד מקומי) and the appeal concerns a council action, decision, or omission. Counts 'learned' as actual knowledge of the act or omission; the passage does not define when knowledge arises or how days are counted, so the test treats daysSinceLearned as the count the parties agree on, with day 7 included. The passage sets no consequence for a late appeal and no extension mechanism, so this rule does not say the appeal fails, only that the time limit is met. Does not cover the separate 7-day period for council explanations in the same section, the minister's decision under subsection (ג), or grounds under subsection (א). Based on the 1958 order text at the pinned revision; later amendments to §136 and related definitions in §136א were not checked against other revisions.",
+  "facts": {
+    "isLocalCommittee": "Bool",
+    "concernsCouncilActOrOmission": "Bool",
+    "daysSinceLearned": "Nat"
+  },
+  "when": "isLocalCommittee and concernsCouncilActOrOmission and daysSinceLearned <= 7",
+  "requires": "isLocalCommittee",
+  "examples": [
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalCommittee": false,
+        "concernsCouncilActOrOmission": true,
+        "daysSinceLearned": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalCommittee": true,
+        "concernsCouncilActOrOmission": false,
+        "daysSinceLearned": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalCommittee": false,
+        "concernsCouncilActOrOmission": false,
+        "daysSinceLearned": 0
+      },
+      "supports": false
+    }
+  ]
+}
