@@ -1,0 +1,88 @@
+{
+  "source": "R3079189L780:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "רשאי הממונה למסור ידיעה או מסמך שבידיו לרשות מוסמכת במדינת חוץ שתפקידה לפקח על מי שעוסק בביטוח או בתיווך לענין ביטוח, באותה מדינה.",
+  "effect": "The Commissioner may transfer the information or document to a foreign insurance regulator when the conditions of subsections (b) and (c) are met.",
+  "limits": "The quote grants the permission in subsection (a) only. The conditions come from subsections (b) and (c), which are not quoted; the draft assumes them as stated in the same section. Subsection (a) overrides section 50A ('על אף'). The permission is discretionary ('רשאי'), so the effect says 'may', not 'must'. The Commissioner must be satisfied ('נוכח') that the conditions hold, so the test depends on that finding. 'Secrecy or no-onward-transfer undertaking' is modeled as one Bool, following the 'או' in (b)(2). 'harmFinding' is true only if the Commissioner has determined that transfer would harm an investigation or state security; absence of a determination is treated as false. The draft does not address other laws on privacy or cross-border data transfer, nor any further administrative conditions. Assumes the foreign authority supervises insurance or insurance intermediation in its own country, as subsection (a) requires.",
+  "facts": {
+    "foreignInsuranceRegulator": "Bool",
+    "requestedForFunction": "Bool",
+    "secrecyOrNoOnwardUndertaking": "Bool",
+    "harmFinding": "Bool"
+  },
+  "when": "foreignInsuranceRegulator and requestedForFunction and secrecyOrNoOnwardUndertaking and not harmFinding",
+  "requires": "foreignInsuranceRegulator",
+  "examples": [
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": true,
+        "secrecyOrNoOnwardUndertaking": true,
+        "harmFinding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": false,
+        "requestedForFunction": true,
+        "secrecyOrNoOnwardUndertaking": true,
+        "harmFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": false,
+        "secrecyOrNoOnwardUndertaking": true,
+        "harmFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": true,
+        "secrecyOrNoOnwardUndertaking": false,
+        "harmFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": true,
+        "secrecyOrNoOnwardUndertaking": true,
+        "harmFinding": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": false,
+        "secrecyOrNoOnwardUndertaking": false,
+        "harmFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": true,
+        "requestedForFunction": true,
+        "secrecyOrNoOnwardUndertaking": true,
+        "harmFinding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignInsuranceRegulator": false,
+        "requestedForFunction": false,
+        "secrecyOrNoOnwardUndertaking": false,
+        "harmFinding": true
+      },
+      "supports": false
+    }
+  ]
+}
