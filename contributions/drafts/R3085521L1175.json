@@ -1,0 +1,71 @@
+{
+  "source": "R3085521L1175:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "והם רשאים לעתור נגד הסירוב, לא יאוחר מהיום ה-20 שלפני יום הבחירות",
+  "effect": "A refused list, its substitute, or the candidate concerned may petition the administrative court against the refusal when the petition is filed at least 20 days before election day.",
+  "limits": "Covers only refusals by the election manager under §167(א), whether of a whole or partial list, a nickname or letter, or a candidate offer. Does not model the 23-day written-notice duty, the petition procedure referred to in §167(ד) through §42(ג) of the Elections Law, the separate petition right of committee members in §167(ג), or the repealed §167(ב). The effect says only that the petition may be brought, not that it will succeed. Assumes 'petitionerIsListAgentOrCandidate' stands for the persons named in the text (list agent, substitute, or the candidate refused). Treats the 20-day limit as inclusive, so filing exactly 20 days before election day is allowed. Assumes daysBeforeElection counts the calendar days between filing and election day. A failed test leaves other grounds open.",
+  "facts": {
+    "managerRefused": "Bool",
+    "petitionerIsListAgentOrCandidate": "Bool",
+    "daysBeforeElection": "Nat"
+  },
+  "when": "managerRefused and petitionerIsListAgentOrCandidate and daysBeforeElection >= 20",
+  "requires": "managerRefused",
+  "examples": [
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerRefused": false,
+        "petitionerIsListAgentOrCandidate": true,
+        "daysBeforeElection": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerRefused": true,
+        "petitionerIsListAgentOrCandidate": false,
+        "daysBeforeElection": 25
+      },
+      "supports": false
+    }
+  ]
+}
