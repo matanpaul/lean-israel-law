@@ -1,0 +1,70 @@
+{
+  "source": "R3087778L796:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "בית המשפט רשאי למנות אדם לממונה על תפיסת ראיות לשם ביצוע חיפוש, צילום, העתקה או תפיסה של ראיות המצויות בידי המשיב או בשליטתו אם שוכנע כי קיים חשש ממשי שהמשיב או אדם אחר מטעמו עלול להעלים את הראיות, לערוך בהן שינויים או להשמידן, וכי הדבר יכביד באופן ממשי על קיום ההליך או על גילוי האמת.",
+  "effect": "The court may appoint an evidence custodian for evidence held by the respondent when there is a real risk of concealment, alteration or destruction and that would materially burden the proceeding.",
+  "limits": "The appointment power is discretionary (may), so a court can still decline when all conditions hold; the effect is permissive only. Treats possession or control as one Bool and folds 'someone acting on the respondent's behalf' into the concealment-risk fact. Assumes the court has actually made the required finding ('שוכנע'), which is modeled as a Bool supplied by the court's decision. The conjunction 'and that would materially burden' is read as a cumulative requirement, following the 'וכי' wording. Pending proceeding is treated as necessary because the power serves an existing action. Omits the procedural rules in regs 112-122 that apply with changes under subsection (ג), the separate power to order entry to premises under subsection (ב), and the definition of evidence under subsection (ד), which is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "pendingProceeding": "Bool",
+    "evidenceHeldByRespondent": "Bool",
+    "realRiskOfConcealment": "Bool",
+    "materialBurden": "Bool"
+  },
+  "when": "pendingProceeding and evidenceHeldByRespondent and realRiskOfConcealment and materialBurden",
+  "requires": "pendingProceeding",
+  "examples": [
+    {
+      "input": {
+        "pendingProceeding": true,
+        "evidenceHeldByRespondent": true,
+        "realRiskOfConcealment": true,
+        "materialBurden": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pendingProceeding": false,
+        "evidenceHeldByRespondent": true,
+        "realRiskOfConcealment": true,
+        "materialBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pendingProceeding": true,
+        "evidenceHeldByRespondent": false,
+        "realRiskOfConcealment": true,
+        "materialBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pendingProceeding": true,
+        "evidenceHeldByRespondent": true,
+        "realRiskOfConcealment": false,
+        "materialBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pendingProceeding": true,
+        "evidenceHeldByRespondent": true,
+        "realRiskOfConcealment": true,
+        "materialBurden": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pendingProceeding": false,
+        "evidenceHeldByRespondent": false,
+        "realRiskOfConcealment": false,
+        "materialBurden": false
+      },
+      "supports": false
+    }
+  ]
+}
