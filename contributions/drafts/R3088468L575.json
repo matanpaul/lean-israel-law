@@ -1,0 +1,87 @@
+{
+  "source": "R3088468L575:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "היתר הפליטה ניתן על יסוד מידע כוזב או מטעה",
+  "effect": "The Controller may revoke or suspend an emission permit that was issued on false or misleading information.",
+  "limits": "Covers only ground (1) of subsection (a): the permit was issued on false or misleading information. Grounds (2) (breach of the Act or of a permit condition) and (3) (sustained or repeated exceedance of environmental values) are not modeled. The Controller's power is discretionary ('may'), so the rule grants a power and imposes no duty. The hearing requirement ('opportunity to argue') is modeled as a Bool with no definition of what counts as an adequate opportunity. Subsection (b) is assumed to apply to ground (1) as well: it says that where the defect can be cured, revocation or suspension requires prior notice and a failure to cure within the period the Controller sets. The passage does not define 'curable' (ניתן לתיקון), so defectCurable is taken as an external judgment. Subsection (c) on publication of decisions and the cross-reference to §21(d)(1) are not modeled. The §29 national-security exception is not modeled. The text is taken from the Wikisource transcription at the pinned revision and has not been checked against the official Reshumot publication.",
+  "facts": {
+    "permitIssuedOnMisleadingInfo": "Bool",
+    "permitHeld": "Bool",
+    "holderHeard": "Bool",
+    "defectCurable": "Bool",
+    "notifiedAndNotCorrected": "Bool"
+  },
+  "when": "permitIssuedOnMisleadingInfo and permitHeld and holderHeard and (not defectCurable or notifiedAndNotCorrected)",
+  "requires": "permitHeld",
+  "examples": [
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": true,
+        "holderHeard": true,
+        "defectCurable": false,
+        "notifiedAndNotCorrected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": false,
+        "permitHeld": true,
+        "holderHeard": true,
+        "defectCurable": false,
+        "notifiedAndNotCorrected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": true,
+        "holderHeard": false,
+        "defectCurable": false,
+        "notifiedAndNotCorrected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": true,
+        "holderHeard": true,
+        "defectCurable": true,
+        "notifiedAndNotCorrected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": true,
+        "holderHeard": true,
+        "defectCurable": true,
+        "notifiedAndNotCorrected": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": false,
+        "holderHeard": true,
+        "defectCurable": false,
+        "notifiedAndNotCorrected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIssuedOnMisleadingInfo": true,
+        "permitHeld": true,
+        "holderHeard": true,
+        "defectCurable": false,
+        "notifiedAndNotCorrected": true
+      },
+      "supports": true
+    }
+  ]
+}
