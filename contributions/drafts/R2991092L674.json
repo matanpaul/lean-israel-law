@@ -1,0 +1,42 @@
+{
+  "source": "R2991092L674:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "שונו פרטים בשטר הנאמנות, יובא בדוח הנוסח המלא של השינוי ומועד כניסתו לתוקף, ויצורף לו נוסח שטר הנאמנות המתוקן במלואו.",
+  "effect": "The report must attach the full text of the amended trust deed.",
+  "limits": "Covers only clause (א): changes to details of the trust deed. Clause (ב), which concerns replacing the trustee or changing trustee details, is not modeled. The passage does not define 'details' or say whether a change must be material, so the rule is treated as triggered by any change. Assumes the company is a reporting entity under these regulations and that the trust deed is the one for the company's bond certificates (תעודות התחייבות). Does not model the effective-date requirement or the report timing. Assumes the amended deed is attached in full, as the text requires. A failed test or a different reading of 'details' leaves other grounds open.",
+  "facts": {
+    "trustDeedDetailsChanged": "Bool",
+    "reportingEntity": "Bool"
+  },
+  "when": "trustDeedDetailsChanged and reportingEntity",
+  "requires": "reportingEntity",
+  "examples": [
+    {
+      "input": {
+        "trustDeedDetailsChanged": true,
+        "reportingEntity": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trustDeedDetailsChanged": false,
+        "reportingEntity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trustDeedDetailsChanged": true,
+        "reportingEntity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trustDeedDetailsChanged": false,
+        "reportingEntity": false
+      },
+      "supports": false
+    }
+  ]
+}
